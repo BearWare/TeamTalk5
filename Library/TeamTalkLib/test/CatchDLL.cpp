@@ -1541,6 +1541,10 @@ TEST_CASE("InjectAudio")
 
     REQUIRE(WaitForCmdSuccess(ttclient, TT_DoSubscribe(ttclient, TT_GetMyUserID(ttclient), SUBSCRIBE_VOICE)));
 
+    Channel rootchan;
+    REQUIRE(TT_GetChannel(ttclient, TT_GetRootChannelID(ttclient), &rootchan));
+    REQUIRE(rootchan.audiocodec.nCodec == OPUS_CODEC);
+
     int SAMPLERATE = 48000;
     int CHANNELS = 2;
     std::vector<short> buf(SAMPLERATE * CHANNELS);
@@ -1551,8 +1555,8 @@ TEST_CASE("InjectAudio")
     ab.lpRawAudio = buf.data();
     ab.nSamples = SAMPLERATE;
 
-    // 3 secs
-    int samples = SAMPLERATE * 3;
+    constexpr auto DURATION_SECS = 3;
+    int samples = SAMPLERATE * DURATION_SECS;
 
     do
     {
@@ -1562,7 +1566,7 @@ TEST_CASE("InjectAudio")
         do
         {
             REQUIRE(WaitForEvent(ttclient, CLIENTEVENT_AUDIOINPUT, msg));
-        } while (msg.audioinputprogress.uQueueMSec > 0);
+        } while (msg.audioinputprogress.uQueueMSec >= rootchan.audiocodec.opus.nTxIntervalMSec);
 
     } while ((samples -= SAMPLERATE) > 0);
 }
@@ -1582,7 +1586,7 @@ TEST_CASE("InjectAudioInputGain")
     int const samples = PCM16_DURATION_SAMPLES(chan.audiocodec.opus.nTxIntervalMSec, chan.audiocodec.opus.nSampleRate) * N_FRAMES;
     std::vector<short> buffer(static_cast<size_t>(samples) * chan.audiocodec.opus.nChannels);
     media::AudioFrame frm(media::AudioFormat(chan.audiocodec.opus.nSampleRate, chan.audiocodec.opus.nChannels), buffer.data(), samples);
-    int const sampleindex = GenerateTone(frm, 0, 500);
+    REQUIRE(GenerateTone(frm, 0, 500) == samples);
 
     AudioBlock ab = {};
     ab.lpRawAudio = frm.input_buffer;
@@ -1594,10 +1598,10 @@ TEST_CASE("InjectAudioInputGain")
     REQUIRE(TT_EnableAudioBlockEvent(ttclient, TT_MUXED_USERID, STREAMTYPE_VOICE, TRUE));
     REQUIRE(TT_InsertAudioBlock(ttclient, &ab));
 
-    // wait for 'ab' to appear
+    // wait for 'ab' to appear with tone (none silense)
     int sumsamples_pregain = 0;
     while ((sumsamples_pregain = GetAudioBlockSamplesSum(ttclient, TT_MUXED_USERID, STREAMTYPE_VOICE)) == 0);
-    int recv_frames = 1;
+    int recv_frames = 1; // ignore previously received
     for (;recv_frames < N_FRAMES;++recv_frames)
         sumsamples_pregain += GetAudioBlockSamplesSum(ttclient, TT_MUXED_USERID, STREAMTYPE_VOICE);
 

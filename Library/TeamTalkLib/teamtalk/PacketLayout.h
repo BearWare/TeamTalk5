@@ -564,6 +564,8 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
 #ifdef ENABLE_ENCRYPTION
         const std::set<uint8_t>& GetCryptSections() const { return m_crypt_sections; }
 #endif
+        std::size_t Capacity() const { return GetPacketSize(); }
+        std::size_t Length() const { return GetPacketSize(); }
 
     protected:
         uint8_t* AllocData(std::size_t size, const uint8_t* data = nullptr);

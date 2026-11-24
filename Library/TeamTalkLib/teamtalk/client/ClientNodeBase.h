@@ -191,7 +191,7 @@ namespace teamtalk {
         virtual int GetChannelID() = 0;
 
         // Queue packet for transmission
-        virtual bool QueuePacket(FieldPacket* packet) = 0;
+        virtual bool QueuePacket(packet_ptr_t packet) = 0;
         // Get logger for writing audio streams to disk (wav, ogg, etc)
         virtual class VoiceLogger& GetVoiceLogger() = 0;
 

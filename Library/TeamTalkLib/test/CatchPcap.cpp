@@ -385,7 +385,7 @@ TEST_CASE("PlaybackJitter")
         // Get ID of current channel (0 = not set)
         int GetChannelID() override { return m_mychan->GetChannelID(); }
         // Queue packet for transmission
-        bool QueuePacket(teamtalk::FieldPacket* packet) override { return true; }
+        bool QueuePacket(teamtalk::packet_ptr_t) override { return true; }
         // Get logger for writing audio streams to disk (wav, ogg, etc)
         teamtalk::VoiceLogger& GetVoiceLogger() override { return m_vl; }
         // Callback function for teamtalk::AudioPlayer-class
@@ -393,5 +393,5 @@ TEST_CASE("PlaybackJitter")
     } myclientnode(57, mychan, &events, ttpackets);
 
     TTMessage msg;
-    while (events.GetMessage(msg, nullptr) && msg.nClientEvent != CLIENTEVENT_CON_LOST);
+    while (events.GetMessage(msg, std::chrono::milliseconds::max()) && msg.nClientEvent != CLIENTEVENT_CON_LOST);
 }
