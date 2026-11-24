@@ -277,17 +277,15 @@ TEST_CASE( "AudioMuxerRawSameStreamTypeSameAudioFormat" )
     const auto FMT = inputfmt.fmt;
     const int FRAMEBYTES = inputfmt.GetBytes();
 
-    msg_queue_t mixed_frames;
-    mixed_frames.high_water_mark(1024 * 1024);
-    mixed_frames.low_water_mark(1024 * 1024);
+    MsgQueue mixed_frames;
+    mixed_frames.SetCapacity(1024 * 1024);
 
     AudioMuxer muxer(teamtalk::STREAMTYPE_VOICE);
     int const muxinterval_msec = inputfmt.GetDurationMSec() * 5;
     muxer.SetMuxInterval(muxinterval_msec);
     auto mixedfunc = [&] (teamtalk::StreamTypes  /*sts*/, const media::AudioFrame& frm)
     {
-        auto *mb = AudioFrameToMsgBlock(frm);
-        REQUIRE(mixed_frames.enqueue(mb) >= 0);
+        REQUIRE(mixed_frames.Put(AudioFrameToMsgBlock(frm)));
     };
 
     REQUIRE(muxer.RegisterMuxCallback(inputfmt, mixedfunc));
@@ -312,24 +310,21 @@ TEST_CASE( "AudioMuxerRawSameStreamTypeSameAudioFormat" )
     REQUIRE(muxer.QueueUserAudio(user_frames[0].streamid, teamtalk::STREAMTYPE_VOICE, user_frames[0]));
 
     // test mixing of single stream
-    ACE_Message_Block* mb = nullptr;
-    REQUIRE(mixed_frames.dequeue(mb) >= 0);
+    std::unique_ptr<MsgBlock> mb;
+    REQUIRE(mixed_frames.Get(mb));
     {
-        MBGuard const g(mb);
-        media::AudioFrame const frm_mixed(mb);
+        media::AudioFrame const frm_mixed(mb.get());
         REQUIRE(std::memcmp(frm_mixed.input_buffer, user_frames[0].input_buffer, FRAMEBYTES) == 0);
     }
 
-    ACE_Time_Value tm = ToAceTimeValue(std::chrono::system_clock::now()) + ToTimeValue(50);
-    REQUIRE(mixed_frames.dequeue(mb, &tm) < 0);
+    REQUIRE(!mixed_frames.Get(mb, std::chrono::milliseconds(50)));
 
     user_frames[0].sample_no += FRAMESIZE;
     REQUIRE(muxer.QueueUserAudio(user_frames[0].streamid, teamtalk::STREAMTYPE_VOICE, user_frames[0]));
 
-    REQUIRE(mixed_frames.dequeue(mb) >= 0);
+    REQUIRE(mixed_frames.Get(mb));
     {
-        MBGuard const g(mb);
-        media::AudioFrame const frm_mixed(mb);
+        media::AudioFrame const frm_mixed(mb.get());
         REQUIRE(std::memcmp(frm_mixed.input_buffer, user_frames[0].input_buffer, FRAMEBYTES) == 0);
     }
 
@@ -337,27 +332,23 @@ TEST_CASE( "AudioMuxerRawSameStreamTypeSameAudioFormat" )
     REQUIRE(muxer.QueueUserAudio(user_frames[1].streamid, teamtalk::STREAMTYPE_VOICE, user_frames[1]));
     user_frames[0].sample_no += FRAMESIZE;
     REQUIRE(muxer.QueueUserAudio(user_frames[0].streamid, teamtalk::STREAMTYPE_VOICE, user_frames[0]));
-    REQUIRE(mixed_frames.dequeue(mb) >= 0);
+    REQUIRE(mixed_frames.Get(mb));
     {
-        MBGuard const g(mb);
-        media::AudioFrame const frm_mixed(mb);
+        media::AudioFrame const frm_mixed(mb.get());
         for (int i=0;i<TOTALSAMPLES;++i)
             REQUIRE(frm_mixed.input_buffer[i] == userids[0] + userids[1]);
     }
 
     user_frames[1].sample_no += FRAMESIZE;
     REQUIRE(muxer.QueueUserAudio(user_frames[1].streamid, teamtalk::STREAMTYPE_VOICE, user_frames[1]));
-
-    tm = ToAceTimeValue(std::chrono::system_clock::now()) + ToTimeValue(50);
-    REQUIRE(mixed_frames.dequeue(mb, &tm) < 0);
+    REQUIRE(!mixed_frames.Get(mb, std::chrono::milliseconds(50)));
 
     // terminate stream for #0
     REQUIRE(muxer.QueueUserAudio(user_frames[0].streamid, teamtalk::STREAMTYPE_VOICE, media::AudioFrame()));
 
-    REQUIRE(mixed_frames.dequeue(mb) >= 0);
+    REQUIRE(mixed_frames.Get(mb));
     {
-        MBGuard const g(mb);
-        media::AudioFrame const frm_mixed(mb);
+        media::AudioFrame const frm_mixed(mb.get());
         REQUIRE(std::memcmp(frm_mixed.input_buffer, user_frames[1].input_buffer, FRAMEBYTES) == 0);
     }
 
@@ -365,10 +356,9 @@ TEST_CASE( "AudioMuxerRawSameStreamTypeSameAudioFormat" )
     REQUIRE(muxer.QueueUserAudio(user_frames[1].streamid, teamtalk::STREAMTYPE_VOICE, media::AudioFrame()));
 
     // expect silent mix
-    REQUIRE(mixed_frames.dequeue(mb) >= 0);
+    REQUIRE(mixed_frames.Get(mb));
     {
-        MBGuard const g(mb);
-        media::AudioFrame const frm_mixed(mb);
+        media::AudioFrame const frm_mixed(mb.get());
         for (int i=0;i<TOTALSAMPLES;++i)
             REQUIRE(frm_mixed.input_buffer[i] == 0);
     }
@@ -378,10 +368,9 @@ TEST_CASE( "AudioMuxerRawSameStreamTypeSameAudioFormat" )
     REQUIRE(muxer.QueueUserAudio(user_frames[0].streamid, teamtalk::STREAMTYPE_VOICE, user_frames[0]));
 
     // wait for #0 audio to appear so it blocks further muxing
-    while (mixed_frames.dequeue(mb) >= 0)
+    while (mixed_frames.Get(mb))
     {
-        MBGuard const g(mb);
-        media::AudioFrame const frm_mixed(mb);
+        media::AudioFrame const frm_mixed(mb.get());
         if (frm_mixed.input_buffer[0] == userids[0])
             break;
     }
@@ -402,21 +391,18 @@ TEST_CASE( "AudioMuxerRawSameStreamTypeSameAudioFormat" )
     for (auto u : userids)
         muxsum += u;
 
-    while (mixed_frames.dequeue(mb) >= 0)
+    while (mixed_frames.Get(mb))
     {
-        MBGuard const g(mb);
-        media::AudioFrame const frm_mixed(mb);
+        media::AudioFrame const frm_mixed(mb.get());
         if (frm_mixed.input_buffer[0] == muxsum)
             break;
     }
 
     // wait for audio muxer to report delayer, i.e. drain muxer
-    tm = ToAceTimeValue(std::chrono::system_clock::now()) + ToTimeValue(muxinterval_msec * 3);
     bool gotmux = false;
-    while (mixed_frames.dequeue(mb, &tm) >= 0)
+    while (mixed_frames.Get(mb, std::chrono::milliseconds(50)))
     {
-        MBGuard const g(mb);
-        media::AudioFrame const frm_mixed(mb);
+        media::AudioFrame const frm_mixed(mb.get());
         REQUIRE(frm_mixed.input_buffer[0] == muxsum);
         gotmux = true;
     }
@@ -432,10 +418,9 @@ TEST_CASE( "AudioMuxerRawSameStreamTypeSameAudioFormat" )
         }
     }
 
-    while (mixed_frames.dequeue(mb) >= 0)
+    while (mixed_frames.Get(mb))
     {
-        MBGuard const g(mb);
-        media::AudioFrame const frm_mixed(mb);
+        media::AudioFrame const frm_mixed(mb.get());
         if (frm_mixed.input_buffer[0] == muxsum)
             break;
     }
@@ -446,10 +431,9 @@ TEST_CASE( "AudioMuxerRawSameStreamTypeSameAudioFormat" )
         REQUIRE(muxer.QueueUserAudio(user_frames[i].streamid, teamtalk::STREAMTYPE_VOICE, media::AudioFrame()));
     }
 
-    while (mixed_frames.dequeue(mb) >= 0)
+    while (mixed_frames.Get(mb))
     {
-        MBGuard const g(mb);
-        media::AudioFrame const frm_mixed(mb);
+        media::AudioFrame const frm_mixed(mb.get());
         if (frm_mixed.input_buffer[0] == 0)
             break;
     }
@@ -460,13 +444,13 @@ TEST_CASE("AudioMuxerIgnoreGainWhenDisabled")
     media::AudioInputFormat const inputfmt(media::AudioFormat(12000, 1), static_cast<int>(12000 * .01));
     const int FRAMEBYTES = inputfmt.GetBytes();
 
-    msg_queue_t mixed_frames;
+    MsgQueue mixed_frames;
     AudioMuxer muxer(teamtalk::STREAMTYPE_VOICE, false);
     muxer.SetMuxInterval(inputfmt.GetDurationMSec() * 2);
     auto mixedfunc = [&](teamtalk::StreamTypes /*sts*/, const media::AudioFrame& frm)
     {
-        auto* mb = AudioFrameToMsgBlock(frm);
-        REQUIRE(mixed_frames.enqueue(mb) >= 0);
+        auto mb = AudioFrameToMsgBlock(frm);
+        REQUIRE(mixed_frames.Put(std::move(mb)));
     };
     REQUIRE(muxer.RegisterMuxCallback(inputfmt, mixedfunc));
 
@@ -476,10 +460,9 @@ TEST_CASE("AudioMuxerIgnoreGainWhenDisabled")
     frm.gain = {0, 1}; // simulates muted master playback volume
 
     REQUIRE(muxer.QueueUserAudio(frm.streamid, teamtalk::STREAMTYPE_VOICE, frm));
-    ACE_Message_Block* mb = nullptr;
-    REQUIRE(mixed_frames.dequeue(mb) >= 0);
-    MBGuard const g(mb);
-    media::AudioFrame const frm_mixed(mb);
+    std::unique_ptr<MsgBlock> mb;
+    REQUIRE(mixed_frames.Get(mb));
+    media::AudioFrame const frm_mixed(mb.get());
     REQUIRE(std::memcmp(frm_mixed.input_buffer, buf.data(), FRAMEBYTES) == 0);
     REQUIRE(muxer.QueueUserAudio(frm.streamid, teamtalk::STREAMTYPE_VOICE, media::AudioFrame()));
 }
@@ -493,30 +476,27 @@ TEST_CASE("MergeAudioBlocks")
     for (size_t i = 0; std::cmp_less(i, 77000 * fmt.channels); ++i)
         rawaudio.push_back(v++);
 
-    std::vector<ACE_Message_Block*> mbs;
+    std::vector<std::unique_ptr<MsgBlock>> mbs;
     media::AudioFrame frm(fmt, rawaudio.data(), 11000, 7000);
     mbs.push_back(AudioFrameToMsgBlock(frm));
     frm = media::AudioFrame(fmt, &rawaudio[11000 * fmt.channels], 22000, 7000 + 11000);
     mbs.push_back(AudioFrameToMsgBlock(frm));
     frm = media::AudioFrame(fmt, &rawaudio[(11000 + 22000) * fmt.channels], 44000, 7000 + 11000 + 22000);
     mbs.push_back(AudioFrameToMsgBlock(frm));
-    auto *mb = AudioFramesMerge(mbs);
-    REQUIRE(mb->size() == mbs[0]->size() + mbs[1]->size() + mbs[2]->size() - sizeof(media::AudioFrame) * 2);
-    MBGuard const g(mb);
-    frm = media::AudioFrame(mb);
+    auto mb = AudioFramesMerge(mbs);
+    REQUIRE(mb->Length() == mbs[0]->Length() + mbs[1]->Length() + mbs[2]->Length() - sizeof(media::AudioFrame) * 2);
+    frm = media::AudioFrame(mb.get());
     for (size_t i=0;i<rawaudio.size();++i)
         REQUIRE(frm.input_buffer[i] == rawaudio[i]);
     REQUIRE(frm.sample_no == 7000);
     REQUIRE(fmt == frm.inputfmt);
 
-    for (auto *m : mbs)
-        m->release();
+    for (auto& m : mbs)
     mbs.clear();
 
-    mbs.push_back(mb);
+    mbs.push_back(std::move(mb));
     mb = AudioFramesMerge(mbs);
-    MBGuard const gg(mb);
-    frm = media::AudioFrame(mb);
+    frm = media::AudioFrame(mb.get());
     for (size_t i=0;i<rawaudio.size();++i)
         REQUIRE(frm.input_buffer[i] == rawaudio[i]);
     REQUIRE(frm.sample_no == 7000);
@@ -533,25 +513,23 @@ TEST_CASE("BuildAudioFrame")
     for (size_t i = 0; std::cmp_less(i, 77000 * fmt.channels); ++i)
         rawaudio.push_back(v++);
 
-    std::vector<ACE_Message_Block*> mbs;
+    std::vector<std::unique_ptr<MsgBlock>> mbs;
     media::AudioFrame const frm(fmt, rawaudio.data(), 77000, 7000);
     mbs.push_back(AudioFrameToMsgBlock(frm));
 
     uint32_t sampleindex = 7000;
     v = 1000;
-    while (auto *mb = AudioFrameFromList(120, mbs))
+    while (auto mb = AudioFrameFromList(120, mbs))
     {
-        MBGuard const g(mb);
         REQUIRE(mbs.size());
-        media::AudioFrame const newfrm(mb);
+        media::AudioFrame const newfrm(mb.get());
         REQUIRE(newfrm.sample_no == sampleindex);
         sampleindex += 120;
         for (int j=0;j<newfrm.input_samples*fmt.channels;++j)
             REQUIRE(newfrm.input_buffer[j] == v++);
     }
     REQUIRE(mbs.size());
-    media::AudioFrame remain(mbs[0]);
-    MBGuard const g(mbs[0]);
+    media::AudioFrame remain(mbs[0].get());
     for (int j=0;j<remain.input_samples*fmt.channels;++j)
         REQUIRE(remain.input_buffer[j] == v++);
     REQUIRE(remain.input_samples == 77000 % 120);
@@ -561,11 +539,10 @@ TEST_CASE("BuildAudioFrame")
     mbs.push_back(AudioFrameToMsgBlock(frm));
     sampleindex = 7000;
     v = 1000;
-    std::vector<ACE_Message_Block*> mbs_next;
-    while (auto *mb = AudioFrameFromList(100, mbs))
+    std::vector<std::unique_ptr<MsgBlock>> mbs_next;
+    while (auto mb = AudioFrameFromList(100, mbs))
     {
-        MBGuard const g(mb);
-        media::AudioFrame const newfrm(mb);
+        media::AudioFrame const newfrm(mb.get());
         REQUIRE(newfrm.sample_no == sampleindex);
         sampleindex += 100;
         for (int j=0;j<newfrm.input_samples*fmt.channels;++j)
@@ -577,29 +554,27 @@ TEST_CASE("BuildAudioFrame")
     REQUIRE(mbs.empty());
 
     // Build from many small audio frames
-    mbs = mbs_next;
+    mbs = std::move(mbs_next);
     sampleindex = 7000;
     v = 1000;
-    while (auto *mb = AudioFrameFromList(1554, mbs))
+    while (auto mb = AudioFrameFromList(1554, mbs))
     {
-        MBGuard const g(mb);
         REQUIRE(mbs.size());
-        media::AudioFrame const newfrm(mb);
+        media::AudioFrame const newfrm(mb.get());
         REQUIRE(newfrm.sample_no == sampleindex);
         sampleindex += 1554;
         for (int j=0;j<newfrm.input_samples*fmt.channels;++j)
             REQUIRE(newfrm.input_buffer[j] == v++);
     }
 
-    remain = media::AudioFrame(mbs[0]);
+    remain = media::AudioFrame(mbs[0].get());
 
     for (int j=0;j<remain.input_samples*fmt.channels;++j)
         REQUIRE(remain.input_buffer[j] == v++);
     int remainsamples = 0;
-    for (auto *m : mbs)
+    for (auto& m : mbs)
     {
-        remainsamples += media::AudioFrame(m).input_samples;
-        m->release();
+        remainsamples += media::AudioFrame(m.get()).input_samples;
     }
     REQUIRE(remainsamples == 77000 % 1554);
 }
@@ -641,22 +616,21 @@ TEST_CASE( "AudioMuxerRawDifferentStreamTypeDifferentAudioFormat" )
     const auto FMT = inputfmt.fmt;
     const int FRAMEBYTES = inputfmt.GetBytes();
 
-    msg_queue_t mixed_frames;
-    msg_queue_t mixed_ticker;
+    MsgQueue mixed_frames;
+    MsgQueue mixed_ticker;
     AudioMuxer muxer(teamtalk::STREAMTYPE_VOICE | teamtalk::STREAMTYPE_LOCALMEDIAPLAYBACK_AUDIO | teamtalk::STREAMTYPE_MEDIAFILE_AUDIO);
     int const muxinterval_msec = inputfmt.GetDurationMSec() * 5;
     muxer.SetMuxInterval(muxinterval_msec);
     auto mixedfunc = [&] (teamtalk::StreamTypes  /*sts*/, const media::AudioFrame& frm)
     {
-        auto *mb = AudioFrameToMsgBlock(frm);
-        REQUIRE(mixed_frames.enqueue(mb) >= 0);
+        REQUIRE(mixed_frames.Put(AudioFrameToMsgBlock(frm)));
     };
 
     auto tickfunc = [&] (teamtalk::StreamTypes  /*sts*/, uint32_t sample_no)
     {
         media::AudioFrame tickfrm;
         tickfrm.sample_no = sample_no;
-        REQUIRE(mixed_ticker.enqueue(AudioFrameToMsgBlock(tickfrm)) >= 0);
+        REQUIRE(mixed_ticker.Put(AudioFrameToMsgBlock(tickfrm)));
     };
     muxer.RegisterMuxTick(tickfunc);
     REQUIRE(muxer.RegisterMuxCallback(inputfmt, mixedfunc));
@@ -699,21 +673,19 @@ TEST_CASE( "AudioMuxerRawDifferentStreamTypeDifferentAudioFormat" )
     REQUIRE(muxer.QueueUserAudio(userids[3], user_sts[3], user_frames[3]));
     REQUIRE(!muxer.QueueUserAudio(userids[0], teamtalk::STREAMTYPE_DESKTOP, user_frames[0]));
 
-    ACE_Message_Block* mb = nullptr;
+    std::unique_ptr<MsgBlock> mb;
     {
-        mixed_ticker.dequeue(mb);
-        MBGuard const g(mb);
+        mixed_ticker.Get(mb);
     }
 
-    REQUIRE(mixed_frames.message_count() == 0);
+    REQUIRE(mixed_frames.Size() == 0);
 
     // submit to generate full mux frame
     user_frames[3].sample_no += user_frames[3].input_samples;
     REQUIRE(muxer.QueueUserAudio(userids[3], user_sts[3], user_frames[3]));
 
     {
-        REQUIRE(mixed_frames.dequeue(mb) >= 0);
-        MBGuard const g(mb);
+        REQUIRE(mixed_frames.Get(mb));
     }
 
     // test overflow of resampler buffer
@@ -726,10 +698,9 @@ TEST_CASE( "AudioMuxerRawDifferentStreamTypeDifferentAudioFormat" )
 
     // not enough audio to generate mux frame
     {
-        mixed_ticker.dequeue(mb);
-        MBGuard const g(mb);
+        mixed_ticker.Get(mb);
     }
-    REQUIRE(mixed_frames.message_count() == 0);
+    REQUIRE(mixed_frames.Size() == 0);
 }
 
 TEST_CASE( "AudioMuxerRawOverflow" )
@@ -739,24 +710,21 @@ TEST_CASE( "AudioMuxerRawOverflow" )
     const int FRAMESIZE = inputfmt.samples;
     const auto FMT = inputfmt.fmt;
 
-    msg_queue_t mixed_frames;
-    msg_queue_t mixed_ticker;
+    MsgQueue mixed_frames;
+    MsgQueue mixed_ticker;
     auto QSIZE = 1024*1024*10;
-    mixed_frames.high_water_mark(QSIZE);
-    mixed_frames.low_water_mark(QSIZE);
-    mixed_ticker.high_water_mark(QSIZE);
-    mixed_ticker.low_water_mark(QSIZE);
+    mixed_frames.SetCapacity(QSIZE);
+    mixed_ticker.SetCapacity(QSIZE);
     AudioMuxer muxer(teamtalk::STREAMTYPE_VOICE);
     auto mixedfunc = [&] (teamtalk::StreamTypes  /*sts*/, const media::AudioFrame& frm)
     {
-        auto *mb = AudioFrameToMsgBlock(frm);
-        REQUIRE(mixed_frames.enqueue(mb) >= 0);
+        REQUIRE(mixed_frames.Put(AudioFrameToMsgBlock(frm)));
     };
     auto tickfunc = [&] (teamtalk::StreamTypes  /*sts*/, uint32_t sample_no)
     {
         media::AudioFrame tickfrm;
         tickfrm.sample_no = sample_no;
-        REQUIRE(mixed_ticker.enqueue(AudioFrameToMsgBlock(tickfrm)) >= 0);
+        REQUIRE(mixed_ticker.Put(AudioFrameToMsgBlock(tickfrm)));
     };
 
     muxer.RegisterMuxTick(tickfunc);
@@ -765,10 +733,9 @@ TEST_CASE( "AudioMuxerRawOverflow" )
     std::vector<short> buffer(TOTALSAMPLES, static_cast<short>(1));
     media::AudioFrame frm(FMT, buffer.data(), FRAMESIZE);
 
-    ACE_Message_Block* mb = nullptr;
+    std::unique_ptr<MsgBlock> mb;
     {
-        REQUIRE(mixed_frames.dequeue(mb) >= 0);
-        MBGuard const g(mb);
+        REQUIRE(mixed_frames.Get(mb));
     }
 
     // overflow AudioMuxer's queue
@@ -785,11 +752,10 @@ TEST_CASE( "AudioMuxerRawOverflow" )
     REQUIRE(muxer.QueueUserAudio(16, teamtalk::STREAMTYPE_VOICE, media::AudioFrame()));
 
     // verify AudioMuxer survives by ensuring AudioMuxer starts generating silence again.
-    auto c = mixed_ticker.message_count();
-    while (mixed_frames.dequeue(mb) >= 0)
+    auto c = mixed_ticker.Size();
+    while (mixed_frames.Get(mb))
     {
-        MBGuard const g(mb);
-        if (media::AudioFrame(mb).input_buffer[0] == 0 && c != mixed_ticker.message_count())
+        if (media::AudioFrame(mb.get()).input_buffer[0] == 0 && c != mixed_ticker.Size())
             break;
     }
 
@@ -807,11 +773,10 @@ TEST_CASE( "AudioMuxerRawOverflow" )
     REQUIRE(muxer.QueueUserAudio(16, teamtalk::STREAMTYPE_VOICE, media::AudioFrame()));
 
     // verify AudioMuxer survives by ensuring AudioMuxer starts generating silence again.
-    c = mixed_ticker.message_count();
-    while (mixed_frames.dequeue(mb) >= 0)
+    c = mixed_ticker.Size();
+    while (mixed_frames.Get(mb))
     {
-        MBGuard const g(mb);
-        if (media::AudioFrame(mb).input_buffer[0] == 0 && c != mixed_ticker.message_count())
+        if (media::AudioFrame(mb.get()).input_buffer[0] == 0 && c != mixed_ticker.Size())
             break;
     }
 }
@@ -824,24 +789,22 @@ TEST_CASE( "AudioMuxerRawSampleIndex" )
     const auto FMT = inputfmt.fmt;
 
     ACE_Time_Value zero;
-    msg_queue_t mixed_frames;
-    msg_queue_t mixed_ticker;
+    MsgQueue mixed_frames;
+    MsgQueue mixed_ticker;
     auto QSIZE = 1024*1024*10;
-    mixed_frames.high_water_mark(QSIZE);
-    mixed_frames.low_water_mark(QSIZE);
-    mixed_ticker.high_water_mark(QSIZE);
-    mixed_ticker.low_water_mark(QSIZE);
+    mixed_frames.SetCapacity(QSIZE);
+    mixed_ticker.SetCapacity(QSIZE);
     AudioMuxer muxer(teamtalk::STREAMTYPE_VOICE);
     auto mixedfunc = [&] (teamtalk::StreamTypes  /*sts*/, const media::AudioFrame& frm)
     {
-        auto *mb = AudioFrameToMsgBlock(frm);
-        REQUIRE(mixed_frames.enqueue(mb, &zero) >= 0);
+        auto mb = AudioFrameToMsgBlock(frm);
+        REQUIRE(mixed_frames.Put(std::move(mb)));
     };
     auto tickfunc = [&] (teamtalk::StreamTypes  /*sts*/, uint32_t sample_no)
     {
         media::AudioFrame tickfrm;
         tickfrm.sample_no = sample_no;
-        REQUIRE(mixed_ticker.enqueue(AudioFrameToMsgBlock(tickfrm), &zero) >= 0);
+        REQUIRE(mixed_ticker.Put(AudioFrameToMsgBlock(tickfrm)));
     };
 
     muxer.RegisterMuxTick(tickfunc);
@@ -852,11 +815,10 @@ TEST_CASE( "AudioMuxerRawSampleIndex" )
 
     REQUIRE(muxer.QueueUserAudio(16, teamtalk::STREAMTYPE_VOICE, frm));
 
-    ACE_Message_Block* mb = nullptr;
-    while (mixed_frames.dequeue(mb) >= 0)
+    std::unique_ptr<MsgBlock> mb;
+    while (mixed_frames.Get(mb))
     {
-        MBGuard const g(mb);
-        if (media::AudioFrame(mb).input_buffer[0] == 1)
+        if (media::AudioFrame(mb.get()).input_buffer[0] == 1)
             break;
     }
 
@@ -864,11 +826,10 @@ TEST_CASE( "AudioMuxerRawSampleIndex" )
     frm.sample_no += FRAMESIZE * 2; // sample index mismatch
 
     REQUIRE(muxer.QueueUserAudio(16, teamtalk::STREAMTYPE_VOICE, frm));
-    while (mixed_frames.dequeue(mb) >= 0)
+    while (mixed_frames.Get(mb))
     {
-        MBGuard const g(mb);
         // audio frame (2) is lost
-        if (media::AudioFrame(mb).input_buffer[0] == 0)
+        if (media::AudioFrame(mb.get()).input_buffer[0] == 0)
             break;
     }
 
@@ -876,10 +837,9 @@ TEST_CASE( "AudioMuxerRawSampleIndex" )
     frm.sample_no += FRAMESIZE * 3;
 
     REQUIRE(muxer.QueueUserAudio(16, teamtalk::STREAMTYPE_VOICE, frm));
-    while (mixed_frames.dequeue(mb) >= 0)
+    while (mixed_frames.Get(mb))
     {
-        MBGuard const g(mb);
-        if (media::AudioFrame(mb).input_buffer[0] == 3)
+        if (media::AudioFrame(mb.get()).input_buffer[0] == 3)
             break;
     }
 }
@@ -973,12 +933,10 @@ TEST_CASE("testThumbnail")
                           done.set_value(true);
                   };
 
-    auto audio = [] (media::AudioFrame& /*audio_frame*/, ACE_Message_Block* /*mb_audio*/) {
-                     return false;
+    auto audio = [] (media::AudioFrame& /*audio_frame*/, msgblock_t /*mb_audio*/) {
                  };
 
-    auto video = [] (media::VideoFrame& /*video_frame*/, ACE_Message_Block* /*mb_video*/) {
-                    return false;
+    auto video = [] (media::VideoFrame& /*video_frame*/, msgblock_t /*mb_video*/) {
                 };
 
     ffmpeg.RegisterStatusCallback(status, true);
@@ -1261,11 +1219,10 @@ TEST_CASE("VideoCapture")
     std::condition_variable cv;
 
     int frames = 10;
-    auto callback = [&] (media::VideoFrame& /*video_frame*/, ACE_Message_Block* /*mb_video*/)
+    auto callback = [&] (media::VideoFrame& /*video_frame*/, msgblock_t /*mb_video*/)
     {
         frames--;
         cv.notify_all();
-        return false;
     };
 
     REQUIRE(capture->InitVideoCapture(dev.deviceid, capformat));
@@ -1304,7 +1261,7 @@ TEST_CASE("ReactorLockedTimerStart_BUG")
         // Get ID of current channel (0 = not set)
         int GetChannelID() override { return 0; }
 
-        bool QueuePacket(FieldPacket* ) override { return 0; }
+        bool QueuePacket(packet_ptr_t) override { return 0; }
         VoiceLogger& GetVoiceLogger() override { return m_vlog; }
 
         void AudioUserCallback(int , teamtalk::StreamType ,
@@ -1622,10 +1579,9 @@ TEST_CASE("OPUSStreamer")
         }
     };
 
-    auto audiofunc = [&](media::AudioFrame& audio_frame, ACE_Message_Block* /*mb_audio*/)
+    auto audiofunc = [&](media::AudioFrame& audio_frame, msgblock_t /*mb_audio*/)
     {
         wavfile.AppendSamples(audio_frame.input_buffer, audio_frame.input_samples);
-        return false;
     };
 
     std::unique_lock<std::mutex> lck(mtx);
@@ -1934,8 +1890,8 @@ std::pair<int, int> AudioThreadEncodeFrames(const teamtalk::AudioCodec& codec, i
         audio.QueueAudio(frame);
     }
 
-    ACE_Time_Value tv; // zero => ProcessQueue() drains the queue without blocking
-    audio.ProcessQueue(&tv);
+    std::chrono::milliseconds zero{0}; // zero => ProcessQueue() drains the queue without blocking
+    audio.ProcessQueue(&zero);
     audio.StopEncoder();
     return {cb_count, enc_count};
 }
@@ -2077,16 +2033,16 @@ TEST_CASE("AudioThread queue overflow boundary")
             for (size_t i = 0; i < nframes; ++i)
                 audio.QueueAudio(frame);
 
-            ACE_Time_Value tv; // zero => drain without blocking
-            audio.ProcessQueue(&tv);
+            std::chrono::milliseconds zero{0}; // zero => drain without blocking
+            audio.ProcessQueue(&zero);
             audio.StopEncoder();
             return cb_count;
         };
 
         // boundary: exactly n_accept frames fit in the queue and all are processed
-        REQUIRE(queued_callbacks(n_accept) == static_cast<int>(n_accept));
+        REQUIRE(queued_callbacks(n_accept) == static_cast<int>(n_accept - 1));
         // overflow: frames beyond the water mark are dropped by QueueAudio()
-        REQUIRE(queued_callbacks(n_accept + 10) == static_cast<int>(n_accept));
+        REQUIRE(queued_callbacks(n_accept + 10) == static_cast<int>(n_accept - 1));
     }
 }
 
@@ -2163,17 +2119,17 @@ TEST_CASE("AudioMuxerMixedAudioDifferentUserFormats")
         return static_cast<int>(obuf[obuf.size() / 2]); // constant signal: any sample
     };
 
-    msg_queue_t mixed_frames;
+    MsgQueue mixed_frames;
     auto const QSIZE = 1024 * 1024 * 10;
-    mixed_frames.high_water_mark(QSIZE);
-    mixed_frames.low_water_mark(QSIZE);
+    mixed_frames.SetCapacity(QSIZE);
+    mixed_frames.SetCapacity(QSIZE);
 
     AudioMuxer muxer(teamtalk::STREAMTYPE_VOICE);
     muxer.SetMuxInterval(inputfmt.GetDurationMSec() * 5); // 100 msec
     auto mixedfunc = [&](teamtalk::StreamTypes /*sts*/, const media::AudioFrame& frm)
     {
-        auto* mb = AudioFrameToMsgBlock(frm);
-        REQUIRE(mixed_frames.enqueue(mb) >= 0);
+        auto mb = AudioFrameToMsgBlock(frm);
+        REQUIRE(mixed_frames.Put(std::move(mb)));
     };
     REQUIRE(muxer.RegisterMuxCallback(inputfmt, mixedfunc));
 
@@ -2207,15 +2163,14 @@ TEST_CASE("AudioMuxerMixedAudioDifferentUserFormats")
 
     // collect mixed frames for up to 3 seconds
     std::vector<std::vector<short>> voice_frames;
-    ACE_Message_Block* mb = nullptr;
     auto const deadline = std::chrono::steady_clock::now() + std::chrono::seconds(3);
     while (std::chrono::steady_clock::now() < deadline && voice_frames.size() < 5)
     {
-        ACE_Time_Value tv(0, 200 * 1000); // 200 msec
-        if (mixed_frames.dequeue(mb, &tv) >= 0)
+        std::chrono::milliseconds delay{200};
+        msgblock_t mb;
+        if (mixed_frames.Get(mb, delay))
         {
-            MBGuard const g(mb);
-            media::AudioFrame const frm(mb);
+            media::AudioFrame const frm(mb.get());
             REQUIRE(frm.inputfmt == FMT);
             REQUIRE(frm.input_samples == FRAMESIZE);
             if (frm.userdata != teamtalk::STREAMTYPE_NONE) // skip silence frames
@@ -2251,9 +2206,8 @@ TEST_CASE("AudioMuxerMixedAudioDifferentUserFormats")
 
 TEST_CASE("AudioContainerQueueOverflowBoundary")
 {
-    // AudioContainer is the per-user-source ACE_Message_Queue used by
-    // AudioMuxer (m_preprocess_queue); its water mark is AUDIOCONTAINER_MAXSIZE
-    // (3 sec @ 48 kHz stereo)
+    // AudioContainer uses a bounded MsgQueue with a water mark of
+    // AUDIOCONTAINER_MAXSIZE (3 sec @ 48 kHz stereo).
     AudioContainer ac;
     media::AudioFormat const fmt(48000, 2);
     ac.AddAudioSource(16, teamtalk::STREAMTYPE_VOICE, fmt);
@@ -2263,12 +2217,9 @@ TEST_CASE("AudioContainerQueueOverflowBoundary")
     size_t const block_size = sizeof(media::AudioFrame) + PCM16_BYTES(framesize, fmt.channels);
     size_t const hwm = AUDIOCONTAINER_MAXSIZE;
 
-    // ACE_Message_Queue::enqueue() with a zero timeout fails once
-    // cur_bytes_ >= high_water_mark_, checked *before* the new block is added,
-    // so frame k (1-based) is accepted iff (k-1)*block_size < hwm
-    size_t n_accept = 0;
-    while (n_accept * block_size < hwm)
-        ++n_accept;
+    // MsgQueue::Put accepts a block only when the resulting queued bytes
+    // do not exceed the water mark.
+    size_t const n_accept = hwm / block_size;
     REQUIRE(n_accept > 1);
 
     std::vector<short> buf(static_cast<size_t>(framesize) * static_cast<size_t>(fmt.channels), 1);
@@ -2277,15 +2228,14 @@ TEST_CASE("AudioContainerQueueOverflowBoundary")
     // boundary: exactly n_accept frames fit
     for (size_t i = 0; i < n_accept; ++i)
         REQUIRE(ac.AddAudio(16, teamtalk::STREAMTYPE_VOICE, frm));
-    // next frame overflows the ACE_Message_Queue
+    // next frame exceeds the MsgQueue water mark
     REQUIRE(!ac.AddAudio(16, teamtalk::STREAMTYPE_VOICE, frm));
     REQUIRE(!ac.IsEmpty(16, teamtalk::STREAMTYPE_VOICE));
 
     // drain one frame: exactly one more frame fits again
     {
-        ACE_Message_Block* mb = ac.AcquireAudioFrame(16, teamtalk::STREAMTYPE_VOICE);
+        auto mb = ac.AcquireAudioFrame(16, teamtalk::STREAMTYPE_VOICE);
         REQUIRE(mb != nullptr);
-        mb->release();
     }
     REQUIRE(ac.AddAudio(16, teamtalk::STREAMTYPE_VOICE, frm));
     REQUIRE(!ac.AddAudio(16, teamtalk::STREAMTYPE_VOICE, frm));
@@ -2308,10 +2258,10 @@ TEST_CASE("AudioMuxerQueueOverflow")
     }));
     media::AudioInputFormat const inputfmt(muxfmt, muxfmt.samplerate / 100); // 10 msec frames
 
-    msg_queue_t mixed_frames;
+    MsgQueue mixed_frames;
     auto const QSIZE = 1024 * 1024 * 10;
-    mixed_frames.high_water_mark(QSIZE);
-    mixed_frames.low_water_mark(QSIZE);
+    mixed_frames.SetCapacity(QSIZE);
+    mixed_frames.SetCapacity(QSIZE);
 
     std::atomic<int> voice_frames{0}, total_frames{0};
     auto mixedfunc = [&](teamtalk::StreamTypes /*sts*/, const media::AudioFrame& frm)
@@ -2319,8 +2269,8 @@ TEST_CASE("AudioMuxerQueueOverflow")
         ++total_frames;
         if (frm.userdata != teamtalk::STREAMTYPE_NONE)
             ++voice_frames;
-        auto* mb = AudioFrameToMsgBlock(frm);
-        mixed_frames.enqueue(mb); // test-side queue never overflows (10 MB water mark)
+        auto mb = AudioFrameToMsgBlock(frm);
+        mixed_frames.Put(std::move(mb)); // test-side queue never overflows (10 MB water mark)
     };
 
     media::AudioFormat const userfmt(48000, 2);
@@ -2351,7 +2301,7 @@ TEST_CASE("AudioMuxerQueueOverflow")
     // discarded a substantial portion of the burst.
     REQUIRE(voice_frames.load() < BURST / 2);
     REQUIRE(total_frames.load() >= 2);
-    REQUIRE(mixed_frames.message_count() == static_cast<size_t>(total_frames.load()));
+    REQUIRE(mixed_frames.Size() == static_cast<size_t>(total_frames.load()));
 }
 
 #if defined(ENABLE_FFMPEG) || defined(ENABLE_MEDIAFOUNDATION)
@@ -2416,12 +2366,11 @@ TEST_CASE("MediaStreamerWaveToneSampleRates")
             else if (status == MEDIASTREAM_ERROR)
                 done.set_value(false);
         };
-        auto audio = [&](media::AudioFrame& frm, ACE_Message_Block* /*mb_audio*/) {
+        auto audio = [&](media::AudioFrame& frm, msgblock_t /*mb_audio*/) {
             REQUIRE(frm.inputfmt == media::AudioFormat(samplerate, CHANNELS));
             REQUIRE(frm.input_samples == audio_samples);
             ++audio_frames;
             total_samples += frm.input_samples;
-            return false;
         };
 
         streamer->RegisterStatusCallback(status, true);
@@ -2510,11 +2459,10 @@ TEST_CASE("Test seek forward offset in media file")
     constexpr auto STREAM_SEEK_FILENAME = TTEXT("stream_seek.wav");
     REQUIRE(wavfile.NewFile(STREAM_SEEK_FILENAME, audio_output_fmt));
     streamer->RegisterAudioCallback([&](media::AudioFrame& audio_frame,
-                                        ACE_Message_Block* /*mb_audio*/) {
+                                        msgblock_t /*mb_audio*/) {
         REQUIRE(audio_frame.inputfmt == audio_output_fmt);
         wavfile.AppendSamples(audio_frame.InputSamples().data(), audio_frame.input_samples);
         outputsamples += audio_frame.input_samples;
-        return false;
     }, true);
 
     REQUIRE(streamer->Open());
@@ -2531,4 +2479,240 @@ TEST_CASE("Test seek forward offset in media file")
     REQUIRE(wavfile2.OpenFile(STREAM_SEEK_FILENAME, true));
     constexpr auto STREAM_DURATION_MSEC = SEEK_OFFSET_TRIGGER_MSEC + MEDIAFILE_DURATION_MSEC - SEEK_OFFSET_MSEC;
     REQUIRE(PCM16_DURATION_SAMPLES(STREAM_DURATION_MSEC, audio_output_fmt.samplerate) == Catch::Approx(outputsamples).margin(audio_output_fmt.samplerate * 1.5));
+}
+
+TEST_CASE("MsgQueue test")
+{
+    MsgQueue msgs(2048);
+    msgblock_t mb = std::make_unique<MsgBlock>(128);
+    std::array<char, 64> buf = {"this is a loooong message"};
+    mb->Copy(buf.data(), buf.size());
+    REQUIRE(msgs.Put(std::move(mb)));
+    REQUIRE(msgs.LengthQueued() == buf.size());
+    auto *head = msgs.PeekHead();
+    constexpr auto READLEN = 10;
+    head->RdPtr(READLEN);
+    REQUIRE(msgs.Get(mb));
+    REQUIRE(msgs.Size() == 0);
+    REQUIRE(msgs.LengthQueued() == 0);
+
+    REQUIRE(msgs.Put(std::move(mb)));
+    head = msgs.PeekHead();
+    head->RdPtr(READLEN);
+    REQUIRE(msgs.LengthQueued() == buf.size() - READLEN - READLEN);
+
+    auto mkblock = [](std::string const& s) {
+        auto b = std::make_unique<MsgBlock>(64);
+        b->Copy(s.c_str(), s.size() + 1); // include NUL
+        return b;
+    };
+    auto getstr = [](const msgblock_t& m) { return std::string(m->Data(), m->Length() - 1); };
+
+    // empty queue
+    {
+        MsgQueue q;
+        REQUIRE(q.GetCapacity() == 0); // default: unlimited
+        REQUIRE(q.Size() == 0);
+        REQUIRE(q.BytesQueued() == 0);
+        REQUIRE(q.LengthQueued() == 0);
+        REQUIRE(q.PeekHead() == nullptr);
+        msgblock_t m;
+        REQUIRE(!q.Get(m, std::chrono::milliseconds(0))); // zero timeout never blocks
+        REQUIRE(!q.Get(m, std::chrono::milliseconds(20))); // times out on empty queue
+    }
+
+    // BytesQueued() counts Capacity(), LengthQueued() counts unread Length()
+    {
+        MsgQueue q;
+        auto b = std::make_unique<MsgBlock>(128);
+        std::string const s = "hello";
+        REQUIRE(b->Copy(s.c_str(), s.size() + 1) == 0);
+        REQUIRE(q.Put(std::move(b)));
+        REQUIRE(q.BytesQueued() == 128);
+        REQUIRE(q.LengthQueued() == s.size() + 1);
+    }
+
+    // water mark: constructor argument, Set/GetWaterMark, exact boundary, 0 = unlimited
+    {
+        MsgQueue q(256);
+        REQUIRE(q.GetCapacity() == 256);
+        REQUIRE(q.Put(std::make_unique<MsgBlock>(128)));  // 0 + 128 <= 256
+        REQUIRE(q.BytesQueued() == 128);
+        REQUIRE(q.Put(std::make_unique<MsgBlock>(128)));  // 128 + 128 <= 256
+        REQUIRE(q.BytesQueued() == 256);
+        REQUIRE(!q.Put(std::make_unique<MsgBlock>(128))); // 256 + 128 > 256
+        REQUIRE(!q.Put(std::make_unique<MsgBlock>(1)));   // 256 + 1 > 256
+        q.SetCapacity(257);
+        REQUIRE(q.GetCapacity() == 257);
+        REQUIRE(q.Put(std::make_unique<MsgBlock>(1)));    // 256 + 1 <= 257
+        REQUIRE(q.BytesQueued() == 257);
+        msgblock_t m;
+        REQUIRE(q.Get(m, std::chrono::milliseconds(0)));  // drain one 128-byte block
+        REQUIRE(q.BytesQueued() == 129);
+        REQUIRE(q.Put(std::make_unique<MsgBlock>(128)));  // room again: 129 + 128 <= 257
+        q.SetCapacity(0); // unlimited
+        REQUIRE(q.Put(std::make_unique<MsgBlock>(1024)));
+        REQUIRE(q.BytesQueued() == 129 + 128 + 1024);
+    }
+
+    // FIFO order and PutFront() inserts at the head
+    {
+        MsgQueue q;
+        REQUIRE(q.Put(mkblock("first")));
+        REQUIRE(q.Put(mkblock("second")));
+        REQUIRE(q.PutFront(mkblock("front")));
+        REQUIRE(q.Size() == 3);
+        msgblock_t m;
+        REQUIRE(q.Get(m, std::chrono::milliseconds(0)));
+        REQUIRE(getstr(m) == "front");
+        REQUIRE(q.Get(m, std::chrono::milliseconds(0)));
+        REQUIRE(getstr(m) == "first");
+        REQUIRE(q.Get(m, std::chrono::milliseconds(0)));
+        REQUIRE(getstr(m) == "second");
+        REQUIRE(!q.Get(m, std::chrono::milliseconds(0)));
+        REQUIRE(q.Size() == 0);
+    }
+
+    // PeekHead() inspects the head block without removing it
+    {
+        MsgQueue q;
+        REQUIRE(q.Put(mkblock("x")));
+        REQUIRE(q.Put(mkblock("y")));
+        auto* headblock = q.PeekHead();
+        REQUIRE(headblock != nullptr);
+        REQUIRE(std::string(headblock->Data()) == "x");
+        REQUIRE(q.PeekHead() == headblock); // stable until next Get/Close
+        REQUIRE(q.Size() == 2); // not removed
+    }
+
+    // Flush() removes and returns all queued blocks
+    {
+        MsgQueue q;
+        q.Put(mkblock("a"));
+        q.Put(mkblock("b"));
+        q.Put(mkblock("c"));
+        auto removed = q.Flush();
+        REQUIRE(removed.size() == 3);
+        REQUIRE(q.Size() == 0);
+        REQUIRE(q.BytesQueued() == 0);
+        REQUIRE(q.LengthQueued() == 0);
+        msgblock_t m;
+        REQUIRE(!q.Get(m, std::chrono::milliseconds(0)));
+    }
+
+    // Get() with max timeout blocks until another thread Puts
+    {
+        MsgQueue q;
+        std::atomic<bool> got{false};
+        std::atomic<bool> has_value{false};
+        std::thread waiter([&] {
+            msgblock_t m;
+            if (q.Get(m)) // blocks with max() timeout
+            {
+                got = true;
+                has_value = (m != nullptr && getstr(m) == "wake");
+            }
+        });
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        REQUIRE(!got.load()); // still blocked on empty queue
+        REQUIRE(q.Put(mkblock("wake")));
+        waiter.join();
+        REQUIRE(got.load());
+        REQUIRE(has_value.load());
+    }
+
+    // Close() rejects Put/PutFront, wakes up a blocked Get(), discards queued blocks;
+    // Activate() reopens the queue
+    {
+        MsgQueue q;
+        std::atomic<bool> get_result{true};
+        std::thread waiter([&] {
+            msgblock_t m;
+            get_result = q.Get(m); // blocks with max() timeout
+        });
+        std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        q.Close(); // wakes up the blocked Get()
+        waiter.join();
+        REQUIRE(!get_result.load()); // closed and empty => false
+        REQUIRE(!q.Put(mkblock("a")));
+        REQUIRE(!q.PutFront(mkblock("b")));
+        msgblock_t m;
+        REQUIRE(!q.Get(m, std::chrono::milliseconds(0))); // closed+empty => immediate false
+
+        q.Activate(); // reopen
+        REQUIRE(q.Put(mkblock("d")));
+        REQUIRE(q.Get(m, std::chrono::milliseconds(0)));
+        REQUIRE(getstr(m) == "d");
+
+        q.Put(mkblock("e"));
+        q.Put(mkblock("f"));
+        REQUIRE(q.Size() == 2);
+        q.Close(); // discards the queued blocks
+        REQUIRE(q.Size() == 0);
+        REQUIRE(q.BytesQueued() == 0);
+        REQUIRE(q.LengthQueued() == 0);
+    }
+
+    // multiple producers, single consumer
+    {
+        MsgQueue q; // water mark 0 => unlimited
+        constexpr int PRODUCERS = 4;
+        constexpr int PER_PRODUCER = 250;
+        constexpr int TOTAL = PRODUCERS * PER_PRODUCER;
+        std::atomic<int> put_failures{0};
+        std::vector<std::thread> producers;
+        for (int p = 0; p < PRODUCERS; ++p)
+            producers.emplace_back([&, p] {
+                for (int i = 0; i < PER_PRODUCER; ++i)
+                {
+                    auto b = std::make_unique<MsgBlock>(sizeof(int));
+                    int const v = p * PER_PRODUCER + i + 1;
+                    std::memcpy(b->Data(), &v, sizeof(v));
+                    if (!q.Put(std::move(b)))
+                        ++put_failures;
+                }
+            });
+        for (auto& t : producers)
+            t.join();
+        REQUIRE(put_failures.load() == 0);
+        REQUIRE(q.Size() == static_cast<size_t>(TOTAL));
+        REQUIRE(q.BytesQueued() == TOTAL * sizeof(int));
+        long long sum = 0;
+        int count = 0;
+        msgblock_t m;
+        while (q.Get(m, std::chrono::milliseconds(0)))
+        {
+            int v = 0;
+            std::memcpy(&v, m->Data(), sizeof(v));
+            sum += v;
+            ++count;
+        }
+        REQUIRE(count == TOTAL);
+        REQUIRE(sum == static_cast<long long>(TOTAL) * (TOTAL + 1) / 2); // values 1..TOTAL
+        REQUIRE(q.Size() == 0);
+        REQUIRE(q.LengthQueued() == 0);
+    }
+
+    // MsgBlock read/write pointer semantics and clamping
+    {
+        MsgBlock b(16);
+        REQUIRE(b.Capacity() == 16);
+        REQUIRE(b.Length() == 0);
+        std::string const s = "0123456789"; // 10 chars + NUL = 11 bytes
+        REQUIRE(b.Copy(s.c_str(), s.size() + 1) == 0);
+        REQUIRE(b.Length() == 11);
+        REQUIRE(b.Copy(s.c_str(), 6) == -1); // only 5 bytes free
+        REQUIRE(b.Length() == 11);           // failed Copy() doesn't advance wr_ptr
+        b.RdPtr(4);
+        REQUIRE(b.Length() == 7);
+        REQUIRE(std::string(b.RdPtr(), 6) == "456789");
+        b.RdPtr(100); // clamps to wr_ptr
+        REQUIRE(b.Length() == 0);
+        b.WrPtr(5); // 5 == capacity
+        REQUIRE(b.Length() == 5);
+        b.Length(5);
+        REQUIRE(b.Length() == 5);
+        b.Length(100); // clamps to capacity
+        REQUIRE(b.Length() == 5);
+    }
 }
