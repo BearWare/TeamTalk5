@@ -33,6 +33,7 @@
 
 #include <ace/SOCK_Acceptor.h>
 
+#include <array>
 #include <filesystem>
 #include <iostream>
 #include <system_error>
@@ -869,7 +870,7 @@ TEST_CASE("TT_AEC")
     int chanid = TT_GetRootChannelID(ttclient);
     int waitms = DEFWAIT;
     TTMessage msg;
-    int cmdid = TT_DoJoinChannelByID(ttclient, chanid, _T(""));
+    int cmdid = TT_DoJoinChannelByID(ttclient, chanid, TTEXT(""));
     REQUIRE(cmdid>0);
     while(TT_GetMessage(ttclient, &msg, &waitms))
     {
@@ -903,7 +904,7 @@ TEST_CASE("TT_AEC")
     effects.bEnableDenoise = TRUE;
     REQUIRE(TT_SetSoundDeviceEffects(ttclient, &effects));
     REQUIRE(InitSound(ttclient, DUPLEX, indev, outdev));
-    cmdid = TT_DoJoinChannelByID(ttclient, chanid, _T(""));
+    cmdid = TT_DoJoinChannelByID(ttclient, chanid, TTEXT(""));
     REQUIRE(cmdid>0);
     while(TT_GetMessage(ttclient, &msg, &waitms))
     {
