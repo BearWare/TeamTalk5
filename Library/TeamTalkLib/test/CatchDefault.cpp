@@ -23,6 +23,7 @@
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
+#include <catch2/generators/catch_generators_range.hpp>
 
 #include "CatchUtil.h"
 #include "TTUnitTest.h"
@@ -61,14 +62,20 @@
 #include "avstream/FFmpegStreamer.h"
 #endif
 
+#if defined(WIN32) && defined(ENABLE_MEDIAFOUNDATION)
+#include "avstream/MFStreamer.h"
+#include "avstream/SoundSystemBase.h"
+#endif
+
 #if defined(ENABLE_PORTAUDIO)
 #include "avstream/PortAudioWrapper.h"
 #endif
 
+#include "avstream/SoundSystemBase.h"
+
 #include <ace/ACE.h>
 #include <ace/Addr.h>
 #include <ace/Connector.h>
-#include <ace/Date_Time.h>
 #include <ace/FILE_Addr.h>
 #include <ace/FILE_Connector.h>
 #include <ace/FILE_IO.h>
@@ -89,6 +96,7 @@
 #include <cstdlib>
 #include <cstring>
 #include <ctime>
+#include <filesystem>
 #include <future>
 #include <iostream>
 #include <map>
@@ -452,7 +460,7 @@ TEST_CASE("MergeAudioBlocks")
     std::vector<short> rawaudio;
     short v = 1000;
     rawaudio.reserve(77000*fmt.channels);
-for (size_t i=0;std::cmp_less(i,77000*fmt.channels);++i)
+    for (size_t i = 0; std::cmp_less(i, 77000 * fmt.channels); ++i)
         rawaudio.push_back(v++);
 
     std::vector<ACE_Message_Block*> mbs;
@@ -492,7 +500,7 @@ TEST_CASE("BuildAudioFrame")
     std::vector<short> rawaudio;
     short v = 1000;
     rawaudio.reserve(77000*fmt.channels);
-for (size_t i=0;std::cmp_less(i,77000*fmt.channels);++i)
+    for (size_t i = 0; std::cmp_less(i, 77000 * fmt.channels); ++i)
         rawaudio.push_back(v++);
 
     std::vector<ACE_Message_Block*> mbs;
@@ -2315,3 +2323,93 @@ TEST_CASE("AudioMuxerQueueOverflow")
     REQUIRE(total_frames.load() >= 2);
     REQUIRE(mixed_frames.message_count() == static_cast<size_t>(total_frames.load()));
 }
+
+#if defined(ENABLE_FFMPEG) || defined(ENABLE_MEDIAFOUNDATION)
+TEST_CASE("MediaStreamerWaveToneSampleRates")
+{
+    // wave-file sample rates, cf. soundsystem::standardSampleRates (avstream/SoundSystemBase.h)
+    auto const samplerate = GENERATE(from_range(soundsystem::standardSampleRates));
+    constexpr auto FFMPEG_INDEX = 0, MF_INDEX = 1;
+#if defined(ENABLE_FFMPEG) && defined(ENABLE_MEDIAFOUNDATION)
+    static const std::array<int, 2> streamer_types = { FFMPEG_INDEX, MF_INDEX };
+#elif defined(ENABLE_FFMPEG)
+    static const std::array<int, 1> streamer_types = { FFMPEG_INDEX };
+#else
+    static const std::array<int, 1> streamer_types = { MF_INDEX };
+#endif
+    auto const streamer_type = GENERATE(from_range(streamer_types));
+    constexpr int CHANNELS = 1;
+    constexpr UINT32 DURATION_MSEC = 1000;
+
+    // generate a wave file with a 500 Hz tone at this sample rate
+    MediaFileInfo mfi = {};
+    mfi.audioFmt.nAudioFmt = AFF_WAVE_FORMAT;
+    mfi.audioFmt.nChannels = CHANNELS;
+    mfi.audioFmt.nSampleRate = samplerate;
+    mfi.uDurationMSec = DURATION_MSEC;
+    tsnprintf(mfi.szFileName, TT_STRLEN, TTEXT("ffmpegtone_%d.wav"), samplerate);
+    REQUIRE(TT_DBG_WriteAudioFileTone(&mfi, 500));
+
+    // the generated wave file must have the requested sample rate
+    MediaFileProp mfp;
+    REQUIRE(GetMediaFileProp(mfi.szFileName, mfp));
+    REQUIRE(mfp.audio.samplerate == samplerate);
+    REQUIRE(mfp.audio.channels == CHANNELS);
+
+    // stream the wave file with MediaStreamOutput using 20, 40 and 100
+    // msec audio samples
+    for (int msec : {20, 40, 100})
+    {
+        int const audio_samples = samplerate * msec / 1000;
+        MediaStreamOutput const out(media::AudioFormat(samplerate, CHANNELS), audio_samples);
+
+        std::unique_ptr<MediaFileStreamer> streamer;
+#if defined(ENABLE_FFMPEG)
+        if (streamer_type == FFMPEG_INDEX)
+            streamer = std::make_unique<FFmpegStreamer>(mfi.szFileName, out);
+#endif
+#if defined(ENABLE_MEDIAFOUNDATION)
+        if (streamer_type == MF_INDEX)
+            streamer = std::make_unique<MFStreamer>(mfi.szFileName, out);
+#endif
+        REQUIRE(streamer);
+        REQUIRE(streamer->Open());
+
+        std::promise<bool> done;
+        auto sig_done = done.get_future();
+        std::atomic<int> audio_frames{0};
+        std::atomic<int64_t> total_samples{0};
+
+        auto status = [&](const MediaFileProp& /*mfp*/, MediaStreamStatus status) {
+            if (status == MEDIASTREAM_FINISHED)
+                done.set_value(true);
+            else if (status == MEDIASTREAM_ERROR)
+                done.set_value(false);
+        };
+        auto audio = [&](media::AudioFrame& frm, ACE_Message_Block* /*mb_audio*/) {
+            REQUIRE(frm.inputfmt == media::AudioFormat(samplerate, CHANNELS));
+            REQUIRE(frm.input_samples == audio_samples);
+            ++audio_frames;
+            total_samples += frm.input_samples;
+            return false;
+        };
+
+        streamer->RegisterStatusCallback(status, true);
+        streamer->RegisterAudioCallback(audio, true);
+        REQUIRE(streamer->StartStream());
+
+        REQUIRE(sig_done.wait_for(std::chrono::seconds(20)) == std::future_status::ready);
+        REQUIRE(sig_done.get());
+        REQUIRE(audio_frames.load() > 0);
+
+        // streamed duration must match the wave file (within one frame)
+        int64_t const expected = static_cast<int64_t>(samplerate) * DURATION_MSEC / 1000;
+        int64_t const diff = total_samples.load() - expected;
+        bool const duration_ok = diff >= -audio_samples && diff <= audio_samples;
+        REQUIRE(duration_ok);
+    }
+
+    std::error_code ec;
+    std::filesystem::remove(mfi.szFileName, ec);
+}
+#endif
