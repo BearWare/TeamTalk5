@@ -39,6 +39,9 @@ constexpr auto DEFWAIT = 5000;
 constexpr auto SOUNDDEVICEID_DEFAULT = -1;
 constexpr auto SOUNDDEVICEID_IGNORE = -2;
 
+/* Known bugs */
+constexpr bool TEAMTALK_KNOWN_BUGS = false;
+
 extern std::string g_server_ipaddr;
 extern const bool GITHUBSKIP;
 
