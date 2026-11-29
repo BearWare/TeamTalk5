@@ -67,6 +67,8 @@ MediaPlayback::~MediaPlayback()
         // block to ensure all audio has been played
         MYTRACE_COND(DEBUG_MEDIAPLAYBACK, TTEXT("~MediaPlayback - %p. Waiting. ID: %d\n"), this, m_userdata);
         m_drained.get(wait);
+        if (!m_sndsys->IsStreamStopped(this))
+            m_sndsys->StopStream(this);
     }
 
     m_streamer.reset();
