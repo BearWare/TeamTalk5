@@ -4010,6 +4010,9 @@ void ClientNode::Disconnect()
     MYTRACE(TTEXT("Disconnecting #%d.\n"), GetUserID());
 
     ResetTimers();
+    if (!m_mediaplayback_streams.empty())
+        StartTimer(TIMER_REMOVE_LOCALPLAYBACK, 0, ACE_Time_Value::zero,
+                   ToTimeValue(PB_FRAMEDURATION_MSEC));
     
     ACE_HANDLE h = ACE_INVALID_HANDLE;
 #if defined(ENABLE_ENCRYPTION)
