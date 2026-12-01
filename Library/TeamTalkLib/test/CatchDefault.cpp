@@ -21,6 +21,7 @@
  *
  */
 
+#include <catch2/catch_approx.hpp>
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/generators/catch_generators.hpp>
 #include <catch2/generators/catch_generators_range.hpp>
@@ -2436,4 +2437,69 @@ TEST_CASE("ACE_Message_Queue test")
     REQUIRE(mb->length() == sizeof(buf) - READLEN);
     REQUIRE(msgs.enqueue(mb));
     REQUIRE(msgs.message_length() == sizeof(buf)); // doesn't make any sense
+}
+
+TEST_CASE("Test seek forward offset in media file")
+{
+    const auto audio_output_fmt = media::AudioFormat(16000, 2);
+    MediaStreamOutput output_fmt(audio_output_fmt, audio_output_fmt.samplerate * 0.04);
+    auto streamer = MakeMediaFileStreamer(TTEXT("testdata/Audio/test.wma"), output_fmt);
+    REQUIRE(streamer);
+
+    constexpr uint32_t SEEK_OFFSET_TRIGGER_MSEC = 1000, SEEK_OFFSET_MSEC = 8000;
+    constexpr uint32_t MEDIAFILE_DURATION_MSEC = 10000;
+    std::queue<MediaFileProp> updates;
+    std::promise<bool> done, seek;
+    auto sig_done = done.get_future();
+    auto sig_seek = seek.get_future();
+    std::mutex mtx;
+    streamer->RegisterStatusCallback([&](const MediaFileProp& mfp,
+                                         MediaStreamStatus status) {
+        std::scoped_lock lk(mtx);
+        updates.push(mfp);
+        REQUIRE(mfp.duration_ms > SEEK_OFFSET_TRIGGER_MSEC);
+        REQUIRE(MEDIAFILE_DURATION_MSEC == Catch::Approx(mfp.duration_ms).margin(100));
+        static bool seeked = false;
+        switch (status)
+        {
+        case MEDIASTREAM_PLAYING :
+            if (mfp.elapsed_ms > SEEK_OFFSET_TRIGGER_MSEC && !seeked)
+            {
+                seek.set_value(true);
+                seeked = true;
+            }
+            break;
+        case MEDIASTREAM_FINISHED :
+            done.set_value(true);
+        default:
+            break;
+        }
+    }, true);
+
+    WavePCMFile wavfile;
+    std::size_t outputsamples = 0;
+    constexpr auto STREAM_SEEK_FILENAME = TTEXT("stream_seek.wav");
+    REQUIRE(wavfile.NewFile(STREAM_SEEK_FILENAME, audio_output_fmt));
+    streamer->RegisterAudioCallback([&](media::AudioFrame& audio_frame,
+                                        ACE_Message_Block* /*mb_audio*/) {
+        REQUIRE(audio_frame.inputfmt == audio_output_fmt);
+        wavfile.AppendSamples(audio_frame.InputSamples().data(), audio_frame.input_samples);
+        outputsamples += audio_frame.input_samples;
+        return false;
+    }, true);
+
+    REQUIRE(streamer->Open());
+    REQUIRE(streamer->StartStream());
+
+    REQUIRE(sig_seek.get());
+    REQUIRE(streamer->SetOffset(SEEK_OFFSET_MSEC) >= SEEK_OFFSET_TRIGGER_MSEC);
+
+    REQUIRE(sig_done.get());
+
+    wavfile.Close();
+
+    WavePCMFile wavfile2;
+    REQUIRE(wavfile2.OpenFile(STREAM_SEEK_FILENAME, true));
+    constexpr auto STREAM_DURATION_MSEC = SEEK_OFFSET_TRIGGER_MSEC + MEDIAFILE_DURATION_MSEC - SEEK_OFFSET_MSEC;
+    REQUIRE(PCM16_DURATION_SAMPLES(STREAM_DURATION_MSEC, audio_output_fmt.samplerate) == Catch::Approx(outputsamples).margin(audio_output_fmt.samplerate * 1.5));
 }

@@ -36,7 +36,7 @@
 #include <mutex>
 #include <thread>
 
-constexpr auto DEBUG_MEDIASTREAMER = 0;
+constexpr auto DEBUG_MEDIASTREAMER = false;
 
 struct MediaStream
 {
