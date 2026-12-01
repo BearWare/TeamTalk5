@@ -70,7 +70,7 @@ using audiomuxer_tick_t = std::function< void (teamtalk::StreamTypes sts, uint32
 class AudioMuxer : private TimerListener, NonCopyable
 {
 public:
-    AudioMuxer(teamtalk::StreamTypes sts);
+    explicit AudioMuxer(teamtalk::StreamTypes sts, bool apply_gain = true);
     ~AudioMuxer() override;
 
     bool RegisterMuxCallback(const media::AudioInputFormat& fmt,
@@ -134,6 +134,7 @@ private:
     uint32_t m_last_flush_time = 0;
     media::AudioInputFormat m_inputformat;
     teamtalk::StreamTypes m_streamtypes = teamtalk::STREAMTYPE_NONE;
+    bool m_apply_gain = true;
 
     wavepcmfile_t m_wavefile;
 #if defined(ENABLE_MEDIAFOUNDATION)

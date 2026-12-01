@@ -54,8 +54,9 @@ static teamtalk::StreamType GetStreamType(uint32_t key)
     return teamtalk::StreamType(key & 0xffff);
 }
 
-AudioMuxer::AudioMuxer(teamtalk::StreamTypes sts)
+AudioMuxer::AudioMuxer(teamtalk::StreamTypes sts, bool apply_gain /*= true*/)
     : m_streamtypes(sts)
+    , m_apply_gain(apply_gain)
 {
 }
 
@@ -333,7 +334,10 @@ bool AudioMuxer::QueueUserAudio(int userid, teamtalk::StreamType st,
 
     MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Queueing #%d streamtype: 0x%x sample index %u\n"),
                  GetUserID(key), GetStreamType(key), frm.sample_no);
-    if (!m_preprocess_queue.AddAudio(userid, st, frm))
+    media::AudioFrame raw_frm = frm;
+    if (!m_apply_gain)
+        raw_frm.gain = {1, 1};
+    if (!m_preprocess_queue.AddAudio(userid, st, raw_frm))
     {
         MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("AudioMuxer failed to queue resample audio from #%d streamtype 0x%x. Resetting.\n"),
             userid, st);
@@ -783,7 +787,8 @@ teamtalk::StreamTypes AudioMuxer::MuxUserAudio()
     else
     {
         media::AudioFrame frm(audio_blocks[0]);
-        frm.ApplyGain();
+        if (m_apply_gain)
+            frm.ApplyGain();
         TTASSERT(frm.input_samples);
         TTASSERT(frm.input_samples == m_inputformat.samples);
         TTASSERT(frm.inputfmt == m_inputformat.fmt);
@@ -796,7 +801,8 @@ teamtalk::StreamTypes AudioMuxer::MuxUserAudio()
             for(size_t a=1;a<audio_blocks.size();a++)
             {
                 media::AudioFrame mfrm(audio_blocks[a]);
-                mfrm.ApplyGain();
+                if (m_apply_gain)
+                    mfrm.ApplyGain();
                 TTASSERT(mfrm.input_buffer);
                 TTASSERT(mfrm.input_samples == m_inputformat.samples);
                 for(size_t i=0;i<m_muxed_buffer.size();i++)
@@ -879,7 +885,7 @@ bool ChannelAudioMuxer::SaveFile(int channelid, const teamtalk::AudioCodec& code
     if (m_muxers.contains(channelid))
         return false;
 
-    audiomuxer_t const muxer = std::make_shared<AudioMuxer>(sts);
+    audiomuxer_t const muxer = std::make_shared<AudioMuxer>(sts, false);
     bool const ret = muxer->SaveFile(codec, filename, aff);
     if (!ret)
         return false;
