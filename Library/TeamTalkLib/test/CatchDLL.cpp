@@ -34,6 +34,7 @@
 #include <ace/SOCK_Acceptor.h>
 
 #include <array>
+#include <cmath>
 #include <filesystem>
 #include <iostream>
 #include <system_error>
@@ -233,6 +234,100 @@ TEST_CASE( "AudioMuxerToFile" )
     REQUIRE(TT_EnableVoiceTransmission(txclient, false));
 
     REQUIRE(TT_StopRecordingMuxedAudioFile(rxclient));
+}
+
+TEST_CASE("AudioMuxerAndUserStorageIgnoreOutputMute")
+{
+    auto txclient = InitTeamTalk();
+    auto rxclient = InitTeamTalk();
+
+    REQUIRE(InitSound(txclient));
+    REQUIRE(Connect(txclient));
+    REQUIRE(Login(txclient, TTEXT("TxClient")));
+    REQUIRE(JoinRoot(txclient));
+    int const txuserid = TT_GetMyUserID(txclient);
+
+    REQUIRE(InitSound(rxclient));
+    REQUIRE(Connect(rxclient));
+    REQUIRE(Login(rxclient, TTEXT("RxClient")));
+    REQUIRE(JoinRoot(rxclient));
+
+    REQUIRE(TT_SetSoundOutputMute(rxclient, TRUE));
+
+    std::error_code ec;
+    std::filesystem::path const curdir = std::filesystem::current_path(ec);
+    std::filesystem::path const muxfile = curdir / TTEXT("MyMutedMuxFile.wav");
+    std::filesystem::path const storagedir = curdir / TTEXT("muted_user_storage");
+    std::filesystem::remove(muxfile, ec);
+    std::filesystem::remove_all(storagedir, ec);
+    std::filesystem::create_directories(storagedir, ec);
+    REQUIRE(!ec);
+    REQUIRE(std::filesystem::is_directory(storagedir, ec));
+
+    Channel chan;
+    REQUIRE(TT_GetChannel(rxclient, TT_GetMyChannelID(rxclient), &chan));
+    REQUIRE(TT_StartRecordingMuxedAudioFile(rxclient, &chan.audiocodec, muxfile.c_str(), AFF_WAVE_FORMAT));
+    REQUIRE(TT_SetUserMediaStorageDir(rxclient, txuserid, storagedir.c_str(), TTEXT(""), AFF_WAVE_FORMAT));
+
+    REQUIRE(TT_DBG_SetSoundInputTone(txclient, STREAMTYPE_VOICE, 500));
+    REQUIRE(TT_EnableVoiceTransmission(txclient, TRUE));
+
+    TTMessage msg = {};
+    REQUIRE(WaitForEvent(
+        rxclient,
+        CLIENTEVENT_USER_STATECHANGE,
+        [&](TTMessage ev) {
+            return ev.user.nUserID == txuserid && (ev.user.uUserState & USERSTATE_VOICE) == USERSTATE_VOICE;
+        },
+        &msg));
+    WaitForEvent(rxclient, CLIENTEVENT_NONE, 2000);
+    REQUIRE(TT_EnableVoiceTransmission(txclient, FALSE));
+
+    TTMessage finishedmsg = {};
+    REQUIRE(WaitForEvent(
+        rxclient,
+        CLIENTEVENT_USER_RECORD_MEDIAFILE,
+        [&](TTMessage ev) {
+            return ev.nSource == txuserid && ev.mediafileinfo.nStatus == MFS_FINISHED;
+        },
+        &finishedmsg,
+        15000));
+
+    REQUIRE(TT_StopRecordingMuxedAudioFile(rxclient));
+
+    auto assertNotSilentWav = [](const tstring& wavpath)
+    {
+        WavePCMFile wav;
+        REQUIRE(wav.OpenFile(wavpath, true));
+        REQUIRE(wav.GetChannels() > 0);
+        std::array<short, 1024> buf{};
+        long long total_samples = 0;
+        long long non_zero_samples = 0;
+        int max_abs = 0;
+        int nread = 0;
+        while ((nread = wav.ReadSamples(buf.data(), static_cast<int>(buf.size()) / wav.GetChannels())) > 0)
+        {
+            int const count = nread * wav.GetChannels();
+            total_samples += count;
+            for (int i = 0; i < count; ++i)
+            {
+                int const v = std::abs(static_cast<int>(buf[i]));
+                if (v > 0)
+                    ++non_zero_samples;
+                if (v > max_abs)
+                    max_abs = v;
+            }
+        }
+        REQUIRE(total_samples > 0);
+        REQUIRE(non_zero_samples > 0);
+        REQUIRE(max_abs > 100);
+    };
+
+    assertNotSilentWav(muxfile.native());
+    assertNotSilentWav(tstring(finishedmsg.mediafileinfo.szFileName));
+
+    std::filesystem::remove(muxfile, ec);
+    std::filesystem::remove_all(storagedir, ec);
 }
 
 static int GetAudioBlockSamplesSum(TTInstance* ttinst, int userid, StreamTypes sts)

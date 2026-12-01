@@ -438,6 +438,35 @@ TEST_CASE( "AudioMuxerRawSameStreamTypeSameAudioFormat" )
     }
 }
 
+TEST_CASE("AudioMuxerIgnoreGainWhenDisabled")
+{
+    media::AudioInputFormat const inputfmt(media::AudioFormat(12000, 1), static_cast<int>(12000 * .01));
+    const int FRAMEBYTES = inputfmt.GetBytes();
+
+    msg_queue_t mixed_frames;
+    AudioMuxer muxer(teamtalk::STREAMTYPE_VOICE, false);
+    muxer.SetMuxInterval(inputfmt.GetDurationMSec() * 2);
+    auto mixedfunc = [&](teamtalk::StreamTypes /*sts*/, const media::AudioFrame& frm)
+    {
+        auto* mb = AudioFrameToMsgBlock(frm);
+        REQUIRE(mixed_frames.enqueue(mb) >= 0);
+    };
+    REQUIRE(muxer.RegisterMuxCallback(inputfmt, mixedfunc));
+
+    std::vector<short> buf(inputfmt.GetTotalSamples(), 1234);
+    media::AudioFrame frm(inputfmt.fmt, buf.data(), inputfmt.samples, 1000);
+    frm.streamid = 10;
+    frm.gain = {0, 1}; // simulates muted master playback volume
+
+    REQUIRE(muxer.QueueUserAudio(frm.streamid, teamtalk::STREAMTYPE_VOICE, frm));
+    ACE_Message_Block* mb = nullptr;
+    REQUIRE(mixed_frames.dequeue(mb) >= 0);
+    MBGuard const g(mb);
+    media::AudioFrame const frm_mixed(mb);
+    REQUIRE(std::memcmp(frm_mixed.input_buffer, buf.data(), FRAMEBYTES) == 0);
+    REQUIRE(muxer.QueueUserAudio(frm.streamid, teamtalk::STREAMTYPE_VOICE, media::AudioFrame()));
+}
+
 TEST_CASE("MergeAudioBlocks")
 {
     media::AudioFormat const fmt(48000, 2);
