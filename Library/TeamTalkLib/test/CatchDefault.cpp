@@ -2413,3 +2413,27 @@ TEST_CASE("MediaStreamerWaveToneSampleRates")
     std::filesystem::remove(mfi.szFileName, ec);
 }
 #endif
+
+TEST_CASE("ACE_Message_Queue test")
+{
+    msg_queue_t msgs;
+    msgs.high_water_mark(2048);
+
+    ACE_Message_Block* mb = new ACE_Message_Block(1024);
+    std::array<char, 64> buf = {"this is a looooong message"};
+    mb->copy(buf.data(), sizeof(buf));
+    REQUIRE(msgs.enqueue(mb));
+    REQUIRE(msgs.message_length() == sizeof(buf));
+    REQUIRE(msgs.peek_dequeue_head(mb) == 1);
+
+    constexpr auto READLEN = 10;
+    mb->rd_ptr(READLEN);
+    REQUIRE(mb->length() == sizeof(buf) - READLEN);
+    REQUIRE(msgs.message_length() == sizeof(buf)); // hmm
+    REQUIRE(msgs.dequeue(mb) == 0);
+    REQUIRE(msgs.message_length() == READLEN); // weird
+
+    REQUIRE(mb->length() == sizeof(buf) - READLEN);
+    REQUIRE(msgs.enqueue(mb));
+    REQUIRE(msgs.message_length() == sizeof(buf)); // doesn't make any sense
+}
