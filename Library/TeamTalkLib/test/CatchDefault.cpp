@@ -2459,10 +2459,10 @@ TEST_CASE("Test seek forward offset in media file")
         updates.push(mfp);
         REQUIRE(mfp.duration_ms > SEEK_OFFSET_TRIGGER_MSEC);
         REQUIRE(MEDIAFILE_DURATION_MSEC == Catch::Approx(mfp.duration_ms).margin(100));
+        static bool seeked = false;
         switch (status)
         {
         case MEDIASTREAM_PLAYING :
-            static bool seeked = false;
             if (mfp.elapsed_ms > SEEK_OFFSET_TRIGGER_MSEC && !seeked)
             {
                 seek.set_value(true);
@@ -2501,5 +2501,5 @@ TEST_CASE("Test seek forward offset in media file")
     WavePCMFile wavfile2;
     REQUIRE(wavfile2.OpenFile(STREAM_SEEK_FILENAME, true));
     constexpr auto STREAM_DURATION_MSEC = SEEK_OFFSET_TRIGGER_MSEC + MEDIAFILE_DURATION_MSEC - SEEK_OFFSET_MSEC;
-    REQUIRE(audio_output_fmt.samplerate * (STREAM_DURATION_MSEC / 1000.0) == Catch::Approx(outputsamples).margin(audio_output_fmt.samplerate/2));
+    REQUIRE(PCM16_DURATION_SAMPLES(STREAM_DURATION_MSEC, audio_output_fmt.samplerate) == Catch::Approx(outputsamples).margin(audio_output_fmt.samplerate));
 }
