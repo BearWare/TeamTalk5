@@ -329,7 +329,7 @@ int RunServer(
 #if defined(BUILD_NT_SERVICE)
     ACE_LOG_MSG->open(TEAMTALK_NAME_UNICODE.c_str(), ACE_Log_Msg::SYSLOG | ACE_Log_Msg::OSTREAM);
 #else
-    ACE_LOG_MSG->open(TEAMTALK_NAME_UNICODE.c_str(), ACE_Log_Msg::SYSLOG | ACE_Log_Msg::OSTREAM);
+    ACE_LOG_MSG->open(TEAMTALK_NAME_UNICODE.c_str());
 #endif
 
     std::error_code ec;
