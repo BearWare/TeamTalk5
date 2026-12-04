@@ -77,6 +77,18 @@ ClientEventListener.OnUserDesktopWindowListener {
         inflater = LayoutInflater.from(context);
     }
 
+    protected static void convertBgraToRgba(byte[] buffer) {
+        if (buffer == null) {
+            return;
+        }
+        for (int i = 0; i + 3 < buffer.length; i += 4) {
+            byte b = buffer[i];
+            buffer[i] = buffer[i + 2];
+            buffer[i + 2] = b;
+            buffer[i + 3] = (byte) 0xFF;
+        }
+    }
+
     public void setTeamTalkService(TeamTalkService service) {
         display_users.clear();
         media_sessions.clear();
@@ -347,62 +359,47 @@ ClientEventListener.OnUserDesktopWindowListener {
     		if(wnd == null || wnd.bmpFormat != BitmapFormat.BMP_RGB32)
     			return null;
 
-    		if(prev_bmp != null) {
-    			// create new bitmap if size 
-    			if(prev_bmp.getWidth() != wnd.nWidth || prev_bmp.getHeight() != wnd.nHeight)
-    				prev_bmp = Bitmap.createBitmap(wnd.nWidth, wnd.nHeight, Bitmap.Config.ARGB_8888);
-    		}
-    		else {
-    			prev_bmp = Bitmap.createBitmap(wnd.nWidth, wnd.nHeight, Bitmap.Config.ARGB_8888);
-    		}
+    		Bitmap bmp = Bitmap.createBitmap(wnd.nWidth, wnd.nHeight, Bitmap.Config.ARGB_8888);
+    		convertBgraToRgba(wnd.frameBuffer);
+    		bmp.copyPixelsFromBuffer(ByteBuffer.wrap(wnd.frameBuffer));
 
-    		prev_bmp.copyPixelsFromBuffer(ByteBuffer.wrap(wnd.frameBuffer));
-
-    		return prev_bmp;
+    		return bmp;
     	}
     	case MEDIAFILE_SESSION : {
     		userid &= USERID_MASK;
     		
-            VideoFrame wnd = ttservice.getTTInstance().acquireUserMediaVideoFrame(userid);
-            
+            VideoFrame wnd = null;
+            VideoFrame next;
+            while ((next = ttservice.getTTInstance().acquireUserMediaVideoFrame(userid)) != null) {
+                wnd = next;
+            }
             if(wnd == null) {
                 return null;
             }
             
-            if(prev_bmp != null) {
-                // create new bitmap if size 
-                if(prev_bmp.getWidth() != wnd.nWidth || prev_bmp.getHeight() != wnd.nHeight)
-                    prev_bmp = Bitmap.createBitmap(wnd.nWidth, wnd.nHeight, Bitmap.Config.ARGB_8888);
-            }
-            else {
-                prev_bmp = Bitmap.createBitmap(wnd.nWidth, wnd.nHeight, Bitmap.Config.ARGB_8888);
-            }
+            Bitmap bmp = Bitmap.createBitmap(wnd.nWidth, wnd.nHeight, Bitmap.Config.ARGB_8888);
+            convertBgraToRgba(wnd.frameBuffer);
+            bmp.copyPixelsFromBuffer(ByteBuffer.wrap(wnd.frameBuffer));
             
-            prev_bmp.copyPixelsFromBuffer(ByteBuffer.wrap(wnd.frameBuffer));
-            
-            return prev_bmp;
+            return bmp;
     	}
     	case WEBCAM_SESSION : {
     		userid &= USERID_MASK;
     		
-            VideoFrame wnd = ttservice.getTTInstance().acquireUserVideoCaptureFrame(userid);
-            
+            VideoFrame wnd = null;
+            VideoFrame next;
+            while ((next = ttservice.getTTInstance().acquireUserVideoCaptureFrame(userid)) != null) {
+                wnd = next;
+            }
             if(wnd == null) {
                 return null;
             }
             
-            if(prev_bmp != null) {
-                // create new bitmap if size 
-                if(prev_bmp.getWidth() != wnd.nWidth || prev_bmp.getHeight() != wnd.nHeight)
-                    prev_bmp = Bitmap.createBitmap(wnd.nWidth, wnd.nHeight, Bitmap.Config.ARGB_8888);
-            }
-            else {
-                prev_bmp = Bitmap.createBitmap(wnd.nWidth, wnd.nHeight, Bitmap.Config.ARGB_8888);
-            }
+            Bitmap bmp = Bitmap.createBitmap(wnd.nWidth, wnd.nHeight, Bitmap.Config.ARGB_8888);
+            convertBgraToRgba(wnd.frameBuffer);
+            bmp.copyPixelsFromBuffer(ByteBuffer.wrap(wnd.frameBuffer));
             
-            prev_bmp.copyPixelsFromBuffer(ByteBuffer.wrap(wnd.frameBuffer));
-            
-            return prev_bmp;
+            return bmp;
     	}
     	default : {
     		Log.e(TAG, "Unknown media session");
