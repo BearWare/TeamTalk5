@@ -2998,7 +2998,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2179"/>
         <source>&amp;New Client Instance</source>
-        <translation>П&amp;рофілі</translation>
+        <translation>Нова &amp;копія програми…</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2182"/>
@@ -4110,6 +4110,11 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="1789"/>
         <source>New sound device available: %1. Refresh sound devices to discover new device.</source>
         <translation>Доступний новий звуковий пристрій: %1. Оновіть список пристроїв, щоб виявити його.</translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="1816"/>
+        <source>Sound device unplugged: %1.</source>
+        <translation>Від звукового пристрою від&apos;єднано штекер: %1.</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1794"/>
@@ -6540,7 +6545,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../profiles.ui" line="77"/>
         <source>Use &amp;Current Profile</source>
-        <translation>&amp;Використати поточний профіль</translation>
+        <translation>&amp;Запустити з поточним профілем</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="126"/>
@@ -6579,7 +6584,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../profilesdlg.cpp" line="185"/>
         <source>Edit Profile</source>
-        <translation>Редагувати профіль</translation>
+        <translation>Перейменувати профіль</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="213"/>
@@ -6604,12 +6609,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../profilesdlg.cpp" line="255"/>
         <source>&amp;Open Profile</source>
-        <translation>Відкрити &amp;профіль</translation>
+        <translation>&amp;Запустити з цим профілем</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="256"/>
         <source>&amp;Edit Profile</source>
-        <translation>&amp;Редагувати профіль</translation>
+        <translation>&amp;Перейменувати профіль</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="257"/>
