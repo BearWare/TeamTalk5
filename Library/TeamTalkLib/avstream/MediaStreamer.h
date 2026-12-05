@@ -34,6 +34,7 @@
 #include <memory>
 #include <mutex>
 #include <thread>
+#include <utility>
 
 constexpr auto DEBUG_MEDIASTREAMER = false;
 
@@ -54,7 +55,7 @@ struct MediaFileProp : public MediaStream
     tstring filename;
 
     MediaFileProp() = default;
-    MediaFileProp(const tstring& fname) : filename(fname) { }
+    explicit MediaFileProp(tstring  fname) : filename(std::move(fname)) { }
 };
 
 struct MediaStreamOutput : public MediaStream
@@ -66,7 +67,7 @@ struct MediaStreamOutput : public MediaStream
     MediaStreamOutput() = default;
 
     MediaStreamOutput(const media::AudioFormat& afmt, int audio_samples) : audio_samples(audio_samples) { audio = afmt; }
-    MediaStreamOutput(const media::VideoFormat& vfmt) { video = vfmt; }
+    explicit MediaStreamOutput(const media::VideoFormat& vfmt) { video = vfmt; }
     MediaStreamOutput(const media::AudioFormat& afmt, int audio_samples, const media::VideoFormat& vfmt)
     : audio_samples(audio_samples) { audio = afmt; video = vfmt; }
     MediaStreamOutput(const media::AudioFormat& afmt, int audio_samples, media::FourCC fourcc)
@@ -115,7 +116,7 @@ static const uint32_t MEDIASTREAMER_OFFSET_IGNORE = 0xFFFFFFFF;
 class MediaStreamer
 {
 public:
-    MediaStreamer(const MediaStreamOutput& out_prop);
+    explicit MediaStreamer(const MediaStreamOutput& out_prop);
     virtual ~MediaStreamer();
 
     void RegisterVideoCallback(mediastream_videocallback_t cb, bool enable);

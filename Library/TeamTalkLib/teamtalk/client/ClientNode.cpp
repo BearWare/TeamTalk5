@@ -47,6 +47,7 @@
 #include <filesystem>
 #include <memory>
 #include <system_error>
+#include <utility>
 
 using namespace teamtalk;
 
@@ -74,14 +75,14 @@ constexpr auto SIMULATE_TX_PACKETLOSS = 0;
 #error Packetloss in release mode
 #endif
 
-ClientNode::ClientNode(const tstring& version, ClientListener* listener)
+ClientNode::ClientNode(tstring version, ClientListener* listener)
                        : m_flags(CLIENT_CLOSED)
                        , m_connector(GetEventLoop(), ACE_NONBLOCK)
 #if defined(ENABLE_ENCRYPTION)
                        , m_crypt_connector(GetEventLoop(), ACE_NONBLOCK)
 #endif
                        , m_packethandler(GetEventLoop())
-                       , m_version(version)
+                       , m_version(std::move(version))
                        , m_listener(listener)
 {
     MYTRACE(TTEXT("ClientNode %p\n"), this);
@@ -327,23 +328,17 @@ void ClientNode::UpdateKeepAlive(const ClientKeepAlive& keepalive)
 
     bool restarttcp = false;
     bool restartudp = false;
-    if (m_keepalive.tcp_keepalive_interval != keepalive.tcp_keepalive_interval)
+    if ((m_keepalive.tcp_keepalive_interval != keepalive.tcp_keepalive_interval) && (TimerExists(TIMER_TCPKEEPALIVE_ID)))
     {
-        if (TimerExists(TIMER_TCPKEEPALIVE_ID))
-        {
-            restarttcp = true;
-            StopTimer(TIMER_TCPKEEPALIVE_ID);
-        }
+        restarttcp = true;
+        StopTimer(TIMER_TCPKEEPALIVE_ID);
     }
 
-    if (m_keepalive.udp_keepalive_interval != keepalive.udp_keepalive_interval ||
-        m_keepalive.udp_keepalive_rtx != keepalive.udp_keepalive_rtx)
+    if ((m_keepalive.udp_keepalive_interval != keepalive.udp_keepalive_interval ||
+        m_keepalive.udp_keepalive_rtx != keepalive.udp_keepalive_rtx) && (TimerExists(TIMER_UDPKEEPALIVE_ID)))
     {
-        if (TimerExists(TIMER_UDPKEEPALIVE_ID))
-        {
-            restartudp = true;
-            StopTimer(TIMER_UDPKEEPALIVE_ID);
-        }
+        restartudp = true;
+        StopTimer(TIMER_UDPKEEPALIVE_ID);
     }
 
     //reset keep alive counters (otherwise we might disconnect by mistake)
@@ -961,12 +956,9 @@ void ClientNode::OpenAudioCapture(const AudioCodec& codec)
                                                 input_samples);
     }
 
-    if (!opened)
-    {
-        if (m_listener != nullptr)
-            m_listener->OnInternalError(TT_INTERR_SNDINPUT_FAILURE,
-                                        GetErrorDescription(TT_INTERR_SNDINPUT_FAILURE));
-    }
+    if (!opened)    
+        m_listener->OnInternalError(TT_INTERR_SNDINPUT_FAILURE,
+                                    GetErrorDescription(TT_INTERR_SNDINPUT_FAILURE));
 }
 
 void ClientNode::CloseAudioCapture()

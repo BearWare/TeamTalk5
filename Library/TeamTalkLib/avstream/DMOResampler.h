@@ -81,14 +81,13 @@ private:
     }
 
 public:
-    CMediaBuffer(DWORD cbMaxLength)
+    explicit CMediaBuffer(DWORD cbMaxLength)
         : m_cRef(0)
         , m_cbMaxLength(cbMaxLength)
         , m_cbLength(0)
-        , m_pbData(nullptr)
+        , m_pbData(new BYTE[cbMaxLength])
         , m_free_buf(true)
     {
-        m_pbData = new BYTE[cbMaxLength];
         if(m_pbData == nullptr) throw std::bad_alloc();
     }
 

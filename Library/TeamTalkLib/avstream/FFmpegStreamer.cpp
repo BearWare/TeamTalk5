@@ -59,7 +59,7 @@ using namespace media;
 void InitAVConv()
 {
     static std::once_flag flag;
-    std::call_once(flag, []() {
+    std::call_once(flag, [] {
         av_log_set_level(DEBUG_FFMPEG ? AV_LOG_MAX_OFFSET : AV_LOG_QUIET);
         avdevice_register_all();
     });
@@ -79,7 +79,7 @@ bool OpenInput(const tstring& filename,
 
     auto utf8name = UnicodeToUtf8(filename);
 
-    if (utf8name.substr(0, 8) == "file:///")
+    if (utf8name.starts_with("file:///"))
     {
         utf8name = utf8name.substr(8);
         std::string decoded;
@@ -186,10 +186,7 @@ cleanup:
 
         return false;
     }
-    else
-    {
-        return true;
-    }
+    return true;    
 }
 
 

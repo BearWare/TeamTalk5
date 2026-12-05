@@ -72,7 +72,7 @@ namespace teamtalk {
         TIMERSRV_DESKTOPPACKET_RTX_TIMEOUT_ID      = 3,
         TIMERSRV_START_DESKTOPTX_ID                = 4,
         TIMERSRV_CLOSE_DESKTOPSESSION_ID           = 5,
-        TIMERSRV_COMMAND_RESUME_ID                 = 6
+        TIMERSRV_COMMAND_RESUME_ID                 = 6,
     };
 
     class ServerNodeListener;

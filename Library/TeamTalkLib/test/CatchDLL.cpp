@@ -33,12 +33,14 @@
 
 #include <ace/SOCK_Acceptor.h>
 
+#include <algorithm>
 #include <array>
 #include <cmath>
 #include <filesystem>
 #include <iostream>
 #include <system_error>
 #include <thread>
+#include <utility>
 
 // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers)
 
@@ -314,8 +316,7 @@ TEST_CASE("AudioMuxerAndUserStorageIgnoreOutputMute")
                 int const v = std::abs(static_cast<int>(buf[i]));
                 if (v > 0)
                     ++non_zero_samples;
-                if (v > max_abs)
-                    max_abs = v;
+                max_abs = std::max(v, max_abs);
             }
         }
         REQUIRE(total_samples > 0);
@@ -952,7 +953,7 @@ TEST_CASE("TT_AEC")
     REQUIRE(Login(ttclient, TTEXT("TxClient")));
 
     // Only WASAPI supported by CWMAudioAEC
-    INT32 indev, outdev;
+    INT32 indev = 0, outdev = 0;
     REQUIRE(TT_GetDefaultSoundDevicesEx(SOUNDSYSTEM_WASAPI, &indev, &outdev));
 
     // Set sound effects prior to joining a channel results in CWMAudioAEC being enabled
@@ -967,7 +968,7 @@ TEST_CASE("TT_AEC")
     TTMessage msg;
     int cmdid = TT_DoJoinChannelByID(ttclient, chanid, TTEXT(""));
     REQUIRE(cmdid>0);
-    while(TT_GetMessage(ttclient, &msg, &waitms))
+    while(TT_GetMessage(ttclient, &msg, &waitms) != 0)
     {
         REQUIRE(msg.nClientEvent != CLIENTEVENT_INTERNAL_ERROR);
         if (msg.nClientEvent == CLIENTEVENT_CMD_PROCESSING && msg.bActive == FALSE)
@@ -976,8 +977,8 @@ TEST_CASE("TT_AEC")
 
     REQUIRE(TT_EnableAudioBlockEvent(ttclient, TT_LOCAL_USERID, STREAMTYPE_VOICE, TRUE));
     int abCount = 20;
-    AudioBlock* ab;
-    while (abCount--)
+    AudioBlock* ab = nullptr;
+    while ((abCount--) != 0)
     {
         REQUIRE(WaitForEvent(ttclient, CLIENTEVENT_USER_AUDIOBLOCK, msg));
         ab = TT_AcquireUserAudioBlock(ttclient, STREAMTYPE_VOICE, TT_LOCAL_USERID);
@@ -991,7 +992,7 @@ TEST_CASE("TT_AEC")
     effects.bEnableEchoCancellation = FALSE;
     REQUIRE(TT_SetSoundDeviceEffects(ttclient, &effects));
     REQUIRE(TT_EnableAudioBlockEvent(ttclient, TT_LOCAL_USERID, STREAMTYPE_VOICE, FALSE));
-    while (ab = TT_AcquireUserAudioBlock(ttclient, STREAMTYPE_VOICE, TT_LOCAL_USERID))
+    while ((ab = TT_AcquireUserAudioBlock(ttclient, STREAMTYPE_VOICE, TT_LOCAL_USERID)) != nullptr)
         TT_ReleaseUserAudioBlock(ttclient, ab);
 
     // Test that we can also only run with AGC and NS
@@ -1001,7 +1002,7 @@ TEST_CASE("TT_AEC")
     REQUIRE(InitSound(ttclient, DUPLEX, indev, outdev));
     cmdid = TT_DoJoinChannelByID(ttclient, chanid, TTEXT(""));
     REQUIRE(cmdid>0);
-    while(TT_GetMessage(ttclient, &msg, &waitms))
+    while(TT_GetMessage(ttclient, &msg, &waitms) != 0)
     {
         REQUIRE(msg.nClientEvent != CLIENTEVENT_INTERNAL_ERROR);
         if (msg.nClientEvent == CLIENTEVENT_CMD_PROCESSING && msg.bActive == FALSE)
@@ -1011,7 +1012,7 @@ TEST_CASE("TT_AEC")
     REQUIRE(TT_EnableAudioBlockEvent(ttclient, TT_LOCAL_USERID, STREAMTYPE_VOICE, TRUE));
 
     abCount = 20;
-    while (abCount--)
+    while ((abCount--) != 0)
     {
         REQUIRE(WaitForEvent(ttclient, CLIENTEVENT_USER_AUDIOBLOCK, msg));
         ab = TT_AcquireUserAudioBlock(ttclient, STREAMTYPE_VOICE, TT_LOCAL_USERID);
@@ -1566,7 +1567,7 @@ TEST_CASE("InjectAudio")
         do
         {
             REQUIRE(WaitForEvent(ttclient, CLIENTEVENT_AUDIOINPUT, msg));
-        } while (msg.audioinputprogress.uQueueMSec >= rootchan.audiocodec.opus.nTxIntervalMSec);
+        } while (std::cmp_greater_equal(msg.audioinputprogress.uQueueMSec , rootchan.audiocodec.opus.nTxIntervalMSec));
 
     } while ((samples -= SAMPLERATE) > 0);
 }
@@ -2677,13 +2678,13 @@ TEST_CASE("SSLBlocking_BUG")
     if (!TEAMTALK_KNOWN_BUGS)
         return;
 
-    ACE_SOCK_Acceptor acceptor(ACE_INET_Addr(u_short(0), "127.0.0.1"));
+    ACE_SOCK_Acceptor acceptor(ACE_INET_Addr(static_cast<u_short>(0), "127.0.0.1"));
     ACE_INET_Addr bindd;
     REQUIRE(acceptor.get_local_addr(bindd) == 0);
     u_short port = bindd.get_port_number();
 
     TTInstPtr ttclient(TT_InitTeamTalkPoll());
-    auto threadfunc = [&]()
+    auto threadfunc = [&]
     {
         Connect(ttclient, TTEXT("127.0.0.1"), port, 10333, TRUE);
     };

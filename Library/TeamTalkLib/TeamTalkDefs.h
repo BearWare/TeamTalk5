@@ -35,7 +35,7 @@
 constexpr std::string_view TEAMTALK_LIB_NAME = "TeamTalk5Pro";
 
 constexpr std::string_view WEBLOGIN_BEARWARE_USERNAME = "bearware";
-constexpr std::string_view WEBLOGIN_BEARWARE_PASSWORD = "";
+constexpr std::string_view WEBLOGIN_BEARWARE_PASSWORD;
 constexpr std::string_view WEBLOGIN_BEARWARE_POSTFIX = "@bearware.dk";
 constexpr std::string_view WEBLOGIN_URL = "https://www.bearware.dk/teamtalk/weblogin.php?";
 #else

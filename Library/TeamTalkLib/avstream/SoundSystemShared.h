@@ -100,7 +100,7 @@ constexpr auto DEBUG_RESAMPLER = 0;
     public:
         using inputstreamer_t = std::shared_ptr < INPUTSTREAMER >;
 
-        SharedStreamCapture(SoundDeviceFeatures features) : m_features(features) { }
+        explicit SharedStreamCapture(SoundDeviceFeatures features) : m_features(features) { }
         ~SharedStreamCapture() override
         {
             assert(m_sndgrpid == 0);
@@ -387,7 +387,7 @@ constexpr auto DEBUG_RESAMPLER = 0;
     public:
         using outputstreamer_t = std::shared_ptr < OUTPUTSTREAMER >;
 
-        SharedStreamPlayer(SoundSystem* sndsys)
+        explicit SharedStreamPlayer(SoundSystem* sndsys)
         : m_sndsys(sndsys)
         {
             MYTRACE_COND(DEBUG_SHAREDPLAYER, TTEXT("SharedStreamPlayer() - %p\n"), this);

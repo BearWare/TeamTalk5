@@ -188,7 +188,7 @@ namespace media
             sample_no = sampleindex;
         }
 
-        AudioFrame(MsgBlock* mb)
+        explicit AudioFrame(MsgBlock* mb)
         {
             auto* frm = reinterpret_cast<AudioFrame*>(mb->Data());
             *this = *frm;
@@ -232,7 +232,7 @@ namespace media
 
         VideoFrame() : VideoFrame(nullptr, 0, 0, 0, FOURCC_NONE, false) {}
 
-        VideoFrame(MsgBlock* mb)
+        explicit VideoFrame(MsgBlock* mb)
         {
             auto* frm = reinterpret_cast<media::VideoFrame*>(mb->Data());
             frame = frm->frame;
@@ -278,7 +278,7 @@ enum Stereo
     STEREO_NONE     = 0x0,
     STEREO_LEFT     = 0x1,
     STEREO_RIGHT    = 0x2,
-    STEREO_BOTH     = STEREO_LEFT | STEREO_RIGHT
+    STEREO_BOTH     = STEREO_LEFT | STEREO_RIGHT,
 };
 
 using StereoMask = unsigned char;

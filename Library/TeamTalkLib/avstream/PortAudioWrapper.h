@@ -106,10 +106,10 @@ namespace soundsystem
         {
             echosamples22050 += echosamples;
         }
-        uint32_t DurationEchoSamplesMSec(int samplerate)
+        uint32_t DurationEchoSamplesMSec(int samplerate) const
         {
             assert(samplerate == 22050);
-            return uint32_t(PCM16_SAMPLES_DURATION(echosamples22050, samplerate));
+            return static_cast<uint32_t>(PCM16_SAMPLES_DURATION(echosamples22050, samplerate));
         }
     private:
         uint64_t echosamples22050 = 0;
@@ -208,7 +208,7 @@ namespace soundsystem
         PaDuplexStreamer* m_streamer;
         std::shared_ptr<std::thread> m_callback_thread;
 
-        typedef std::map<tstring, UINT> mapsndid_t;
+        using mapsndid_t = std::map<tstring, UINT>;
 
         bool FindDevs(LONG& indevindex, LONG& outdevindex);
         void Run();

@@ -30,7 +30,7 @@
 #include <vector>
 
 #if defined(WIN32)
-typedef BITMAPFILEHEADER BitmapFileHeader;
+using BitmapFileHeader = BITMAPFILEHEADER;
 #else
 struct BitmapFileHeader
 {
@@ -43,7 +43,7 @@ struct BitmapFileHeader
 #endif
 
 #if defined(WIN32)
-typedef BITMAPINFOHEADER BitmapInfoHeader;
+using BitmapInfoHeader = BITMAPINFOHEADER;
 #else
 struct BitmapInfoHeader
 {
@@ -147,13 +147,12 @@ std::vector<char> LoadRawBitmap(const tstring& filename, media::VideoFormat& fmt
         return buff;
 
     auto startpos = bmpfile.Tell();
-    if (bmiHeader.biSizeImage == 0)
+    if ((bmiHeader.biSizeImage == 0) && (bmpfile.Seek(0, std::ios_base::end)))
     {
-        if (bmpfile.Seek(0, std::ios_base::end)) {
-            bmiHeader.biSizeImage = static_cast<uint32_t>(bmpfile.Tell());
-            bmiHeader.biSizeImage -= static_cast<uint32_t>(startpos);
-        }
+        bmiHeader.biSizeImage = static_cast<uint32_t>(bmpfile.Tell());
+        bmiHeader.biSizeImage -= static_cast<uint32_t>(startpos);
     }
+
     bmpfile.Seek(startpos, std::ios_base::beg);
 
     buff.resize(bmiHeader.biSizeImage);

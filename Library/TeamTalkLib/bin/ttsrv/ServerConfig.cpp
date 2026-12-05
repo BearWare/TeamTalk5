@@ -322,7 +322,7 @@ void ConfigureEncryption(bool& certverifyonce, int& certdepth,
             certverifyonce = PrintGetBool(certverifyonce);
 
             cout << "Max depth in certificate chain during the verification process? ";
-            certdepth = (PrintGetInt(static_cast<int>(certdepth)) != 0);
+            certdepth = static_cast<int>(PrintGetInt(certdepth) != 0);
         }
         else
         {
@@ -534,7 +534,7 @@ void RunWizard(teamtalk::ServerXML& xmlSettings)
         CREATE_USERACCOUNT_BEARWARE,
 #endif
         DELETE_USERACCOUNT,
-        QUIT_USERACCOUNTS
+        QUIT_USERACCOUNTS,
     };
 
 #if defined(ENABLE_TEAMTALKPRO)

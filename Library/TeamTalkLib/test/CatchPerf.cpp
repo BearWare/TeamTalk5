@@ -52,8 +52,8 @@ TEST_CASE("AudioMuxerStreamRestart")
     REQUIRE(JoinRoot(txclient));
     auto txuserid = TT_GetMyUserID(txclient);
 
-    AudioBlock* ab;
-    int n_frames;
+    AudioBlock* ab = nullptr;
+    int n_frames = 0;
     constexpr int MAX_AUDIO_BLOCK_WAIT_RETRIES = 50;
 
     REQUIRE(TT_EnableAudioBlockEvent(rxclient, TT_MUXED_USERID, STREAMTYPE_VOICE, TRUE));
@@ -63,7 +63,7 @@ TEST_CASE("AudioMuxerStreamRestart")
         REQUIRE(TT_EnableVoiceTransmission(txclient, TRUE));
 
         n_frames = MAX_AUDIO_BLOCK_WAIT_RETRIES;
-        while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+        while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
         {
             ab = TT_AcquireUserAudioBlock(rxclient, STREAMTYPE_VOICE, TT_MUXED_USERID);
             REQUIRE(ab);
@@ -79,7 +79,7 @@ TEST_CASE("AudioMuxerStreamRestart")
         REQUIRE(TT_EnableVoiceTransmission(txclient, FALSE));
 
         n_frames = MAX_AUDIO_BLOCK_WAIT_RETRIES;
-        while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+        while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
         {
             ab = TT_AcquireUserAudioBlock(rxclient, STREAMTYPE_VOICE, TT_MUXED_USERID);
             REQUIRE(ab);
@@ -114,7 +114,7 @@ TEST_CASE("AudioMuxerStreamRestart")
         REQUIRE(TT_StartStreamingMediaFileToChannel(txclient, mfi.szFileName, nullptr));
 
         n_frames = MAX_AUDIO_BLOCK_WAIT_RETRIES;
-        while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+        while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
         {
             ab = TT_AcquireUserAudioBlock(rxclient, STREAMTYPE_MEDIAFILE_AUDIO, TT_MUXED_USERID);
             REQUIRE(ab);
@@ -130,7 +130,7 @@ TEST_CASE("AudioMuxerStreamRestart")
         REQUIRE(TT_StopStreamingMediaFileToChannel(txclient));
 
         n_frames = MAX_AUDIO_BLOCK_WAIT_RETRIES;
-        while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+        while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
         {
             ab = TT_AcquireUserAudioBlock(rxclient, STREAMTYPE_MEDIAFILE_AUDIO, TT_MUXED_USERID);
             REQUIRE(ab);
@@ -147,9 +147,9 @@ TEST_CASE("AudioMuxerStreamRestart")
 
 TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
 {
-    AudioBlock* ab;
-    StreamTypes sts;
-    INT32 session;
+    AudioBlock* ab = nullptr;
+    StreamTypes sts = 0;
+    INT32 session = 0;
 
     constexpr int MAX_AUDIO_BLOCK_WAIT_FRAMES = 50;
     MediaFileInfo mfi = {};
@@ -261,7 +261,7 @@ TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
     }
     REQUIRE(TT_EnableVoiceTransmission(txclient, TRUE));
     int n_frames = MAX_AUDIO_BLOCK_WAIT_FRAMES;
-    while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+    while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
     {
         ab = TT_AcquireUserAudioBlock(rxclient, sts, TT_MUXED_USERID);
         REQUIRE(ab);
@@ -275,7 +275,7 @@ TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
     REQUIRE(TT_ReleaseUserAudioBlock(rxclient, ab));
     REQUIRE(TT_StartStreamingMediaFileToChannel(txclient, mfi.szFileName, nullptr));
     n_frames = MAX_AUDIO_BLOCK_WAIT_FRAMES;
-    while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+    while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
     {
         ab = TT_AcquireUserAudioBlock(rxclient, sts, TT_MUXED_USERID);
         REQUIRE(ab);
@@ -290,7 +290,7 @@ TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
     session = TT_InitLocalPlayback(rxclient, mfi.szFileName, &mfp);
     REQUIRE(session > 0);
     n_frames = MAX_AUDIO_BLOCK_WAIT_FRAMES;
-    while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+    while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
     {
         ab = TT_AcquireUserAudioBlock(rxclient, sts, TT_MUXED_USERID);
         REQUIRE(ab);
@@ -306,11 +306,11 @@ TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
     REQUIRE(TT_StopStreamingMediaFileToChannel(txclient));
     REQUIRE(TT_StopLocalPlayback(rxclient, session));
     n_frames = MAX_AUDIO_BLOCK_WAIT_FRAMES;
-    while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+    while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
     {
         ab = TT_AcquireUserAudioBlock(rxclient, sts, TT_MUXED_USERID);
         REQUIRE(ab);
-        if (ab->uStreamTypes == (STREAMTYPE_NONE))
+        if (ab->uStreamTypes == STREAMTYPE_NONE)
             break;
         REQUIRE(TT_ReleaseUserAudioBlock(rxclient, ab));
         ab = nullptr;
@@ -462,7 +462,7 @@ TEST_CASE("AudioMuxerMixedVoiceAndLocalPlayback")
         bool stop = false;
         TTMessage msg;
         auto waittime = DEFWAIT;
-        while (TT_GetMessage(rxclient, &msg, &waittime) && !stop)
+        while ((TT_GetMessage(rxclient, &msg, &waittime) != 0) && !stop)
         {
             switch (msg.nClientEvent)
             {
@@ -504,7 +504,7 @@ TEST_CASE("LocalPlaybackLatency")
 {
     // Call TT_InitLocalPlayback for file 1, PAUSE=FALSE
     MediaFilePlayback mfp = {};
-    mfp.bPaused = false;
+    mfp.bPaused = 0;
     mfp.uOffsetMSec = TT_MEDIAPLAYBACK_OFFSET_IGNORE;
 
     MediaFileInfo mfi;
@@ -534,15 +534,15 @@ TEST_CASE("LocalPlaybackLatency")
         while (true)
         {
             ABPtr ab(ttclient, TT_AcquireUserAudioBlock(ttclient, STREAMTYPE_LOCALMEDIAPLAYBACK_AUDIO, onid));
-            if (!ab)
+            if (ab == nullptr)
                 break;
 
             buffers.resize(buffers.size() + 1);
             int index = buffers.size() - 1;
             buffers[index].resize(ab->nSamples * ab->nChannels);
-            std::memcpy(&buffers[index][0], ab->lpRawAudio, ab->nSamples * ab->nChannels * sizeof(short));
+            std::memcpy(buffers[index].data(), ab->lpRawAudio, ab->nSamples * ab->nChannels * sizeof(short));
             AudioBlock store = *ab;
-            store.lpRawAudio = &buffers[index][0];
+            store.lpRawAudio = buffers[index].data();
             abs_shared[i].push_back(store);
         }
 
@@ -588,7 +588,7 @@ TEST_CASE("LocalPlaybackLatency")
         while (true)
         {
             ABPtr ab(ttclient, TT_AcquireUserAudioBlock(ttclient, STREAMTYPE_LOCALMEDIAPLAYBACK_AUDIO, onid));
-            if (!ab)
+            if (ab == nullptr)
                 break;
 
             REQUIRE(index < abs_shared.size());
@@ -649,7 +649,7 @@ TEST_CASE("MaxChannels")
 
     REQUIRE(Login(txclient, TTEXT("admin"), TTEXT("admin"), TTEXT("admin")));
 
-    int n_channels;
+    int n_channels = 0;
     REQUIRE(TT_GetServerChannels(txclient, nullptr, &n_channels));
 
     //int n_create = 0xffe - n_channels; //takes too long
@@ -706,7 +706,7 @@ TEST_CASE("Last voice packet - wav files")
     {
         SoundDevice indev;
     public:
-        SharedInputReset(SoundDevice in) : indev(in)
+        explicit SharedInputReset(SoundDevice in) : indev(in)
         {
             // By default a shared device uses default sample rate, max channels and 40 msec framesize.
             // We reduce it to 20 msec in order to get the 240 msec frame faster.
@@ -749,10 +749,10 @@ TEST_CASE("Last voice packet - wav files")
         audiocodec.opus.nChannels = 2;
         audiocodec.opus.nComplexity = 10;
         audiocodec.opus.nSampleRate = 48000;
-        audiocodec.opus.bDTX = true;
-        audiocodec.opus.bFEC = true;
-        audiocodec.opus.bVBR = false;
-        audiocodec.opus.bVBRConstraint = false;
+        audiocodec.opus.bDTX = 1;
+        audiocodec.opus.bFEC = 1;
+        audiocodec.opus.bVBR = 0;
+        audiocodec.opus.bVBRConstraint = 0;
 
         Channel chan = MakeChannel(txclient, TTEXT("foo"), TT_GetRootChannelID(txclient), audiocodec);
         REQUIRE(WaitForCmdSuccess(txclient, TT_DoJoinChannel(txclient, &chan)));
@@ -778,7 +778,7 @@ TEST_CASE("Last voice packet - wav files")
          * A duration which ends on a third of a package size, will produce different wav outputs (files are generated which last 1220 ms (5x nTxIntervalMSec)
          * and files are generated which last 1440ms (6x nTxIntervalMSec)
          */
-        int duration = int(audiocodec.opus.nTxIntervalMSec * 5 + audiocodec.opus.nTxIntervalMSec * 0.33);
+        int duration = static_cast<int>((audiocodec.opus.nTxIntervalMSec * 5) + (audiocodec.opus.nTxIntervalMSec * 0.33));
         WaitForEvent(txclient, CLIENTEVENT_NONE, duration);
         ClientStatistics stats = {};
         REQUIRE(TT_GetClientStatistics(txclient, &stats));
@@ -816,7 +816,7 @@ TEST_CASE("Last voice packet - wav files")
                 fileSize = static_cast<long long>(wavSize);
             }
 
-            REQUIRE(fileSize == static_cast<long long>(wavSize));
+            REQUIRE(std::cmp_equal(fileSize ,wavSize));
         }
     }
 }

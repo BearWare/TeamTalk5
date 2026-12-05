@@ -32,7 +32,9 @@
 #include <array>
 #include <cassert>
 #include <map>
+#include <memory>
 #include <thread>
+#include <utility>
 
 using namespace vidcap;
 
@@ -47,7 +49,7 @@ vidcap_devices_t MFCapture::GetDevices()
 {
     vidcap_devices_t devs;
 
-    HRESULT hr;
+    HRESULT hr = 0;
     CComPtr<IMFAttributes> pAttributes;
     hr = MFCreateAttributes(&pAttributes, 1);
     if (FAILED(hr))
@@ -60,7 +62,7 @@ vidcap_devices_t MFCapture::GetDevices()
 
     // Enumerate devices.
     UINT32      cDevices = 0;
-    IMFActivate **ppDevices;
+    IMFActivate **ppDevices = nullptr;
     hr = MFEnumDeviceSources(pAttributes, &ppDevices, &cDevices);
     for(UINT i = 0; i<cDevices; i++)
     {
@@ -99,9 +101,9 @@ vidcap_devices_t MFCapture::GetDevices()
             pInputType.Release();
         }
 
-        tchar* lpszName;
+        tchar* lpszName = nullptr;
         if (SUCCEEDED(ppDevices[i]->GetAllocatedString(MF_DEVSOURCE_ATTRIBUTE_FRIENDLY_NAME,
-                      &lpszName, NULL)))
+                      &lpszName, nullptr)))
         {
             dev.devicename = lpszName;
             dev.api = TTEXT("Microsoft Media Foundation");
@@ -113,7 +115,7 @@ vidcap_devices_t MFCapture::GetDevices()
         }
     }
 
-    if (cDevices)
+    if (cDevices != 0u)
         CoTaskMemFree(ppDevices);
     return devs;
 }
@@ -134,14 +136,12 @@ namespace vidcap {
         std::map<media::FourCC, VideoCapture::VideoCaptureCallback> callbacks;
 
         CaptureSession(const CaptureSession&) = delete;
-        CaptureSession(const media::VideoFormat& fmt)
+        explicit CaptureSession(const media::VideoFormat& fmt)
             : vidfmt(fmt)
         {
         }
 
-        ~CaptureSession()
-        {
-        }
+        ~CaptureSession() = default;
 
         void PerformCallback(media::VideoFrame& video_frame, msgblock_t mb)
         {
@@ -168,7 +168,7 @@ namespace vidcap {
                 else return false;
             }
 
-            callbacks[fcc] = callback;
+            callbacks[fcc] = std::move(callback);
             return true;
         }
         void RemoveCallback(media::FourCC fcc)
@@ -178,7 +178,7 @@ namespace vidcap {
         }
     };
 
-}
+} // namespace vidcap
 
 bool MFCapture::InitVideoCapture(const tstring& deviceid,
                                  const media::VideoFormat& vidfmt)
@@ -186,9 +186,9 @@ bool MFCapture::InitVideoCapture(const tstring& deviceid,
     if(m_session)
         return false;
 
-    m_session.reset(new CaptureSession(vidfmt));
+    m_session = std::make_shared<CaptureSession>(vidfmt);
 
-    m_session->capturethread.reset(new std::thread(&MFCapture::Run, this, m_session.get(), deviceid));
+    m_session->capturethread = std::make_unique<std::thread>(&MFCapture::Run, this, m_session.get(), deviceid);
 
     bool ret = false;
     m_session->opened.get(ret);
@@ -243,9 +243,9 @@ void MFCapture::UnregisterVideoFormat(media::FourCC fcc)
         m_session->RemoveCallback(fcc);
 }
 
-void MFCapture::Run(CaptureSession* session, tstring deviceid)
+void MFCapture::Run(CaptureSession* session, const tstring& deviceid)
 {
-    HRESULT hr;
+    HRESULT hr = 0;
     UINT32 cDevices = 0;
     IMFActivate** ppDevices{};
     CComPtr<IMFActivate> pDevice;
@@ -255,7 +255,7 @@ void MFCapture::Run(CaptureSession* session, tstring deviceid)
     CComPtr<IMFMediaType> pInputType;
     DWORD dwMediaTypeIndex = 0, dwVideoStreamIndex = MF_SOURCE_READER_FIRST_VIDEO_STREAM;
     CComPtr<IMFAttributes> pAttributes;
-    unsigned const devid = static_cast<unsigned>(String2I(deviceid));
+    auto const devid = static_cast<unsigned>(String2I(deviceid));
     bool start = false;
 
 #define RETURNONERROR(error)                \
@@ -313,7 +313,7 @@ void MFCapture::Run(CaptureSession* session, tstring deviceid)
 
     RETURNONERROR(!pInputType.p);
 
-    hr = pReader->SetCurrentMediaType(dwVideoStreamIndex, NULL, pInputType);
+    hr = pReader->SetCurrentMediaType(dwVideoStreamIndex, nullptr, pInputType);
     RETURNONERROR(FAILED(hr));
 
     //{
@@ -340,23 +340,23 @@ void MFCapture::Run(CaptureSession* session, tstring deviceid)
         CComPtr<IMFSample> pSample;
         DWORD dwStreamFlags = 0, dwActualStreamIndex = 0;
         LONGLONG llVideoTimestamp = 0;
-        uint32_t uTimeStamp;
+        uint32_t uTimeStamp = 0;
 
         hr = pReader->ReadSample(dwVideoStreamIndex, 0, &dwActualStreamIndex, &dwStreamFlags, &llVideoTimestamp, &pSample);
         if (FAILED(hr))
             break;
 
-        if (dwStreamFlags & MF_SOURCE_READERF_ENDOFSTREAM)
+        if ((dwStreamFlags & MF_SOURCE_READERF_ENDOFSTREAM) != 0u)
             break;
 
-        if (dwStreamFlags & MF_SOURCE_READERF_ERROR)
+        if ((dwStreamFlags & MF_SOURCE_READERF_ERROR) != 0u)
             break;
 
-        uTimeStamp = uint32_t(llVideoTimestamp / 10000);
+        uTimeStamp = static_cast<uint32_t>(llVideoTimestamp / 10000);
         uTimeStamp = GETTIMESTAMP();
 
         DWORD dwBufCount = 0;
-        if(pSample)
+        if(pSample != nullptr)
         {
             hr = pSample->GetBufferCount(&dwBufCount);
             assert(SUCCEEDED(hr));
@@ -371,8 +371,8 @@ void MFCapture::Run(CaptureSession* session, tstring deviceid)
             if (FAILED(hr))
                 break;
 
-            BYTE* pBuffer = NULL;
-            DWORD dwCurLen, dwMaxSize;
+            BYTE* pBuffer = nullptr;
+            DWORD dwCurLen = 0, dwMaxSize = 0;
             hr = pMediaBuffer->Lock(&pBuffer, &dwMaxSize, &dwCurLen);
             assert(SUCCEEDED(hr));
             if(SUCCEEDED(hr))
@@ -388,7 +388,7 @@ void MFCapture::Run(CaptureSession* session, tstring deviceid)
 
         for (auto& transform : session->transforms)
         {
-            if(dwBufCount)
+            if(dwBufCount != 0u)
             {
                 auto mbs = transform.second->ProcessMBSample(pSample);
                 for (auto& mb : mbs)

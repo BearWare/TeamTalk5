@@ -27,7 +27,7 @@ using namespace vidcap;
 
 #if defined(ENABLE_MEDIAFOUNDATION)
 #include "MFCapture.h"
-typedef MFCapture videocapturedevice_t;
+using videocapturedevice_t = MFCapture;
 
 #elif defined(ENABLE_LIBVIDCAP)
 #include "LibVidCap.h"

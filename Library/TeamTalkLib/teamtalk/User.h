@@ -38,7 +38,7 @@ namespace teamtalk {
     class User
     {
     public:
-        User(int userid);
+        explicit User(int userid);
         virtual ~User();
 
         int GetUserID() const { return m_userid; }

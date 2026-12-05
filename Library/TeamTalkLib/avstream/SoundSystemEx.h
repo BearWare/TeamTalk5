@@ -74,7 +74,7 @@ namespace soundsystem {
             m_buffer.resize(static_cast<size_t>(channels) * streamer.framesize, 0);
         }
 
-        ~StreamCaller() = default;
+        ~StreamCaller() override = default;
 
         void Start()
         {
@@ -114,7 +114,7 @@ namespace soundsystem {
         InputStreamer* m_streamer;
 
     public:
-        StreamCaptureCallback(InputStreamer* streamer)
+        explicit StreamCaptureCallback(InputStreamer* streamer)
             : StreamCaller(*streamer, streamer->channels)
             , m_streamer(streamer)
         {
@@ -139,7 +139,7 @@ namespace soundsystem {
         OutputStreamer* m_streamer;
 
     public:
-        StreamPlayerCallback(OutputStreamer* streamer)
+        explicit StreamPlayerCallback(OutputStreamer* streamer)
             : StreamCaller(*streamer, streamer->channels)
             , m_streamer(streamer)
         {

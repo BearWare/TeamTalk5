@@ -879,7 +879,7 @@ namespace teamtalk{
                         PutString(fileElement, "internalname", UnicodeToUtf8(file.internalname));
                         PutInteger(fileElement, "filesize", file.filesize);
                         PutString(fileElement, "username", UnicodeToUtf8(file.username));
-                        PutString(fileElement, "uploadtime", UnicodeToUtf8(DateToString(file.uploadtime, true) /* local time in XML */).c_str());
+                        PutString(fileElement, "uploadtime", UnicodeToUtf8(DateToString(file.uploadtime, true) /* local time in XML */));
                         filesElement->InsertEndChild(fileElement);
                     }
                 }
@@ -1196,7 +1196,7 @@ namespace teamtalk{
     {
         banElement->SetAttribute("type", std::to_string(ban.bantype).c_str());
 
-        PutString(banElement, "bantime", UnicodeToUtf8(DateToString(ban.bantime, true) /* local time in XML */).c_str());
+        PutString(banElement, "bantime", UnicodeToUtf8(DateToString(ban.bantime, true) /* local time in XML */));
         PutString(banElement, "ip-address", UnicodeToUtf8(ban.ipaddr));
         PutString(banElement, "nickname", UnicodeToUtf8(ban.nickname));
         PutString(banElement, "username", UnicodeToUtf8(ban.username));
@@ -1295,8 +1295,8 @@ namespace teamtalk{
         PutString(userElement, "note", UnicodeToUtf8(user.note));
         PutInteger(userElement, "userdata", user.userdata);
         PutString(userElement, "init-channel", UnicodeToUtf8(user.init_channel));
-        PutString(userElement, "modified-time", UnicodeToUtf8(DateToString(user.lastupdated, true) /* local time in XML */).c_str());
-        PutString(userElement, "last-login-time", UnicodeToUtf8(DateToString(user.lastlogin, true) /* local time in XML */).c_str());
+        PutString(userElement, "modified-time", UnicodeToUtf8(DateToString(user.lastupdated, true) /* local time in XML */));
+        PutString(userElement, "last-login-time", UnicodeToUtf8(DateToString(user.lastlogin, true) /* local time in XML */));
         XMLElement* opchanElement = m_xmlDocument.NewElement("channel-operator");
         for(int auto_op_channel : user.auto_op_channels)
         {
@@ -1424,7 +1424,7 @@ namespace teamtalk{
         if(int_user.username == user.username &&
            int_user.passwd == user.passwd)
         {
-            user = int_user;
+            user = std::move(int_user);
             if(user.usertype == USERTYPE_ADMIN)
                 user.userrights = USERRIGHT_ALL;
 
@@ -1460,7 +1460,7 @@ namespace teamtalk{
         {
             if(Utf8ToUnicode(username.c_str()) == int_user.username)
             {
-                user = int_user;
+                user = std::move(int_user);
                 return true;
             }
             int_user = UserAccount();
@@ -1484,7 +1484,7 @@ bool ServerXML::CleanupChannelOperators(int deletedChannelID)
     UserAccount currentUser;
     while (GetNextUser(userIndex++, currentUser))
     {
-        if (currentUser.auto_op_channels.contains(deletedChannelID) != 0u)
+        if (static_cast<unsigned int>(currentUser.auto_op_channels.contains(deletedChannelID)) != 0u)
         {
             currentUser.auto_op_channels.erase(deletedChannelID);
             usersToModify.push_back(currentUser);

@@ -73,7 +73,7 @@ class CMMNotificationClient : public IMMNotificationClient
     audio_device_change_callback_t m_callback;
 
 public:
-    CMMNotificationClient(audio_device_change_callback_t cb)
+    explicit CMMNotificationClient(audio_device_change_callback_t cb)
         : m_callback(std::move(cb))
     {}
 

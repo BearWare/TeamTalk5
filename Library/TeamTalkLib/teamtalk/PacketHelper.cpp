@@ -37,6 +37,7 @@
 #include <cstring>
 #include <memory>
 #include <set>
+#include <utility>
 #include <vector>
 
 // NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,cppcoreguidelines-pro-bounds-pointer-arithmetic)
@@ -226,7 +227,7 @@ audiopacket_t ReassembleAudioPacket(const audiofragments_t& fragments,
                                                frag0.GetTime(),
                                                frag0.GetStreamID(),
                                                packet_no,
-                                               buf.data(), uint16_t(buf.size()),
+                                               buf.data(), static_cast<uint16_t>(buf.size()),
                                                frame_sizes);
     else
         audpkt = std::make_shared<AudioPacket>(frag0.GetKind(),
@@ -234,7 +235,7 @@ audiopacket_t ReassembleAudioPacket(const audiofragments_t& fragments,
                                                frag0.GetTime(),
                                                frag0.GetStreamID(),
                                                packet_no,
-                                               buf.data(), uint16_t(buf.size()));
+                                               buf.data(), static_cast<uint16_t>(buf.size()));
     //WARNING: if FieldPacket is changed these additional fields must be 
     //added here.
     uint16_t const dest_userid = frag0.GetDestUserID();
@@ -1103,7 +1104,7 @@ bool DesktopTransmitter::ProcessDesktopAckPacket(const DesktopAckPacket& ack_pac
 
     //store which packets have been reported missing (holes in packet order).
     //int so the loop ends when max_packet_no is 0xFFFF
-    for(int i=0;i<=max_packet_no;i++)
+    for(int i=0;std::cmp_less_equal(i,max_packet_no);i++)
     {
         auto const packet_no = static_cast<uint16_t>(i);
         if(packet_nums.contains(packet_no))
@@ -1176,21 +1177,18 @@ void DesktopTransmitter::GetDupAckLostDesktopPackets(desktoppackets_t& packets)
     while(ali != m_acked_missing.end() && m_tx_count>0)
     {
         auto const sti = m_sent_times.find(ali->first);
-        if((m_pingtime != 0u) && sti != m_sent_times.end())
+        if(((m_pingtime != 0u) && sti != m_sent_times.end()) && (W32_GEQ(GETTIMESTAMP() - sti->second, m_pingtime * 2)))
         {
-            if(W32_GEQ(GETTIMESTAMP() - sti->second, m_pingtime * 2))
+            auto const dpi = m_sent_pkts.find(ali->first);
+            if(dpi != m_sent_pkts.end())
             {
-                auto const dpi = m_sent_pkts.find(ali->first);
-                if(dpi != m_sent_pkts.end())
-                {
-                    packets.push_back(dpi->second);
-                    m_tx_count--;
-                    AddSentDesktopPacket(*dpi->second);
+                packets.push_back(dpi->second);
+                m_tx_count--;
+                AddSentDesktopPacket(*dpi->second);
 
-                    MYTRACE(TTEXT("Desktop packet %d in session %d:%u DUP ack lost, tx_count is %d\n"),
+                MYTRACE(TTEXT("Desktop packet %d in session %d:%u DUP ack lost, tx_count is %d\n"),
                         dpi->first, GetSessionID(), GetUpdateID(), m_tx_count);
-                }
-            }
+           }
         }
         ali++;
     }
@@ -1199,7 +1197,7 @@ void DesktopTransmitter::GetDupAckLostDesktopPackets(desktoppackets_t& packets)
 void DesktopTransmitter::GetLostDesktopPackets(std::chrono::milliseconds rtx_timeout,
                                                desktoppackets_t& packets, int count)
 {
-    uint32_t const rtx_ms = static_cast<uint32_t>(rtx_timeout.count());
+    auto const rtx_ms = static_cast<uint32_t>(rtx_timeout.count());
     uint32_t const cur_time = GETTIMESTAMP();
     map_sent_time_t::const_iterator ii;
     for(ii=m_sent_times.begin();ii != m_sent_times.end() && count-->0;ii++)

@@ -45,7 +45,7 @@ class Acceptor : public ACE_Acceptor< STREAMHANDLER, MYACCEPTOR >
 
 public:
     Acceptor(const ACE_INET_Addr& addr, ACE_Reactor* r, int flags,
-             typename STREAMHANDLER::StreamListener_t * lsn)
+             STREAMHANDLER::StreamListener_t * lsn)
         : super(addr, r, flags)
         , m_listener(lsn)
     {
@@ -66,7 +66,7 @@ public:
     }
 
 private:
-    typename STREAMHANDLER::StreamListener_t * m_listener;
+    STREAMHANDLER::StreamListener_t * m_listener;
 };
 
 using DefaultAcceptor = Acceptor< DefaultStreamHandler, ACE_SOCK_ACCEPTOR >;

@@ -44,7 +44,7 @@ struct AudioEntry
     audio_resampler_t resampler;
     media::AudioFormat outfmt;
 
-    AudioEntry(const media::AudioFormat& resamplefmt) : outfmt(resamplefmt)
+    explicit AudioEntry(const media::AudioFormat& resamplefmt) : outfmt(resamplefmt)
     {
         mq.SetCapacity(AUDIOCONTAINER_MAXSIZE);
     }

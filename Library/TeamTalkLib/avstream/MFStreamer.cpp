@@ -71,14 +71,14 @@ static LONGLONG SeekInStream(CComPtr<IMFSourceReader> &pSourceReader,
         if (FAILED(hr))
         {
             MYTRACE(TTEXT("Failed to seek to new offset %u in %s\n"),
-                    UINT32(llOffset / 10000),
+                    static_cast<UINT32>(llOffset / 10000),
                     prop.filename.c_str());
             llTimestamp = -1;
             break;
         }
         if ((dwStreamFlags & (MF_SOURCE_READERF_ENDOFSTREAM | MF_SOURCE_READERF_ERROR)) != 0u)
         {
-            MYTRACE(TTEXT("Failed to seek to new offset %u in %s due to EOF or error\n"), UINT32(llOffset / 10000), prop.filename.c_str());
+            MYTRACE(TTEXT("Failed to seek to new offset %u in %s due to EOF or error\n"), static_cast<UINT32>(llOffset / 10000), prop.filename.c_str());
             llTimestamp = -1;
             break;
         }
@@ -111,8 +111,8 @@ void MFStreamer::Run()
     CComPtr<IMFMediaType> pVideoType;
     DWORD dwAudioTypeIndex = 0;
     DWORD dwVideoTypeIndex = 0;
-    DWORD dwVideoStreamIndex;
-    DWORD dwAudioStreamIndex;
+    DWORD dwVideoStreamIndex = 0;
+    DWORD dwAudioStreamIndex = 0;
     LONGLONG llAudioTimestamp = 0;
     LONGLONG llVideoTimestamp = 0;
     bool start = false;
@@ -280,10 +280,10 @@ void MFStreamer::Run()
                 RETURNONERROR(!transform.get());
             }
 
-            m_media_out.video.width = int(w);
-            m_media_out.video.height = int(h);
-            m_media_out.video.fps_numerator = int(numerator);
-            m_media_out.video.fps_denominator = int(denominator);
+            m_media_out.video.width = static_cast<int>(w);
+            m_media_out.video.height = static_cast<int>(h);
+            m_media_out.video.fps_numerator = static_cast<int>(numerator);
+            m_media_out.video.fps_denominator = static_cast<int>(denominator);
             break;
         }
     } else {
@@ -298,7 +298,7 @@ void MFStreamer::Run()
         LONGLONG nsDuration = 0;
         hr = PropVariantToInt64(var, &nsDuration);
         PropVariantClear(&var);
-        m_media_in.duration_ms = uint32_t(nsDuration / 10000);
+        m_media_in.duration_ms = static_cast<uint32_t>(nsDuration / 10000);
     }
 
     RETURNONERROR(!m_media_in.IsValid());
@@ -346,9 +346,9 @@ void MFStreamer::Run()
                      TTEXT("Sync. Audio %u, Video %u\n"), unsigned(llAudioTimestamp/10000), unsigned(llVideoTimestamp/10000));
 
         if (llAudioTimestamp >= 0)
-            m_media_in.elapsed_ms = uint32_t(llAudioTimestamp / 10000);
+            m_media_in.elapsed_ms = static_cast<uint32_t>(llAudioTimestamp / 10000);
         else if (llVideoTimestamp >= 0)
-            m_media_in.elapsed_ms = uint32_t(llVideoTimestamp / 10000);
+            m_media_in.elapsed_ms = static_cast<uint32_t>(llVideoTimestamp / 10000);
 
         // check if we should pause
         if (m_pause)
@@ -391,9 +391,9 @@ void MFStreamer::Run()
             {
                 // advance to the new offset (apparently we have to do this manually)
                 if (llAudioTimestamp >= 0)
-                    SeekInStream(pSourceReader, dwAudioStreamIndex, LONGLONG(newoffset) * 10000, GetMediaFile());
+                    SeekInStream(pSourceReader, dwAudioStreamIndex, static_cast<LONGLONG>(newoffset) * 10000, GetMediaFile());
                 if (llVideoTimestamp >= 0)
-                    SeekInStream(pSourceReader, dwVideoStreamIndex, LONGLONG(newoffset) * 10000, GetMediaFile());
+                    SeekInStream(pSourceReader, dwVideoStreamIndex, static_cast<LONGLONG>(newoffset) * 10000, GetMediaFile());
 
                 m_media_in.elapsed_ms = newoffset;
                 start_time = GETTIMESTAMP();
@@ -527,14 +527,14 @@ int MFStreamer::QueueAudioSample(CComPtr<IMFSample>& pSample, int64_t sampletime
         hr = pSample->GetBufferByIndex(i, &pMediaBuffer);
         assert(SUCCEEDED(hr));
         BYTE *pBuffer = nullptr;
-        DWORD dwCurLen;
-        DWORD dwMaxSize;
+        DWORD dwCurLen = 0;
+        DWORD dwMaxSize = 0;
         hr = pMediaBuffer->Lock(&pBuffer, &dwMaxSize, &dwCurLen);
         assert(SUCCEEDED(hr));
         if(SUCCEEDED(hr))
         {
             media::AudioFrame media_frame;
-            media_frame.timestamp = uint32_t(sampletime / 10000);
+            media_frame.timestamp = static_cast<uint32_t>(sampletime / 10000);
             media_frame.input_buffer = reinterpret_cast<short*>(pBuffer);
             assert(m_media_out.audio.channels > 0);
             media_frame.input_samples = dwCurLen / sizeof(uint16_t) / m_media_out.audio.channels;
@@ -568,15 +568,15 @@ int MFStreamer::QueueVideoSample(CComPtr<IMFSample>& pSample, int64_t sampletime
         hr = pSample->GetSampleTime(&llSampleTimeStamp);
 
         BYTE *pBuffer = nullptr;
-        DWORD dwCurLen;
-        DWORD dwMaxSize;
+        DWORD dwCurLen = 0;
+        DWORD dwMaxSize = 0;
         hr = pMediaBuffer->Lock(&pBuffer, &dwMaxSize, &dwCurLen);
         assert(SUCCEEDED(hr));
         if(SUCCEEDED(hr))
         {
             media::VideoFrame media_frame(m_media_out.video,
                 reinterpret_cast<char*>(pBuffer), dwCurLen);
-            media_frame.timestamp = uint32_t(llSampleTimeStamp / 10000);
+            media_frame.timestamp = static_cast<uint32_t>(llSampleTimeStamp / 10000);
             QueueVideo(media_frame);
             vframes++;
         }

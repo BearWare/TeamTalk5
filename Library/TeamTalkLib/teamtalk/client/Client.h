@@ -68,7 +68,7 @@ namespace teamtalk {
         using super = ACE_Connector< STREAMHANDLER, PEER_CONNECTOR >;
 
     public:
-        SSL_Connector(ACE_Reactor* r, int flags = 0)
+        explicit SSL_Connector(ACE_Reactor* r, int flags = 0)
             : super(r, flags)
         {
         }

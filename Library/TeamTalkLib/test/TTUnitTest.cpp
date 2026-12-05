@@ -28,7 +28,7 @@
 #include <cstdlib>
 
 std::string g_server_ipaddr = "127.0.0.1";
-const bool GITHUBSKIP = std::getenv("GITHUBSKIP") ? std::atoi(std::getenv("GITHUBSKIP")) == 1 : false;
+const bool GITHUBSKIP = (std::getenv("GITHUBSKIP") != nullptr) ? std::atoi(std::getenv("GITHUBSKIP")) == 1 : false;
 
 TTInstPtr InitTeamTalk()
 {
@@ -109,47 +109,47 @@ bool InitSound(TTInstance* ttClient, SoundMode mode /*= DEFAULT*/, INT32 indev, 
         break;
     }
 
-    TTBOOL success = true;
+    TTBOOL success = 1;
     if (selindev != SOUNDDEVICEID_IGNORE)
         success &= TT_InitSoundInputDevice(ttClient, selindev);
     if (seloutdev != SOUNDDEVICEID_IGNORE)
         success &= TT_InitSoundOutputDevice(ttClient, seloutdev);
 
-    return success;
+    return success != 0;
 }
 
 bool GetSoundDevices(SoundDevice& insnddev, SoundDevice& outsnddev, INT32 indev/* = SOUNDDEVICEID_DEFAULT*/, INT32 outdev/* = SOUNDDEVICEID_DEFAULT*/)
 {
     constexpr int MAX_SOUND_DEVICES = 100;
     std::vector<SoundDevice> devs(MAX_SOUND_DEVICES);
-    INT32 howmany = INT32(devs.size());
-    TT_GetSoundDevices(&devs[0], &howmany);
+    auto howmany = static_cast<INT32>(devs.size());
+    TT_GetSoundDevices(devs.data(), &howmany);
     devs.resize(howmany);
     if (howmany == MAX_SOUND_DEVICES)
     {
-        TT_GetSoundDevices(&devs[0], &howmany);
+        TT_GetSoundDevices(devs.data(), &howmany);
     }
 
-    int defaultin, defaultout;
+    int defaultin = 0, defaultout = 0;
     
     char* envindev = std::getenv("INPUTDEVICEID");
     char* envoutdev = std::getenv("OUTPUTDEVICEID");
-    if (envindev || envoutdev)
+    if ((envindev != nullptr) || (envoutdev != nullptr))
     {
-        if (envindev)
+        if (envindev != nullptr)
             defaultin = static_cast<int>(String2I(Utf8ToUnicode(envindev)));
-        else if (!TT_GetDefaultSoundDevices(indev != SOUNDDEVICEID_IGNORE ? &defaultin : nullptr, nullptr))
+        else if (TT_GetDefaultSoundDevices(indev != SOUNDDEVICEID_IGNORE ? &defaultin : nullptr, nullptr) == 0)
             return false;
 
-        if (envoutdev)
+        if (envoutdev != nullptr)
             defaultout = static_cast<int>(String2I(Utf8ToUnicode(envoutdev)));
-        else if (!TT_GetDefaultSoundDevices(nullptr, outdev != SOUNDDEVICEID_IGNORE ? &defaultout : nullptr))
+        else if (TT_GetDefaultSoundDevices(nullptr, outdev != SOUNDDEVICEID_IGNORE ? &defaultout : nullptr) == 0)
             return false;
     }
     else
     {
-        if (!TT_GetDefaultSoundDevices(indev != SOUNDDEVICEID_IGNORE ? &defaultin : nullptr,
-                                       outdev != SOUNDDEVICEID_IGNORE ? &defaultout : nullptr))
+        if (TT_GetDefaultSoundDevices(indev != SOUNDDEVICEID_IGNORE ? &defaultin : nullptr,
+                                       outdev != SOUNDDEVICEID_IGNORE ? &defaultout : nullptr) == 0)
             return false;
     }
     
@@ -190,7 +190,7 @@ bool Connect(TTInstance* ttClient, INT32 tcpport, INT32 udpport, TTBOOL encrypte
 {
 #if defined(WIN32)
     std::wstring wserver_ip = std::wstring(g_server_ipaddr.begin(), g_server_ipaddr.end());
-    const TTCHAR* hostname = reinterpret_cast<const TTCHAR*>(wserver_ip.c_str());
+    const auto* hostname = reinterpret_cast<const TTCHAR*>(wserver_ip.c_str());
 #else
     const TTCHAR* hostname = reinterpret_cast<const TTCHAR*>(g_server_ipaddr.c_str());
 #endif
@@ -199,7 +199,7 @@ bool Connect(TTInstance* ttClient, INT32 tcpport, INT32 udpport, TTBOOL encrypte
 
 bool Connect(TTInstance* ttClient, const TTCHAR* hostname, INT32 tcpport, INT32 udpport, TTBOOL encrypted)
 {
-    if (!TT_Connect(ttClient, hostname, tcpport, udpport, 0, 0, encrypted))
+    if (TT_Connect(ttClient, hostname, tcpport, udpport, 0, 0, encrypted) == 0)
         return false;
     return WaitForEvent(ttClient, CLIENTEVENT_CON_SUCCESS);
 }
@@ -255,7 +255,7 @@ AudioCodec MakeDefaultAudioCodec(Codec codec)
     return result;
 }
 
-Channel MakeChannel(TTInstance* ttClient, const TTCHAR* name, int parentid, const AudioCodec& codec)
+Channel MakeChannel(TTInstance*  /*ttClient*/, const TTCHAR* name, int parentid, const AudioCodec& codec)
 {
     Channel chan = {};
     chan.nParentID = parentid;
@@ -268,14 +268,14 @@ bool WaitForEvent(TTInstance* ttClient, ClientEvent ttevent, std::function<bool(
 {
     TTMessage msg = {};
     auto start = GETTIMESTAMP();
-    bool gotmsg;
+    bool gotmsg = false;
     do
     {
         INT32 waitMsec = 0;
-        gotmsg = TT_GetMessage(ttClient, &msg, &waitMsec);
+        gotmsg = (TT_GetMessage(ttClient, &msg, &waitMsec) != 0);
         if (gotmsg && msg.nClientEvent == ttevent && pred(msg))
         {
-            if (outmsg)
+            if (outmsg != nullptr)
                 *outmsg = msg;
             
             return true;

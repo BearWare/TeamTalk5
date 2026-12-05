@@ -453,7 +453,7 @@ void AudioThread::ProcessQueue(std::chrono::milliseconds* tm)
     TTASSERT(m_codec.codec != CODEC_NO_CODEC);
     TTASSERT(m_callback);
     std::unique_ptr<MsgBlock> mb;
-    while (m_msg_queue.Get(mb, tm ? *tm : std::chrono::milliseconds::max()))
+    while (m_msg_queue.Get(mb, (tm != nullptr) ? *tm : std::chrono::milliseconds::max()))
     {
         media::AudioFrame af(mb.get());
         ProcessAudioFrame(af);

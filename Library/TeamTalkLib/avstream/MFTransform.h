@@ -60,10 +60,10 @@ enum TransformState
     TRANSFORM_INPUT_BLOCKED = TRANSFORM_ERROR | TRANSFORM_OUTPUTREADY,
 };
 
-typedef std::unique_ptr<class MFTransform> mftransform_t;
+using mftransform_t = std::unique_ptr<class MFTransform>;
 
-typedef CComPtr<IMFSample> imfsample_t;
-typedef std::vector< CComPtr<IMFSample> > imfsamples_t;
+using imfsample_t = CComPtr<IMFSample>;
+using imfsamples_t = std::vector< CComPtr<IMFSample> >;
 
 class MFTransform
 {

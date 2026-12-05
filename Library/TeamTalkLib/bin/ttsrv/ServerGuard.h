@@ -39,7 +39,7 @@ namespace teamtalk {
     class ServerGuard : public ServerNodeListener
     {
     public:
-        ServerGuard(ServerXML& settings);
+        explicit ServerGuard(ServerXML& settings);
 
         /* begin logging functions */
         void OnUserConnected(const ServerUser& user) override;

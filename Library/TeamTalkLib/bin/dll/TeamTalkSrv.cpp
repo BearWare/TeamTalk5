@@ -63,9 +63,8 @@ struct ServerInstance
     int udp_thread, timer_thread;
     int tcp_thread{-1};
 
-    ServerInstance(bool spawn_thread)
-        : tcpReactor(&selectReactor)
-         
+    explicit ServerInstance(bool spawn_thread)
+        : tcpReactor(&selectReactor)         
         {
             auto m = std::make_unique<ServerMonitor>();
             m->m_ttInst = this;
@@ -104,14 +103,12 @@ static ServerInstance* GetServerinst(TTSInstance* pInstance)
     wguard_t const g(servers_mutex);
 
     auto const i = threads.find(pInstance);
-    if(i != threads.end())
+    if((i != threads.end()) && (i->second != ACE_OS::thr_self()))
     {
-        if(i->second != ACE_OS::thr_self())
-        {
-            std::cerr << TEAMTALK_LIB_NAME << " server does not support multi threading. Thread " 
-                      << ACE_OS::thr_self() << " != " << i->second << std::endl;
-        }
+        std::cerr << TEAMTALK_LIB_NAME << " server does not support multi threading. Thread " 
+                  << ACE_OS::thr_self() << " != " << i->second << std::endl;
     }
+    
     threads[pInstance] = ACE_OS::thr_self();
 
     auto* pServer = static_cast<ServerInstance*>(pInstance);

@@ -50,7 +50,7 @@ TEST_CASE("webrtc-audiobuf") {
     constexpr int OUTPUT_SAMPLE_COUNT = TEST_DURATION_SECONDS * OUTPUT_SAMPLE_RATE_HZ;
     std::vector<short> in_buff(INPUT_SAMPLE_COUNT * INPUT_CHANNEL_COUNT);
     std::vector<short> out_buff(OUTPUT_SAMPLE_COUNT * OUTPUT_CHANNEL_COUNT);
-    media::AudioFrame in_af(media::AudioFormat(INPUT_SAMPLE_RATE_HZ, INPUT_CHANNEL_COUNT), &in_buff[0], INPUT_SAMPLE_COUNT);
+    media::AudioFrame in_af(media::AudioFormat(INPUT_SAMPLE_RATE_HZ, INPUT_CHANNEL_COUNT), in_buff.data(), INPUT_SAMPLE_COUNT);
 
     WavePCMFile inwavfile;
     WavePCMFile outwavfile;

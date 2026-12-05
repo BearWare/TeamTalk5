@@ -34,31 +34,31 @@ namespace vidcap {
     {
     public:
         MFCapture(const MFCapture&) = delete;
-        MFCapture() {}
-        virtual ~MFCapture();
+        MFCapture() = default;
+        ~MFCapture() override;
 
-        vidcap_devices_t GetDevices();
+        vidcap_devices_t GetDevices() override;
 
         bool InitVideoCapture(const tstring& deviceid,
-                              const media::VideoFormat& vidfmt);
+                              const media::VideoFormat& vidfmt) override;
 
-        bool StartVideoCapture();
+        bool StartVideoCapture() override;
 
-        void StopVideoCapture();
+        void StopVideoCapture() override;
 
-        media::VideoFormat GetVideoCaptureFormat();
+        media::VideoFormat GetVideoCaptureFormat() override;
 
-        bool RegisterVideoFormat(VideoCaptureCallback callback, media::FourCC fcc);
-        void UnregisterVideoFormat(media::FourCC fcc);
+        bool RegisterVideoFormat(VideoCaptureCallback callback, media::FourCC fcc) override;
+        void UnregisterVideoFormat(media::FourCC fcc) override;
 
     private:
 
-        void Run(struct CaptureSession* session, tstring deviceid);
+        void Run(struct CaptureSession* session, const tstring& deviceid);
 
-        typedef std::shared_ptr<struct CaptureSession> capturesession_t;
+        using capturesession_t = std::shared_ptr<struct CaptureSession>;
         capturesession_t m_session;
     };
 
-}
+} // namespace vidcap
 
 #endif
