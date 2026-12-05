@@ -263,7 +263,7 @@ int HttpPostRequest(const std::string& url, const std::map<std::string,std::stri
     {
         content += URLEncode(vp.first) + "=" + URLEncode(vp.second);
         if (--count > 0)
-            content += "&";
+            content += '&';
     }
     std::map<std::string, std::string> headers;
     headers["Content-Type"] = "application/x-www-form-urlencoded";
@@ -319,7 +319,7 @@ tstring INetAddrNetwork(const tstring& ipaddr, uint32_t prefix)
     case AF_INET :
     {
         struct sockaddr_in ipv4addr;
-        if (inet_pton(AF_INET, UnicodeToUtf8(ipaddr).c_str(), &(ipv4addr.sin_addr)) <= 0)
+        if (inet_pton(AF_INET, UnicodeToUtf8(ipaddr).c_str(), &ipv4addr.sin_addr) <= 0)
             return {};
         prefix = std::min(prefix, static_cast<uint32_t>(32));
         uint32_t const shift = 32-prefix;
@@ -334,7 +334,7 @@ tstring INetAddrNetwork(const tstring& ipaddr, uint32_t prefix)
     case AF_INET6 :
     {
         struct sockaddr_in6 ipv6addr;
-        if (inet_pton(AF_INET6, UnicodeToUtf8(ipaddr).c_str(), &(ipv6addr.sin6_addr)) <= 0)
+        if (inet_pton(AF_INET6, UnicodeToUtf8(ipaddr).c_str(), &ipv6addr.sin6_addr) <= 0)
             return {};
         prefix = std::min(prefix, static_cast<uint32_t>(128));
         for (int i = 0; i < 16; ++i)
@@ -346,7 +346,7 @@ tstring INetAddrNetwork(const tstring& ipaddr, uint32_t prefix)
         }
 
         std::array<char, INET6_ADDRSTRLEN> strnet{};
-        if (inet_ntop(AF_INET6, &(ipv6addr.sin6_addr), strnet.data(), strnet.size()) != nullptr)
+        if (inet_ntop(AF_INET6, &ipv6addr.sin6_addr, strnet.data(), strnet.size()) != nullptr)
             return Utf8ToUnicode(strnet.data());
     }
     }

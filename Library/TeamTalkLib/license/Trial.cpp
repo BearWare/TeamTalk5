@@ -70,10 +70,10 @@ void LicenseCheck()
 tstring GetProcessName()
 {
     std::array<tchar, MAX_PATH> buff{};
-    GetModuleFileName(NULL, buff.data(), MAX_PATH);
+    GetModuleFileName(nullptr, buff.data(), MAX_PATH);
 
     const tchar* p = tstrrchr(buff.data(), DIRECTORY_SEPARATOR_CHAR);
-    if(p)
+    if(p != nullptr)
         return ++p;
 
     return buff.data();
@@ -111,7 +111,7 @@ tstring GetProcessName()
 
 using http_prop_t = std::map<std::string, std::string>;
 
-ACE_THR_FUNC_RETURN perform_check(void *arg)
+ACE_THR_FUNC_RETURN perform_check(void * /*arg*/)
 {
     std::string url(TEAMTALK_SDK_URL);
 
@@ -132,26 +132,26 @@ ACE_THR_FUNC_RETURN perform_check(void *arg)
     http_prop["version"] = TEAMTALK_VERSION;
 
     std::string process = UnicodeToUtf8(GetProcessName().c_str());
-    http_prop["program"] = URLEncode(process.c_str());
+    http_prop["program"] = URLEncode(process);
     if (!g_lpszRegName.empty())
     {
         std::string regname = UnicodeToUtf8(g_lpszRegName);
-        http_prop["regname"] = URLEncode(regname.c_str());
+        http_prop["regname"] = URLEncode(regname);
     }
     if (!g_lpszRegKey.empty())
     {
         std::string regkey = UnicodeToUtf8(g_lpszRegKey);
-        http_prop["regkey"] = URLEncode(regkey.c_str());
+        http_prop["regkey"] = URLEncode(regkey);
     }
 
     for(http_prop_t::const_iterator i=http_prop.begin();i!=http_prop.end();)
     {
         url += i->first;
-        url += "=";
+        url += '=';
         url += i->second;
         i++;
         if(i != http_prop.end())
-            url += "&";
+            url += '&';
     }
 
     ACE::HTTP::Status::Code statusCode;

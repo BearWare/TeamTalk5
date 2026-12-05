@@ -97,8 +97,8 @@ static std::unique_ptr<MsgBlock> MakeMsgBlock(ClientEvent event,
 TTMsgQueue::TTMsgQueue()
     : m_suspender(nullptr)
 #if defined(WIN32)
-    , m_hKeyWnd(0)
-    , m_hWnd(0)
+    , m_hKeyWnd(nullptr)
+    , m_hWnd(nullptr)
     , m_EventHWndMsg(0)
     , m_EventHKeyWndMsg(0)
 #endif
@@ -108,8 +108,8 @@ TTMsgQueue::TTMsgQueue()
 
 #if defined(WIN32)
 TTMsgQueue::TTMsgQueue(HWND m_hWnd, UINT eventMsg)
-    : m_suspender(0)
-    , m_hKeyWnd(0)
+    : m_suspender(nullptr)
+    , m_hKeyWnd(nullptr)
     , m_hWnd(m_hWnd)
     , m_EventHWndMsg(eventMsg)
     , m_EventHKeyWndMsg(0)
@@ -178,7 +178,7 @@ void TTMsgQueue::EnqueueMsg(std::unique_ptr<MsgBlock> mb)
     }
 
 #if defined(WIN32)
-    if(m_hWnd)
+    if(m_hWnd != nullptr)
         ::PostMessage(m_hWnd, m_EventHWndMsg, 0, 0);
 #endif
 }
@@ -668,7 +668,7 @@ void TTMsgQueue::OnKeyDown(UINT nVK)
     *msg->active = TRUE;
     EnqueueMsg(std::move(mb));
 
-    if(m_hKeyWnd)
+    if(m_hKeyWnd != nullptr)
     {
         BOOL b = ::PostMessage(m_hKeyWnd, m_EventHKeyWndMsg, nVK, TRUE);
     }
@@ -682,7 +682,7 @@ void TTMsgQueue::OnKeyUp(UINT nVK)
     *msg->active = FALSE;
     EnqueueMsg(std::move(mb));
 
-    if(m_hKeyWnd)
+    if(m_hKeyWnd != nullptr)
     {
         BOOL b = ::PostMessage(m_hKeyWnd, m_EventHKeyWndMsg, nVK, FALSE);
     }

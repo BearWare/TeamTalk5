@@ -486,7 +486,7 @@ int SpeexOgg::PutEncoded(const char* enc_data, int len,
     m_last_timestamp = timestamp;
     m_last_packetno = packetno;
 
-    ogg_int64_t const total_samples = ((m_counter) * m_frame_size) + m_frame_size;
+    ogg_int64_t const total_samples = (m_counter * m_frame_size) + m_frame_size;
 
     ogg_packet op;
     op.packet = reinterpret_cast<unsigned char*>(const_cast<char*>(enc_data));
@@ -494,7 +494,7 @@ int SpeexOgg::PutEncoded(const char* enc_data, int len,
     op.b_o_s = 0;
     op.e_o_s = static_cast<long>(last);
     //do not modify unless also changing 'speex_granule_time(..)'
-    op.granulepos = ((m_counter)*m_frame_size) - m_lookahead;
+    op.granulepos = (m_counter*m_frame_size) - m_lookahead;
     op.granulepos = std::min(op.granulepos, total_samples);
 
     op.packetno = m_counter+1;
@@ -734,7 +734,7 @@ bool OpusFile::NewFile(const tstring& filename,
                                     /* Vendor String Length */
                                     0x0, 0x0, 0x0, 0x0,
                                     /* User Comment List Length */
-                                    0x0, 0x0, 0x0, 0x0};
+                                    0x0, 0x0, 0x0, 0x0,};
     op = {};
     op.packet = comment_data.data();
     op.bytes = comment_data.size();

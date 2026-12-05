@@ -61,7 +61,7 @@ namespace teamtalk {
     class JitterCalculator
     {
     public:
-        JitterCalculator(int userid):
+        explicit JitterCalculator(int userid):
             m_userid(userid){ };
 
         void SetConfig(const JitterControlConfig& config);

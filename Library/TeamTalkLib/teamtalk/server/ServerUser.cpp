@@ -254,8 +254,8 @@ ServerUser::CmdProcessing ServerUser::ProcessCommand(const std::string& cmdline,
     }
 
 #if defined(UNICODE)
-    tstring cmd = Utf8ToUnicode(tmp_cmd.c_str(), int(tmp_cmd.length()));
-    tstring command = Utf8ToUnicode(cmdline.c_str(), int(cmdline.length()));
+    tstring cmd = Utf8ToUnicode(tmp_cmd.c_str(), static_cast<int>(tmp_cmd.length()));
+    tstring command = Utf8ToUnicode(cmdline.c_str(), static_cast<int>(cmdline.length()));
 #else
     tstring const cmd = tmp_cmd.c_str();
     tstring const command = cmdline.c_str();
@@ -1851,7 +1851,7 @@ void ServerUser::DoFileReady()
 
     tstring command = SERVER_FILE_READY;
     AppendProperty(TT_TRANSFERID, m_filetransfer->transferid, command);
-    AppendProperty(TT_FILESIZE, static_cast<int64_t>(m_filetransfer->filesize), command);
+    AppendProperty(TT_FILESIZE, m_filetransfer->filesize, command);
     command += EOL;
 
     TransmitCommand(command);
@@ -1904,7 +1904,7 @@ void ServerUser::DoServerStats()
     const ServerStats& stats = m_servernode.GetServerStats();
     auto const uptime = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::system_clock::now() - stats.starttime);
-    uint64_t const msec = static_cast<uint64_t>(uptime.count());
+    auto const msec = static_cast<uint64_t>(uptime.count());
 
     tstring command;
     command = SERVER_STATS;

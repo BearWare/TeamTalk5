@@ -197,17 +197,17 @@ bool VersionSameOrLater(const tstring& check, const tstring& against)
 #if defined(UNICODE)
 std::string UnicodeToUtf8(const wchar_t* unicode, int len/* = -1*/)
 {
-    int srclen = len == -1? int(wcslen(unicode)) : len;
+    int srclen = len == -1? static_cast<int>(wcslen(unicode)) : len;
     if (srclen <= 0)
         return {};
 
-    std::vector<char> buffer(srclen * 4 + 1, 0);
+    std::vector<char> buffer((srclen * 4) + 1, 0);
     int size = WideCharToMultiByte(CP_UTF8, 0, unicode, srclen,
-                                   &buffer[0], int(buffer.size()), nullptr, nullptr);
+                                   buffer.data(), static_cast<int>(buffer.size()), nullptr, nullptr);
     assert(size >= 0);
     if (size <= 0)
         return {};
-    return std::string(&buffer[0], size);
+    return std::string(buffer.data(), size);
 }
 
 std::string UnicodeToUtf8(const tstring& str)
@@ -217,17 +217,17 @@ std::string UnicodeToUtf8(const tstring& str)
 
 tstring Utf8ToUnicode(const char* utf8, int len/* = -1*/)
 {    
-    int srclen = len == -1? int(strlen(utf8)) : len;
+    int srclen = len == -1? static_cast<int>(strlen(utf8)) : len;
     if (srclen <= 0)
         return {};
 
     std::vector<wchar_t> buffer(srclen + 1, 0);
     int size = MultiByteToWideChar(CP_UTF8, 0, utf8, srclen,
-                                   &buffer[0], int(buffer.size()));
+                                   buffer.data(), static_cast<int>(buffer.size()));
     assert(size >= 0);
     if (size <= 0)
         return {};
-    return tstring(&buffer[0], size);
+    return tstring(buffer.data(), size);
 }
 
 tstring Utf8ToUnicode(const std::string& utf8)
@@ -237,20 +237,20 @@ tstring Utf8ToUnicode(const std::string& utf8)
 
 std::string UnicodeToLocal(const tstring& wstr)
 {
-    std::vector<char> str(std::max(size_t(1), wstr.length() * 4));
-    int size = WideCharToMultiByte(GetConsoleCP(), 0, wstr.c_str(), int(wstr.length()),
-                                      &str[0], int(str.size()), NULL, NULL);
+    std::vector<char> str(std::max(static_cast<size_t>(1), wstr.length() * 4));
+    int size = WideCharToMultiByte(GetConsoleCP(), 0, wstr.c_str(), static_cast<int>(wstr.length()),
+                                      str.data(), static_cast<int>(str.size()), nullptr, nullptr);
     assert(size >= 0);
-    return &str[0];
+    return str.data();
 }
 
 tstring LocalToUnicode(const std::string& str)
 {
-    std::vector<wchar_t> wstr(std::max(size_t(1), str.length() * 4));
+    std::vector<wchar_t> wstr(std::max(static_cast<size_t>(1), str.length() * 4));
     std::size_t size = MultiByteToWideChar(GetConsoleCP(), 0, str.c_str(), -1,
-                                      &wstr[0], int(wstr.size()));
+                                      wstr.data(), static_cast<int>(wstr.size()));
     assert(size >= 0);
-    return &wstr[0];
+    return wstr.data();
 }
 
 std::string Utf8ToLocal(const char* local, int len/* = -1*/)
@@ -472,7 +472,7 @@ constexpr bool MYTRACE_TIMESTAMP = true;
 
 void MYTRACE(const tchar* trace_str, ...) // NOLINT(modernize-avoid-variadic-functions)
 {
-    va_list args;
+    va_list args = {};
     va_start(args, trace_str);
 #if defined(__ANDROID_API__) || defined(WIN32) || defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE || defined(TARGET_OS_SIMULATOR) && TARGET_OS_SIMULATOR
     constexpr int MAX_TRACESTRLEN = 512;
@@ -513,7 +513,7 @@ void MYTRACE(const tchar* trace_str, ...) // NOLINT(modernize-avoid-variadic-fun
 #if defined(__ANDROID_API__)
     __android_log_write(ANDROID_LOG_INFO, "bearware", &str_buf[0]);
 #elif defined(WIN32)
-    OutputDebugString(&str_buf[0]);
+    OutputDebugString(str_buf.data());
 #elif defined(TARGET_OS_IPHONE) && TARGET_OS_IPHONE || defined(TARGET_OS_SIMULATOR) && TARGET_OS_SIMULATOR
     os_log_info(OS_LOG_DEFAULT, "%{public}s", &str_buf[0]);
 #else
@@ -595,14 +595,12 @@ int64_t MyFile::Read(char* buf, std::streamsize size)
     auto newpos = m_file.tellg();
 
     // advance write pointer
-    if (!m_readonly)
+    if ((!m_readonly) && (!m_file.seekp(newpos)))
     {
-        if (!m_file.seekp(newpos))
-        {
-            assert(0 /* unable to advance write buffer */);
-            return -1;
-        }
+        assert(0 /* unable to advance write buffer */);
+        return -1;
     }
+
     assert(m_readonly || m_file.tellg() == m_file.tellp());
     return newpos - pos;
 }

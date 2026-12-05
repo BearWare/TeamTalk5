@@ -214,7 +214,7 @@ namespace teamtalk {
     private:
         enum CmdProcessing
         {
-            CMD_ABORT, CMD_SUSPENDED, CMD_DONE
+            CMD_ABORT, CMD_SUSPENDED, CMD_DONE,
         };
         CmdProcessing ProcessCommand(const std::string& cmdline, bool was_suspended);
         ErrorMsg HandleCommand(const tstring& cmd, const mstrings_t& properties);

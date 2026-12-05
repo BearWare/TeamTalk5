@@ -33,7 +33,7 @@
 class HotKeyListener
 {
 public:
-    virtual ~HotKeyListener() {}
+    virtual ~HotKeyListener() = default;
     virtual void OnHotKeyActive(int hotkeyid) = 0;
     virtual void OnHotKeyInactive(int hotkeyid) = 0;
     virtual void OnKeyDown(UINT nVK) = 0;
@@ -46,11 +46,8 @@ struct HotKeyHook
     intset_t keys;
     bool active;
     HotKeyListener* listener;
-    HotKeyHook()
+    HotKeyHook() : hotkeyid(0), active(false), listener(NULL)
     {
-        hotkeyid = 0;
-        active = false;
-        listener = NULL;
     }
 };
 
@@ -79,9 +76,9 @@ public:
 
 private:
     intset_t m_ActiveKeys;
-    typedef std::vector< HotKeyHook > hotkeys_t;
+    using hotkeys_t = std::vector< HotKeyHook >;
     hotkeys_t m_hotkeys;
-    typedef std::set<HotKeyListener*> keytesters_t;
+    using keytesters_t = std::set<HotKeyListener*>;
     keytesters_t m_keyTesters;
 };
 

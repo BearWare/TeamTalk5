@@ -79,7 +79,7 @@ constexpr auto IP_TOS_MULTIMEDIA_VIDEO = (0x1e << 2);
     class PacketHandler : public ACE_Event_Handler
     {
     public:
-        PacketHandler(ACE_Reactor* r);
+        explicit PacketHandler(ACE_Reactor* r);
         ~PacketHandler() override;
 
         bool Open(const ACE_INET_Addr &addr);

@@ -27,7 +27,7 @@
 #include "TTUnitTest.h"
 
 #if defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
-void CreateOpusFile(const MediaFileInfo& mfi, const tstring& oggfilename, const int FRAMESIZE);
+void CreateOpusFile(const MediaFileInfo& mfi, const tstring& oggfilename, int FRAMESIZE);
 #endif
 
 #endif

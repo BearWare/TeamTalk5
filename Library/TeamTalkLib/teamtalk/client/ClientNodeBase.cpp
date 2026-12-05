@@ -82,9 +82,8 @@ void ClientNodeBase::SuspendEventHandling(bool quit)
 
     // don't wait for thread to die if SuspendEventHandling() is called from reactor loop
     assert(quit || m_reactor_thread == ACE_OS::thr_self());
-    if (m_reactor_thread != ACE_OS::thr_self())
-        if (m_thread.joinable())
-            m_thread.join();
+    if ((m_reactor_thread != ACE_OS::thr_self()) && (m_thread.joinable()))
+        m_thread.join();
 
     MYTRACE(TTEXT("ClientNodeBase reactor thread %s.\n"), (quit ? TTEXT("quit") : TTEXT("suspended")));
 }

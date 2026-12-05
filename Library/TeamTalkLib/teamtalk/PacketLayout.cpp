@@ -136,7 +136,7 @@ namespace teamtalk
         int alloc_size = 0;
         alloc_size += FIELDVALUE_PREFIX + static_cast<int>(field_data.size());
 
-        out_field_data.push_back(std::vector<uint8_t>());
+        out_field_data.emplace_back();
         out_field_data.back().resize(alloc_size);
         uint8_t* data_buf = out_field_data.back().data();
         uint8_t* data_ptr = data_buf;
@@ -183,7 +183,7 @@ namespace teamtalk
         int alloc_size = 0;
         alloc_size += FIELDVALUE_PREFIX + static_cast<int>(field_data.size());
 
-        out_field_data.push_back(std::vector<uint8_t>());
+        out_field_data.emplace_back();
         out_field_data.back().resize(alloc_size);
         uint8_t* data_buf = out_field_data.back().data();
         uint8_t* data_ptr = data_buf;
@@ -402,7 +402,7 @@ namespace teamtalk
     uint8_t* FieldPacket::AllocData(std::size_t size, const uint8_t* data/* = nullptr*/)
     {
         std::vector<uint8_t> newdata;
-        if (data)
+        if (data != nullptr)
             newdata.assign(data, data + size);
         else
             newdata.resize(size);
@@ -484,9 +484,7 @@ namespace teamtalk
 #endif
     }
 
-    FieldPacket::~FieldPacket()
-    {
-    }
+    FieldPacket::~FieldPacket() = default;
 
     uint8_t* FieldPacket::FindFieldNonConst(uint8_t fieldtype) const
     {
@@ -2040,7 +2038,7 @@ namespace teamtalk
         {
             assert(packetnums[i+1] > packetnums[i]);
             //int so the loop ends when the range stops at 0xFFFF
-            for(int b_low=packetnums[i];b_low<=packetnums[i+1];b_low++)
+            for(int b_low=packetnums[i];std::cmp_less_equal(b_low,packetnums[i+1]);b_low++)
                 packets_ack.insert(static_cast<uint16_t>(b_low));
         }
         return true;

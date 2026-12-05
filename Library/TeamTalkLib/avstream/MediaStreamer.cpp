@@ -90,7 +90,7 @@ mediafile_streamer_t MakeMediaFileStreamer(const tstring& filename, const MediaS
     if (GetAVMediaFileProp(filename, ffmpegProp))
         streamer = std::make_shared<FFmpegStreamer>(filename, out_prop);
     else
-        streamer.reset(new MFStreamer(filename, out_prop));
+        streamer = std::make_shared<MFStreamer>(filename, out_prop);
 #elif defined(ENABLE_MEDIAFOUNDATION)
     streamer.reset(new MFStreamer(filename, out_prop));
 #elif defined(ENABLE_DSHOW)

@@ -1020,7 +1020,7 @@ namespace soundsystem {
                 std::scoped_lock<std::recursive_mutex> g3(PlayersLock());
                 std::scoped_lock<std::recursive_mutex> g4(DuplexLock());
 
-                if(m_input_streamers.size() || m_output_streamers.size() || m_duplex_streamers.size())
+                if(!m_input_streamers.empty() || !m_output_streamers.empty() || !m_duplex_streamers.empty())
                     return false;
             }
 
@@ -1037,7 +1037,7 @@ namespace soundsystem {
         bool InitSharedInputDevice(int samplerate, int channels, int framesize) override
         {
             std::scoped_lock<std::recursive_mutex> g(CaptureLock());
-            if (m_shared_streamcaptures.size())
+            if (!m_shared_streamcaptures.empty())
                 return false;
 
             m_shared_inputsamplerate = samplerate;
@@ -1049,7 +1049,7 @@ namespace soundsystem {
         bool InitSharedOutputDevice(int samplerate, int channels, int framesize) override
         {
             std::scoped_lock<std::recursive_mutex> g(PlayersLock());
-            if (m_shared_streamplayers.size())
+            if (!m_shared_streamplayers.empty())
                 return false;
 
             m_shared_outputsamplerate = samplerate;

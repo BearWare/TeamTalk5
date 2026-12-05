@@ -52,7 +52,7 @@ using namespace std::placeholders;
 
 enum {
 TIMEOUT_STOP_AUDIO_PLAYBACK =          30000,    //msec for timeout of when to stop stream
-TIMEOUT_STOP_VIDEOFILE_PLAYBACK =      5000
+TIMEOUT_STOP_VIDEOFILE_PLAYBACK =      5000,
 };
 
 int JitterCalculator::PacketReceived(const int streamid, const int nominal_delay, bool& isfirststreampacket)

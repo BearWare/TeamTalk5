@@ -136,7 +136,7 @@ audio_resampler_t MakeAudioResampler(const media::AudioFormat& informat,
     audio_resampler_t resampler;
     bool ret = false;
 #if defined(ENABLE_DMORESAMPLER)
-    auto dmo = new DMOResampler(informat, outformat, input_samples_size);
+    auto *dmo = new DMOResampler(informat, outformat, input_samples_size);
     resampler.reset(dmo);
     ret = dmo->Init(SAMPLEFORMAT_INT16, SAMPLEFORMAT_INT16);
     MYTRACE(TTEXT("Launched DMOResampler\n"));

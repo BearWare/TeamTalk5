@@ -118,7 +118,7 @@ namespace teamtalk {
         CLIENT_AUTHORIZED                = 0x00008000,
 
         CLIENT_STREAM_AUDIOFILE          = 0x00010000,
-        CLIENT_STREAM_VIDEOFILE          = 0x00020000
+        CLIENT_STREAM_VIDEOFILE          = 0x00020000,
     };
 
     using ClientFlags = uint32_t;
@@ -180,7 +180,7 @@ namespace teamtalk {
         , public FileTransferListener
     {
     public:
-        ClientNode(const tstring& version, ClientListener* listener);
+        ClientNode(tstring version, ClientListener* listener);
         ~ClientNode() override;
 
 #if defined(_DEBUG)

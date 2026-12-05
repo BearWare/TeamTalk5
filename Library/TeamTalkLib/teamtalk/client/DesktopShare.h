@@ -94,7 +94,7 @@ namespace teamtalk {
     class DesktopViewer : public DesktopSession
     {
     public:
-        DesktopViewer(const DesktopWindow& wnd);
+        explicit DesktopViewer(const DesktopWindow& wnd);
 
         void AddCompressedBlock(int block_no, const char* inbuf, int in_size);
         void AddDuplicateBlock(int src_block_no, int dest_block_no);

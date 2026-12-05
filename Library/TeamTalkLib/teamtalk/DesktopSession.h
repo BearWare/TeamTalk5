@@ -55,7 +55,7 @@ namespace teamtalk {
     {
     public:
         virtual ~DesktopSession() = default;
-        DesktopSession(const DesktopWindow& wnd);
+        explicit DesktopSession(const DesktopWindow& wnd);
         DesktopSession(const DesktopWindow& wnd, int bytes_per_line);
 
         bool IsValid() const;

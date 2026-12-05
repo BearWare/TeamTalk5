@@ -78,8 +78,8 @@ std::string PrintGetPassword(const std::string& input)
 
 #if defined(WIN32)
     HANDLE hStdin = GetStdHandle(STD_INPUT_HANDLE);
-    DWORD dwMode;
-    if (GetConsoleMode(hStdin, &dwMode))
+    DWORD dwMode = 0;
+    if (GetConsoleMode(hStdin, &dwMode) != 0)
     {
         dwMode &= ~ENABLE_ECHO_INPUT;
         SetConsoleMode(hStdin, dwMode);
@@ -150,7 +150,7 @@ void RotateLogfile(const tstring& cwd, const tstring& logname,
     {
         tstring const curfile = entry.path().filename().native();
         if(curfile.length()>logname.length() &&
-           curfile.substr(0, logname.length()) == logname)
+           curfile.starts_with(logname))
         {
             strings_t tokens = Tokenize(curfile, TTEXT("."));
             if(tokens.empty())

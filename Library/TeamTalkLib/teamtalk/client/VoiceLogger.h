@@ -159,7 +159,7 @@ namespace teamtalk {
     class VoiceLogger : public TimerListener
     {
     public:
-        VoiceLogger(VoiceLogListener* listener);
+        explicit VoiceLogger(VoiceLogListener* listener);
         ~VoiceLogger() override;
 
         int TimerEvent(uint32_t timer_event_id, long userdata) override;

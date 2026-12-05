@@ -45,7 +45,7 @@ using namespace teamtalk;
 using namespace std;
 
 #if defined(UNICODE)
-typedef std::wostringstream tostringstream;
+using tostringstream = std::wostringstream;
 #else
 using tostringstream = std::ostringstream;
 #endif
@@ -824,7 +824,7 @@ void ServerGuard::WebLoginComplete(ServerNode* servernode, uint32_t userid,
     }
 
     timer_userdata usr = {};
-    usr.src_userid = uint16_t(userid);
+    usr.src_userid = static_cast<uint16_t>(userid);
 
     int const ret = servernode->StartTimer(TIMERSRV_COMMAND_RESUME_ID, usr, ACE_Time_Value::zero);
     TTASSERT(ret >= 0);
@@ -832,7 +832,7 @@ void ServerGuard::WebLoginComplete(ServerNode* servernode, uint32_t userid,
 
 #endif /* ENABLE_TEAMTALKPRO */
 
-ErrorMsg ServerGuard::AuthenticateUser(ServerNode* servernode, ServerUser& user, UserAccount& useraccount)
+ErrorMsg ServerGuard::AuthenticateUser(ServerNode*  servernode, ServerUser& user, UserAccount& useraccount)
 {
     BannedUser ban;
     ban.ipaddr = user.GetIpAddress();
@@ -865,7 +865,7 @@ ErrorMsg ServerGuard::AuthenticateUser(ServerNode* servernode, ServerUser& user,
         }
 
         MYTRACE(TTEXT("Starting BearWare.dk WebLogin for %s\n"), useraccount.username.c_str());
-        std::thread mythr(&ServerGuard::WebLoginBearWare, this, servernode, uint32_t(user.GetUserID()), useraccount);
+        std::thread mythr(&ServerGuard::WebLoginBearWare, this, servernode, static_cast<uint32_t>(user.GetUserID()), useraccount);
         mythr.detach();
 
         return TT_SRVERR_COMMAND_SUSPEND;
@@ -984,11 +984,10 @@ ErrorMsg ServerGuard::AddUserBan(const ServerUser&  /*banner*/, const BannedUser
 
 ErrorMsg ServerGuard::RemoveUserBan(const ServerUser&  /*user*/, const BannedUser& ban)
 {
-    if ((ban.bantype & BANTYPE_CHANNEL) == BANTYPE_NONE)
-    {
-        if(!m_settings.RemoveUserBan(ban))
-            return ErrorMsg(TT_CMDERR_BAN_NOT_FOUND);
-    }
+    if (((ban.bantype & BANTYPE_CHANNEL) == BANTYPE_NONE) && (!m_settings.RemoveUserBan(ban)))
+    
+        return ErrorMsg(TT_CMDERR_BAN_NOT_FOUND);
+    
     return ErrorMsg(TT_CMDERR_SUCCESS);
 }
 

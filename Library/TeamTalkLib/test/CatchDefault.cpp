@@ -188,7 +188,7 @@ TEST_CASE("Reject malformed 12-bit packet arrays", "[packet]")
     {
         const std::array<char, 2> block_data = {1, 2};
         map_block_t input_blocks = {
-            {7, DesktopBlock{.block_data=block_data.data(), .block_size=static_cast<uint16_t>(block_data.size())}}
+            {7, DesktopBlock{.block_data=block_data.data(), .block_size=static_cast<uint16_t>(block_data.size())}},
         };
         DesktopPacket packet(1, 2, 3, 51, 20, 0, 0, 1, input_blocks,
                              block_frags_t{}, mmap_dup_blocks_t{});
@@ -962,7 +962,7 @@ TEST_CASE("testSSLNonBlockConnector")
     {
         ACE_Reactor* m_rr;
     public:
-        MyClass(ACE_Reactor* r) : m_rr(r) {}
+        explicit MyClass(ACE_Reactor* r) : m_rr(r) {}
         void OnOpened(CryptStreamHandler::StreamHandler_t& /*streamer*/) override { }
         void OnClosed(CryptStreamHandler::StreamHandler_t& /*streamer*/) override { }
         bool OnReceive(CryptStreamHandler::StreamHandler_t& /*streamer*/, const char* buff, int /*len*/) override
@@ -1001,7 +1001,7 @@ TEST_CASE("testSSLBlockingConnector")
     {
         ACE_Reactor* m_rr;
     public:
-        MyClass(ACE_Reactor* r) : m_rr(r) {}
+        explicit MyClass(ACE_Reactor* r) : m_rr(r) {}
         void OnOpened(CryptStreamHandler::StreamHandler_t& /*streamer*/) override { }
         void OnClosed(CryptStreamHandler::StreamHandler_t&  /*streamer*/) override { }
         bool OnReceive(CryptStreamHandler::StreamHandler_t&  /*streamer*/, const char* buff, int /*len*/) override
@@ -1038,7 +1038,7 @@ TEST_CASE("testConnector")
     {
         ACE_Reactor* m_rr;
     public:
-        MyClass(ACE_Reactor* r) : m_rr(r) {}
+        explicit MyClass(ACE_Reactor* r) : m_rr(r) {}
         void OnOpened(DefaultStreamHandler::StreamHandler_t&  /*streamer*/) override {m_rr->end_reactor_event_loop();}
         void OnClosed(DefaultStreamHandler::StreamHandler_t&  /*streamer*/) override {}
         bool OnReceive(DefaultStreamHandler::StreamHandler_t&  /*streamer*/, const char* /*buff*/, int /*len*/) override { return true; }
@@ -1067,14 +1067,14 @@ TEST_CASE("testConnector")
 int paSamples = 0;
 uint32_t paTimeStamp = 0;
 
-int Foo_StreamCallback(const void* inputBuffer, void* outputBuffer,
+int Foo_StreamCallback(const void*  /*inputBuffer*/, void*  /*outputBuffer*/,
     unsigned long framesPerBuffer,
-    const PaStreamCallbackTimeInfo* timeInfo,
-    PaStreamCallbackFlags statusFlags,
-    void* pUserData)
+    const PaStreamCallbackTimeInfo*  /*timeInfo*/,
+    PaStreamCallbackFlags  /*statusFlags*/,
+    void*  /*pUserData*/)
 {
     paSamples += framesPerBuffer;
-    if (!paTimeStamp)
+    if (paTimeStamp == 0u)
         paTimeStamp = GETTIMESTAMP();
 
     return paContinue;
@@ -1095,7 +1095,7 @@ TEST_CASE("PortAudioRaw_SamplesPerSec")
     if (hostApi != paHostApiNotFound)
     {
         const PaHostApiInfo* hostapi = Pa_GetHostApiInfo(hostApi);
-        if (hostapi)
+        if (hostapi != nullptr)
         {
             inputdeviceid = hostapi->defaultInputDevice;
             outputdeviceid = hostapi->defaultOutputDevice;
@@ -1108,23 +1108,23 @@ TEST_CASE("PortAudioRaw_SamplesPerSec")
     PaStreamParameters outputParameters = {};
     outputParameters.device = outputdeviceid;
     outputParameters.channelCount = 1;
-    outputParameters.hostApiSpecificStreamInfo = NULL;
+    outputParameters.hostApiSpecificStreamInfo = nullptr;
     outputParameters.sampleFormat = paInt16;
     outputParameters.suggestedLatency = ininfo->defaultLowOutputLatency;
 
-    PaStream* outstream;
+    PaStream* outstream = nullptr;
     err = Pa_OpenStream(&outstream, nullptr, &outputParameters,
-                        ininfo->defaultSampleRate, uint32_t(ininfo->defaultSampleRate * .04),
-                        paClipOff, Foo_StreamCallback, static_cast<void*> (0));
+                        ininfo->defaultSampleRate, static_cast<uint32_t>(ininfo->defaultSampleRate * .04),
+                        paClipOff, Foo_StreamCallback, static_cast<void*> (nullptr));
 
     REQUIRE(Pa_StartStream(outstream) == paNoError);
     while (paSamples < ininfo->defaultSampleRate * 2)
     {
         Pa_Sleep(1000);
 
-        auto samplesDurationMSec = PCM16_SAMPLES_DURATION(paSamples, int(ininfo->defaultSampleRate));
+        auto samplesDurationMSec = PCM16_SAMPLES_DURATION(paSamples, static_cast<int>(ininfo->defaultSampleRate));
         auto durationMSec = GETTIMESTAMP() - paTimeStamp;
-        auto skew = int(samplesDurationMSec - durationMSec);
+        auto skew = static_cast<int>(samplesDurationMSec - durationMSec);
         // std::cout << "Samples duration: " << samplesDurationMSec << " / " << durationMSec << "  " << skew << std::endl;
 
         REQUIRE(skew < 0.08 * 1000);
@@ -1144,7 +1144,7 @@ TEST_CASE("PortAudio_SamplesPerSec")
     auto snd = soundsystem::GetInstance();
     auto grp = snd->OpenSoundGroup();
 
-    int inputdeviceid, outputdeviceid;
+    int inputdeviceid = 0, outputdeviceid = 0;
     REQUIRE(snd->GetDefaultDevices(soundsystem::SOUND_API_WASAPI, inputdeviceid, outputdeviceid));
     soundsystem::devices_t devs;
     REQUIRE(snd->GetSoundDevices(devs));
@@ -1166,9 +1166,9 @@ TEST_CASE("PortAudio_SamplesPerSec")
         uint32_t& samples, &starttime;
     public:
         MyStream(uint32_t& s, uint32_t& st) : samples(s), starttime(st) {}
-        bool StreamPlayerCb(const soundsystem::OutputStreamer& streamer, short* buffer, int framesPerBuffer)
+        bool StreamPlayerCb(const soundsystem::OutputStreamer&  /*streamer*/, short*  /*buffer*/, int framesPerBuffer) override
         {
-            if (!starttime)
+            if (starttime == 0u)
                 starttime = GETTIMESTAMP();
             samples += framesPerBuffer;
             return true;
@@ -1178,13 +1178,13 @@ TEST_CASE("PortAudio_SamplesPerSec")
     REQUIRE(snd->OpenOutputStream(&player, outputdeviceid, grp, SAMPLERATE, CHANNELS, uint32_t(SAMPLERATE * 0.04)));
     REQUIRE(snd->StartStream(&player));
 
-    while (samples < uint32_t(outdev.default_samplerate * 2))
+    while (std::cmp_less(samples ,outdev.default_samplerate * 2))
     {
         Pa_Sleep(1000);
 
-        auto samplesDurationMSec = PCM16_SAMPLES_DURATION(samples, int(outdev.default_samplerate));
+        auto samplesDurationMSec = PCM16_SAMPLES_DURATION(samples, outdev.default_samplerate);
         auto durationMSec = GETTIMESTAMP() - starttime;
-        auto skew = int(samplesDurationMSec - durationMSec);
+        auto skew = static_cast<int>(samplesDurationMSec - durationMSec);
 
         // std::cout << "Samples duration: " << samplesDurationMSec << " / " << durationMSec << "  " << skew << std::endl;
 
@@ -1252,8 +1252,8 @@ TEST_CASE("ReactorLockedTimerStart_BUG")
         VoiceLogger m_vlog;
     public:
         MyClientNode() : m_vlog(this) {}
-        void OnMediaFileStatus(int , teamtalk::MediaFileStatus ,
-            const teamtalk::VoiceLogFile& ) override {}
+        void OnMediaFileStatus(int  /*userid*/, teamtalk::MediaFileStatus  /*status*/,
+            const teamtalk::VoiceLogFile&  /*vlog*/) override {}
 
         bool SoundDuplexMode() override { return false; }
 
@@ -1261,24 +1261,24 @@ TEST_CASE("ReactorLockedTimerStart_BUG")
         // Get ID of current channel (0 = not set)
         int GetChannelID() override { return 0; }
 
-        bool QueuePacket(packet_ptr_t) override { return 0; }
+        bool QueuePacket(packet_ptr_t /*packet*/) override { return 0; }
         VoiceLogger& GetVoiceLogger() override { return m_vlog; }
 
-        void AudioUserCallback(int , teamtalk::StreamType ,
-                               const media::AudioFrame & ) override {}
+        void AudioUserCallback(int  /*userid*/, teamtalk::StreamType  /*st*/,
+                               const media::AudioFrame &  /*audio_frame*/) override {}
 
-        int TimerEvent(uint32_t , long ) override
+        int TimerEvent(uint32_t  /*timer_event_id*/, long  /*userdata*/) override
         {
             return 0;
         }
-        void StreamDuplexCb(const DuplexStreamer&, const short*, short*, int) override {}
+        void StreamDuplexCb(const DuplexStreamer& /*streamer*/, const short* /*input_buffer*/, short* /*output_buffer*/, int /*samples*/) override {}
         SoundDeviceFeatures GetDuplexFeatures() override { return soundsystem::SOUNDDEVICEFEATURE_NONE; }
     } myclient;
 
     std::condition_variable cv_locked, cv_hold;;
     std::mutex mtx;
     bool locked = false;
-    auto reactorlock = [&]()
+    auto reactorlock = [&]
     {
         guard_t g(myclient.ReactorLock());
         {
@@ -1299,7 +1299,7 @@ TEST_CASE("ReactorLockedTimerStart_BUG")
         REQUIRE(cv_locked.wait_for(lck, std::chrono::milliseconds(DEFWAIT), [&locked]() { return locked; }));
     }
 
-    auto reactor = myclient.GetEventLoop();
+    auto *reactor = myclient.GetEventLoop();
     // Cannot schedule_timer because ClientNode::reactor_lock() is locked by 'tr'-thread
     myclient.StartUserTimer(1 | USER_TIMER_MASK, 123, 0, ACE_Time_Value::zero, ACE_Time_Value::zero);
 
@@ -1350,7 +1350,7 @@ TEST_CASE("OPUSFileEncDec")
             int samples = 0;
             while ((samples = wavfile.ReadSamples(buf.data(), FRAMESIZE)) > 0)
             {
-                REQUIRE(opusenc.Encode(buf.data(), FRAMESIZE, samples != FRAMESIZE) >= 0);
+                REQUIRE(opusenc.Encode(buf.data(), FRAMESIZE, std::cmp_not_equal(samples, FRAMESIZE)) >= 0);
             }
             opusenc.Close();
             wavfile.Close();
@@ -1374,7 +1374,7 @@ TEST_CASE("OPUSFileEncDec")
                 if (opusbuf == nullptr)
                     break;
 
-                REQUIRE(opusdec.Decode(reinterpret_cast<const char*>(opusbuf), bytes, buf.data(), FRAMESIZE) == FRAMESIZE);
+                REQUIRE(std::cmp_equal(opusdec.Decode(reinterpret_cast<const char*>(opusbuf), bytes, buf.data(), FRAMESIZE), FRAMESIZE));
                 wavfile.AppendSamples(buf.data(), FRAMESIZE);
             }
 
@@ -1453,7 +1453,7 @@ TEST_CASE("OPUSFileSeek")
                                             static_cast<uint32_t>(mfi.uDurationMSec * 0.777),
                                             static_cast<uint32_t>(mfi.uDurationMSec * 0.333),
                                             static_cast<uint32_t>(mfi.uDurationMSec * 1.0),
-                                            static_cast<uint32_t>(mfi.uDurationMSec * 0.0)};
+                                            static_cast<uint32_t>(mfi.uDurationMSec * 0.0),};
 
     for (uint32_t const sp : seekpositions)
     {
@@ -1880,7 +1880,7 @@ std::pair<int, int> AudioThreadEncodeFrames(const teamtalk::AudioCodec& codec, i
 
     std::vector<short> pcm(static_cast<size_t>(cb_samples) * static_cast<size_t>(channels));
     for (size_t i = 0; i < pcm.size(); ++i)
-        pcm[i] = static_cast<short>((static_cast<int>(i) % 64) * 512 - 16384); // non-silent input
+        pcm[i] = static_cast<short>(((static_cast<int>(i) % 64) * 512) - 16384); // non-silent input
 
     media::AudioFrame frame(media::AudioFormat(samplerate, channels), pcm.data(), cb_samples);
     frame.force_enc = true; // make ProcessAudioFrame() run the encoder
@@ -2008,7 +2008,7 @@ TEST_CASE("AudioThread queue overflow boundary")
         // high water mark set by AudioThread::StartEncoder(): one second of audio
         // plus room for the frame headers
         size_t const max_queue = PCM16_BYTES(samplerate, channels) +
-            (1 + (samplerate / cb_samples)) * sizeof(media::AudioFrame);
+            ((1 + (samplerate / cb_samples)) * sizeof(media::AudioFrame));
 
         // ACE_Message_Queue::enqueue() with a zero timeout fails once
         // cur_bytes_ >= high_water_mark_, checked *before* the new block is added,
@@ -2137,9 +2137,9 @@ TEST_CASE("AudioMuxerMixedAudioDifferentUserFormats")
     // submitting a constant-valued signal so the mix is predictable
     struct UserSrc { int userid; media::AudioFormat fmt; int framesize; short value; };
     const std::vector<UserSrc> users = {
-        { 1, media::AudioFormat(16000, 1), 16000 / 50, 1000 },
-        { 2, media::AudioFormat(8000, 1),   8000 / 50, 2000 },  // upsampled by muxer
-        { 3, media::AudioFormat(48000, 2),  48000 / 50, 3000 }, // downsampled, stereo->mono
+        { .userid=1, .fmt=media::AudioFormat(16000, 1), .framesize=16000 / 50, .value=1000 },
+        { .userid=2, .fmt=media::AudioFormat(8000, 1),   .framesize=8000 / 50, .value=2000 },  // upsampled by muxer
+        { .userid=3, .fmt=media::AudioFormat(48000, 2),  .framesize=48000 / 50, .value=3000 }, // downsampled, stereo->mono
     };
 
     // expected mix = sum of each user's constant signal resampled to the
@@ -2176,7 +2176,7 @@ TEST_CASE("AudioMuxerMixedAudioDifferentUserFormats")
             if (frm.userdata != teamtalk::STREAMTYPE_NONE) // skip silence frames
             {
                 voice_frames.emplace_back(frm.input_buffer,
-                                           frm.input_buffer + static_cast<size_t>(frm.input_samples) * FMT.channels);
+                                           frm.input_buffer + (static_cast<size_t>(frm.input_samples) * FMT.channels));
             }
         }
     }
@@ -2398,7 +2398,7 @@ TEST_CASE("ACE_Message_Queue test")
     msg_queue_t msgs;
     msgs.high_water_mark(2048);
 
-    ACE_Message_Block* mb = new ACE_Message_Block(1024);
+    auto* mb = new ACE_Message_Block(1024);
     std::array<char, 64> buf = {"this is a looooong message"};
     mb->copy(buf.data(), sizeof(buf));
     REQUIRE(msgs.enqueue(mb));
@@ -2661,12 +2661,13 @@ TEST_CASE("MsgQueue test")
         constexpr int TOTAL = PRODUCERS * PER_PRODUCER;
         std::atomic<int> put_failures{0};
         std::vector<std::thread> producers;
+        producers.reserve(PRODUCERS);
         for (int p = 0; p < PRODUCERS; ++p)
             producers.emplace_back([&, p] {
                 for (int i = 0; i < PER_PRODUCER; ++i)
                 {
                     auto b = std::make_unique<MsgBlock>(sizeof(int));
-                    int const v = p * PER_PRODUCER + i + 1;
+                    int const v = (p * PER_PRODUCER) + i + 1;
                     std::memcpy(b->Data(), &v, sizeof(v));
                     if (!q.Put(std::move(b)))
                         ++put_failures;

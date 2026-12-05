@@ -167,8 +167,8 @@ int DMOResampler::Resample(const short* input_samples, int input_samples_cnt,
     DMO_OUTPUT_DATA_BUFFER dodb = {};
     auto *pInputWav = reinterpret_cast<WAVEFORMATEX *>(m_mt_input.pbFormat);
     auto *pOutputWav = reinterpret_cast<WAVEFORMATEX *>(m_mt_output.pbFormat);
-    IMediaBuffer *input_mb = NULL;
-    IMediaBuffer *output_mb = NULL;
+    IMediaBuffer *input_mb = nullptr;
+    IMediaBuffer *output_mb = nullptr;
     int ret = 0;
 
     long const inbufsize = PCM16_BYTES(input_samples_cnt, pInputWav->nChannels);

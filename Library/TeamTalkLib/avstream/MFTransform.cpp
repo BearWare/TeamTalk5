@@ -33,6 +33,7 @@
 #include <atlbase.h>
 
 #include <cassert>
+#include <memory>
 
 constexpr auto MFT_INIT_FLAGS = (MFT_ENUM_FLAG_SORTANDFILTER |
                                  MFT_ENUM_FLAG_LOCALMFT |
@@ -57,7 +58,7 @@ public:
     MFTransformImpl(IMFMediaType* pInputType, const GUID& dest_videoformat, bool decoder, MFTransform* endpoint = nullptr)
     {
         m_endpoint.reset(endpoint);
-        HRESULT hr;
+        HRESULT hr = 0;
         MFT_REGISTER_TYPE_INFO tininfo, toutinfo;
 
         // get input info
@@ -169,7 +170,7 @@ public:
     MFTransformImpl(IMFMediaType* pInputType, IMFMediaType* pOutputType, int nAudioOutputSamples,
                     const tchar* szOutputFilename = nullptr)
     {
-        HRESULT hr;
+        HRESULT hr = 0;
         MFT_REGISTER_TYPE_INFO tininfo, toutinfo;
         DWORD dwTypeIndex = 0;
         CComPtr<IMFMediaType> pTmpMedia;
@@ -230,15 +231,15 @@ public:
         if (FAILED(hr))
             return;
 
-        m_outputaudiofmt = media::AudioFormat(int(uOutputSampleRate), int(uOutputChannels));
+        m_outputaudiofmt = media::AudioFormat(static_cast<int>(uOutputSampleRate), static_cast<int>(uOutputChannels));
         m_audio_samples = nAudioOutputSamples;
 
-        if (szOutputFilename)
+        if (szOutputFilename != nullptr)
         {
-            m_audiofile.reset(new WaveFile());
+            m_audiofile = std::make_shared<WaveFile>();
             std::vector<char> header;
-            auto lpWaveFormatEx = MediaTypeToWaveFormatEx(GetOutputType(), header);
-            if (header.empty() || !m_audiofile->NewFile(szOutputFilename, lpWaveFormatEx, int(header.size())))
+            auto *lpWaveFormatEx = MediaTypeToWaveFormatEx(GetOutputType(), header);
+            if (header.empty() || !m_audiofile->NewFile(szOutputFilename, lpWaveFormatEx, static_cast<int>(header.size())))
                 return;
         }
 
@@ -257,8 +258,8 @@ public:
     MFTransformImpl(IMFMediaType* pInputType, const GUID& audiooutputformat, UINT uBitrate,
                     const tchar* szOutputFilename = nullptr)
     {
-        HRESULT hr;
-        MFT_REGISTER_TYPE_INFO tininfo, toutinfo = { MFMediaType_Audio, audiooutputformat };
+        HRESULT hr = 0;
+        MFT_REGISTER_TYPE_INFO tininfo, toutinfo = { .guidMajorType=MFMediaType_Audio, .guidSubtype=audiooutputformat };
         DWORD dwTypeIndex = 0;
         CComPtr<IMFMediaType> pTmpMedia, pOutputType;
         UINT32 uInputSampleRate = 0, uInputChannels = 0;
@@ -301,7 +302,7 @@ public:
             MYTRACE(TTEXT("%u@%u Requested bitrate: %u. Available bitrates:\n"), uInputChannels, uInputSampleRate, uBitrate);
             while(SUCCEEDED(m_pMFT->GetOutputAvailableType(m_dwOutputID, dwTypeIndex, &pTmpMedia)))
             {
-                UINT uChannels, uSampleRate, uBytesPerSecond;
+                UINT uChannels = 0, uSampleRate = 0, uBytesPerSecond = 0;
                 hr = pTmpMedia->GetUINT32(MF_MT_AUDIO_NUM_CHANNELS, &uChannels);
                 assert(SUCCEEDED(hr));
 
@@ -353,16 +354,16 @@ public:
         if(FAILED(hr))
             return;
 
-        if (szOutputFilename)
+        if (szOutputFilename != nullptr)
         {
-            m_audiofile.reset(new WaveFile());
+            m_audiofile = std::make_shared<WaveFile>();
             std::vector<char> header;
-            auto lpWaveFormatEx = MediaTypeToWaveFormatEx(GetOutputType(), header);
-            if (header.empty() || !m_audiofile->NewFile(szOutputFilename, lpWaveFormatEx, int(header.size())))
+            auto *lpWaveFormatEx = MediaTypeToWaveFormatEx(GetOutputType(), header);
+            if (header.empty() || !m_audiofile->NewFile(szOutputFilename, lpWaveFormatEx, static_cast<int>(header.size())))
                 return;
         }
 
-        m_outputaudiofmt = media::AudioFormat(int(uInputSampleRate), int(uInputChannels));
+        m_outputaudiofmt = media::AudioFormat(static_cast<int>(uInputSampleRate), static_cast<int>(uInputChannels));
 
         assert(m_outputaudiofmt.IsValid());
 
@@ -376,18 +377,18 @@ public:
     }
 
 
-    ~MFTransformImpl()
+    ~MFTransformImpl() override
     {
         if (m_audiofile)
         {
             Drain();
             for (auto& mb : RetrieveAudioFrames())
             {
-                m_audiofile->AppendData(mb->RdPtr(), int(mb->Length()));
+                m_audiofile->AppendData(mb->RdPtr(), static_cast<int>(mb->Length()));
             }
         }
 
-        if(m_cMFTs)
+        if(m_cMFTs != 0u)
             CoTaskMemFree(m_pMFTs);
     }
 
@@ -398,7 +399,7 @@ public:
         if (!m_pMFT)
             return nullptr;
 
-        HRESULT hr;
+        HRESULT hr = 0;
         CComPtr<IMFMediaType> pMediaType;
         hr = m_pMFT->GetInputCurrentType(m_dwInputID, &pMediaType);
         assert(SUCCEEDED(hr));
@@ -407,7 +408,7 @@ public:
 
     CComPtr<IMFMediaType> GetOutputType() override
     {
-        HRESULT hr;
+        HRESULT hr = 0;
         CComPtr<IMFMediaType> pMediaType;
         hr = m_pMFT->GetOutputCurrentType(m_dwOutputID, &pMediaType);
         assert(SUCCEEDED(hr));
@@ -418,7 +419,7 @@ public:
     {
         assert(Ready());
 
-        HRESULT hr;
+        HRESULT hr = 0;
         hr = m_pMFT->ProcessInput(m_dwInputID, pInSample, 0);
         MYTRACE_COND(hr == MF_E_NOTACCEPTING, TTEXT("Now enough input to generate output\n"));
         switch(hr)
@@ -445,7 +446,7 @@ public:
             return TRANSFORM_ERROR;
         case S_OK :
         {
-            DWORD dwFlags;
+            DWORD dwFlags = 0;
             hr = m_pMFT->GetOutputStatus(&dwFlags);
             if (SUCCEEDED(hr) && dwFlags == MFT_OUTPUT_STATUS_SAMPLE_READY)
                 return TRANSFORM_IO_SUCCESS;
@@ -459,7 +460,7 @@ public:
 
     TransformState SubmitSample(const media::VideoFrame& frame) override
     {
-        HRESULT hr;
+        HRESULT hr = 0;
         CComPtr<IMFSample> pSample;
         CComPtr<IMFMediaBuffer> pMediaBuffer;
 
@@ -467,7 +468,7 @@ public:
         if(FAILED(hr))
             goto fail;
 
-        hr = pSample->SetSampleTime(LONGLONG(frame.timestamp) * 10000);
+        hr = pSample->SetSampleTime(static_cast<LONGLONG>(frame.timestamp) * 10000);
         if(FAILED(hr))
             goto fail;
 
@@ -486,7 +487,7 @@ public:
         if(FAILED(hr))
             goto fail;
 
-        assert(dwMaxSize == frame.frame_length);
+        assert(std::cmp_equal(dwMaxSize, frame.frame_length));
         memcpy_s(pBuffer, dwMaxSize, frame.frame, frame.frame_length);
         hr = pMediaBuffer->SetCurrentLength(frame.frame_length);
         assert(SUCCEEDED(hr));
@@ -513,7 +514,7 @@ public:
     {
         auto pSample = CreateSample(frame);
 
-        if (pSample)
+        if (pSample != nullptr)
         {
             return SubmitSample(pSample);
         }
@@ -525,9 +526,9 @@ public:
     {
         assert(Ready());
 
-        HRESULT hr;
+        HRESULT hr = 0;
 
-        DWORD dwStatus;
+        DWORD dwStatus = 0;
 
         std::vector< CComPtr<IMFSample> > outputsamples;
 
@@ -549,14 +550,14 @@ public:
             mftOutputData.dwStatus = 0;
             mftOutputData.pEvents = nullptr;
 
-            if(mftStreamInfo.dwFlags & (MFT_OUTPUT_STREAM_PROVIDES_SAMPLES | MFT_OUTPUT_STREAM_CAN_PROVIDE_SAMPLES))
+            if ((mftStreamInfo.dwFlags & (MFT_OUTPUT_STREAM_PROVIDES_SAMPLES | MFT_OUTPUT_STREAM_CAN_PROVIDE_SAMPLES)) != 0u)
             {
                 mftOutputData.pSample = nullptr;
             }
             else
             {
                 DWORD dwBufSize = mftStreamInfo.cbSize;
-                if (m_audio_samples)
+                if (m_audio_samples != 0)
                 {
                     assert(m_outputaudiofmt.IsValid());
                     dwBufSize = static_cast<DWORD>(PCM16_BYTES(m_audio_samples, m_outputaudiofmt.channels));
@@ -567,7 +568,7 @@ public:
                     return imfsamples_t();
 
                 CComPtr<IMFMediaBuffer> pBufferOut;
-                if(mftStreamInfo.cbAlignment)
+                if(mftStreamInfo.cbAlignment != 0u)
                 {
                     hr = MFCreateAlignedMemoryBuffer(dwBufSize, mftStreamInfo.cbAlignment - 1, &pBufferOut);
                 }
@@ -588,7 +589,7 @@ public:
 
             hr = m_pMFT->ProcessOutput(0, 1, &mftOutputData, &dwStatus);
 
-            if(mftOutputData.pEvents)
+            if(mftOutputData.pEvents != nullptr)
                 mftOutputData.pEvents->Release();
 
             switch(hr)
@@ -606,8 +607,8 @@ public:
                 assert(hr != MF_E_TRANSFORM_TYPE_NOT_SET);
                 return imfsamples_t();
             case S_OK:
-                if (mftOutputData.pSample)
-                    outputsamples.push_back(mftOutputData.pSample);
+                if (mftOutputData.pSample != nullptr)
+                    outputsamples.emplace_back(mftOutputData.pSample);
                 break;
             case MF_E_TRANSFORM_NEED_MORE_INPUT:
                 break;
@@ -624,7 +625,7 @@ public:
         //if(FAILED(hr))
         //    return imfsamples_t();
 
-        if (m_endpoint.get())
+        if (m_endpoint.get() != nullptr)
         {
             std::vector< CComPtr<IMFSample> > endpointsamples;
 
@@ -633,7 +634,7 @@ public:
                 auto endpointresult = m_endpoint->ProcessSample(pSample);
                 endpointsamples.insert(endpointsamples.end(), endpointresult.begin(), endpointresult.end());
             }
-            outputsamples = endpointsamples;
+            outputsamples = std::move(endpointsamples);
         }
 
         return outputsamples;
@@ -644,7 +645,7 @@ public:
         if (!m_pMFT)
             return false;
 
-        HRESULT hr;
+        HRESULT hr = 0;
         hr = m_pMFT->ProcessMessage(MFT_MESSAGE_COMMAND_DRAIN, m_dwInputID);
         return SUCCEEDED(hr);
     }
@@ -657,7 +658,7 @@ public:
         for (auto& pSample: samples)
         {
             assert(pSample);
-            if(!pSample.p)
+            if(pSample.p == nullptr)
                 continue;
 
             assert(m_outputvideofmt.IsValid());
@@ -674,7 +675,7 @@ public:
         for(auto& pSample : samples)
         {
             assert(pSample);
-            if(!pSample.p)
+            if(pSample.p == nullptr)
                 continue;
 
             assert(m_outputaudiofmt.IsValid());
@@ -692,7 +693,7 @@ public:
         for(auto& pSample : samples)
         {
             assert(pSample);
-            if(!pSample.p)
+            if(pSample.p == nullptr)
                 continue;
 
             auto mbs = ConvertRawSample(pSample);
@@ -832,7 +833,7 @@ public:
             for(auto& mb : result)
             {
                 assert(mb->Length());
-                m_audiofile->AppendData(mb->RdPtr(), int(mb->Length()));
+                m_audiofile->AppendData(mb->RdPtr(), static_cast<int>(mb->Length()));
             }
         }
 
@@ -844,7 +845,7 @@ public:
 mftransform_t MFTransform::Create(IMFMediaType* pInputType, const GUID& dest_videoformat)
 {
     std::unique_ptr<MFTransformImpl> result;
-    result.reset(new MFTransformImpl(pInputType, dest_videoformat, false));
+    result = std::make_unique<MFTransformImpl>(pInputType, dest_videoformat, false);
     if (!result->Ready())
     {
         result.reset();
@@ -852,16 +853,16 @@ mftransform_t MFTransform::Create(IMFMediaType* pInputType, const GUID& dest_vid
         // try creating an intermediate transformer (endpoint)
         // using a decoder instead of processor
         // (MFT_CATEGORY_VIDEO_PROCESSOR vs MFT_CATEGORY_VIDEO_DECODER)
-        HRESULT hr;
+        HRESULT hr = 0;
         MFT_REGISTER_TYPE_INFO tininfo;
         tininfo.guidMajorType = MFMediaType_Video;
         hr = pInputType->GetGUID(MF_MT_SUBTYPE, &tininfo.guidSubtype);
         if (FAILED(hr))
             return result;
 
-        IMFActivate** pMFTs;
+        IMFActivate** pMFTs = nullptr;
         UINT32 cMFTs = 0;
-        hr = MFTEnumEx(MFT_CATEGORY_VIDEO_DECODER, MFT_INIT_FLAGS, &tininfo, NULL, &pMFTs, &cMFTs);
+        hr = MFTEnumEx(MFT_CATEGORY_VIDEO_DECODER, MFT_INIT_FLAGS, &tininfo, nullptr, &pMFTs, &cMFTs);
 
         for (UINT32 i = 0; i < cMFTs; ++i)
         {
@@ -885,9 +886,9 @@ mftransform_t MFTransform::Create(IMFMediaType* pInputType, const GUID& dest_vid
                 if (SUCCEEDED(hr))
                 {
                     mftransform_t endpoint = MFTransform::Create(pOutputType, dest_videoformat);
-                    if(endpoint.get())
+                    if(endpoint.get() != nullptr)
                     {
-                        result.reset(new MFTransformImpl(pInputType, subType, true, endpoint.release()));
+                        result = std::make_unique<MFTransformImpl>(pInputType, subType, true, endpoint.release());
                         if(result->Ready())
                             return result;
                     }
@@ -904,7 +905,7 @@ mftransform_t MFTransform::Create(const media::VideoFormat& inputfmt, media::Fou
 {
     std::unique_ptr<MFTransform> result;
 
-    HRESULT hr;
+    HRESULT hr = 0;
     CComPtr<IMFMediaType> pInputType;
     LONG stride = 0;
     GUID subType;
@@ -967,7 +968,7 @@ mftransform_t MFTransform::Create(media::AudioFormat inputfmt, media::AudioForma
     if (!pInputType || !pOutputType)
         return result;
 
-    result.reset(new MFTransformImpl(pInputType, pOutputType, output_samples));
+    result = std::make_unique<MFTransformImpl>(pInputType, pOutputType, output_samples);
 
     if (!result->Ready())
         result.reset();
@@ -984,7 +985,7 @@ mftransform_t MFTransform::Create(const media::AudioFormat& inputfmt, const GUID
     if (!pInputType)
         return result;
 
-    result.reset(new MFTransformImpl(pInputType, audioSubType, uBitrate, szOutputFilename));
+    result = std::make_unique<MFTransformImpl>(pInputType, audioSubType, uBitrate, szOutputFilename);
 
     if(!result->Ready())
         result.reset();
@@ -1066,7 +1067,7 @@ mftransform_t MFTransform::CreateWav(const media::AudioFormat& inputfmt, const m
         return result;
 
     //
-    result.reset(new MFTransformImpl(pInputType, pOutputType, int(inputfmt.samplerate * .02), szOutputFilename));
+    result = std::make_unique<MFTransformImpl>(pInputType, pOutputType, static_cast<int>(inputfmt.samplerate * .02), szOutputFilename);
 
     if (!result->Ready())
         result.reset();
@@ -1163,7 +1164,7 @@ tstring FourCCToString(media::FourCC fcc)
 
 media::VideoFormat ConvertVideoMediaType(IMFMediaType* pInputType)
 {
-    HRESULT hr;
+    HRESULT hr = 0;
     GUID major, subtype;
     UINT32 w = 0, h = 0;
     UINT32 numerator = 0, denominator = 0;
@@ -1187,22 +1188,22 @@ media::VideoFormat ConvertVideoMediaType(IMFMediaType* pInputType)
 
 WAVEFORMATEX* MediaTypeToWaveFormatEx(IMFMediaType* pMediaType, std::vector<char>& buf)
 {
-    UINT32 uSize;
+    UINT32 uSize = 0;
 
     WAVEFORMATEX* pWaveFormat = nullptr;
     if (SUCCEEDED(MFCreateWaveFormatExFromMFMediaType(pMediaType, &pWaveFormat, &uSize, MFWaveFormatExConvertFlag_Normal)))
     {
         buf.resize(uSize);
-        memcpy(&buf[0], pWaveFormat, uSize);
+        memcpy(buf.data(), pWaveFormat, uSize);
         CoTaskMemFree(pWaveFormat);
-        pWaveFormat = reinterpret_cast<WAVEFORMATEX*>(&buf[0]);
+        pWaveFormat = reinterpret_cast<WAVEFORMATEX*>(buf.data());
     }
     return pWaveFormat;
 }
 
 CComPtr<IMFMediaType> ConvertAudioFormat(const media::AudioFormat& format)
 {
-    HRESULT hr;
+    HRESULT hr = 0;
     CComPtr<IMFMediaType> pInputType;
 
     hr = MFCreateMediaType(&pInputType);
@@ -1249,18 +1250,18 @@ fail:
 
 msgblock_t ConvertVideoSample(IMFSample* pSample, const media::VideoFormat& fmt)
 {
-    HRESULT hr;
+    HRESULT hr = 0;
     uint32_t timestamp = 0;
     DWORD dwBufCount = 0;
     msgblock_t mb;
     assert(fmt.IsValid());
-    if(pSample)
+    if(pSample != nullptr)
     {
         hr = pSample->GetBufferCount(&dwBufCount);
         assert(SUCCEEDED(hr));
         LONGLONG llSampleTime = 0;
         if(SUCCEEDED(pSample->GetSampleTime(&llSampleTime)))
-            timestamp = uint32_t(llSampleTime / 10000);
+            timestamp = static_cast<uint32_t>(llSampleTime / 10000);
     }
 
     for(DWORD i = 0; i<dwBufCount && mb == nullptr; i++)
@@ -1271,8 +1272,8 @@ msgblock_t ConvertVideoSample(IMFSample* pSample, const media::VideoFormat& fmt)
         if(FAILED(hr))
             break;
 
-        BYTE* pBuffer = NULL;
-        DWORD dwCurLen, dwMaxSize;
+        BYTE* pBuffer = nullptr;
+        DWORD dwCurLen = 0, dwMaxSize = 0;
         hr = pMediaBuffer->Lock(&pBuffer, &dwMaxSize, &dwCurLen);
         assert(SUCCEEDED(hr));
         if(SUCCEEDED(hr) && dwCurLen > 0)
@@ -1290,18 +1291,18 @@ msgblock_t ConvertVideoSample(IMFSample* pSample, const media::VideoFormat& fmt)
 
 msgblock_t ConvertAudioSample(IMFSample* pSample, const media::AudioFormat& fmt)
 {
-    HRESULT hr;
+    HRESULT hr = 0;
     uint32_t timestamp = 0;
     DWORD dwBufCount = 0;
     msgblock_t mb = nullptr;
     assert(fmt.IsValid());
-    if(pSample)
+    if(pSample != nullptr)
     {
         hr = pSample->GetBufferCount(&dwBufCount);
         assert(SUCCEEDED(hr));
         LONGLONG llSampleTime = 0;
         if(SUCCEEDED(pSample->GetSampleTime(&llSampleTime)))
-            timestamp = uint32_t(llSampleTime / 10000);
+            timestamp = static_cast<uint32_t>(llSampleTime / 10000);
     }
 
     for(DWORD i = 0; i<dwBufCount && mb == nullptr; i++)
@@ -1314,8 +1315,8 @@ msgblock_t ConvertAudioSample(IMFSample* pSample, const media::AudioFormat& fmt)
         if(FAILED(hr))
             break;
 
-        BYTE* pBuffer = NULL;
-        DWORD dwCurLen, dwMaxSize;
+        BYTE* pBuffer = nullptr;
+        DWORD dwCurLen = 0, dwMaxSize = 0;
         hr = pMediaBuffer->Lock(&pBuffer, &dwMaxSize, &dwCurLen);
         assert(SUCCEEDED(hr));
         if(SUCCEEDED(hr) && dwCurLen>0)
@@ -1336,7 +1337,7 @@ msgblock_t ConvertAudioSample(IMFSample* pSample, const media::AudioFormat& fmt)
 std::vector<msgblock_t> ConvertRawSample(IMFSample* pSample)
 {
     std::vector<msgblock_t> result;
-    HRESULT hr;
+    HRESULT hr = 0;
     DWORD dwBufCount = 0;
     hr = pSample->GetBufferCount(&dwBufCount);
     assert(SUCCEEDED(hr));
@@ -1349,8 +1350,8 @@ std::vector<msgblock_t> ConvertRawSample(IMFSample* pSample)
         if(FAILED(hr))
             continue;
 
-        BYTE* pBuffer = NULL;
-        DWORD dwCurLen, dwMaxSize;
+        BYTE* pBuffer = nullptr;
+        DWORD dwCurLen = 0, dwMaxSize = 0;
         hr = pMediaBuffer->Lock(&pBuffer, &dwMaxSize, &dwCurLen);
         assert(SUCCEEDED(hr));
         if(SUCCEEDED(hr))
@@ -1366,10 +1367,10 @@ std::vector<msgblock_t> ConvertRawSample(IMFSample* pSample)
 
 CComPtr<IMFSample> CreateSample(const media::AudioFrame& frame)
 {
-    HRESULT hr;
+    HRESULT hr = 0;
     CComPtr<IMFSample> pSample;
     CComPtr<IMFMediaBuffer> pMediaBuffer;
-    DWORD dwBufSize = static_cast<DWORD>(PCM16_BYTES(frame.input_samples, frame.inputfmt.channels));
+    auto dwBufSize = static_cast<DWORD>(PCM16_BYTES(frame.input_samples, frame.inputfmt.channels));
 #define RETURNONERROR(error)                \
     do {                                    \
         if (error)                          \
@@ -1388,8 +1389,8 @@ CComPtr<IMFSample> CreateSample(const media::AudioFrame& frame)
     hr = MFCreateMemoryBuffer(dwBufSize, &pMediaBuffer);
     RETURNONERROR(FAILED(hr));
 
-    BYTE* pBuffer;
-    DWORD dwCurLen, dwMaxSize;
+    BYTE* pBuffer = nullptr;
+    DWORD dwCurLen = 0, dwMaxSize = 0;
     hr = pMediaBuffer->Lock(&pBuffer, &dwMaxSize, &dwCurLen);
     assert(SUCCEEDED(hr));
     RETURNONERROR(FAILED(hr));

@@ -33,6 +33,7 @@
 #include <chrono>
 #include <map>
 #include <set>
+#include <utility>
 #include <vector>
 
 constexpr auto TEAMTALK_PROTOCOL_VERSION = TTEXT("5.14");
@@ -295,8 +296,8 @@ namespace teamtalk {
         int errorno = TT_CMDERR_SUCCESS;
         tstring errmsg, paramname;
         ErrorMsg() = default;
-        ErrorMsg(int cmderrno, const tstring& msg = TTEXT(""), const tstring& param = TTEXT(""))
-            : errorno(cmderrno), paramname(param)
+        ErrorMsg(int cmderrno, const tstring& msg = TTEXT(""), tstring param = TTEXT(""))
+            : errorno(cmderrno), paramname(std::move(param))
         {
             if (!msg.empty())
             {

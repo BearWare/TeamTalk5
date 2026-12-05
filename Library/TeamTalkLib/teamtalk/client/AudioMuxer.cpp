@@ -368,7 +368,7 @@ AudioMuxer::message_queue_t AudioMuxer::GetMuxQueue(int key)
         // Therefore the transmit-interval must never exceed 1 second.
         int MUXBUFFER_MAX = media::AudioInputFormat(m_inputformat.fmt,
                                                     m_inputformat.fmt.samplerate).GetBytes();
-        int const n_frames = (int(m_mux_interval.count()) / msec) + 1;
+        int const n_frames = (static_cast<int>(m_mux_interval.count()) / msec) + 1;
         MUXBUFFER_MAX += sizeof(media::AudioFrame) * n_frames;
 
         m_usermux_queue[key] = std::make_shared<MsgQueue>();
@@ -843,7 +843,7 @@ void AudioMuxer::WriteAudio(int cb_samples, teamtalk::StreamTypes sts)
 #endif
 
 #if defined(ENABLE_MEDIAFOUNDATION)
-    if(m_mp3encoder && m_inputformat.samples)
+    if(m_mp3encoder && (m_inputformat.samples != 0))
     {
         m_mp3encoder->ProcessAudioEncoder(frame);
     }
