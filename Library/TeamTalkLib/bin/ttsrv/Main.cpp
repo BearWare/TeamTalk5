@@ -457,7 +457,7 @@ int RunServer(
         }
     }
 
-    std::string startmsg = std::string("Started {} v.{}.") + std::string(TEAMTALK_NAME) + TEAMTALK_VERSION;
+    std::string startmsg = std::format("Started {} v.{}.", TEAMTALK_NAME, TEAMTALK_VERSION);
     TT_LOG(Utf8ToUnicode(startmsg.c_str()));
     if(!verbose)
         ACE_LOG_MSG->clr_flags(ACE_Log_Msg::STDERR);
