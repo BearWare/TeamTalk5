@@ -37,6 +37,20 @@ jobs:
       with:
         validate-wrappers: true
 
+    - name: Check out WebRTC
+      working-directory: ${{runner.workspace}}
+      run: |
+        git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+        export PATH=${{runner.workspace}}/depot_tools:$PATH
+        mkdir webrtc
+        cd webrtc
+        fetch --nohooks webrtc
+        echo 'target_os = ["android"]' >> .gclient
+        cd src
+        git checkout branch-heads/8154
+        gclient sync -D
+        git apply ${{github.workspace}}/Library/TeamTalkLib/build/webrtc/0001-Add-teamtalk-static-lib.patch
+
     - name: Initialize CodeQL
       uses: github/codeql-action/init@v4
       with:
@@ -56,8 +70,9 @@ jobs:
     - name: Build TeamTalk library for Android
       working-directory: ${{github.workspace}}/Build
       run: >-
+        PATH=$PATH:${{runner.workspace}}/depot_tools
         make CMAKE_EXTRA="-G Ninja
-        -DWEBRTC_FETCH_PATH=${{runner.workspace}}/webrtc
+        -DWEBRTC_PATH=${{runner.workspace}}/webrtc
         -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2=OFF
         -DCMAKE_INSTALL_PREFIX=${{runner.workspace}}/install-android"
         CMAKE_BUILD_EXTRA="--target install" android-all

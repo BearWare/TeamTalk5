@@ -32,3 +32,6 @@ RUN apt-get install -y \
 		qt6-tools-dev-tools \
 		wget \
 		xz-utils
+RUN git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git /opt/depot_tools
+ENV PATH=$PATH:/opt/depot_tools
+RUN ensure_bootstrap
