@@ -34,6 +34,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
+import android.content.res.Configuration;
+import android.hardware.camera2.CameraAccessException;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraManager;
 import android.media.AudioManager;
 import android.os.AsyncTask;
 import android.os.Binder;
@@ -64,6 +68,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.StringReader;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Vector;
 
@@ -81,9 +86,11 @@ import dk.bearware.Channel;
 import dk.bearware.ClientErrorMsg;
 import dk.bearware.ClientEvent;
 import dk.bearware.ClientFlag;
+import dk.bearware.Codec;
 import dk.bearware.EncryptionContext;
 import dk.bearware.FileTransfer;
 import dk.bearware.FileTransferStatus;
+import dk.bearware.FourCC;
 import dk.bearware.MediaFileInfo;
 import dk.bearware.MediaFileStatus;
 import dk.bearware.RemoteFile;
@@ -99,10 +106,14 @@ import dk.bearware.TextMsgType;
 import dk.bearware.User;
 import dk.bearware.UserAccount;
 import dk.bearware.UserRight;
+import dk.bearware.VideoCaptureDevice;
+import dk.bearware.VideoCodec;
+import dk.bearware.VideoFormat;
 import dk.bearware.WebRTCConstants;
 import dk.bearware.data.AppInfo;
 import dk.bearware.data.License;
 import dk.bearware.data.MyTextMessage;
+import dk.bearware.data.Permissions;
 import dk.bearware.data.Preferences;
 import dk.bearware.data.ServerEntry;
 import dk.bearware.data.UserCached;
@@ -163,6 +174,14 @@ public class TeamTalkService extends Service
     private boolean microphoneSelected;
     private TelephonyManager telephonyManager;
     OnVoiceTransmissionToggleListener onVoiceTransmissionToggleListener;
+    public interface OnVideoCaptureStateListener {
+        void onVideoCaptureStateChanged(boolean active, boolean frontCamera);
+    }
+    private OnVideoCaptureStateListener onVideoCaptureStateListener;
+    private boolean videoTransmissionEnabled;
+    private boolean preferFrontCamera = true;
+    private boolean usingFrontCamera = true;
+    private Boolean cachedMultipleCameras;
     private boolean listeningPhoneStateChanges;
     private boolean txSuspended;
     private boolean voxSuspended;
@@ -193,6 +212,7 @@ public class TeamTalkService extends Service
     Map<String, UserCached> usercache = new HashMap<>();
 
     public void resetState() {
+        stopVideoCapture();
         reconnectHandler.removeCallbacks(reconnectTimer);
         disablePhoneCallReaction();
 
@@ -370,6 +390,7 @@ public class TeamTalkService extends Service
         eventTimer.cancel();
 
         mEventHandler.unregisterListener(this);
+        stopVideoCapture();
         disablePhoneCallReaction();
         unwatchBluetoothHeadset();
 
@@ -413,16 +434,231 @@ public class TeamTalkService extends Service
                     .setContentText(getNotificationText())
                     .setShowWhen(false)
                     .build();
-                ServiceCompat.startForeground(this, UI_WIDGET_ID, widget, ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST);
+                ServiceCompat.startForeground(this, UI_WIDGET_ID, widget, getActiveForegroundServiceTypes());
             } else {
                 widget = new NotificationCompat.Builder(this, widget)
                     .setContentText(getNotificationText())
                     .build();
-                notificationManager.notify(UI_WIDGET_ID, widget);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    try {
+                        ServiceCompat.startForeground(this, UI_WIDGET_ID, widget, getActiveForegroundServiceTypes());
+                    } catch (RuntimeException e) {
+                        Log.w(TAG, "Unable to update foreground service type", e);
+                        notificationManager.notify(UI_WIDGET_ID, widget);
+                    }
+                } else {
+                    notificationManager.notify(UI_WIDGET_ID, widget);
+                }
             }
         } else if (widget != null) {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
             widget = null;
+        }
+    }
+
+    private int getActiveForegroundServiceTypes() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            return ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST;
+        }
+        int types = ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+        if (videoTransmissionEnabled && Permissions.CAMERA.isGranted(this)) {
+            types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
+        }
+        return types;
+    }
+
+    public void setOnVideoCaptureStateListener(OnVideoCaptureStateListener listener) {
+        this.onVideoCaptureStateListener = listener;
+    }
+
+    public boolean isVideoTransmissionEnabled() {
+        return videoTransmissionEnabled && ttclient != null
+                && ((ttclient.getFlags() & ClientFlag.CLIENT_TX_VIDEOCAPTURE) != 0);
+    }
+
+    public boolean isUsingFrontCamera() {
+        return videoTransmissionEnabled ? usingFrontCamera : preferFrontCamera;
+    }
+
+    public Vector<VideoCaptureDevice> getVideoCaptureDevices() {
+        Vector<VideoCaptureDevice> devices = new Vector<>();
+        TeamTalkBase.getVideoCaptureDevices(devices);
+        return devices;
+    }
+
+    public boolean hasMultipleCameras() {
+        if (cachedMultipleCameras != null) {
+            return cachedMultipleCameras;
+        }
+        Vector<VideoCaptureDevice> devices = getVideoCaptureDevices();
+        if (!devices.isEmpty()) {
+            cachedMultipleCameras = devices.size() > 1;
+            return cachedMultipleCameras;
+        }
+        return false;
+    }
+
+    private boolean isFrontCameraDevice(VideoCaptureDevice dev) {
+        if (dev == null) {
+            return false;
+        }
+        if (dev.szDeviceID != null) {
+            CameraManager cm = (CameraManager) getSystemService(Context.CAMERA_SERVICE);
+            if (cm != null) {
+                try {
+                    CameraCharacteristics chars = cm.getCameraCharacteristics(dev.szDeviceID);
+                    Integer facing = chars.get(CameraCharacteristics.LENS_FACING);
+                    if (facing != null) {
+                        return facing == CameraCharacteristics.LENS_FACING_FRONT;
+                    }
+                } catch (CameraAccessException | IllegalArgumentException ignored) {
+                }
+            }
+        }
+        return dev.szDeviceName != null
+                && dev.szDeviceName.toLowerCase(Locale.ROOT).contains("front");
+    }
+
+    private VideoFormat pickVideoFormat(VideoCaptureDevice dev, boolean portrait) {
+        int targetW = portrait ? 480 : 640;
+        int targetH = portrait ? 640 : 480;
+        int targetFps = 15;
+
+        VideoFormat best = null;
+        int bestScore = Integer.MAX_VALUE;
+        if (dev.videoFormats != null) {
+            for (VideoFormat fmt : dev.videoFormats) {
+                if (fmt == null || fmt.picFourCC != FourCC.FOURCC_I420
+                        || fmt.nWidth <= 0 || fmt.nHeight <= 0) {
+                    continue;
+                }
+                int fps = (fmt.nFPS_Denominator > 0)
+                        ? (fmt.nFPS_Numerator / fmt.nFPS_Denominator)
+                        : targetFps;
+                boolean fmtPortrait = fmt.nHeight > fmt.nWidth;
+                int penalty = 0;
+                if (fmtPortrait != portrait) {
+                    penalty += 20000;
+                }
+                if (Math.max(fmt.nWidth, fmt.nHeight) > 640) {
+                    penalty += 10000;
+                }
+                if ((fmt.nWidth % 16) != 0 || (fmt.nHeight % 16) != 0) {
+                    penalty += 200;
+                }
+                int score = penalty
+                        + Math.abs(fmt.nWidth - targetW)
+                        + Math.abs(fmt.nHeight - targetH)
+                        + Math.abs(fps - targetFps) * 10;
+                if (score < bestScore) {
+                    bestScore = score;
+                    best = fmt;
+                }
+            }
+        }
+
+        if (best != null) {
+            return best;
+        }
+
+        VideoFormat fallback = new VideoFormat();
+        fallback.nWidth = targetW;
+        fallback.nHeight = targetH;
+        fallback.nFPS_Numerator = targetFps;
+        fallback.nFPS_Denominator = 1;
+        fallback.picFourCC = FourCC.FOURCC_I420;
+        return fallback;
+    }
+
+    public boolean startVideoCapture(boolean frontCamera) {
+        if (ttclient == null || ttclient.getMyChannelID() <= 0 || !Permissions.CAMERA.isGranted(this)) {
+            return false;
+        }
+
+        stopVideoCapture();
+        preferFrontCamera = frontCamera;
+
+        Vector<VideoCaptureDevice> devices = getVideoCaptureDevices();
+        if (devices.isEmpty()) {
+            Log.e(TAG, "No video capture devices available");
+            return false;
+        }
+
+        VideoCaptureDevice selected = null;
+        for (VideoCaptureDevice dev : devices) {
+            if (isFrontCameraDevice(dev) == frontCamera) {
+                selected = dev;
+                break;
+            }
+        }
+        if (selected == null) {
+            selected = devices.get(0);
+        }
+
+        boolean portrait = getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE;
+        VideoFormat vidfmt = pickVideoFormat(selected, portrait);
+
+        videoTransmissionEnabled = true;
+        usingFrontCamera = isFrontCameraDevice(selected);
+        if (widget != null) {
+            displayNotification(true);
+        }
+
+        if (!ttclient.initVideoCaptureDevice(selected.szDeviceID, vidfmt)) {
+            Log.e(TAG, "initVideoCaptureDevice failed for " + selected.szDeviceID
+                    + " " + vidfmt.nWidth + "x" + vidfmt.nHeight);
+            stopVideoCapture();
+            return false;
+        }
+
+        VideoCodec vidcodec = new VideoCodec();
+        vidcodec.nCodec = Codec.WEBM_VP8_CODEC;
+        vidcodec.webm_vp8.nRcTargetBitrate = 800;
+
+        if (!ttclient.startVideoCaptureTransmission(vidcodec)) {
+            Log.e(TAG, "startVideoCaptureTransmission failed");
+            stopVideoCapture();
+            return false;
+        }
+
+        notifyVideoStateChanged();
+        return true;
+    }
+
+    public boolean switchCamera() {
+        if (!isVideoTransmissionEnabled()) {
+            return false;
+        }
+        return startVideoCapture(!isUsingFrontCamera());
+    }
+
+    public void stopVideoCapture() {
+        boolean wasActive = videoTransmissionEnabled;
+        videoTransmissionEnabled = false;
+        if (ttclient != null) {
+            if ((ttclient.getFlags() & ClientFlag.CLIENT_TX_VIDEOCAPTURE) != 0) {
+                ttclient.stopVideoCaptureTransmission();
+                wasActive = true;
+            }
+            if ((ttclient.getFlags() & ClientFlag.CLIENT_VIDEOCAPTURE_READY) != 0) {
+                ttclient.closeVideoCaptureDevice();
+                wasActive = true;
+            }
+        }
+        if (wasActive && widget != null) {
+            displayNotification(true);
+        }
+        if (wasActive) {
+            notifyVideoStateChanged();
+        }
+    }
+
+    private void notifyVideoStateChanged() {
+        OnVideoCaptureStateListener listener = onVideoCaptureStateListener;
+        if (listener != null) {
+            boolean active = isVideoTransmissionEnabled();
+            boolean front = isUsingFrontCamera();
+            reconnectHandler.post(() -> listener.onVideoCaptureStateChanged(active, front));
         }
     }
 
@@ -589,6 +825,9 @@ public class TeamTalkService extends Service
 
     private void setMyChannel(Channel chan) {
         this.mychannel = chan;
+        if (chan == null) {
+            stopVideoCapture();
+        }
 
         setupAudioPreprocessor();
     }
@@ -783,7 +1022,7 @@ public class TeamTalkService extends Service
     }
 
     void createEventTimer() {
-        eventTimer = new CountDownTimer(10000, 100) {
+        eventTimer = new CountDownTimer(10000, 33) {
             private boolean prevVoiceTransmissionState = isVoiceTransmissionEnabled();
             private boolean prevVoiceActivationState = isVoiceActivationEnabled();
 
@@ -923,7 +1162,7 @@ public class TeamTalkService extends Service
 
     @Override
     public void onConnectionLost() {
-        
+        stopVideoCapture();
         Log.i(TAG, "Connection lost to " + ttserver.ipaddr + ":" + ttserver.tcpport);
         
         activecmds.clear();
@@ -1010,10 +1249,12 @@ public class TeamTalkService extends Service
 
     @Override
     public void onCmdMyselfKickedFromChannel() {
+        stopVideoCapture();
     }
 
     @Override
     public void onCmdMyselfKickedFromChannel(User kicker) {
+        stopVideoCapture();
         users.put(kicker.nUserID, kicker);
     }
 
