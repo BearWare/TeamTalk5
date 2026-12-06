@@ -430,6 +430,18 @@ TEST_CASE("WAV codec command property", "[wav]")
     REQUIRE(teamtalk::GetProperty(properties, TTEXT("audiocodec"), parsed));
     CHECK(parsed.codec == teamtalk::CODEC_WAV);
     CHECK(parsed == codec);
+
+    for (int sampleformat : {static_cast<int>(teamtalk::WAV_SAMPLEFORMAT_NONE), 3, -1})
+    {
+        tstring badcmd = TTEXT("makechannel");
+        teamtalk::AppendProperty(TTEXT("audiocodec"),
+                                 std::vector<int>{teamtalk::CODEC_WAV, 96000, 2, sampleformat, 20}, badcmd);
+        teamtalk::mstrings_t badproperties;
+        teamtalk::ExtractProperties(badcmd, badproperties);
+        teamtalk::AudioCodec rejected;
+        CHECK_FALSE(teamtalk::GetProperty(badproperties, TTEXT("audiocodec"), rejected));
+        CHECK(rejected.codec == teamtalk::CODEC_NO_CODEC);
+    }
 }
 
 TEST_CASE("FLAC codec validation", "[flac]")

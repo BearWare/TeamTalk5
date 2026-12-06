@@ -326,6 +326,9 @@ namespace teamtalk {
         case CODEC_WAV :
             if(codec_type.size() < 5)
                 return false;
+            if(codec_type[3] != WAV_SAMPLEFORMAT_UINT8 &&
+               codec_type[3] != WAV_SAMPLEFORMAT_INT16)
+                return false;
             codec.wav.samplerate = codec_type[1];
             codec.wav.channels = codec_type[2];
             codec.wav.sampleformat = static_cast<WavSampleFormat>(codec_type[3]);
