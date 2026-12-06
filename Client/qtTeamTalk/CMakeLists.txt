@@ -188,7 +188,7 @@ if (Qt5_FOUND OR Qt6_FOUND)
 
       if (BUILD_TEAMTALK_CLIENT_QT_DEPLOY)
 
-        if (WINDEPLOYQT_EXE_PATH-NOTFOUND)
+        if (NOT WINDEPLOYQT_EXE_PATH)
           message(WARNING "Cannot deploy Qt to TeamTalk 5 Installer due to missing windeployqt")
         else()
 
@@ -282,7 +282,7 @@ if (Qt5_FOUND OR Qt6_FOUND)
 
       if (BUILD_TEAMTALK_CLIENT_QTTEAMTALK_PRODUCT)
 
-        if (MACDEPLOYQT_EXECUTABLE-NOTFOUND)
+        if (NOT MACDEPLOYQT_EXE_PATH)
           message(WARNING "Cannot deploy Qt to TeamTalk 5 Installer due to missing macdeployqt")
         else()
 
