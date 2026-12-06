@@ -25,9 +25,6 @@
 #include "mystd/MyStd.h"
 #include "teamtalk/TTAssert.h"
 
-#include <ace/Message_Block.h>
-#include <ace/Time_Value.h>
-
 #include <cassert>
 #include <utility>
 
@@ -50,14 +47,13 @@ bool VideoThread::StartEncoder(videoencodercallback_t callback,
                                int max_frames_queued)
 {
     TTASSERT(m_codec.codec == CODEC_NO_CODEC);
-    if(this->thr_count() != 0)
+    if (m_thread.joinable())
         return false;
 
     size_t bytes = sizeof(VideoFrame) + RGB32_BYTES(cap_format.width, cap_format.height);
     bytes *= max_frames_queued;
-    this->msg_queue()->activate();
-    this->msg_queue()->high_water_mark(bytes);
-    this->msg_queue()->low_water_mark(bytes);
+    m_msg_queue.Activate();
+    m_msg_queue.SetCapacity(bytes);
     
     assert(cap_format.IsValid());
 
@@ -69,8 +65,8 @@ bool VideoThread::StartEncoder(videoencodercallback_t callback,
     {
     case CODEC_NO_CODEC :
     {
-        if(this->activate()<0)
-        {
+        try { m_thread = std::thread([this] { Run(); }); }
+        catch (const std::system_error&) {
             StopEncoder();
             return false;
         }
@@ -93,8 +89,8 @@ bool VideoThread::StartEncoder(videoencodercallback_t callback,
             StopEncoder();
             return false;
         }
-        if(this->activate()<0)
-        {
+        try { m_thread = std::thread([this] { Run(); }); }
+        catch (const std::system_error&) {
             StopEncoder();
             return false;
         }
@@ -109,9 +105,10 @@ bool VideoThread::StartEncoder(videoencodercallback_t callback,
 void VideoThread::StopEncoder()
 {
     int ret = 0;
-    ret = this->msg_queue()->close();
+    m_msg_queue.Close();
     TTASSERT(ret>=0);
-    wait();
+    if (m_thread.joinable())
+        m_thread.join();
 
     switch(m_codec.codec)
     {
@@ -147,20 +144,13 @@ bool VideoThread::UpdateEncoder(const teamtalk::VideoCodec& codec)
     return false;
 }
 
-int VideoThread::close(u_long /*flags*/)
+void VideoThread::Run()
 {
-    MYTRACE( TTEXT("Video Encoder thread closed\n") );
-    return 0;
-}
+    std::unique_ptr<MsgBlock> mb;
 
-int VideoThread::svc()
-{
-    ACE_Message_Block* mb = nullptr;
-
-    while(getq(mb) >= 0)
+    while(m_msg_queue.Get(mb))
     {
-        VideoFrame const vid(mb);
-        bool new_ownership = false;
+        VideoFrame const vid(mb.get());
         assert(m_callback);
         
         switch(m_codec.codec)
@@ -190,8 +180,8 @@ int VideoThread::svc()
 
             int enc_len = 0;
             const char* enc_data = m_vpx_encoder.GetEncodedData(enc_len);
-            new_ownership = m_callback(mb, enc_data, enc_len,
-                                       m_packet_counter++, vid.timestamp);
+            m_callback(std::move(mb), enc_data, enc_len,
+                       m_packet_counter++, vid.timestamp);
 
             while((enc_data = m_vpx_encoder.GetEncodedData(enc_len)) != nullptr)
                 m_callback(nullptr, enc_data, enc_len,
@@ -202,34 +192,26 @@ int VideoThread::svc()
         default : break;
         }
 
-        if(!new_ownership)
-            mb->release();
+        // 'mb' auto-released (unique_ptr)
     }
-    return 0;
 }
 
 void VideoThread::QueueFrame(const media::VideoFrame& video_frame)
 {
-    ACE_Message_Block* mb = VideoFrameToMsgBlock(video_frame);
-    if(mb != nullptr)
-        QueueFrame(mb);
+    QueueFrame(VideoFrameToMsgBlock(video_frame));
 }
 
-void VideoThread::QueueFrame(ACE_Message_Block* mb_video)
+void VideoThread::QueueFrame(std::unique_ptr<MsgBlock> mb_video)
 {
-    assert(mb_video->rd_ptr() == mb_video->base());
-    ACE_Time_Value tm_zero;
-    if (this->msg_queue()->enqueue(mb_video, &tm_zero)<0)
+    if (!m_msg_queue.Put(std::move(mb_video)))
     {
         m_frames_dropped++;
-        MYTRACE(TTEXT("Dropped video frame of size %d, buffer holds %u. %d/%d\n"),
-                static_cast<int>(mb_video->length()), static_cast<int>(this->msg_queue()->message_bytes()), 
+        MYTRACE(TTEXT("Dropped video frame, buffer holds %u. %d/%d\n"),
+                static_cast<unsigned>(m_msg_queue.LengthQueued()),
                 m_frames_dropped, m_frames_dropped + m_frames_passed);
-        mb_video->release();
     }
     else
     {
         m_frames_passed++;
     }
-    //MYTRACE(TTEXT("Encoder queue size: %d\n"), this->msg_queue()->message_count());
 }

@@ -30,6 +30,12 @@
 #include "teamtalk/DesktopSession.h"
 #include "teamtalk/TTAssert.h"
 
+#include <ace/OS.h>
+
+#if defined(ENABLE_ENCRYPTION)
+#include <openssl/rand.h>
+#endif
+
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -42,13 +48,8 @@
 #include <memory>
 #include <system_error>
 
-#include <ace/OS.h>
-
-#if defined(ENABLE_ENCRYPTION)
-#include <openssl/rand.h>
-#endif
-
 using namespace teamtalk;
+
 using namespace media;
 using namespace soundsystem;
 using namespace vidcap;
@@ -560,8 +561,7 @@ int ClientNode::TimerEvent(uint32_t timer_event_id, long userdata)
                     p.GetSessionID(), p.GetPacketNo());
             //queue desktop input packet for RTX
             auto packet = std::make_unique<DesktopInputPacket>(p);
-            if (QueuePacket(packet.get()))
-                packet.release(); // NOLINT(bugprone-unused-return-value) transfer ownership
+            QueuePacket(std::move(packet));
             ret = 0;
             break;
         }
@@ -585,9 +585,7 @@ int ClientNode::TimerEvent(uint32_t timer_event_id, long userdata)
         MYTRACE(TTEXT("Sending desktop input ACK. Session %d. Pkt: %d\n"),
                 ack_pkt->GetSessionID(), ack_pkt->GetPacketNo());
 
-        if (QueuePacket(ack_pkt.get()))
-            ack_pkt.release(); // NOLINT(bugprone-unused-return-value) transfer ownership
-
+        QueuePacket(std::move(ack_pkt));
         break;
     }
     case USER_TIMER_REMOVE_FILETRANSFER_ID :
@@ -688,7 +686,7 @@ int ClientNode::TimerBuildDesktopPackets()
     if (!m_desktop)
         return -1;
 
-    if(m_desktop->thr_count() != 0u)
+    if(m_desktop->IsThreadActive())
         return 0;
 
     TTASSERT(m_desktop_tx);
@@ -725,12 +723,8 @@ int ClientNode::TimerBuildDesktopPackets()
     auto dpi = tx_packets.begin();
     while(dpi != tx_packets.end())
     {
-        auto dp = std::make_unique<DesktopPacket>(*(*dpi));
-        if (QueuePacket(dp.get()))
-        {
-            dp.release(); // NOLINT(bugprone-unused-return-value) transfer ownership
-        }
-        else break;
+        if (!QueuePacket(std::make_unique<DesktopPacket>(*(*dpi))))
+            break;
         //MYTRACE(TTEXT("Queued desktop packet %d, %u\n"), 
         //    (*dpi)->GetPacketIndex(), GETTIMESTAMP());
         dpi++;
@@ -739,7 +733,7 @@ int ClientNode::TimerBuildDesktopPackets()
     if(!TimerExists(TIMER_DESKTOPPACKET_RTX_TIMEOUT_ID))
     {
         //start RTX timer
-        ACE_Time_Value const rtx_interval(DESKTOP_RTX_TIMER_INTERVAL);
+        ACE_Time_Value const rtx_interval = ToAceDuration(DESKTOP_RTX_TIMER_INTERVAL);
         
         if(StartTimer(TIMER_DESKTOPPACKET_RTX_TIMEOUT_ID, 0,
                       rtx_interval, rtx_interval) < 0)
@@ -764,17 +758,14 @@ int ClientNode::TimerDesktopPacketRtx()
     TTASSERT(m_desktop_tx);
     if (m_desktop_tx)
     {
-        ACE_Time_Value const rtx_timeout(DESKTOP_DEFAULT_RTX_TIMEOUT);
+        auto const rtx_timeout = DESKTOP_DEFAULT_RTX_TIMEOUT;
             /*GetDesktopPacketRTxTimeout(m_clientstats.udpping_time);*/
         desktoppackets_t rtx_packets;
         m_desktop_tx->GetLostDesktopPackets(rtx_timeout, rtx_packets, 1);
         auto dpi = rtx_packets.begin();
         while(dpi != rtx_packets.end())
         {
-            auto dp = std::make_unique<DesktopPacket>(*(*dpi));
-            if (QueuePacket(dp.get()))
-                dp.release(); // NOLINT(bugprone-unused-return-value) transfer ownership
-
+            QueuePacket(std::make_unique<DesktopPacket>(*(*dpi)));
             dpi++;
         }
     }
@@ -797,8 +788,7 @@ int ClientNode::TimerDesktopNakPacket()
                 m_desktop_nak_tx->GetSessionID(),
                 m_desktop_nak_tx->GetUpdateID());
 
-        if (QueuePacket(nak_pkt.get()))
-            nak_pkt.release(); // NOLINT(bugprone-unused-return-value) transfer ownership
+        QueuePacket(std::move(nak_pkt));
     }
     return 0;
 }
@@ -1043,7 +1033,7 @@ void ClientNode::QueueAudioCapture(media::AudioFrame& audframe)
 
 // Separate thread
 void ClientNode::QueueVoiceFrame(media::AudioFrame& audframe,
-                                 ACE_Message_Block* mb_audio)
+                                 msgblock_t mb_audio)
 {
     audframe.soundgrpid = m_soundprop.soundgroupid;
     audframe.userdata = STREAMTYPE_VOICE;
@@ -1054,10 +1044,9 @@ void ClientNode::QueueVoiceFrame(media::AudioFrame& audframe,
         m_listener->OnUserAudioBlock(LOCAL_USERID, STREAMTYPE_VOICE);
     }
     
-    if (mb_audio != nullptr)
+    if (mb_audio)
     {
-        m_voice_thread.QueueAudio(mb_audio);
-        // don't touch 'mb_audio' after this
+        m_voice_thread.QueueAudio(std::move(mb_audio));
     }
     else
     {
@@ -1199,8 +1188,7 @@ void ClientNode::EncodedAudioVoiceFrame(const teamtalk::AudioCodec& codec,
                                                   m_voice_pkt_counter++, enc_data, enc_length);
     }
 
-    if (QueuePacket(newpacket.get()))
-        newpacket.release(); // NOLINT(bugprone-unused-return-value) transfer ownership
+    QueuePacket(std::move(newpacket));
 }
 
 void ClientNode::EncodedAudioFileFrame(const teamtalk::AudioCodec& codec, 
@@ -1226,8 +1214,7 @@ void ClientNode::EncodedAudioFileFrame(const teamtalk::AudioCodec& codec,
                                                       m_audiofile_pkt_counter++, enc_data, enc_length);
     }
 
-    if (QueuePacket(newpacket.get()))
-        newpacket.release(); // NOLINT(bugprone-unused-return-value)
+    QueuePacket(std::move(newpacket));
 }
 
 
@@ -1353,79 +1340,69 @@ SoundDeviceFeatures ClientNode::GetDuplexFeatures()
     return GetCaptureFeatures();
 }
 
-bool ClientNode::VideoCaptureRGB32Callback(media::VideoFrame& video_frame,
-                                           ACE_Message_Block* mb_video)
+void ClientNode::VideoCaptureRGB32Callback(media::VideoFrame& video_frame,
+                                           msgblock_t mb_video)
 {
-    if (mb_video == nullptr)
-        mb_video = VideoFrameToMsgBlock(video_frame);
+    msgblock_t mb = mb_video ? std::move(mb_video) : VideoFrameToMsgBlock(video_frame);
 
-    ACE_Time_Value tm_zero;
-    if (m_local_vidcapframes.enqueue(mb_video, &tm_zero) < 0)
+    if (!m_local_vidcapframes.Put(std::move(mb)))
     {
         //make room by deleting oldest video frame
-        ACE_Message_Block* mb = nullptr;
-        if(m_local_vidcapframes.dequeue(mb, &tm_zero) >= 0)
-            mb->release();
-        if(m_local_vidcapframes.enqueue(mb_video, &tm_zero) < 0)
-            return false;
+        std::unique_ptr<MsgBlock> old;
+        m_local_vidcapframes.Get(old, std::chrono::milliseconds(0));
+        if(!m_local_vidcapframes.Put(VideoFrameToMsgBlock(video_frame)))
+            return;
     }
 
     m_listener->OnUserVideoCaptureFrame(0, m_vidcap_stream_id);
-
-    return true; //took ownership of 'org_frame'
 }
 
-bool ClientNode::VideoCaptureEncodeCallback(media::VideoFrame& video_frame,
-                                            ACE_Message_Block* mb_video)
+void ClientNode::VideoCaptureEncodeCallback(media::VideoFrame& video_frame,
+                                            msgblock_t mb_video)
 {
     // FOURCC of 'video_frame' must be RGB32 or I420
 
     if ((m_flags & CLIENT_TX_VIDEOCAPTURE) == CLIENT_CLOSED)
-        return false;
+        return;
 
-    if(mb_video != nullptr)
+    if (mb_video)
     {
-        m_vidcap_thread.QueueFrame(mb_video);
-        return true;
+        m_vidcap_thread.QueueFrame(std::move(mb_video));
+        return;
     }
     
-            m_vidcap_thread.QueueFrame(video_frame);
-   
-    return false;
+    m_vidcap_thread.QueueFrame(video_frame);
 }
 
-bool ClientNode::VideoCaptureDualCallback(media::VideoFrame& video_frame,
-                                          ACE_Message_Block* mb_video)
+void ClientNode::VideoCaptureDualCallback(media::VideoFrame& video_frame,
+                                          msgblock_t mb_video)
 {
     if ((m_flags & CLIENT_TX_VIDEOCAPTURE) != CLIENT_CLOSED)
     {
-        return VideoCaptureEncodeCallback(video_frame, mb_video);
+        VideoCaptureEncodeCallback(video_frame, std::move(mb_video));
     }
     
-            return VideoCaptureRGB32Callback(video_frame, mb_video);
-   
+    VideoCaptureRGB32Callback(video_frame, std::move(mb_video));
 }
 
-bool ClientNode::MediaStreamVideoCallback(media::VideoFrame& /*video_frame*/,
-                                          ACE_Message_Block* mb_video)
+void ClientNode::MediaStreamVideoCallback(media::VideoFrame& /*video_frame*/,
+                                          msgblock_t mb_video)
 {
     TTASSERT(m_flags & CLIENT_STREAM_VIDEOFILE);
     TTASSERT(m_videofile_thread);
     if (!m_videofile_thread)
-        return false;
+        return;
 
 //    VideoFormat cap_format = m_videofile_thread->GetVideoFormat();
 //     static int x = 1;
 //     if((x++ % 200) == 0)
 //         WriteBitmap(i2string(x) + tstring(".bmp"), video_frame.width, video_frame.height, 4,
 //                     video_frame.frame, video_frame.frame_length);
-    m_videofile_thread->QueueFrame(mb_video);
-
-    return true; //m_video_thread always takes ownership
+    m_videofile_thread->QueueFrame(std::move(mb_video));
 }
 
-bool ClientNode::MediaStreamAudioCallback(AudioFrame& audio_frame,
-                                          ACE_Message_Block* mb_audio)
+void ClientNode::MediaStreamAudioCallback(AudioFrame& audio_frame,
+                                          msgblock_t mb_audio)
 {
     TTASSERT(m_flags & CLIENT_STREAM_AUDIOFILE);
 /*
@@ -1451,10 +1428,9 @@ bool ClientNode::MediaStreamAudioCallback(AudioFrame& audio_frame,
 
     AudioUserCallback(LOCAL_USERID, STREAMTYPE_MEDIAFILE_AUDIO, audio_frame);
 
-    m_audiofile_thread.QueueAudio(mb_audio);
+    m_audiofile_thread.QueueAudio(std::move(mb_audio));
     // don't touch 'mb_audio' after this
 
-    return true;  //m_audiofile_thread always takes ownership
 }
 
 void ClientNode::MediaStreamStatusCallback(const MediaFileProp& mfp,
@@ -1491,14 +1467,12 @@ void ClientNode::MediaStreamStatusCallback(const MediaFileProp& mfp,
     m_listener->OnChannelStreamMediaFile(mfp, mfs);
 }
 
-bool ClientNode::AudioInputCallback(media::AudioFrame& audio_frame,
-                                    ACE_Message_Block* mb_audio)
+void ClientNode::AudioInputCallback(media::AudioFrame& audio_frame,
+                                    msgblock_t mb_audio)
 {
     assert(mb_audio);
     audio_frame.force_enc = true;
     QueueVoiceFrame(audio_frame);
-
-    return false; // delete 'mb_audio'
 }
 
 void ClientNode::AudioInputStatusCallback(const AudioInputStatus& ais)
@@ -2036,12 +2010,8 @@ void ClientNode::ReceivedDesktopAckPacket(const DesktopAckPacket& ack_pkt)
         auto dpi = tx_packets.begin();
         while(dpi != tx_packets.end())
         {
-            auto dp = std::make_unique<DesktopPacket>(*(*dpi));
-            if (QueuePacket(dp.get()))
-            {
-                dp.release();  // NOLINT(bugprone-unused-return-value) transfer ownership
-            }
-            else break;
+            if (!QueuePacket(std::make_unique<DesktopPacket>(*(*dpi))))
+                break;
 
             dpi++;
         }
@@ -2187,10 +2157,8 @@ void ClientNode::ReceivedDesktopInputAckPacket(const DesktopInputAckPacket& ack_
           (!user->GetDesktopInputTxQueue().empty()))
     {
         desktopinput_pkt_t const tx_pkt(user->GetDesktopInputTxQueue().front());
-        auto packet = std::make_unique<DesktopInputPacket>(*tx_pkt);
-        if (QueuePacket(packet.get()))
+        if (QueuePacket(std::make_unique<DesktopInputPacket>(*tx_pkt)))
         {
-            packet.release(); // NOLINT(bugprone-unused-return-value) transfer ownership
             user->GetDesktopInputRtxQueue().push_back(tx_pkt);
             user->GetDesktopInputTxQueue().pop_front();
         }
@@ -2570,15 +2538,16 @@ void ClientNode::SendPackets()
             ret = SendPacket(*p, m_serverinfo.udpaddr);
         }
     }
-    ACE_UNUSED_ARG(ret);
 }
 
-bool ClientNode::QueuePacket(FieldPacket* packet)
+bool ClientNode::QueuePacket(packet_ptr_t packet)
 {
-    bool const b = m_tx_queue.QueuePacket(packet) >= 0;
+    auto kind = packet->GetKind();
+    int chanid = packet->GetChannel();
+    bool const b = m_tx_queue.QueuePacket(std::move(packet)) >= 0;
 
     MYTRACE_COND(!b, TTEXT("Failed to queue packet kind %d to channel %d\n"),
-                 packet->GetKind(), packet->GetChannel());
+                 kind, chanid);
 
     ACE_Time_Value tv;
     auto *reactor = GetEventLoop();
@@ -2931,11 +2900,11 @@ int ClientNode::GetVoiceActivationLevel() const
 }
 void ClientNode::SetVoiceActivationStoppedDelay(int msec)
 {
-    m_voice_thread.m_voiceact_delay = ToTimeValue(msec);
+    m_voice_thread.m_voiceact_delay = std::chrono::milliseconds(msec);
 }
 int ClientNode::GetVoiceActivationStoppedDelay() const
 {
-    return static_cast<int>(m_voice_thread.m_voiceact_delay.msec());
+    return static_cast<int>(m_voice_thread.m_voiceact_delay.count());
 }
 
 bool ClientNode::EnableAutoPositioning(bool enable)
@@ -3574,9 +3543,9 @@ bool ClientNode::InitVideoCapture(const tstring& src_id,
     //set max buffers for local video frames
     std::size_t bytes = sizeof(media::VideoFrame) + RGB32_BYTES(cap_format.width, cap_format.height);
     bytes *= VIDEOCAPTURE_LOCAL_FRAMES_MAX;
-    m_local_vidcapframes.high_water_mark(bytes);//room for one frame
-    m_local_vidcapframes.low_water_mark(bytes);
-    m_local_vidcapframes.activate();
+    m_local_vidcapframes.Activate();
+    m_local_vidcapframes.SetCapacity(bytes);//room for one frame
+
 
     if (!m_vidcap->StartVideoCapture())
     {
@@ -3633,22 +3602,21 @@ void ClientNode::CloseVideoCaptureSession()
     ASSERT_CLIENTNODE_LOCKED(this);
 
     m_vidcap_thread.StopEncoder();
-    m_local_vidcapframes.close();
+    m_local_vidcapframes.Close();
 
     m_flags &= ~CLIENT_TX_VIDEOCAPTURE;
 }
 
-ACE_Message_Block* ClientNode::AcquireVideoCaptureFrame()
+std::unique_ptr<MsgBlock> ClientNode::AcquireVideoCaptureFrame()
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    ACE_Message_Block* mb = nullptr;
-    ACE_Time_Value tm_zero;
-    m_local_vidcapframes.dequeue(mb, &tm_zero);
+    std::unique_ptr<MsgBlock> mb;
+    m_local_vidcapframes.Get(mb, std::chrono::milliseconds(0));
     return mb;
 }
 
-bool ClientNode::EncodedVideoCaptureFrame(ACE_Message_Block* org_frame,
+void ClientNode::EncodedVideoCaptureFrame(msgblock_t org_frame,
                                           const char* enc_data, int enc_len,
                                           uint32_t packet_no,
                                           uint32_t timestamp)
@@ -3669,9 +3637,7 @@ bool ClientNode::EncodedVideoCaptureFrame(ACE_Message_Block* org_frame,
         bool failed = false;
         for(auto & packet : packets)
         {
-            if (!failed && QueuePacket(packet.get()))
-                packet.release(); // NOLINT(bugprone-unused-return-value)
-            else
+            if (!failed && !QueuePacket(std::move(packet)))
             {
                 failed = true;
             }
@@ -3680,19 +3646,18 @@ bool ClientNode::EncodedVideoCaptureFrame(ACE_Message_Block* org_frame,
     //MYTRACE(TTEXT("Local video frame queue: %d\n"), m_local_vidcapframes.message_count());
 
     ACE_Time_Value const tm_zero;
-    if(org_frame != nullptr)
+    if (org_frame)
     {
-        VideoFrame vid_frm(org_frame);
+        VideoFrame vid_frm(org_frame.get());
         vid_frm.stream_id = m_vidcap_stream_id;
 
         if (vid_frm.fourcc == media::FOURCC_RGB32)
-            return VideoCaptureRGB32Callback(vid_frm, org_frame);
+            VideoCaptureRGB32Callback(vid_frm, std::move(org_frame));
     }
 
-    return false; //ignored 'org_frame'
 }
 
-bool ClientNode::EncodedVideoFileFrame(ACE_Message_Block* /*org_frame*/,
+void ClientNode::EncodedVideoFileFrame(msgblock_t /*org_frame*/,
                                        const char* enc_data, int enc_len,
                                        uint32_t packet_no,
                                        uint32_t timestamp)
@@ -3715,22 +3680,18 @@ bool ClientNode::EncodedVideoFileFrame(ACE_Message_Block* /*org_frame*/,
     bool failed = false;
     for(auto & packet : packets)
     {
-        if (!failed && QueuePacket(packet.get()))
-            packet.release(); // NOLINT(bugprone-unused-return-value)
-        else
+        if (!failed && !QueuePacket(std::move(packet)))
         {
             failed = true;
         }
     }
 
-    return false; //ignored 'org_frame'
 }
 
 int ClientNode::SendDesktopWindow(int width, int height, RGBMode rgb,
-                                  DesktopProtocol protocol, 
+                                  DesktopProtocol /*protocol*/, 
                                   const char* bmp_buf, int bmp_buf_len)
 {
-    ACE_UNUSED_ARG(protocol);
     ASSERT_CLIENTNODE_LOCKED(this);
 
     if (!m_mychannel ||
@@ -3766,10 +3727,10 @@ int ClientNode::SendDesktopWindow(int width, int height, RGBMode rgb,
         return -1;
     }
 
-    if((m_desktop->thr_count() != 0u) || m_desktop->HasDesktopPackets())
+    if(m_desktop->IsThreadActive() || m_desktop->HasDesktopPackets())
     {
         MYTRACE(TTEXT("Ignored desktop updated. Thread active: %d, Desktop packets: %d\n"),
-                static_cast<int>(m_desktop->thr_count()), static_cast<int>(m_desktop->HasDesktopPackets()));
+                static_cast<int>(m_desktop->IsThreadActive()), static_cast<int>(m_desktop->HasDesktopPackets()));
         return -1;
     }
 
@@ -3840,7 +3801,7 @@ void ClientNode::CloseDesktopSession(bool stop_nak_timer)
     if (m_desktop)
     {
         m_desktop->Abort();
-        m_desktop->wait();
+        m_desktop->JoinThread();
         m_desktop.reset();
     }
     m_desktop_tx.reset();
@@ -3891,12 +3852,7 @@ bool ClientNode::SendDesktopCursor(int x, int y)
                                                      x, y);
     pkt->SetChannel(chan->GetChannelID());
 
-    if (QueuePacket(pkt.get()))
-    {
-        pkt.release(); // NOLINT(bugprone-unused-return-value) transfer ownership
-        return true;
-    }
-    return false;
+    return QueuePacket(std::move(pkt));
 }
 
 bool ClientNode::SendDesktopInput(int userid,
@@ -3946,9 +3902,8 @@ bool ClientNode::SendDesktopInput(int userid,
     if(user->GetDesktopInputTxQueue().size() == 1 &&
        user->GetDesktopInputRtxQueue().empty())
     {
-        if (QueuePacket(pkt.get()))
+        if (QueuePacket(std::move(pkt)))
         {
-            pkt.release(); // NOLINT(bugprone-unused-return-value) transfer ownership
             //move from Tx queue to Rtx queue
             user->GetDesktopInputRtxQueue().push_back(rtx_pkt);
             user->GetDesktopInputTxQueue().pop_front();
@@ -4370,7 +4325,7 @@ int ClientNode::DoPing(bool issue_cmdid)
         AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
     command += EOL;
     
-    m_clientstats.ping_issue_time = ACE_OS::gettimeofday();
+    m_clientstats.ping_issue_time = std::chrono::system_clock::now();
 
     if(!issue_cmdid)
         return TransmitCommand(command, 0);
@@ -5265,7 +5220,7 @@ void ClientNode::HandleKeepAlive(const mstrings_t& /*properties*/)
     ASSERT_CLIENTNODE_LOCKED(this);
 
     m_clientstats.tcp_silence_sec = 0;
-    m_clientstats.tcpping_time = (ACE_OS::gettimeofday() - m_clientstats.ping_issue_time).msec();
+    m_clientstats.tcpping_time = static_cast<int32_t>(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now() - m_clientstats.ping_issue_time).count());
     m_clientstats.tcp_ping_dirty = false;
 }
 
@@ -5565,11 +5520,11 @@ void ClientNode::HandleAddChannel(const mstrings_t& properties)
     GetProperty(properties, TT_CHANMSGUSERS, chanprop.transmitusers[STREAMTYPE_CHANNELMSG]);
     newchan->SetChannelTextMsgUsers(chanprop.transmitusers[STREAMTYPE_CHANNELMSG]);
     GetProperty(properties, TT_TRANSMITSWITCHDELAY, chanprop.transmitswitchdelay);
-    newchan->SetTransmitSwitchDelay(ToTimeValue(chanprop.transmitswitchdelay));
+    newchan->SetTransmitSwitchDelay(std::chrono::milliseconds(chanprop.transmitswitchdelay));
     GetProperty(properties, TT_TOTVOICE, chanprop.totvoice);
-    newchan->SetTimeOutTimerVoice(ToTimeValue(chanprop.totvoice));
+    newchan->SetTimeOutTimerVoice(std::chrono::milliseconds(chanprop.totvoice));
     GetProperty(properties, TT_TOTMEDIAFILE, chanprop.totmediafile);
-    newchan->SetTimeOutTimerMediaFile(ToTimeValue(chanprop.totmediafile));
+    newchan->SetTimeOutTimerMediaFile(std::chrono::milliseconds(chanprop.totmediafile));
 
 #if defined(ENABLE_ENCRYPTION)
     tstring crypt_key;
@@ -5632,11 +5587,11 @@ void ClientNode::HandleUpdateChannel(const mstrings_t& properties)
     GetProperty(properties, TT_CHANMSGUSERS, chanprop.transmitusers[STREAMTYPE_CHANNELMSG]);
     chan->SetChannelTextMsgUsers(chanprop.transmitusers[STREAMTYPE_CHANNELMSG]);
     GetProperty(properties, TT_TRANSMITSWITCHDELAY, chanprop.transmitswitchdelay);
-    chan->SetTransmitSwitchDelay(ToTimeValue(chanprop.transmitswitchdelay));
+    chan->SetTransmitSwitchDelay(std::chrono::milliseconds(chanprop.transmitswitchdelay));
     GetProperty(properties, TT_TOTVOICE, chanprop.totvoice);
-    chan->SetTimeOutTimerVoice(ToTimeValue(chanprop.totvoice));
+    chan->SetTimeOutTimerVoice(std::chrono::milliseconds(chanprop.totvoice));
     GetProperty(properties, TT_TOTMEDIAFILE, chanprop.totmediafile);
-    chan->SetTimeOutTimerMediaFile(ToTimeValue(chanprop.totmediafile));
+    chan->SetTimeOutTimerMediaFile(std::chrono::milliseconds(chanprop.totmediafile));
 
 #if defined(ENABLE_ENCRYPTION)
     tstring crypt_key;
@@ -5909,7 +5864,7 @@ void ClientNode::HandleServerStats(const mstrings_t& properties)
 
     GetProperty(properties, TT_UPTIME, uptime);
     //not really stored as "start time"
-    serverstats.starttime = ToTimeValue(uptime);
+    serverstats.starttime = std::chrono::system_clock::time_point(std::chrono::milliseconds(uptime));
 
     m_listener->OnServerStatistics(serverstats);
 }

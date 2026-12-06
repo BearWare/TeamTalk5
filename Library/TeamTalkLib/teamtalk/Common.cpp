@@ -28,14 +28,9 @@
 #include "myace/MyINet.h"
 #include "mystd/MyStd.h"
 
-#include <ace/Date_Time.h>
-
-#include <array>
-#include <cstdint>
+#include <ctime>
 #include <regex>
 #include <string>
-#include <ctime>
-#include <vector>
 
 namespace teamtalk
 {
@@ -46,12 +41,12 @@ namespace teamtalk
 
     RemoteFile::RemoteFile()
     {
-        uploadtime = ACE_OS::gettimeofday();
+        uploadtime = std::chrono::system_clock::now();
     }
 
     UserAccount::UserAccount()
     {
-        lastupdated = ACE_OS::gettimeofday();
+        lastupdated = std::chrono::system_clock::now();
     }
 
     bool UserAccount::IsWebLogin() const
@@ -119,16 +114,6 @@ namespace teamtalk
         return match;
     }
 
-
-    tstring DateToString(const ACE_Time_Value& tv)
-    {
-        ACE_Date_Time const date(tv);
-        std::array<tchar, 200> buf{};
-        ACE_OS::sprintf(buf.data(), TTEXT("%d/%.2d/%.2d %.2d:%.2d"),
-                        static_cast<int>(date.year()), static_cast<int>(date.month()), static_cast<int>(date.day()), 
-                        static_cast<int>(date.hour()), static_cast<int>(date.minute()));
-        return buf.data();
-    }
 
     std::vector<int> ConvertFrameSizes(const std::vector<uint16_t>& in)
     {

@@ -1,9 +1,12 @@
-option (BUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2 "Build Catch Unit Tests" OFF)
+option (BUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2 "Build Catch Unit Tests" ON)
 add_feature_info (BUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2 BUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2 "Catch2 unit tests for TeamTalk")
 if (BUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2)
   set (CATCH_UNITTEST_SOURCES ${TEAMTALKLIB_ROOT}/test/CatchDefault.cpp
+    ${TEAMTALKLIB_ROOT}/test/CatchDLL.cpp
     ${TEAMTALKLIB_ROOT}/test/CatchServerXML.cpp
     ${TEAMTALKLIB_ROOT}/test/CatchStreamPlayer.cpp
+    ${TEAMTALKLIB_ROOT}/test/CatchUtil.cpp
+    ${TEAMTALKLIB_ROOT}/test/CatchUtil.h
     ${TEAMTALKLIB_ROOT}/test/TTUnitTest.cpp
     ${TEAMTALKLIB_ROOT}/test/TTUnitTest.h
     ${TEAMTALKLIB_ROOT}/test/AudioAnalyze.h

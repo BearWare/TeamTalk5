@@ -25,12 +25,9 @@
 
 #include "PacketLayout.h"
 #include "TTAssert.h"
-#include "mystd/MyStd.h"
 #include "myace/MyINet.h"
+#include "mystd/MyStd.h"
 
-#include <ace/Message_Block.h>
-
-#include <cstring>
 #include <memory>
 #include <queue>
 #include <vector>
@@ -39,34 +36,26 @@ using namespace teamtalk;
 
 PacketQueue::PacketQueue()
 {
-    this->high_water_mark(sizeof(FieldPacket*)*1000);
-    this->low_water_mark(sizeof(FieldPacket*)*1000);
+    constexpr auto QUEUE_CAPACITY_BYTES = 2 * 1024 * 1024;
+    m_queue.SetCapacity(QUEUE_CAPACITY_BYTES);
 }
 
 void PacketQueue::Reset()
 {
-    ACE_Time_Value tv;
-    ACE_Message_Block* mb = nullptr;
-    while(dequeue(mb, &tv)>=0)
-    {
-        FieldPacket* p = nullptr;
-        memcpy(&p, mb->rd_ptr(), sizeof(p));
-        mb->release();
-        delete p;
-    }
+    m_queue.Flush();
 }
 
 void PacketQueue::RemoveChannelPackets()
 {
-    std::queue<FieldPacket*> packets;
+    std::queue<packet_ptr_t> packets;
     packet_ptr_t p;
-    while((p = GetNextPacket()))
+    while ((p = GetNextPacket()))
     {
         switch (p->GetKind())
         {
         case PACKET_KIND_HELLO :
         case PACKET_KIND_KEEPALIVE :
-            packets.push(p.release()); // NOLINT(bugprone-unused-return-value)
+            packets.push(std::move(p));
             break;
         default :
             MYTRACE(TTEXT("Packet of kind %d was removed from transmit queue\n"), p->GetKind());
@@ -76,36 +65,26 @@ void PacketQueue::RemoveChannelPackets()
 
     while(!packets.empty())
     {
-        QueuePacket(packets.front());
+        QueuePacket(std::move(packets.front()));
         packets.pop();
     }
 }
 
 packet_ptr_t PacketQueue::GetNextPacket()
 {
-    FieldPacket* p = nullptr;
-    ACE_Message_Block* mb = nullptr;
-    ACE_Time_Value tv;
-    if(this->dequeue(mb, &tv)>=0)
-    {
-        memcpy(&p, mb->rd_ptr(), sizeof(p));
-        mb->release();
-    }
-    return packet_ptr_t(p);
+    packet_ptr_t p;
+    m_queue.Get(p, std::chrono::milliseconds(0));
+    return p;
 }
 
-
-int PacketQueue::QueuePacket(FieldPacket* packet)
+int PacketQueue::QueuePacket(packet_ptr_t packet)
 {
-    auto mb = std::make_unique<ACE_Message_Block>(sizeof(packet));
-    mb->copy(reinterpret_cast<const char*>(&packet), sizeof(packet));
-    ACE_Time_Value tv;
-    return this->enqueue(mb.release(), &tv); // NOLINT(bugprone-unused-return-value)
+    return m_queue.Put(std::move(packet)) ? 1 : 0;
 }
 
 int PacketQueue::PacketCount()
 {
-    return static_cast<int>(this->message_count());
+    return static_cast<int>(m_queue.Size());
 }
 
 

@@ -329,7 +329,7 @@ int RunServer(
 #if defined(BUILD_NT_SERVICE)
     ACE_LOG_MSG->open(TEAMTALK_NAME_UNICODE.c_str(), ACE_Log_Msg::SYSLOG | ACE_Log_Msg::OSTREAM);
 #else
-    ACE_LOG_MSG->open(TEAMTALK_NAME_UNICODE.c_str(), ACE_Log_Msg::SYSLOG | ACE_Log_Msg::OSTREAM);
+    ACE_LOG_MSG->open(TEAMTALK_NAME_UNICODE.c_str());
 #endif
 
     std::error_code ec;
@@ -457,7 +457,7 @@ int RunServer(
         }
     }
 
-    std::string startmsg = std::string("Started {} v.{}.") + std::string(TEAMTALK_NAME) + TEAMTALK_VERSION;
+    std::string startmsg = std::format("Started {} v.{}.", TEAMTALK_NAME, TEAMTALK_VERSION);
     TT_LOG(Utf8ToUnicode(startmsg.c_str()));
     if(!verbose)
         ACE_LOG_MSG->clr_flags(ACE_Log_Msg::STDERR);

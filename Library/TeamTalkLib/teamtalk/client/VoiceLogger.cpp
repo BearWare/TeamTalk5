@@ -69,7 +69,6 @@ VoiceLog::VoiceLog(int userid, const tstring& filename,
 #if defined(ENABLE_OGG)
     {
         bool vbr = true;
-        ACE_UNUSED_ARG(vbr);
         switch(m_codec.codec)
         {
         case CODEC_SPEEX :
@@ -216,7 +215,7 @@ void VoiceLog::AddVoicePacket(const teamtalk::AudioPacket& packet)
 
     wguard_t const g(m_mutex);
 
-    m_last = ACE_OS::gettimeofday();
+    m_last = std::chrono::system_clock::now();
 
     int const packet_no = packet.GetPacketNumber();
     bool first = false;
@@ -457,7 +456,7 @@ void VoiceLog::WriteAudio(int packet_no)
     {
         media::AudioFormat fmt = GetAudioCodecAudioFormat(m_codec);
         int samples = GetAudioCodecCbSamples(m_codec);
-        m_mp3transform->ProcessAudioEncoder(media::AudioFrame(fmt, &m_samples_buf[0], samples), true);
+        m_mp3transform->ProcessAudioEncoder(media::AudioFrame(fmt, m_samples_buf.data(), samples));
     }
 #endif
     if(m_wavfile)
@@ -481,7 +480,7 @@ void VoiceLog::WriteSilence(int msecs)
     {
 #if defined(ENABLE_MEDIAFOUNDATION)
         if(m_mp3transform)
-            m_mp3transform->ProcessAudioEncoder(media::AudioFrame(fmt, &m_samples_buf[0], cbsamples), true);
+            m_mp3transform->ProcessAudioEncoder(media::AudioFrame(fmt, m_samples_buf.data(), cbsamples));
 #endif
         if(m_wavfile)
             m_wavfile->AppendSamples(m_samples_buf.data(), GetAudioCodecCbSamples(m_codec));
@@ -491,16 +490,16 @@ void VoiceLog::WriteSilence(int msecs)
     {
 #if defined(ENABLE_MP3)
         if(m_mp3transform)
-            m_mp3transform->ProcessAudioEncoder(media::AudioFrame(fmt, &m_samples_buf[0], samples), true);
+            m_mp3transform->ProcessAudioEncoder(media::AudioFrame(fmt, m_samples_buf.data(), samples), true);
 #endif
         if(m_wavfile)
             m_wavfile->AppendSamples(m_samples_buf.data(), samples);
     }
 }
 
-ACE_Time_Value VoiceLog::GetVoiceEndTime() const
+std::chrono::system_clock::time_point VoiceLog::GetVoiceEndTime() const
 {
-    return m_last + ToTimeValue(m_tot_msec);
+    return m_last + std::chrono::milliseconds(m_tot_msec);
 }
 
 uint32_t VoiceLog::GetLatestPacketTime() const
@@ -551,7 +550,8 @@ VoiceLogger::~VoiceLogger()
     if(m_timerid != -1)
         m_reactor.cancel_timer(m_timerid, nullptr, 0);
     m_reactor.end_reactor_event_loop();
-    this->wait();
+    if (m_thread.joinable())
+        m_thread.join();
 
     MYTRACE(TTEXT("~VoiceLogger()\n"));
 }
@@ -576,14 +576,10 @@ void VoiceLogger::BeginLog(ClientUser& from_user,
                            const tstring& folderpath)
 {
     //spawn thread?
-    if(this->thr_count() == 0)
+    if(!m_thread.joinable())
     {
         TTASSERT(m_timerid == -1);
-        long const prio = ACE_Sched_Params::priority_min (ACE_SCHED_FIFO);
-
-        int const ret = this->activate(THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED, 
-            1, 0, prio);
-        TTASSERT(ret>=0);
+        m_thread = std::thread([this] { Run(); });
 
         auto th = std::make_unique<TimerHandler>(*this, TIMER_WRITELOG_ID);
         m_timerid = m_reactor.schedule_timer(th.release(), nullptr, FLUSH_INTERVAL, FLUSH_INTERVAL); // NOLINT(bugprone-unused-return-value)
@@ -593,8 +589,6 @@ void VoiceLogger::BeginLog(ClientUser& from_user,
     wguard_t const g1(m_add_mtx);
     wguard_t const g2(m_flush_mtx);
 
-    ACE_Time_Value const tv = ACE_OS::gettimeofday();
-    ACE_Date_Time const dt(tv);
     constexpr int STR_SIZE = 512;
     std::array<tchar, STR_SIZE> buf;
     tstring const username = from_user.GetUsername();
@@ -616,7 +610,7 @@ void VoiceLogger::BeginLog(ClientUser& from_user,
 
     time_t const now = time(nullptr);
     struct tm* ttt = localtime(&now);
-#ifdef ACE_WIN32
+#if defined(WIN32)
     wcsftime(buf.data(), STR_SIZE-1, var.c_str(), ttt);
 #else
     ACE_OS::strftime(buf.data(), STR_SIZE-1, var.c_str(), ttt);
@@ -783,7 +777,7 @@ void VoiceLogger::FlushLogs()
     for(auto & m_mLog : m_mLogs)
     {
         m_mLog.second->FlushLog();
-        if (m_mLog.second->GetVoiceEndTime() < ACE_OS::gettimeofday())
+        if (m_mLog.second->GetVoiceEndTime() < std::chrono::system_clock::now())
             closeLogs.push_back(m_mLog.first);
     }
     g.unlock(); // don't hold lock otherwise lock-order with m_add_mtx can end up wrong
@@ -792,9 +786,8 @@ void VoiceLogger::FlushLogs()
         EndLog(closeLog);
 }
 
-int VoiceLogger::svc ()
+void VoiceLogger::Run()
 {
     m_reactor.owner (ACE_OS::thr_self ());
     m_reactor.run_reactor_event_loop ();
-    return 0;
 }

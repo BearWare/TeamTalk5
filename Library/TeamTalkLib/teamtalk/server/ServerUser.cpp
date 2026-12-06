@@ -129,9 +129,9 @@ bool ServerUser::SendData(ACE_Message_Queue_Base& msg_queue)
     return true;
 }
 
-ACE_Time_Value ServerUser::GetDuration() const 
+std::chrono::system_clock::duration ServerUser::GetDuration() const
 {
-    return ACE_OS::gettimeofday() - m_LogonTime;
+    return std::chrono::system_clock::now() - m_LogonTime;
 }
 
 void ServerUser::ForwardChannels(const serverchannel_t& root, bool encrypted)
@@ -528,7 +528,7 @@ ErrorMsg ServerUser::HandleLogin(const mstrings_t& properties)
     }
     else
     {
-        m_LogonTime = ACE_OS::gettimeofday();
+        m_LogonTime = std::chrono::system_clock::now();
     }
     return err;
 }
@@ -1533,10 +1533,10 @@ void ServerUser::DoAddChannel(const ServerChannel& channel, bool  encrypted)
     if (!channel.GetChannelTextMsgUsers().empty())
         AppendProperty(TT_CHANMSGUSERS, channel.GetChannelTextMsgUsers(), command);
     if ((channel.GetChannelType() & CHANNEL_SOLO_TRANSMIT) != CHANNEL_DEFAULT)
-        AppendProperty(TT_TRANSMITSWITCHDELAY, channel.GetTransmitSwitchDelay().msec(), command);
+        AppendProperty(TT_TRANSMITSWITCHDELAY, channel.GetTransmitSwitchDelay().count(), command);
 
-    AppendProperty(TT_TOTVOICE, channel.GetTimeOutTimerVoice().msec(), command);
-    AppendProperty(TT_TOTMEDIAFILE, channel.GetTimeOutTimerMediaFile().msec(), command);
+    AppendProperty(TT_TOTVOICE, channel.GetTimeOutTimerVoice().count(), command);
+    AppendProperty(TT_TOTMEDIAFILE, channel.GetTimeOutTimerMediaFile().count(), command);
     command += tstring(EOL);
 
     TransmitCommand(command);
@@ -1602,10 +1602,10 @@ void ServerUser::DoUpdateChannel(const ServerChannel& channel, bool encrypted)
     if((channel.GetChannelType() & CHANNEL_SOLO_TRANSMIT) != CHANNEL_DEFAULT)
     {
         AppendProperty(TT_TRANSMITQUEUE, channel.GetTransmitQueue(), command);
-        AppendProperty(TT_TRANSMITSWITCHDELAY, channel.GetTransmitSwitchDelay().msec(), command);
+        AppendProperty(TT_TRANSMITSWITCHDELAY, channel.GetTransmitSwitchDelay().count(), command);
     }
-    AppendProperty(TT_TOTVOICE, channel.GetTimeOutTimerVoice().msec(), command);
-    AppendProperty(TT_TOTMEDIAFILE, channel.GetTimeOutTimerMediaFile().msec(), command);
+    AppendProperty(TT_TOTVOICE, channel.GetTimeOutTimerVoice().count(), command);
+    AppendProperty(TT_TOTMEDIAFILE, channel.GetTimeOutTimerMediaFile().count(), command);
 
     command += tstring(EOL);
 
@@ -1902,9 +1902,9 @@ void ServerUser::DoRemoveFile(const tstring& filename, const ServerChannel& chan
 void ServerUser::DoServerStats()
 {
     const ServerStats& stats = m_servernode.GetServerStats();
-    ACE_Time_Value tm = ACE_OS::gettimeofday() - stats.starttime;
-    uint64_t msec = 0;
-    tm.msec(msec);
+    auto const uptime = std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now() - stats.starttime);
+    uint64_t const msec = static_cast<uint64_t>(uptime.count());
 
     tstring command;
     command = SERVER_STATS;

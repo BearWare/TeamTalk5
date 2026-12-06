@@ -114,7 +114,7 @@ tstring ServerNode::GetMessageOfTheDay(int ignore_userid/* = 0*/)
     tstring const uptime = UptimeHours(GetUptime());
 
     tstring lastuser;
-    ACE_Time_Value const duration = ACE_Time_Value::max_time;
+    auto const duration = std::chrono::milliseconds::max();
     for (const auto& u : GetAuthorizedUsers(false))
     {
         if (u->GetDuration() < duration &&
@@ -144,10 +144,11 @@ void ServerNode::SetAutoSaving(bool autosave)
     m_properties.autosave = autosave;
 }
 
-ACE_Time_Value ServerNode::GetUptime() const
+std::chrono::milliseconds ServerNode::GetUptime() const
 {
     ASSERT_SERVERNODE_LOCKED(this);
-    return ACE_OS::gettimeofday() - m_stats.starttime;
+    return std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now() - m_stats.starttime);
 }
 
 serverchannel_t& ServerNode::GetRootChannel()
@@ -565,10 +566,10 @@ int ServerNode::TimerEvent(uint32_t timer_event_id, long userdata)
         UpdateSoloTransmitChannels();
 
         // erase login delays
-        ACE_Time_Value const now = ACE_OS::gettimeofday();
+        auto const now = std::chrono::system_clock::now();
         for (auto it = m_logindelay.begin();it != m_logindelay.end();)
         {
-            if (now > it->second + ToTimeValue(m_properties.logindelay * 2))
+            if (now > it->second + std::chrono::milliseconds(m_properties.logindelay * 2))
                 m_logindelay.erase(it++);
             else
                 ++it;
@@ -884,8 +885,8 @@ bool ServerNode::StartDesktopTransmitter(const ServerUser& src_user,
                                              TIMERSRV_DESKTOPPACKET_RTX_TIMEOUT_ID,
                                              tm_data.userdata);
     long const timerid = m_timer_reactor->schedule_timer(th.get(), nullptr,
-                                                         DESKTOP_DEFAULT_RTX_TIMEOUT,
-                                                         DESKTOP_DEFAULT_RTX_TIMEOUT);
+                                                         ToAceDuration(DESKTOP_DEFAULT_RTX_TIMEOUT),
+                                                         ToAceDuration(DESKTOP_DEFAULT_RTX_TIMEOUT));
     if (timerid >= 0)
     {
         th.release(); // NOLINT(bugprone-unused-return-value)
@@ -978,9 +979,9 @@ bool ServerNode::StartServer(bool encrypted, const tstring& sysid)
         TTASSERT(m_onesec_timerid>=0);
 
         //uptime
-        m_stats.starttime = ACE_OS::gettimeofday();
+        m_stats.starttime = std::chrono::system_clock::now();
         //init random numbers
-        std::srand(ACE_OS::gettimeofday().msec());
+        std::srand(static_cast<unsigned>(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count()));
 
         // system id in welcome message
         if(!sysid.empty())
@@ -1269,7 +1270,7 @@ void ServerNode::IncLoginAttempt(const ServerUser& user)
     ASSERT_SERVERNODE_LOCKED(this);
 
     //ban user's IP if logged in to many times
-    m_failedlogins[user.GetIpAddress()].push_back(ACE_OS::gettimeofday());
+    m_failedlogins[user.GetIpAddress()].push_back(std::chrono::system_clock::now());
 
     if (m_properties.maxloginattempts > 0 && 
         m_failedlogins[user.GetIpAddress()].size() >= static_cast<size_t>(m_properties.maxloginattempts))
@@ -1299,14 +1300,14 @@ bool ServerNode::LoginsExceeded(const ServerUser& user)
     if (m_properties.logindelay == 0)
         return false;
 
-    ACE_Time_Value const now = ACE_OS::gettimeofday();
+    auto const now = std::chrono::system_clock::now();
     if (!m_logindelay.contains(user.GetIpAddress()))
     {
         m_logindelay[user.GetIpAddress()] = now;
         return false;
     }
 
-    ACE_Time_Value const delay = ToTimeValue(m_properties.logindelay);
+    auto const delay = std::chrono::milliseconds(m_properties.logindelay);
     if (m_logindelay[user.GetIpAddress()] + delay > now)
     {
         m_logindelay[user.GetIpAddress()] = now;
@@ -3769,9 +3770,9 @@ ErrorMsg ServerNode::MakeChannel(const ChannelProp& chanprop,
     chan->SetChannelTextMsgUsers(chanprop.GetTransmitUsers(STREAMTYPE_CHANNELMSG));
     chan->SetTransmitQueue(chanprop.transmitqueue);
     if (chanprop.transmitswitchdelay > 0) // inherit default from ServerChannel
-        chan->SetTransmitSwitchDelay(ToTimeValue(chanprop.transmitswitchdelay));
-    chan->SetTimeOutTimerVoice(ToTimeValue(chanprop.totvoice));
-    chan->SetTimeOutTimerMediaFile(ToTimeValue(chanprop.totmediafile));
+        chan->SetTransmitSwitchDelay(std::chrono::milliseconds(chanprop.transmitswitchdelay));
+    chan->SetTimeOutTimerVoice(std::chrono::milliseconds(chanprop.totvoice));
+    chan->SetTimeOutTimerMediaFile(std::chrono::milliseconds(chanprop.totmediafile));
     if (user != nullptr)
         chan->SetOwner(*user);
 
@@ -3870,9 +3871,9 @@ ErrorMsg ServerNode::UpdateChannel(const ChannelProp& chanprop,
     chan->SetMediaFileUsers(chanprop.GetTransmitUsers(STREAMTYPE_MEDIAFILE));
     chan->SetChannelTextMsgUsers(chanprop.GetTransmitUsers(STREAMTYPE_CHANNELMSG));
     chan->SetTransmitQueue(chanprop.transmitqueue);
-    chan->SetTransmitSwitchDelay(ToTimeValue(chanprop.transmitswitchdelay));
-    chan->SetTimeOutTimerVoice(ToTimeValue(chanprop.totvoice));
-    chan->SetTimeOutTimerMediaFile(ToTimeValue(chanprop.totmediafile));
+    chan->SetTransmitSwitchDelay(std::chrono::milliseconds(chanprop.transmitswitchdelay));
+    chan->SetTimeOutTimerVoice(std::chrono::milliseconds(chanprop.totvoice));
+    chan->SetTimeOutTimerMediaFile(std::chrono::milliseconds(chanprop.totmediafile));
 
     UpdateChannel(chan, user);
 

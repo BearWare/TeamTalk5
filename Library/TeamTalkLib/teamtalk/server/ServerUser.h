@@ -42,12 +42,12 @@
 #include <ace/Time_Value.h>
 
 #include <array>
+#include <chrono>
 #include <cstdint>
 #include <map>
 #include <memory>
 #include <set>
 #include <vector>
-
 
 constexpr auto FILEBUFFERSIZE = 0x10000;
 
@@ -145,7 +145,7 @@ namespace teamtalk {
 
         int GetFileTransferID() const { return (m_filetransfer != nullptr) ? m_filetransfer->transferid : 0; }
 
-        ACE_Time_Value GetDuration() const;
+        std::chrono::system_clock::duration GetDuration() const;
 
         void ForwardChannels(const serverchannel_t& root, bool encrypted);
         void ForwardUsers(const serverchannel_t& channel, bool recursive);
@@ -280,7 +280,7 @@ namespace teamtalk {
             
         int m_lastkeepalive = 0;
         std::weak_ptr< ServerChannel > m_channel;
-        ACE_Time_Value m_LogonTime;
+        std::chrono::system_clock::time_point m_LogonTime;
 
         //commands received so far
         std::string m_recvbuf, m_sendbuf;

@@ -565,8 +565,13 @@ constexpr auto MAX_ENC_FRAGMENTED_FRAMESIZE = 0xFFFF;
 #ifdef ENABLE_ENCRYPTION
         const std::set<uint8_t>& GetCryptSections() const { return m_crypt_sections; }
 #endif
+        std::size_t Capacity() const { return GetPacketSize(); }
+        std::size_t Length() const { return GetPacketSize(); }
 
     protected:
+        uint8_t* AllocData(std::size_t size, const uint8_t* data = nullptr);
+        iovec AllocIOVec(std::size_t size, const void* data = nullptr);
+
         enum : uint8_t
         {
             /* FIELDTYPE must NOT conflict with sub-classed packet */
@@ -581,7 +586,7 @@ constexpr auto MAX_ENC_FRAGMENTED_FRAMESIZE = 0xFFFF;
         uint8_t* FindFieldNonConst(uint8_t fieldtype) const;
         const uint8_t* FindField(uint8_t fieldtype) const;
         std::vector<iovec> m_iovec;
-        bool m_cleanup = false;
+        std::vector<std::vector<uint8_t>> m_data;
 #ifdef ENABLE_ENCRYPTION
         //Holds which part of 'm_iovec' should be encrypted by 'CryptPacket'
         std::set<uint8_t> m_crypt_sections;

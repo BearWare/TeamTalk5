@@ -22,7 +22,6 @@
  */
 
 #include "AudioThread.h"
-#include "myace/MyACE.h"
 #include "teamtalk/CodecCommon.h"
 #include "teamtalk/PacketLayout.h"
 #include "teamtalk/TTAssert.h"
@@ -34,6 +33,7 @@
 #endif
 
 #include <cassert>
+#include <chrono>
 #include <cstddef>
 #include <cstdlib>
 #include <cstring>
@@ -56,10 +56,10 @@ bool AudioThread::StartEncoder(const audioencodercallback_t& callback,
                                const teamtalk::AudioCodec& codec,
                                bool spawn_thread)
 {
-    if(this->thr_count() != 0)
+    if (m_thread.joinable())
         return false;
 
-    TTASSERT(this->msg_queue()->is_empty());
+    TTASSERT(m_msg_queue.Size() == 0);
 
     int const callback_samples = GetAudioCodecCbSamples(codec);
     int const sample_rate = GetAudioCodecSampleRate(codec);
@@ -193,14 +193,16 @@ bool AudioThread::StartEncoder(const audioencodercallback_t& callback,
     size_t max_queue = PCM16_BYTES(sample_rate, GetAudioCodecChannels(codec));
     max_queue += (1 + (sample_rate / callback_samples)) * sizeof(media::AudioFrame);
 
-    this->msg_queue()->activate();
-    this->msg_queue()->high_water_mark(max_queue);
-    this->msg_queue()->low_water_mark(max_queue);
+    m_msg_queue.Activate();
+    m_msg_queue.SetCapacity(max_queue);
 
-    if(spawn_thread && this->activate() < 0)
+    if (spawn_thread)
     {
-        StopEncoder();
-        return false;
+        try { m_thread = std::thread([this] { Run(); }); }
+        catch (const std::system_error&) {
+            StopEncoder();
+            return false;
+        }
     }
 
     MYTRACE_COND(codec.codec == CODEC_SPEEX,
@@ -233,9 +235,9 @@ bool AudioThread::StartEncoder(const audioencodercallback_t& callback,
 
 void AudioThread::StopEncoder()
 {
-    int const ret = this->msg_queue()->close();
-    TTASSERT(ret >= 0);
-    wait();
+    m_msg_queue.Close();
+    if (m_thread.joinable())
+        m_thread.join();
 
 #if defined(ENABLE_SPEEXDSP)
     m_preprocess_left.reset();
@@ -266,12 +268,6 @@ void AudioThread::StopEncoder()
 
     memset(&m_codec, 0, sizeof(m_codec));
     m_codec.codec = teamtalk::CODEC_NO_CODEC;
-}
-
-int AudioThread::close(u_long /*flags*/)
-{
-    MYTRACE( TTEXT("Audio Encoder thread closed\n") );
-    return 0;
 }
 
 bool AudioThread::UpdatePreprocessor(const teamtalk::AudioPreprocessor& preprocess)
@@ -465,19 +461,18 @@ void AudioThread::QueueAudio(const media::AudioFrame& audframe)
     assert(audframe.inputfmt.channels == audframe.outputfmt.channels || audframe.outputfmt.channels == 0);
     assert(audframe.input_samples == audframe.output_samples || audframe.output_samples == 0);
 
-    ACE_Message_Block* mb = AudioFrameToMsgBlock(audframe);
+    auto mb = AudioFrameToMsgBlock(audframe);
     if (mb != nullptr)
-        QueueAudio(mb);
+        QueueAudio(std::move(mb));
 }
 
-void AudioThread::QueueAudio(ACE_Message_Block* mb_audio)
+void AudioThread::QueueAudio(std::unique_ptr<MsgBlock> mb_audio)
 {
     //add audio
-    ACE_Time_Value tv;
-    if(putq(mb_audio, &tv)<0)
+    bool ok = m_msg_queue.Put(std::move(mb_audio));
+    if(!ok)
     {
         MYTRACE(TTEXT("AudioThread msg_q full, dropped frame\n"));
-        mb_audio->release();
     }
 }
 
@@ -490,11 +485,11 @@ bool AudioThread::IsVoiceActive()
     {
         assert(m_aps);
         return m_aps->voice_detected.value_or(false) ||
-            m_lastActive + m_voiceact_delay > ACE_OS::gettimeofday();
+            m_lastActive + m_voiceact_delay > std::chrono::system_clock::now();
     }
 #endif
     return m_voicelevel >= m_voiceactlevel ||
-        m_lastActive + m_voiceact_delay > ACE_OS::gettimeofday();
+        m_lastActive + m_voiceact_delay > std::chrono::system_clock::now();
 }
 
 int AudioThread::GetCurrentVoiceLevel() const
@@ -502,23 +497,21 @@ int AudioThread::GetCurrentVoiceLevel() const
     return m_voicelevel;
 }
 
-void AudioThread::ProcessQueue(ACE_Time_Value* tm)
+void AudioThread::ProcessQueue(std::chrono::milliseconds* tm)
 {
     TTASSERT(m_codec.codec != CODEC_NO_CODEC);
     TTASSERT(m_callback);
-    ACE_Message_Block* mb = nullptr;
-    while (getq(mb, tm) >= 0)
+    std::unique_ptr<MsgBlock> mb;
+    while (m_msg_queue.Get(mb, tm ? *tm : std::chrono::milliseconds::max()))
     {
-        MBGuard const g(mb);
-        media::AudioFrame af(mb);
+        media::AudioFrame af(mb.get());
         ProcessAudioFrame(af);
     }
 }
 
-int AudioThread::svc()
+void AudioThread::Run()
 {
     ProcessQueue(nullptr);
-    return 0;
 }
 
 void AudioThread::ProcessAudioFrame(media::AudioFrame& audblock)
@@ -655,7 +648,7 @@ void AudioThread::MeasureVoiceLevel(const media::AudioFrame& audblock)
     this->m_voicelevel = avg > VU_METER_MAX ? VU_METER_MAX : avg;
 
     if (this->m_voicelevel >= this->m_voiceactlevel)
-        m_lastActive = ACE_OS::gettimeofday();
+        m_lastActive = std::chrono::system_clock::now();
 }
 
 #if defined(ENABLE_SPEEXDSP)

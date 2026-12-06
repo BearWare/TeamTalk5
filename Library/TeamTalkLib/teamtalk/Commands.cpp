@@ -275,8 +275,7 @@ namespace teamtalk {
         if(!GetProperty(properties, prop, codec_type) || codec_type.empty())
             return false;
 
-        codec.codec = static_cast<Codec>(codec_type[0]);
-        switch(codec.codec)
+        switch(codec_type[0])
         {
         case CODEC_NO_CODEC :
             return true;
@@ -289,6 +288,7 @@ namespace teamtalk {
             codec.speex.quality = codec_type[2];
             codec.speex.frames_per_packet = codec_type[3];
             codec.speex.sim_stereo = (codec_type[4] != 0);
+            codec.codec = CODEC_SPEEX;
             return true;
         case CODEC_SPEEX_VBR :
             if(codec_type.size() < 8)
@@ -302,6 +302,7 @@ namespace teamtalk {
             codec.speex_vbr.dtx = (codec_type[5] != 0);
             codec.speex_vbr.frames_per_packet = codec_type[6];
             codec.speex_vbr.sim_stereo = (codec_type[7] != 0);
+            codec.codec = CODEC_SPEEX_VBR;
             return true;
         case CODEC_OPUS :
             if(codec_type.size() < 11)
@@ -320,6 +321,7 @@ namespace teamtalk {
                 codec.opus.frames_per_packet = codec_type[11];
             else
                 codec.opus.frames_per_packet = 1;
+            codec.codec = CODEC_OPUS;
             return true;
         case CODEC_WAV :
             if(codec_type.size() < 5)
@@ -328,6 +330,7 @@ namespace teamtalk {
             codec.wav.channels = codec_type[2];
             codec.wav.sampleformat = static_cast<WavSampleFormat>(codec_type[3]);
             codec.wav.txinterval_msec = codec_type[4];
+            codec.codec = CODEC_WAV;
             return true;
         case CODEC_FLAC :
             if(codec_type.size() < 5)
@@ -336,11 +339,11 @@ namespace teamtalk {
             codec.flac.channels = codec_type[2];
             codec.flac.compressionlevel = codec_type[3];
             codec.flac.txinterval_msec = codec_type[4];
+            codec.codec = CODEC_FLAC;
             return true;
-        case CODEC_WEBM_VP8 :
-            break;
+        default :
+            return false;
         }
-        return false;
     }
 
     bool GetProperty(const mstrings_t& properties, const tstring& prop, 
@@ -373,20 +376,14 @@ namespace teamtalk {
     }
 
     bool GetProperty(const mstrings_t& properties, const tstring& prop,
-                     ACE_Time_Value& tv)
+                     std::chrono::system_clock::time_point& tp)
     {
-        int64_t gmttime = 0;
-        if (GetProperty(properties, prop, gmttime))
+        int64_t utc_tm = 0;
+        if (GetProperty(properties, prop, utc_tm))
         {
-            auto const gmt_tm = static_cast<time_t>(gmttime);
-            struct tm* local = std::localtime(&gmt_tm);
-            if (local != nullptr)
-            {
-                time_t local_tm = std::mktime(local);
-                local_tm -= ACE_OS::timezone();
-                tv = ACE_Time_Value(local_tm);
-                return true;
-            }
+            //property carries UTC time
+            tp = std::chrono::system_clock::from_time_t(static_cast<time_t>(utc_tm));
+            return true;
         }
         return false;
     }
@@ -762,12 +759,10 @@ namespace teamtalk {
     }
 
     void AppendProperty(const tstring& prop,
-                        const ACE_Time_Value& tv, tstring& dest_str)
+                        std::chrono::system_clock::time_point tp, tstring& dest_str)
     {
-        time_t const local_tm = tv.sec();
-        struct tm* gmt = std::gmtime(&local_tm);
-        int64_t const utc_tm = (gmt != nullptr) ? std::mktime(gmt) : tv.sec();
-        AppendProperty(prop, utc_tm, dest_str);
+        //property carries UTC time
+        AppendProperty(prop, static_cast<int64_t>(std::chrono::system_clock::to_time_t(tp)), dest_str);
     }
 
 
