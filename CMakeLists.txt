@@ -47,6 +47,8 @@ option (BUILD_TEAMTALK_DOCUMENTATION "Build TeamTalk documentation" ON)
 
 set (TEAMTALK_ROOT ${CMAKE_CURRENT_LIST_DIR})
 
+set (TEAMTALK_GIT_APPLY ${TEAMTALK_ROOT}/Library/TeamTalkLib/build/git_apply.cmake)
+
 if (BUILD_TEAMTALK_CORE)
   add_subdirectory (Library/TeamTalkLib)
 endif()
