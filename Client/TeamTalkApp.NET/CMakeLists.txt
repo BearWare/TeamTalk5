@@ -88,16 +88,12 @@ set (APP_SOURCES
 
 
 if (MSVC)
-  option (BUILD_TEAMTALK_CLIENT_TEAMTALKAPP_DOTNET "Build TeamTalkApp.NET C# client example" ON)
-
   csharp_set_windows_forms_properties (${APP_FORMS_SOURCES} ${APP_DESIGNER_SOURCES})
-  
-  if (BUILD_TEAMTALK_CLIENT_TEAMTALKAPP_DOTNET)
-    add_executable (TeamTalk5App.NET WIN32 ${APP_SOURCES})
-    set_property (TARGET TeamTalk5App.NET PROPERTY VS_DOTNET_REFERENCES
-      "System" "System.Data" "System.Deployment" "System.Drawing" "System.Windows.Forms" "System.Xml")
-    set_property(TARGET TeamTalk5App.NET PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../Library/TeamTalk_DLL")
-    target_link_libraries (TeamTalk5App.NET TeamTalk5.NET)
-    install (TARGETS TeamTalk5App.NET DESTINATION Client/TeamTalkApp.NET)
-  endif()
+
+  add_executable (TeamTalk5App.NET WIN32 ${APP_SOURCES})
+  set_property (TARGET TeamTalk5App.NET PROPERTY VS_DOTNET_REFERENCES
+    "System" "System.Data" "System.Deployment" "System.Drawing" "System.Windows.Forms" "System.Xml")
+  set_property(TARGET TeamTalk5App.NET PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../Library/TeamTalk_DLL")
+  target_link_libraries (TeamTalk5App.NET TeamTalk5.NET)
+  install (TARGETS TeamTalk5App.NET DESTINATION Client/TeamTalkApp.NET)
 endif()
