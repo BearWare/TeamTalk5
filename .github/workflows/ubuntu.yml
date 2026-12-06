@@ -55,11 +55,25 @@ jobs:
       working-directory: ${{github.workspace}}/Build
       run: sudo make depend-ubuntu${{ matrix.version }}
 
+    - name: Check out WebRTC
+      working-directory: ${{runner.workspace}}
+      run: |
+        git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+        export PATH=${{runner.workspace}}/depot_tools:$PATH
+        mkdir webrtc
+        cd webrtc
+        fetch --nohooks webrtc
+        cd src
+        git checkout branch-heads/8154
+        gclient sync -D
+        git apply ${{github.workspace}}/Library/TeamTalkLib/build/webrtc/0001-Add-teamtalk-static-lib.patch
+
     - name: Build TeamTalk toolchain, libraries and apps
       working-directory: ${{github.workspace}}
       run: |
         source env.sh
-        make CMAKE_EXTRA="-G Ninja -DFEATURE_WEBRTC=OFF -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2_PERF=OFF -DTOOLCHAIN_INSTALL_PREFIX=${{runner.workspace}}/toolchain-install -DCMAKE_INSTALL_PREFIX=${{runner.workspace}}/install" -C Build ubuntu${{ matrix.version }}
+        export PATH=$PATH:${{runner.workspace}}/depot_tools
+        make CMAKE_EXTRA="-G Ninja -DWEBRTC_PATH=${{runner.workspace}}/webrtc -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2_PERF=OFF -DTOOLCHAIN_INSTALL_PREFIX=${{runner.workspace}}/toolchain-install -DCMAKE_INSTALL_PREFIX=${{runner.workspace}}/install" -C Build ubuntu${{ matrix.version }}
         echo TEAMTALK_INSTALLDIR=${{runner.workspace}}/install>> $GITHUB_ENV
 
     - name: Run Java Server API tests (non-encrypted)
@@ -68,7 +82,6 @@ jobs:
       run: make runjunitsrv
       env:
         ENCRYPTED: 0
-        WEBRTC: 0
 
     - name: Run Java Server API tests (encrypted)
       if: matrix.os == 'ubuntu-26.04'
@@ -76,7 +89,6 @@ jobs:
       run: make runjunitsrv
       env:
         ENCRYPTED: 1
-        WEBRTC: 0
 
     - name: Start TeamTalk Standard Server
       working-directory: ${{github.workspace}}
@@ -117,7 +129,6 @@ jobs:
       run: make runjunit
       env:
         ENCRYPTED: 0
-        WEBRTC: 0
 
     - name: Stop TeamTalk Standard Server
       run: killall tt5srv
@@ -134,7 +145,6 @@ jobs:
       run: make runjunitpro
       env:
         ENCRYPTED: 0
-        WEBRTC: 0
         INPUTDEVICEID: 4026
         OUTPUTDEVICEID: 4026
 
@@ -155,7 +165,6 @@ jobs:
       run: make runjunitpro
       env:
         ENCRYPTED: 1
-        WEBRTC: 0
 
     - name: Stop TeamTalk Pro Server (encrypted)
       run: killall tt5prosrv
@@ -179,7 +188,7 @@ jobs:
       working-directory: ${{github.workspace}}
       run: |
         source env.sh
-        make CONFIGTYPE=debug CMAKE_EXTRA="-DTOOLCHAIN_INSTALL_PREFIX=${{runner.workspace}}/toolchain-install -DTOOLCHAIN_BUILD_EXTERNALPROJECTS=OFF -DFEATURE_WEBRTC=OFF -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2=ON -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2_PERF=OFF -DCMAKE_INSTALL_PREFIX=${{runner.workspace}}/install" -C Build ubuntu${{ matrix.version }}
+        make CONFIGTYPE=debug CMAKE_EXTRA="-DTOOLCHAIN_INSTALL_PREFIX=${{runner.workspace}}/toolchain-install -DTOOLCHAIN_BUILD_EXTERNALPROJECTS=OFF -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2=ON -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2_PERF=OFF -DCMAKE_INSTALL_PREFIX=${{runner.workspace}}/install" -C Build ubuntu${{ matrix.version }}
         echo TEAMTALK_INSTALLDIR=${{runner.workspace}}/install>> $GITHUB_ENV
 
     - name: Perform CodeQL Analysis

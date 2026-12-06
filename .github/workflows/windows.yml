@@ -95,13 +95,20 @@ jobs:
         install: base-devel
         release: false
 
-    - name: Install NASM
+    - name: Check out WebRTC
       working-directory: ${{runner.workspace}}
-      shell: cmd
       run: |
-        curl -L -o nasm.zip https://www.nasm.us/pub/nasm/releasebuilds/3.01/win64/nasm-3.01-win64.zip
-        7z x nasm.zip
-        echo %CD%\nasm-3.01>> %GITHUB_PATH%
+        $PSNativeCommandUseErrorActionPreference = $true
+        git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git
+        $env:PATH = "${{runner.workspace}}\depot_tools;$env:PATH"
+        $env:DEPOT_TOOLS_WIN_TOOLCHAIN = 0
+        mkdir webrtc
+        cd webrtc
+        fetch --nohooks webrtc
+        cd src
+        git checkout branch-heads/8154
+        gclient sync -D
+        git apply --ignore-whitespace ${{github.workspace}}/Library/TeamTalkLib/build/webrtc/0001-Add-teamtalk-static-lib.patch
 
     - name: Initialize CodeQL
       if: matrix.arch == 'x64'
@@ -115,7 +122,7 @@ jobs:
       run: >-
         cmake -S TeamTalk5 -B output -A ${{ matrix.cmakeplatform }}
         -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2_PERF=OFF
-        -DFEATURE_WEBRTC=OFF
+        -DWEBRTC_PATH=${{runner.workspace}}/webrtc
         -DTOOLCHAIN_INSTALL_PREFIX=${{runner.workspace}}/install-toolchain
         -DCMAKE_INSTALL_PREFIX=${{runner.workspace}}/install-teamtalk
 
@@ -124,6 +131,7 @@ jobs:
       shell: cmd
       run: |
         call "C:\Program Files\Microsoft Visual Studio\18\Enterprise\VC\Auxiliary\Build\${{ matrix.vcvars }}"
+        set PATH=${{runner.workspace}}\depot_tools;%PATH%
         cmake --build output --parallel --config Release --target install
         echo ${{github.workspace}}\Library\TeamTalk_DLL>> %GITHUB_PATH%
         echo ${{github.workspace}}\Library\TeamTalkJNI\libs>> %GITHUB_PATH%
@@ -136,7 +144,6 @@ jobs:
       run: junit.bat TeamTalkServerTestSuite
       env:
         ENCRYPTED: 0
-        WEBRTC: 0
 
     - name: Run Java Server API tests (encrypted)
       if: matrix.arch == 'x64'
@@ -145,7 +152,6 @@ jobs:
       run: junit.bat TeamTalkServerTestSuite
       env:
         ENCRYPTED: 1
-        WEBRTC: 0
 
     - name: Copy server configuration
       working-directory: ${{github.workspace}}
@@ -181,7 +187,6 @@ jobs:
       run: junit.bat TeamTalkStdTestSuite
       env:
         ENCRYPTED: 0
-        WEBRTC: 0
 
     - name: Run Java unit tests with shared audio devices (non-encrypted)
       if: matrix.arch == 'x64'
@@ -190,7 +195,6 @@ jobs:
       run: junit.bat TeamTalkProTestSuite
       env:
         ENCRYPTED: 0
-        WEBRTC: 0
         INPUTDEVICEID: 4026
         OUTPUTDEVICEID: 4026
 
@@ -201,7 +205,6 @@ jobs:
       run: junit.bat TeamTalkProTestSuite
       env:
         ENCRYPTED: 1
-        WEBRTC: 0
 
     - name: Restart TeamTalk Standard Server
       working-directory: ${{github.workspace}}/Server
@@ -296,7 +299,6 @@ jobs:
       run: >-
         cmake -S TeamTalk5 -B output-developer -A ${{ matrix.cmakeplatform }}
         -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2_PERF=OFF
-        -DFEATURE_WEBRTC=OFF
         -DTOOLCHAIN_BUILD_EXTERNALPROJECTS=OFF
         -DBUILD_TEAMTALK_CLIENT_TEAMTALKAPP_DOTNET=OFF
         -DTOOLCHAIN_INSTALL_PREFIX=${{runner.workspace}}/install-toolchain
