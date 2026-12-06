@@ -28,7 +28,6 @@
 
 #include "SoundSystem.h"
 #include "codec/MediaUtil.h"
-#include "myace/MyACE.h"
 #include "mystd/MyStd.h"
 
 #include <portaudio.h>
@@ -38,6 +37,7 @@
 #include <memory>
 #if defined(WIN32)
 #include <future>
+#include "mystd/MyQueue.h"
 #endif /* WIN32 */
 
 namespace soundsystem
@@ -49,7 +49,7 @@ namespace soundsystem
         PaStreamer() = default;
         virtual ~PaStreamer()
         {
-            MYTRACE(ACE_TEXT("~PaStreamer()\n"));
+            MYTRACE(TTEXT("~PaStreamer()\n"));
         }
 
         uint32_t DurationMSec() const
@@ -208,7 +208,7 @@ namespace soundsystem
         PaDuplexStreamer* m_streamer;
         std::shared_ptr<std::thread> m_callback_thread;
 
-        typedef std::map<ACE_TString, UINT> mapsndid_t;
+        typedef std::map<tstring, UINT> mapsndid_t;
 
         bool FindDevs(LONG& indevindex, LONG& outdevindex);
         void Run();
@@ -223,7 +223,7 @@ namespace soundsystem
 
         size_t m_input_index = 0;
         std::vector<short> m_input_buffer; // audio from input device
-        msg_queue_t m_input_queue; // audio from input device that didn't fit in 'm_input_buffer'
+        MsgQueue m_input_queue; // audio from input device that didn't fit in 'm_input_buffer'
         audio_resampler_t m_resampler;
         short* m_resampled_input = nullptr;
         std::recursive_mutex m_mutex;

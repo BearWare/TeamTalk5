@@ -22,8 +22,8 @@
  */
 
 #include "MediaStreamer.h"
-
 #include "codec/MediaUtil.h"
+#include "mystd/MyStd.h"
 
 #if defined(ENABLE_MEDIAFOUNDATION)
 #include "MFStreamer.h"
@@ -41,13 +41,12 @@
 #include "OpusFileStreamer.h"
 #endif /* ENABLE_OPUSTOOLS && ENABLE_OPUS */
 
-#include <ace/Message_Block.h>
-#include <ace/Time_Value.h>
-
 #include <algorithm>
+#include <chrono>
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <memory>
 #include <mutex>
 #include <thread>
@@ -55,7 +54,7 @@
 
 using namespace media;
 
-bool GetMediaFileProp(const ACE_TString& filename, MediaFileProp& fileprop)
+bool GetMediaFileProp(const tstring& filename, MediaFileProp& fileprop)
 {
 #if defined(WIN32) && defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
     if (GetOpusFileMediaFileProp(filename, fileprop))
@@ -76,7 +75,7 @@ bool GetMediaFileProp(const ACE_TString& filename, MediaFileProp& fileprop)
     return false;
 }
 
-mediafile_streamer_t MakeMediaFileStreamer(const ACE_TString& filename, const MediaStreamOutput& out_prop)
+mediafile_streamer_t MakeMediaFileStreamer(const tstring& filename, const MediaStreamOutput& out_prop)
 {
     mediafile_streamer_t streamer;
 
@@ -111,7 +110,7 @@ MediaStreamer::~MediaStreamer()
 {
     // subclasses must call ::Close() manually to finish their ::Run() method
     assert(!m_thread);
-    MYTRACE(ACE_TEXT("~MediaStreamer()\n"));
+    MYTRACE(TTEXT("~MediaStreamer()\n"));
 }
 
 void MediaStreamer::RegisterVideoCallback(mediastream_videocallback_t cb, bool enable)
@@ -133,7 +132,7 @@ void MediaStreamer::RegisterAudioCallback(mediastream_audiocallback_t cb, bool e
 bool MediaStreamer::Open()
 {
     assert(!m_thread);
-    MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("MediaStreamer %p opening\n"), this);
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p opening\n"), this);
     m_thread = std::make_shared<std::thread>(&MediaStreamer::Run, this);
 
     bool ret = false;
@@ -162,7 +161,7 @@ void MediaStreamer::Close()
 
 bool MediaStreamer::StartStream()
 {
-    MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("MediaStreamer %p starting\n"), this);
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p starting\n"), this);
     m_pause = false;
 
     // avoid doing a double start
@@ -174,7 +173,7 @@ bool MediaStreamer::StartStream()
 
 bool MediaStreamer::Pause()
 {
-    MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("MediaStreamer %p pausing\n"), this);
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p pausing\n"), this);
 
     m_pause = true;
 
@@ -190,51 +189,40 @@ bool MediaStreamer::Pause()
 bool MediaStreamer::QueueAudio(const media::AudioFrame& frame)
 {
     assert(frame.inputfmt == GetMediaOutput().audio);
-    ACE_Message_Block* mb = AudioFrameToMsgBlock(frame);
+    auto mb = AudioFrameToMsgBlock(frame);
     assert(mb);
 
     if (mb == nullptr)
         return false;
 
-    if (!QueueAudio(mb))
-    {
-        mb->release();
-        return false;
-    }
-
-    return true;
+    return QueueAudio(std::move(mb));
 }
 
-bool MediaStreamer::QueueAudio(ACE_Message_Block* mb)
+bool MediaStreamer::QueueAudio(std::unique_ptr<MsgBlock> mb)
 {
-    ACE_Time_Value zero;
-    if(m_audio_frames.enqueue(mb, &zero) >= 0)
+    auto timestamp = media::AudioFrame(mb.get()).timestamp;
+    if(m_audio_frames.Put(std::move(mb)))
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Queue audio frame ts: %u\n"), media::AudioFrame(mb).timestamp);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Queue audio frame ts: %u\n"), timestamp);
         return true;
     }
-    MYTRACE(ACE_TEXT("Dropped audio frame ts: %u\n"), media::AudioFrame(mb).timestamp);
+    MYTRACE(TTEXT("Dropped audio frame at ts %u\n"), timestamp);
 
     return false;
 }
 
 bool MediaStreamer::QueueVideo(const media::VideoFrame& frame)
 {
-    ACE_Message_Block* mb = VideoFrameToMsgBlock(frame);
+    auto mb = VideoFrameToMsgBlock(frame);
     assert(mb);
 
-    if (mb == nullptr)
-        return false;
-    
-    ACE_Time_Value zero;
-    if (m_video_frames.enqueue(mb, &zero) >= 0)
+    if (m_video_frames.Put(std::move(mb)))
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Queue video frame ts: %u\n"), frame.timestamp);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Queue video frame ts: %u\n"), frame.timestamp);
         return true;
     }
-    MYTRACE(ACE_TEXT("Dropped video frame ts: %u\n"), frame.timestamp);
-    
-    mb->release();
+    MYTRACE(TTEXT("Dropped video frame ts: %u\n"), frame.timestamp);
+
     return false;
 }
 
@@ -247,39 +235,29 @@ void MediaStreamer::InitBuffers()
         size_t const buffer_size = PCM16_BYTES(m_media_out.audio.samplerate *
             BUFFER_DURATION_SECONDS, m_media_out.audio.channels);
 
-        m_audio_frames.low_water_mark(buffer_size);
-        m_audio_frames.high_water_mark(buffer_size);
+        m_audio_frames.Activate();
+        m_audio_frames.SetCapacity(buffer_size);
     }
 
     if (m_media_out.HasVideo())
     {
-        int const bmp_size = RGB32_BYTES(m_media_out.video.width, m_media_out.video.height);
-        int const media_frame_size = bmp_size + sizeof(media::VideoFrame);
+        size_t const bmp_size = RGB32_BYTES(m_media_out.video.width, m_media_out.video.height);
+        size_t const media_frame_size = bmp_size + sizeof(media::VideoFrame);
         size_t const fps = m_media_out.video.fps_numerator / std::max(1, m_media_out.video.fps_denominator);
 
         size_t const buffer_size = fps * BUFFER_DURATION_SECONDS * media_frame_size;
-        m_video_frames.low_water_mark(buffer_size);
-        m_video_frames.high_water_mark(buffer_size);
+        m_video_frames.Activate();
+        m_video_frames.SetCapacity(buffer_size);
     }
-
-    int ret = m_audio_frames.activate();
-    assert(ret >= 0);
-    ret = m_video_frames.activate();
-    assert(ret >= 0);
 }
 
 void MediaStreamer::ClearBuffers()
 {
-    m_audio_frames.close();
-    m_video_frames.close();
-    
-    // message_queue::close() doesn't reset message_queue::message_length()
-    m_audio_frames.message_length(0);
+    m_audio_frames.Close();
+    m_video_frames.Close();
 
-    int ret = m_audio_frames.activate();
-    assert(ret >= 0);
-    ret = m_video_frames.activate();
-    assert(ret >= 0);
+    m_audio_frames.Activate();
+    m_video_frames.Activate();
 }
 
 uint32_t MediaStreamer::GetMinimumFrameDurationMSec() const
@@ -300,31 +278,22 @@ uint32_t MediaStreamer::GetMinimumFrameDurationMSec() const
 
 int MediaStreamer::GetQueuedAudioDataSize()
 {
-    // ensure size of m_audio_frames.message_length() is correct,
-    // i.e. substraction of ACE_Message_Block::length() results in
-    // m_audio_frames.message_length() being 0 when
-    // m_audio_frames.message_count() is 0.
-    assert(m_audio_frames.message_count() || m_audio_frames.message_length() == 0);
+    // ensure size of m_audio_frames.LengthQueued() is correct,
+    // i.e. substraction of MsgBlock::Length() results in
+    // m_audio_frames.LengthQueued() being 0 when
+    // m_audio_frames.Size() is 0.
+    assert(m_audio_frames.Size() || m_audio_frames.LengthQueued() == 0);
 
-    ACE_Time_Value tv;
-    ACE_Message_Block* mb = nullptr;
-    if(m_audio_frames.peek_dequeue_head(mb, &tv) < 0)
-    {
+    MsgBlock* const mb = m_audio_frames.PeekHead();
+    if (mb == nullptr)
         return 0;
-    }
 
-    // calculate if we can build a frame. 'message_length()' is data available
-    // in message queue which has been written but hasn't been read yet.
-    // 'message_bytes()' is total amount of data allocated in the message queue.
-    size_t hdrs_size = m_audio_frames.message_count() * sizeof(AudioFrame);
+    // calculate how many bytes of raw audio data is in the queue
+    size_t hdrs_size = m_audio_frames.Size() * sizeof(AudioFrame);
     //if we have already read some data of a block we need to substract its header
-    int queued_audio_bytes = static_cast<int>(m_audio_frames.message_length());
-    if(mb->rd_ptr() != mb->base())
-    {
+    int queued_audio_bytes = static_cast<int>(m_audio_frames.LengthQueued());
+    if(mb->RdPtr() != mb->Data())
         hdrs_size -= sizeof(AudioFrame);
-        queued_audio_bytes -= static_cast<int>(mb->capacity());
-        queued_audio_bytes += static_cast<int>(mb->length());
-    }
     queued_audio_bytes -= static_cast<int>(hdrs_size);
 
     return queued_audio_bytes;
@@ -341,17 +310,17 @@ bool MediaStreamer::ProcessAVQueues(uint32_t starttime, uint32_t curtime, bool f
     if (!need_audio && !need_video)
     {
         uint32_t const wait_ms = GetMinimumFrameDurationMSec();
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Sleeping %d msec... waiting for frames\n"), wait_ms);
-        ACE_OS::sleep(ToTimeValue(wait_ms));
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Sleeping %d msec... waiting for frames\n"), wait_ms);
+        std::this_thread::sleep_for(std::chrono::milliseconds(wait_ms));
         return true;
     }
 
     if (flush)
     {
         uint32_t const wait_ms = GetMinimumFrameDurationMSec();
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Sleeping %d msec... flushing frames\n"), wait_ms);
-        ACE_OS::sleep(ToTimeValue(wait_ms));
-        return (m_audio_frames.message_count() != 0u) || (m_video_frames.message_count() != 0u);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Sleeping %d msec... flushing frames\n"), wait_ms);
+        std::this_thread::sleep_for(std::chrono::milliseconds(wait_ms));
+        return (m_audio_frames.Size() != 0u) || (m_video_frames.Size() != 0u);
     }
 
     return false;
@@ -363,11 +332,10 @@ bool MediaStreamer::ProcessAudioFrame(uint32_t starttime, uint32_t curtime, bool
         return false;
 
     //see if audio block is less than time 'now'
-    ACE_Time_Value tv;
-    ACE_Message_Block* mb = nullptr;
-    if(m_audio_frames.peek_dequeue_head(mb, &tv) < 0)
+    MsgBlock* mb = m_audio_frames.PeekHead();
+    if(mb == nullptr)
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Audio ts: %u - Queue empty\n"), curtime - starttime);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio ts: %u - Queue empty\n"), curtime - starttime);
         return true;
     }
 
@@ -375,7 +343,7 @@ bool MediaStreamer::ProcessAudioFrame(uint32_t starttime, uint32_t curtime, bool
     int const required_audio_bytes = PCM16_BYTES(m_media_out.audio_samples, m_media_out.audio.channels);
     if (queued_audio_bytes < required_audio_bytes && !flush)
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Audio ts: %u - Insufficent data\n"), curtime - starttime);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio ts: %u - Insufficent data\n"), curtime - starttime);
         return true;
     }
 
@@ -383,24 +351,23 @@ bool MediaStreamer::ProcessAudioFrame(uint32_t starttime, uint32_t curtime, bool
                                                    m_media_out.audio.samplerate);
 
     // check if head is already ahead of time
-    auto* first_frame = reinterpret_cast<AudioFrame*>(mb->base());
-    MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Audio ts: %u - Checking ts: %u. Queue duration: %u msec, bytes %u\n"),
+    auto* first_frame = AudioFrameFromMsgBlock(*mb);
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio ts: %u - Checking ts: %u. Queue duration: %u msec, bytes %u\n"),
         curtime - starttime, first_frame->timestamp, queue_duration,
-            unsigned(m_audio_frames.message_length()));
+            unsigned(m_audio_frames.LengthQueued()));
 
     if (W32_GT(first_frame->timestamp, curtime - starttime))
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Audio ts: %u - Data in future ts: %u\n"),
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio ts: %u - Data in future ts: %u\n"),
             curtime - starttime, first_frame->timestamp);
         return false;
     }
 
     // ready to submit new data
     int const audio_block_size = required_audio_bytes + sizeof(AudioFrame);
-    ACE_Message_Block* out_mb = nullptr;
-    ACE_NEW_RETURN(out_mb, ACE_Message_Block(audio_block_size), 0);
+    auto out_mb = std::make_unique<MsgBlock>(audio_block_size);
 
-    auto* media_frame = reinterpret_cast<AudioFrame*>(out_mb->wr_ptr());
+    auto* media_frame = AudioFrameFromMsgBlock(*out_mb);
     *media_frame = *first_frame; //use original AudioFrame as base for construction
 
     assert(media_frame->inputfmt == m_media_out.audio);
@@ -408,87 +375,77 @@ bool MediaStreamer::ProcessAudioFrame(uint32_t starttime, uint32_t curtime, bool
     //set output properties
     media_frame->timestamp = first_frame->timestamp + starttime;
     media_frame->input_buffer =
-        reinterpret_cast<short*>(out_mb->wr_ptr() + sizeof(AudioFrame));
+        reinterpret_cast<short*>(out_mb->WrPtr() + sizeof(AudioFrame));
     media_frame->input_samples = m_media_out.audio_samples;
-    //advance wr_ptr() past header
-    out_mb->wr_ptr(sizeof(*media_frame));
+    //advance write pointer past header
+    out_mb->WrPtr(sizeof(*media_frame));
 
     int write_bytes = required_audio_bytes;
     do
     {
         //check if we should advance past header
-        if(mb->rd_ptr() == mb->base())
-            mb->rd_ptr(sizeof(AudioFrame));
+        if(mb->RdPtr() == mb->Data())
+            mb->RdPtr(sizeof(AudioFrame));
 
-        if (std::cmp_less_equal(mb->length(), write_bytes))
+        if (std::cmp_less_equal(mb->Length(), write_bytes))
         {
-            out_mb->copy(mb->rd_ptr(), mb->length());
-            write_bytes -= static_cast<int>(mb->length());
-            assert((int)write_bytes >= 0);
-            // ensure entire message_block's length is substracted from message queue's length
-            mb->rd_ptr(mb->base());
-            if (m_audio_frames.dequeue(mb, &tv) >= 0)
-            {
-                mb->release();
-                mb = nullptr;
-            }
-
-            assert(mb == nullptr);
-
-            //assert(flush || (write_bytes == 0 && m_audio_frames.message_count() == 0 || write_bytes > 0 && m_audio_frames.message_count()));
+            out_mb->Copy(mb->RdPtr(), mb->Length());
+            write_bytes -= static_cast<int>(mb->Length());
+            assert(write_bytes >= 0);
+            // ensure entire message_block's length is subtracted from message queue's length
+            mb->RdPtr(mb->Length());
+            std::unique_ptr<MsgBlock> done;
+            m_audio_frames.Get(done); //remove head (== mb)
+            mb = m_audio_frames.PeekHead();
         }
         else
         {
             // advance
-            auto* head_frame = reinterpret_cast<AudioFrame*>(mb->base());
+            auto* head_frame = AudioFrameFromMsgBlock(*mb);
             assert(m_media_out.audio.channels);
             assert(m_media_out.audio.samplerate);
             head_frame->timestamp += PCM16_BYTES_DURATION(write_bytes,
                                                           m_media_out.audio.channels,
                                                           m_media_out.audio.samplerate);
 
-            int const ret = out_mb->copy(mb->rd_ptr(), write_bytes);
+            int const ret = out_mb->Copy(mb->RdPtr(), write_bytes);
             assert(ret >= 0);
-            mb->rd_ptr(write_bytes);
+            mb->RdPtr(write_bytes);
             write_bytes -= write_bytes;
-            assert(mb->rd_ptr() < mb->end());
+            assert(mb->Length() > 0);
         }
-        assert((int)write_bytes >= 0);
+        assert(write_bytes >= 0);
     }
-    while(write_bytes > 0 && m_audio_frames.peek_dequeue_head(mb, &tv) >= 0);
+    while(write_bytes > 0 && m_audio_frames.PeekHead() != nullptr);
 
-    // MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Audio %u - Writebytes %u, audio size %d, q size %u, msg cnt: %u, state: %d\n"),
-    //         curtime - starttime, write_bytes, GetQueuedAudioDataSize(),
-    //         unsigned(m_audio_frames.message_length()),
-    //         unsigned(m_audio_frames.message_count()), m_audio_frames.state());
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio %u - Writebytes %u, audio size %d, q size %u, msg cnt: %u\n"),
+            curtime - starttime, write_bytes, GetQueuedAudioDataSize(),
+            unsigned(m_audio_frames.LengthQueued()),
+            unsigned(m_audio_frames.Size()));
 
     assert(flush || write_bytes == 0);
 
     //write bytes should only be greater than 0 if flushing
     if (write_bytes > 0)
     {
-        ACE_OS::memset(out_mb->wr_ptr(), 0, write_bytes);
-        out_mb->wr_ptr(write_bytes);
-        assert(out_mb->end() == out_mb->wr_ptr());
+        std::memset(out_mb->WrPtr(), 0, write_bytes);
+        out_mb->WrPtr(write_bytes);
     }
 
     uint32_t const timestamp = media_frame->timestamp;
     bool const need_more = GetQueuedAudioDataSize() < required_audio_bytes;
-    MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Audio ts: %u - Submitted ts: %u. Diff ts: %d. Need more: %d\n"), curtime - starttime,
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio ts: %u - Submitted ts: %u. Diff ts: %d. Need more: %d\n"), curtime - starttime,
             timestamp - starttime, int((curtime - starttime) - (timestamp - starttime)),
             int(need_more));
-    //MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Ejecting audio frame %u\n"), media_frame.timestamp);
+    //MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Ejecting audio frame %u\n"), media_frame.timestamp);
     
     uint32_t const newduration = PCM16_BYTES_DURATION(GetQueuedAudioDataSize(),
                                                 m_media_out.audio.channels,
                                                 m_media_out.audio.samplerate);
     AudioProgress(newduration, timestamp - starttime + media_frame->InputDurationMSec());
 
-    if (!m_audiocallback || !m_audiocallback(*media_frame, out_mb))
-    {
-        out_mb->release();
-        out_mb = nullptr;
-    }
+    if (m_audiocallback)
+        m_audiocallback(*media_frame, std::move(out_mb));
     //'out_mb' should now be considered dead
 
     return need_more;
@@ -499,54 +456,48 @@ bool MediaStreamer::ProcessVideoFrame(uint32_t starttime, uint32_t curtime)
     if (!m_media_out.HasVideo())
         return false;
 
-    int ret = 0;
-    ACE_Message_Block* mb = nullptr;
-    ACE_Time_Value tm_zero;
-    if (m_video_frames.peek_dequeue_head(mb, &tm_zero) >= 0)
+    std::unique_ptr<MsgBlock> mb;
+    if (m_video_frames.PeekHead() != nullptr)
     {
-        auto* media_frame = reinterpret_cast<VideoFrame*>(mb->rd_ptr());
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Video ts: %u - First ts: %u\n"),
+        auto* media_frame = VideoFrameFromMsgBlock(*m_video_frames.PeekHead());
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Video ts: %u - First ts: %u\n"),
                 curtime - starttime, media_frame->timestamp);
 
         if (W32_LEQ(media_frame->timestamp, curtime - starttime))
         {
-            tm_zero = ACE_Time_Value::zero;
-            if ((ret = m_video_frames.dequeue(mb, &tm_zero)) < 0)
+            if (!m_video_frames.Get(mb))
             {
-                assert(ret >= 0);
                 return true; // should never happen
             }
+            media_frame = VideoFrameFromMsgBlock(*mb);
 
             media_frame->timestamp = starttime + media_frame->timestamp;
 
-            MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Video ts: %u - Submitted video frame ts: %u. Diff: %u. Queue count: %u\n"),
+            MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Video ts: %u - Submitted video frame ts: %u. Diff: %u. Queue count: %u\n"),
                     curtime - starttime,
                     media_frame->timestamp - starttime, curtime - media_frame->timestamp,
-                    unsigned(m_video_frames.message_count()));
+                    unsigned(m_video_frames.Size()));
 
-            if (!m_videocallback || !m_videocallback(*media_frame, mb))
-            {
-                mb->release();
-                mb = nullptr;
-            }
+            if (m_videocallback)
+                m_videocallback(*media_frame, std::move(mb));
         }
         else
         {
-            MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Video ts: %u - Not video ts: %u. Queue count: %u\n"),
-                    curtime - starttime, media_frame->timestamp, unsigned(m_video_frames.message_count()));
+            MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Video ts: %u - Not video ts: %u. Queue count: %u\n"),
+                    curtime - starttime, media_frame->timestamp, unsigned(m_video_frames.Size()));
             return false;
         }
     }
     else
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, ACE_TEXT("Video ts: %u - Queue empty\n"), curtime - starttime);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Video ts: %u - Queue empty\n"), curtime - starttime);
     }
 
 
-    return m_video_frames.message_count() == 0;
+    return m_video_frames.Size() == 0;
 }
 
-MediaFileStreamer::MediaFileStreamer(const ACE_TString& filename,
+MediaFileStreamer::MediaFileStreamer(const tstring& filename,
                                      const MediaStreamOutput& out_prop)
 : MediaStreamer(out_prop)
 {
@@ -563,8 +514,8 @@ void MediaFileStreamer::RegisterStatusCallback(mediastream_statuscallback_t cb, 
 
 bool MediaFileStreamer::Completed() const
 {
-    MYTRACE_COND(DEBUG_MEDIASTREAMER && !m_thread, ACE_TEXT("Completed %s - thread closed\n"), GetMediaFile().filename.c_str());
-    MYTRACE_COND(DEBUG_MEDIASTREAMER && m_completed, ACE_TEXT("Completed %s - Player reported complete\n"), GetMediaFile().filename.c_str());
+    MYTRACE_COND(DEBUG_MEDIASTREAMER && !m_thread, TTEXT("Completed %s - thread closed\n"), GetMediaFile().filename.c_str());
+    MYTRACE_COND(DEBUG_MEDIASTREAMER && m_completed, TTEXT("Completed %s - Player reported complete\n"), GetMediaFile().filename.c_str());
     return !m_thread || m_completed;
 }
 

@@ -21,7 +21,8 @@
  *
  */
 
-#include "mixer.h"
+#include "Mixer.h"
+#include "mystd/MyStd.h"
 
 #include <tchar.h>
 #include <windows.h>
@@ -41,7 +42,7 @@ bool MixerWaveOut(int nWaveDeviceID, int mixerMask, InOutValue &inoutValue)
     if (res != MMSYSERR_NOERROR)
         return false;
 
-    auto hMixer = (HMIXEROBJ)hTmpMixer;
+    auto hMixer = reinterpret_cast<HMIXEROBJ>(hTmpMixer);
 
     MIXERLINE ml = {};
     ml.cbStruct = sizeof(MIXERLINE);
@@ -152,7 +153,7 @@ bool MixerWaveIn(int nWaveDeviceID, int mixerMask, InOutValue &inoutValue)
     if (res != MMSYSERR_NOERROR)
         return false;
 
-    auto hMixer = (HMIXEROBJ)hTmpMixer;
+    auto hMixer = reinterpret_cast<HMIXEROBJ>(hTmpMixer);
 
     MIXERLINE ml = {};
     ml.cbStruct = sizeof(MIXERLINE);
@@ -418,7 +419,7 @@ bool MixerGetWaveInName(int nWaveDeviceID, TCHAR name[MIXER_STR_LEN])
     if(res != MMSYSERR_NOERROR)
         return false;
 
-    res = mixerGetDevCaps((UINT_PTR)hMixer, reinterpret_cast<LPMIXERCAPS>(&caps), sizeof(caps));
+    res = mixerGetDevCaps(reinterpret_cast<UINT_PTR>(hMixer), reinterpret_cast<LPMIXERCAPS>(&caps), sizeof(caps));
     if(res != MMSYSERR_NOERROR)
     {
         mixerClose(hMixer);
@@ -440,7 +441,7 @@ bool MixerGetWaveOutName(int nWaveDeviceID, TCHAR name[MIXER_STR_LEN])
 	if(res != MMSYSERR_NOERROR)
 		return false;
 
-    res = mixerGetDevCaps((UINT_PTR)hMixer, reinterpret_cast<LPMIXERCAPS>(&caps), sizeof(caps));
+    res = mixerGetDevCaps(reinterpret_cast<UINT_PTR>(hMixer), reinterpret_cast<LPMIXERCAPS>(&caps), sizeof(caps));
 	if(res != MMSYSERR_NOERROR)
     {
         mixerClose(hMixer);

@@ -23,8 +23,6 @@
 
 #include "MediaPlayback.h"
 
-#include "myace/MyACE.h"
-
 #if defined(ENABLE_WEBRTC)
 #include "avstream/WebRTCPreprocess.h"
 #include <api/audio/builtin_audio_processing_builder.h>
@@ -52,7 +50,7 @@ MediaPlayback::MediaPlayback(int userdata, soundsystem::soundsystem_t sndsys,
     , m_userdata(userdata)
     , m_sndsys(std::move(std::move(sndsys)))
 {
-    MYTRACE_COND(DEBUG_MEDIAPLAYBACK, ACE_TEXT("MediaPlayback - %p. ID: %d\n"), this, userdata);
+    MYTRACE_COND(DEBUG_MEDIAPLAYBACK, TTEXT("MediaPlayback - %p. ID: %d\n"), this, userdata);
 }
 
 MediaPlayback::~MediaPlayback()
@@ -66,7 +64,7 @@ MediaPlayback::~MediaPlayback()
     if (wait)
     {
         // block to ensure all audio has been played
-        MYTRACE_COND(DEBUG_MEDIAPLAYBACK, ACE_TEXT("~MediaPlayback - %p. Waiting. ID: %d\n"), this, m_userdata);
+        MYTRACE_COND(DEBUG_MEDIAPLAYBACK, TTEXT("~MediaPlayback - %p. Waiting. ID: %d\n"), this, m_userdata);
         m_drained.get(wait);
     }
 
@@ -76,14 +74,11 @@ MediaPlayback::~MediaPlayback()
 
     std::scoped_lock const g(m_mutex);
     while (!m_audio_buffer.empty())
-    {
-        m_audio_buffer.front()->release();
         m_audio_buffer.pop();
-    }
-    MYTRACE_COND(DEBUG_MEDIAPLAYBACK, ACE_TEXT("~MediaPlayback - %p. ID: %d\n"), this, m_userdata);
+    MYTRACE_COND(DEBUG_MEDIAPLAYBACK, TTEXT("~MediaPlayback - %p. ID: %d\n"), this, m_userdata);
 }
 
-bool MediaPlayback::OpenFile(const ACE_TString& filename)
+bool MediaPlayback::OpenFile(const tstring& filename)
 {
     if (m_streamer && m_streamer->GetMediaFile().IsValid())
         return false;
@@ -222,24 +217,22 @@ bool MediaPlayback::SetupWebRTCPreprocess(const webrtc::AudioProcessing::Config&
 }
 #endif
 
-bool MediaPlayback::MediaStreamVideoCallback(media::VideoFrame&  /*video_frame*/,
-                                             ACE_Message_Block*  /*mb_video*/)
+void MediaPlayback::MediaStreamVideoCallback(media::VideoFrame&  /*video_frame*/,
+                                             msgblock_t  /*mb_video*/)
 {
-    return false;
 }
 
-bool MediaPlayback::MediaStreamAudioCallback(media::AudioFrame&  /*audio_frame*/,
-                                             ACE_Message_Block* mb_audio)
+void MediaPlayback::MediaStreamAudioCallback(media::AudioFrame&  /*audio_frame*/,
+                                             msgblock_t mb_audio)
 {
     std::scoped_lock const g(m_mutex);
     if (m_audio_buffer.size() > 10)
     {
-        MYTRACE_COND(DEBUG_MEDIAPLAYBACK, ACE_TEXT("Media Playback buffer full. Discarding audio frame.\n"));
-        return false;
+        MYTRACE_COND(DEBUG_MEDIAPLAYBACK, TTEXT("Media Playback buffer full. Discarding audio frame.\n"));
+        return;
     }
 
-    m_audio_buffer.push(mb_audio);
-    return true;
+    m_audio_buffer.push(std::move(mb_audio));
 }
 
 void MediaPlayback::MediaStreamStatusCallback(const MediaFileProp& mfp,
@@ -286,13 +279,13 @@ bool MediaPlayback::StreamPlayerCb(const soundsystem::OutputStreamer& streamer,
 {
     SubmitPreProgress();
 
-    ACE_Message_Block* mb = nullptr;
+    MsgBlock* mb = nullptr;
     {
         std::scoped_lock const g(m_mutex);
 
         if (!m_audio_buffer.empty())
         {
-            mb = m_audio_buffer.front();
+            mb = m_audio_buffer.front().release();
             m_audio_buffer.pop();
         }
         else if (m_status == MEDIASTREAM_FINISHED)
@@ -307,18 +300,18 @@ bool MediaPlayback::StreamPlayerCb(const soundsystem::OutputStreamer& streamer,
         }
     }
 
-    MYTRACE_COND(DEBUG_MEDIAPLAYBACK && !mb, ACE_TEXT("Media playback underflow\n"));
+    MYTRACE_COND(DEBUG_MEDIAPLAYBACK && !mb, TTEXT("Media playback underflow\n"));
 
     if (mb != nullptr)
     {
-        MBGuard const gmb(mb);
+        std::unique_ptr<MsgBlock> const gmb(mb);
         media::AudioFrame const frm(mb);
 
         if (m_resampler)
         {
             int const n_resampled = m_resampler->Resample(frm.input_buffer, buffer);
             MYTRACE_COND(n_resampled != samples,
-                         ACE_TEXT("Media playback. Unexpected number of samples returned from resampler. %d != %d\n"),
+                         TTEXT("Media playback. Unexpected number of samples returned from resampler. %d != %d\n"),
                          n_resampled, samples);
             assert(n_resampled <= samples);
         }
@@ -333,7 +326,7 @@ bool MediaPlayback::StreamPlayerCb(const soundsystem::OutputStreamer& streamer,
                                   buffer, streamer.framesize);
         if (m_apm && WebRTCPreprocess(*m_apm, apm_frm, apm_frm) != streamer.framesize)
         {
-            MYTRACE(ACE_TEXT("WebRTC in media file playback failed to process audio\n"));
+            MYTRACE(TTEXT("WebRTC in media file playback failed to process audio\n"));
         }
 #endif
 
@@ -425,7 +418,7 @@ void MediaPlayback::SubmitPreProgress()
             break;
         case MEDIASTREAM_PLAYING :
         case MEDIASTREAM_STARTED :
-            MYTRACE_COND(DEBUG_MEDIAPLAYBACK, ACE_TEXT("MediaPlayback - %p. ID: %d. %s. Status: %d\n"),
+            MYTRACE_COND(DEBUG_MEDIAPLAYBACK, TTEXT("MediaPlayback - %p. ID: %d. %s. Status: %d\n"),
                          this, m_userdata, progress.mfp.filename.c_str(), progress.status);
             if (m_statusfunc)
                 m_statusfunc(m_userdata, progress.mfp, progress.status);
@@ -489,7 +482,7 @@ void MediaPlayback::SubmitPostProgress()
         case MEDIASTREAM_ERROR :
         case MEDIASTREAM_PAUSED :
             m_status = progress.status;
-            MYTRACE_COND(DEBUG_MEDIAPLAYBACK, ACE_TEXT("MediaPlayback - %p. ID: %d. %s. Status: %d\n"),
+            MYTRACE_COND(DEBUG_MEDIAPLAYBACK, TTEXT("MediaPlayback - %p. ID: %d. %s. Status: %d\n"),
                          this, m_userdata, progress.mfp.filename.c_str(), progress.status);
             if (m_statusfunc)
                 m_statusfunc(m_userdata, progress.mfp, progress.status);
