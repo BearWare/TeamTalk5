@@ -25,15 +25,12 @@
 
 #include "TeamTalkDefs.h"
 #include "settings/Settings.h"
-#include "myace/MyACE.h"
 #include "mystd/MyStd.h"
 
 #include <algorithm>
-#include <array>
 #include <cassert>
-#include <cstdio>
+#include <chrono>
 #include <cstdint>
-#include <ctime>
 #include <stack>
 #include <string>
 #include <vector>
@@ -60,7 +57,7 @@ namespace teamtalk{
 
     bool ServerXML::UpdateFile()
     {
-        if (!VersionSameOrLater(Utf8ToUnicode(GetFileVersion().c_str()), ACE_TEXT("5.3")))
+        if (!VersionSameOrLater(Utf8ToUnicode(GetFileVersion().c_str()), TTEXT("5.3")))
         {
             int c = 0;
             UserAccount ua;
@@ -71,7 +68,7 @@ namespace teamtalk{
                 GetNextUser(0, ua);
                 ua.userrights |= USERRIGHT_TEXTMESSAGE_USER;
                 ua.userrights |= USERRIGHT_TEXTMESSAGE_CHANNEL;
-                RemoveUser(UnicodeToUtf8(ua.username).c_str());
+                RemoveUser(UnicodeToUtf8(ua.username));
                 AddNewUser(ua);
             }
             return SetFileVersion(TEAMTALK_XML_VERSION);
@@ -803,13 +800,13 @@ namespace teamtalk{
 
                 PutInteger(xmlChan, "channel-id", chan.channelid);
                 if(chan.parentid != 0)
-                    PutString(xmlChan, "name", UnicodeToUtf8(chan.name).c_str());
-                PutString(xmlChan, "password", UnicodeToUtf8(chan.passwd).c_str());
-                PutString(xmlChan, "topic", UnicodeToUtf8(chan.topic).c_str());
-                PutInteger(xmlChan, "diskquota", (int64_t)chan.diskquota);
-                PutString(xmlChan, "op-password", UnicodeToUtf8(chan.oppasswd).c_str());
+                    PutString(xmlChan, "name", UnicodeToUtf8(chan.name));
+                PutString(xmlChan, "password", UnicodeToUtf8(chan.passwd));
+                PutString(xmlChan, "topic", UnicodeToUtf8(chan.topic));
+                PutInteger(xmlChan, "diskquota", chan.diskquota);
+                PutString(xmlChan, "op-password", UnicodeToUtf8(chan.oppasswd));
                 PutInteger(xmlChan, "max-users", chan.maxusers);
-                PutInteger(xmlChan, "channel-type", (int)chan.chantype);
+                PutInteger(xmlChan, "channel-type", static_cast<int>(chan.chantype));
                 PutInteger(xmlChan, "userdata", chan.userdata);
 
                 XMLElement* codecElement = m_xmlDocument.NewElement("audio-codec");
@@ -881,10 +878,10 @@ namespace teamtalk{
                     {
                         XMLElement* fileElement = m_xmlDocument.NewElement("file");
                         fileElement->SetAttribute("name", UnicodeToUtf8(file.filename).c_str());
-                        PutString(fileElement, "internalname", UnicodeToUtf8(file.internalname).c_str());
-                        PutInteger(fileElement, "filesize", (int64_t)file.filesize);
-                        PutString(fileElement, "username", UnicodeToUtf8(file.username).c_str());
-                        PutString(fileElement, "uploadtime", DateToString(file.uploadtime.sec()));
+                        PutString(fileElement, "internalname", UnicodeToUtf8(file.internalname));
+                        PutInteger(fileElement, "filesize", file.filesize);
+                        PutString(fileElement, "username", UnicodeToUtf8(file.username));
+                        PutString(fileElement, "uploadtime", UnicodeToUtf8(DateToString(file.uploadtime, true) /* local time in XML */).c_str());
                         filesElement->InsertEndChild(fileElement);
                     }
                 }
@@ -967,12 +964,12 @@ namespace teamtalk{
                     newchan.passwd = Utf8ToUnicode(value.c_str());
                 if(GetString(child, "topic", value))
                     newchan.topic = Utf8ToUnicode(value.c_str());
-                GetInteger(child, "diskquota", (int64_t&)newchan.diskquota);
+                GetInteger(child, "diskquota", newchan.diskquota);
                 if(GetString(child, "op-password", value))
                     newchan.oppasswd = Utf8ToUnicode(value.c_str());
                 newchan.maxusers = MAX_USERS_IN_CHANNEL;
                 GetInteger(child, "max-users", newchan.maxusers);
-                GetInteger(child, "channel-type", (int&)newchan.chantype);
+                GetInteger(child, "channel-type", reinterpret_cast<int&>(newchan.chantype));
                 GetInteger(child, "userdata", newchan.userdata);
                 GetInteger(child, "transmit-delay-msec", newchan.transmitswitchdelay);
                 GetInteger(child, "tot-voice-msec", newchan.totvoice);
@@ -1024,7 +1021,7 @@ namespace teamtalk{
                         break;
                     }
                     if(b)
-                        newchan.audiocodec.codec = (teamtalk::Codec)codec;
+                        newchan.audiocodec.codec = static_cast<teamtalk::Codec>(codec);
                 }
 
                 XMLElement* audcfgElement = child->FirstChildElement("audio-config");
@@ -1063,12 +1060,12 @@ namespace teamtalk{
                         entry.filename = Utf8ToUnicode(nextfile->Attribute("name"));
                         if(GetString(nextfile, "internalname", tmp))
                             entry.internalname = Utf8ToUnicode(tmp.c_str());
-                        GetInteger(nextfile, "filesize", (int64_t&)entry.filesize);
+                        GetInteger(nextfile, "filesize", entry.filesize);
                         if(GetString(nextfile, "username", tmp))
                             entry.username = Utf8ToUnicode(tmp.c_str());
                         tmp.clear();
                         if (GetString(nextfile, "uploadtime", tmp))
-                            entry.uploadtime = StringToDate(tmp);
+                            entry.uploadtime = StringToDate(Utf8ToUnicode(tmp), true);
                         newchan.files.push_back(entry);
                     }
                 }
@@ -1178,7 +1175,7 @@ namespace teamtalk{
             ban.bantype = BANTYPE_DEFAULT;
 
         GetString(banElement, "bantime", tmp);
-        ban.bantime = StringToDate(tmp);
+        ban.bantime = StringToDate(Utf8ToUnicode(tmp), true);
         tmp.clear();
         GetString(banElement, "nickname", tmp);
         ban.nickname = Utf8ToUnicode(tmp.c_str());
@@ -1203,12 +1200,12 @@ namespace teamtalk{
     {
         banElement->SetAttribute("type", std::to_string(ban.bantype).c_str());
 
-        PutString(banElement, "bantime", DateToString(ban.bantime.sec()));
-        PutString(banElement, "ip-address", UnicodeToUtf8(ban.ipaddr).c_str());
-        PutString(banElement, "nickname", UnicodeToUtf8(ban.nickname).c_str());
-        PutString(banElement, "username", UnicodeToUtf8(ban.username).c_str());
-        PutString(banElement, "channel-path", UnicodeToUtf8(ban.chanpath).c_str());
-        PutString(banElement, "owner", UnicodeToUtf8(ban.owner).c_str());
+        PutString(banElement, "bantime", UnicodeToUtf8(DateToString(ban.bantime, true) /* local time in XML */).c_str());
+        PutString(banElement, "ip-address", UnicodeToUtf8(ban.ipaddr));
+        PutString(banElement, "nickname", UnicodeToUtf8(ban.nickname));
+        PutString(banElement, "username", UnicodeToUtf8(ban.username));
+        PutString(banElement, "channel-path", UnicodeToUtf8(ban.chanpath));
+        PutString(banElement, "owner", UnicodeToUtf8(ban.owner));
     }
 
     int ServerXML::GetUserBanCount()
@@ -1295,15 +1292,15 @@ namespace teamtalk{
             return;
 
         XMLElement* userElement = m_xmlDocument.NewElement("user");
-        PutString(userElement, "username", UnicodeToUtf8(user.username).c_str());
-        PutString(userElement, "password", UnicodeToUtf8(user.passwd).c_str());
-        PutInteger(userElement, "user-type", (int)user.usertype);
-        PutInteger(userElement, "user-rights", (int)user.userrights);
-        PutString(userElement, "note", UnicodeToUtf8(user.note).c_str());
+        PutString(userElement, "username", UnicodeToUtf8(user.username));
+        PutString(userElement, "password", UnicodeToUtf8(user.passwd));
+        PutInteger(userElement, "user-type", static_cast<int>(user.usertype));
+        PutInteger(userElement, "user-rights", static_cast<int>(user.userrights));
+        PutString(userElement, "note", UnicodeToUtf8(user.note));
         PutInteger(userElement, "userdata", user.userdata);
-        PutString(userElement, "init-channel", UnicodeToUtf8(user.init_channel).c_str());
-        PutString(userElement, "modified-time", DateToString(user.lastupdated.sec()));
-        PutString(userElement, "last-login-time", DateToString(user.lastlogin.sec()));
+        PutString(userElement, "init-channel", UnicodeToUtf8(user.init_channel));
+        PutString(userElement, "modified-time", UnicodeToUtf8(DateToString(user.lastupdated, true) /* local time in XML */).c_str());
+        PutString(userElement, "last-login-time", UnicodeToUtf8(DateToString(user.lastlogin, true) /* local time in XML */).c_str());
         XMLElement* opchanElement = m_xmlDocument.NewElement("channel-operator");
         for(int auto_op_channel : user.auto_op_channels)
         {
@@ -1377,10 +1374,10 @@ namespace teamtalk{
         GetString(userElement, "init-channel", s4);
         GetInteger(userElement, "audiocodec-bps-limit", bpslimit);
         GetString(userElement, "modified-time", tmp);
-        user.lastupdated = StringToDate(tmp);
+        user.lastupdated = StringToDate(Utf8ToUnicode(tmp), true);
         tmp.clear();
         GetString(userElement, "last-login-time", tmp);
-        user.lastlogin = StringToDate(tmp);
+        user.lastlogin = StringToDate(Utf8ToUnicode(tmp), true);
 
         if(b)
         {
@@ -1422,7 +1419,7 @@ namespace teamtalk{
     {
         int const i = 0;
         UserAccount int_user;
-        XMLElement* userElement = GetUser(UnicodeToUtf8(user.username).c_str());
+        XMLElement* userElement = GetUser(UnicodeToUtf8(user.username));
         if(userElement == nullptr)
             return false;
         if(!GetUser(userElement, int_user))
@@ -1477,9 +1474,9 @@ namespace teamtalk{
 
     void ServerXML::UpdateLastLogin(const UserAccount& user)
     {
-        RemoveUser(UnicodeToUtf8(user.username).c_str());
+        RemoveUser(UnicodeToUtf8(user.username));
         UserAccount updateduser = user;
-        updateduser.lastlogin = ACE_OS::gettimeofday();
+        updateduser.lastlogin = std::chrono::system_clock::now();
         AddNewUser(updateduser);
     }
 
@@ -1501,7 +1498,7 @@ bool ServerXML::CleanupChannelOperators(int deletedChannelID)
 
     for (const auto& userAcc : usersToModify)
     {
-        RemoveUser(UnicodeToUtf8(userAcc.username).c_str());
+        RemoveUser(UnicodeToUtf8(userAcc.username));
         AddNewUser(userAcc);
     }
 
@@ -1519,12 +1516,12 @@ bool ServerXML::CleanupChannelOperators(int deletedChannelID)
         pElement = pElement->FirstChildElement("permanent-channels");
         if (pElement == nullptr)
             return nullptr;
-        stdstrings_t tokens = StringTokenize(chpath, "/");
+        strings_t tokens = Tokenize(Utf8ToUnicode(chpath.c_str()), TTEXT("/"));
         while ((pElement != nullptr) && (!tokens.empty()))
         {
             pElement = pElement->FirstChildElement("channel");
             string val;
-            if(GetString(pElement, "name", val) && val == tokens[0])
+            if(GetString(pElement, "name", val) && val == UnicodeToUtf8(tokens[0]))
                 tokens.erase(tokens.begin());
             else
                 pElement = pElement->NextSiblingElement("channel");
@@ -1581,29 +1578,5 @@ bool ServerXML::CleanupChannelOperators(int deletedChannelID)
         return szPath;
     }
 
-    std::string DateToString(time_t t)
-    {
-        tm* tt = std::localtime(&t);
-        std::array<char, 100> buff{};
-        sprintf(buff.data(), "%.4d/%.2d/%.2d %.2d:%.2d", tt->tm_year+1900, tt->tm_mon+1, tt->tm_mday, tt->tm_hour, tt->tm_min);
-        return buff.data();
-    }
-
-    time_t StringToDate(const std::string& date)
-    {
-        tm t = {};
-        stdstrings_t tokens = StringTokenize(date, "/ :");
-        if(tokens.size() == 5)
-        {
-            t.tm_isdst = -1;
-            t.tm_year = std::stoi(tokens[0])-1900;
-            t.tm_mon = std::stoi(tokens[1])-1;
-            t.tm_mday = std::stoi(tokens[2]);
-            t.tm_hour = std::stoi(tokens[3]);
-            t.tm_min = std::stoi(tokens[4]);
-            return std::mktime(&t);
-        }
-        return 0;
-    }
 
 } // namespace teamtalk

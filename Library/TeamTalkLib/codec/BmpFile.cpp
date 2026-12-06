@@ -23,13 +23,13 @@
 
 #include "BmpFile.h"
 
-#include "myace/MyACE.h"
+#include <ace/OS.h> // BITMAPFILEHEADER
 
 #include <cassert>
 #include <cstdint>
 #include <vector>
 
-#if defined(ACE_WIN32)
+#if defined(WIN32)
 typedef BITMAPFILEHEADER BitmapFileHeader;
 #else
 struct BitmapFileHeader
@@ -64,14 +64,14 @@ struct BitmapInfoHeader
 constexpr int BMPHDR_SIZE = 14;
 constexpr int BMIHEADER_SIZE = 40;
 
-bool WriteBitmap(const ACE_TString& filename, const media::VideoFormat fmt,
+bool WriteBitmap(const tstring& filename, const media::VideoFormat fmt,
                  const char* data, int size)
 {
     BitmapFileHeader bmphdr = {};
 
     assert(BMPHDR_SIZE == sizeof(bmphdr));
-
-    bmphdr.bfType        = 0x4d42;   // 'BM' WINDOWS_BITMAP_SIGNATURE
+    constexpr auto WINDOWS_BITMAP_SIGNATURE = 0x4d42;
+    bmphdr.bfType        = WINDOWS_BITMAP_SIGNATURE;   // 'BM' WINDOWS_BITMAP_SIGNATURE
     bmphdr.bfSize        = ((((3 * fmt.width) + 3) & ~3) * fmt.height)
                            + BMPHDR_SIZE + BMIHEADER_SIZE;
     bmphdr.bfReserved1    = bmphdr.bfReserved2 = 0;
@@ -109,7 +109,7 @@ bool WriteBitmap(const ACE_TString& filename, const media::VideoFormat fmt,
     return written == size;
 }
 
-std::vector<char> LoadRawBitmap(const ACE_TString& filename, media::VideoFormat& fmt)
+std::vector<char> LoadRawBitmap(const tstring& filename, media::VideoFormat& fmt)
 {
     std::vector<char> buff;
     BitmapFileHeader bmphdr = {};

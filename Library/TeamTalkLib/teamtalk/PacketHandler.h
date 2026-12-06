@@ -26,11 +26,15 @@
 
 #include "PacketLayout.h"
 
+#include "mystd/MyQueue.h"
+
 #include <ace/Event_Handler.h>
 #include <ace/INET_Addr.h>
 #include <ace/Message_Queue_T.h>
 #include <ace/Reactor.h>
 #include <ace/SOCK_Dgram.h>
+#include <ace/Synch.h>
+#include <ace/Synch_Traits.h>
 
 #include <set>
 #include <vector>
@@ -58,14 +62,16 @@ constexpr auto IP_TOS_MULTIMEDIA_VIDEO = (0x1e << 2);
 
     using packetlisteners_t = std::set<PacketListener*>;
 
-    class PacketQueue : private ACE_Message_Queue<ACE_MT_SYNCH>
+    class PacketQueue
     {
+        BasicMsgQueue<FieldPacket> m_queue;
+
     public:
         PacketQueue();
         void Reset();
         // remove packets that are not finalized, i.e. packets are destined for a channel but not finalized
         void RemoveChannelPackets();
-        int QueuePacket(FieldPacket* packet);
+        int QueuePacket(packet_ptr_t packet);
         packet_ptr_t GetNextPacket();
         int PacketCount();
     };

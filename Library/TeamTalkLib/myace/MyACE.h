@@ -31,26 +31,21 @@
 #include <ace/Message_Block.h>
 #include <ace/Message_Queue_T.h>
 #include <ace/Reactor.h>
-#include <ace/Recursive_Thread_Mutex.h>
-#include <ace/SString.h>
-#include <ace/SStringfwd.h>
 #include <ace/Synch_Traits.h>
 #include <ace/Time_Value.h>
 #include <ace/Timer_Heap.h>
 #include <ace/Timer_Queue_Adapters.h>
 
-#include <cstddef>
+#include <chrono>
 #include <cstdint>
-#include <fstream>
-#include <set>
-#include <vector>
+#include <mutex>
 
 //reactor event task
 ACE_THR_FUNC_RETURN EventLoop (void *arg);
 void SyncReactor(ACE_Reactor& reactor);
 
-using wguard_t = ACE_Write_Guard<ACE_Recursive_Thread_Mutex>;
-using rguard_t = ACE_Read_Guard<ACE_Recursive_Thread_Mutex>;
+using wguard_t = std::unique_lock<std::recursive_mutex>;
+using rguard_t = std::unique_lock<std::recursive_mutex>; // ACE_Read_Guard on a recursive mutex is exclusive too
 using guard_t = ACE_Guard<ACE_Lock>;
 
 using ActiveTimer = ACE_Thread_Timer_Queue_Adapter<ACE_Timer_Heap>;
@@ -65,131 +60,19 @@ public:
     ~MBGuard() { m_mb->release(); }
 };
 
-class MyFile : private NonCopyable
-{
-public:
-    bool Open(const ACE_TString& filename, bool readonly = true);
-    bool NewFile(const ACE_TString& filename);
-    void Close();
-
-    int64_t Read(char* buf, std::streamsize size);
-    int64_t Write(const char* buf, std::streamsize size);
-    bool Seek(int64_t size, std::ios_base::seekdir way);
-    int64_t Tell();
-
-private:
-    std::fstream m_file;
-    bool m_readonly = true;
-};
-
-using strings_t = std::vector< ACE_TString >;
-using intset_t = std::set<int>;
-using intvec_t = std::vector<int>;
-
-bool ExtractFileName(const ACE_TString& filepath, ACE_TString& filename);
-ACE_TString FixFilePath(const ACE_TString& filepath);
-
-void ReplaceAll(ACE_TString& target, const ACE_TString& to_find, const ACE_TString& replacement );
-
-ACE_TString I2String(int64_t i);
-int64_t String2I(const ACE_TString& int_str, int base = 10, int64_t errorValue = 0);
-
-bool StringCmpNoCase(const ACE_TString& str1, const ACE_TString& str2);
-ACE_TString StringToLower(const ACE_TString& str);
-strings_t Tokenize(const ACE_TString& source, const ACE_TString& delimeters);
-
-ACE_TString KeyToHexString(const unsigned char* key, std::size_t length);
-void HexStringToKey(const ACE_TString& crypt_key, uint8_t* key, std::size_t keylen);
-
 ACE_Time_Value ToTimeValue(int64_t msec);
 
-ACE_TString UptimeHours(const ACE_Time_Value& value);
-
-#if defined(UNICODE)
-ACE_CString UnicodeToUtf8(const wchar_t* unicode, int len = -1);
-ACE_CString UnicodeToUtf8(const ACE_WString& str);
-ACE_WString Utf8ToUnicode(const char* utf8, int len = -1);
-ACE_CString UnicodeToLocal(const ACE_WString& str);
-ACE_WString LocalToUnicode(const ACE_CString& str);
-ACE_CString LocalToUtf8(const char* local, int len = -1);
-ACE_CString Utf8ToLocal(const char* local, int len = -1);
-//bool ValidUtf8(const ACE_CString& utf8_str);
-#else
-#define UnicodeToUtf8(str)      (str)
-#define Utf8ToUnicode(utf8)     (utf8)
-#define UnicodeToLocal(str)     (str)
-#define LocalToUnicode(str)     (str)
-#define LocalToUtf8(local)      (local)
-#define Utf8ToLocal(local)      (local)
-#endif
-
-bool ValidUtf8(const ACE_CString& utf8_str);
-ACE_CString LimitUtf8(const ACE_CString& utf8_str, size_t maxlen);
-
-#if defined(_DEBUG)
-
-void MYTRACE(const ACE_TCHAR* trace_str, ...); /* NOLINT(cppcoreguidelines-pro-type-vararg) */
-
-#define MYTRACE_COND(check, trace_str, ...)                       \
-    do { /* NOLINT */                                             \
-        if(check) MYTRACE(trace_str, ##__VA_ARGS__); /* NOLINT */ \
-    } while(0)
-
-#else
-
-#define MYTRACE(...)           ((void)0) 
-#define MYTRACE_COND(...)      ((void)0)
-
-#endif /* _DEBUG */
-
-class Profiler
+//convert std::chrono time point to ACE_Time_Value (for ACE APIs), and
+//std::chrono duration to ACE_Time_Value
+inline ACE_Time_Value ToAceTimeValue(std::chrono::system_clock::time_point tp)
 {
-public:
-    Profiler(const ACE_TCHAR* name, const ACE_TCHAR* file, int line, bool p_start);
-    ~Profiler();
-private:
-    ACE_Time_Value m_start;
-    const ACE_TCHAR* m_name;
-    const ACE_TCHAR* m_filename;
-    int m_line;
-};
-
-#define PROFILER(name)   Profiler d1d(name, ACE_TEXT( __FILE__ ), __LINE__, false)
-#define PROFILER_ST(name)   Profiler d1d(name, ACE_TEXT( __FILE__ ), __LINE__, true)
-
-bool VersionSameOrLater(const ACE_TString& check, const ACE_TString& against);
-
-#define DUP_TIMESTAMP_DELAY(tm)          \
-    do {                                 \
-        while((tm) == GETTIMESTAMP())    \
-            ACE_OS::sleep(0);            \
-    } while(0)
-
-constexpr auto W32_GEQ(uint32_t a, uint32_t b) { return (static_cast<int32_t>(a-b) >= 0); }
-constexpr auto W32_GT(uint32_t a, uint32_t b) { return (static_cast<int32_t>(a-b) > 0); }
-constexpr auto W32_LEQ(uint32_t a, uint32_t b) { return (static_cast<int32_t>(a-b) <= 0); }
-constexpr auto W32_LT(uint32_t a, uint32_t b) { return (static_cast<int32_t>(a-b) < 0); }
-
-constexpr auto W16_GEQ(uint16_t a, uint16_t b) { return (static_cast<int16_t>(a-b) >= 0); }
-constexpr auto W16_GT(uint16_t a, uint16_t b) { return (static_cast<int16_t>(a-b) > 0); }
-constexpr auto W16_LEQ(uint16_t a, uint16_t b) { return (static_cast<int16_t>(a-b) <= 0); }
-constexpr auto W16_LT(uint16_t a, uint16_t b) { return (static_cast<int16_t>(a-b) < 0); }
-
-constexpr auto W8_GEQ(uint8_t a, uint8_t b) { return (static_cast<int8_t>(a-b) >= 0); }
-constexpr auto W8_GT(uint8_t a, uint8_t b) { return (static_cast<int8_t>(a-b) > 0); }
-constexpr auto W8_LEQ(uint8_t a, uint8_t b) { return (static_cast<int8_t>(a-b) <= 0); }
-constexpr auto W8_LT(uint8_t a, uint8_t b) { return (static_cast<int8_t>(a-b) < 0); }
-
-struct W32LessComp
+    auto const ms = std::chrono::duration_cast<std::chrono::milliseconds>(tp.time_since_epoch()).count();
+    return ACE_Time_Value(static_cast<time_t>(ms / 1000), static_cast<long>((ms % 1000) * 1000));
+}
+inline ACE_Time_Value ToAceDuration(std::chrono::milliseconds ms)
 {
-    bool operator() (const uint32_t& a, const uint32_t& b) const
-        { return W32_LT(a,b); }
-};
+    return ACE_Time_Value(static_cast<time_t>(ms.count() / 1000), static_cast<long>((ms.count() % 1000) * 1000));
+}
 
-struct W16LessComp
-{
-    bool operator() (const uint16_t& a, const uint16_t& b) const
-        { return W16_LT(a,b); }
-};
 
 #endif /* MYACE_H */

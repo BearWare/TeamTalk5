@@ -29,7 +29,8 @@ if (MSVC)
     -D_CRT_SECURE_NO_WARNINGS
     -D_CRT_SECURE_NO_DEPRECATE
     -D_CRT_NONSTDC_NO_DEPRECATE
-    -D_WINSOCK_DEPRECATED_NO_WARNINGS)
+    -D_WINSOCK_DEPRECATED_NO_WARNINGS
+    -DNOMINMAX)
 
   # Use for building TeamTalk toolchain
   set (PLATFORMTOOLSET "/property:PlatformToolset=v145")
@@ -41,7 +42,7 @@ endif()
 if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
 
   if (NOT CMAKE_OSX_DEPLOYMENT_TARGET)
-    set (CMAKE_OSX_DEPLOYMENT_TARGET 10.13)
+    set (CMAKE_OSX_DEPLOYMENT_TARGET 10.15)
     message(WARNING "No deployment target specified. Defaulting to ${CMAKE_OSX_DEPLOYMENT_TARGET}")
   endif()
 
@@ -65,7 +66,7 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
   endif()
 
   if (NOT CMAKE_OSX_DEPLOYMENT_TARGET)
-    set (CMAKE_OSX_DEPLOYMENT_TARGET 8.0)
+    set (CMAKE_OSX_DEPLOYMENT_TARGET 13.0)
     message(WARNING "No deployment target specified. Defaulting to ${CMAKE_OSX_DEPLOYMENT_TARGET}")
   endif()
   list (APPEND COMPILE_FLAGS -fembed-bitcode)
@@ -114,10 +115,8 @@ add_feature_info (FEATURE_SPEEXDSP FEATURE_SPEEXDSP "SpeexDSP for audio processi
 add_feature_info (FEATURE_WEBRTC FEATURE_WEBRTC "WebRTC for audio processing (AGC, echo cancellation, voice detection, etc.)")
 
 if (MSVC)
-  option (FEATURE_DSHOW "Build TeamTalk DLL with Microsoft DirectShow Streaming support (obsolete)" OFF)
   option (FEATURE_MEDIAFOUNDATION "Build TeamTalk DLL with Media Foundation Streaming support" ON)
   option (FEATURE_MSDMO "Build TeamTalk DLL with Microsoft DirectX Media Objects (DMO) Resampler support" ON)
-  option (FEATURE_VIDCAP "Build TeamTalk DLL with DirectShow Video Capture support (obsolete)" OFF)
   option (FEATURE_FFMPEG "Build TeamTalk DLL with FFmpeg support" ON)
   add_feature_info (FEATURE_MEDIAFOUNDATION FEATURE_MEDIAFOUNDATION "Microsoft Media Foundation for A/V processing")
   add_feature_info (FEATURE_MSDMO FEATURE_MSDMO "Microsoft DirectX for audio resampling")
@@ -442,7 +441,7 @@ if (BUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2)
     ${TTCLIENTPRODLL_INCLUDE_DIR})
 
   target_compile_options (catchtt PRIVATE
-    ${TTCLIENTPRODLL_COMPILE_FLAGS} ${COMPILE_FLAGS})
+    ${TTCLIENTPRODLL_COMPILE_FLAGS} ${COMPILE_FLAGS} -DCATCH_CONFIG_EXPERIMENTAL_THREAD_SAFE_ASSERTIONS)
 
   target_link_libraries (catchtt ${TTCLIENTPRODLL_LINK_FLAGS}
     ${LINK_LIBS} ${CATCH_LINK_FLAGS} ${TINYXML2_LINK_FLAGS})

@@ -29,7 +29,7 @@
 
 #include "avstream/AudioInputStreamer.h"
 #include "avstream/MediaStreamer.h"
-#include "myace/MyACE.h"
+#include "mystd/MyQueue.h"
 #include "teamtalk/Common.h"
 #include "teamtalk/client/Client.h"
 #include "teamtalk/client/ClientChannel.h"
@@ -43,7 +43,6 @@
 #include "win32/AudioDeviceNotify.h"
 #endif
 
-#include <ace/Message_Block.h>
 #include <ace/Time_Value.h>
 
 #include <mutex>
@@ -54,7 +53,7 @@ class TTMsgQueue
     , public HotKeyListener
 #endif
 {
-    msg_queue_t m_event_queue;
+    MsgQueue m_event_queue;
     teamtalk::EventSuspender* m_suspender;
     bool m_suspended = false;
     std::mutex m_mutex;
@@ -65,7 +64,7 @@ class TTMsgQueue
     UINT m_EventHKeyWndMsg;
 #endif
     void InitMsgQueue();
-    void EnqueueMsg(ACE_Message_Block* mb);
+    void EnqueueMsg(std::unique_ptr<MsgBlock> mb);
 
 public:
     TTMsgQueue();
@@ -76,7 +75,7 @@ public:
 #endif
     ~TTMsgQueue() override;
 
-    TTBOOL GetMessage(TTMessage& msg, ACE_Time_Value* tv);
+    TTBOOL GetMessage(TTMessage& msg, std::chrono::milliseconds tv);
 
     TTBOOL IsSuspended() const { return static_cast<TTBOOL>(m_suspended); }
 
@@ -86,7 +85,7 @@ public:
     void OnConnectSuccess() override;
     void OnConnectFailed() override;
     void OnConnectionLost() override;
-    void OnEncryptionFailed(int sslerr, const ACE_TString& errmsg) override;
+    void OnEncryptionFailed(int sslerr, const tstring& errmsg) override;
 
     void OnAccepted(int myuserid, const teamtalk::UserAccount& account) override;
     void OnLoggedOut() override;
@@ -114,7 +113,7 @@ public:
 
     void OnUserAccount(const teamtalk::UserAccount& account) override;
     void OnAddUserAccount(const teamtalk::UserAccount& account) override;
-    void OnRemoveUserAccount(const ACE_TString& username) override;
+    void OnRemoveUserAccount(const tstring& username) override;
     void OnBannedUser(const teamtalk::BannedUser& banuser) override;
 
     void OnTextMessage(const teamtalk::TextMessage& textmsg) override;
@@ -126,11 +125,11 @@ public:
 
     void OnServerStatistics(const teamtalk::ServerStats& serverstats) override;
 
-    void OnCommandError(int cmdid, int err_num, const ACE_TString& msg) override;
+    void OnCommandError(int cmdid, int err_num, const tstring& msg) override;
     void OnCommandSuccess(int cmdid) override;
     void OnCommandProcessing(int cmdid, bool begin_end) override;
 
-    void OnInternalError(int errorno, const ACE_TString& msg) override;
+    void OnInternalError(int errorno, const tstring& msg) override;
 
     void OnVoiceActivated(bool enabled) override;
 
