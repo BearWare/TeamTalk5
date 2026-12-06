@@ -87,3 +87,20 @@ if (FEATURE_OPUSTOOLS AND FEATURE_OPUS)
   list (APPEND AVSTREAM_SOURCES ${TEAMTALKLIB_ROOT}/avstream/OpusFileStreamer.cpp)
   list (APPEND AVSTREAM_LINK_FLAGS ${OPUSTOOLS_LINK_FLAGS})
 endif()
+
+if (FEATURE_ANDROID_VIDEO)
+  list (APPEND AVSTREAM_HEADERS
+    ${TEAMTALKLIB_ROOT}/avstream/AndroidVideoCapture.h
+    ${TEAMTALKLIB_ROOT}/avstream/VideoCapture.h)
+  list (APPEND AVSTREAM_SOURCES
+    ${TEAMTALKLIB_ROOT}/avstream/AndroidVideoCapture.cpp
+    ${TEAMTALKLIB_ROOT}/avstream/VideoCapture.cpp)
+  list (APPEND AVSTREAM_COMPILE_FLAGS -DENABLE_ANDROID_VIDEO)
+  find_library (ANDROID_LIBRARY android)
+  find_library (CAMERA2NDK_LIBRARY camera2ndk)
+  find_library (MEDIANDK_LIBRARY mediandk)
+  if (NOT ANDROID_LIBRARY OR NOT CAMERA2NDK_LIBRARY OR NOT MEDIANDK_LIBRARY)
+    message (FATAL_ERROR "FEATURE_ANDROID_VIDEO requires Android API level 24 or higher (android, camera2ndk, and mediandk)")
+  endif()
+  list (APPEND AVSTREAM_LINK_FLAGS ${ANDROID_LIBRARY} ${CAMERA2NDK_LIBRARY} ${MEDIANDK_LIBRARY})
+endif()
