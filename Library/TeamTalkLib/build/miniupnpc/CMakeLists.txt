@@ -21,7 +21,7 @@ if (MSVC)
   if (TOOLCHAIN_BUILD_EXTERNALPROJECTS)
     ExternalProject_Add(miniupnpc-src
       GIT_REPOSITORY    https://github.com/miniupnp/miniupnp.git
-      GIT_TAG           miniupnpc_2_3_3
+      GIT_TAG           miniupnpc_2_3_5
       UPDATE_COMMAND    ""
       PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0001-Build-MT-configurations-for-Visual-Studio.patch
       SOURCE_SUBDIR     miniupnpc
@@ -62,7 +62,7 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
     string (REPLACE ";" "\$<SEMICOLON>" ARCHS "${CMAKE_OSX_ARCHITECTURES}")
     ExternalProject_Add(miniupnpc-src
       GIT_REPOSITORY    https://github.com/miniupnp/miniupnp.git
-      GIT_TAG           miniupnpc_2_3_3
+      GIT_TAG           miniupnpc_2_3_5
       UPDATE_COMMAND    ""
       SOURCE_SUBDIR     miniupnpc
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/miniupnpc
@@ -97,7 +97,7 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
   if (TOOLCHAIN_BUILD_EXTERNALPROJECTS)
     ExternalProject_Add(miniupnpc-src
       GIT_REPOSITORY    https://github.com/miniupnp/miniupnp.git
-      GIT_TAG           miniupnpc_2_3_3
+      GIT_TAG           miniupnpc_2_3_5
       UPDATE_COMMAND    ""
       SOURCE_SUBDIR     miniupnpc
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/miniupnpc
