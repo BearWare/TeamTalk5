@@ -1187,9 +1187,8 @@ extern "C" {
         /** @brief Enable OPUS DRED (Deep Redundancy) for improved packet
          * loss recovery. Requires OPUS 1.5 or later. */
         TTBOOL bEnableDRED;
-        /** @brief Enable OPUS OSCE (Optimized Speech Comfort noise
-         * Estimation) AI-based decoder enhancement. Requires OPUS 1.5
-         * or later. */
+        /** @brief Enable OPUS OSCE (Opus Speech Coding Enhancement)
+         * AI-based decoder enhancement. Requires OPUS 1.5 or later. */
         TTBOOL bEnableOSCE;
     } OpusCodec;
 
