@@ -13,6 +13,7 @@ The following secions explain how to build TeamTalk binaries using CMake:
     * [Android on Ubuntu 22](#install-teamtalk-dependencies-for-android-on-ubuntu-22)
     * [macOS](#install-teamtalk-dependencies-on-macos)
     * [iOS on macOS](#install-teamtalk-dependencies-for-ios-on-macos)
+  * [Check Out WebRTC](#check-out-webrtc)
 * [Build TeamTalk Binaries](#build-teamTalk-binaries)
   * Invoke CMake to start building the TeamTalk binaries on the host build platform:
     * [Windows](#build-teamtalk-binaries-for-windows)
@@ -110,6 +111,45 @@ Build for iOS platform is supported by using [Homebrew](https://brew.sh) on macO
   TEAMTALK_ROOT:
   * `make -C Build depend-mac`
 
+### Check Out WebRTC
+
+WebRTC (`FEATURE_WEBRTC`) is not downloaded by CMake, so it must be
+checked out before building TeamTalk. To build TeamTalk without WebRTC
+run CMake with `-DFEATURE_WEBRTC=OFF` instead.
+
+The WebRTC checkout is large and takes a long time to download.
+
+1. Install
+   [depot_tools](https://commondatastorage.googleapis.com/chrome-infra-docs/flat/depot_tools/docs/html/depot_tools_tutorial.html#_setting_up)
+   and add it to the front of `PATH`. depot_tools must also be in
+   `PATH` when building TeamTalk.
+   * On Windows set `DEPOT_TOOLS_WIN_TOOLCHAIN=0` so the installed
+     Visual Studio is used:
+     * `set DEPOT_TOOLS_WIN_TOOLCHAIN=0`
+2. Fetch WebRTC in an empty folder, e.g. `$HOME/webrtc`:
+   * `mkdir webrtc`
+   * `cd webrtc`
+   * `fetch --nohooks webrtc`
+   * On Windows use a short path like `C:\webrtc` to avoid build
+     errors due to long path names (MAX_PATH).
+3. For Android or iOS add the target OS to `.gclient` in the same
+   folder. The host OS is always included, so the checkout can also
+   build for the host, i.e. Linux or macOS.
+   * Android: `echo 'target_os = ["android"]' >> .gclient`
+   * iOS: `echo 'target_os = ["ios"]' >> .gclient`
+   * Alternatively run `fetch --nohooks webrtc_android` or
+     `fetch --nohooks webrtc_ios` instead of `fetch --nohooks webrtc`
+     in step 2.
+4. Check out the WebRTC branch used by TeamTalk and sync its
+   dependencies:
+   * `cd src`
+   * `git checkout branch-heads/8154`
+   * `gclient sync -D`
+5. Apply TeamTalk's patch which adds the `teamtalk` library target:
+   * `git apply --ignore-whitespace TEAMTALK_ROOT/Library/TeamTalkLib/build/webrtc/0001-Add-teamtalk-static-lib.patch`
+6. Pass the folder from step 2, i.e. the one that contains `.gclient`
+   and `src`, to CMake with `-DWEBRTC_PATH=<folder>`.
+
 
 ## Build TeamTalk Binaries
 
@@ -131,7 +171,7 @@ Prompt for VS*. Use Git to clone
 Use CMake to generate a valid build configuration in `C:\builddir`
 that will install binaries into `C:\installdir`:
 
-`cmake -DCMAKE_INSTALL_PREFIX=C:/installdir -S C:/TeamTalk5 -B C:/builddir -A x64`
+`cmake -DWEBRTC_PATH=C:/webrtc -DCMAKE_INSTALL_PREFIX=C:/installdir -S C:/TeamTalk5 -B C:/builddir -A x64`
 
 Given that CMake managed to create a valid build configuration now
 start the build process:
@@ -141,10 +181,7 @@ start the build process:
 To get a Visual Studio solution file for building TeamTalk from Visual
 Studio 2026 run CMake like this:
 
-`cmake -G "Visual Studio 18 2026" -S C:/TeamTalk5 -B C:/builddir -A x64`
-
-Note that WebRTC dependency will create a folder in `C:\webrtc` where
-it downloads its repository.
+`cmake -G "Visual Studio 18 2026" -DWEBRTC_PATH=C:/webrtc -S C:/TeamTalk5 -B C:/builddir -A x64`
 
 When both `FEATURE_FFMPEG` and `FEATURE_MEDIAFOUNDATION` are enabled,
 FFmpeg is tried first and Media Foundation is used as fallback.
@@ -153,7 +190,7 @@ FFmpeg is tried first and Media Foundation is used as fallback.
 
 Run the following command in TEAMTALK_ROOT:
 
-`make -C Build ubuntu26`
+`make CMAKE_EXTRA="-DWEBRTC_PATH=$HOME/webrtc" -C Build ubuntu26`
 
 This will cause `make` to call CMake to generate a valid build
 configuration and afterwards build the binaries.
@@ -162,7 +199,7 @@ configuration and afterwards build the binaries.
 
 Run the following command in TEAMTALK_ROOT:
 
-`make -C Build android-all`
+`make CMAKE_EXTRA="-DWEBRTC_PATH=$HOME/webrtc" -C Build android-all`
 
 This will build TeamTalk binaries for architectures *armeabi-v7a*,
 *arm64-v8a*, *x86* and *x64*.
@@ -171,7 +208,7 @@ This will build TeamTalk binaries for architectures *armeabi-v7a*,
 
 Run the following command in TEAMTALK_ROOT:
 
-`make -C Build mac`
+`make CMAKE_EXTRA="-DWEBRTC_PATH=$HOME/webrtc" -C Build mac`
 
 This will cause `make` to call CMake to generate a valid build
 configuration and afterwards build the binaries.
@@ -181,7 +218,7 @@ configuration and afterwards build the binaries.
 To build TeamTalk libraries for iOS hardware devices run the following
 command in TEAMTALK_ROOT:
 
-`make -C Build lipo`
+`make CMAKE_EXTRA="-DWEBRTC_PATH=$HOME/webrtc" -C Build lipo`
 
 This will build TeamTalk binaries for iOS device architectures *arm64*
 and iOS simulator architectures
@@ -192,7 +229,7 @@ and *x64* iOS simulator architecture.
 To build TeamTalk libraries for iOS simulators run the following
 command in TEAMTALK_ROOT:
 
-`make -C Build lipo-simulator`
+`make CMAKE_EXTRA="-DWEBRTC_PATH=$HOME/webrtc" -C Build lipo-simulator`
 
 This will build TeamTalk binaries for iOS simulator architectures *arm64* and
 *x64*. I.e. `TEAMTALK_ROOT/Library/TeamTalk_DLL/libTeamTalk5-simulator.a` will
@@ -204,9 +241,6 @@ universal) binary, however, iOS device *arm64* architecture cannot be
 combined with iOS simulator *arm64* architecture. Therefore when
 building `libTeamTalk5.a` you have to select either iOS device or iOS
 simulator target.
-
-Note that the first iOS build may download WebRTC into
-`$HOME/webrtc/iOS`, which is a large checkout.
 
 See `Client/iTeamTalk/README-iOS-XCFramework.md` for the full procedure that
 turns these archives into the `TeamTalkNativeiOS` / `TeamTalkNativemacOS`
@@ -338,6 +372,8 @@ The following feature toggles are available:
   * Supported platforms: macOS
 * `FEATURE_WEBRTC`
   * WebRTC for audio processing
+  * Requires a WebRTC checkout in `WEBRTC_PATH`, see
+    [Check Out WebRTC](#check-out-webrtc)
   * Supported platforms: macOS, iOS, Android, Ubuntu/Linux, Windows
 * `FEATURE_MSDMO`
   * Microsoft DirectX Media Object for audio resampling

@@ -26,3 +26,6 @@ RUN mkdir /root/tt5dist
 RUN curl https://dl.google.com/android/repository/android-ndk-r30-linux.zip -o /root/tt5dist/android-ndk.zip
 RUN cd /root/tt5dist && unzip android-ndk.zip
 ENV ANDROID_NDK_HOME=/root/tt5dist/android-ndk-r30
+RUN git clone https://chromium.googlesource.com/chromium/tools/depot_tools.git /opt/depot_tools
+ENV PATH=$PATH:/opt/depot_tools
+RUN ensure_bootstrap

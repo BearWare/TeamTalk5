@@ -1,5 +1,4 @@
 SET DEPOT_TOOLS_WIN_TOOLCHAIN=0
-SET PATH=@DEPOTTOOLS_DIR_NATIVE@;%PATH%
 
 REM Use vswhere to find a Visual Studio with the components WebRTC requires
 REM and pass it to WebRTC's build/vs_toolchain.py through vs<year>_install.
