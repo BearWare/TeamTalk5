@@ -26,26 +26,23 @@
 #include "ClientNodeEvent.h"
 
 #include "avstream/AudioResampler.h"
-#include "myace/MyACE.h"
 #include "mystd/MyStd.h"
 #include "teamtalk/CodecCommon.h"
 #include "teamtalk/Commands.h"
+#include "teamtalk/TTAssert.h"
 #include "teamtalk/client/ClientChannel.h"
 #include "teamtalk/client/DesktopShare.h"
 #include "teamtalk/client/StreamPlayers.h"
 #include "teamtalk/client/VoiceLogger.h"
-#include "teamtalk/TTAssert.h"
-
-#include <ace/Message_Block.h>
-#include <ace/Time_Value.h>
 
 #include <algorithm>
 #include <cassert>
-#include <cstddef>
 #include <cstdint>
 #include <cstdlib>
+#include <cstring>
 #include <deque>
 #include <list>
+#include <memory>
 #include <set>
 #include <utility>
 #include <vector>
@@ -125,7 +122,7 @@ int JitterCalculator::PacketReceived(const int streamid, const int nominal_delay
         if (m_use_adaptive_jitter_control != 0)
             jitter_delay += m_adaptive_delay;
 
-        MYTRACE_COND((jitter_delay > 0), ACE_TEXT("Jitter delay for new stream of user #%d: %d ms.\n"), m_userid, jitter_delay);
+        MYTRACE_COND((jitter_delay > 0), TTEXT("Jitter delay for new stream of user #%d: %d ms.\n"), m_userid, jitter_delay);
     }
     else if (m_use_adaptive_jitter_control != 0)
     {
@@ -141,7 +138,7 @@ int JitterCalculator::PacketReceived(const int streamid, const int nominal_delay
         // even though the inter-packet delay was completely nominal.
         // This makes the adaptive jitter delay downward adjustments slightly slower.
         int jitter_last_packet = (msec_since_last_packet - nominal_delay);
-        //MYTRACE(ACE_TEXT("Jitter of last packet %d ms. Nominal delay %d msec_since_last: %d\n"),
+        //MYTRACE(TTEXT("Jitter of last packet %d ms. Nominal delay %d msec_since_last: %d\n"),
         //                    jitter_last_packet, nominal_delay, msec_since_last_packet);
 
         // Keep track of the actual jitter buffer in the playout buffer by adding/removing the last jitter (might be negative jitter)
@@ -155,7 +152,7 @@ int JitterCalculator::PacketReceived(const int streamid, const int nominal_delay
 
             m_stream_silence += std::abs(m_current_playout_buffer);
 
-            MYTRACE(ACE_TEXT("Jitter exceeds buffered playout time of user #%d. Silence: %d ms. Accumulated silence: %d ms. Accumulated delay %d ms\n"),
+            MYTRACE(TTEXT("Jitter exceeds buffered playout time of user #%d. Silence: %d ms. Accumulated silence: %d ms. Accumulated delay %d ms\n"),
                 m_userid, std::abs(m_current_playout_buffer), m_stream_silence, m_stream_delay);
 
             //Set the playout buffer tracker to zero (ignore the underrun)
@@ -183,7 +180,7 @@ int JitterCalculator::PacketReceived(const int streamid, const int nominal_delay
         // Cap the jitter delay to the configured max.
         if ((m_max_adaptive_delay_msec > 0) && (jitter_last_packet > m_max_adaptive_delay_msec))
         {
-            MYTRACE(ACE_TEXT("Adaptive jitter delay capped to configured maximum of %d for user #%d. Received jitter %d, .\n"),
+            MYTRACE(TTEXT("Adaptive jitter delay capped to configured maximum of %d for user #%d. Received jitter %d, .\n"),
                 m_max_adaptive_delay_msec, m_userid, jitter_last_packet);
             jitter_last_packet = m_max_adaptive_delay_msec;
         }
@@ -206,7 +203,7 @@ int JitterCalculator::PacketReceived(const int streamid, const int nominal_delay
                 {
                     m_adaptive_delay = std::max(*ii, m_adaptive_delay);
                 }
-                MYTRACE(ACE_TEXT("Adaptive delay was dequeued. New adaptive jitter delay determined: %d ms for user #%d.\n"),
+                MYTRACE(TTEXT("Adaptive delay was dequeued. New adaptive jitter delay determined: %d ms for user #%d.\n"),
                                     m_adaptive_delay, m_userid);
             }
         }
@@ -215,7 +212,7 @@ int JitterCalculator::PacketReceived(const int streamid, const int nominal_delay
         {
             //Last jitter is the highest measured. This will be the new highest
             m_adaptive_delay = jitter_last_packet;
-            MYTRACE(ACE_TEXT("New adaptive jitter delay for user #%d: %d ms.\n"), m_userid, m_adaptive_delay);
+            MYTRACE(TTEXT("New adaptive jitter delay for user #%d: %d ms.\n"), m_userid, m_adaptive_delay);
         }
     }
 
@@ -339,13 +336,13 @@ int ClientUser::TimerMonitorVoicePlayback()
     m_stats.voicepackets_recv += m_voice_player->GetNumAudioPacketsRecv(true);
     m_stats.voicepackets_lost += m_voice_player->GetNumAudioPacketsLost(true);
 
-    //MYTRACE_COND(n_blocks, ACE_TEXT("User #%d has %d new voice block at %u\n"), GetUserID(), n_blocks, GETTIMESTAMP());
+    //MYTRACE_COND(n_blocks, TTEXT("User #%d has %d new voice block at %u\n"), GetUserID(), n_blocks, GETTIMESTAMP());
 
     //check if player should be reset
     if((m_voice_player->GetLastPlaytime() != 0u) &&
        W32_GEQ(GETTIMESTAMP(), m_voice_player->GetLastPlaytime() + TIMEOUT_STOP_AUDIO_PLAYBACK))
     {
-        MYTRACE(ACE_TEXT("Resetting voice stream for %s\n"), GetNickname().c_str());
+        MYTRACE(TTEXT("Resetting voice stream for %s\n"), GetNickname().c_str());
         ResetVoicePlayer();
         return -1;
     }
@@ -371,7 +368,7 @@ int ClientUser::TimerMonitorAudioFilePlayback()
     if((m_audiofile_player->GetLastPlaytime() != 0u) &&
        W32_GEQ(GETTIMESTAMP(), m_audiofile_player->GetLastPlaytime() + TIMEOUT_STOP_AUDIO_PLAYBACK))
     {
-        MYTRACE(ACE_TEXT("Resetting media file stream for %s\n"), GetNickname().c_str());
+        MYTRACE(TTEXT("Resetting media file stream for %s\n"), GetNickname().c_str());
         ResetAudioFilePlayer();
         return -1;
     }
@@ -417,17 +414,15 @@ int ClientUser::TimerDesktopDelayedAck()
     std::set<uint16_t> ack_single;
     GetPacketRanges(acked_packets, ack_range, ack_single);
 
-    DesktopAckPacket* ack_packet = nullptr;
-    ACE_NEW_RETURN(ack_packet, DesktopAckPacket(m_clientnode->GetUserID(),
-                                                GETTIMESTAMP(),
-                                                GetUserID(), session_id,
-                                                upd_time, ack_single,
-                                                ack_range), -1);
+    auto ack_packet = std::make_unique<DesktopAckPacket>(m_clientnode->GetUserID(),
+                                                         GETTIMESTAMP(),
+                                                         GetUserID(), session_id,
+                                                         upd_time, ack_single,
+                                                         ack_range);
 
     ack_packet->SetChannel(chan->GetChannelID());
 
-    if(!m_clientnode->QueuePacket(ack_packet))
-        delete ack_packet;
+    m_clientnode->QueuePacket(std::move(ack_packet));
 
     return -1;
 }
@@ -439,10 +434,10 @@ int ClientUser::TimerVoiceJitterBuffer()
     {
         auto queuedVoicePacket = m_jitterbuffer.front();
         m_jitterbuffer.pop();
-        //MYTRACE(ACE_TEXT("Feed packet from jitter buffer to playout\n"));
+        //MYTRACE(TTEXT("Feed packet from jitter buffer to playout\n"));
         FeedVoicePacketToPlayer(*queuedVoicePacket);
     }
-    //MYTRACE(ACE_TEXT("Jitter buffer emptied\n"));
+    //MYTRACE(TTEXT("Jitter buffer emptied\n"));
     return -1; //Single shot time
 }
 
@@ -456,7 +451,7 @@ void ClientUser::AddVoicePacket(const VoicePacket& audpkt,
     clientchannel_t const chan = GetChannel();
     if (!chan || chan->GetChannelID() != audpkt.GetChannel())
     {
-        MYTRACE(ACE_TEXT("Received voice packet #%d outside channel, %d != %d\n"),
+        MYTRACE(TTEXT("Received voice packet #%d outside channel, %d != %d\n"),
                 GetUserID(), audpkt.GetChannel(),
                 !chan? 0 : chan->GetChannelID());
         return;
@@ -495,17 +490,17 @@ void ClientUser::AddVoicePacket(const VoicePacket& audpkt,
     // Put packets in the jitter buffer if we're already queueing or if the jitter calculation resulted in a delay
     if ((jitter_delay > 0) || (!m_jitterbuffer.empty()))
     {
-        //MYTRACE(ACE_TEXT("Enqueue Received voice packet. Start of stream %d, Already queueing %d \n"),
+        //MYTRACE(TTEXT("Enqueue Received voice packet. Start of stream %d, Already queueing %d \n"),
         //                      (audpkt.GetStreamID() != m_current_stream), (!m_jitterbuffer.empty()));
 
-        audiopacket_t const queuedVoicePacket(new VoicePacket(audpkt));
+        audiopacket_t const queuedVoicePacket = std::make_shared<VoicePacket>(audpkt);
 
         m_jitterbuffer.push(queuedVoicePacket);
 
         // start timer to dequeue the buffered packets
         if ((jitter_delay > 0) && (!m_clientnode->TimerExists(USER_TIMER_JITTER_BUFFER_ID, GetUserID())))
         {
-            ACE_Time_Value const tm(jitter_delay / 1000, (jitter_delay % 1000) * 1000);
+            ACE_Time_Value const tm = ToTimeValue(jitter_delay);
             // Set up a single shot timer (interval = 0)
             long const timerid = m_clientnode->StartUserTimer(USER_TIMER_JITTER_BUFFER_ID, GetUserID(), 0, tm);
             TTASSERT(timerid >= 0);
@@ -514,7 +509,7 @@ void ClientUser::AddVoicePacket(const VoicePacket& audpkt,
     else
     {
         // Immediate enqueueing into the playout buffer
-        //MYTRACE(ACE_TEXT("Direct playout of voice packet.\n"));
+        //MYTRACE(TTEXT("Direct playout of voice packet.\n"));
         FeedVoicePacketToPlayer(audpkt);
     }
 }
@@ -538,17 +533,19 @@ void ClientUser::FeedVoicePacketToPlayer(const VoicePacket& audpkt)
                 voice_logger.AddVoicePacket(*this, *chan, *reassem_pkt);
         }
         else
+        {
             voice_logger.AddVoicePacket(*this, *chan, audpkt);
+        }
     }
 
-    // MYTRACE(ACE_TEXT("Added audio packet #%d, TS: %u, Local TS: %u\n"),
+    // MYTRACE(TTEXT("Added audio packet #%d, TS: %u, Local TS: %u\n"),
     //         (int)audpkt.GetPacketNumber(), audpkt.GetTime(), GETTIMESTAMP());
     if(!m_snd_duplexmode)
     {
         if (m_soundsystem->IsStreamStopped(m_voice_player.get()) )
         {
             m_soundsystem->StartStream(m_voice_player.get());
-            MYTRACE(ACE_TEXT("Starting voice stream for #%d\n"), GetUserID());
+            MYTRACE(TTEXT("Starting voice stream for #%d\n"), GetUserID());
         }
     }
 }
@@ -561,7 +558,7 @@ void ClientUser::AddAudioFilePacket(const AudioFilePacket& audpkt,
     clientchannel_t const chan = GetChannel();
     if (!chan || chan->GetChannelID() != audpkt.GetChannel())
     {
-        MYTRACE(ACE_TEXT("Received media file packet #%d outside channel, %d != %d\n"),
+        MYTRACE(TTEXT("Received media file packet #%d outside channel, %d != %d\n"),
                 GetUserID(), audpkt.GetChannel(),
                 !chan? 0 : chan->GetChannelID());
         return;
@@ -579,7 +576,7 @@ void ClientUser::AddAudioFilePacket(const AudioFilePacket& audpkt,
     if (!m_audiofile_player)
         return;
 
-    bool const no_record = (chan->GetChannelType() & CHANNEL_NO_RECORDING) != 0u;
+    bool const no_record = (chan->GetChannelType() & CHANNEL_NO_RECORDING) != CHANNEL_DEFAULT;
     m_audiofile_player->SetNoRecording(no_record);
 
     assert(m_audiofile_player->GetAudioCodec() == chan->GetAudioCodec());
@@ -589,7 +586,7 @@ void ClientUser::AddAudioFilePacket(const AudioFilePacket& audpkt,
         if (m_soundsystem->IsStreamStopped(m_audiofile_player.get()) )
         {
             m_soundsystem->StartStream(m_audiofile_player.get());
-            MYTRACE(ACE_TEXT("Starting media audio stream for #%d\n"), GetUserID());
+            MYTRACE(TTEXT("Starting media audio stream for #%d\n"), GetUserID());
         }
     }
 }
@@ -617,9 +614,7 @@ void ClientUser::AddVideoCapturePacket(const VideoCapturePacket& p,
              W32_GEQ(p.GetTime(), GetLastTimeStamp(p))) ||
             (!m_vidcap_player && W32_GEQ(p.GetTime(), GetLastTimeStamp(p))))
     {
-        WebMPlayer* webm_player = nullptr;
-        ACE_NEW(webm_player, WebMPlayer(GetUserID(), p.GetStreamID()));
-        m_vidcap_player = webm_player_t(webm_player);
+        m_vidcap_player = std::make_shared<WebMPlayer>(GetUserID(), p.GetStreamID());
         new_vidframe = m_vidcap_player->AddPacket(p);
         m_listener->OnUserStateChange(*this);
     }
@@ -667,9 +662,7 @@ void ClientUser::AddVideoFilePacket(const VideoFilePacket& p,
              W32_GEQ(p.GetTime(), GetLastTimeStamp(p))) ||
             (!m_videofile_player && W32_GEQ(p.GetTime(), GetLastTimeStamp(p))))
     {
-        WebMPlayer* webm_player = nullptr;
-        ACE_NEW(webm_player, WebMPlayer(GetUserID(), p.GetStreamID()));
-        m_videofile_player = webm_player_t(webm_player);
+        m_videofile_player = std::make_shared<WebMPlayer>(GetUserID(), p.GetStreamID());
         new_vidframe = m_videofile_player->AddPacket(p);
         stream_id = m_videofile_player->GetStreamID();
 
@@ -705,7 +698,9 @@ void ClientUser::AddVideoFilePacket(const VideoFilePacket& p,
             }
         }
         else
+        {
             m_listener->OnUserMediaFileVideoFrame(GetUserID(), stream_id);
+        }
     }
 
     m_stats.mediafile_video_packets_recv += m_videofile_player->GetVideoPacketRecv(true);
@@ -724,8 +719,8 @@ void ClientUser::AddPacket(const DesktopPacket& p, const ClientChannel& chan)
         return;
 
     uint8_t session_id = 0;
-    uint16_t pkt_index;
-    uint16_t pkt_count;
+    uint16_t pkt_index = 0;
+    uint16_t pkt_count = 0;
     if(!p.GetUpdateProperties(&session_id, &pkt_index, &pkt_count) &&
        !p.GetSessionProperties(&session_id, nullptr, nullptr, nullptr, &pkt_index,
                                &pkt_count))
@@ -735,8 +730,8 @@ void ClientUser::AddPacket(const DesktopPacket& p, const ClientChannel& chan)
     bool is_set = false;
     if(W32_LT(p.GetTime(), GetLastTimeStamp(p, &is_set)) && is_set)
     {
-        MYTRACE(ACE_TEXT("Dropped old desktop packet: %d:%u\n"),
-                (int)session_id, p.GetTime());
+        MYTRACE(TTEXT("Dropped old desktop packet: %d:%u\n"),
+                static_cast<int>(session_id), p.GetTime());
         return;
     }
 
@@ -757,26 +752,21 @@ void ClientUser::AddPacket(const DesktopPacket& p, const ClientChannel& chan)
 
     if (!m_desktop)
     {
-        uint16_t width;
-        uint16_t height;
+        uint16_t width = 0;
+        uint16_t height = 0;
         uint8_t bmp_mode = 0;
         if(!p.GetSessionProperties(nullptr, &width, &height, &bmp_mode,
                                    nullptr, nullptr))
         {
             RemoveObsoleteDesktopPackets(p, m_desktop_queue);
 
-            DesktopPacket* ptmp = nullptr;
-            ACE_NEW(ptmp, DesktopPacket(p));
-            m_desktop_queue.push_back(desktoppacket_t(ptmp));
+            m_desktop_queue.push_back(std::make_shared<DesktopPacket>(p));
             return;
         }
 
         DesktopWindow const wnd(session_id, width, height,
-                          (RGBMode)bmp_mode, DESKTOPPROTOCOL_ZLIB_1);
-
-        DesktopViewer* viewer = nullptr;
-        ACE_NEW(viewer, DesktopViewer(wnd));
-        m_desktop = desktop_viewer_t(viewer);
+                          static_cast<RGBMode>(bmp_mode), DESKTOPPROTOCOL_ZLIB_1);
+        m_desktop = std::make_shared<DesktopViewer>(wnd);
 
         if(m_desktop->GetBlocksCount() == 0)
         {
@@ -817,13 +807,15 @@ void ClientUser::AddPacket(const DesktopPacket& p, const ClientChannel& chan)
             m_desktop_packets_expected = pkt_count;
         }
         else
+        {
             return;
+        }
     }
 
     TTASSERT(GetLastTimeStamp(p) == p.GetTime());
 
     MYTRACE_COND(m_acked_desktoppackets.find(pkt_index) != m_acked_desktoppackets.end(),
-        ACE_TEXT("Desktop Dup ACK for #%d on %d:%u - pkt %d\n"), GetUserID(),
+        TTEXT("Desktop Dup ACK for #%d on %d:%u - pkt %d\n"), GetUserID(),
         m_desktop->GetSessionID(), GetLastTimeStamp(p), pkt_index);
 
     //don't process packet if it's a DUP ack
@@ -853,9 +845,7 @@ void ClientUser::AddPacket(const DesktopPacket& p, const ClientChannel& chan)
     p.GetBlockFragments(fragments);
     if(!fragments.empty())
     {
-        DesktopPacket* p_cache = nullptr;
-        ACE_NEW(p_cache, DesktopPacket(p));
-        desktoppacket_t const packet_ptr(p_cache);
+        desktoppacket_t const packet_ptr = std::make_shared<DesktopPacket>(p);
 
         auto fi = fragments.begin();
         while(fi != fragments.end())
@@ -886,12 +876,12 @@ void ClientUser::AddPacket(const DesktopPacket& p, const ClientChannel& chan)
 
         map_blocks_t blocks;
         ReassembleDesktopBlocks(m_block_fragments, blocks);
-        updated_window |= (bool)!blocks.empty();
+        updated_window |= !blocks.empty();
         auto bi = blocks.begin();
         while(bi != blocks.end())
         {
             m_desktop->AddCompressedBlock(bi->first, bi->second.data(),
-                int(bi->second.size()));
+                static_cast<int>(bi->second.size()));
             bi++;
         }
     }
@@ -913,13 +903,13 @@ void ClientUser::AddPacket(const DesktopPacket& p, const ClientChannel& chan)
     }
 
 
-    //MYTRACE(ACE_TEXT("Fragments left: %d\n"), m_block_fragments.size());
+    //MYTRACE(TTEXT("Fragments left: %d\n"), m_block_fragments.size());
 
     //TTASSERT(m_acked_desktoppackets.size() < pkt_count ||
     //    (m_acked_desktoppackets.size() == pkt_count && m_block_fragments.empty()));
 
     MYTRACE_COND(m_acked_desktoppackets.size() == m_desktop_packets_expected,
-        ACE_TEXT("Desktop update for #%d update id %d:%u\n"), GetUserID(),
+        TTEXT("Desktop update for #%d update id %d:%u\n"), GetUserID(),
         m_desktop->GetSessionID(), GetLastTimeStamp(p));
 
     if(updated_window)
@@ -959,8 +949,8 @@ void ClientUser::AddPacket(const DesktopCursorPacket& p,
     bool is_set = false;
     uint32_t const tm = GetLastTimeStamp(p, &is_set);
 
-    int16_t x;
-    int16_t y;
+    uint16_t x = 0;
+    uint16_t y = 0;
 
     if(p.GetSessionCursor(nullptr, nullptr, &x, &y) &&
        (W32_GT(p.GetTime(), tm) || !is_set))
@@ -993,8 +983,8 @@ void ClientUser::AddPacket(const DesktopInputPacket& p,
     if (W32_LEQ(p.GetTime(), GetLastTimeStamp(p, &is_set)) && is_set &&
         W8_LT(packetno, m_desktop_input_rx_pktno))
     {
-        MYTRACE(ACE_TEXT("Dropped desktop input rtx: %d:%u, pkt: %d\n"),
-                (int)p.GetSessionID(), p.GetTime(), packetno);
+        MYTRACE(TTEXT("Dropped desktop input rtx: %d:%u, pkt: %d\n"),
+                static_cast<int>(p.GetSessionID()), p.GetTime(), packetno);
         return;
     }
     
@@ -1006,26 +996,23 @@ void ClientUser::AddPacket(const DesktopInputPacket& p,
             break;
         if((*ii)->GetPacketNo() == packetno) //already have packet
         {
-            MYTRACE(ACE_TEXT("Duplicate desktop input. Pkt: %d\n"),
-                    int(packetno));
+            MYTRACE(TTEXT("Duplicate desktop input. Pkt: %d\n"),
+                    static_cast<int>(packetno));
             return;
         }
         ii++;
     }
 
-    DesktopInputPacket* new_pkt = nullptr;
-    ACE_NEW(new_pkt, DesktopInputPacket(p));
-    desktopinput_pkt_t const pkt(new_pkt);
-    m_desktop_input_rx.insert(ii, pkt);
+    m_desktop_input_rx.insert(ii, std::make_shared<DesktopInputPacket>(p));
 
-    MYTRACE(ACE_TEXT("DesktopInput in queue: "));
+    MYTRACE(TTEXT("DesktopInput in queue: "));
     ii = m_desktop_input_rx.begin();
     while(ii != m_desktop_input_rx.end())
     {
-       MYTRACE(ACE_TEXT("%u, "), (ACE_UINT32)(*ii)->GetPacketNo());
+       MYTRACE(TTEXT("%u, "), static_cast<uint32_t>((*ii)->GetPacketNo()));
        ii++;
     }
-    MYTRACE(ACE_TEXT(". Next: %d\n"), int(m_desktop_input_rx_pktno));
+    MYTRACE(TTEXT(". Next: %d\n"), static_cast<int>(m_desktop_input_rx_pktno));
 
     if(m_desktop_input_rx.size() > DESKTOPINPUT_QUEUE_MAX_SIZE)
     {
@@ -1055,7 +1042,7 @@ void ClientUser::AddPacket(const DesktopInputPacket& p,
         for(auto input : inputs)
             m_listener->OnUserDesktopInput(GetUserID(), input);
 
-        MYTRACE(ACE_TEXT("Ejected desktop input pkt: %d\n"),
+        MYTRACE(TTEXT("Ejected desktop input pkt: %d\n"),
                 (*m_desktop_input_rx.begin())->GetPacketNo());
         m_desktop_input_rx.erase(m_desktop_input_rx.begin());
     }
@@ -1070,7 +1057,7 @@ bool ClientUser::IsAudioActive(StreamType stream_type) const
     case STREAMTYPE_MEDIAFILE_AUDIO :
         return m_audiofile_active;
     default :
-        MYTRACE(ACE_TEXT("Querying incorrect stream type 0x%x\n"), stream_type);
+        MYTRACE(TTEXT("Querying incorrect stream type 0x%x\n"), stream_type);
         return false;
     }
 }
@@ -1081,12 +1068,12 @@ void ClientUser::SetPlaybackStoppedDelay(StreamType stream_type, int msec)
     {
     case STREAMTYPE_VOICE :
         if (m_voice_player)
-            m_voice_player->SetStoppedTalkingDelay((uint32_t)msec);
+            m_voice_player->SetStoppedTalkingDelay(static_cast<uint32_t>(msec));
         m_voice_stopped_delay = msec;
         break;
     case STREAMTYPE_MEDIAFILE_AUDIO :
         if (m_audiofile_player)
-            m_audiofile_player->SetStoppedTalkingDelay((uint32_t)msec);
+            m_audiofile_player->SetStoppedTalkingDelay(static_cast<uint32_t>(msec));
         m_audiofile_stopped_delay = msec;
         break;
     default :
@@ -1273,12 +1260,12 @@ void ClientUser::GetStereo(StreamType stream_type, bool& left, bool& right) cons
     switch(stream_type)
     {
     case STREAMTYPE_VOICE :
-        left = (bool)(m_voice_stereo & STEREO_LEFT);
-        right = (bool)(m_voice_stereo & STEREO_RIGHT);
+        left = static_cast<bool>(m_voice_stereo & STEREO_LEFT);
+        right = static_cast<bool>(m_voice_stereo & STEREO_RIGHT);
         break;
     case STREAMTYPE_MEDIAFILE_AUDIO :
-        left = (bool)(m_audiofile_stereo & STEREO_LEFT);
-        right = (bool)(m_audiofile_stereo & STEREO_RIGHT);
+        left = static_cast<bool>(m_audiofile_stereo & STEREO_LEFT);
+        right = static_cast<bool>(m_audiofile_stereo & STEREO_RIGHT);
         break;
     default :
         TTASSERT(0);
@@ -1325,7 +1312,7 @@ void ClientUser::ResetVoicePlayer()
     if(!GetAudioFolder().empty())
         m_clientnode->GetVoiceLogger().CancelLog(GetUserID());
 
-    MYTRACE(ACE_TEXT("Shutdown voice player for %s\n"), GetNickname().c_str());
+    MYTRACE(TTEXT("Shutdown voice player for %s\n"), GetNickname().c_str());
 }
 
 void ClientUser::ResetAudioFilePlayer()
@@ -1352,7 +1339,7 @@ void ClientUser::ResetAudioFilePlayer()
     if(active)
         m_listener->OnUserStateChange(*this);
 
-    MYTRACE(ACE_TEXT("Shutdown media file player for %s\n"), GetNickname().c_str());
+    MYTRACE(TTEXT("Shutdown media file player for %s\n"), GetNickname().c_str());
 }
 
 audio_player_t ClientUser::LaunchAudioPlayer(const teamtalk::AudioCodec& codec,
@@ -1410,42 +1397,27 @@ audio_player_t ClientUser::LaunchAudioPlayer(const teamtalk::AudioCodec& codec,
 
     auto audiofunc = [this](auto && PH1, auto && PH2, auto && PH3) { m_clientnode->AudioUserCallback(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2), std::forward<decltype(PH3)>(PH3)); };
 
-    AudioPlayer* audio_player = nullptr;
+    audio_player_t audio_player;
     switch(codec.codec)
     {
 #if defined(ENABLE_SPEEX)
     case teamtalk::CODEC_SPEEX :
-        ACE_NEW_RETURN(audio_player,
-                       SpeexPlayer(GetUserID(), stream_type, m_soundsystem,
-                                   audiofunc, codec, resampler),
-                        audio_player_t());
-        break;
-#endif
-#if defined(ENABLE_SPEEX)
     case teamtalk::CODEC_SPEEX_VBR :
-        ACE_NEW_RETURN(audio_player,
-                       SpeexPlayer(GetUserID(), stream_type, m_soundsystem,
-                                   audiofunc, codec, resampler), audio_player_t());
+        audio_player = std::make_shared<SpeexPlayer>(GetUserID(), stream_type, m_soundsystem,
+                                                     audiofunc, codec, resampler);
         break;
 #endif
 #if defined(ENABLE_OPUS)
     case teamtalk::CODEC_OPUS :
-        ACE_NEW_RETURN(audio_player,
-                       OpusPlayer(GetUserID(), stream_type, m_soundsystem,
-                                  audiofunc, codec, resampler),
-                       audio_player_t());
+        audio_player = std::make_shared<OpusPlayer>(GetUserID(), stream_type, m_soundsystem,
+                                                    audiofunc, codec, resampler);
         break;
 #endif
     default:
-        MYTRACE(ACE_TEXT("Cannot launch player for user #%d. Codec %d is unknown\n"),
+        MYTRACE(TTEXT("Cannot launch player for user #%d. Codec %d is unknown\n"),
                 GetUserID(), codec.codec);
         return {};
     }
-
-    if(audio_player == nullptr)
-        return {};
-
-    audio_player_t ret(audio_player);
 
     //only launch in duplex mode if it's "my" channel
     m_snd_duplexmode = (GetChannel() && GetChannel()->GetChannelID() == m_clientnode->GetChannelID());
@@ -1454,25 +1426,25 @@ audio_player_t ClientUser::LaunchAudioPlayer(const teamtalk::AudioCodec& codec,
     bool success = false;
     if (m_snd_duplexmode)
     {
-        MYTRACE(ACE_TEXT("Launching duplex player for #%d \"%s\", SampleRate %d, Channels %d, Callback %d\n"),
+        MYTRACE(TTEXT("Launching duplex player for #%d \"%s\", SampleRate %d, Channels %d, Callback %d\n"),
                 GetUserID(), GetNickname().c_str(), output_samplerate, output_channels, output_samples);
-        success = m_soundsystem->AddDuplexOutputStream(m_clientnode, audio_player);
+        success = m_soundsystem->AddDuplexOutputStream(m_clientnode, audio_player.get());
     }
     else
     {
-        MYTRACE(ACE_TEXT("Launching player for #%d \"%s\", SampleRate %d, Channels %d, Callback %d\n"),
+        MYTRACE(TTEXT("Launching player for #%d \"%s\", SampleRate %d, Channels %d, Callback %d\n"),
                 GetUserID(), GetNickname().c_str(), output_samplerate, output_channels, output_samples);
-        success = m_soundsystem->OpenOutputStream(audio_player, sndprop.outputdeviceid,
+        success = m_soundsystem->OpenOutputStream(audio_player.get(), sndprop.outputdeviceid,
                                                   sndprop.soundgroupid, output_samplerate,
                                                   output_channels, output_samples);
     }
 
-    MYTRACE_COND(!success, ACE_TEXT("Failed to launch player for #%d\n"), GetUserID());
+    MYTRACE_COND(!success, TTEXT("Failed to launch player for #%d\n"), GetUserID());
     
     if (success)
     {
         // don't make sense to use auto position on duplex but just ignore return value
-        m_soundsystem->SetAutoPositioning(audio_player, true);
+        m_soundsystem->SetAutoPositioning(audio_player.get(), true);
         if (m_soundsystem->IsAutoPositioning(sndprop.soundgroupid))
             m_soundsystem->AutoPositionPlayers(sndprop.soundgroupid, false);
     }
@@ -1480,11 +1452,11 @@ audio_player_t ClientUser::LaunchAudioPlayer(const teamtalk::AudioCodec& codec,
     {
         m_snddev_error = true;
         m_listener->OnInternalError(TT_INTERR_SNDOUTPUT_FAILURE,
-                                    ACE_TEXT("Failed to open sound output device"));
+                                    TTEXT("Failed to open sound output device"));
         return {};
     }
 
-    return ret;
+    return audio_player;
 }
 
 bool ClientUser::LaunchVoicePlayer(const teamtalk::AudioCodec& codec,
@@ -1506,7 +1478,7 @@ bool ClientUser::LaunchVoicePlayer(const teamtalk::AudioCodec& codec,
         int const msec = GetAudioCodecCbMillis(codec);
         if(msec>0)
         {
-            ACE_Time_Value const tm(msec/1000, (msec % 1000) * 1000);
+            ACE_Time_Value const tm = ToTimeValue(msec);
             long const timerid = m_clientnode->StartUserTimer(USER_TIMER_VOICE_PLAYBACK_ID,
                                                         GetUserID(), 0, tm, tm);
             TTASSERT(timerid >= 0);
@@ -1535,7 +1507,7 @@ bool ClientUser::LaunchAudioFilePlayer(const teamtalk::AudioCodec& codec,
         int const msec = GetAudioCodecCbMillis(codec);
         if(msec>0)
         {
-            ACE_Time_Value const tm(msec/1000, (msec % 1000) * 1000);
+            ACE_Time_Value const tm = ToTimeValue(msec);
             long const timerid = m_clientnode->StartUserTimer(USER_TIMER_MEDIAFILE_AUDIO_PLAYBACK_ID,
                                                         GetUserID(), 0, tm, tm);
             TTASSERT(timerid >= 0);
@@ -1565,10 +1537,13 @@ void ClientUser::SetDirtyProps()
 }
 
 
-ACE_Message_Block* ClientUser::GetVideoCaptureFrame()
+std::unique_ptr<MsgBlock> ClientUser::GetVideoCaptureFrame(guard_t& g)
 {
 #if defined(ENABLE_VPX)
-    if (m_vidcap_player)
+    // copy while 'g' is held so the reactor thread cannot delete the
+    // player while it is decoding
+    webm_player_t const player = m_vidcap_player;
+    if (player)
     {
         //if(m_voice_player && GetMediaFileBufferSize() &&
         //   m_voice_player->GetPlayedPacketNo())
@@ -1581,7 +1556,10 @@ ACE_Message_Block* ClientUser::GetVideoCaptureFrame()
 
         //    return m_vidcap_player->GetNextFrame();
         //}
-        return m_vidcap_player->GetNextFrame();
+        g.release(); //don't hold lock while decoding
+        auto mb = player->GetNextFrame();
+        g.acquire();
+        return mb;
     }
 #endif /* ENABLE_VPX */
     return nullptr;
@@ -1614,18 +1592,21 @@ void ClientUser::CloseVideoCapturePlayer()
 #endif
 }
 
-ACE_Message_Block* ClientUser::GetVideoFileFrame()
+std::unique_ptr<MsgBlock> ClientUser::GetVideoFileFrame(guard_t& g)
 {
 #if defined(ENABLE_VPX)
-    if (m_videofile_player)
+    // copy while 'g' is held so the reactor thread cannot delete the
+    // player while it is decoding
+    webm_player_t const player = m_videofile_player;
+    if (player)
     {
-        if (m_audiofile_player && (GetAudioStreamBufferSize(STREAMTYPE_MEDIAFILE_AUDIO) != 0) &&
-           (m_audiofile_player->GetPlayedPacketNo() != 0u))
-        {
-            uint32_t audio_tm = m_audiofile_player->GetPlayedPacketTime();
-            return m_videofile_player->GetNextFrame(&audio_tm);
-        }
-        return m_videofile_player->GetNextFrame();
+        bool const sync = m_audiofile_player && (GetAudioStreamBufferSize(STREAMTYPE_MEDIAFILE_AUDIO) != 0) &&
+           (m_audiofile_player->GetPlayedPacketNo() != 0u);
+        uint32_t audio_tm = sync ? m_audiofile_player->GetPlayedPacketTime() : 0;
+        g.release(); //don't hold lock while decoding
+        auto mb = player->GetNextFrame(sync ? &audio_tm : nullptr);
+        g.acquire();
+        return mb;
     }
 #endif /* ENABLE_VPX */
 
@@ -1683,7 +1664,7 @@ bool ClientUser::GetDesktopWindow(char* buffer, int length)
     TTASSERT(length == bmp_size);
     if((bmp != nullptr) && length == bmp_size)
     {
-        ACE_OS::memcpy(buffer, bmp, bmp_size);
+        std::memcpy(buffer, bmp, bmp_size);
         return true;
     }
     return false;
@@ -1773,14 +1754,14 @@ bool ClientUser::LocalSubscribes(const FieldPacket& packet) const
     int const mychanid = m_clientnode->GetChannelID();
     int const userchanid = (GetChannel() ? GetChannel()->GetChannelID() : 0);
 
-    if((local_subs != 0u) && (local_intercept_subs != 0u))
+    if((local_subs != SUBSCRIBE_NONE) && (local_intercept_subs != SUBSCRIBE_NONE))
     {
-        if (((m_localsubscriptions & local_subs) != 0u) && mychanid > 0)
+        if (((m_localsubscriptions & local_subs) != SUBSCRIBE_NONE) && mychanid > 0)
         {
             if (std::cmp_equal(mychanid , packet.GetChannel()))
                 return true;
         }
-        if (((m_localsubscriptions & local_intercept_subs) != 0u) && userchanid > 0)
+        if (((m_localsubscriptions & local_intercept_subs) != SUBSCRIBE_NONE) && userchanid > 0)
         {
             if (std::cmp_equal(userchanid , packet.GetChannel()))
                 return true;
@@ -1820,14 +1801,14 @@ bool ClientUser::PeerSubscribes(const FieldPacket& packet) const
     case PACKET_KIND_DESKTOPINPUT_CRYPT :
     case PACKET_KIND_DESKTOPINPUT_ACK :
     case PACKET_KIND_DESKTOPINPUT_ACK_CRYPT :
-        return (m_peersubscriptions & SUBSCRIBE_DESKTOPINPUT) != 0u;
+        return (m_peersubscriptions & SUBSCRIBE_DESKTOPINPUT) != SUBSCRIBE_NONE;
     default :
         assert(0);
     }
     return true;
 }
 
-ACE_TString ClientUser::GetAudioFileName() const
+tstring ClientUser::GetAudioFileName() const
 {
     return m_clientnode->GetVoiceLogger().GetVoiceLogFileName(GetUserID());
 }

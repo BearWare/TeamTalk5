@@ -21,34 +21,31 @@
  *
  */
 
-#include <ace/OS.h>
+#include <ace/OS.h> // NOLINT(llvm-include-order) Windows needs Windows.h
 #include <TeamTalk.h>
 
 #include "Convert.h"
 #include "TTClientMsg.h"
-
 #include "avstream/MediaStreamer.h"
 #include "avstream/SoundLoopback.h"
 #include "avstream/SoundSystem.h"
 #include "avstream/SpeexPreprocess.h"
 #include "avstream/VideoCapture.h"
+#include "codec/MediaUtil.h"
+#include "codec/WaveFile.h"
+#include "license/Trial.h"
+#include "teamtalk/Channel.h"
+#include "teamtalk/Commands.h"
 #include "teamtalk/Common.h"
 #include "teamtalk/DesktopSession.h"
-#include "teamtalk/client/ClientChannel.h"
-#include "myace/MyACE.h"
-#include "codec/MediaUtil.h"
-#include "teamtalk/client/Client.h"
-#include "teamtalk/Channel.h"
-#include "codec/WaveFile.h"
-#include "teamtalk/Commands.h"
+#include "teamtalk/TTAssert.h"
 #include "teamtalk/client/AudioContainer.h"
+#include "teamtalk/client/Client.h"
+#include "teamtalk/client/ClientChannel.h"
 #include "teamtalk/client/ClientNode.h"
-#include "teamtalk/client/DesktopShare.h"
 #include "teamtalk/client/ClientNodeBase.h"
 #include "teamtalk/client/ClientUser.h"
-#include "teamtalk/TTAssert.h"
-
-#include "license/Trial.h"
+#include "teamtalk/client/DesktopShare.h"
 
 #include <ace/Init_ACE.h>
 
@@ -76,12 +73,16 @@ HINSTANCE hInstance = NULL;
 #endif
 
 #include <algorithm>
+#include <array>
 #include <cassert>
-#include <memory>
-#include <mutex>
+#include <chrono>
+#include <cstring>
+#include <filesystem>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <queue>
+#include <system_error>
 #include <utility>
 
 
@@ -104,39 +105,32 @@ using namespace std::placeholders;
 
 using clientnode_t = std::shared_ptr<ClientNode>;
 
-extern ACE_TString g_lpszRegName;
-extern ACE_TString g_lpszRegKey;
+extern tstring g_lpszRegName;
+extern tstring g_lpszRegKey;
 extern bool g_LicenseValid;
 
 struct ClientInstance
 {
-    std::shared_ptr<TTMsgQueue> eventhandler;
+    std::unique_ptr<TTMsgQueue> eventhandler;
     clientnode_t clientnode;
     std::mutex mutex_video;
-    using video_frames_t = std::map<VideoFrame*, ACE_Message_Block*>;
+    using video_frames_t = std::map<VideoFrame*, std::unique_ptr<MsgBlock>>;
     video_frames_t video_frames;
 
-    VideoFrame* PushVideoFrame(ACE_Message_Block* mb)
+    VideoFrame* PushVideoFrame(std::unique_ptr<MsgBlock> mb)
     {
-        VideoFrame* vid_frame = nullptr;
-        ACE_NEW_NORETURN(vid_frame, VideoFrame);
-        if(vid_frame == nullptr)
-        {
-            mb->release();
-            return nullptr;
-        }
-        std::lock_guard<std::mutex> const g(mutex_video);
-        video_frames[vid_frame] = mb;
-        return vid_frame;
+        auto vid_frame = std::make_unique<VideoFrame>();
+        std::scoped_lock const g(mutex_video);
+        video_frames[vid_frame.get()] = std::move(mb);
+        return vid_frame.release(); // NOLINT(bugprone-unused-return-value)
     }
     bool RemoveVideoFrame(VideoFrame* vid_frame)
     {
-        std::lock_guard<std::mutex> const g(mutex_video);
+        std::scoped_lock const g(mutex_video);
         auto const ii = video_frames.find(vid_frame);
         TTASSERT(ii != video_frames.end());
         if(ii != video_frames.end())
         {
-            ii->second->release();
             delete ii->first;
             video_frames.erase(ii);
             return true;
@@ -145,31 +139,26 @@ struct ClientInstance
     }
 
     std::mutex mutex_desktop;
-    using desktopwindows_t = std::map<DesktopWindow*, ACE_Message_Block*>;
+    using desktopwindows_t = std::map<DesktopWindow*, std::unique_ptr<MsgBlock>>;
     desktopwindows_t desktop_windows;
     DesktopWindow* PushDesktopWindow(int buf_size)
     {
-        DesktopWindow* wnd_frame = nullptr;
-
-        ACE_Message_Block* mb = nullptr;
-        ACE_NEW_RETURN(mb, ACE_Message_Block(sizeof(DesktopWindow) + buf_size),
-                       nullptr);
-        wnd_frame = reinterpret_cast<DesktopWindow*>(mb->rd_ptr());
-        wnd_frame->frameBuffer = mb->rd_ptr() + sizeof(DesktopWindow);
+        auto mb = std::make_unique<MsgBlock>(sizeof(DesktopWindow) + buf_size);
+        auto* wnd_frame = reinterpret_cast<DesktopWindow*>(mb->RdPtr());
+        wnd_frame->frameBuffer = mb->RdPtr() + sizeof(DesktopWindow);
         wnd_frame->nFrameBufferSize = buf_size;
 
-        std::lock_guard<std::mutex> const g(mutex_desktop);
-        desktop_windows[wnd_frame] = mb;
+        std::scoped_lock const g(mutex_desktop);
+        desktop_windows[wnd_frame] = std::move(mb);
         return wnd_frame;
     }
 
     bool RemoveDesktopWindow(DesktopWindow* desktop_wnd)
     {
-        std::lock_guard<std::mutex> const g(mutex_desktop);
+        std::scoped_lock const g(mutex_desktop);
         auto const ii = desktop_windows.find(desktop_wnd);
         if(ii != desktop_windows.end())
         {
-            ii->second->release();
             desktop_windows.erase(ii);
             return true;
         }
@@ -177,31 +166,24 @@ struct ClientInstance
     }
 
     std::mutex mutex_audblocks;
-    using audio_blocks_t = std::map<AudioBlock*, ACE_Message_Block*>;
+    using audio_blocks_t = std::map<AudioBlock*, std::unique_ptr<MsgBlock>>;
     audio_blocks_t audio_blocks;
 
-    AudioBlock* PushAudioBlock(ACE_Message_Block* mb)
+    AudioBlock* PushAudioBlock(std::unique_ptr<MsgBlock> mb)
     {
-        AudioBlock* audblock = nullptr;
-        ACE_NEW_NORETURN(audblock, AudioBlock);
-        if(audblock == nullptr)
-        {
-            mb->release();
-            return nullptr;
-        }
-        std::lock_guard<std::mutex> const g(mutex_audblocks);
-        audio_blocks[audblock] = mb;
-        return audblock;
+        auto audblock = std::make_unique<AudioBlock>();
+        std::scoped_lock const g(mutex_audblocks);
+        audio_blocks[audblock.get()] = std::move(mb);
+        return audblock.release(); // NOLINT(bugprone-unused-return-value)
     }
 
     bool RemoveAudioBlock(AudioBlock* audblock)
     {
-        std::lock_guard<std::mutex> const g(mutex_audblocks);
+        std::scoped_lock const g(mutex_audblocks);
         auto const ii = audio_blocks.find(audblock);
         TTASSERT(ii != audio_blocks.end());
         if(ii != audio_blocks.end())
         {
-            ii->second->release();
             delete ii->first;
             audio_blocks.erase(ii);
             return true;
@@ -209,9 +191,9 @@ struct ClientInstance
         return false;
     }
 
-    ClientInstance(TTMsgQueue* eh)
+    ClientInstance(std::unique_ptr<TTMsgQueue> eh) : eventhandler(std::move(eh))
     {
-        MYTRACE(ACE_TEXT("ClientInstance() - %p\n"), this);
+        MYTRACE(TTEXT("ClientInstance() - %p\n"), this);
 
 #if defined(ENABLE_MEDIAFOUNDATION)
         static class MFInit {
@@ -229,20 +211,19 @@ struct ClientInstance
         } mfinit;
 #endif
         
-        eventhandler.reset(eh);
-        clientnode = std::make_shared<ClientNode>(ACE_TEXT( TEAMTALK_VERSION ), eh);
+        clientnode = std::make_shared<ClientNode>(Utf8ToUnicode(TEAMTALK_VERSION), eventhandler.get());
 
 #if defined(WIN32)
-        RegisterAudioDeviceChange(eh, std::bind(&TTMsgQueue::AudioDeviceChange, eh, _1, _2, _3), true);
+        RegisterAudioDeviceChange(eventhandler.get(), std::bind(&TTMsgQueue::AudioDeviceChange, eventhandler.get(), _1, _2, _3), true);
 #endif
         
 #if defined(ENABLE_MINIDUMP)
-        static MiniDumper mdump(ACE_TEXT("TeamTalk5.dll"));
+        static MiniDumper mdump(TTEXT("TeamTalk5.dll"));
 #endif
 
 #if !defined(WIN32)
         //avoid SIGPIPE
-        static ACE_Sig_Action no_sigpipe((ACE_SignalHandler)SIG_IGN);
+        static ACE_Sig_Action no_sigpipe(static_cast<ACE_SignalHandler>(SIG_IGN));
         static ACE_Sig_Action original_action;
         no_sigpipe.register_action(SIGPIPE, &original_action);
 #endif
@@ -251,17 +232,17 @@ struct ClientInstance
     ~ClientInstance()
     {
         MYTRACE_COND(!video_frames.empty(),
-                     ACE_TEXT("ERROR: Leaking %d VideoFrame structs\n"), (int)video_frames.size());
+                     TTEXT("ERROR: Leaking %d VideoFrame structs\n"), static_cast<int>(video_frames.size()));
         MYTRACE_COND(!desktop_windows.empty(),
-                     ACE_TEXT("ERROR: Leaking %d DesktopWindow structs\n"), (int)desktop_windows.size());
+                     TTEXT("ERROR: Leaking %d DesktopWindow structs\n"), static_cast<int>(desktop_windows.size()));
         MYTRACE_COND(!audio_blocks.empty(),
-                     ACE_TEXT("ERROR: Leaking %d AudioBlock structs\n"), (int)audio_blocks.size());
+                     TTEXT("ERROR: Leaking %d AudioBlock structs\n"), static_cast<int>(audio_blocks.size()));
 
 #if defined(WIN32)
         auto eh = eventhandler.get();
         RegisterAudioDeviceChange(eh, std::bind(&TTMsgQueue::AudioDeviceChange, eh, _1, _2, _3), false);
 #endif
-        MYTRACE(ACE_TEXT("~ClientInstance() - %p\n"), this);
+        MYTRACE(TTEXT("~ClientInstance() - %p\n"), this);
     }
 };
 
@@ -285,7 +266,7 @@ BOOL APIENTRY DllMain(HANDLE hModule,
     {
     case DLL_PROCESS_ATTACH:
         {
-            hInstance = (HINSTANCE)hModule;
+            hInstance = reinterpret_cast<HINSTANCE>(hModule);
             ret = ACE::init();
             TTASSERT(ret >= 0);
             break;
@@ -346,7 +327,7 @@ static void tt_lib_fini()
 
 static clientinst_t GetClient(TTInstance* pInstance)
 {
-    std::lock_guard<std::mutex> const g(clients_mutex);
+    std::scoped_lock const g(clients_mutex);
 
     for (auto c : clients)
     {
@@ -354,7 +335,7 @@ static clientinst_t GetClient(TTInstance* pInstance)
             return c;
     }
 
-    MYTRACE(ACE_TEXT("TTInstance %p not found.\n"), pInstance);
+    MYTRACE(TTEXT("TTInstance %p not found.\n"), pInstance);
     return {};
 }
 
@@ -375,13 +356,14 @@ static clientnode_t GET_CLIENTNODE(TTInstance* pInstance)
 
 TEAMTALKDLL_API const TTCHAR* TT_GetVersion(void)
 {
-    return ACE_TEXT( TEAMTALK_VERSION );
+    static const tstring version = Utf8ToUnicode(TEAMTALK_VERSION);
+    return version.c_str();
 }
 
 #if defined(WIN32)
 TEAMTALKDLL_API TTInstance* TT_InitTeamTalk(IN HWND hWnd, IN UINT32 uMsg)
 {
-    clientinst_t inst(new ClientInstance(new TTMsgQueue(hWnd, uMsg)));
+    clientinst_t inst = std::make_shared<ClientInstance>(std::make_unique<TTMsgQueue>(hWnd, uMsg));
 
     LicenseCheck();
 
@@ -405,11 +387,11 @@ TEAMTALKDLL_API TTBOOL TT_SwapTeamTalkHWND(IN TTInstance* lpTTInstance,
 
 TEAMTALKDLL_API TTInstance* TT_InitTeamTalkPoll(void)
 {
-    clientinst_t const inst(new ClientInstance(new TTMsgQueue()));
+    clientinst_t const inst = std::make_shared<ClientInstance>(std::make_unique<TTMsgQueue>());
 
     LicenseCheck();
 
-    std::lock_guard<std::mutex> const g(clients_mutex);
+    std::scoped_lock const g(clients_mutex);
     clients.push_back(inst);
 
     return inst.get();
@@ -436,7 +418,7 @@ TEAMTALKDLL_API TTBOOL TT_CloseTeamTalk(IN TTInstance* lpTTInstance)
 
     TTASSERT(ret>=0);
 
-    std::lock_guard<std::mutex> const g(clients_mutex);
+    std::scoped_lock const g(clients_mutex);
     auto c = std::ranges::find(clients, inst);
     if (c != clients.end())
         clients.erase(c);
@@ -447,8 +429,8 @@ TEAMTALKDLL_API TTBOOL TT_CloseTeamTalk(IN TTInstance* lpTTInstance)
 TEAMTALKDLL_API TTBOOL TT_GetDefaultSoundDevices(OUT INT32* lpnInputDeviceID, 
                                                  OUT INT32* lpnOutputDeviceID)
 {
-    int input;
-    int output;
+    int input = 0;
+    int output = 0;
     if(soundsystem::GetInstance()->GetDefaultDevices(input, output))
     {
         if(lpnInputDeviceID != nullptr)
@@ -467,9 +449,9 @@ TEAMTALKDLL_API TTBOOL TT_GetDefaultSoundDevicesEx(IN SoundSystem nSndSystem,
                                                    OUT INT32* lpnInputDeviceID, 
                                                    OUT INT32* lpnOutputDeviceID)
 {
-    int input;
-    int output;
-    if(soundsystem::GetInstance()->GetDefaultDevices((soundsystem::SoundAPI)nSndSystem, input, output))
+    int input = 0;
+    int output = 0;
+    if(soundsystem::GetInstance()->GetDefaultDevices(static_cast<soundsystem::SoundAPI>(nSndSystem), input, output))
     {
         if(lpnInputDeviceID != nullptr)
             *lpnInputDeviceID = input;
@@ -494,15 +476,15 @@ TEAMTALKDLL_API TTBOOL TT_GetSoundDevices(IN OUT SoundDevice* pSoundDevices,
     soundsystem::GetInstance()->GetSoundDevices(devices);
     if(pSoundDevices == nullptr)
     {
-        *lpnHowMany = (INT32)devices.size();
+        *lpnHowMany = static_cast<INT32>(devices.size());
         return TRUE;
     }
 
-    size_t const lessDevs = (size_t)*lpnHowMany < devices.size()?*lpnHowMany:devices.size();
+    size_t const lessDevs = static_cast<size_t>(*lpnHowMany) < devices.size()?*lpnHowMany:devices.size();
 
     for(size_t i=0;i<lessDevs;i++)
     {
-        ACE_OS::strsncpy(pSoundDevices[i].szDeviceName, 
+        tstrsncpy(pSoundDevices[i].szDeviceName, 
                         devices[i].devicename.c_str(), 
                         TT_STRLEN);
         pSoundDevices[i].nDeviceID = devices[i].id;
@@ -510,10 +492,10 @@ TEAMTALKDLL_API TTBOOL TT_GetSoundDevices(IN OUT SoundDevice* pSoundDevices,
         pSoundDevices[i].nMaxOutputChannels = devices[i].max_output_channels;
         pSoundDevices[i].nDefaultSampleRate = devices[i].default_samplerate;
         pSoundDevices[i].bSupports3D = (devices[i].features & SOUNDDEVICEFEATURE_3DPOSITION);
-        pSoundDevices[i].nSoundSystem = (SoundSystem)devices[i].soundsystem;
+        pSoundDevices[i].nSoundSystem = static_cast<SoundSystem>(devices[i].soundsystem);
         pSoundDevices[i].uSoundDeviceFeatures = devices[i].features;
 
-        ACE_OS::strsncpy(pSoundDevices[i].szDeviceID, 
+        tstrsncpy(pSoundDevices[i].szDeviceID, 
                         devices[i].deviceid.c_str(), 
                         TT_STRLEN);
         pSoundDevices[i].nWaveDeviceID = devices[i].wavedeviceid;
@@ -527,7 +509,9 @@ TEAMTALKDLL_API TTBOOL TT_GetSoundDevices(IN OUT SoundDevice* pSoundDevices,
                 is++;
             }
             else
+            {
                 inputSampleRate = 0;
+            }
         }
 
         is = devices[i].output_samplerates.begin();
@@ -539,11 +523,13 @@ TEAMTALKDLL_API TTBOOL TT_GetSoundDevices(IN OUT SoundDevice* pSoundDevices,
                 is++;
             }
             else
+            {
                 outputSampleRate = 0;
+            }
         }
 
     }
-    *lpnHowMany = (INT32)lessDevs;
+    *lpnHowMany = static_cast<INT32>(lessDevs);
     return TRUE;
 }
 
@@ -605,7 +591,7 @@ TEAMTALKDLL_API TTSoundLoop* TT_StartSoundLoopbackTestEx(IN INT32 nInputDeviceID
         case SPEEXDSP_AUDIOPREPROCESSOR :
 #if defined(ENABLE_SPEEXDSP)
             agc_enable = (lpAudioPreprocessor->speexdsp.bEnableAGC != 0);
-            agc.gain_level = (float)lpAudioPreprocessor->speexdsp.nGainLevel;
+            agc.gain_level = static_cast<float>(lpAudioPreprocessor->speexdsp.nGainLevel);
             agc.max_increment = lpAudioPreprocessor->speexdsp.nMaxIncDBSec;
             agc.max_decrement = lpAudioPreprocessor->speexdsp.nMaxDecDBSec;
             agc.max_gain = lpAudioPreprocessor->speexdsp.nMaxGainDB;
@@ -646,7 +632,7 @@ TEAMTALKDLL_API TTSoundLoop* TT_StartSoundLoopbackTestEx(IN INT32 nInputDeviceID
         sndfeatures = teamtalk::GetSoundDeviceFeatures(effects);
     }
 
-    std::shared_ptr<SoundLoopback> const pSoundLoopBack(new SoundLoopback());
+    std::shared_ptr<SoundLoopback> const pSoundLoopBack = std::make_shared<SoundLoopback>();
 
     TTBOOL b = 0;
     if (bDuplexMode != 0)
@@ -692,7 +678,7 @@ TEAMTALKDLL_API TTSoundLoop* TT_StartSoundLoopbackTestEx(IN INT32 nInputDeviceID
     }
     else
     {
-        std::lock_guard<std::mutex> const g(soundloops_mutex);
+        std::scoped_lock const g(soundloops_mutex);
         soundloops.insert(pSoundLoopBack);
     }
     return pSoundLoopBack.get();
@@ -701,7 +687,7 @@ TEAMTALKDLL_API TTSoundLoop* TT_StartSoundLoopbackTestEx(IN INT32 nInputDeviceID
 
 TEAMTALKDLL_API TTBOOL TT_CloseSoundLoopbackTest(IN TTSoundLoop* lpTTSoundLoop)
 {
-    std::lock_guard<std::mutex> const g(soundloops_mutex);
+    std::scoped_lock const g(soundloops_mutex);
     auto i = std::ranges::find_if(soundloops,
                           [lpTTSoundLoop](const std::shared_ptr<SoundLoopback>& ptr)
                           {
@@ -709,7 +695,7 @@ TEAMTALKDLL_API TTBOOL TT_CloseSoundLoopbackTest(IN TTSoundLoop* lpTTSoundLoop)
                           });
     if (i != soundloops.end())
     {
-        TTBOOL const b = static_cast<TTBOOL>((*i)->StopTest());
+        auto const b = static_cast<TTBOOL>((*i)->StopTest());
         soundloops.erase(i);
         return b;
     }
@@ -982,8 +968,8 @@ TEAMTALKDLL_API TTBOOL TT_EnableAudioBlockEventEx(IN TTInstance* lpTTInstance,
     
     
     
-    return static_cast<TTBOOL>(clientnode->EnableAudioBlockCallback(nUserID, (teamtalk::StreamTypes)uStreamTypes,
-                                                fmt, bEnable != 0));
+    return static_cast<TTBOOL>(clientnode->EnableAudioBlockCallback(nUserID, static_cast<teamtalk::StreamTypes>(uStreamTypes),
+                                                                    fmt, bEnable != 0));
 }
 
 TEAMTALKDLL_API TTBOOL TT_InsertAudioBlock(IN TTInstance* lpTTInstance,
@@ -1000,7 +986,7 @@ TEAMTALKDLL_API TTBOOL TT_InsertAudioBlock(IN TTInstance* lpTTInstance,
     }
     
             // end session
-        return clientnode->QueueAudioInput(media::AudioFrame(), 0);
+    return static_cast<TTBOOL>(clientnode->QueueAudioInput(media::AudioFrame(), 0));
    
 }
 
@@ -1096,19 +1082,19 @@ TEAMTALKDLL_API TTBOOL TT_GetVideoCaptureDevices(IN OUT VideoCaptureDevice* lpVi
     vidcap_devices_t devs = videocapture->GetDevices();
     if(lpVideoDevices == nullptr)
     {
-        *lpnHowMany = (INT32)devs.size();
+        *lpnHowMany = static_cast<INT32>(devs.size());
         return TRUE;
     }
-    size_t const lessDevs = (size_t)*lpnHowMany < devs.size()?*lpnHowMany:devs.size();
+    size_t const lessDevs = static_cast<size_t>(*lpnHowMany) < devs.size()?*lpnHowMany:devs.size();
     for(size_t i=0;i<lessDevs;i++)
     {
-        ACE_OS::strsncpy(lpVideoDevices[i].szCaptureAPI, 
+        tstrsncpy(lpVideoDevices[i].szCaptureAPI, 
                          devs[i].api.c_str(),
                          TT_STRLEN);
-        ACE_OS::strsncpy(lpVideoDevices[i].szDeviceName, 
+        tstrsncpy(lpVideoDevices[i].szDeviceName, 
                          devs[i].devicename.c_str(), 
                          TT_STRLEN);
-        ACE_OS::strsncpy(lpVideoDevices[i].szDeviceID, 
+        tstrsncpy(lpVideoDevices[i].szDeviceID, 
                          devs[i].deviceid.c_str(), 
                          TT_STRLEN);
 
@@ -1116,17 +1102,17 @@ TEAMTALKDLL_API TTBOOL TT_GetVideoCaptureDevices(IN OUT VideoCaptureDevice* lpVi
         size_t lessFormats = sizeof(lpVideoDevices->videoFormats)/sizeof(lpVideoDevices->videoFormats[0]);
         TTASSERT(lessFormats == TT_VIDEOFORMATS_MAX);
         lessFormats = lessFormats<devs[i].vidcapformats.size()?lessFormats:devs[i].vidcapformats.size();
-        lpVideoDevices[i].nVideoFormatsCount = (INT32)lessFormats;
+        lpVideoDevices[i].nVideoFormatsCount = static_cast<INT32>(lessFormats);
         for(size_t j=0;j<lessFormats;j++)
         {
             lpVideoDevices[i].videoFormats[j].nWidth = devs[i].vidcapformats[j].width;
             lpVideoDevices[i].videoFormats[j].nHeight = devs[i].vidcapformats[j].height;
             lpVideoDevices[i].videoFormats[j].nFPS_Numerator = devs[i].vidcapformats[j].fps_numerator;
             lpVideoDevices[i].videoFormats[j].nFPS_Denominator = devs[i].vidcapformats[j].fps_denominator;
-            lpVideoDevices[i].videoFormats[j].picFourCC = (FourCC)devs[i].vidcapformats[j].fourcc;
+            lpVideoDevices[i].videoFormats[j].picFourCC = static_cast<FourCC>(devs[i].vidcapformats[j].fourcc);
         }
     }
-    *lpnHowMany = (INT32)lessDevs;
+    *lpnHowMany = static_cast<INT32>(lessDevs);
     return TRUE;
 }
 
@@ -1242,7 +1228,7 @@ TEAMTALKDLL_API VideoFrame* TT_AcquireUserVideoCaptureFrame(IN TTInstance* lpTTI
     if (!inst)
         return nullptr;
 
-    ACE_Message_Block* mb = nullptr;
+    std::unique_ptr<MsgBlock> mb;
 
     if(nUserID == 0)
     {
@@ -1256,17 +1242,15 @@ TEAMTALKDLL_API VideoFrame* TT_AcquireUserVideoCaptureFrame(IN TTInstance* lpTTI
         clientuser_t const user = clientnode->GetUser(nUserID);
         if(!user)
             return nullptr;
-        g.release(); //don't hold lock while decoding
-        mb = user->GetVideoCaptureFrame();
-        g.acquire();
+        mb = user->GetVideoCaptureFrame(g);
     }
 
     if(mb != nullptr)
     {
-        VideoFrame* lpVideoFrame = inst->PushVideoFrame(mb);
+        auto* frm = VideoFrameFromMsgBlock(*mb);
+        VideoFrame* lpVideoFrame = inst->PushVideoFrame(std::move(mb));
         if(lpVideoFrame != nullptr)
         {
-            auto* frm = reinterpret_cast<media::VideoFrame*>(mb->rd_ptr());
             Convert(*frm, *lpVideoFrame);
             return lpVideoFrame;
         }
@@ -1294,13 +1278,13 @@ TEAMTALKDLL_API ClientFlags TT_GetFlags(IN TTInstance* lpTTInstance)
 {    
     clientnode_t clientnode;
     GET_CLIENTNODE_RET(clientnode, lpTTInstance, ::CLIENT_CLOSED);
-    return (ClientFlags)clientnode->GetFlags();
+    return static_cast<ClientFlags>(clientnode->GetFlags());
 }
 
 TEAMTALKDLL_API TTBOOL TT_SetLicenseInformation(IN const TTCHAR szRegName[TT_STRLEN],
                                                 IN const TTCHAR szRegKey[TT_STRLEN])
 {
-    if(!szRegName || !szRegKey)
+    if((szRegName == nullptr) || (szRegKey == nullptr))
         return FALSE;
 
     if (ACE_OS::strlen(szRegName) < REG_NAME_MIN)
@@ -1352,7 +1336,7 @@ TEAMTALKDLL_API TTBOOL TT_ConnectSysID(IN TTInstance* lpTTInstance,
         return FALSE;
 
     return static_cast<TTBOOL>(clientnode->Connect(bEncrypted != 0, szHostAddress, nTcpPort, nUdpPort, 
-                                szSystemID, ACE_TEXT(""), nLocalTcpPort, 
+                                szSystemID, TTEXT(""), nLocalTcpPort, 
                                 nLocalUdpPort));
 }
 
@@ -1446,7 +1430,7 @@ TEAMTALKDLL_API INT32 TT_DoLogin(IN TTInstance* lpTTInstance,
                                  IN const TTCHAR* szPassword)
 {
     return TT_DoLoginEx(lpTTInstance, szNickname, szUsername, 
-                        szPassword, ACE_TEXT(""));
+                        szPassword, TTEXT(""));
 }
 
 TEAMTALKDLL_API INT32 TT_DoLoginEx(IN TTInstance* lpTTInstance,
@@ -1554,7 +1538,7 @@ TEAMTALKDLL_API INT32 TT_DoChannelOp(IN TTInstance* lpTTInstance,
 {
     clientnode_t clientnode;
     GET_CLIENTNODE_RET(clientnode, lpTTInstance, -1);
-    return clientnode->DoChannelOperator(nUserID, nChannelID, ACE_TString(), 
+    return clientnode->DoChannelOperator(nUserID, nChannelID, tstring(), 
                                           bMakeOperator != 0);
 }
 
@@ -1590,7 +1574,8 @@ TEAMTALKDLL_API INT32 TT_DoSendFile(IN TTInstance* lpTTInstance,
     clientnode_t clientnode;
     GET_CLIENTNODE_RET(clientnode, lpTTInstance, -1);
 
-    if((szLocalFilePath != nullptr) && ACE_OS::filesize(szLocalFilePath)>=0)
+    std::error_code ec;
+    if (szLocalFilePath != nullptr && std::filesystem::exists(szLocalFilePath, ec))
         return clientnode->DoFileSend(nChannelID, szLocalFilePath);
     return -1;
 }
@@ -1631,15 +1616,15 @@ TEAMTALKDLL_API INT32 TT_DoDeleteFile(IN TTInstance* lpTTInstance,
 }
 
 TEAMTALKDLL_API TTBOOL TT_GetServerProperties(IN TTInstance* lpTTInstance,
-                                              OUT ServerProperties* lpProperties)
+                                              OUT ServerProperties* lpServerProperties)
 {
     clientnode_t clientnode;
     GET_CLIENTNODE_RET(clientnode, lpTTInstance, FALSE);
 
     teamtalk::ServerInfo prop;
-    if(clientnode->GetServerInfo(prop) && (lpProperties != nullptr))
+    if(clientnode->GetServerInfo(prop) && (lpServerProperties != nullptr))
     {
-        Convert(prop, *lpProperties);
+        Convert(prop, *lpServerProperties);
         return TRUE;
     }
     return FALSE;
@@ -1658,7 +1643,7 @@ TEAMTALKDLL_API TTBOOL TT_GetServerUsers(IN TTInstance* lpTTInstance,
     clientnode->GetUsers(userids);
     if(lpUsers == nullptr)
     {
-        *lpnHowMany = (INT32)userids.size();
+        *lpnHowMany = static_cast<INT32>(userids.size());
         return TRUE;
     }
     auto ite = userids.begin();
@@ -1723,7 +1708,7 @@ TEAMTALKDLL_API TTBOOL TT_GetChannelPath(IN TTInstance* lpTTInstance,
         clientchannel_t const channel = clientnode->GetChannel(nChannelID);
         if(channel)
         {
-            ACE_OS::strsncpy(szChannelPath, channel->GetChannelPath().c_str(), TT_STRLEN);
+            tstrsncpy(szChannelPath, channel->GetChannelPath().c_str(), TT_STRLEN);
             return TRUE;
         }
     }
@@ -1803,13 +1788,13 @@ TEAMTALKDLL_API TTBOOL TT_SetUserMediaStorageDirEx(IN TTInstance* lpTTInstance,
     if (user)
     {
         if(szFolderPath == nullptr)
-            szFolderPath = ACE_TEXT("");
+            szFolderPath = TTEXT("");
         if(szFileNameVars == nullptr)
-            szFileNameVars = ACE_TEXT("");
+            szFileNameVars = TTEXT("");
 
         user->SetAudioFolder(szFolderPath);
         user->SetAudioFileVariables(szFileNameVars);
-        user->SetAudioFileFormat((teamtalk::AudioFileFormat)uAFF);
+        user->SetAudioFileFormat(static_cast<teamtalk::AudioFileFormat>(uAFF));
         user->SetRecordingCloseExtraDelay(nStopRecordingExtraDelayMSec);
         return TRUE;
     }
@@ -1828,7 +1813,7 @@ TEAMTALKDLL_API TTBOOL TT_SetUserAudioStreamBufferSize(IN TTInstance* lpTTInstan
     clientuser_t const user = clientnode->GetUser(nUserID);
     if(user)
     {
-        user->SetAudioStreamBufferSize((teamtalk::StreamType)uStreamType, nMSec);
+        user->SetAudioStreamBufferSize(static_cast<teamtalk::StreamType>(uStreamType), nMSec);
         return TRUE;
     }
     return FALSE;
@@ -1845,13 +1830,13 @@ TEAMTALKDLL_API AudioBlock* TT_AcquireUserAudioBlock(IN TTInstance* lpTTInstance
     if (!inst)
         return nullptr;
 
-    ACE_Message_Block* mb = clientnode->GetAudioContainer().AcquireAudioFrame(nUserID, uStreamTypes);
+    auto mb = clientnode->GetAudioContainer().AcquireAudioFrame(nUserID, uStreamTypes);
     if (mb == nullptr)
         return nullptr;
 
-    media::AudioFrame const frm(mb);
+    media::AudioFrame const frm(mb.get());
     
-    AudioBlock* lpAudioBlock = inst->PushAudioBlock(mb);
+    AudioBlock* lpAudioBlock = inst->PushAudioBlock(std::move(mb));
     lpAudioBlock->nStreamID = frm.streamid;
     lpAudioBlock->nSampleRate = frm.inputfmt.samplerate;
     lpAudioBlock->nChannels = frm.inputfmt.channels;
@@ -1893,15 +1878,15 @@ TEAMTALKDLL_API TTBOOL TT_GetUser(IN TTInstance* lpTTInstance,
 
 TEAMTALKDLL_API TTBOOL TT_GetUserStatistics(IN TTInstance* lpTTInstance,
                                             IN INT32 nUserID, 
-                                            OUT UserStatistics* lpStats)
+                                            OUT UserStatistics* lpUserStatistics)
 {
     clientnode_t clientnode;
     GET_CLIENTNODE_RET(clientnode, lpTTInstance, FALSE);
 
     clientuser_t const user = clientnode->GetUser(nUserID);
-    if((lpStats == nullptr) || !user)
+    if((lpUserStatistics == nullptr) || !user)
         return FALSE;
-    Convert(user->GetStatistics(), *lpStats);
+    Convert(user->GetStatistics(), *lpUserStatistics);
     return TRUE;
 }
 
@@ -1963,10 +1948,12 @@ TEAMTALKDLL_API TTBOOL TT_GetServerChannels(IN TTInstance* lpTTInstance,
     }
 
     if(lpChannels == nullptr)
-        *lpnHowMany = INT32(result.size());
+    {
+        *lpnHowMany = static_cast<INT32>(result.size());
+    }
     else
     {
-        int const nMin = (std::cmp_less(*lpnHowMany ,result.size()))? *lpnHowMany : INT32(result.size());
+        int const nMin = (std::cmp_less(*lpnHowMany ,result.size()))? *lpnHowMany : static_cast<INT32>(result.size());
         *lpnHowMany = nMin;
         for(int i=0;i<nMin;i++)
             Convert(result[i], lpChannels[i]);
@@ -2029,13 +2016,13 @@ TEAMTALKDLL_API TTBOOL TT_SetUserVolume(IN TTInstance* lpTTInstance,
     clientnode_t clientnode;
     GET_CLIENTNODE_RET(clientnode, lpTTInstance, FALSE);
 
-    nVolume = std::max(nVolume, (INT32)SOUND_VOLUME_MIN);
-    nVolume = std::min(nVolume, (INT32)SOUND_VOLUME_MAX);
+    nVolume = std::max(nVolume, static_cast<INT32>(SOUND_VOLUME_MIN));
+    nVolume = std::min(nVolume, static_cast<INT32>(SOUND_VOLUME_MAX));
 
     clientuser_t const user = clientnode->GetUser(nUserID);
     if (user)
     {
-        user->SetVolume((teamtalk::StreamType)nStreamType, nVolume);
+        user->SetVolume(static_cast<teamtalk::StreamType>(nStreamType), nVolume);
         return TRUE;
     }
     return FALSE;
@@ -2052,7 +2039,7 @@ TEAMTALKDLL_API TTBOOL TT_SetUserMute(IN TTInstance* lpTTInstance,
     clientuser_t const user = clientnode->GetUser(nUserID);
     if (user)
     {
-        user->SetMute((teamtalk::StreamType)nStreamType, bMute != 0);
+        user->SetMute(static_cast<teamtalk::StreamType>(nStreamType), bMute != 0);
         return TRUE;
     }
     return FALSE;
@@ -2069,7 +2056,7 @@ TEAMTALKDLL_API TTBOOL TT_SetUserStoppedPlaybackDelay(IN TTInstance* lpTTInstanc
     clientuser_t const user = clientnode->GetUser(nUserID);
     if (user)
     {
-        user->SetPlaybackStoppedDelay((teamtalk::StreamType)nStreamType, nDelayMSec);
+        user->SetPlaybackStoppedDelay(static_cast<teamtalk::StreamType>(nStreamType), nDelayMSec);
         return TRUE;
     }
     return FALSE;
@@ -2092,7 +2079,7 @@ TEAMTALKDLL_API TTBOOL TT_SetUserJitterControl(IN TTInstance* lpTTInstance,
         {
             Convert(*lpJitterConfig, config);
         }
-        user->SetJitterControl((teamtalk::StreamType)nStreamType, config);
+        user->SetJitterControl(static_cast<teamtalk::StreamType>(nStreamType), config);
         return TRUE;
     }
     return FALSE;
@@ -2114,7 +2101,7 @@ TEAMTALKDLL_API TTBOOL TT_GetUserJitterControl(IN TTInstance* lpTTInstance,
     if (user)
     {
         teamtalk::JitterControlConfig config = {};
-        if (!user->GetJitterControl((teamtalk::StreamType)nStreamType, config))
+        if (!user->GetJitterControl(static_cast<teamtalk::StreamType>(nStreamType), config))
         {
             return FALSE;
         }
@@ -2140,7 +2127,7 @@ TEAMTALKDLL_API TTBOOL TT_SetUserPosition(IN TTInstance* lpTTInstance,
     clientuser_t const user = clientnode->GetUser(nUserID);
     if (user)
     {
-        user->SetPosition((teamtalk::StreamType)nStreamType, x, y, z);
+        user->SetPosition(static_cast<teamtalk::StreamType>(nStreamType), x, y, z);
         return TRUE;
     }
     return FALSE;
@@ -2158,7 +2145,7 @@ TEAMTALKDLL_API TTBOOL TT_SetUserStereo(IN TTInstance* lpTTInstance,
     clientuser_t const user = clientnode->GetUser(nUserID);
     if (user)
     {
-        user->SetStereo((teamtalk::StreamType)nStreamType, bLeftSpeaker != 0, bRightSpeaker != 0);
+        user->SetStereo(static_cast<teamtalk::StreamType>(nStreamType), bLeftSpeaker != 0, bRightSpeaker != 0);
         return TRUE;
     }
 
@@ -2292,18 +2279,14 @@ TEAMTALKDLL_API VideoFrame* TT_AcquireUserMediaVideoFrame(IN TTInstance* lpTTIns
     if (!user)
         return nullptr;
 
-    g.release(); //don't hold lock while decoding
-    
-    ACE_Message_Block* mb = user->GetVideoFileFrame();
+    auto mb = user->GetVideoFileFrame(g);
     if(mb == nullptr)
         return nullptr;
 
-    g.acquire();
-    
-    VideoFrame* lpVideoFrame = inst->PushVideoFrame(mb);
+    auto* frm = VideoFrameFromMsgBlock(*mb);
+    VideoFrame* lpVideoFrame = inst->PushVideoFrame(std::move(mb));
     if(lpVideoFrame != nullptr)
     {
-        auto* frm = reinterpret_cast<media::VideoFrame*>(mb->rd_ptr());
         Convert(*frm, *lpVideoFrame);
         return lpVideoFrame;
     }
@@ -2355,7 +2338,7 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
             teamtalk::DesktopSession const dst_session = 
                 teamtalk::MakeDesktopSession(src_wnd.nWidth,
                                              src_wnd.nHeight, 
-                                             (teamtalk::RGBMode)outputFormat);
+                                             static_cast<teamtalk::RGBMode>(outputFormat));
             if(src_session.GetBitmapSize() != dst_session.GetBitmapSize())
             {
                 optional_out_bmp.resize(dst_session.GetBitmapSize());
@@ -2364,12 +2347,12 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
                                                            optional_out_bmp, 
                                                            dst_session);
                 TTASSERT(optional_out_bmp.size() == bmp_write);
-                bmp_size = INT32(optional_out_bmp.size());
+                bmp_size = static_cast<INT32>(optional_out_bmp.size());
             }
             else
             {
-                TTASSERT((size_t)src_session.GetBitmapSize() == in_out_bmp.size());
-                bmp_size = INT32(in_out_bmp.size());
+                TTASSERT(static_cast<size_t>(src_session.GetBitmapSize()) == in_out_bmp.size());
+                bmp_size = static_cast<INT32>(in_out_bmp.size());
             }
         }
         break;
@@ -2391,7 +2374,7 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
             teamtalk::DesktopSession const dst_session = 
                 teamtalk::MakeDesktopSession(src_wnd.nWidth,
                                              src_wnd.nHeight, 
-                                             (teamtalk::RGBMode)outputFormat);
+                                             static_cast<teamtalk::RGBMode>(outputFormat));
             if(src_session.GetBitmapSize() != dst_session.GetBitmapSize())
             {
                 optional_out_bmp.resize(dst_session.GetBitmapSize());
@@ -2400,12 +2383,12 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
                                                            optional_out_bmp, 
                                                            dst_session);
                 TTASSERT(optional_out_bmp.size() == bmp_write);
-                bmp_size = INT32(optional_out_bmp.size());
+                bmp_size = static_cast<INT32>(optional_out_bmp.size());
             }
             else
             {
-                TTASSERT((size_t)src_session.GetBitmapSize() == in_out_bmp.size());
-                bmp_size = INT32(in_out_bmp.size());
+                TTASSERT(static_cast<size_t>(src_session.GetBitmapSize()) == in_out_bmp.size());
+                bmp_size = static_cast<INT32>(in_out_bmp.size());
             }
         }
         break;
@@ -2415,14 +2398,14 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
             teamtalk::DesktopSession const dst_session = 
                 teamtalk::MakeDesktopSession(src_wnd.nWidth,
                                              src_wnd.nHeight, 
-                                             (teamtalk::RGBMode)outputFormat);
+                                             static_cast<teamtalk::RGBMode>(outputFormat));
             optional_out_bmp.resize(dst_session.GetBitmapSize());
             size_t const bmp_write = teamtalk::ConvertBitmap(in_out_bmp, 
                                                        src_session, 
                                                        optional_out_bmp, 
                                                        dst_session);
             TTASSERT(optional_out_bmp.size() == bmp_write);
-            bmp_size = INT32(optional_out_bmp.size());
+            bmp_size = static_cast<INT32>(optional_out_bmp.size());
         }
         break;
         default :
@@ -2445,16 +2428,16 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
             teamtalk::DesktopSession const dst_session = 
                 teamtalk::MakeDesktopSession(src_wnd.nWidth,
                                              src_wnd.nHeight,
-                                             (teamtalk::RGBMode)outputFormat);
+                                             static_cast<teamtalk::RGBMode>(outputFormat));
 
             size_t const bmp_write = teamtalk::ConvertBitmap(in_out_bmp,
                                                        src_session,
                                                        in_out_bmp,
                                                        dst_session);
-            TTASSERT(dst_session.GetBitmapSize() == bmp_write);
+            TTASSERT(std::cmp_equal(dst_session.GetBitmapSize(), bmp_write));
 
             in_out_bmp.resize(dst_session.GetBitmapSize());
-            bmp_size = INT32(in_out_bmp.size());
+            bmp_size = static_cast<INT32>(in_out_bmp.size());
         }
         break;
         case BMP_RGB24 : //RGB24 -> RGB24
@@ -2471,12 +2454,12 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
                                                            optional_out_bmp, 
                                                            dst_session);
                 TTASSERT(optional_out_bmp.size() == bmp_write);
-                bmp_size = INT32(optional_out_bmp.size());
+                bmp_size = static_cast<INT32>(optional_out_bmp.size());
             }
             else
             {
-                TTASSERT((size_t)src_session.GetBitmapSize() == in_out_bmp.size());
-                bmp_size = INT32(in_out_bmp.size());
+                TTASSERT(static_cast<size_t>(src_session.GetBitmapSize()) == in_out_bmp.size());
+                bmp_size = static_cast<INT32>(in_out_bmp.size());
             }
         }
         break;
@@ -2490,7 +2473,7 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
             size_t const bmp_write = teamtalk::ConvertBitmap(in_out_bmp, src_session, 
                                                        optional_out_bmp, 
                                                        dst_session);
-            TTASSERT(dst_session.GetBitmapSize() == bmp_write);
+            TTASSERT(std::cmp_equal(dst_session.GetBitmapSize(), bmp_write));
             bmp_size = optional_out_bmp.size();
         }
         break;
@@ -2514,12 +2497,12 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
             teamtalk::DesktopSession const dst_session = 
                 teamtalk::MakeDesktopSession(src_wnd.nWidth,
                                              src_wnd.nHeight, 
-                                             (teamtalk::RGBMode)outputFormat);
+                                             static_cast<teamtalk::RGBMode>(outputFormat));
             size_t const bmp_write = teamtalk::ConvertBitmap(in_out_bmp,
                                                        src_session, 
                                                        in_out_bmp,
                                                        dst_session);
-            TTASSERT(dst_session.GetBitmapSize() == bmp_write);
+            TTASSERT(std::cmp_equal(dst_session.GetBitmapSize(), bmp_write));
 
             in_out_bmp.resize(dst_session.GetBitmapSize());
             bmp_size = in_out_bmp.size();
@@ -2535,7 +2518,7 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
                                                        src_session, 
                                                        in_out_bmp,
                                                        dst_session);
-            TTASSERT(dst_session.GetBitmapSize() == bmp_write);
+            TTASSERT(std::cmp_equal(dst_session.GetBitmapSize(), bmp_write));
 
             in_out_bmp.resize(dst_session.GetBitmapSize());
             bmp_size = in_out_bmp.size();
@@ -2578,7 +2561,7 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
             }
             else
             {
-                TTASSERT((size_t)src_session.GetBitmapSize() == in_out_bmp.size());
+                TTASSERT(static_cast<size_t>(src_session.GetBitmapSize()) == in_out_bmp.size());
                 bmp_size = in_out_bmp.size();
             }
         }
@@ -2589,7 +2572,7 @@ static int ConvertBitmap(const DesktopWindow& src_wnd, BitmapFormat outputFormat
     }
     }
 
-    return int(bmp_size);
+    return static_cast<int>(bmp_size);
 }
 
 TEAMTALKDLL_API INT32 TT_SendDesktopWindow(IN TTInstance* lpTTInstance,
@@ -2605,11 +2588,11 @@ TEAMTALKDLL_API INT32 TT_SendDesktopWindow(IN TTInstance* lpTTInstance,
     teamtalk::DesktopSession const src_session = 
         teamtalk::MakeDesktopSession(lpDesktopWindow->nWidth, 
                                      lpDesktopWindow->nHeight, 
-                                     (teamtalk::RGBMode)lpDesktopWindow->bmpFormat,
+                                     static_cast<teamtalk::RGBMode>(lpDesktopWindow->bmpFormat),
                                      lpDesktopWindow->nBytesPerLine);
 
     MYTRACE_COND(src_session.GetBitmapSize() != lpDesktopWindow->nFrameBufferSize,
-                 ACE_TEXT("Rejected bitmap due to invalid size\n"));
+                 TTEXT("Rejected bitmap due to invalid size\n"));
     if(src_session.GetBitmapSize() != lpDesktopWindow->nFrameBufferSize)
         return -1;
 
@@ -2620,37 +2603,36 @@ TEAMTALKDLL_API INT32 TT_SendDesktopWindow(IN TTInstance* lpTTInstance,
     teamtalk::DesktopSession const dst_session = 
         teamtalk::MakeDesktopSession(lpDesktopWindow->nWidth, 
                                      lpDesktopWindow->nHeight, 
-                                     (teamtalk::RGBMode)destBmpFmt);
+                                     static_cast<teamtalk::RGBMode>(destBmpFmt));
 
     if(src_session.GetBitmapSize() == dst_session.GetBitmapSize())
         return clientnode->SendDesktopWindow(lpDesktopWindow->nWidth, 
                                               lpDesktopWindow->nHeight, 
-                                              (teamtalk::RGBMode)lpDesktopWindow->bmpFormat,
-                                              (teamtalk::DesktopProtocol)lpDesktopWindow->nProtocol, 
+                                              static_cast<teamtalk::RGBMode>(lpDesktopWindow->bmpFormat),
+                                              static_cast<teamtalk::DesktopProtocol>(lpDesktopWindow->nProtocol),
                                               reinterpret_cast<const char*>(lpDesktopWindow->frameBuffer),
                                               lpDesktopWindow->nFrameBufferSize);
     
-            MYTRACE(ACE_TEXT("Warning: slow conversion of bitmap\n"));
-        //FIXME: very inefficient!
-        vector<char> buf, tmp_buf;
-        const char* ptr = reinterpret_cast<const char*>(lpDesktopWindow->frameBuffer);
-        buf.assign(ptr, ptr + lpDesktopWindow->nFrameBufferSize);
-        if(ConvertBitmap(*lpDesktopWindow, destBmpFmt, buf, tmp_buf) <= 0)
-            return -1;
+    MYTRACE(TTEXT("Warning: slow conversion of bitmap\n"));
+    //FIXME: very inefficient!
+    vector<char> buf;
+    vector<char> tmp_buf;
+    const char* ptr = reinterpret_cast<const char*>(lpDesktopWindow->frameBuffer);
+    buf.assign(ptr, ptr + lpDesktopWindow->nFrameBufferSize);
+    if(ConvertBitmap(*lpDesktopWindow, destBmpFmt, buf, tmp_buf) <= 0)
+        return -1;
 
-        if(tmp_buf.size())
-            return clientnode->SendDesktopWindow(dst_session.GetWidth(), 
-                                                  dst_session.GetHeight(), 
-                                                  dst_session.GetRGBMode(),
-                                                  (teamtalk::DesktopProtocol)lpDesktopWindow->nProtocol,
-                                                  &tmp_buf[0], int(tmp_buf.size()));
-        else
-            return clientnode->SendDesktopWindow(dst_session.GetWidth(), 
-                                                  dst_session.GetHeight(), 
-                                                  dst_session.GetRGBMode(),
-                                                  (teamtalk::DesktopProtocol)lpDesktopWindow->nProtocol,
-                                                  &buf[0], int(buf.size()));
-   
+    if(!tmp_buf.empty() != 0u)
+        return clientnode->SendDesktopWindow(dst_session.GetWidth(),
+                                             dst_session.GetHeight(),
+                                             dst_session.GetRGBMode(),
+                                             static_cast<teamtalk::DesktopProtocol>(lpDesktopWindow->nProtocol),
+                                             tmp_buf.data(), static_cast<int>(tmp_buf.size()));
+    return clientnode->SendDesktopWindow(dst_session.GetWidth(),
+                                         dst_session.GetHeight(),
+                                         dst_session.GetRGBMode(),
+                                         static_cast<teamtalk::DesktopProtocol>(lpDesktopWindow->nProtocol),
+                                         &buf[0], static_cast<int>(buf.size()));
 }
 
 TEAMTALKDLL_API TTBOOL TT_CloseDesktopWindow(IN TTInstance* lpTTInstance)
@@ -2671,7 +2653,7 @@ TEAMTALKDLL_API unsigned char* TT_Palette_GetColorTable(IN BitmapFormat nBmpPale
     case BMP_RGB8_PALETTE :
         if(nIndex<0 || nIndex >= 256)
             return nullptr;
-        return BMPPalette::Instance()->m_rgb8_palette[nIndex];
+        return BMPPalette::Instance()->m_rgb8_palette[nIndex].data();
     default :
         return nullptr;
     }
@@ -2716,7 +2698,7 @@ TEAMTALKDLL_API TTBOOL TT_Windows_GetDesktopWindowHWND(IN INT32 nIndex,
     wnd.hWnd = 0;
     wnd.nIndex = nIndex;
 
-    EnumWindows( (WNDENUMPROC) CheckWindowTitle, (LPARAM) &wnd );
+    EnumWindows(reinterpret_cast<WNDENUMPROC>(CheckWindowTitle), reinterpret_cast<LPARAM>(&wnd));
     if(wnd.hWnd != 0)
     {
         if(lpHWnd)
@@ -2750,7 +2732,6 @@ TEAMTALKDLL_API INT32 TT_SendDesktopWindowFromHWND(IN TTInstance* lpTTInstance,
                                                    IN BitmapFormat nBitmapFormat,
                                                    IN DesktopProtocol nDesktopProtocol)
 {
-    ACE_UNUSED_ARG(nDesktopProtocol);
 
     clientnode_t clientnode;
     GET_CLIENTNODE_RET(clientnode, lpTTInstance, FALSE);
@@ -2768,8 +2749,8 @@ TEAMTALKDLL_API INT32 TT_SendDesktopWindowFromHWND(IN TTInstance* lpTTInstance,
     if(nWidth <= 0 || nHeight <= 0)
         return -1;
 
-    const ACE_TCHAR* szDriver = ACE_TEXT("DISPLAY");
-    const ACE_TCHAR* szDeviceName = NULL;
+    const tchar* szDriver = TTEXT("DISPLAY");
+    const tchar* szDeviceName = NULL;
 /*
     HMONITOR hMon = MonitorFromWindow(hWnd, MONITOR_DEFAULTTONEAREST);
     if(hMon)
@@ -2879,7 +2860,7 @@ TEAMTALKDLL_API TTBOOL TT_PaintDesktopWindow(IN TTInstance* lpTTInstance,
 struct MYBITMAPINFO
 {
     BITMAPINFOHEADER    bmiHeader;
-    RGBQUAD             bmiColors[256];
+    std::array<RGBQUAD, 256> bmiColors;
 };
 
 TEAMTALKDLL_API TTBOOL TT_PaintDesktopWindowEx(IN TTInstance* lpTTInstance,
@@ -2913,7 +2894,7 @@ TEAMTALKDLL_API TTBOOL TT_PaintDesktopWindowEx(IN TTInstance* lpTTInstance,
     bmh.biWidth = viewer->GetWidth();
     bmh.biHeight = viewer->GetHeight()*-1; //flip image
     bmh.biPlanes = 1;
-    bmh.biBitCount = (int)viewer->GetRGBMode() * 8;
+    bmh.biBitCount = static_cast<int>(viewer->GetRGBMode()) * 8;
     bmh.biCompression = BI_RGB;
     bmh.biSizeImage = viewer->GetBitmapSize();
     bmh.biXPelsPerMeter = 0;
@@ -2927,7 +2908,7 @@ TEAMTALKDLL_API TTBOOL TT_PaintDesktopWindowEx(IN TTInstance* lpTTInstance,
     BOOL b;
     if(viewer->GetRGBMode() == BMP_RGB8_PALETTE)
     {
-        RGBQUAD* rgb = reinterpret_cast<RGBQUAD*>(&BMPPalette::Instance()->m_rgb8_palette[0]);
+        RGBQUAD* rgb = reinterpret_cast<RGBQUAD*>(BMPPalette::Instance()->m_rgb8_palette[0].data());
         memcpy(pBMI->bmiColors, rgb, sizeof(BMPPalette::Instance()->m_rgb8_palette));
     }
     b = StretchDIBits(hDC, XDest, YDest, nDestWidth, nDestHeight, XSrc, YSrc, 
@@ -2949,7 +2930,7 @@ static void EnumerateWindowList(const void *inputDictionary, void *context)
     shared_windows_t& windows = *reinterpret_cast<shared_windows_t*>(context);
     ShareWindow wnd = {};
 
-    CFDictionaryRef entry = (CFDictionaryRef)inputDictionary;
+    CFDictionaryRef entry = static_cast<CFDictionaryRef>(inputDictionary);
     CFNumberRef sharingState; /* SInt32 */
     CFNumberRef windowNumber; /* SInt64 */
     CFNumberRef ownerPID;     /* SInt64 */
@@ -2961,21 +2942,21 @@ static void EnumerateWindowList(const void *inputDictionary, void *context)
     SInt64 sint64;
 
     status = CFDictionaryGetValueIfPresent(entry, kCGWindowSharingState,
-                                           (const void **)&sharingState);
+                                           reinterpret_cast<const void**>(&sharingState));
     if (status)
     {
         status = CFNumberGetValue(sharingState, kCFNumberSInt32Type,
-                                  (void *)&sint32);
+                                  &sint32);
         if (status && (sint32 == 0))
             return;
     }
     
     status = CFDictionaryGetValueIfPresent(entry, kCGWindowOwnerPID,
-                                           (const void **)&ownerPID);
+                                           reinterpret_cast<const void**>(&ownerPID));
     if (status)
     {
         status = CFNumberGetValue(ownerPID, kCFNumberSInt64Type,
-                                  (void *)&sint64); 
+                                  &sint64); 
         if (status)
             wnd.nPID = sint64;
         else
@@ -2985,17 +2966,17 @@ static void EnumerateWindowList(const void *inputDictionary, void *context)
         return;
 
     status = CFDictionaryGetValueIfPresent(entry, kCGWindowNumber,
-                                           (const void **)&windowNumber);
+                                           reinterpret_cast<const void**>(&windowNumber));
     if (status)
     {
         status = CFNumberGetValue(windowNumber, kCFNumberSInt64Type,
-                                  (void *)&sint64); 
+                                  &sint64); 
         if (status)
             wnd.nWindowID = sint64;
     }
 
     status = CFDictionaryGetValueIfPresent(entry, kCGWindowOwnerName,
-                                           (const void **)&windowTitle);
+                                           reinterpret_cast<const void**>(&windowTitle));
     if (status)
     {
         CFIndex length = CFStringGetLength(windowTitle);
@@ -3005,7 +2986,7 @@ static void EnumerateWindowList(const void *inputDictionary, void *context)
 
     CFDictionaryRef rectDictionary;
     status = CFDictionaryGetValueIfPresent(entry, kCGWindowBounds,
-                                           (const void **)&rectDictionary);
+                                           reinterpret_cast<const void**>(&rectDictionary));
     if (status)
     {
         status = CGRectMakeWithDictionaryRepresentation(rectDictionary, &rect);
@@ -3053,7 +3034,7 @@ TEAMTALKDLL_API TTBOOL TT_MacOS_GetWindow(IN INT32 nIndex,
         return FALSE;
     if(!PopulateWindowTitles(windows))
         return FALSE;
-    if(nIndex >= (INT32)windows.size())
+    if(nIndex >= static_cast<INT32>(windows.size()))
         return FALSE;
 
     *lpShareWindow = windows[nIndex];
@@ -3061,7 +3042,7 @@ TEAMTALKDLL_API TTBOOL TT_MacOS_GetWindow(IN INT32 nIndex,
 //     lpShareWindow->nWindowID = windowIDs[nIndex];
 //     lpShareWindow->nWidth = (INT32)rect.size.width;
 //     lpShareWindow->nHeight = (INT32)rect.size.height;
-//     ACE_OS::strsncpy(lpShareWindow->szWindowTitle, 
+//     tstrsncpy(lpShareWindow->szWindowTitle, 
 //                      data.windowTitles[nIndex].c_str(), TT_STRLEN);
 
     return TRUE;
@@ -3241,14 +3222,14 @@ TEAMTALKDLL_API DesktopWindow* TT_AcquireUserDesktopWindow(IN TTInstance* lpTTIn
     DesktopWindow* lpDesktopWindow = inst->PushDesktopWindow(viewer->GetBitmapSize());
     lpDesktopWindow->nWidth = viewer->GetWidth();
     lpDesktopWindow->nHeight = viewer->GetHeight();
-    lpDesktopWindow->bmpFormat = (BitmapFormat)viewer->GetRGBMode();
+    lpDesktopWindow->bmpFormat = static_cast<BitmapFormat>(viewer->GetRGBMode());
     lpDesktopWindow->nSessionID = viewer->GetSessionID();
     lpDesktopWindow->nBytesPerLine = viewer->GetBytesPerLine();
     lpDesktopWindow->nProtocol = DESKTOPPROTOCOL_ZLIB_1;
 
 // static int x = 0;
-// ACE_TCHAR buf[400];
-// ACE_OS::sprintf(buf, ACE_TEXT("%d %dx%d.bmp"), x++, lpDesktopWindow->nWidth, lpDesktopWindow->nHeight);
+// tchar buf[400];
+// ACE_OS::sprintf(buf, TTEXT("%d %dx%d.bmp"), x++, lpDesktopWindow->nWidth, lpDesktopWindow->nHeight);
 // user->GetDesktopSession()->WriteBitmapToFile(buf);
     bool const b = user->GetDesktopWindow(reinterpret_cast<char*>(lpDesktopWindow->frameBuffer),
                                     lpDesktopWindow->nFrameBufferSize);
@@ -3287,14 +3268,14 @@ TEAMTALKDLL_API DesktopWindow* TT_AcquireUserDesktopWindowEx(IN TTInstance* lpTT
         lpNewWindow->nBytesPerLine = deskwnd.nBytesPerLine;
         lpNewWindow->nProtocol = deskwnd.nProtocol;
         if(!out_bmp.empty())
-            ACE_OS::memcpy(lpNewWindow->frameBuffer, out_bmp.data(), size);
+            std::memcpy(lpNewWindow->frameBuffer, out_bmp.data(), size);
         else
-            ACE_OS::memcpy(lpNewWindow->frameBuffer, in_bmp.data(), size);
+            std::memcpy(lpNewWindow->frameBuffer, in_bmp.data(), size);
             
         return lpNewWindow;
     }
     
-            return NULL;
+    return nullptr;
    
 }
 
@@ -3305,7 +3286,7 @@ TEAMTALKDLL_API TTBOOL TT_ReleaseUserDesktopWindow(IN TTInstance* lpTTInstance,
     if (!inst)
         return FALSE;
 
-    return (TTBOOL)inst->RemoveDesktopWindow(lpDesktopWindow);
+    return static_cast<TTBOOL>(inst->RemoveDesktopWindow(lpDesktopWindow));
 }
 
 
@@ -3554,7 +3535,7 @@ TEAMTALKDLL_API TTBOOL TT_DBG_WriteAudioFileTone(IN const MediaFileInfo* lpMedia
     int sampleindex = 0;
     while(samples > 0)
     {
-        int const remain = (samples >= lpMediaFileInfo->audioFmt.nSampleRate)? lpMediaFileInfo->audioFmt.nSampleRate : int(samples);
+        int const remain = (samples >= lpMediaFileInfo->audioFmt.nSampleRate)? lpMediaFileInfo->audioFmt.nSampleRate : static_cast<int>(samples);
         media::AudioFrame frm(fmt, buffer.data(), remain);
         sampleindex = GenerateTone(frm, sampleindex, nFrequency);
         samples -= remain;
@@ -3581,16 +3562,16 @@ TEAMTALKDLL_API TTBOOL TT_GetChannelFiles(IN TTInstance* lpTTInstance,
 
         if(lpRemoteFiles == nullptr)
         {
-            *lpnHowMany = (INT32)chan.files.size();
+            *lpnHowMany = static_cast<INT32>(chan.files.size());
             return TRUE;
         }
         
-        size_t const less = (size_t)*lpnHowMany < chan.files.size()? *lpnHowMany : chan.files.size();
+        size_t const less = static_cast<size_t>(*lpnHowMany) < chan.files.size()? *lpnHowMany : chan.files.size();
         for(size_t i=0;i<less;i++)
         {
             TT_GetChannelFile(lpTTInstance, nChannelID, chan.files[i].fileid, &lpRemoteFiles[i]);
         }
-        *lpnHowMany = (INT32)less;
+        *lpnHowMany = static_cast<INT32>(less);
         return TRUE;
     }
     return FALSE;
@@ -3619,18 +3600,18 @@ TEAMTALKDLL_API TTBOOL TT_GetChannelFile(IN TTInstance* lpTTInstance,
 
 TEAMTALKDLL_API TTBOOL TT_GetFileTransferInfo(IN TTInstance* lpTTInstance,
                                               IN INT32 nTransferID, 
-                                              OUT FileTransfer* lpTransfer)
+                                              OUT FileTransfer* lpFileTransfer)
 {
     clientnode_t clientnode;
     GET_CLIENTNODE_RET(clientnode, lpTTInstance, FALSE);
 
-    if(lpTransfer != nullptr)
+    if(lpFileTransfer != nullptr)
     {
         teamtalk::FileTransfer transfer;
-        ACE_INT64 const transferred = 0;
+        int64_t const transferred = 0;
         if(clientnode->GetTransferInfo(nTransferID, transfer))
         {
-            Convert(transfer, *lpTransfer);
+            Convert(transfer, *lpFileTransfer);
             return TRUE;
         }
     }
@@ -3666,8 +3647,8 @@ TEAMTALKDLL_API INT32 TT_DoUnsubscribe(IN TTInstance* lpTTInstance,
 
 TEAMTALKDLL_API void TT_GetErrorMessage(IN INT32 nError, OUT TTCHAR szErrorMsg[TT_STRLEN])
 {
-    ACE_TString const err = teamtalk::GetErrorDescription(nError);
-    ACE_OS::strsncpy(szErrorMsg, err.c_str(), TT_STRLEN);
+    tstring const err = teamtalk::GetErrorDescription(nError);
+    tstrsncpy(szErrorMsg, err.c_str(), TT_STRLEN);
 }
 
 TEAMTALKDLL_API TTBOOL TT_GetMessage(IN TTInstance* lpTTInstance, 
@@ -3679,8 +3660,8 @@ TEAMTALKDLL_API TTBOOL TT_GetMessage(IN TTInstance* lpTTInstance,
         pMsg->nClientEvent = CLIENTEVENT_INTERNAL_ERROR;
         pMsg->nSource = 0;
         pMsg->ttType = __CLIENTERRORMSG;
-        ACE_OS::strsncpy(pMsg->clienterrormsg.szErrorMsg,
-                         ACE_TEXT("TeamTalk SDK license has expired"),
+        tstrsncpy(pMsg->clienterrormsg.szErrorMsg,
+                         TTEXT("TeamTalk SDK license has expired"),
                          TT_STRLEN);
         return TRUE;
     }
@@ -3690,12 +3671,10 @@ TEAMTALKDLL_API TTBOOL TT_GetMessage(IN TTInstance* lpTTInstance,
     {
         if((pnWaitMs != nullptr) && *pnWaitMs != -1)
         {
-            ACE_Time_Value tv(*pnWaitMs/1000, (*pnWaitMs % 1000) * 1000);
-            tv += ACE_OS::gettimeofday();
-            return inst->eventhandler->GetMessage(*pMsg, &tv);
+            return inst->eventhandler->GetMessage(*pMsg, std::chrono::milliseconds(*pnWaitMs));
         }
 
-        return inst->eventhandler->GetMessage(*pMsg, nullptr);
+        return inst->eventhandler->GetMessage(*pMsg, std::chrono::milliseconds::max());
     }
     return FALSE;
 }
@@ -3849,7 +3828,7 @@ TEAMTALKDLL_API INT32 TT_DoBanUserEx(IN TTInstance* lpTTInstance,
     clientnode_t clientnode;
     GET_CLIENTNODE_RET(clientnode, lpTTInstance, -1);
     teamtalk::BannedUser ban;
-    ban.bantype = teamtalk::BanTypes(uBanTypes);
+    ban.bantype = static_cast<teamtalk::BanTypes>(uBanTypes);
 
     return clientnode->DoBanUser(nUserID, ban);
 }
@@ -3953,10 +3932,10 @@ TEAMTALKDLL_API INT32 TT_DesktopInput_KeyTranslate(TTKeyTranslate nTranslate,
     return count;
 }
 
-TEAMTALKDLL_API INT32 TT_DesktopInput_Execute(IN const DesktopInput*  lpDesktopInputs,
+TEAMTALKDLL_API INT32 TT_DesktopInput_Execute(IN const DesktopInput* lpDesktopInputs,
                                               IN INT32 nDesktopInputCount)
 {
-#if defined(ACE_WIN32)
+#if defined(WIN32)
     std::vector<INPUT> inputs;
 
     for(int i=0;i<nDesktopInputCount;i++)
@@ -4078,6 +4057,8 @@ TEAMTALKDLL_API INT32 TT_DesktopInput_Execute(IN const DesktopInput*  lpDesktopI
     }
 #else
     //TODO: Linux, key translate
+    (void)lpDesktopInputs;
+    (void)nDesktopInputCount;
 #endif
     return 0;
 }
@@ -4330,7 +4311,7 @@ TEAMTALKDLL_API TTBOOL TT_Mixer_GetWaveInControlName(IN INT32 nWaveDeviceID, IN 
     InOutValue val = {};
     val.value = nControlIndex;
     result = MixerWaveIn(nWaveDeviceID, MIXER_WAVEIN_BYINDEX | MIXER_WAVEIN_GET | MIXER_WAVEIN_NAME, val);
-    ACE_OS::strsncpy(szDeviceName, val.name, TT_STRLEN);
+    tstrsncpy(szDeviceName, val.name.data(), TT_STRLEN);
     return result;
 }
 
@@ -4386,4 +4367,3 @@ TEAMTALKDLL_API TTBOOL TT_Firewall_RemoveAppException(IN const TTCHAR* szExecuta
 }
 
 #endif /* WIN32 */
-

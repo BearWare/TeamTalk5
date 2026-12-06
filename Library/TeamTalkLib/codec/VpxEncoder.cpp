@@ -28,7 +28,6 @@
 #include <vpx/vp8cx.h>
 
 #include <cassert>
-#include <cstddef>
 #include <cstring>
 
 #define enc_interface vpx_codec_vp8_cx()
@@ -155,7 +154,7 @@ const char* VpxEncoder::GetEncodedData(int& len)
         switch(pkt->kind)
         {
         case VPX_CODEC_CX_FRAME_PKT :
-            len = int(pkt->data.frame.sz);
+            len = static_cast<int>(pkt->data.frame.sz);
             return reinterpret_cast<const char*>(pkt->data.frame.buf);
         break;
         case VPX_CODEC_STATS_PKT :
@@ -176,12 +175,12 @@ const char* VpxEncoder::GetEncodedData(int& len)
 
 
 #define rgbtoy(b, g, r, y) \
-y=(unsigned char)(((int)(30*(r)) + (int)(59*(g)) + (int)(11*(b)))/100)
+y=static_cast<unsigned char>((30*(r) + 59*(g) + 11*(b))/100)
 
 #define rgbtoyuv(b, g, r, y, u, v) \
 rgbtoy(b, g, r, y); \
-u=(unsigned char)(((int)(-17*(r)) - (int)(33*(g)) + (int)(50*(b))+12800)/100); \
-v=(unsigned char)(((int)(50*(r)) - (int)(42*(g)) - (int)(8*(b))+12800)/100)
+u=static_cast<unsigned char>((-17*(r) - 33*(g) + 50*(b)+12800)/100); \
+v=static_cast<unsigned char>((50*(r) - 42*(g) - 8*(b)+12800)/100)
 
 
 void RGB32toYUV420P(const unsigned char * rgb,
@@ -198,8 +197,8 @@ void RGB32toYUV420P(const unsigned char * rgb,
     unsigned char * vplane = nullptr;
     const unsigned char * rgbIndex = nullptr;
 
-    int x;
-    int y;
+    int x = 0;
+    int y = 0;
     unsigned char * yline = nullptr;
     unsigned char * uline = nullptr;
     unsigned char * vline = nullptr;

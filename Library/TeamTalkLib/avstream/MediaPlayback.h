@@ -24,20 +24,19 @@
 #ifndef MEDIAPLAYBACK_H
 #define MEDIAPLAYBACK_H
 
-#include "MediaStreamer.h"
 #include "AudioResampler.h"
+#include "MediaStreamer.h"
 #include "SoundSystem.h"
 #include "codec/MediaUtil.h"
+#include "mystd/MyQueue.h"
 
 #if defined(ENABLE_SPEEXDSP)
 #include "SpeexPreprocess.h"
 #endif
 #if defined(ENABLE_WEBRTC)
-#include "avstream/WebRTCPreprocess.h"
+#include "avstream/WebRTCPreprocess.h" // NOLINT(misc-include-cleaner)
 #endif
 
-#include <ace/SString.h>
-#include <ace/Message_Block.h>
 #include <ace/Future.h>
 
 #include <cstdint>
@@ -61,7 +60,7 @@ public:
                   mediaplayback_audio_t audiofunc);
     ~MediaPlayback() override;
     
-    bool OpenFile(const ACE_TString& filename);
+    bool OpenFile(const tstring& filename);
 
     bool OpenSoundSystem(int sndgrpid, int outputdeviceid, bool speexdsp = false);
 
@@ -69,7 +68,7 @@ public:
 
     bool Pause();
 
-    bool Seek(ACE_UINT32 offset);
+    bool Seek(uint32_t offset);
 
     // required by TeamTalkAudioPreprocessor
     void MuteSound(bool left, bool right);
@@ -83,11 +82,11 @@ public:
     bool SetupWebRTCPreprocess(const webrtc::AudioProcessing::Config& webrtc);
 #endif
     // MediaStreamListener
-    static bool MediaStreamVideoCallback(media::VideoFrame& video_frame,
-                                  ACE_Message_Block* mb_video);
+    static void MediaStreamVideoCallback(media::VideoFrame& video_frame,
+                                  msgblock_t mb_video);
 
-    bool MediaStreamAudioCallback(media::AudioFrame& audio_frame,
-                                  ACE_Message_Block* mb_audio);
+    void MediaStreamAudioCallback(media::AudioFrame& audio_frame,
+                                  msgblock_t mb_audio);
     
     void MediaStreamStatusCallback(const MediaFileProp& mfp,
                                    MediaStreamStatus status);
@@ -131,7 +130,7 @@ private:
     void SubmitPostProgress();
 
     std::queue<MediaFileProgress> m_progress;
-    std::queue<ACE_Message_Block*> m_audio_buffer;
+    std::queue<std::unique_ptr<MsgBlock>> m_audio_buffer;
     uint32_t m_sampleindex = 0;
 
     int m_gainlevel = GAIN_NORMAL;

@@ -22,8 +22,7 @@
  */
 
 #include "AudioResampler.h"
-
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 
 #if defined(ENABLE_SPEEXDSP)
 #include "avstream/SpeexResampler.h"
@@ -42,9 +41,9 @@
 
 uint32_t CalcSamples(int src_samplerate, uint32_t src_samples, int dest_samplerate)
 {
-    double samples = ((double)dest_samplerate / (double)src_samplerate) * (double)src_samples;
+    double samples = (static_cast<double>(dest_samplerate) / static_cast<double>(src_samplerate)) * static_cast<double>(src_samples);
     samples += .5;
-    return uint32_t(samples);
+    return static_cast<uint32_t>(samples);
 }
 
 AudioResampler::AudioResampler(const media::AudioFormat& informat, const media::AudioFormat& outformat,
@@ -55,7 +54,7 @@ AudioResampler::AudioResampler(const media::AudioFormat& informat, const media::
     if (fixed_input_samples > 0)
         SetupFixedFrameSize(informat, outformat, fixed_input_samples);
 
-    MYTRACE(ACE_TEXT("Created resampler %d Hz, channels %d -> %d Hz, channels %d. Frame size: %d -> %d\n"),
+    MYTRACE(TTEXT("Created resampler %d Hz, channels %d -> %d Hz, channels %d. Frame size: %d -> %d\n"),
             informat.samplerate, informat.channels, outformat.samplerate, outformat.channels,
             fixed_input_samples,
             ((fixed_input_samples != 0) ? CalcSamples(informat.samplerate, fixed_input_samples, outformat.samplerate) : 0));
@@ -96,7 +95,7 @@ void AudioResampler::SetupFixedFrameSize(const media::AudioFormat& informat,
     assert(informat.IsValid());
     assert(outformat.IsValid());
     int const output_samples_size = CalcSamples(informat.samplerate, input_samples_size, outformat.samplerate);
-    m_resampleoutput.resize(size_t(output_samples_size) * outformat.channels);
+    m_resampleoutput.resize(static_cast<size_t>(output_samples_size) * outformat.channels);
 
     m_input_samples_size = input_samples_size;
     m_output_samples_size = output_samples_size;
@@ -104,7 +103,7 @@ void AudioResampler::SetupFixedFrameSize(const media::AudioFormat& informat,
 
 short* AudioResampler::Resample(const short* input_samples, int* output_samples_size /*= nullptr*/)
 {
-    assert(m_resampleoutput.size());
+    assert(!m_resampleoutput.empty());
 
     int const outsamples = Resample(input_samples, m_input_samples_size, m_resampleoutput.data(), m_output_samples_size);
     if (output_samples_size != nullptr)
@@ -140,17 +139,17 @@ audio_resampler_t MakeAudioResampler(const media::AudioFormat& informat,
     auto dmo = new DMOResampler(informat, outformat, input_samples_size);
     resampler.reset(dmo);
     ret = dmo->Init(SAMPLEFORMAT_INT16, SAMPLEFORMAT_INT16);
-    MYTRACE(ACE_TEXT("Launched DMOResampler\n"));
+    MYTRACE(TTEXT("Launched DMOResampler\n"));
 #elif defined(ENABLE_FFMPEG)
     auto *ffmpeg = new FFMPEGResampler(informat, outformat, input_samples_size);
     resampler.reset(ffmpeg);
     ret = ffmpeg->Init();
-    MYTRACE(ACE_TEXT("Launched FFMPEGResampler\n"));
+    MYTRACE(TTEXT("Launched FFMPEGResampler\n"));
 #elif defined(ENABLE_SPEEXDSP)
     auto spx = new SpeexResampler(informat, outformat, input_samples_size);
     resampler.reset(spx);
     ret = spx->Init(5);
-    MYTRACE(ACE_TEXT("Launched SpeexResampler\n"));
+    MYTRACE(TTEXT("Launched SpeexResampler\n"));
 #else
 #pragma message("No resampler available")
 #endif

@@ -23,17 +23,18 @@
 
 #include "AudioMuxer.h"
 
-#include "myace/MyACE.h"
 #include "mystd/MyStd.h"
 #include "teamtalk/CodecCommon.h"
 #include "teamtalk/TTAssert.h"
+#include "myace/MyACE.h"
 
 #include <algorithm>
 #include <cstring>
+#include <memory>
 #include <set>
 #include <utility>
 
-constexpr auto DEBUG_AUDIOMUXER = 0;
+constexpr auto DEBUG_AUDIOMUXER = false;
 
 using namespace teamtalk;
 
@@ -54,15 +55,16 @@ static teamtalk::StreamType GetStreamType(uint32_t key)
     return teamtalk::StreamType(key & 0xffff);
 }
 
-AudioMuxer::AudioMuxer(teamtalk::StreamTypes sts)
+AudioMuxer::AudioMuxer(teamtalk::StreamTypes sts, bool apply_gain /*= true*/)
     : m_streamtypes(sts)
+    , m_apply_gain(apply_gain)
 {
 }
 
 AudioMuxer::~AudioMuxer()
 {
     StopThread();
-    MYTRACE(ACE_TEXT("~AudioMuxer()\n"));
+    MYTRACE(TTEXT("~AudioMuxer()\n"));
 }
 
 bool AudioMuxer::Init(const media::AudioInputFormat& fmt)
@@ -85,7 +87,7 @@ bool AudioMuxer::StartThread(const media::AudioInputFormat& fmt)
     if (!fmt.IsValid())
         return false;
 
-    m_muxed_buffer.assign(fmt.GetTotalSamples(), short(0));
+    m_muxed_buffer.assign(fmt.GetTotalSamples(), static_cast<short>(0));
 
     m_inputformat = fmt;
 
@@ -94,7 +96,7 @@ bool AudioMuxer::StartThread(const media::AudioInputFormat& fmt)
     m_sample_no = 0;
     m_last_flush_time = GETTIMESTAMP();
 
-    MYTRACE(ACE_TEXT("Starting AudioMuxer with sample rate %d, channels %d and callback %d\n"),
+    MYTRACE(TTEXT("Starting AudioMuxer with sample rate %d, channels %d and callback %d\n"),
             fmt.fmt.samplerate, fmt.fmt.channels, fmt.samples);
 
     m_thread = std::make_shared<std::thread>(&AudioMuxer::Run, this);
@@ -121,7 +123,7 @@ void AudioMuxer::StopThread()
     m_preprocess_queue.Reset();
     while (!m_preprocess_block.empty())
     {
-        m_preprocess_block.begin()->second->release();
+        m_preprocess_block.begin()->second = nullptr;
         m_preprocess_block.erase(m_preprocess_block.begin());
     }
 }
@@ -178,7 +180,7 @@ bool AudioMuxer::FileActive()
 }
 
 bool AudioMuxer::SaveFile(const teamtalk::AudioCodec& codec,
-                          const ACE_TString& filename,
+                          const tstring& filename,
                           teamtalk::AudioFileFormat aff)
 {
     if (FileActive() || !Init(GetAudioCodecAudioInputFormat(codec)))
@@ -230,7 +232,7 @@ bool AudioMuxer::SaveFile(const teamtalk::AudioCodec& codec,
             success = m_speexfile->Open(filename,
                                         GetSpeexBandMode(codec),
                                         DEFAULT_SPEEX_COMPLEXITY,
-                                        (float)GetSpeexQuality(codec),
+                                        static_cast<float>(GetSpeexQuality(codec)),
                                         bitrate, maxbitrate, dtx);
             if (!success)
                 m_speexfile.reset();
@@ -322,7 +324,7 @@ bool AudioMuxer::QueueUserAudio(int userid, teamtalk::StreamType st,
     
     if (!m_preprocess_queue.Exists(userid, st))
     {
-        MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Adding audio source #%d, streamtype: 0x%x\n"),
+        MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Adding audio source #%d, streamtype: 0x%x\n"),
             GetUserID(key), GetStreamType(key));
         m_preprocess_queue.AddAudioSource(userid, st, m_inputformat.fmt);
 
@@ -331,11 +333,14 @@ bool AudioMuxer::QueueUserAudio(int userid, teamtalk::StreamType st,
         GetMuxQueue(key);
     }
 
-    MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Queueing #%d streamtype: 0x%x sample index %u\n"),
+    MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Queueing #%d streamtype: 0x%x sample index %u\n"),
                  GetUserID(key), GetStreamType(key), frm.sample_no);
-    if (!m_preprocess_queue.AddAudio(userid, st, frm))
+    media::AudioFrame raw_frm = frm;
+    if (!m_apply_gain)
+        raw_frm.gain = {1, 1};
+    if (!m_preprocess_queue.AddAudio(userid, st, raw_frm))
     {
-        MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("AudioMuxer failed to queue resample audio from #%d streamtype 0x%x. Resetting.\n"),
+        MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("AudioMuxer failed to queue resample audio from #%d streamtype 0x%x. Resetting.\n"),
             userid, st);
         m_preprocess_queue.RemoveAudioSource(userid, st);
 
@@ -363,14 +368,13 @@ AudioMuxer::message_queue_t AudioMuxer::GetMuxQueue(int key)
         // Therefore the transmit-interval must never exceed 1 second.
         int MUXBUFFER_MAX = media::AudioInputFormat(m_inputformat.fmt,
                                                     m_inputformat.fmt.samplerate).GetBytes();
-        int const n_frames = (m_mux_interval.msec() / msec) + 1;
+        int const n_frames = (int(m_mux_interval.count()) / msec) + 1;
         MUXBUFFER_MAX += sizeof(media::AudioFrame) * n_frames;
 
-        m_usermux_queue[key] = std::make_shared<ACE_Message_Queue<ACE_MT_SYNCH>>();
+        m_usermux_queue[key] = std::make_shared<MsgQueue>();
         auto q = m_usermux_queue[key];
 
-        q->high_water_mark(MUXBUFFER_MAX);
-        q->low_water_mark(MUXBUFFER_MAX);
+        q->SetCapacity(MUXBUFFER_MAX);
     }
 
     return m_usermux_queue[key];
@@ -380,29 +384,25 @@ int AudioMuxer::SubmitMuxAudioFrame(int key, const media::AudioFrame& frm)
 {
     assert((m_inputformat.fmt == frm.inputfmt && m_inputformat.samples == frm.input_samples) || frm.input_samples == 0);
 
-    // MYTRACE(ACE_TEXT("Add audio from #%d to audiomuxer %p. Offset %u. Samples %d\n"),
+    // MYTRACE(TTEXT("Add audio from #%d to audiomuxer %p. Offset %u. Samples %d\n"),
     //         userid, this, sample_no, n_samples);
 
     message_queue_t const q = GetMuxQueue(key);
 
-    MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Buffer size for user #%d, streamtype 0x%x, %d/%d bytes\n"),
-                 GetUserID(key), GetStreamType(key), int(q->message_length()), int(q->high_water_mark()));
+    MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Buffer size for user #%d, streamtype 0x%x, %d/%d bytes\n"),
+                 GetUserID(key), GetStreamType(key), int(q->LengthQueued()), int(q->GetCapacity()));
 
-    ACE_Message_Block* mb = AudioFrameToMsgBlock(frm);
-
-    ACE_Time_Value tm;
-    if (q->enqueue(mb, &tm) < 0)
+    if (!q->Put(AudioFrameToMsgBlock(frm)))
     {
-        MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Buffer full for user #%d streamtype 0x%x, sampleindex %u, is last: %s. Dropping queue containing %d msec, %u/%u bytes\n"),
-                GetUserID(key), GetStreamType(key), frm.sample_no, (frm.input_samples == 0 ? ACE_TEXT("true"):ACE_TEXT("false")),
-                q->message_count() * m_inputformat.GetDurationMSec(), unsigned(q->message_bytes()), unsigned(q->high_water_mark()));
-        q->flush();
-        TTASSERT(q->message_count() == 0);
+        MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Buffer full for user #%d streamtype 0x%x, sampleindex %u, is last: %s. Dropping queue containing %d msec, %u/%u bytes\n"),
+                GetUserID(key), GetStreamType(key), frm.sample_no, (frm.input_samples == 0 ? TTEXT("true"):TTEXT("false")),
+                q->Size() * m_inputformat.GetDurationMSec(), unsigned(q->LengthQueued()), unsigned(q->GetCapacity()));
+        //flush queue
+        q->Flush();
+        TTASSERT(q->Size() == 0);
         //insert after flush, so it will appear as a new stream
-        tm = ACE_Time_Value::zero;
-        if (q->enqueue(mb, &tm) < 0)
+        if (!q->Put(AudioFrameToMsgBlock(frm)))
         {
-            mb->release();
             m_usermux_queue.erase(key);
         }
         //clear sample no tracker
@@ -410,10 +410,10 @@ int AudioMuxer::SubmitMuxAudioFrame(int key, const media::AudioFrame& frm)
     }
     else
     {
-        MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Submitted #%d streamtype: 0x%x from sample index %u, samples %d\n"),
+        MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Submitted #%d streamtype: 0x%x from sample index %u, samples %d\n"),
                      GetUserID(key), GetStreamType(key), frm.sample_no, frm.input_samples);
     }
-    return int(q->message_count());
+    return static_cast<int>(q->Size());
 }
 
 void AudioMuxer::SubmitPreprocessQueue()
@@ -431,29 +431,28 @@ void AudioMuxer::SubmitPreprocessQueue()
 
         // extract all AudioFrames from user w. StreamType starting with
         // the one in 'm_userresample_block'
-        std::vector<ACE_Message_Block*> mbs;
+        std::vector<std::unique_ptr<MsgBlock>> mbs;
         if (m_preprocess_block.contains(key))
         {
-            MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Resuming #%d streamtype: 0x%x from sample index %u\n"),
-                         userid, st, media::AudioFrame(m_preprocess_block[key]).sample_no);
-            mbs.push_back(m_preprocess_block[key]);
+            MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Resuming #%d streamtype: 0x%x from sample index %u\n"),
+                         userid, st, media::AudioFrame(m_preprocess_block[key].get()).sample_no);
+            mbs.push_back(std::move(m_preprocess_block[key]));
         }
         m_preprocess_block.erase(key);
 
-        ACE_Message_Block* mb = nullptr;
+        std::unique_ptr<MsgBlock> mb;
         while ((mb = m_preprocess_queue.AcquireAudioFrame(userid, st)) != nullptr)
         {
-            mbs.push_back(mb);
-            MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Dequeued #%d streamtype: 0x%x sample index %u\n"),
-                GetUserID(key), GetStreamType(key), media::AudioFrame(mb).sample_no);
+            MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Dequeued #%d streamtype: 0x%x sample index %u\n"),
+                GetUserID(key), GetStreamType(key), media::AudioFrame(mb.get()).sample_no);
+            mbs.push_back(std::move(mb));
         }
 
         // Submit as many "mux-ready" frames as possible
         while ((mb = BuildMuxAudioFrame(mbs)) != nullptr)
         {
-            MBGuard const g(mb);
-            media::AudioFrame const frm(mb);
-            MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Submitting #%d streamtype: 0x%x from sample index %u\n"),
+            media::AudioFrame const frm(mb.get());
+            MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Submitting #%d streamtype: 0x%x from sample index %u\n"),
                          userid, st, frm.sample_no);
             SubmitMuxAudioFrame(key, frm);
         }
@@ -461,34 +460,31 @@ void AudioMuxer::SubmitPreprocessQueue()
         // If any AudioBlocks remain then store one AudioFrame in 'm_userresample_block'
         if (mbs.size() == 1)
         {
-            m_preprocess_block[key] = mbs[0];
+            m_preprocess_block[key] = std::move(mbs[0]);
             mbs.clear();
-            MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Store #%d streamtype: 0x%x from sample index %u\n"),
-                         userid, st, media::AudioFrame(m_preprocess_block[key]).sample_no);
+            MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Store #%d streamtype: 0x%x from sample index %u\n"),
+                         userid, st, media::AudioFrame(m_preprocess_block[key].get()).sample_no);
         }
         else if (mbs.size() > 1)
         {
-            mb = AudioFramesMerge(mbs);
-            for (auto *m : mbs)
-                m->release();
+            m_preprocess_block[key] = AudioFramesMerge(mbs);
             mbs.clear();
-            m_preprocess_block[key] = mb;
-            MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Store jumbo #%d streamtype: 0x%x from sample index %u\n"),
-                         userid, st, media::AudioFrame(m_preprocess_block[key]).sample_no);
+            MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Store jumbo #%d streamtype: 0x%x from sample index %u\n"),
+                         userid, st, media::AudioFrame(m_preprocess_block[key].get()).sample_no);
         }
     }
 }
 
-ACE_Message_Block* AudioMuxer::BuildMuxAudioFrame(std::vector<ACE_Message_Block*>& mbs) const
+std::unique_ptr<MsgBlock> AudioMuxer::BuildMuxAudioFrame(std::vector<std::unique_ptr<MsgBlock>>& mbs) const
 {
     if (mbs.empty())
         return nullptr;
 
     // check if it's a terminator frame
-    media::AudioFrame const frm(mbs[0]);
+    media::AudioFrame const frm(mbs[0].get());
     if (frm.input_samples == 0)
     {
-        ACE_Message_Block* mb = mbs[0];
+        auto mb = std::move(mbs[0]);
         mbs.erase(mbs.begin());
         return mb;
     }
@@ -496,7 +492,7 @@ ACE_Message_Block* AudioMuxer::BuildMuxAudioFrame(std::vector<ACE_Message_Block*
     // check if it's already the correct format
     if (frm.inputfmt == m_inputformat.fmt && frm.input_samples == m_inputformat.samples)
     {
-        ACE_Message_Block* mb = mbs[0];
+        auto mb = std::move(mbs[0]);
         mbs.erase(mbs.begin());
         return mb;
     }
@@ -512,19 +508,20 @@ void AudioMuxer::SetMuxInterval(int msec)
     int cbmsec = m_inputformat.IsValid() ? m_inputformat.GetDurationMSec() : 0;
     cbmsec = std::max(msec, cbmsec);
     assert(cbmsec > 0);
-    m_mux_interval = ToTimeValue(cbmsec);
+    m_mux_interval = std::chrono::milliseconds(cbmsec);
 }
 
 void AudioMuxer::Run()
 {
     m_reactor.owner (ACE_OS::thr_self ());
 
-    MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("AudioMuxer interval: %d msec\n"), m_mux_interval.msec());
+    MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("AudioMuxer interval: %d msec\n"), int(m_mux_interval.count()));
     
-    assert(m_mux_interval != ACE_Time_Value());
+    assert(m_mux_interval != std::chrono::milliseconds{});
 
     TimerHandler th(*this, 577);
-    int const timerid = m_reactor.schedule_timer(&th, nullptr, m_mux_interval, m_mux_interval);
+    ACE_Time_Value const interval = ToAceDuration(m_mux_interval); // ACE reactor API
+    int const timerid = m_reactor.schedule_timer(&th, nullptr, interval, interval);
     TTASSERT(timerid >= 0);
     m_reactor.run_reactor_event_loop ();
 
@@ -538,7 +535,7 @@ void AudioMuxer::Run()
     ProcessAudioQueues(true);
 }
 
-int AudioMuxer::TimerEvent(ACE_UINT32  /*timer_event_id*/, long  /*userdata*/)
+int AudioMuxer::TimerEvent(uint32_t  /*timer_event_id*/, long  /*userdata*/)
 {
     ProcessAudioQueues(false);
     return 0;
@@ -546,8 +543,8 @@ int AudioMuxer::TimerEvent(ACE_UINT32  /*timer_event_id*/, long  /*userdata*/)
 
 void AudioMuxer::ProcessAudioQueues(bool flush)
 {
-    ACE_UINT32 const now = GETTIMESTAMP();
-    ACE_UINT32 const diff = now - m_last_flush_time;
+    uint32_t const now = GETTIMESTAMP();
+    uint32_t const diff = now - m_last_flush_time;
 
     // store the list of active sources prior to mux
     std::vector<int> oldkeys;
@@ -570,8 +567,8 @@ void AudioMuxer::ProcessAudioQueues(bool flush)
     if((cb_msec == 0) || (cb_samples == 0))
         return;
 
-    int cb_count = (int)diff / cb_msec;
-    int const remain_msec = (int)diff % cb_msec;
+    int cb_count = static_cast<int>(diff) / cb_msec;
+    int const remain_msec = static_cast<int>(diff) % cb_msec;
     while(cb_count != 0)
     {
         StreamTypes sts = STREAMTYPE_NONE;
@@ -579,7 +576,9 @@ void AudioMuxer::ProcessAudioQueues(bool flush)
             std::unique_lock<std::recursive_mutex> const g(m_mutex2_mux);
 
             if(CanMuxUserAudio())
+            {
                 sts = MuxUserAudio(); //write muxed audio
+            }
             else
             {
                 if (m_usermux_queue.empty())
@@ -587,11 +586,14 @@ void AudioMuxer::ProcessAudioQueues(bool flush)
                     //write silence
                     short const zero = 0;
                     m_muxed_buffer.assign(m_muxed_buffer.size(), zero);
-                    //MYTRACE(ACE_TEXT("No audio to mux at %u. Writing %d msec silence\n"),
+                    //MYTRACE(TTEXT("No audio to mux at %u. Writing %d msec silence\n"),
                     //        now, cb_msec);
                 }
-                else //no data has arrived in time
+                else
+                {
+                    //no data has arrived in time
                     break;
+                }
             }
         } // scope so we don't hold lock during callback
 
@@ -617,7 +619,7 @@ void AudioMuxer::ProcessAudioQueues(bool flush)
         }
     }
 
-    // MYTRACE(ACE_TEXT("Queued %d msec at %u\n"), (cb_count * cb_msec) - remain_msec, now);
+    // MYTRACE(TTEXT("Queued %d msec at %u\n"), (cb_count * cb_msec) - remain_msec, now);
     m_last_flush_time = now - ((cb_count * cb_msec) + remain_msec);
 
     // 'm_mutex1_preprocess' protects 'm_mutex2_mux'
@@ -637,7 +639,7 @@ void AudioMuxer::ProcessAudioQueues(bool flush)
             if (m_preprocess_queue.IsEmpty(GetUserID(key), GetStreamType(key)))
             {
                 m_preprocess_queue.RemoveAudioSource(GetUserID(key), GetStreamType(key));
-                MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Removed audio source #%d, streamtype: 0x%x\n"),
+                MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Removed audio source #%d, streamtype: 0x%x\n"),
                              GetUserID(key), GetStreamType(key));
             }
             else
@@ -658,13 +660,13 @@ bool AudioMuxer::CanMuxUserAudio()
     auto ii = m_usermux_queue.begin();
     while(ii != m_usermux_queue.end())
     {
-        if(ii->second->is_empty())
+        if(ii->second->Size() == 0)
         {
             MYTRACE_COND(DEBUG_AUDIOMUXER && m_usermux_progress.find(ii->first) != m_usermux_progress.end(),
-                         ACE_TEXT("User #%d has submitted no audio to AudioMuxer. Delaying muxer...\n"),
+                         TTEXT("User #%d has submitted no audio to AudioMuxer. Delaying muxer...\n"),
                          GetUserID(ii->first));
             MYTRACE_COND(DEBUG_AUDIOMUXER && m_usermux_progress.find(ii->first) == m_usermux_progress.end(),
-                         ACE_TEXT("User #%d has submitted no audio to AudioMuxer. No sample no available\n"), GetUserID(ii->first));
+                         TTEXT("User #%d has submitted no audio to AudioMuxer. No sample no available\n"), GetUserID(ii->first));
             return false;
         }
         ii++;
@@ -679,15 +681,15 @@ void AudioMuxer::RemoveEmptyMuxUsers()
     // flush
     for (auto i = m_usermux_queue.begin();i != m_usermux_queue.end();++i)
     {
-        if (i->second->is_empty())
+        if (i->second->Size() == 0)
         {
-            MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("AudioMuxer removed empty audio queue for #%d\n"), GetUserID(i->first));
+            MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("AudioMuxer removed empty audio queue for #%d\n"), GetUserID(i->first));
             SubmitMuxAudioFrame(i->first, media::AudioFrame());
         }
         else
         {
-            MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("AudioMuxer still has audio queue for #%d. Items: %d\n"),
-                    GetUserID(i->first), int(i->second->message_count()));
+            MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("AudioMuxer still has audio queue for #%d. Items: %d\n"),
+                    GetUserID(i->first), int(i->second->Size()));
         }
     }
 }
@@ -699,22 +701,21 @@ teamtalk::StreamTypes AudioMuxer::MuxUserAudio()
 
     const int SAMPLES = m_inputformat.samples;
     StreamTypes sts = STREAMTYPE_NONE;
-    std::vector<ACE_Message_Block*> audio_blocks;
+    std::vector<std::unique_ptr<MsgBlock>> audio_blocks;
     auto ii = m_usermux_queue.begin();
     while(ii != m_usermux_queue.end())
     {
-        ACE_Message_Block* mb = nullptr;
-        ACE_Time_Value tm;
-        if (ii->second->dequeue(mb, &tm) >= 0)
+        std::unique_ptr<MsgBlock> mb;
+        if (ii->second->Get(mb, std::chrono::milliseconds(0)))
         {
-            media::AudioFrame frm(mb);
+            media::AudioFrame frm(mb.get());
 
             //ensure it's the AudioMuxBlock we're expecting
             auto const ui = m_usermux_progress.find(ii->first);
             if(ui != m_usermux_progress.end() && frm.input_samples > 0)
             {
                 MYTRACE_COND(frm.sample_no != ui->second + SAMPLES,
-                             ACE_TEXT("Unexpected sample no for #%d streamtype %u. Found sample index %u. Should be %u\n"),
+                             TTEXT("Unexpected sample no for #%d streamtype %u. Found sample index %u. Should be %u\n"),
                              GetUserID(ii->first), GetStreamType(ii->first), frm.sample_no, ui->second + SAMPLES);
 
                 if (frm.sample_no != ui->second + SAMPLES)
@@ -726,29 +727,27 @@ teamtalk::StreamTypes AudioMuxer::MuxUserAudio()
             }
 
             MYTRACE_COND(DEBUG_AUDIOMUXER && ui != m_usermux_progress.end(),
-                         ACE_TEXT("Processing/muxing #%d streamtype 0x%x sampleindex: %u\n"),
+                         TTEXT("Processing/muxing #%d streamtype 0x%x sampleindex: %u\n"),
                          GetUserID(ii->first), GetStreamType(ii->first), frm.sample_no);
 
             if (frm.input_samples == 0)
             {
-                MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Clearing #%d streamtype 0x%x, sampleindex %u\n"),
+                MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Clearing #%d streamtype 0x%x, sampleindex %u\n"),
                              GetUserID(ii->first), GetStreamType(ii->first), frm.sample_no);
 
                 // remove expected sample-offset for next run
                 m_usermux_progress.erase(ii->first);
 
                 //stream ended from user
-                if (m_usermux_queue[ii->first]->is_empty())
+                if (m_usermux_queue[ii->first]->Size() == 0)
                     m_usermux_queue.erase(ii++);
-
-                mb->release();
             }
             else
             {
-                MYTRACE_COND(DEBUG_AUDIOMUXER, ACE_TEXT("Adding #%d streamtype 0x%x, sampleindex %u\n"),
+                MYTRACE_COND(DEBUG_AUDIOMUXER, TTEXT("Adding #%d streamtype 0x%x, sampleindex %u\n"),
                              GetUserID(ii->first), GetStreamType(ii->first), frm.sample_no);
                 m_usermux_progress[ii->first] = frm.sample_no;
-                audio_blocks.push_back(mb);
+                audio_blocks.push_back(std::move(mb));
                 // 'userdata' contains StreamType. May be STREAMTYPE_NONE if silence frame was
                 // submitted (e.g. after stopped-talking)
                 sts |= frm.userdata;
@@ -762,8 +761,7 @@ teamtalk::StreamTypes AudioMuxer::MuxUserAudio()
             TTASSERT(0);
             m_usermux_queue.clear();
             m_usermux_progress.clear();
-            for(auto & audio_block : audio_blocks)
-                audio_block->release();
+            audio_blocks.clear();
             return STREAMTYPE_NONE;
         }
     }
@@ -777,8 +775,9 @@ teamtalk::StreamTypes AudioMuxer::MuxUserAudio()
     }
     else
     {
-        media::AudioFrame frm(audio_blocks[0]);
-        frm.ApplyGain();
+        media::AudioFrame frm(audio_blocks[0].get());
+        if (m_apply_gain)
+            frm.ApplyGain();
         TTASSERT(frm.input_samples);
         TTASSERT(frm.input_samples == m_inputformat.samples);
         TTASSERT(frm.inputfmt == m_inputformat.fmt);
@@ -790,13 +789,14 @@ teamtalk::StreamTypes AudioMuxer::MuxUserAudio()
         {
             for(size_t a=1;a<audio_blocks.size();a++)
             {
-                media::AudioFrame mfrm(audio_blocks[a]);
-                mfrm.ApplyGain();
+                media::AudioFrame mfrm(audio_blocks[a].get());
+                if (m_apply_gain)
+                    mfrm.ApplyGain();
                 TTASSERT(mfrm.input_buffer);
                 TTASSERT(mfrm.input_samples == m_inputformat.samples);
                 for(size_t i=0;i<m_muxed_buffer.size();i++)
                 {
-                    int const val = int(m_muxed_buffer[i]) + mfrm.input_buffer[i];
+                    int const val = static_cast<int>(m_muxed_buffer[i]) + mfrm.input_buffer[i];
                     if(val > 32767)
                         m_muxed_buffer[i] = 32767;
                     else if(val < -32768)
@@ -807,8 +807,7 @@ teamtalk::StreamTypes AudioMuxer::MuxUserAudio()
             }
         }
 
-        for(auto & audio_block : audio_blocks)
-            audio_block->release();
+        audio_blocks.clear();
     }
 
     return sts;
@@ -829,7 +828,7 @@ void AudioMuxer::WriteAudio(int cb_samples, teamtalk::StreamTypes sts)
         int ret = 0;
         for(int i=0;i<cb_samples / m_inputformat.samples && ret >= 0;i++)
         {
-            ret = m_speexfile->Encode(&m_muxed_buffer[size_t(i) * m_inputformat.GetTotalSamples()]);
+            ret = m_speexfile->Encode(&m_muxed_buffer[static_cast<size_t>(i) * m_inputformat.GetTotalSamples()]);
         }
     }
 #endif
@@ -839,14 +838,14 @@ void AudioMuxer::WriteAudio(int cb_samples, teamtalk::StreamTypes sts)
     {
         int ret = 0;
         for(int i=0;i<cb_samples/m_inputformat.samples && ret >= 0;i++)
-            ret = m_opusfile->Encode(&m_muxed_buffer[ size_t(i) * m_inputformat.GetTotalSamples()], m_inputformat.samples, false);
+            ret = m_opusfile->Encode(&m_muxed_buffer[ static_cast<size_t>(i) * m_inputformat.GetTotalSamples()], m_inputformat.samples, false);
     }
 #endif
 
 #if defined(ENABLE_MEDIAFOUNDATION)
     if(m_mp3encoder && m_inputformat.samples)
     {
-        m_mp3encoder->ProcessAudioEncoder(frame, true);
+        m_mp3encoder->ProcessAudioEncoder(frame);
     }
 #endif
 
@@ -866,7 +865,7 @@ ChannelAudioMuxer::~ChannelAudioMuxer()
 
 bool ChannelAudioMuxer::SaveFile(int channelid, const teamtalk::AudioCodec& codec,
                                  teamtalk::StreamTypes sts,
-                                 const ACE_TString& filename,
+                                 const tstring& filename,
                                  teamtalk::AudioFileFormat aff)
 {
     std::unique_lock<std::recursive_mutex> const g(m_mutex);
@@ -874,7 +873,7 @@ bool ChannelAudioMuxer::SaveFile(int channelid, const teamtalk::AudioCodec& code
     if (m_muxers.contains(channelid))
         return false;
 
-    audiomuxer_t const muxer(new AudioMuxer(sts));
+    audiomuxer_t const muxer = std::make_shared<AudioMuxer>(sts, false);
     bool const ret = muxer->SaveFile(codec, filename, aff);
     if (!ret)
         return false;

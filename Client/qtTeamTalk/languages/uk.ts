@@ -63,9 +63,10 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Michał Ciołek, польська&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;João Carlos Ramos та JNylson, бразильська португальська&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Ozancan Karataş, турецька&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Олександр Гордійко, українська&lt;/p&gt;
 &lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Бібліотеки&lt;/span&gt;&lt;/p&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;TeamTalk використовує наступні бібліотеки:&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;TeamTalk використовує такі бібліотеки:&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://www.dre.vanderbilt.edu/~schmidt/ACE.html&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;ACE&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;http://ffmpeg.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;FFmpeg&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://xiph.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;OGG&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
@@ -89,7 +90,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../aboutdlg.cpp" line="32"/>
         <source>Version </source>
-        <translation>Версія</translation>
+        <translation>Версія </translation>
     </message>
     <message>
         <location filename="../aboutdlg.cpp" line="34"/>
@@ -107,7 +108,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="14"/>
         <source>Audio Preprocessor Setup</source>
-        <translation>Налаштування модуля обробки звуку</translation>
+        <translation>Налаштування попередньої обробки звуку</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="42"/>
@@ -138,7 +139,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="111"/>
         <source>Max Gain Increase Per Sec (dB)</source>
-        <translation>Макс. швидкість підсилення (дБ/с)</translation>
+        <translation>Макс. швидкість збільшення підсилення (дБ/с)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="128"/>
@@ -163,27 +164,27 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="219"/>
         <source>&amp;Default</source>
-        <translation>Типово</translation>
+        <translation>&amp;Типово</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="230"/>
         <source>Mute left channel</source>
-        <translation>Вимкнути лівий канал</translation>
+        <translation>Вимкнути звук ліворуч</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="237"/>
         <source>Mute right channel</source>
-        <translation>Вимкнути правий канал</translation>
+        <translation>Вимкнути звук праворуч</translation>
     </message>
     <message>
         <location filename="../audiopreprocessordlg.cpp" line="26"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../audiopreprocessordlg.cpp" line="27"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../audiopreprocessordlg.cpp" line="51"/>
@@ -212,12 +213,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusersdlg.cpp" line="219"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="220"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="269"/>
@@ -247,32 +248,32 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusersdlg.cpp" line="331"/>
         <source>&amp;Username (%1)</source>
-        <translation>Логін (%1)</translation>
+        <translation>&amp;Логін (%1)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="337"/>
         <source>&amp;Ban Type (%1)</source>
-        <translation>Тип блокування (%1)</translation>
+        <translation>&amp;Тип блокування (%1)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="343"/>
         <source>&amp;Ban Time (%1)</source>
-        <translation>Час блокування (%1)</translation>
+        <translation>&amp;Час блокування (%1)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="349"/>
         <source>&amp;IP-Adress (%1)</source>
-        <translation>IP-адреса (%1)</translation>
+        <translation>IP-&amp;адреса (%1)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="354"/>
         <source>&amp;Move Selected User to Unbanned List</source>
-        <translation>Перемістити вибраного користувача до списку розблокованих</translation>
+        <translation>&amp;Перемістити вибраного користувача до списку розблокованих</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="388"/>
         <source>&amp;Move Selected User to Banned List</source>
-        <translation>Перемістити вибраного користувача до списку заблокованих</translation>
+        <translation>&amp;Перемістити вибраного користувача до списку заблокованих</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="25"/>
@@ -317,7 +318,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusers.ui" line="143"/>
         <source>Remove banned user</source>
-        <translation>Видалити заблокованого користувача</translation>
+        <translation>Перенести до списку розблокованих</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="153"/>
@@ -360,7 +361,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusersdlg.cpp" line="62"/>
         <source>Creator</source>
-        <translation>Автор</translation>
+        <translation>Автор блокування</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="63"/>
@@ -399,22 +400,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bearwarelogindlg.ui" line="14"/>
         <source>Activate BearWare.dk Web Login</source>
-        <translation>Активувати веб-логін BearWare.dk</translation>
+        <translation>Активувати вхід через BearWare.dk</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.ui" line="20"/>
         <source>BearWare.dk Web Login</source>
-        <translation>Web Login BearWare.dk</translation>
+        <translation>Вхід через BearWare.dk</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.ui" line="26"/>
         <source>A BearWare.dk Web Login is used to identify a TeamTalk user. A login ID can be created on the BearWare.dk web site.</source>
-        <translation>Веб-логін BearWare.dk використовується для ідентифікації користувача TeamTalk. Створити логін можна на сайті BearWare.dk.</translation>
+        <translation>Вхід через BearWare.dk дає змогу серверам TeamTalk упізнавати вас. Обліковий запис можна створити на сайті BearWare.dk.</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.ui" line="51"/>
         <source>C&amp;reate</source>
-        <translation>Створити</translation>
+        <translation>С&amp;творити</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.ui" line="76"/>
@@ -434,12 +435,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bearwarelogindlg.cpp" line="42"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.cpp" line="43"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.cpp" line="107"/>
@@ -467,22 +468,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../changestatus.ui" line="48"/>
         <source>Message</source>
-        <translation>Повідомлення</translation>
+        <translation>Текст статусу</translation>
     </message>
     <message>
         <location filename="../changestatus.ui" line="63"/>
         <source>Display file name in status message when streaming</source>
-        <translation>Показувати назву файлу в статусі під час трансляції</translation>
+        <translation>Показувати назву файлу в тексті статусу під час трансляції</translation>
     </message>
     <message>
         <location filename="../changestatusdlg.cpp" line="31"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../changestatusdlg.cpp" line="32"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../changestatusdlg.cpp" line="33"/>
@@ -552,7 +553,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="120"/>
         <source>Max users</source>
-        <translation>Макс. користувачів</translation>
+        <translation>Макс. кількість користувачів</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="146"/>
@@ -562,7 +563,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="162"/>
         <source> KBytes</source>
-        <translation>КБайт</translation>
+        <translation> КБайт</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="175"/>
@@ -582,7 +583,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="197"/>
         <source>Setup</source>
-        <translation>Налаштування</translation>
+        <translation>Налаштувати</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="200"/>
@@ -592,7 +593,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="209"/>
         <source>Classroom (operator-controlled transmissions)</source>
-        <translation>Навчальний (передавання керується оператором)</translation>
+        <translation>Керований (передавання дозволяє оператор)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="216"/>
@@ -602,7 +603,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="223"/>
         <source>No voice activation (only Push-to-Talk allowed)</source>
-        <translation>Без активації голосом (тільки «затисніть і говоріть»)</translation>
+        <translation>Без активації голосом (лише «Натисни і говори»)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="230"/>
@@ -656,17 +657,17 @@ p, li { white-space: pre-wrap; }
         <location filename="../channel.ui" line="568"/>
         <location filename="../channel.ui" line="766"/>
         <source> msec</source>
-        <translation>мс</translation>
+        <translation> мс</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="512"/>
         <source> bps</source>
-        <translation>біт/с</translation>
+        <translation> біт/с</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="715"/>
         <source> Kbps</source>
-        <translation>Кбіт/с</translation>
+        <translation> Кбіт/с</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="799"/>
@@ -732,7 +733,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="871"/>
         <source>Stream Timeout Timer</source>
-        <translation>Таймер очікування трансляції</translation>
+        <translation>Обмеження тривалості</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="877"/>
@@ -748,29 +749,29 @@ p, li { white-space: pre-wrap; }
         <location filename="../channel.ui" line="897"/>
         <location filename="../channel.ui" line="907"/>
         <source> seconds</source>
-        <translation>с</translation>
+        <translation> с</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="952"/>
         <source>&amp;Join channel on exit</source>
-        <translation>Увійти до каналу після завершення</translation>
+        <translation>&amp;Приєднатися до каналу після закриття вікна</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="38"/>
         <location filename="../channeldlg.cpp" line="476"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="39"/>
         <location filename="../channeldlg.cpp" line="477"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="94"/>
         <source>No Audio</source>
-        <translation>Без звуку</translation>
+        <translation>Без аудіо</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="114"/>
@@ -805,7 +806,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="187"/>
         <source>Update Channel</source>
-        <translation>Оновити канал</translation>
+        <translation>Редагувати канал</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="189"/>
@@ -835,7 +836,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="231"/>
         <source>&amp;Close</source>
-        <translation>Закрити</translation>
+        <translation>&amp;Закрити</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="480"/>
@@ -849,207 +850,300 @@ p, li { white-space: pre-wrap; }
     </message>
 </context>
 <context>
+    <name>ChannelTypeDlg</name>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="27"/>
+        <source>Permanent channel (stored on server)</source>
+        <translation>Постійний канал (зберігається на сервері)</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="28"/>
+        <source>No interruptions (no simultaneous voice transmission)</source>
+        <translation>Без переривань (може говорити лише хтось один)</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="29"/>
+        <source>Classroom (operator-controlled transmissions)</source>
+        <translation>Керований (передавання дозволяє оператор)</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="30"/>
+        <source>Operator receive only (only operators see and hear users)</source>
+        <translation>Тільки оператор (лише оператори бачать і чують користувачів)</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="31"/>
+        <source>No voice activation (only Push-to-Talk allowed)</source>
+        <translation>Без активації голосом (лише «Натисни і говори»)</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="32"/>
+        <source>No audio recording allowed</source>
+        <translation>Заборона запису</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="33"/>
+        <source>Hidden channel (invisible and only known by name)</source>
+        <translation>Прихований канал (невидимий, приєднання лише за назвою)</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="35"/>
+        <source>Channel Type</source>
+        <translation>Тип каналу</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="36"/>
+        <source>Select the channel types used when creating a missing channel</source>
+        <translation>Виберіть типи каналу, з якими його буде створено, якщо його немає на сервері</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="39"/>
+        <source>Select one or more channel types. Clear all options for a default channel.</source>
+        <translation>Виберіть один або кілька типів каналу. Щоб створити звичайний канал, зніміть усі позначки.</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="87"/>
+        <source>Permanent</source>
+        <translation>Постійний</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="89"/>
+        <source>No interruptions</source>
+        <translation>Без переривань</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="91"/>
+        <source>Classroom</source>
+        <translation>Керований</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="93"/>
+        <source>Operator receive only</source>
+        <translation>Тільки оператор</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="95"/>
+        <source>No voice activation</source>
+        <translation>Без активації голосом</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="97"/>
+        <source>No recording</source>
+        <translation>Без запису</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="99"/>
+        <source>Hidden</source>
+        <translation>Прихований</translation>
+    </message>
+    <message>
+        <location filename="../channeltypedlg.cpp" line="100"/>
+        <source>Default</source>
+        <translation>Звичайний</translation>
+    </message>
+</context>
+<context>
     <name>ChannelsTree</name>
     <message>
-        <location filename="../channelstree.cpp" line="1172"/>
+        <location filename="../channelstree.cpp" line="1189"/>
         <source>Expanded</source>
         <translation>Розгорнуто</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1172"/>
+        <location filename="../channelstree.cpp" line="1189"/>
         <source>Collapsed</source>
         <translation>Згорнуто</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="829"/>
+        <location filename="../channelstree.cpp" line="846"/>
         <source>Text message transmission allowed for everyone: %1</source>
         <translation>Передавання текстових повідомлень дозволено всім: %1</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="829"/>
-        <location filename="../channelstree.cpp" line="830"/>
-        <location filename="../channelstree.cpp" line="831"/>
-        <location filename="../channelstree.cpp" line="832"/>
-        <location filename="../channelstree.cpp" line="833"/>
-        <location filename="../channelstree.cpp" line="960"/>
-        <location filename="../channelstree.cpp" line="961"/>
-        <location filename="../channelstree.cpp" line="962"/>
-        <location filename="../channelstree.cpp" line="963"/>
-        <location filename="../channelstree.cpp" line="964"/>
+        <location filename="../channelstree.cpp" line="846"/>
+        <location filename="../channelstree.cpp" line="847"/>
+        <location filename="../channelstree.cpp" line="848"/>
+        <location filename="../channelstree.cpp" line="849"/>
+        <location filename="../channelstree.cpp" line="850"/>
+        <location filename="../channelstree.cpp" line="977"/>
+        <location filename="../channelstree.cpp" line="978"/>
+        <location filename="../channelstree.cpp" line="979"/>
+        <location filename="../channelstree.cpp" line="980"/>
+        <location filename="../channelstree.cpp" line="981"/>
         <source>Yes</source>
         <translation>Так</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="829"/>
-        <location filename="../channelstree.cpp" line="830"/>
-        <location filename="../channelstree.cpp" line="831"/>
-        <location filename="../channelstree.cpp" line="832"/>
-        <location filename="../channelstree.cpp" line="833"/>
-        <location filename="../channelstree.cpp" line="960"/>
-        <location filename="../channelstree.cpp" line="961"/>
-        <location filename="../channelstree.cpp" line="962"/>
-        <location filename="../channelstree.cpp" line="963"/>
-        <location filename="../channelstree.cpp" line="964"/>
+        <location filename="../channelstree.cpp" line="846"/>
+        <location filename="../channelstree.cpp" line="847"/>
+        <location filename="../channelstree.cpp" line="848"/>
+        <location filename="../channelstree.cpp" line="849"/>
+        <location filename="../channelstree.cpp" line="850"/>
+        <location filename="../channelstree.cpp" line="977"/>
+        <location filename="../channelstree.cpp" line="978"/>
+        <location filename="../channelstree.cpp" line="979"/>
+        <location filename="../channelstree.cpp" line="980"/>
+        <location filename="../channelstree.cpp" line="981"/>
         <source>No</source>
         <translation>Ні</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="830"/>
+        <location filename="../channelstree.cpp" line="847"/>
         <source>Voice transmission allowed for everyone: %1</source>
         <translation>Передавання голосу дозволено всім: %1</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="831"/>
+        <location filename="../channelstree.cpp" line="848"/>
         <source>Video transmission allowed for everyone: %1</source>
         <translation>Передавання відео дозволено всім: %1</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="832"/>
+        <location filename="../channelstree.cpp" line="849"/>
         <source>Desktop transmission allowed for everyone: %1</source>
         <translation>Передавання робочого столу дозволено всім: %1</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="833"/>
+        <location filename="../channelstree.cpp" line="850"/>
         <source>Media files transmission allowed for everyone: %1</source>
-        <translation>Передавання медіафайлів дозволено всім: %1</translation>
+        <translation>Трансляцію медіафайлів дозволено всім: %1</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="837"/>
+        <location filename="../channelstree.cpp" line="854"/>
         <source>Text message transmission</source>
         <translation>Передавання текстових повідомлень</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="838"/>
+        <location filename="../channelstree.cpp" line="855"/>
         <source>Voice transmission</source>
         <translation>Передавання голосу</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="839"/>
+        <location filename="../channelstree.cpp" line="856"/>
         <source>Video transmission</source>
         <translation>Передавання відео</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="840"/>
+        <location filename="../channelstree.cpp" line="857"/>
         <source>Desktop transmission</source>
         <translation>Передавання робочого столу</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="841"/>
+        <location filename="../channelstree.cpp" line="858"/>
         <source>Media files transmission</source>
-        <translation>Передавання медіафайлів</translation>
+        <translation>Трансляція медіафайлів</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="960"/>
+        <location filename="../channelstree.cpp" line="977"/>
         <source>Text message transmission allowed: %1</source>
         <translation>Передавання текстових повідомлень дозволено: %1</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="961"/>
+        <location filename="../channelstree.cpp" line="978"/>
         <source>Voice transmission allowed: %1</source>
         <translation>Передавання голосу дозволено: %1</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="962"/>
+        <location filename="../channelstree.cpp" line="979"/>
         <source>Video transmission allowed: %1</source>
         <translation>Передавання відео дозволено: %1</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="963"/>
+        <location filename="../channelstree.cpp" line="980"/>
         <source>Desktop transmission allowed: %1</source>
         <translation>Передавання робочого столу дозволено: %1</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="964"/>
+        <location filename="../channelstree.cpp" line="981"/>
         <source>Media files transmission allowed: %1</source>
-        <translation>Передавання медіафайлів дозволено: %1</translation>
+        <translation>Трансляцію медіафайлів дозволено: %1</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1144"/>
-        <location filename="../channelstree.cpp" line="1145"/>
+        <location filename="../channelstree.cpp" line="1161"/>
+        <location filename="../channelstree.cpp" line="1162"/>
         <source>Hidden</source>
         <translation>Приховано</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1157"/>
-        <location filename="../channelstree.cpp" line="1158"/>
+        <location filename="../channelstree.cpp" line="1174"/>
+        <location filename="../channelstree.cpp" line="1175"/>
         <source>Password protected</source>
         <translation>Захищено паролем</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1236"/>
+        <location filename="../channelstree.cpp" line="1253"/>
         <source>Unread message</source>
         <translation>Непрочитане повідомлення</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1240"/>
+        <location filename="../channelstree.cpp" line="1257"/>
         <source>Away</source>
         <translation>Відсутній</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1243"/>
+        <location filename="../channelstree.cpp" line="1260"/>
         <source>Question</source>
         <translation>Запитання</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1247"/>
+        <location filename="../channelstree.cpp" line="1264"/>
         <source>Speaking</source>
         <translation>Говорить</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1249"/>
+        <location filename="../channelstree.cpp" line="1266"/>
         <source>Streaming mediafile</source>
         <translation>Транслює медіафайл</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1252"/>
+        <location filename="../channelstree.cpp" line="1269"/>
         <source>Streaming mediafile (Paused)</source>
-        <translation>Транслює медіафайл (Призупинено)</translation>
+        <translation>Транслює медіафайл (призупинено)</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1255"/>
+        <location filename="../channelstree.cpp" line="1272"/>
         <source>Video</source>
-        <translation>Відео</translation>
+        <translation>Передає відео</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1257"/>
+        <location filename="../channelstree.cpp" line="1274"/>
         <source>Desktop sharing</source>
-        <translation>Спільний доступ до робочого столу</translation>
+        <translation>Передає робочий стіл</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1315"/>
+        <location filename="../channelstree.cpp" line="1332"/>
         <source>Female</source>
-        <translation>Жіноча</translation>
+        <translation>жінка</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1318"/>
+        <location filename="../channelstree.cpp" line="1335"/>
         <source>Male</source>
-        <translation>Чоловіча</translation>
+        <translation>чоловік</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1321"/>
+        <location filename="../channelstree.cpp" line="1338"/>
         <source>Neutral</source>
-        <translation>Середня</translation>
+        <translation>стать не вказано</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1330"/>
+        <location filename="../channelstree.cpp" line="1347"/>
         <source>Administrator</source>
         <comment>For female</comment>
         <translation>Адміністраторка</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1334"/>
+        <location filename="../channelstree.cpp" line="1351"/>
         <source>Administrator</source>
         <comment>For male and neutral</comment>
         <translation>Адміністратор</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1344"/>
+        <location filename="../channelstree.cpp" line="1361"/>
         <source>Channel operator</source>
         <comment>For female</comment>
         <translation>Операторка</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1348"/>
+        <location filename="../channelstree.cpp" line="1365"/>
         <source>Channel operator</source>
         <comment>For male and neutral</comment>
         <translation>Оператор</translation>
@@ -1081,7 +1175,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.ui" line="65"/>
         <source>&amp;Variables...</source>
-        <translation>Змінні...</translation>
+        <translation>&amp;Змінні...</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.ui" line="72"/>
@@ -1096,12 +1190,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="33"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="34"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="72"/>
@@ -1116,12 +1210,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="136"/>
         <source>&amp;Yes</source>
-        <translation>Так</translation>
+        <translation>&amp;Так</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="137"/>
         <source>&amp;No</source>
-        <translation>Ні</translation>
+        <translation>&amp;Ні</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="140"/>
@@ -1159,7 +1253,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="240"/>
         <source>Log Message</source>
-        <translation>Повідомлення журналу</translation>
+        <translation>Системне повідомлення</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="242"/>
@@ -1174,7 +1268,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="246"/>
         <source>Joined Channel</source>
-        <translation>Приєднався до каналу</translation>
+        <translation>Приєднання до каналу</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="248"/>
@@ -1190,95 +1284,105 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>ChatTextEdit</name>
     <message>
-        <location filename="../chattextedit.cpp" line="294"/>
+        <location filename="../chattextedit.cpp" line="332"/>
         <source>History</source>
         <translation>Історія</translation>
     </message>
     <message>
-        <location filename="../chattextedit.cpp" line="395"/>
+        <location filename="../chattextedit.cpp" line="438"/>
+        <source>&amp;Reply</source>
+        <translation>&amp;Відповісти</translation>
+    </message>
+    <message>
+        <location filename="../chattextedit.cpp" line="442"/>
         <source>&amp;Clear</source>
-        <translation>Очистити</translation>
+        <translation>&amp;Очистити</translation>
     </message>
 </context>
 <context>
     <name>ChatTextList</name>
     <message>
-        <location filename="../chattextlist.cpp" line="236"/>
+        <location filename="../chattextlist.cpp" line="246"/>
         <source>History</source>
         <translation>Історія</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="122"/>
+        <location filename="../chattextlist.cpp" line="130"/>
         <source>Server Name: %1</source>
         <translation>Назва сервера: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="121"/>
-        <location filename="../chattextlist.cpp" line="132"/>
+        <location filename="../chattextlist.cpp" line="129"/>
+        <location filename="../chattextlist.cpp" line="140"/>
         <source>Server</source>
         <translation>Сервер</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="133"/>
+        <location filename="../chattextlist.cpp" line="141"/>
         <source>Message of the Day: %1</source>
         <translation>Повідомлення дня: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="153"/>
+        <location filename="../chattextlist.cpp" line="161"/>
         <source>Joined channel %1</source>
         <translation>Ви приєдналися до каналу %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="152"/>
-        <location filename="../chattextlist.cpp" line="161"/>
-        <location filename="../chattextlist.cpp" line="168"/>
+        <location filename="../chattextlist.cpp" line="160"/>
+        <location filename="../chattextlist.cpp" line="169"/>
+        <location filename="../chattextlist.cpp" line="176"/>
         <source>Channel</source>
         <translation>Канал</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="162"/>
+        <location filename="../chattextlist.cpp" line="170"/>
         <source>Topic: %1</source>
         <translation>Тема: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="169"/>
+        <location filename="../chattextlist.cpp" line="177"/>
         <source>Disk quota: %1</source>
         <translation>Дискова квота: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="204"/>
+        <location filename="../chattextlist.cpp" line="212"/>
         <source>You</source>
         <translation>Ви</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="219"/>
+        <location filename="../chattextlist.cpp" line="229"/>
         <source>System</source>
         <translation>Система</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="391"/>
+        <location filename="../chattextlist.cpp" line="403"/>
+        <source>&amp;Reply</source>
+        <translation>&amp;Відповісти</translation>
+    </message>
+    <message>
+        <location filename="../chattextlist.cpp" line="404"/>
         <source>&amp;Copy</source>
-        <translation>Копіювати</translation>
+        <translation>&amp;Копіювати</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="392"/>
+        <location filename="../chattextlist.cpp" line="405"/>
         <source>C&amp;opy Content Only</source>
-        <translation>Копіювати лише вміст</translation>
+        <translation>Копіювати &amp;лише вміст</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="393"/>
+        <location filename="../chattextlist.cpp" line="406"/>
         <source>View &amp;Details...</source>
-        <translation>Переглянути подробиці...</translation>
+        <translation>П&amp;ереглянути подробиці...</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="397"/>
+        <location filename="../chattextlist.cpp" line="410"/>
         <source>Copy &amp;All</source>
-        <translation>Копіювати все</translation>
+        <translation>Ко&amp;піювати все</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="398"/>
+        <location filename="../chattextlist.cpp" line="411"/>
         <source>C&amp;lear</source>
-        <translation>Очистити</translation>
+        <translation>&amp;Очистити</translation>
     </message>
 </context>
 <context>
@@ -1311,12 +1415,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../useraccountdlg.cpp" line="468"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="469"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="475"/>
@@ -1354,7 +1458,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../customvideofmt.ui" line="75"/>
         <source>FPS</source>
-        <translation>к/с</translation>
+        <translation>Кадрів за секунду</translation>
     </message>
     <message>
         <location filename="../customvideofmt.ui" line="85"/>
@@ -1364,12 +1468,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../customvideofmtdlg.cpp" line="28"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../customvideofmtdlg.cpp" line="29"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
 </context>
 <context>
@@ -1377,97 +1481,97 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopaccess.ui" line="14"/>
         <source>Safe List For Automatic Desktop Access</source>
-        <translation>Список довірених для автоматичного доступу до робочого столу</translation>
+        <translation>Список довірених користувачів для керування робочим столом</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="22"/>
         <source>Safe List For Desktop Access</source>
-        <translation>Список довірених для доступу до робочого столу</translation>
+        <translation>Список довірених</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="33"/>
         <source>&amp;Delete</source>
-        <translation>Видалити</translation>
+        <translation>&amp;Видалити</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="60"/>
         <source>Desktop Access Entry</source>
-        <translation>Запис доступу до робочого столу</translation>
+        <translation>Запис у списку довірених</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="66"/>
         <source>Here it is possible to automatically give desktop access to a selected group of users on a server. This way it is not required to click &quot;Allow Desktop Access&quot; every time a user logs on.</source>
-        <translation>Тут можна автоматично надавати доступ до робочого столу вибраній групі користувачів сервера. Таким чином, не потрібно буде щоразу натискати «Дозволити доступ до робочого столу», коли користувач входить до системи.</translation>
+        <translation>Тут можна автоматично дозволяти вибраним користувачам сервера керувати вашим робочим столом. Тоді не доведеться щоразу вибирати «Дозволити керування робочим столом», коли такий користувач входить на сервер.</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="78"/>
         <source>Host IP-address</source>
-        <translation>IP-адреса хоста</translation>
+        <translation>IP-адреса сервера</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="91"/>
         <source>TCP port</source>
-        <translation>Порт TCP</translation>
+        <translation>TCP-порт</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="115"/>
         <source>Enable desktop access to all users in channel</source>
-        <translation>Дозволити доступ до робочого столу всім користувачам у каналі</translation>
+        <translation>Дозволити керування робочим столом усім користувачам у каналі</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="135"/>
         <source>&amp;Add</source>
-        <translation>Додати</translation>
+        <translation>&amp;Додати</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="142"/>
         <source>&amp;Remove</source>
-        <translation>Вилучити</translation>
+        <translation>В&amp;илучити</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="153"/>
         <source>Enable desktop access to users with username</source>
-        <translation>Дозволити доступ до робочого столу користувачам за логіном</translation>
+        <translation>Дозволити керування робочим столом користувачам із логіном</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="179"/>
         <source>A&amp;dd</source>
-        <translation>Додати</translation>
+        <translation>Дод&amp;ати</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="186"/>
         <source>R&amp;emove</source>
-        <translation>Вилучити</translation>
+        <translation>Ви&amp;лучити</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="197"/>
         <source>&amp;Clear</source>
-        <translation>Очистити</translation>
+        <translation>&amp;Очистити</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="217"/>
         <source>Add to &amp;Safe List</source>
-        <translation>Додати до списку довірених</translation>
+        <translation>Дода&amp;ти до списку довірених</translation>
     </message>
     <message>
         <location filename="../desktopaccessdlg.cpp" line="28"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../desktopaccessdlg.cpp" line="29"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../desktopaccessdlg.cpp" line="113"/>
         <source>Missing fields</source>
-        <translation>Відсутні поля</translation>
+        <translation>Бракує даних</translation>
     </message>
     <message>
         <location filename="../desktopaccessdlg.cpp" line="114"/>
         <source>Please fill the field &apos;Host IP-address&apos;</source>
-        <translation>Будь ласка, заповніть поле «IP-адреса хоста»</translation>
+        <translation>Будь ласка, заповніть поле «IP-адреса сервера»</translation>
     </message>
 </context>
 <context>
@@ -1475,7 +1579,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopgridwidget.cpp" line="28"/>
         <source>No active desktop sessions</source>
-        <translation>Немає активних сесій робочого столу</translation>
+        <translation>Немає активних сеансів робочого столу</translation>
     </message>
 </context>
 <context>
@@ -1483,32 +1587,32 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopshare.ui" line="14"/>
         <source>Desktop Sharing</source>
-        <translation>Спільний доступ до робочого столу</translation>
+        <translation>Передавання робочого столу</translation>
     </message>
     <message>
         <location filename="../desktopshare.ui" line="20"/>
         <source>Window to Share</source>
-        <translation>Вікно для спільного доступу</translation>
+        <translation>Що передавати</translation>
     </message>
     <message>
         <location filename="../desktopshare.ui" line="26"/>
         <source>Share entire desktop</source>
-        <translation>Спільний доступ до всього робочого столу</translation>
+        <translation>Передавати весь робочий стіл</translation>
     </message>
     <message>
         <location filename="../desktopshare.ui" line="36"/>
         <source>Share active window</source>
-        <translation>Спільний доступ до активного вікна</translation>
+        <translation>Передавати активне вікно</translation>
     </message>
     <message>
         <location filename="../desktopshare.ui" line="45"/>
         <source>Share specific window</source>
-        <translation>Спільний доступ до вказаного вікна</translation>
+        <translation>Передавати вибране вікно</translation>
     </message>
     <message>
         <location filename="../desktopshare.ui" line="70"/>
         <source>Shared Window Look</source>
-        <translation>Параметри вигляду вікна</translation>
+        <translation>Вигляд зображення, що передається</translation>
     </message>
     <message>
         <location filename="../desktopshare.ui" line="78"/>
@@ -1518,7 +1622,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopshare.ui" line="108"/>
         <source>Update interval</source>
-        <translation>Інтервал оновлення</translation>
+        <translation>Оновлювати кожні</translation>
     </message>
     <message>
         <location filename="../desktopshare.ui" line="140"/>
@@ -1528,17 +1632,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopshare.ui" line="162"/>
         <source>Share desktop cursor</source>
-        <translation>Показувати курсор робочого столу</translation>
+        <translation>Передавати курсор миші</translation>
     </message>
     <message>
         <location filename="../desktopsharedlg.cpp" line="48"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../desktopsharedlg.cpp" line="49"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../desktopsharedlg.cpp" line="156"/>
@@ -1733,22 +1837,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../filetransfer.ui" line="109"/>
         <source>Transfer progress</source>
-        <translation>Перебіг передачі</translation>
+        <translation>Перебіг передавання</translation>
     </message>
     <message>
         <location filename="../filetransfer.ui" line="136"/>
         <source>C&amp;lose when completed</source>
-        <translation>Закрити після завершення</translation>
+        <translation>Закривати вікно &amp;після завершення</translation>
     </message>
     <message>
         <location filename="../filetransfer.ui" line="156"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../filetransfer.ui" line="163"/>
         <source>&amp;Open</source>
-        <translation>Відкрити</translation>
+        <translation>&amp;Відкрити</translation>
     </message>
     <message>
         <location filename="../filetransferdlg.cpp" line="68"/>
@@ -1758,17 +1862,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../filetransferdlg.cpp" line="103"/>
         <source>%1/second, last second %2</source>
-        <translation>%1/с, за сек. %2</translation>
+        <translation>%1/с, за останню секунду %2</translation>
     </message>
     <message>
         <location filename="../filetransferdlg.cpp" line="130"/>
         <source>&amp;Close</source>
-        <translation>Закрити</translation>
+        <translation>&amp;Закрити</translation>
     </message>
     <message>
         <location filename="../filetransferdlg.cpp" line="155"/>
         <source>Unable to open &quot;%1&quot;. File does not have a default file association</source>
-        <translation>Неможливо відкрити «%1». Для файлу типово не задано асоціацію програм</translation>
+        <translation>Неможливо відкрити «%1». Для цього типу файлів не призначено програму</translation>
     </message>
 </context>
 <context>
@@ -1840,7 +1944,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="119"/>
         <source>Status Message</source>
-        <translation>Статус</translation>
+        <translation>Текст статусу</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="143"/>
@@ -1850,17 +1954,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="178"/>
         <source>Male</source>
-        <translation>Чоловіча</translation>
+        <translation>Чоловік</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="191"/>
         <source>Female</source>
-        <translation>Жіноча</translation>
+        <translation>Жінка</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="201"/>
         <source>Neutral</source>
-        <translation>Середня</translation>
+        <translation>Не вказано</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="226"/>
@@ -1875,7 +1979,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="251"/>
         <source>&amp;Setup Keys</source>
-        <translation>Налаштувати клавіші</translation>
+        <translation>&amp;Налаштувати клавіші</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="258"/>
@@ -1915,12 +2019,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="445"/>
         <source>&amp;Save .tt File</source>
-        <translation>Зберегти файл .tt</translation>
+        <translation>Зберегти &amp;файл .tt</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="452"/>
         <source>&amp;Close</source>
-        <translation>Закрити</translation>
+        <translation>&amp;Закрити</translation>
     </message>
 </context>
 <context>
@@ -1958,7 +2062,7 @@ p, li { white-space: pre-wrap; }
     <name>KeyCompDlg</name>
     <message>
         <location filename="../keycomp.ui" line="20"/>
-        <location filename="../keycompdlg.cpp" line="54"/>
+        <location filename="../keycompdlg.cpp" line="66"/>
         <source>Key Combination</source>
         <translation>Комбінація клавіш</translation>
     </message>
@@ -1983,22 +2087,22 @@ p, li { white-space: pre-wrap; }
         <translation>Це вікно закриється, коли ви відпустите всі клавіші</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="40"/>
+        <location filename="../keycompdlg.cpp" line="56"/>
         <source>Setup Hotkey: %1</source>
         <translation>Налаштування гарячої клавіші: %1</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="55"/>
+        <location filename="../keycompdlg.cpp" line="67"/>
         <source>Modifiers (Option, Control, Command and Shift) must be used in combination with other keys.</source>
         <translation>Клавіші-модифікатори (Option, Control, Command та Shift) потрібно використовувати лише у поєднанні з іншими клавішами.</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="237"/>
+        <location filename="../keycompdlg.cpp" line="314"/>
         <source>Invalid key combination</source>
         <translation>Неприпустима комбінація клавіш</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="238"/>
+        <location filename="../keycompdlg.cpp" line="315"/>
         <source>macOS does not support only modifier keys, i.e. Cmd, Option and Shift must be used in combination with other non-modifier keys.</source>
         <translation>macOS не підтримує комбінації, що складаються лише з клавіш-модифікаторів. Cmd, Option та Shift мають використовуватися разом із іншими клавішами.</translation>
     </message>
@@ -2006,29 +2110,29 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>LoginInfoDialog</name>
     <message>
-        <location filename="../utilui.cpp" line="683"/>
+        <location filename="../utilui.cpp" line="717"/>
         <source>Username:</source>
         <translation>Логін:</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="688"/>
+        <location filename="../utilui.cpp" line="722"/>
         <source>Password:</source>
         <translation>Пароль:</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="694"/>
+        <location filename="../utilui.cpp" line="728"/>
         <source>Show password</source>
         <translation>Показати пароль</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="699"/>
+        <location filename="../utilui.cpp" line="733"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="700"/>
+        <location filename="../utilui.cpp" line="734"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
 </context>
 <context>
@@ -2050,13 +2154,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="202"/>
         <location filename="../mainwindow.ui" line="205"/>
         <source>Voice level</source>
-        <translation>Гучність голосу</translation>
+        <translation>Рівень сигналу мікрофона</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="224"/>
         <location filename="../mainwindow.ui" line="249"/>
         <location filename="../mainwindow.ui" line="252"/>
-        <location filename="../mainwindow.cpp" line="3418"/>
+        <location filename="../mainwindow.cpp" line="3561"/>
         <source>Microphone gain</source>
         <translation>Підсилення мікрофона</translation>
     </message>
@@ -2084,14 +2188,14 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="1016"/>
         <location filename="../mainwindow.ui" line="1299"/>
         <source>Sen&amp;d</source>
-        <translation>Надіслати</translation>
+        <translation>&amp;Надіслати</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="760"/>
-        <location filename="../mainwindow.ui" line="1970"/>
-        <location filename="../mainwindow.cpp" line="7619"/>
+        <location filename="../mainwindow.ui" line="1962"/>
+        <location filename="../mainwindow.cpp" line="7675"/>
         <source>&amp;Video</source>
-        <translation>Відео</translation>
+        <translation>&amp;Відео</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="815"/>
@@ -2115,7 +2219,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="917"/>
         <location filename="../mainwindow.ui" line="920"/>
         <source>Start/Stop Webcam</source>
-        <translation>Увімкнути/вимкнути веб-камеру</translation>
+        <translation>Увімкнути/вимкнути вебкамеру</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1087"/>
@@ -2138,24 +2242,24 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="1198"/>
         <location filename="../mainwindow.ui" line="1201"/>
         <source>Request desktop access</source>
-        <translation>Запитати доступ до робочого столу</translation>
+        <translation>Запитати керування робочим столом</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="331"/>
         <source>Ch&amp;at</source>
-        <translation>Чат</translation>
+        <translation>&amp;Чат</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1032"/>
-        <location filename="../mainwindow.cpp" line="7627"/>
+        <location filename="../mainwindow.cpp" line="7683"/>
         <source>&amp;Desktops</source>
-        <translation>Робочі столи</translation>
+        <translation>&amp;Робочі столи</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="399"/>
-        <location filename="../mainwindow.cpp" line="3285"/>
+        <location filename="../mainwindow.cpp" line="3428"/>
         <source>&amp;Files</source>
-        <translation>Файли</translation>
+        <translation>&amp;Файли</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="427"/>
@@ -2183,319 +2287,313 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1329"/>
         <source>C&amp;lient</source>
-        <translation>Клієнт</translation>
+        <translation>К&amp;лієнт</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1367"/>
         <source>&amp;Me</source>
-        <translation>Я</translation>
+        <translation>&amp;Я</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1391"/>
         <source>&amp;Users</source>
-        <translation>Користувачі</translation>
+        <translation>К&amp;ористувачі</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1395"/>
         <source>&amp;Subscriptions</source>
-        <translation>Підписки</translation>
+        <translation>П&amp;ідписки</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1415"/>
         <source>&amp;Advanced</source>
-        <translation>Додатково</translation>
+        <translation>&amp;Додатково</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1432"/>
         <source>&amp;Mute</source>
-        <translation>Вимкнути звук</translation>
+        <translation>Вимкнути &amp;звук</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1439"/>
         <source>&amp;Kick</source>
-        <translation>Вигнати</translation>
+        <translation>&amp;Вигнати</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1485"/>
         <source>&amp;Channels</source>
-        <translation>Канали</translation>
+        <translation>&amp;Канали</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1489"/>
         <source>&amp;Channel Information</source>
-        <translation>Інформація про канал</translation>
+        <translation>&amp;Інформація про канал</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1521"/>
         <source>&amp;Server</source>
-        <translation>Сервер</translation>
+        <translation>&amp;Сервер</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1536"/>
         <source>&amp;Help</source>
-        <translation>Довідка</translation>
+        <translation>&amp;Довідка</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1600"/>
-        <source>&amp;Server List</source>
-        <translation>Список серверів</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="1603"/>
-        <location filename="../mainwindow.ui" line="1865"/>
+        <location filename="../mainwindow.ui" line="1857"/>
         <source>F3</source>
         <translation>F3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1615"/>
+        <location filename="../mainwindow.ui" line="1607"/>
         <source>&amp;Connect</source>
-        <translation>Під&apos;єднатися</translation>
+        <translation>&amp;Підключитися</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1618"/>
+        <location filename="../mainwindow.ui" line="1610"/>
         <source>F2</source>
         <translation>F2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1647"/>
+        <location filename="../mainwindow.ui" line="1639"/>
         <source>&amp;Preferences</source>
-        <translation>Налаштування</translation>
+        <translation>&amp;Налаштування</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1650"/>
+        <location filename="../mainwindow.ui" line="1642"/>
         <source>F4</source>
         <translation>F4</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1655"/>
-        <location filename="../mainwindow.cpp" line="2686"/>
+        <location filename="../mainwindow.ui" line="1647"/>
+        <location filename="../mainwindow.cpp" line="2811"/>
         <source>&amp;Exit</source>
-        <translation>Вихід</translation>
+        <translation>&amp;Вихід</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1675"/>
+        <location filename="../mainwindow.ui" line="1667"/>
         <source>Enable &amp;Push To Talk</source>
-        <translation>Увімкнути режим «Натисни і говори»</translation>
+        <translation>&amp;Увімкнути режим «Натисни і говори»</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1678"/>
+        <location filename="../mainwindow.ui" line="1670"/>
         <source>Ctrl+Shift+T</source>
         <translation>Ctrl+Shift+T</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1688"/>
+        <location filename="../mainwindow.ui" line="1680"/>
         <source>&amp;About</source>
-        <translation>Про програму</translation>
+        <translation>&amp;Про програму</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1696"/>
+        <location filename="../mainwindow.ui" line="1688"/>
         <source>&amp;Manual</source>
-        <translation>Посібник користувача</translation>
+        <translation>Посібник &amp;користувача</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1699"/>
+        <location filename="../mainwindow.ui" line="1691"/>
         <source>F1</source>
         <translation>F1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1704"/>
+        <location filename="../mainwindow.ui" line="1696"/>
         <source>Server &amp;Properties</source>
-        <translation>Властивості сервера</translation>
+        <translation>&amp;Властивості сервера</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1707"/>
+        <location filename="../mainwindow.ui" line="1699"/>
         <source>F9</source>
         <translation>F9</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1712"/>
+        <location filename="../mainwindow.ui" line="1704"/>
         <source>&amp;Create Channel</source>
-        <translation>Створити канал</translation>
+        <translation>&amp;Створити канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1715"/>
+        <location filename="../mainwindow.ui" line="1707"/>
         <source>F7</source>
         <translation>F7</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1720"/>
+        <location filename="../mainwindow.ui" line="1712"/>
         <source>&amp;Update Channel</source>
-        <translation>Оновити канал</translation>
+        <translation>&amp;Редагувати канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1723"/>
+        <location filename="../mainwindow.ui" line="1715"/>
         <source>Shift+F7</source>
         <translation>Shift+F7</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1728"/>
+        <location filename="../mainwindow.ui" line="1720"/>
         <source>&amp;Delete Channel</source>
-        <translation>Видалити канал</translation>
+        <translation>&amp;Видалити канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1731"/>
+        <location filename="../mainwindow.ui" line="1723"/>
         <source>F8</source>
         <translation>F8</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1736"/>
+        <location filename="../mainwindow.ui" line="1728"/>
         <source>&amp;Join Channel</source>
-        <translation>Приєднатися до каналу</translation>
+        <translation>&amp;Приєднатися до каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1739"/>
+        <location filename="../mainwindow.ui" line="1731"/>
         <source>Ctrl+J</source>
         <translation>CTRL+J</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1759"/>
+        <location filename="../mainwindow.ui" line="1751"/>
         <source>Enable Voice &amp;Activation</source>
-        <translation>Увімкнути активацію голосом</translation>
+        <translation>Увімкнути &amp;активацію голосом</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1762"/>
+        <location filename="../mainwindow.ui" line="1754"/>
         <source>Ctrl+Shift+A</source>
         <translation>Ctrl+Shift+A</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1767"/>
+        <location filename="../mainwindow.ui" line="1759"/>
         <source>Change &amp;Nickname</source>
-        <translation>Змінити псевдонім</translation>
+        <translation>&amp;Змінити псевдонім</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1770"/>
+        <location filename="../mainwindow.ui" line="1762"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1775"/>
+        <location filename="../mainwindow.ui" line="1767"/>
         <source>Change &amp;Status</source>
-        <translation>Змінити статус</translation>
+        <translation>З&amp;мінити статус</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1778"/>
+        <location filename="../mainwindow.ui" line="1770"/>
         <source>F6</source>
         <translation>F6</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1783"/>
+        <location filename="../mainwindow.ui" line="1775"/>
         <source>&amp;View User Information</source>
-        <translation>Інформація про користувача</translation>
+        <translation>&amp;Переглянути інформацію про користувача</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1786"/>
+        <location filename="../mainwindow.ui" line="1778"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1806"/>
+        <location filename="../mainwindow.ui" line="1798"/>
         <source>Mute &amp;All</source>
-        <translation>Вимкнути звук усіх</translation>
+        <translation>Вимкнути звук &amp;усіх</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1809"/>
+        <location filename="../mainwindow.ui" line="1801"/>
         <source>Ctrl+M</source>
         <translation>Ctrl+M</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1814"/>
+        <location filename="../mainwindow.ui" line="1806"/>
         <source>Up&amp;load File</source>
-        <translation>Вивантажити файл</translation>
+        <translation>Вив&amp;антажити файл</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1817"/>
+        <location filename="../mainwindow.ui" line="1809"/>
         <source>Shift+F5</source>
         <translation>Shift+F5</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1822"/>
+        <location filename="../mainwindow.ui" line="1814"/>
         <source>D&amp;ownload File</source>
-        <translation>Завантажити файл</translation>
+        <translation>Завантажити &amp;файл</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1825"/>
+        <location filename="../mainwindow.ui" line="1817"/>
         <source>Shift+F6</source>
         <translation>Shift+F6</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1830"/>
+        <location filename="../mainwindow.ui" line="1822"/>
         <source>Dele&amp;te File</source>
-        <translation>Видалити файл</translation>
+        <translation>В&amp;идалити файл</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1833"/>
+        <location filename="../mainwindow.ui" line="1825"/>
         <source>Shift+Del</source>
         <translation>Shift+Del</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1838"/>
+        <location filename="../mainwindow.ui" line="1830"/>
         <source>&amp;Banned Users</source>
-        <translation>Заблоковані користувачі</translation>
+        <translation>&amp;Заблоковані користувачі</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1841"/>
+        <location filename="../mainwindow.ui" line="1833"/>
         <source>Ctrl+Shift+B</source>
         <translation>Ctrl+Shift+B</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1846"/>
+        <location filename="../mainwindow.ui" line="1838"/>
         <source>&amp;User Accounts</source>
-        <translation>Облікові записи користувачів</translation>
+        <translation>&amp;Облікові записи користувачів</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1849"/>
+        <location filename="../mainwindow.ui" line="1841"/>
         <source>Ctrl+Shift+L</source>
         <translation>Ctrl+Shift+L</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1854"/>
+        <location filename="../mainwindow.ui" line="1846"/>
         <source>&amp;Save Configuration</source>
-        <translation>Зберегти конфігурацію</translation>
+        <translation>З&amp;берегти конфігурацію</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1857"/>
+        <location filename="../mainwindow.ui" line="1849"/>
         <source>Ctrl+Shift+S</source>
         <translation>Ctrl+Shift+S</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1862"/>
+        <location filename="../mainwindow.ui" line="1854"/>
         <source>&amp;View Channel Info</source>
-        <translation>Інформація про канал</translation>
+        <translation>&amp;Переглянути інформацію про канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1886"/>
+        <location filename="../mainwindow.ui" line="1878"/>
         <source>M&amp;essages</source>
-        <translation>Повідомлення</translation>
+        <translation>Приватний &amp;чат</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1889"/>
+        <location filename="../mainwindow.ui" line="1881"/>
         <source>Ctrl+E</source>
         <translation>Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1894"/>
+        <location filename="../mainwindow.ui" line="1886"/>
         <source>Kick and &amp;Ban From Server</source>
-        <translation>Вигнати та заблокувати на сервері</translation>
+        <translation>&amp;Вигнати та заблокувати на сервері</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2350"/>
+        <location filename="../mainwindow.ui" line="2323"/>
         <source>Ctrl+Shift+R</source>
         <translation>Ctrl+Shift+R</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2459"/>
+        <location filename="../mainwindow.ui" line="2424"/>
         <source>Ctrl+Alt+Shift+M</source>
         <translation>Ctrl+Alt+Shift+M</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1906"/>
+        <location filename="../mainwindow.ui" line="1898"/>
         <source>&amp;Op</source>
-        <translation>Оператор</translation>
+        <translation>&amp;Права оператора</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="526"/>
         <source>M&amp;edia</source>
-        <translation>Медіа</translation>
+        <translation>&amp;Медіа</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="534"/>
@@ -2575,32 +2673,32 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1333"/>
         <source>S&amp;ound Configuration</source>
-        <translation>Параметри звуку</translation>
+        <translation>П&amp;араметри звуку</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1337"/>
         <source>&amp;Input Devices</source>
-        <translation>Пристрої введення</translation>
+        <translation>&amp;Пристрої введення</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1342"/>
         <source>&amp;Output Devices</source>
-        <translation>Пристрої виведення</translation>
+        <translation>Пристрої &amp;виведення</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1371"/>
         <source>&amp;Notifications</source>
-        <translation>Сповіщення</translation>
+        <translation>С&amp;повіщення</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1449"/>
         <source>&amp;User Information</source>
-        <translation>Інформація про користувача</translation>
+        <translation>І&amp;нформація про користувача</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1456"/>
         <source>&amp;Transmit Control</source>
-        <translation>Керування передаванням</translation>
+        <translation>&amp;Керування передаванням</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1497"/>
@@ -2608,2330 +2706,2273 @@ p, li { white-space: pre-wrap; }
         <translation>Трансляція в канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1626"/>
+        <location filename="../mainwindow.ui" line="1618"/>
         <source>&amp;Enable Echo Cancellation</source>
-        <translation>Увімкнути Усунення еха</translation>
+        <translation>&amp;Увімкнути усунення відлуння</translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.ui" line="1626"/>
+        <source>Enable &amp;Automatic Gain Control</source>
+        <translation>Увімкнути &amp;автоматичне регулювання підсилення</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1634"/>
-        <source>Enable &amp;Automatic Gain Control</source>
-        <translation>Увімкнути автоматичне регулювання підсилення</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="1642"/>
         <source>Enable &amp;Denoising</source>
-        <translation>Увімкнути шумозаглушення</translation>
+        <translation>Увімкнути &amp;шумозаглушення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1660"/>
+        <location filename="../mainwindow.ui" line="1652"/>
         <source>&amp;Speak Client Statistics</source>
-        <translation>Озвучити статистику клієнта</translation>
+        <translation>&amp;Озвучити статистику клієнта</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1663"/>
+        <location filename="../mainwindow.ui" line="1655"/>
         <source>Ctrl+T</source>
         <translation>Ctrl+T</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1683"/>
+        <location filename="../mainwindow.ui" line="1675"/>
         <source>&amp;Check for Update</source>
-        <translation>Перевірити наявність оновлень</translation>
+        <translation>Перевірити &amp;наявність оновлень</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1747"/>
+        <location filename="../mainwindow.ui" line="1739"/>
         <source>Ctrl+L</source>
         <translation>Ctrl+L</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1791"/>
+        <location filename="../mainwindow.ui" line="1783"/>
         <source>&amp;Speak User Information</source>
-        <translation>Озвучити інформацію про користувача</translation>
+        <translation>&amp;Озвучити інформацію про користувача</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1794"/>
+        <location filename="../mainwindow.ui" line="1786"/>
         <source>Ctrl+G</source>
         <translation>Ctrl+G</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1870"/>
+        <location filename="../mainwindow.ui" line="1862"/>
         <source>&amp;Speak Channel Info</source>
-        <translation>Озвучити інформацію про канал</translation>
+        <translation>&amp;Озвучити інформацію про канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1873"/>
+        <location filename="../mainwindow.ui" line="1865"/>
         <source>Ctrl+Alt+G</source>
         <translation>Ctrl+Alt+G</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1878"/>
+        <location filename="../mainwindow.ui" line="1870"/>
         <source>S&amp;peak Channel State</source>
-        <translation>Озвучити стан каналу</translation>
+        <translation>Озвучити &amp;стан каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1881"/>
+        <location filename="../mainwindow.ui" line="1873"/>
         <source>Ctrl+Shift+G</source>
         <translation>Ctrl+Shift+G</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1909"/>
+        <location filename="../mainwindow.ui" line="1901"/>
         <source>Ctrl+O</source>
         <translation>Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1914"/>
+        <location filename="../mainwindow.ui" line="1906"/>
         <source>&amp;Volume</source>
-        <translation>Гучність</translation>
+        <translation>&amp;Гучність</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1917"/>
+        <location filename="../mainwindow.ui" line="1909"/>
         <source>Ctrl+U</source>
         <translation>Ctrl+U</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1929"/>
+        <location filename="../mainwindow.ui" line="1921"/>
         <source>V&amp;oice</source>
-        <translation>Голос</translation>
+        <translation>&amp;Голос</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1932"/>
+        <location filename="../mainwindow.ui" line="1924"/>
         <source>Ctrl+4</source>
         <translation>Ctrl+4</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1944"/>
+        <location filename="../mainwindow.ui" line="1936"/>
         <source>&amp;User Messages</source>
-        <translation>Повідомлення користувачів</translation>
+        <translation>Пр&amp;иватні повідомлення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1947"/>
+        <location filename="../mainwindow.ui" line="1939"/>
         <source>Ctrl+1</source>
         <translation>Ctrl+1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1955"/>
+        <location filename="../mainwindow.ui" line="1947"/>
         <source>&amp;Channel Messages</source>
-        <translation>Повідомлення каналу</translation>
+        <translation>&amp;Повідомлення каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1958"/>
+        <location filename="../mainwindow.ui" line="1950"/>
         <source>Ctrl+2</source>
         <translation>Ctrl+2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1973"/>
+        <location filename="../mainwindow.ui" line="1965"/>
         <source>Ctrl+5</source>
         <translation>Ctrl+5</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1981"/>
+        <location filename="../mainwindow.ui" line="1973"/>
         <source>&amp;Broadcast Messages</source>
-        <translation>Загальні повідомлення</translation>
+        <translation>&amp;Загальні повідомлення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1984"/>
+        <location filename="../mainwindow.ui" line="1976"/>
         <source>Ctrl+3</source>
         <translation>Ctrl+3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1996"/>
+        <location filename="../mainwindow.ui" line="1988"/>
         <source>Enable &amp;Video Transmission</source>
-        <translation>Увімкнути передавання відео</translation>
+        <translation>Увімкнути передавання &amp;відео</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1999"/>
+        <location filename="../mainwindow.ui" line="1991"/>
         <source>Ctrl+Shift+V</source>
         <translation>Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2007"/>
-        <source>&amp;Stream Audio File to Channel</source>
-        <translation>Транслювати аудіофайл у канал</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2010"/>
-        <source>Ctrl+W</source>
-        <translation>Ctrl+W</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2015"/>
-        <source>Stream Audio &amp;File to User</source>
-        <translation>Транслювати аудіофайл користувачеві</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2018"/>
-        <source>Ctrl+Shift+W</source>
-        <translation>Ctrl+Shift+W</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2030"/>
+        <location filename="../mainwindow.ui" line="2003"/>
         <source>Record Conversations to &amp;Disk</source>
-        <translation>Записувати розмови на диск</translation>
+        <translation>&amp;Записувати розмови на диск</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2033"/>
+        <location filename="../mainwindow.ui" line="2006"/>
         <source>Specify a folder where audio from users will be stored</source>
         <translation>Вкажіть папку, де зберігатимуться аудіофайли від користувачів</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2036"/>
+        <location filename="../mainwindow.ui" line="2009"/>
         <source>Ctrl+Alt+A</source>
         <translation>Ctrl+Alt+A</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2048"/>
+        <location filename="../mainwindow.ui" line="2021"/>
         <source>Intercept User Messages</source>
-        <translation>Перехоплювати повідомлення користувачів</translation>
+        <translation>Перехоплення приватних повідомлень</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2051"/>
+        <location filename="../mainwindow.ui" line="2024"/>
         <source>Ctrl+Shift+1</source>
         <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2059"/>
+        <location filename="../mainwindow.ui" line="2032"/>
         <source>Intercept Channel Messages</source>
         <translation>Перехоплення повідомлень каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2062"/>
+        <location filename="../mainwindow.ui" line="2035"/>
         <source>Ctrl+Shift+2</source>
         <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2074"/>
+        <location filename="../mainwindow.ui" line="2047"/>
         <source>Intercept Voice</source>
         <translation>Перехоплення голосу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2077"/>
+        <location filename="../mainwindow.ui" line="2050"/>
         <source>Ctrl+Shift+4</source>
         <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2089"/>
+        <location filename="../mainwindow.ui" line="2062"/>
         <source>Intercept Video</source>
-        <translation>Перехоплювати відео</translation>
+        <translation>Перехоплення відео</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2092"/>
+        <location filename="../mainwindow.ui" line="2065"/>
         <source>Ctrl+Shift+5</source>
         <translation>Ctrl+Shift+5</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2097"/>
+        <location filename="../mainwindow.ui" line="2070"/>
         <source>&amp;Broadcast Message</source>
-        <translation>Загальне повідомлення</translation>
+        <translation>Загальне &amp;повідомлення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2105"/>
+        <location filename="../mainwindow.ui" line="2078"/>
         <source>&amp;Increase Voice Volume</source>
-        <translation>Збільшити гучність голосу</translation>
+        <translation>&amp;Збільшити гучність голосу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2113"/>
+        <location filename="../mainwindow.ui" line="2086"/>
         <source>&amp;Lower Voice Volume</source>
-        <translation>Зменшити гучність голосу</translation>
+        <translation>Зменшити &amp;гучність голосу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2121"/>
+        <location filename="../mainwindow.ui" line="2094"/>
         <source>&amp;Store User(s) for Move</source>
-        <translation>Вибрати користувачів для переміщення</translation>
+        <translation>Позначити &amp;користувачів для переміщення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2124"/>
+        <location filename="../mainwindow.ui" line="2097"/>
         <source>Ctrl+Alt+X</source>
         <translation>Ctrl+Alt+X</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2129"/>
+        <location filename="../mainwindow.ui" line="2102"/>
         <source>&amp;Move User(s)</source>
-        <translation>Перемістити користувачів</translation>
+        <translation>&amp;Перемістити користувачів</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2132"/>
+        <location filename="../mainwindow.ui" line="2105"/>
         <source>Ctrl+Alt+V</source>
         <translation>Ctrl+Alt+V</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2137"/>
+        <location filename="../mainwindow.ui" line="2110"/>
         <source>Move Users &amp;Dialog</source>
-        <translation>Вікно переміщення користувачів</translation>
+        <translation>&amp;Вікно переміщення користувачів</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2140"/>
+        <location filename="../mainwindow.ui" line="2113"/>
         <source>Ctrl+Alt+M</source>
         <translation>Ctrl+Alt+M</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2149"/>
+        <location filename="../mainwindow.ui" line="2122"/>
         <source>&amp;BearWare.dk Website</source>
-        <translation>Сайт BearWare.dk</translation>
+        <translation>&amp;Сайт BearWare.dk</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2157"/>
+        <location filename="../mainwindow.ui" line="2130"/>
         <source>Allow V&amp;oice Transmission</source>
-        <translation>Дозволити передавання голосу</translation>
+        <translation>Дозволити &amp;передавання голосу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2160"/>
+        <location filename="../mainwindow.ui" line="2133"/>
         <source>Ctrl+Alt+Q</source>
         <translation>Ctrl+Alt+Q</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2168"/>
+        <location filename="../mainwindow.ui" line="2141"/>
         <source>Allow Video Transmission</source>
         <translation>Дозволити передавання відео</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2171"/>
+        <location filename="../mainwindow.ui" line="2144"/>
         <source>Ctrl+Alt+W</source>
         <translation>Ctrl+Alt+W</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2179"/>
+        <location filename="../mainwindow.ui" line="2152"/>
         <source>Allow All V&amp;oice Transmission</source>
-        <translation>Дозволити усім передавання голосу</translation>
+        <translation>&amp;Дозволити всім передавання голосу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2182"/>
+        <location filename="../mainwindow.ui" line="2155"/>
         <source>Ctrl+Alt+Shift+Q</source>
         <translation>Ctrl+Alt+Shift+Q</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2190"/>
+        <location filename="../mainwindow.ui" line="2163"/>
         <source>Allow All Video Transmission</source>
-        <translation>Дозволити усім передавання відео</translation>
+        <translation>Дозволити всім передавання відео</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2193"/>
+        <location filename="../mainwindow.ui" line="2166"/>
         <source>Ctrl+Alt+Shift+W</source>
         <translation>Ctrl+Alt+Shift+W</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2198"/>
+        <location filename="../mainwindow.ui" line="2171"/>
         <source>Server S&amp;tatistics</source>
-        <translation>Статистика сервера</translation>
+        <translation>&amp;Статистика сервера</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2201"/>
+        <location filename="../mainwindow.ui" line="2174"/>
         <source>Shift+F9</source>
         <translation>Shift+F9</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2206"/>
+        <location filename="../mainwindow.ui" line="2179"/>
         <source>&amp;New Client Instance</source>
-        <translation>Запустити ще одну копію клієнта</translation>
+        <translation>Нова &amp;копія програми…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2209"/>
+        <location filename="../mainwindow.ui" line="2182"/>
         <source>Ctrl+N</source>
         <translation>Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2217"/>
+        <location filename="../mainwindow.ui" line="2190"/>
         <source>&amp;Online Users</source>
-        <translation>Користувачі онлайн</translation>
+        <translation>&amp;Користувачі онлайн</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2220"/>
+        <location filename="../mainwindow.ui" line="2193"/>
         <source>Ctrl+Shift+U</source>
         <translation>Ctrl+Shift+U</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2336"/>
+        <location filename="../mainwindow.ui" line="2309"/>
         <source>Pause/Resume Stream</source>
-        <translation>Призупинити/Відновити потік</translation>
+        <translation>Призупинити/Відновити трансляцію</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2339"/>
+        <location filename="../mainwindow.ui" line="2312"/>
         <source>Ctrl+P</source>
         <translation>Ctrl+P</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2347"/>
+        <location filename="../mainwindow.ui" line="2320"/>
         <source>&amp;Generate tt:// URL to Clipboard</source>
-        <translation>Копіювати tt:// посилання у буфер обміну</translation>
+        <translation>&amp;Копіювати посилання tt:// у буфер обміну</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2557"/>
+        <location filename="../mainwindow.ui" line="2522"/>
         <source>Toggle &amp;Question Mode</source>
-        <translation>Увімкнути/вимкнути режим запитання</translation>
+        <translation>&amp;Режим запитання</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2563"/>
+        <location filename="../mainwindow.ui" line="2528"/>
         <source>Ctrl+F6</source>
         <translation>Ctrl+F6</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2576"/>
+        <location filename="../mainwindow.ui" line="2536"/>
         <source>&amp;Relay Voice Stream</source>
-        <translation>Ретранслювати голосовий потік</translation>
+        <translation>&amp;Ретранслювати голосовий потік</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2584"/>
+        <location filename="../mainwindow.ui" line="2544"/>
         <source>Relay Media &amp;File Stream</source>
-        <translation>Ретранслювати потік медіафайлу</translation>
+        <translation>Ретранслювати потік &amp;медіафайлу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2560"/>
+        <location filename="../mainwindow.ui" line="2525"/>
         <source>Show blinking icon</source>
         <translation>Показувати миготливу піктограму</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2232"/>
+        <location filename="../mainwindow.ui" line="2205"/>
         <source>Enable Desktop Sharing</source>
-        <translation>Увімкнути спільний доступ до робочого столу</translation>
+        <translation>Увімкнути передавання робочого столу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2235"/>
+        <location filename="../mainwindow.ui" line="2208"/>
         <source>Ctrl+Shift+D</source>
         <translation>Ctrl+Shift+D</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2243"/>
+        <location filename="../mainwindow.ui" line="2216"/>
         <source>Enable Text-To-Speech Events</source>
-        <translation>Увімкнути синтез мовлення для подій</translation>
+        <translation>Увімкнути озвучення подій</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2246"/>
+        <location filename="../mainwindow.ui" line="2219"/>
         <source>Ctrl+Alt+S</source>
         <translation>Ctrl+Alt+S</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2254"/>
+        <location filename="../mainwindow.ui" line="2227"/>
         <source>Enable Sound Events</source>
-        <translation>Увімкнути звукові сповіщення</translation>
+        <translation>Увімкнути звуки подій</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2257"/>
+        <location filename="../mainwindow.ui" line="2230"/>
         <source>Ctrl+Alt+Z</source>
         <translation>Ctrl+Alt+Z</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2265"/>
+        <location filename="../mainwindow.ui" line="2238"/>
         <source>Allow Desktop Transmission</source>
         <translation>Дозволити передавання робочого столу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2268"/>
+        <location filename="../mainwindow.ui" line="2241"/>
         <source>Ctrl+Alt+E</source>
         <translation>Ctrl+Alt+E</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2276"/>
+        <location filename="../mainwindow.ui" line="2249"/>
         <source>Allow All Desktop Transmission</source>
-        <translation>Дозволити усім передавання робочого столу</translation>
+        <translation>Дозволити всім передавання робочого столу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2279"/>
+        <location filename="../mainwindow.ui" line="2252"/>
         <source>Ctrl+Alt+Shift+E</source>
         <translation>Ctrl+Alt+Shift+E</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2291"/>
+        <location filename="../mainwindow.ui" line="2264"/>
         <source>&amp;Desktop</source>
-        <translation>Робочий стіл</translation>
+        <translation>&amp;Робочий стіл</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2294"/>
+        <location filename="../mainwindow.ui" line="2267"/>
         <source>Ctrl+6</source>
         <translation>Ctrl+6</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2306"/>
+        <location filename="../mainwindow.ui" line="2279"/>
         <source>Intercept Desktop</source>
         <translation>Перехоплення робочого столу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2309"/>
+        <location filename="../mainwindow.ui" line="2282"/>
         <source>Ctrl+Shift+6</source>
         <translation>Ctrl+Shift+6</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2321"/>
+        <location filename="../mainwindow.ui" line="2294"/>
         <source>Stream &amp;Media File to Channel</source>
-        <translation>Транслювати медіафайл у канал</translation>
+        <translation>&amp;Транслювати медіафайл у канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2324"/>
+        <location filename="../mainwindow.ui" line="2297"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2362"/>
+        <location filename="../mainwindow.ui" line="2335"/>
         <source>Desktop Acce&amp;ss</source>
-        <translation>Керування робочим столом</translation>
+        <translation>&amp;Керування робочим столом</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2374"/>
+        <location filename="../mainwindow.ui" line="2347"/>
         <source>Allow Desktop Access</source>
         <translation>Дозволити керування робочим столом</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2377"/>
+        <location filename="../mainwindow.ui" line="2350"/>
         <source>Ctrl+7</source>
         <translation>Ctrl+7</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2385"/>
-        <source>&amp;Deny</source>
-        <translation>Заборонити</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2397"/>
+        <location filename="../mainwindow.ui" line="2362"/>
         <source>Media File Stream</source>
         <translation>Потік медіафайлу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2400"/>
+        <location filename="../mainwindow.ui" line="2365"/>
         <source>Ctrl+8</source>
         <translation>Ctrl+8</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2412"/>
+        <location filename="../mainwindow.ui" line="2377"/>
         <source>Intercept Media File Stream</source>
-        <translation>Перехоплювати потік медіафайлу</translation>
+        <translation>Перехоплення потоку медіафайлу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2415"/>
+        <location filename="../mainwindow.ui" line="2380"/>
         <source>Ctrl+Shift+8</source>
         <translation>Ctrl+Shift+8</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2423"/>
+        <location filename="../mainwindow.ui" line="2388"/>
         <source>Allow Media File Transmission</source>
-        <translation>Дозволити передавання медіафайлів</translation>
+        <translation>Дозволити трансляцію медіафайлів</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2426"/>
+        <location filename="../mainwindow.ui" line="2391"/>
         <source>Ctrl+Alt+R</source>
         <translation>Ctrl+Alt+R</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2434"/>
+        <location filename="../mainwindow.ui" line="2399"/>
         <source>Allow All Media File Transmission</source>
-        <translation>Дозволити усім передавання медіафайлів</translation>
+        <translation>Дозволити всім трансляцію медіафайлів</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2437"/>
+        <location filename="../mainwindow.ui" line="2402"/>
         <source>Ctrl+Alt+Shift+R</source>
         <translation>Ctrl+Alt+Shift+R</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2445"/>
+        <location filename="../mainwindow.ui" line="2410"/>
         <source>Mu&amp;te Voice</source>
-        <translation>Вимкнути голос</translation>
+        <translation>&amp;Вимкнути голос</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2448"/>
+        <location filename="../mainwindow.ui" line="2413"/>
         <source>Ctrl+Shift+M</source>
         <translation>Ctrl+Shift+M</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2456"/>
+        <location filename="../mainwindow.ui" line="2421"/>
         <source>Mute Media File</source>
         <translation>Вимкнути звук медіафайлу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2464"/>
+        <location filename="../mainwindow.ui" line="2429"/>
         <source>Kick From Channel</source>
         <translation>Вигнати з каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2467"/>
+        <location filename="../mainwindow.ui" line="2432"/>
         <source>Ctrl+K</source>
         <translation>Ctrl+K</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2472"/>
+        <location filename="../mainwindow.ui" line="2437"/>
         <source>Kick From Server</source>
         <translation>Вигнати з сервера</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2475"/>
+        <location filename="../mainwindow.ui" line="2440"/>
         <source>Ctrl+Alt+K</source>
         <translation>Ctrl+Alt+K</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2480"/>
+        <location filename="../mainwindow.ui" line="2445"/>
         <source>Increase Media File Volume</source>
         <translation>Збільшити гучність медіафайлу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2488"/>
+        <location filename="../mainwindow.ui" line="2453"/>
         <source>Lower Media File Volume</source>
         <translation>Зменшити гучність медіафайлу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2496"/>
+        <location filename="../mainwindow.ui" line="2461"/>
         <source>R&amp;eset Preferences to Default</source>
-        <translation>Скинути налаштування до типових</translation>
+        <translation>Скинути налаштування &amp;до типових</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2501"/>
+        <location filename="../mainwindow.ui" line="2466"/>
         <source>Kick and Ban From &amp;Channel</source>
-        <translation>Вигнати та заблокувати в каналі</translation>
+        <translation>Вигнати &amp;та заблокувати в каналі</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2504"/>
+        <location filename="../mainwindow.ui" line="2469"/>
         <source>Ctrl+B</source>
         <translation>Ctrl+B</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2509"/>
+        <location filename="../mainwindow.ui" line="2474"/>
         <source>Banned Users From Channel</source>
         <translation>Заблоковані користувачі каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2512"/>
+        <location filename="../mainwindow.ui" line="2477"/>
         <source>Ctrl+Alt+Shift+B</source>
         <translation>Ctrl+Alt+Shift+B</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2520"/>
+        <location filename="../mainwindow.ui" line="2485"/>
         <source>Allow Channel Text Messages</source>
-        <translation>Дозволити текстові повідомлення каналу</translation>
+        <translation>Дозволити надсилати повідомлення в канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2523"/>
+        <location filename="../mainwindow.ui" line="2488"/>
         <source>Ctrl+Alt+T</source>
         <translation>Ctrl+Alt+T</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2531"/>
+        <location filename="../mainwindow.ui" line="2496"/>
         <source>Allow All Channel Text Messages</source>
-        <translation>Дозволити усім текстові повідомлення каналу</translation>
+        <translation>Дозволити всім надсилати повідомлення в канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2534"/>
+        <location filename="../mainwindow.ui" line="2499"/>
         <source>Ctrl+Alt+Shift+T</source>
         <translation>Ctrl+Alt+Shift+T</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2542"/>
+        <location filename="../mainwindow.ui" line="2507"/>
         <source>&amp;Hear Myself</source>
-        <translation>Слухати себе</translation>
+        <translation>&amp;Слухати себе</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2545"/>
+        <location filename="../mainwindow.ui" line="2510"/>
         <source>Ctrl+Shift+3</source>
         <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="985"/>
-        <location filename="../mainwindow.cpp" line="2798"/>
+        <location filename="../mainwindow.cpp" line="1104"/>
+        <location filename="../mainwindow.cpp" line="2923"/>
         <source>Firewall exception</source>
         <translation>Виняток брандмауера</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="986"/>
+        <location filename="../mainwindow.cpp" line="1105"/>
         <source>Failed to remove %1 from Windows Firewall exceptions.</source>
         <translation>Не вдалося видалити %1 із винятків брандмауера Windows.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1002"/>
+        <location filename="../mainwindow.cpp" line="1121"/>
         <source>Startup arguments</source>
         <translation>Аргументи запуску</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1003"/>
+        <location filename="../mainwindow.cpp" line="1122"/>
         <source>Program argument &quot;%1&quot; is unrecognized.</source>
-        <translation>Аргумент програми &quot;%1&quot; не розпізнано.</translation>
+        <translation>Аргумент програми «%1» не розпізнано.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1064"/>
+        <location filename="../mainwindow.cpp" line="1183"/>
         <source>Failed to connect to %1 TCP port %2 UDP port %3</source>
-        <translation>Не вдалося з&apos;єднатися з %1 (TCP: %2, UDP: %3)</translation>
+        <translation>Не вдалося підключитися до %1 (TCP: %2, UDP: %3)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="728"/>
+        <location filename="../mainwindow.cpp" line="851"/>
         <source>Translate</source>
         <translation>Переклад</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="878"/>
-        <source>%1 has detected usage of a screenreader on your computer. Do you wish to enable accessibility options offered by %1 with recommended settings?</source>
-        <translation>%1 виявив використання скрінрідера на вашому комп&apos;ютері. Бажаєте увімкнути спеціальні можливості %1 із рекомендованими налаштуваннями?</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="843"/>
+        <location filename="../mainwindow.cpp" line="968"/>
         <source>The sound pack %1 does not exist. Would you like to use the default sound pack?</source>
         <translation>Звуковий пакет %1 не існує. Бажаєте використовувати типовий звуковий пакет?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1080"/>
-        <location filename="../mainwindow.cpp" line="1084"/>
+        <location filename="../mainwindow.cpp" line="1199"/>
+        <location filename="../mainwindow.cpp" line="1203"/>
         <source>Connection lost to %1 TCP port %2 UDP port %3</source>
         <translation>Втрачено з&apos;єднання з %1 (TCP: %2, UDP: %3)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1256"/>
-        <location filename="../mainwindow.cpp" line="1257"/>
-        <location filename="../mainwindow.cpp" line="1295"/>
-        <location filename="../mainwindow.cpp" line="1296"/>
-        <location filename="../mainwindow.cpp" line="3157"/>
-        <location filename="../mainwindow.cpp" line="3211"/>
-        <location filename="../mainwindow.cpp" line="5186"/>
-        <location filename="../mainwindow.cpp" line="6193"/>
+        <location filename="../mainwindow.cpp" line="1375"/>
+        <location filename="../mainwindow.cpp" line="1376"/>
+        <location filename="../mainwindow.cpp" line="1414"/>
+        <location filename="../mainwindow.cpp" line="1415"/>
+        <location filename="../mainwindow.cpp" line="3300"/>
+        <location filename="../mainwindow.cpp" line="3354"/>
+        <location filename="../mainwindow.cpp" line="5235"/>
+        <location filename="../mainwindow.cpp" line="6243"/>
         <source>root</source>
         <translation>кореневий</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1105"/>
-        <location filename="../mainwindow.cpp" line="1108"/>
+        <location filename="../mainwindow.cpp" line="1224"/>
+        <location filename="../mainwindow.cpp" line="1227"/>
         <source>Kicked from server</source>
         <translation>Вигнано з сервера</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1106"/>
+        <location filename="../mainwindow.cpp" line="1225"/>
         <source>You have been kicked from server by %1</source>
         <translation>Вас вигнав із сервера користувач %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1109"/>
+        <location filename="../mainwindow.cpp" line="1228"/>
         <source>You have been kicked from server by unknown user</source>
         <translation>Вас вигнав із сервера невідомий користувач</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1125"/>
-        <location filename="../mainwindow.cpp" line="1128"/>
+        <location filename="../mainwindow.cpp" line="1244"/>
+        <location filename="../mainwindow.cpp" line="1247"/>
         <source>Kicked from channel</source>
         <translation>Вигнано з каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1126"/>
+        <location filename="../mainwindow.cpp" line="1245"/>
         <source>You have been kicked from channel by %1</source>
         <translation>Вас вигнав із каналу користувач %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1129"/>
+        <location filename="../mainwindow.cpp" line="1248"/>
         <source>You have been kicked from channel by unknown user</source>
         <translation>Вас вигнав із каналу невідомий користувач</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1388"/>
-        <location filename="../mainwindow.cpp" line="5764"/>
+        <location filename="../mainwindow.cpp" line="1507"/>
+        <location filename="../mainwindow.cpp" line="5814"/>
         <source>Failed to download file %1</source>
         <translation>Не вдалося завантажити файл %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1392"/>
-        <location filename="../mainwindow.cpp" line="6725"/>
+        <location filename="../mainwindow.cpp" line="1511"/>
+        <location filename="../mainwindow.cpp" line="6781"/>
         <source>Failed to upload file %1</source>
         <translation>Не вдалося вивантажити файл %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1405"/>
+        <location filename="../mainwindow.cpp" line="1524"/>
         <source>Failed to initialize sound input device</source>
         <translation>Не вдалося ініціалізувати пристрій введення звуку</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1407"/>
+        <location filename="../mainwindow.cpp" line="1526"/>
         <source>Failed to initialize sound output device</source>
         <translation>Не вдалося ініціалізувати пристрій виведення звуку</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1409"/>
+        <location filename="../mainwindow.cpp" line="1528"/>
         <source>Failed to initialize audio codec</source>
         <translation>Не вдалося ініціалізувати аудіокодек</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1416"/>
+        <location filename="../mainwindow.cpp" line="1535"/>
         <source>Internal message queue overloaded</source>
         <translation>Внутрішня черга повідомлень перевантажена</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1422"/>
+        <location filename="../mainwindow.cpp" line="1541"/>
         <source>Internal Error</source>
         <translation>Внутрішня помилка</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1448"/>
+        <location filename="../mainwindow.cpp" line="1567"/>
         <source>Streaming from %1 started</source>
         <translation>Трансляція від %1 розпочалася</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1472"/>
+        <location filename="../mainwindow.cpp" line="1591"/>
         <source>Error streaming media file to channel</source>
         <translation>Помилка трансляції медіафайлу в канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1476"/>
+        <location filename="../mainwindow.cpp" line="1595"/>
         <source>Started streaming media file to channel</source>
         <translation>Розпочато трансляцію медіафайлу в канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1479"/>
+        <location filename="../mainwindow.cpp" line="1598"/>
         <source>Finished streaming media file to channel</source>
         <translation>Завершено трансляцію медіафайлу в канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1486"/>
+        <location filename="../mainwindow.cpp" line="1605"/>
         <source>Aborted streaming media file to channel</source>
         <translation>Трансляцію медіафайлу в канал перервано</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1537"/>
-        <location filename="../mainwindow.cpp" line="1565"/>
+        <location filename="../mainwindow.cpp" line="1656"/>
+        <location filename="../mainwindow.cpp" line="1684"/>
         <source>New video session from %1</source>
         <translation>Новий відеосеанс від %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1590"/>
+        <location filename="../mainwindow.cpp" line="1709"/>
         <source>New desktop session from %1</source>
         <translation>Новий сеанс робочого столу від %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1617"/>
+        <location filename="../mainwindow.cpp" line="1736"/>
         <source>Your desktop session was cancelled</source>
         <translation>Ваш сеанс робочого столу було скасовано</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1628"/>
+        <location filename="../mainwindow.cpp" line="1747"/>
         <source>Writing audio file %1 for %2</source>
         <translation>Триває запис аудіофайлу %1 для %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1633"/>
+        <location filename="../mainwindow.cpp" line="1752"/>
         <source>Failed to write audio file %1 for %2</source>
         <translation>Не вдалося записати аудіофайл %1 для %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1638"/>
+        <location filename="../mainwindow.cpp" line="1757"/>
         <source>Finished writing to audio file %1</source>
         <translation>Запис в аудіофайл %1 завершено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1642"/>
+        <location filename="../mainwindow.cpp" line="1761"/>
         <source>Aborted audio file %1</source>
         <translation>Запис аудіофайлу %1 перервано</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2033"/>
+        <location filename="../mainwindow.cpp" line="2153"/>
         <source>Banned Users in Channel %1</source>
         <translation>Заблоковані користувачі в каналі %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2009"/>
+        <location filename="../mainwindow.cpp" line="2129"/>
         <source>Cannot join channel %1</source>
         <translation>Не вдалося приєднатися до каналу %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2094"/>
+        <location filename="../mainwindow.cpp" line="2214"/>
         <source>Using sound input: %1</source>
         <translation>Пристрій введення звуку: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2094"/>
+        <location filename="../mainwindow.cpp" line="2214"/>
         <source>Using sound output: %2</source>
         <translation>Пристрій виведення звуку: %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2111"/>
+        <location filename="../mainwindow.cpp" line="2231"/>
         <source>Connecting to %1 TCP port %2 UDP port %3</source>
         <translation>Підключення до %1 (TCP: %2, UDP: %3)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1920"/>
-        <location filename="../mainwindow.cpp" line="1921"/>
+        <location filename="../mainwindow.cpp" line="2039"/>
+        <location filename="../mainwindow.cpp" line="2040"/>
         <source>Connected to %1</source>
         <translation>Підключено до %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2222"/>
-        <location filename="../mainwindow.cpp" line="3341"/>
+        <location filename="../mainwindow.cpp" line="2352"/>
+        <location filename="../mainwindow.cpp" line="3484"/>
         <source>Error</source>
         <translation>Помилка</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2228"/>
+        <location filename="../mainwindow.cpp" line="2358"/>
         <source>Syntax error</source>
         <translation>Синтаксична помилка</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2230"/>
+        <location filename="../mainwindow.cpp" line="2360"/>
         <source>Unknown command</source>
         <translation>Невідома команда</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2232"/>
+        <location filename="../mainwindow.cpp" line="2362"/>
         <source>The server uses a protocol which is incompatible with the client instance</source>
         <translation>Сервер використовує протокол, який несумісний із цією версією клієнта</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2234"/>
+        <location filename="../mainwindow.cpp" line="2364"/>
         <source>Unknown audio codec</source>
         <translation>Невідомий аудіокодек</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2236"/>
+        <location filename="../mainwindow.cpp" line="2366"/>
         <source>This client is not compatible with the server, so the action cannot be performed.</source>
         <translation>Цей клієнт несумісний із сервером, тому дію неможливо виконати.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2239"/>
+        <location filename="../mainwindow.cpp" line="2369"/>
         <source>The username is invalid</source>
         <translation>Неприпустимий логін</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="697"/>
-        <location filename="../mainwindow.cpp" line="4133"/>
-        <location filename="../mainwindow.cpp" line="4151"/>
-        <location filename="../mainwindow.cpp" line="4166"/>
-        <location filename="../mainwindow.cpp" line="4564"/>
-        <location filename="../mainwindow.cpp" line="6002"/>
-        <location filename="../mainwindow.cpp" line="6316"/>
+        <location filename="../mainwindow.cpp" line="816"/>
+        <location filename="../mainwindow.cpp" line="4613"/>
+        <location filename="../mainwindow.cpp" line="6052"/>
+        <location filename="../mainwindow.cpp" line="6366"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1348"/>
-        <location filename="../mainwindow.cpp" line="1367"/>
-        <location filename="../mainwindow.cpp" line="6948"/>
+        <location filename="../mainwindow.cpp" line="1467"/>
+        <location filename="../mainwindow.cpp" line="1486"/>
+        <location filename="../mainwindow.cpp" line="7004"/>
         <source>You</source>
         <translation>Ви</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2245"/>
-        <location filename="../mainwindow.cpp" line="2278"/>
-        <location filename="../mainwindow.cpp" line="2285"/>
+        <location filename="../mainwindow.cpp" line="2375"/>
+        <location filename="../mainwindow.cpp" line="2408"/>
+        <location filename="../mainwindow.cpp" line="2415"/>
         <source>Login error</source>
         <translation>Помилка входу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2265"/>
+        <location filename="../mainwindow.cpp" line="2395"/>
         <source>Join channel error</source>
         <translation>Помилка приєднання до каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2279"/>
+        <location filename="../mainwindow.cpp" line="2409"/>
         <source>Banned from server</source>
         <translation>Вас заблоковано на сервері</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2283"/>
+        <location filename="../mainwindow.cpp" line="2413"/>
         <source>Command not authorized</source>
         <translation>Немає прав на виконання команди</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2286"/>
+        <location filename="../mainwindow.cpp" line="2416"/>
         <source>Maximum number of users on server exceeded</source>
         <translation>Перевищено максимальну кількість користувачів на сервері</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2288"/>
+        <location filename="../mainwindow.cpp" line="2418"/>
         <source>Maximum disk usage exceeded</source>
         <translation>Перевищено ліміт дискового простору</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2290"/>
+        <location filename="../mainwindow.cpp" line="2420"/>
         <source>Maximum number of users in channel exceeded</source>
         <translation>Перевищено максимальну кількість користувачів у каналі</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2292"/>
+        <location filename="../mainwindow.cpp" line="2422"/>
         <source>Incorrect channel operator password</source>
         <translation>Неправильний пароль оператора каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2298"/>
+        <location filename="../mainwindow.cpp" line="2428"/>
         <source>The maximum number of channels has been exceeded</source>
         <translation>Перевищено максимальну кількість каналів</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2300"/>
+        <location filename="../mainwindow.cpp" line="2430"/>
         <source>Command flooding prevented by server</source>
-        <translation>Сервер запобіг флуду командами</translation>
+        <translation>Сервер заблокував надто часті команди</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2306"/>
+        <location filename="../mainwindow.cpp" line="2436"/>
         <source>Already logged in</source>
         <translation>Вхід уже виконано</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2308"/>
+        <location filename="../mainwindow.cpp" line="2438"/>
         <source>Cannot perform action because client is currently not logged in</source>
         <translation>Неможливо виконати дію, оскільки вхід не виконано</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2311"/>
+        <location filename="../mainwindow.cpp" line="2441"/>
         <source>Cannot join the same channel twice</source>
         <translation>Неможливо приєднатися до одного каналу двічі</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2313"/>
+        <location filename="../mainwindow.cpp" line="2443"/>
         <source>Channel already exists</source>
         <translation>Канал уже існує</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2319"/>
+        <location filename="../mainwindow.cpp" line="2449"/>
         <source>User not found</source>
         <translation>Користувача не знайдено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2322"/>
+        <location filename="../mainwindow.cpp" line="2452"/>
         <source>Server failed to open file</source>
         <translation>Серверу не вдалося відкрити файл</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2324"/>
+        <location filename="../mainwindow.cpp" line="2454"/>
         <source>The login service is currently unavailable</source>
         <translation>Служба входу наразі недоступна</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2326"/>
+        <location filename="../mainwindow.cpp" line="2456"/>
         <source>This channel cannot be hidden</source>
         <translation>Цей канал неможливо приховати</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2328"/>
+        <location filename="../mainwindow.cpp" line="2458"/>
         <source>Channel not found</source>
         <translation>Канал не знайдено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2330"/>
+        <location filename="../mainwindow.cpp" line="2460"/>
         <source>Cannot leave channel because not in channel.</source>
         <translation>Неможливо вийти з каналу, оскільки ви не в ньому</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2332"/>
+        <location filename="../mainwindow.cpp" line="2462"/>
         <source>Banned user not found</source>
         <translation>Заблокованого користувача не знайдено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2334"/>
+        <location filename="../mainwindow.cpp" line="2464"/>
         <source>File transfer not found</source>
         <translation>Передавання файлу не знайдено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2336"/>
+        <location filename="../mainwindow.cpp" line="2466"/>
         <source>User account not found</source>
         <translation>Обліковий запис не знайдено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2338"/>
+        <location filename="../mainwindow.cpp" line="2468"/>
         <source>File not found</source>
         <translation>Файл не знайдено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2340"/>
+        <location filename="../mainwindow.cpp" line="2470"/>
         <source>File already exists</source>
         <translation>Файл уже існує</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2342"/>
+        <location filename="../mainwindow.cpp" line="2472"/>
         <source>File sharing is disabled</source>
         <translation>Спільний доступ до файлів вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2344"/>
+        <location filename="../mainwindow.cpp" line="2474"/>
         <source>Channel has active users</source>
         <translation>У каналі є активні користувачі</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2349"/>
+        <location filename="../mainwindow.cpp" line="2479"/>
         <source>Unknown error occured</source>
         <translation>Сталася невідома помилка</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2356"/>
+        <location filename="../mainwindow.cpp" line="2486"/>
         <source>The server reported an error:</source>
         <translation>Сервер повідомив про помилку:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4447"/>
+        <location filename="../mainwindow.cpp" line="4489"/>
         <source>No Sound Device</source>
         <translation>Немає звукового пристрою</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2589"/>
+        <location filename="../mainwindow.ui" line="2549"/>
         <source>&amp;Refresh Sound Devices</source>
-        <translation>Оновити звукові пристрої</translation>
+        <translation>&amp;Оновити звукові пристрої</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="675"/>
-        <location filename="../mainwindow.cpp" line="844"/>
-        <location filename="../mainwindow.cpp" line="879"/>
-        <location filename="../mainwindow.cpp" line="2787"/>
-        <location filename="../mainwindow.cpp" line="4535"/>
-        <location filename="../mainwindow.cpp" line="5342"/>
-        <location filename="../mainwindow.cpp" line="5778"/>
-        <location filename="../mainwindow.cpp" line="6053"/>
-        <location filename="../mainwindow.cpp" line="6282"/>
-        <location filename="../mainwindow.cpp" line="6302"/>
-        <location filename="../mainwindow.cpp" line="6692"/>
-        <location filename="../mainwindow.cpp" line="7734"/>
-        <location filename="../mainwindow.cpp" line="7820"/>
-        <location filename="../mainwindow.cpp" line="7844"/>
+        <location filename="../mainwindow.cpp" line="794"/>
+        <location filename="../mainwindow.cpp" line="969"/>
+        <location filename="../mainwindow.cpp" line="1000"/>
+        <location filename="../mainwindow.cpp" line="2912"/>
+        <location filename="../mainwindow.cpp" line="4577"/>
+        <location filename="../mainwindow.cpp" line="5391"/>
+        <location filename="../mainwindow.cpp" line="5828"/>
+        <location filename="../mainwindow.cpp" line="6103"/>
+        <location filename="../mainwindow.cpp" line="6332"/>
+        <location filename="../mainwindow.cpp" line="6352"/>
+        <location filename="../mainwindow.cpp" line="6748"/>
+        <location filename="../mainwindow.cpp" line="7790"/>
+        <location filename="../mainwindow.cpp" line="7876"/>
+        <location filename="../mainwindow.cpp" line="7900"/>
         <source>&amp;Yes</source>
-        <translation>Так</translation>
+        <translation>&amp;Так</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="676"/>
-        <location filename="../mainwindow.cpp" line="845"/>
-        <location filename="../mainwindow.cpp" line="880"/>
-        <location filename="../mainwindow.cpp" line="2788"/>
-        <location filename="../mainwindow.cpp" line="4536"/>
-        <location filename="../mainwindow.cpp" line="5343"/>
-        <location filename="../mainwindow.cpp" line="5779"/>
-        <location filename="../mainwindow.cpp" line="6054"/>
-        <location filename="../mainwindow.cpp" line="6283"/>
-        <location filename="../mainwindow.cpp" line="6303"/>
-        <location filename="../mainwindow.cpp" line="6693"/>
-        <location filename="../mainwindow.cpp" line="7735"/>
-        <location filename="../mainwindow.cpp" line="7821"/>
-        <location filename="../mainwindow.cpp" line="7845"/>
+        <location filename="../mainwindow.cpp" line="795"/>
+        <location filename="../mainwindow.cpp" line="970"/>
+        <location filename="../mainwindow.cpp" line="1001"/>
+        <location filename="../mainwindow.cpp" line="2913"/>
+        <location filename="../mainwindow.cpp" line="4578"/>
+        <location filename="../mainwindow.cpp" line="5392"/>
+        <location filename="../mainwindow.cpp" line="5829"/>
+        <location filename="../mainwindow.cpp" line="6104"/>
+        <location filename="../mainwindow.cpp" line="6333"/>
+        <location filename="../mainwindow.cpp" line="6353"/>
+        <location filename="../mainwindow.cpp" line="6749"/>
+        <location filename="../mainwindow.cpp" line="7791"/>
+        <location filename="../mainwindow.cpp" line="7877"/>
+        <location filename="../mainwindow.cpp" line="7901"/>
         <source>&amp;No</source>
-        <translation>Ні</translation>
+        <translation>&amp;Ні</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3148"/>
-        <location filename="../mainwindow.cpp" line="3160"/>
+        <location filename="../mainwindow.cpp" line="3291"/>
+        <location filename="../mainwindow.cpp" line="3303"/>
         <source>Joined classroom channel %1</source>
-        <translation>Ви приєдналися до навчального каналу %1</translation>
+        <translation>Ви приєдналися до керованого каналу %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3202"/>
-        <location filename="../mainwindow.cpp" line="3214"/>
+        <location filename="../mainwindow.cpp" line="3345"/>
+        <location filename="../mainwindow.cpp" line="3357"/>
         <source>Left classroom channel %1</source>
-        <translation>Ви вийшли з навчального каналу %1</translation>
+        <translation>Ви вийшли з керованого каналу %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3206"/>
-        <location filename="../mainwindow.cpp" line="3218"/>
+        <location filename="../mainwindow.cpp" line="3349"/>
+        <location filename="../mainwindow.cpp" line="3361"/>
         <source>Left channel %1</source>
         <translation>Ви вийшли з каналу %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4923"/>
+        <location filename="../mainwindow.cpp" line="4972"/>
         <source>Voice for %1 disabled</source>
         <translation>Голос для %1 вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4925"/>
+        <location filename="../mainwindow.cpp" line="4974"/>
         <source>Voice for %1 enabled</source>
         <translation>Голос для %1 увімкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4942"/>
+        <location filename="../mainwindow.cpp" line="4991"/>
         <source>Media files for %1 disabled</source>
         <translation>Медіафайли для %1 вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4944"/>
+        <location filename="../mainwindow.cpp" line="4993"/>
         <source>Media files for %1 enabled</source>
         <translation>Медіафайли для %1 увімкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4960"/>
+        <location filename="../mainwindow.cpp" line="5009"/>
         <source>Master volume disabled</source>
         <translation>Загальну гучність вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4965"/>
+        <location filename="../mainwindow.cpp" line="5014"/>
         <source>Master volume enabled</source>
         <translation>Загальну гучність увімкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5097"/>
+        <location filename="../mainwindow.cpp" line="5146"/>
         <source>Voice volume for %1 increased to %2%</source>
         <translation>Гучність голосу для %1 збільшено до %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5110"/>
+        <location filename="../mainwindow.cpp" line="5159"/>
         <source>Voice volume for %1 decreased to %2%</source>
         <translation>Гучність голосу для %1 зменшено до %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5123"/>
+        <location filename="../mainwindow.cpp" line="5172"/>
         <source>Media files volume for %1 increased to %2%</source>
         <translation>Гучність медіафайлів для %1 збільшено до %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5136"/>
+        <location filename="../mainwindow.cpp" line="5185"/>
         <source>Media files volume for %1 decreased to %2%</source>
         <translation>Гучність медіафайлів для %1 зменшено до %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5155"/>
+        <location filename="../mainwindow.cpp" line="5204"/>
         <source>%1 selected for move</source>
-        <translation>%1 вибрано для переміщення</translation>
+        <translation>%1 позначено для переміщення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5187"/>
-        <location filename="../mainwindow.cpp" line="5191"/>
+        <location filename="../mainwindow.cpp" line="5236"/>
+        <location filename="../mainwindow.cpp" line="5240"/>
         <source>Selected users has been moved to channel %1</source>
-        <translation>Вибраних користувачів переміщено в канал %1</translation>
+        <translation>Позначених користувачів переміщено в канал %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5782"/>
+        <location filename="../mainwindow.cpp" line="5832"/>
         <source>Delete %1 files</source>
         <translation>Видалити файли (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2215"/>
-        <location filename="../mainwindow.cpp" line="2216"/>
+        <location filename="../mainwindow.cpp" line="2345"/>
+        <location filename="../mainwindow.cpp" line="2346"/>
         <source>Server configuration saved</source>
         <translation>Конфігурацію сервера збережено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5820"/>
+        <location filename="../mainwindow.cpp" line="5870"/>
         <source>Specify User Account</source>
         <translation>Вказати обліковий запис</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5867"/>
+        <location filename="../mainwindow.cpp" line="5917"/>
         <source>Ascending</source>
         <translation>За зростанням</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5867"/>
+        <location filename="../mainwindow.cpp" line="5917"/>
         <source>Descending</source>
         <translation>За спаданням</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5869"/>
+        <location filename="../mainwindow.cpp" line="5919"/>
         <source>&amp;Name (%1)</source>
-        <translation>Назва (%1)</translation>
+        <translation>&amp;Назва (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5875"/>
+        <location filename="../mainwindow.cpp" line="5925"/>
         <source>&amp;Size (%1)</source>
-        <translation>Розмір (%1)</translation>
+        <translation>&amp;Розмір (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5881"/>
+        <location filename="../mainwindow.cpp" line="5931"/>
         <source>&amp;Owner (%1)</source>
-        <translation>Власник (%1)</translation>
+        <translation>&amp;Власник (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5887"/>
+        <location filename="../mainwindow.cpp" line="5937"/>
         <source>&amp;Upload Date (%1)</source>
-        <translation>Дата завантаження (%1)</translation>
+        <translation>&amp;Дата вивантаження (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6140"/>
+        <location filename="../mainwindow.cpp" line="6190"/>
         <source>Administrator</source>
         <comment>For female</comment>
         <translation>Адміністраторка</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6140"/>
+        <location filename="../mainwindow.cpp" line="6190"/>
         <source>Administrator</source>
         <comment>For male and neutral</comment>
         <translation>Адміністратор</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6144"/>
+        <location filename="../mainwindow.cpp" line="6194"/>
         <source>User</source>
         <comment>For female</comment>
         <translation>Користувачка</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6144"/>
+        <location filename="../mainwindow.cpp" line="6194"/>
         <source>User</source>
         <comment>For male and neutral</comment>
         <translation>Користувач</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6151"/>
+        <location filename="../mainwindow.cpp" line="6201"/>
         <source>Selected for move</source>
         <comment>For female</comment>
-        <translation>Вибрана для переміщення</translation>
+        <translation>Позначена для переміщення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6151"/>
+        <location filename="../mainwindow.cpp" line="6201"/>
         <source>Selected for move</source>
         <comment>For male and neutral</comment>
-        <translation>Вибраний для переміщення</translation>
+        <translation>Позначений для переміщення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6154"/>
+        <location filename="../mainwindow.cpp" line="6204"/>
         <source>Channel operator</source>
         <comment>For female</comment>
         <translation>Операторка каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6154"/>
+        <location filename="../mainwindow.cpp" line="6204"/>
         <source>Channel operator</source>
         <comment>For male and neutral</comment>
         <translation>Оператор каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6162"/>
+        <location filename="../mainwindow.cpp" line="6212"/>
         <source>Available</source>
         <comment>For female</comment>
         <translation>Доступна</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6162"/>
+        <location filename="../mainwindow.cpp" line="6212"/>
         <source>Available</source>
         <comment>For male and neutral</comment>
         <translation>Доступний</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6165"/>
+        <location filename="../mainwindow.cpp" line="6215"/>
         <source>Away</source>
         <comment>For female</comment>
         <translation>Відсутня</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6165"/>
+        <location filename="../mainwindow.cpp" line="6215"/>
         <source>Away</source>
         <comment>For male and neutral</comment>
         <translation>Відсутній</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6533"/>
+        <location filename="../mainwindow.cpp" line="6583"/>
         <source>Resume Stream</source>
-        <translation>Відновити потік</translation>
+        <translation>Відновити трансляцію</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6590"/>
-        <location filename="../mainwindow.cpp" line="6608"/>
+        <location filename="../mainwindow.cpp" line="6640"/>
+        <location filename="../mainwindow.cpp" line="6658"/>
         <source>&amp;Play</source>
-        <translation>Відтворити</translation>
+        <translation>В&amp;ідтворити</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6595"/>
+        <location filename="../mainwindow.cpp" line="6645"/>
         <source>&amp;Pause</source>
-        <translation>Пауза</translation>
+        <translation>&amp;Призупинити</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5720"/>
-        <location filename="../mainwindow.cpp" line="6610"/>
+        <location filename="../mainwindow.cpp" line="5769"/>
+        <location filename="../mainwindow.cpp" line="6660"/>
         <source>Duration: %1</source>
         <translation>Тривалість: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6600"/>
-        <location filename="../mainwindow.cpp" line="6613"/>
+        <location filename="../mainwindow.cpp" line="6650"/>
+        <location filename="../mainwindow.cpp" line="6663"/>
         <source>Audio format: %1</source>
         <translation>Аудіоформат: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6601"/>
-        <location filename="../mainwindow.cpp" line="6614"/>
+        <location filename="../mainwindow.cpp" line="6651"/>
+        <location filename="../mainwindow.cpp" line="6664"/>
         <source>Video format: %1</source>
         <translation>Відеоформат: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6618"/>
+        <location filename="../mainwindow.cpp" line="6668"/>
         <source>File name: %1</source>
-        <translation>Ім&apos;я файлу: %1</translation>
+        <translation>Назва файлу: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6627"/>
-        <location filename="../mainwindow.cpp" line="6633"/>
-        <location filename="../mainwindow.cpp" line="6640"/>
+        <location filename="../mainwindow.cpp" line="6677"/>
+        <location filename="../mainwindow.cpp" line="6683"/>
+        <location filename="../mainwindow.cpp" line="6690"/>
         <source>%1 %</source>
         <translation>%1 %</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7621"/>
+        <location filename="../mainwindow.cpp" line="7677"/>
         <source>&amp;Video (%1)</source>
-        <translation>Відео (%1)</translation>
+        <translation>&amp;Відео (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7629"/>
+        <location filename="../mainwindow.cpp" line="7685"/>
         <source>&amp;Desktops (%1)</source>
-        <translation>Робочі столи (%1)</translation>
+        <translation>&amp;Робочі столи (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7819"/>
+        <location filename="../mainwindow.cpp" line="7875"/>
         <source>A new version of %1 is available: %2. Do you wish to open the download page now?</source>
         <translation>Доступна нова версія %1: %2. Бажаєте відкрити сторінку завантаження зараз?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7824"/>
+        <location filename="../mainwindow.cpp" line="7880"/>
         <source>New version available</source>
         <translation>Доступна нова версія</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7843"/>
+        <location filename="../mainwindow.cpp" line="7899"/>
         <source>A new beta version of %1 is available: %2. Do you wish to open the download page now?</source>
         <translation>Доступна нова бета-версія %1: %2. Бажаєте відкрити сторінку завантаження зараз?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7848"/>
+        <location filename="../mainwindow.cpp" line="7904"/>
         <source>New beta version available</source>
         <translation>Доступна нова бета-версія</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7957"/>
+        <location filename="../mainwindow.cpp" line="8013"/>
         <source>No available voices found for Text-To-Speech</source>
         <translation>Не знайдено голосів для синтезу мовлення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2684"/>
+        <location filename="../mainwindow.cpp" line="2809"/>
         <source>&amp;Restore</source>
-        <translation>Відновити</translation>
+        <translation>В&amp;ідновити</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1097"/>
+        <location filename="../mainwindow.cpp" line="1216"/>
         <source>Kicked from server by %1</source>
-        <translation>%1 вигнав(ла) вас із сервера</translation>
+        <translation>Вас вигнав із сервера користувач %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1100"/>
+        <location filename="../mainwindow.cpp" line="1219"/>
         <source>Kicked from server by unknown user</source>
-        <translation>Вигнано із сервера невідомим користувачем</translation>
+        <translation>Вас вигнав із сервера невідомий користувач</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1117"/>
+        <location filename="../mainwindow.cpp" line="1236"/>
         <source>Kicked from channel by %1</source>
-        <translation>%1 вигнав(ла) вас із каналу</translation>
+        <translation>Вас вигнав із каналу користувач %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1120"/>
+        <location filename="../mainwindow.cpp" line="1239"/>
         <source>Kicked from channel by unknown user</source>
-        <translation>Вигнано з каналу невідомим користувачем</translation>
+        <translation>Вас вигнав із каналу невідомий користувач</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="698"/>
-        <location filename="../mainwindow.cpp" line="4134"/>
-        <location filename="../mainwindow.cpp" line="4152"/>
-        <location filename="../mainwindow.cpp" line="4167"/>
-        <location filename="../mainwindow.cpp" line="4565"/>
-        <location filename="../mainwindow.cpp" line="6003"/>
-        <location filename="../mainwindow.cpp" line="6317"/>
+        <location filename="../mainwindow.cpp" line="817"/>
+        <location filename="../mainwindow.cpp" line="4614"/>
+        <location filename="../mainwindow.cpp" line="6053"/>
+        <location filename="../mainwindow.cpp" line="6367"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="674"/>
+        <location filename="../mainwindow.cpp" line="793"/>
         <source>%1 has detected your system language to be %2. Continue in %2?</source>
         <translation>Програма %1 виявила, що мова вашої системи — %2. Продовжити мовою %2?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="678"/>
+        <location filename="../mainwindow.cpp" line="797"/>
         <source>Language configuration</source>
         <translation>Налаштування мови</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="701"/>
+        <location filename="../mainwindow.cpp" line="820"/>
         <source>Choose language</source>
         <translation>Виберіть мову</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="702"/>
+        <location filename="../mainwindow.cpp" line="821"/>
         <source>Select the language will be use by %1</source>
         <translation>Виберіть мову, яку використовуватиме %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1070"/>
-        <location filename="../mainwindow.cpp" line="1071"/>
+        <location filename="../mainwindow.cpp" line="999"/>
+        <source>Would you like to enable accessibility options with recommended settings for screen reader usage?</source>
+        <translation>Бажаєте увімкнути функції доступності з налаштуваннями, рекомендованими для скрінрідера?</translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="1189"/>
+        <location filename="../mainwindow.cpp" line="1190"/>
         <source>Secure connection failed due to error 0x%1: %2.</source>
         <translation>Не вдалося встановити захищене з&apos;єднання через помилку 0x%1: %2.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1140"/>
+        <location filename="../mainwindow.cpp" line="1259"/>
         <source>Welcome</source>
         <translation>Ласкаво просимо</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1411"/>
+        <location filename="../mainwindow.cpp" line="1530"/>
         <source>Audio preprocessor failed to initialize</source>
         <translation>Не вдалося ініціалізувати модуль попередньої обробки звуку</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1413"/>
+        <location filename="../mainwindow.cpp" line="1532"/>
         <source>An audio effect could not be applied on the sound device</source>
         <translation>Не вдалося застосувати аудіоефект для поточного звукового пристрою</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1670"/>
+        <location filename="../mainwindow.cpp" line="1789"/>
         <source>New sound device available: %1. Refresh sound devices to discover new device.</source>
         <translation>Доступний новий звуковий пристрій: %1. Оновіть список пристроїв, щоб виявити його.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1675"/>
-        <source>Sound device removed: %1.</source>
-        <translation>Звуковий пристрій видалено: %1.</translation>
+        <location filename="../mainwindow.cpp" line="1816"/>
+        <source>Sound device unplugged: %1.</source>
+        <translation>Від звукового пристрою від&apos;єднано штекер: %1.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2104"/>
+        <location filename="../mainwindow.cpp" line="1794"/>
+        <source>Sound device removed: %1.</source>
+        <translation>Звуковий пристрій відключено: %1.</translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="2224"/>
         <source>Failed to setup encryption settings</source>
         <translation>Не вдалося налаштувати параметри шифрування</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2125"/>
-        <location filename="../mainwindow.cpp" line="2126"/>
+        <location filename="../mainwindow.cpp" line="2253"/>
+        <location filename="../mainwindow.cpp" line="2254"/>
         <source>Disconnected from %1</source>
-        <translation>З&apos;єднання з %1 розірвано</translation>
+        <translation>Відключено від %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2125"/>
-        <location filename="../mainwindow.cpp" line="2126"/>
+        <location filename="../mainwindow.cpp" line="2253"/>
+        <location filename="../mainwindow.cpp" line="2254"/>
         <source>Disconnected from server</source>
-        <translation>З&apos;єднання з сервером розірвано</translation>
+        <translation>Відключено від сервера</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2169"/>
-        <location filename="../mainwindow.cpp" line="2170"/>
+        <location filename="../mainwindow.cpp" line="2299"/>
+        <location filename="../mainwindow.cpp" line="2300"/>
         <source>Files in channel</source>
         <translation>Файли в каналі</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2245"/>
+        <location filename="../mainwindow.cpp" line="2375"/>
         <source>Incorrect username or password. Try again.</source>
         <translation>Неправильний логін або пароль. Спробуйте ще раз.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2265"/>
+        <location filename="../mainwindow.cpp" line="2395"/>
         <source>Incorrect channel password. Try again.</source>
         <translation>Неправильний пароль каналу. Спробуйте ще раз.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2281"/>
+        <location filename="../mainwindow.cpp" line="2411"/>
         <source>Banned from channel</source>
         <translation>Вас заблоковано в каналі</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2294"/>
+        <location filename="../mainwindow.cpp" line="2424"/>
         <source>Maximum number of logins per IP-address exceeded</source>
         <translation>Перевищено максимальну кількість входів з однієї IP-адреси</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2296"/>
+        <location filename="../mainwindow.cpp" line="2426"/>
         <source>Maximum bitrate for audio codec exceeded</source>
         <translation>Перевищено максимальний бітрейт для аудіокодека</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2302"/>
+        <location filename="../mainwindow.cpp" line="2432"/>
         <source>Maximum number of file transfers exceeded</source>
         <translation>Перевищено максимальну кількість передавань файлів</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2472"/>
+        <location filename="../mainwindow.cpp" line="2602"/>
         <source>Voice transmission failed</source>
         <translation>Помилка передавання голосу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2581"/>
+        <location filename="../mainwindow.cpp" line="2706"/>
         <source>Trying to reconnect to %1 port %2</source>
         <translation>Спроба повторного підключення до %1 (порт %2)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2786"/>
+        <location filename="../mainwindow.cpp" line="2911"/>
         <source>Do you wish to add %1 to the Windows Firewall exception list?</source>
-        <translation>Бажаєте додати %1 до списку виключень брандмауера Windows?</translation>
+        <translation>Бажаєте додати %1 до списку винятків брандмауера Windows?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2799"/>
+        <location filename="../mainwindow.cpp" line="2924"/>
         <source>Failed to add %1 to Windows Firewall exceptions.</source>
-        <translation>Не вдалося додати %1 до виключень брандмауера Windows.</translation>
+        <translation>Не вдалося додати %1 до винятків брандмауера Windows.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2872"/>
+        <location filename="../mainwindow.cpp" line="3015"/>
         <source>Private messages</source>
         <translation>Приватні повідомлення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2877"/>
-        <location filename="../mainwindow.cpp" line="6958"/>
+        <location filename="../mainwindow.cpp" line="3020"/>
+        <location filename="../mainwindow.cpp" line="7014"/>
         <source>Channel messages</source>
-        <translation>Повідомлення каналів</translation>
+        <translation>Повідомлення каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2882"/>
+        <location filename="../mainwindow.cpp" line="3025"/>
         <source>Broadcast messages</source>
         <translation>Загальні повідомлення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2887"/>
-        <location filename="../mainwindow.cpp" line="6971"/>
+        <location filename="../mainwindow.cpp" line="3030"/>
+        <location filename="../mainwindow.cpp" line="7027"/>
         <source>Voice</source>
         <translation>Голос</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2892"/>
-        <location filename="../mainwindow.cpp" line="6984"/>
+        <location filename="../mainwindow.cpp" line="3035"/>
+        <location filename="../mainwindow.cpp" line="7040"/>
         <source>Video</source>
         <translation>Відео</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2902"/>
+        <location filename="../mainwindow.cpp" line="3045"/>
         <source>Desktop input</source>
         <translation>Керування робочим столом</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2907"/>
-        <location filename="../mainwindow.cpp" line="7010"/>
+        <location filename="../mainwindow.cpp" line="3050"/>
+        <location filename="../mainwindow.cpp" line="7066"/>
         <source>Media files</source>
         <translation>Медіафайли</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2912"/>
+        <location filename="../mainwindow.cpp" line="3055"/>
         <source>Intercept private messages</source>
         <translation>Перехоплення приватних повідомлень</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2917"/>
+        <location filename="../mainwindow.cpp" line="3060"/>
         <source>Intercept channel messages</source>
         <translation>Перехоплення повідомлень каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2922"/>
+        <location filename="../mainwindow.cpp" line="3065"/>
         <source>Intercept voice</source>
         <translation>Перехоплення голосу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2927"/>
+        <location filename="../mainwindow.cpp" line="3070"/>
         <source>Intercept video capture</source>
-        <translation>Перехоплення відеозахвату</translation>
+        <translation>Перехоплення відео</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2932"/>
+        <location filename="../mainwindow.cpp" line="3075"/>
         <source>Intercept desktop</source>
         <translation>Перехоплення робочого столу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2937"/>
+        <location filename="../mainwindow.cpp" line="3080"/>
         <source>Intercept media files</source>
         <translation>Перехоплення медіафайлів</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3102"/>
+        <location filename="../mainwindow.cpp" line="3245"/>
         <source>%1 is requesting desktop access</source>
-        <translation>%1 запитує доступ до робочого столу</translation>
+        <translation>%1 запитує керування вашим робочим столом</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3108"/>
-        <location filename="../mainwindow.cpp" line="5043"/>
+        <location filename="../mainwindow.cpp" line="3251"/>
+        <location filename="../mainwindow.cpp" line="5092"/>
         <source>%1 granted desktop access</source>
-        <translation>%1 надано доступ до робочого столу</translation>
+        <translation>%1 отримує керування вашим робочим столом</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3114"/>
+        <location filename="../mainwindow.cpp" line="3257"/>
         <source>%1 retracted desktop access</source>
-        <translation>%1 відкликав доступ до робочого столу</translation>
+        <translation>%1 припиняє керування вашим робочим столом</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3152"/>
-        <location filename="../mainwindow.cpp" line="3164"/>
+        <location filename="../mainwindow.cpp" line="3295"/>
+        <location filename="../mainwindow.cpp" line="3307"/>
         <source>Joined channel %1</source>
         <translation>Ви приєдналися до каналу %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3280"/>
-        <location filename="../mainwindow.cpp" line="3281"/>
+        <location filename="../mainwindow.cpp" line="3423"/>
+        <location filename="../mainwindow.cpp" line="3424"/>
         <source>Files in channel: %1</source>
         <translation>Файлів у каналі: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3341"/>
+        <location filename="../mainwindow.cpp" line="3484"/>
         <source>Failed to start recording</source>
         <translation>Не вдалося почати запис</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3345"/>
+        <location filename="../mainwindow.cpp" line="3488"/>
         <source>Recording to file: %1</source>
         <translation>Запис у файл: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3399"/>
+        <location filename="../mainwindow.cpp" line="3542"/>
         <source>Microphone gain is controlled by channel</source>
-        <translation>Підсилення мікрофона керується каналом</translation>
+        <translation>Підсиленням мікрофона керує канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5562"/>
+        <location filename="../mainwindow.cpp" line="5611"/>
         <source>Failed to stream media file %1</source>
         <translation>Не вдалося транслювати медіафайл %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4534"/>
+        <location filename="../mainwindow.cpp" line="4576"/>
         <source>Are you sure you want to quit %1</source>
         <translation>Ви справді хочете вийти з %1?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4539"/>
+        <location filename="../mainwindow.cpp" line="4581"/>
         <source>Exit %1</source>
         <translation>Вийти з %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3850"/>
+        <location filename="../mainwindow.cpp" line="3993"/>
         <source>Enable HotKey</source>
         <translation>Увімкнути гарячу клавішу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1140"/>
+        <location filename="../mainwindow.cpp" line="1259"/>
         <source>Welcome to %1.<byte value="xd"/>
 Message of the day: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Ласкаво просимо на сервер %1.<byte value="xd"/>
+Повідомлення дня: %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3851"/>
+        <location filename="../mainwindow.cpp" line="3994"/>
         <source>Failed to register hotkey. Please try another key combination.</source>
         <translation>Не вдалося зареєструвати гарячу клавішу. Будь ласка, спробуйте іншу комбінацію клавіш.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3856"/>
+        <location filename="../mainwindow.cpp" line="3999"/>
         <source>Push To Talk: </source>
-        <translation>Натисни і говори:</translation>
+        <translation>Натисни і говори: </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4031"/>
+        <location filename="../mainwindow.cpp" line="4174"/>
         <source>Text messages blocked by channel operator</source>
         <translation>Текстові повідомлення заблоковано оператором каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4035"/>
+        <location filename="../mainwindow.cpp" line="4178"/>
         <source>Voice transmission blocked by channel operator</source>
         <translation>Передавання голосу заблоковано оператором каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4039"/>
+        <location filename="../mainwindow.cpp" line="4182"/>
         <source>Media file transmission blocked by channel operator</source>
-        <translation>Передавання медіафайлів заблоковано оператором каналу</translation>
+        <translation>Трансляцію медіафайлів заблоковано оператором каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4043"/>
+        <location filename="../mainwindow.cpp" line="4186"/>
         <source>Video transmission blocked by channel operator</source>
         <translation>Передавання відео заблоковано оператором каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4047"/>
+        <location filename="../mainwindow.cpp" line="4190"/>
         <source>Desktop transmission blocked by channel operator</source>
         <translation>Передавання робочого столу заблоковано оператором каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4124"/>
-        <location filename="../mainwindow.cpp" line="4170"/>
-        <source>New Profile</source>
-        <translation>Новий профіль</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4124"/>
-        <source>Delete Profile</source>
-        <translation>Видалити профіль</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4124"/>
-        <source>Current Profile</source>
-        <translation>Поточний профіль</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4137"/>
-        <location filename="../mainwindow.cpp" line="4155"/>
-        <source>New Client Instance</source>
-        <translation>Новий екземпляр клієнта</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4138"/>
-        <source>Select profile</source>
-        <translation>Виберіть профіль</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4156"/>
-        <source>Delete profile</source>
-        <translation>Видалити профіль</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4171"/>
-        <source>Profile name</source>
-        <translation>Назва профілю</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4571"/>
+        <location filename="../mainwindow.cpp" line="4620"/>
         <source>Specify new nickname for current server</source>
         <translation>Вкажіть новий псевдонім для поточного сервера</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4573"/>
+        <location filename="../mainwindow.cpp" line="4622"/>
         <source>Specify new nickname</source>
         <translation>Вкажіть новий псевдонім</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4680"/>
+        <location filename="../mainwindow.cpp" line="4729"/>
         <source>Push-To-Talk enabled</source>
         <translation>Режим «Натисни і говори» увімкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4686"/>
+        <location filename="../mainwindow.cpp" line="4735"/>
         <source>Push-To-Talk disabled</source>
         <translation>Режим «Натисни і говори» вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4704"/>
+        <location filename="../mainwindow.cpp" line="4753"/>
         <source>Voice activation enabled</source>
         <translation>Активацію голосом увімкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4704"/>
+        <location filename="../mainwindow.cpp" line="4753"/>
         <source>Voice activation disabled</source>
         <translation>Активацію голосом вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4711"/>
+        <location filename="../mainwindow.cpp" line="4760"/>
         <source>Failed to enable voice activation</source>
         <translation>Не вдалося увімкнути активацію голосом</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4737"/>
-        <location filename="../mainwindow.cpp" line="7033"/>
+        <location filename="../mainwindow.cpp" line="4786"/>
+        <location filename="../mainwindow.cpp" line="7089"/>
         <source>Video device hasn&apos;t been configured properly. Check settings in &apos;Preferences&apos;</source>
         <translation>Відеопристрій не налаштовано належним чином. Перевірте параметри у налаштуваннях</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4762"/>
+        <location filename="../mainwindow.cpp" line="4811"/>
         <source>Video transmission enabled</source>
         <translation>Передавання відео увімкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4783"/>
+        <location filename="../mainwindow.cpp" line="4832"/>
         <source>Video transmission disabled</source>
         <translation>Передавання відео вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4833"/>
+        <location filename="../mainwindow.cpp" line="4882"/>
         <source>Desktop sharing enabled</source>
-        <translation>Спільний доступ до робочого столу увімкнено</translation>
+        <translation>Передавання робочого столу увімкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4856"/>
+        <location filename="../mainwindow.cpp" line="4905"/>
         <source>Desktop sharing disabled</source>
-        <translation>Спільний доступ до робочого столу вимкнено</translation>
+        <translation>Передавання робочого столу вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4880"/>
+        <location filename="../mainwindow.cpp" line="4929"/>
         <source>Sound events enabled</source>
-        <translation>Звукові події увімкнено</translation>
+        <translation>Звуки подій увімкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4885"/>
+        <location filename="../mainwindow.cpp" line="4934"/>
         <source>Sound events disabled</source>
-        <translation>Звукові події вимкнено</translation>
+        <translation>Звуки подій вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5248"/>
+        <location filename="../mainwindow.cpp" line="5297"/>
         <source>To relay voice stream from other channel you must enable subscription &quot;Intercept Voice&quot;.
 Do you wish to do this now?</source>
-        <translation>Щоб транслювати голосовий потік з іншого каналу, потрібно увімкнути підписку «Перехоплення голосу».
+        <translation>Щоб ретранслювати голосовий потік з іншого каналу, потрібно увімкнути підписку «Перехоплення голосу».
 Бажаєте зробити це зараз?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5268"/>
+        <location filename="../mainwindow.cpp" line="5317"/>
         <source>To relay media file stream from other channel you must enable subscription &quot;Intercept Media File&quot;.
 Do you wish to do this now?</source>
-        <translation>Щоб транслювати потік медіафайлів з іншого каналу, потрібно увімкнути підписку «Перехоплення медіафайлів».
+        <translation>Щоб ретранслювати потік медіафайлу з іншого каналу, потрібно увімкнути підписку «Перехоплення потоку медіафайлу».
 Бажаєте зробити це зараз?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5697"/>
+        <location filename="../mainwindow.cpp" line="5746"/>
         <source>Failed to change volume of the stream</source>
         <translation>Не вдалося змінити гучність потоку</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5713"/>
+        <location filename="../mainwindow.cpp" line="5762"/>
         <source>Failed to change playback position</source>
         <translation>Не вдалося змінити позицію відтворення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6533"/>
+        <location filename="../mainwindow.cpp" line="6583"/>
         <source>&amp;Pause Stream</source>
-        <translation>Призупинити потік</translation>
+        <translation>&amp;Призупинити трансляцію</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5628"/>
+        <location filename="../mainwindow.cpp" line="5677"/>
         <source>Failed to resume the stream</source>
-        <translation>Не вдалося відновити потік</translation>
+        <translation>Не вдалося відновити трансляцію</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5642"/>
+        <location filename="../mainwindow.cpp" line="5691"/>
         <source>Failed to pause the stream</source>
-        <translation>Не вдалося призупинити потік</translation>
+        <translation>Не вдалося призупинити трансляцію</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5820"/>
-        <location filename="../mainwindow.cpp" line="5843"/>
+        <location filename="../mainwindow.cpp" line="5870"/>
+        <location filename="../mainwindow.cpp" line="5893"/>
         <source>Share channel</source>
         <translation>Поділитися каналом</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5843"/>
+        <location filename="../mainwindow.cpp" line="5893"/>
         <source>Type password of channel:</source>
         <translation>Введіть пароль каналу:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5858"/>
-        <location filename="../mainwindow.cpp" line="5859"/>
+        <location filename="../mainwindow.cpp" line="5908"/>
+        <location filename="../mainwindow.cpp" line="5909"/>
         <source>Link copied to clipboard</source>
         <translation>Посилання скопійовано у буфер обміну</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5866"/>
+        <location filename="../mainwindow.cpp" line="5916"/>
         <source>Sort By...</source>
         <translation>Сортувати за...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6216"/>
+        <location filename="../mainwindow.cpp" line="6266"/>
         <source>%1 users</source>
         <translation>Користувачів: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6281"/>
+        <location filename="../mainwindow.cpp" line="6331"/>
         <source>Are you sure you want to kick yourself?</source>
         <translation>Ви впевнені, що хочете вигнати себе?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6301"/>
+        <location filename="../mainwindow.cpp" line="6351"/>
         <source>Are you sure you want to kick and ban yourself?</source>
         <translation>Ви впевнені, що хочете вигнати та заблокувати себе?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6320"/>
+        <location filename="../mainwindow.cpp" line="6370"/>
         <source>Ban user #%1</source>
         <translation>Заблокувати користувача №%1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6324"/>
+        <location filename="../mainwindow.cpp" line="6374"/>
         <source>Ban User From Server</source>
         <translation>Заблокувати користувача на сервері</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6350"/>
+        <location filename="../mainwindow.cpp" line="6400"/>
         <source>Ban IP-address</source>
         <translation>Заблокувати IP-адресу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6350"/>
+        <location filename="../mainwindow.cpp" line="6400"/>
         <source>IP-address (&apos;/&apos; for subnet, e.g. 192.168.0.0/16)</source>
         <translation>IP-адреса («/» для підмережі, наприклад 192.168.0.0/16)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6691"/>
+        <location filename="../mainwindow.cpp" line="6747"/>
         <source>File %1 already exists on the server. Do you want to replace it?</source>
         <translation>Файл %1 на сервері вже існує. Бажаєте його замінити?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6696"/>
+        <location filename="../mainwindow.cpp" line="6752"/>
         <source>File exists</source>
         <translation>Файл уже існує</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6703"/>
+        <location filename="../mainwindow.cpp" line="6759"/>
         <source>Failed to delete existing file %1</source>
         <translation>Не вдалося видалити файл %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6715"/>
+        <location filename="../mainwindow.cpp" line="6771"/>
         <source>You do not have permission to replace the file %1</source>
         <translation>У вас немає прав для заміни файлу %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6946"/>
+        <location filename="../mainwindow.cpp" line="7002"/>
         <source>Everyone</source>
         <translation>Усі</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6997"/>
+        <location filename="../mainwindow.cpp" line="7053"/>
         <source>Desktop windows</source>
         <translation>Вікна робочого столу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7733"/>
+        <location filename="../mainwindow.cpp" line="7789"/>
         <source>The file %1 contains %2 setup information.<byte value="xd"/>
 Should these settings be applied?</source>
-        <translation type="unfinished"></translation>
+        <translation>Файл %1 містить налаштування клієнта %2.<byte value="xd"/>
+Застосувати ці налаштування?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7831"/>
+        <location filename="../mainwindow.cpp" line="7887"/>
         <source>New version available: %1<byte value="xd"/>
 You can download it on the page below:<byte value="xd"/>
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Доступна нова версія: %1<byte value="xd"/>
+Завантажити її можна на сторінці:<byte value="xd"/>
+%2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7855"/>
+        <location filename="../mainwindow.cpp" line="7911"/>
         <source>New beta version available: %1<byte value="xd"/>
 You can download it on the page below:<byte value="xd"/>
 %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Доступна нова бета-версія: %1<byte value="xd"/>
+Завантажити її можна на сторінці:<byte value="xd"/>
+%2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7864"/>
+        <location filename="../mainwindow.cpp" line="7920"/>
         <source>Check for Update</source>
         <translation>Перевірити наявність оновлень</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7864"/>
+        <location filename="../mainwindow.cpp" line="7920"/>
         <source>%1 is up to date.</source>
         <translation>Ви використовуєте останню версію %1.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7939"/>
+        <location filename="../mainwindow.cpp" line="7995"/>
         <source>Language %1 not found for Text-To-Speech</source>
         <translation>Мову %1 не знайдено для синтезу мовлення</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7952"/>
+        <location filename="../mainwindow.cpp" line="8008"/>
         <source>Voice %1 not found for Text-To-Speech. Switching to %2</source>
         <translation>Голос %1 не знайдено для синтезу мовлення. Перемикання на %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4748"/>
+        <location filename="../mainwindow.cpp" line="4797"/>
         <source>Failed to configure video codec. Check settings in &apos;Preferences&apos;</source>
         <translation>Не вдалося встановити параметри відеокодека. Перевірте налаштування</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2962"/>
-        <location filename="../mainwindow.cpp" line="6960"/>
-        <location filename="../mainwindow.cpp" line="6973"/>
-        <location filename="../mainwindow.cpp" line="6986"/>
-        <location filename="../mainwindow.cpp" line="6999"/>
-        <location filename="../mainwindow.cpp" line="7012"/>
+        <location filename="../mainwindow.cpp" line="3105"/>
+        <location filename="../mainwindow.cpp" line="7016"/>
+        <location filename="../mainwindow.cpp" line="7029"/>
+        <location filename="../mainwindow.cpp" line="7042"/>
+        <location filename="../mainwindow.cpp" line="7055"/>
+        <location filename="../mainwindow.cpp" line="7068"/>
         <source>Enabled</source>
-        <translation>Увімкнено</translation>
+        <translation>увімкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2971"/>
-        <location filename="../mainwindow.cpp" line="6962"/>
-        <location filename="../mainwindow.cpp" line="6975"/>
-        <location filename="../mainwindow.cpp" line="6988"/>
-        <location filename="../mainwindow.cpp" line="7001"/>
-        <location filename="../mainwindow.cpp" line="7014"/>
+        <location filename="../mainwindow.cpp" line="3114"/>
+        <location filename="../mainwindow.cpp" line="7018"/>
+        <location filename="../mainwindow.cpp" line="7031"/>
+        <location filename="../mainwindow.cpp" line="7044"/>
+        <location filename="../mainwindow.cpp" line="7057"/>
+        <location filename="../mainwindow.cpp" line="7070"/>
         <source>Disabled</source>
-        <translation>Вимкнено</translation>
+        <translation>вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4800"/>
+        <location filename="../mainwindow.cpp" line="4849"/>
         <source>Failed to open X11 display.</source>
         <translation>Не вдалося відкрити дисплей X11.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4819"/>
+        <location filename="../mainwindow.cpp" line="4868"/>
         <source>Failed to start desktop sharing</source>
-        <translation>Не вдалося почати спільний доступ до робочого столу</translation>
+        <translation>Не вдалося почати передавання робочого столу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4865"/>
+        <location filename="../mainwindow.cpp" line="4914"/>
         <source>Text-To-Speech enabled</source>
-        <translation>Синтез мовлення увімкнено</translation>
+        <translation>Озвучення подій увімкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4870"/>
+        <location filename="../mainwindow.cpp" line="4919"/>
         <source>Text-To-Speech disabled</source>
-        <translation>Синтез мовлення вимкнено</translation>
+        <translation>Озвучення подій вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5301"/>
-        <location filename="../mainwindow.cpp" line="5314"/>
+        <location filename="../mainwindow.cpp" line="5350"/>
+        <location filename="../mainwindow.cpp" line="5363"/>
         <source>Failed to issue command to create channel</source>
         <translation>Не вдалося надіслати команду для створення каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5328"/>
+        <location filename="../mainwindow.cpp" line="5377"/>
         <source>Failed to issue command to update channel</source>
         <translation>Не вдалося надіслати команду для оновлення каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5341"/>
+        <location filename="../mainwindow.cpp" line="5390"/>
         <source>Are you sure you want to delete channel &quot;%1&quot;?</source>
         <translation>Ви впевнені, що хочете видалити канал «%1»?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5353"/>
+        <location filename="../mainwindow.cpp" line="5402"/>
         <source>Failed to issue command to delete channel</source>
         <translation>Не вдалося надіслати команду для видалення каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5375"/>
-        <location filename="../mainwindow.cpp" line="6266"/>
+        <location filename="../mainwindow.cpp" line="5424"/>
+        <location filename="../mainwindow.cpp" line="6316"/>
         <source>Specify password</source>
         <translation>Вкажіть пароль</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5390"/>
+        <location filename="../mainwindow.cpp" line="5439"/>
         <source>Failed to issue command to join channel</source>
         <translation>Не вдалося надіслати команду для приєднання до каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5491"/>
+        <location filename="../mainwindow.cpp" line="5540"/>
         <source>Nobody is active in this channel</source>
-        <translation>У цьому каналі немає активних учасників</translation>
+        <translation>У цьому каналі немає активних користувачів</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="569"/>
-        <location filename="../mainwindow.cpp" line="5734"/>
+        <location filename="../mainwindow.cpp" line="5784"/>
         <source>Open File</source>
         <translation>Відкрити файл</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5755"/>
+        <location filename="../mainwindow.cpp" line="5805"/>
         <source>Save File</source>
         <translation>Зберегти файл</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5785"/>
+        <location filename="../mainwindow.cpp" line="5835"/>
         <source>Are you sure you want to delete &quot;%1&quot;?</source>
         <translation>Ви впевнені, що хочете видалити «%1»?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5794"/>
+        <location filename="../mainwindow.cpp" line="5844"/>
         <source>Are you sure you want to delete %1 file(s)?</source>
-        <translation>Ви впевнені, що хочете видалити %1 файл(ів)?</translation>
+        <translation>Ви впевнені, що хочете видалити вибрані файли (%1)?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6006"/>
+        <location filename="../mainwindow.cpp" line="6056"/>
         <source>Message to broadcast:</source>
-        <translation>Повідомлення для загальної трансляції:</translation>
+        <translation>Текст загального повідомлення:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6052"/>
+        <location filename="../mainwindow.cpp" line="6102"/>
         <source>Are you sure you want to delete your existing settings?</source>
         <translation>Ви впевнені, що хочете видалити ваші поточні налаштування?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6067"/>
+        <location filename="../mainwindow.cpp" line="6117"/>
         <source>Cannot find %1</source>
         <translation>Не вдається знайти %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6074"/>
+        <location filename="../mainwindow.cpp" line="6124"/>
         <source>Cannot remove %1</source>
         <translation>Не вдається видалити %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6081"/>
+        <location filename="../mainwindow.cpp" line="6131"/>
         <source>Failed to copy %1 to %2</source>
         <translation>Не вдалося скопіювати %1 у %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5448"/>
-        <location filename="../mainwindow.cpp" line="6136"/>
+        <location filename="../mainwindow.cpp" line="5497"/>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Talking</source>
         <translation>Говорить</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6136"/>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Mute</source>
         <translation>Без звуку</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5459"/>
-        <location filename="../mainwindow.cpp" line="6136"/>
+        <location filename="../mainwindow.cpp" line="5508"/>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Streaming</source>
         <translation>Трансляція</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6136"/>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Mute media file</source>
         <translation>Вимкнути звук медіафайлу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5470"/>
-        <location filename="../mainwindow.cpp" line="6136"/>
+        <location filename="../mainwindow.cpp" line="5519"/>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Webcam</source>
         <translation>Вебкамера</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2897"/>
-        <location filename="../mainwindow.cpp" line="5481"/>
-        <location filename="../mainwindow.cpp" line="6136"/>
+        <location filename="../mainwindow.cpp" line="3040"/>
+        <location filename="../mainwindow.cpp" line="5530"/>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Desktop</source>
         <translation>Робочий стіл</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6168"/>
+        <location filename="../mainwindow.cpp" line="6218"/>
         <source>Question</source>
         <translation>Запитання</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6193"/>
+        <location filename="../mainwindow.cpp" line="6243"/>
         <source>Channel</source>
         <translation>Канал</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6193"/>
+        <location filename="../mainwindow.cpp" line="6243"/>
         <source>Password protected</source>
         <translation>Захищено паролем</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6193"/>
+        <location filename="../mainwindow.cpp" line="6243"/>
         <source>Classroom</source>
-        <translation>Навчальний</translation>
+        <translation>Керований</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6193"/>
+        <location filename="../mainwindow.cpp" line="6243"/>
         <source>Hidden</source>
         <translation>Приховано</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6212"/>
+        <location filename="../mainwindow.cpp" line="6262"/>
         <source>Topic: %1</source>
         <translation>Тема: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6219"/>
+        <location filename="../mainwindow.cpp" line="6269"/>
         <source>%1 files</source>
         <translation>Файлів: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6313"/>
+        <location filename="../mainwindow.cpp" line="6363"/>
         <source>IP-address</source>
         <translation>IP-адреса</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6313"/>
+        <location filename="../mainwindow.cpp" line="6363"/>
         <source>Username</source>
         <translation>Логін</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6322"/>
+        <location filename="../mainwindow.cpp" line="6372"/>
         <source>Ban User From Channel</source>
         <translation>Заблокувати користувача в каналі</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1744"/>
+        <location filename="../mainwindow.ui" line="1736"/>
         <source>&amp;Leave Channel</source>
-        <translation>Покинути канал</translation>
+        <translation>Вийти &amp;з каналу</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6894"/>
+        <location filename="../mainwindow.cpp" line="6950"/>
         <source>The maximum number of users who can transmit is %1</source>
-        <translation>Максимальна кількість користувачів, які можуть здійснювати передавання: %1</translation>
+        <translation>Максимальна кількість користувачів, які можуть передавати: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7032"/>
+        <location filename="../mainwindow.cpp" line="7088"/>
         <source>Start Webcam</source>
-        <translation>Запустити вебкамеру</translation>
+        <translation>Увімкнути вебкамеру</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7054"/>
-        <location filename="../mainwindow.cpp" line="7106"/>
+        <location filename="../mainwindow.cpp" line="7110"/>
+        <location filename="../mainwindow.cpp" line="7162"/>
         <source>Myself</source>
         <translation>Я</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3291"/>
+        <location filename="../mainwindow.cpp" line="3434"/>
         <source>&amp;Files (%1)</source>
-        <translation>Файли (%1)</translation>
+        <translation>&amp;Файли (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7452"/>
-        <location filename="../mainwindow.cpp" line="7457"/>
-        <location filename="../mainwindow.cpp" line="7463"/>
-        <location filename="../mainwindow.cpp" line="7468"/>
-        <location filename="../mainwindow.cpp" line="7474"/>
-        <location filename="../mainwindow.cpp" line="7479"/>
-        <location filename="../mainwindow.cpp" line="7485"/>
-        <location filename="../mainwindow.cpp" line="7490"/>
-        <location filename="../mainwindow.cpp" line="7496"/>
-        <location filename="../mainwindow.cpp" line="7501"/>
-        <location filename="../mainwindow.cpp" line="7507"/>
-        <location filename="../mainwindow.cpp" line="7512"/>
-        <location filename="../mainwindow.cpp" line="7520"/>
-        <location filename="../mainwindow.cpp" line="7525"/>
+        <location filename="../mainwindow.cpp" line="7508"/>
+        <location filename="../mainwindow.cpp" line="7513"/>
+        <location filename="../mainwindow.cpp" line="7519"/>
+        <location filename="../mainwindow.cpp" line="7524"/>
         <location filename="../mainwindow.cpp" line="7530"/>
         <location filename="../mainwindow.cpp" line="7535"/>
-        <location filename="../mainwindow.cpp" line="7540"/>
-        <location filename="../mainwindow.cpp" line="7545"/>
-        <location filename="../mainwindow.cpp" line="7550"/>
-        <location filename="../mainwindow.cpp" line="7555"/>
-        <location filename="../mainwindow.cpp" line="7560"/>
-        <location filename="../mainwindow.cpp" line="7565"/>
-        <location filename="../mainwindow.cpp" line="7570"/>
-        <location filename="../mainwindow.cpp" line="7575"/>
-        <location filename="../mainwindow.cpp" line="7580"/>
-        <location filename="../mainwindow.cpp" line="7585"/>
-        <location filename="../mainwindow.cpp" line="7590"/>
-        <location filename="../mainwindow.cpp" line="7595"/>
+        <location filename="../mainwindow.cpp" line="7541"/>
+        <location filename="../mainwindow.cpp" line="7546"/>
+        <location filename="../mainwindow.cpp" line="7552"/>
+        <location filename="../mainwindow.cpp" line="7557"/>
+        <location filename="../mainwindow.cpp" line="7563"/>
+        <location filename="../mainwindow.cpp" line="7568"/>
+        <location filename="../mainwindow.cpp" line="7576"/>
+        <location filename="../mainwindow.cpp" line="7581"/>
+        <location filename="../mainwindow.cpp" line="7586"/>
+        <location filename="../mainwindow.cpp" line="7591"/>
+        <location filename="../mainwindow.cpp" line="7596"/>
+        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7606"/>
+        <location filename="../mainwindow.cpp" line="7611"/>
+        <location filename="../mainwindow.cpp" line="7616"/>
+        <location filename="../mainwindow.cpp" line="7621"/>
+        <location filename="../mainwindow.cpp" line="7626"/>
+        <location filename="../mainwindow.cpp" line="7631"/>
+        <location filename="../mainwindow.cpp" line="7636"/>
+        <location filename="../mainwindow.cpp" line="7641"/>
+        <location filename="../mainwindow.cpp" line="7646"/>
+        <location filename="../mainwindow.cpp" line="7651"/>
         <source>%1 changed subscription &quot;%2&quot; to: %3</source>
-        <translation>%1 змінив(-ла) підписку «%2» на: %3</translation>
+        <translation>%1 змінює підписку «%2» на: %3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7456"/>
-        <location filename="../mainwindow.cpp" line="7457"/>
-        <location filename="../mainwindow.cpp" line="7467"/>
-        <location filename="../mainwindow.cpp" line="7468"/>
-        <location filename="../mainwindow.cpp" line="7478"/>
-        <location filename="../mainwindow.cpp" line="7479"/>
-        <location filename="../mainwindow.cpp" line="7489"/>
-        <location filename="../mainwindow.cpp" line="7490"/>
-        <location filename="../mainwindow.cpp" line="7500"/>
-        <location filename="../mainwindow.cpp" line="7501"/>
-        <location filename="../mainwindow.cpp" line="7511"/>
         <location filename="../mainwindow.cpp" line="7512"/>
+        <location filename="../mainwindow.cpp" line="7513"/>
+        <location filename="../mainwindow.cpp" line="7523"/>
         <location filename="../mainwindow.cpp" line="7524"/>
-        <location filename="../mainwindow.cpp" line="7525"/>
         <location filename="../mainwindow.cpp" line="7534"/>
         <location filename="../mainwindow.cpp" line="7535"/>
-        <location filename="../mainwindow.cpp" line="7544"/>
         <location filename="../mainwindow.cpp" line="7545"/>
-        <location filename="../mainwindow.cpp" line="7554"/>
-        <location filename="../mainwindow.cpp" line="7555"/>
-        <location filename="../mainwindow.cpp" line="7564"/>
-        <location filename="../mainwindow.cpp" line="7565"/>
-        <location filename="../mainwindow.cpp" line="7574"/>
-        <location filename="../mainwindow.cpp" line="7575"/>
-        <location filename="../mainwindow.cpp" line="7584"/>
-        <location filename="../mainwindow.cpp" line="7585"/>
-        <location filename="../mainwindow.cpp" line="7594"/>
-        <location filename="../mainwindow.cpp" line="7595"/>
+        <location filename="../mainwindow.cpp" line="7546"/>
+        <location filename="../mainwindow.cpp" line="7556"/>
+        <location filename="../mainwindow.cpp" line="7557"/>
+        <location filename="../mainwindow.cpp" line="7567"/>
+        <location filename="../mainwindow.cpp" line="7568"/>
+        <location filename="../mainwindow.cpp" line="7580"/>
+        <location filename="../mainwindow.cpp" line="7581"/>
+        <location filename="../mainwindow.cpp" line="7590"/>
+        <location filename="../mainwindow.cpp" line="7591"/>
+        <location filename="../mainwindow.cpp" line="7600"/>
+        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7610"/>
+        <location filename="../mainwindow.cpp" line="7611"/>
+        <location filename="../mainwindow.cpp" line="7620"/>
+        <location filename="../mainwindow.cpp" line="7621"/>
+        <location filename="../mainwindow.cpp" line="7630"/>
+        <location filename="../mainwindow.cpp" line="7631"/>
+        <location filename="../mainwindow.cpp" line="7640"/>
+        <location filename="../mainwindow.cpp" line="7641"/>
+        <location filename="../mainwindow.cpp" line="7650"/>
+        <location filename="../mainwindow.cpp" line="7651"/>
         <source>On</source>
         <translation>Увімкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7456"/>
-        <location filename="../mainwindow.cpp" line="7457"/>
-        <location filename="../mainwindow.cpp" line="7467"/>
-        <location filename="../mainwindow.cpp" line="7468"/>
-        <location filename="../mainwindow.cpp" line="7478"/>
-        <location filename="../mainwindow.cpp" line="7479"/>
-        <location filename="../mainwindow.cpp" line="7489"/>
-        <location filename="../mainwindow.cpp" line="7490"/>
-        <location filename="../mainwindow.cpp" line="7500"/>
-        <location filename="../mainwindow.cpp" line="7501"/>
-        <location filename="../mainwindow.cpp" line="7511"/>
         <location filename="../mainwindow.cpp" line="7512"/>
+        <location filename="../mainwindow.cpp" line="7513"/>
+        <location filename="../mainwindow.cpp" line="7523"/>
         <location filename="../mainwindow.cpp" line="7524"/>
-        <location filename="../mainwindow.cpp" line="7525"/>
         <location filename="../mainwindow.cpp" line="7534"/>
         <location filename="../mainwindow.cpp" line="7535"/>
-        <location filename="../mainwindow.cpp" line="7544"/>
         <location filename="../mainwindow.cpp" line="7545"/>
-        <location filename="../mainwindow.cpp" line="7554"/>
-        <location filename="../mainwindow.cpp" line="7555"/>
-        <location filename="../mainwindow.cpp" line="7564"/>
-        <location filename="../mainwindow.cpp" line="7565"/>
-        <location filename="../mainwindow.cpp" line="7574"/>
-        <location filename="../mainwindow.cpp" line="7575"/>
-        <location filename="../mainwindow.cpp" line="7584"/>
-        <location filename="../mainwindow.cpp" line="7585"/>
-        <location filename="../mainwindow.cpp" line="7594"/>
-        <location filename="../mainwindow.cpp" line="7595"/>
+        <location filename="../mainwindow.cpp" line="7546"/>
+        <location filename="../mainwindow.cpp" line="7556"/>
+        <location filename="../mainwindow.cpp" line="7557"/>
+        <location filename="../mainwindow.cpp" line="7567"/>
+        <location filename="../mainwindow.cpp" line="7568"/>
+        <location filename="../mainwindow.cpp" line="7580"/>
+        <location filename="../mainwindow.cpp" line="7581"/>
+        <location filename="../mainwindow.cpp" line="7590"/>
+        <location filename="../mainwindow.cpp" line="7591"/>
+        <location filename="../mainwindow.cpp" line="7600"/>
+        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7610"/>
+        <location filename="../mainwindow.cpp" line="7611"/>
+        <location filename="../mainwindow.cpp" line="7620"/>
+        <location filename="../mainwindow.cpp" line="7621"/>
+        <location filename="../mainwindow.cpp" line="7630"/>
+        <location filename="../mainwindow.cpp" line="7631"/>
+        <location filename="../mainwindow.cpp" line="7640"/>
+        <location filename="../mainwindow.cpp" line="7641"/>
+        <location filename="../mainwindow.cpp" line="7650"/>
+        <location filename="../mainwindow.cpp" line="7651"/>
         <source>Off</source>
         <translation>Вимкнено</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7693"/>
-        <location filename="../mainwindow.cpp" line="7702"/>
-        <location filename="../mainwindow.cpp" line="7712"/>
-        <location filename="../mainwindow.cpp" line="7723"/>
+        <location filename="../mainwindow.cpp" line="7749"/>
+        <location filename="../mainwindow.cpp" line="7758"/>
+        <location filename="../mainwindow.cpp" line="7768"/>
+        <location filename="../mainwindow.cpp" line="7779"/>
         <source>Load File</source>
-        <translation>Завантажити файл</translation>
+        <translation>Відкрити файл</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7694"/>
-        <location filename="../mainwindow.cpp" line="7703"/>
+        <location filename="../mainwindow.cpp" line="7750"/>
+        <location filename="../mainwindow.cpp" line="7759"/>
         <source>Failed to load file %1</source>
-        <translation>Не вдалося завантажити файл %1</translation>
+        <translation>Не вдалося відкрити файл %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7713"/>
+        <location filename="../mainwindow.cpp" line="7769"/>
         <source>The file &quot;%1&quot; is incompatible with %2</source>
         <translation>Файл «%1» несумісний із %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7724"/>
+        <location filename="../mainwindow.cpp" line="7780"/>
         <source>Failed to extract host-information from %1</source>
-        <translation>Не вдалося отримати інформацію про хост із %1</translation>
+        <translation>Не вдалося отримати дані сервера з %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7738"/>
+        <location filename="../mainwindow.cpp" line="7794"/>
         <source>Load %1 File</source>
-        <translation>Завантажити файл %1</translation>
+        <translation>Відкрити файл %1</translation>
     </message>
     <message>
         <location filename="../settings.h" line="38"/>
@@ -4949,7 +4990,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../mediastorage.ui" line="20"/>
         <source>Store audio conversations</source>
-        <translation>Запис розмов</translation>
+        <translation>Запис голосових розмов</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="28"/>
@@ -4959,12 +5000,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../mediastorage.ui" line="35"/>
         <source>Single audio file for all users</source>
-        <translation>Один аудіофайл для всіх учасників</translation>
+        <translation>Один аудіофайл для всіх користувачів</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="42"/>
         <source>Separate audio file for each user</source>
-        <translation>Окремий аудіофайл для кожного учасника</translation>
+        <translation>Окремий аудіофайл для кожного користувача</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="53"/>
@@ -4995,7 +5036,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../mediastorage.ui" line="119"/>
         <source>Store text message conversations</source>
-        <translation>Збереження текстових повідомлень</translation>
+        <translation>Збереження текстових розмов</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="125"/>
@@ -5005,17 +5046,17 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../mediastorage.ui" line="148"/>
         <source>Folder for user-to-user log files</source>
-        <translation>Папка для журналів особистих повідомлень</translation>
+        <translation>Папка для журналів приватних повідомлень</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="196"/>
         <source>S&amp;top</source>
-        <translation>Зупинити</translation>
+        <translation>&amp;Зупинити</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="189"/>
         <source>&amp;Start</source>
-        <translation>Запустити</translation>
+        <translation>&amp;Почати</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="107"/>
@@ -5027,26 +5068,26 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../mediastorage.ui" line="203"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="111"/>
         <source>Folder for storing audio files does not exist. Do you want %1 to create it for you?</source>
-        <translation>Папки для збереження аудіофайлів не існує. Бажаєте, щоб %1 створив її для вас?</translation>
+        <translation>Папки для збереження аудіофайлів не існує. Бажаєте, щоб %1 створив її?</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="112"/>
         <location filename="../mediastoragedlg.cpp" line="150"/>
         <location filename="../mediastoragedlg.cpp" line="167"/>
         <source>&amp;Yes</source>
-        <translation>Так</translation>
+        <translation>&amp;Так</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="113"/>
         <location filename="../mediastoragedlg.cpp" line="151"/>
         <location filename="../mediastoragedlg.cpp" line="168"/>
         <source>&amp;No</source>
-        <translation>Ні</translation>
+        <translation>&amp;Ні</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="132"/>
@@ -5056,12 +5097,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../mediastoragedlg.cpp" line="133"/>
         <source>No stream type has been selected as audio input for recording</source>
-        <translation>Не вибрано жодного типу потоку як аудіовходу для запису</translation>
+        <translation>Не вибрано жодного типу потоку для запису</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="149"/>
         <source>Folder for storing channel messages does not exist. Do you want %1 to create it for you?</source>
-        <translation>Папки для збереження повідомлень каналу не існує. Бажаєте, щоб %1 створив її для вас?</translation>
+        <translation>Папки для збереження повідомлень каналу не існує. Бажаєте, щоб %1 створив її?</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="154"/>
@@ -5071,41 +5112,41 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../mediastoragedlg.cpp" line="166"/>
         <source>Folder for storing private text messages does not exist. Do you want %1 to create it for you?</source>
-        <translation>Папки для збереження особистих текстових повідомлень не існує. Бажаєте, щоб %1 створив її для вас?</translation>
+        <translation>Папки для приватних повідомлень не існує. Бажаєте, щоб %1 створив її?</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="171"/>
         <source>Folder for private text messages</source>
-        <translation>Папка для особистих текстових повідомлень</translation>
+        <translation>Папка для приватних повідомлень</translation>
     </message>
 </context>
 <context>
     <name>MessageDetailsDlg</name>
     <message>
-        <location filename="../chattextlist.cpp" line="450"/>
-        <location filename="../chattextlist.cpp" line="451"/>
+        <location filename="../chattextlist.cpp" line="469"/>
+        <location filename="../chattextlist.cpp" line="470"/>
         <source>Message Details</source>
-        <translation>Деталі повідомлення</translation>
+        <translation>Подробиці повідомлення</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="455"/>
+        <location filename="../chattextlist.cpp" line="474"/>
         <source>Sent: %1</source>
         <translation>Надіслано: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="457"/>
+        <location filename="../chattextlist.cpp" line="476"/>
         <source>By: %1</source>
         <translation>Від: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="461"/>
+        <location filename="../chattextlist.cpp" line="480"/>
         <source>Content:</source>
         <translation>Вміст:</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="470"/>
+        <location filename="../chattextlist.cpp" line="489"/>
         <source>&amp;Close</source>
-        <translation>Закрити</translation>
+        <translation>&amp;Закрити</translation>
     </message>
 </context>
 <context>
@@ -5124,7 +5165,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../moveusersdlg.cpp" line="49"/>
         <source>&amp;Channel</source>
-        <translation>Канал</translation>
+        <translation>&amp;Канал</translation>
     </message>
     <message>
         <location filename="../moveusersdlg.cpp" line="57"/>
@@ -5158,12 +5199,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../onlineusers.ui" line="48"/>
         <source>Keep disconnected users</source>
-        <translation>Показувати користувачів, що від&apos;єдналися</translation>
+        <translation>Показувати користувачів, які відключилися</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="165"/>
         <source>&amp;View User Information</source>
-        <translation>Інформація про користувача</translation>
+        <translation>Переглянути &amp;інформацію про користувача</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="58"/>
@@ -5174,7 +5215,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../onlineusersdlg.cpp" line="166"/>
         <source>M&amp;essages</source>
-        <translation>Повідомлення</translation>
+        <translation>Приватний &amp;чат</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="63"/>
@@ -5185,7 +5226,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../onlineusersdlg.cpp" line="167"/>
         <source>&amp;Op</source>
-        <translation>Оператор</translation>
+        <translation>Права &amp;оператора</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="68"/>
@@ -5202,22 +5243,22 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../onlineusersdlg.cpp" line="169"/>
         <source>K&amp;ick from Server</source>
-        <translation>Вигнати з сервера</translation>
+        <translation>Вигнати &amp;з сервера</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="171"/>
         <source>Kick and B&amp;an from Server</source>
-        <translation>Вигнати та заблокувати на сервері</translation>
+        <translation>Вигнати та заблокувати &amp;на сервері</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="172"/>
         <source>&amp;Select User(s) for Move</source>
-        <translation>Вибрати користувачів для переміщення</translation>
+        <translation>Вибрати &amp;користувачів для переміщення</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="168"/>
         <source>&amp;Kick from Channel</source>
-        <translation>Вигнати з каналу</translation>
+        <translation>&amp;Вигнати з каналу</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="78"/>
@@ -5234,7 +5275,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../onlineusersdlg.cpp" line="170"/>
         <source>Kick and &amp;Ban from Channel</source>
-        <translation>Вигнати та заблокувати на каналі</translation>
+        <translation>Вигнати &amp;та заблокувати на каналі</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="88"/>
@@ -5271,12 +5312,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../onlineusersdlg.cpp" line="182"/>
         <source>&amp;Nickname (%1)</source>
-        <translation>Псевдонім (%1)</translation>
+        <translation>&amp;Псевдонім (%1)</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="288"/>
         <source>Nickname: %2, Status message: %3, Username: %4, Channel: %5, IP address: %6, Version: %7, ID: %1</source>
-        <translation>Псевдонім: %2, Статус: %3, Логін: %4, Канал: %5, IP-адреса: %6, Версія: %7, ID: %1</translation>
+        <translation>Псевдонім: %2, Текст статусу: %3, Логін: %4, Канал: %5, IP-адреса: %6, Версія: %7, ID: %1</translation>
     </message>
 </context>
 <context>
@@ -5320,24 +5361,24 @@ You can download it on the page below:<byte value="xd"/>
 <context>
     <name>PasswordDialog</name>
     <message>
-        <location filename="../utilui.cpp" line="739"/>
+        <location filename="../utilui.cpp" line="773"/>
         <source>Password</source>
         <translation>Пароль</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="745"/>
+        <location filename="../utilui.cpp" line="779"/>
         <source>Show password</source>
         <translation>Показати пароль</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="750"/>
+        <location filename="../utilui.cpp" line="784"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="751"/>
+        <location filename="../utilui.cpp" line="785"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
 </context>
 <context>
@@ -5368,24 +5409,24 @@ You can download it on the page below:<byte value="xd"/>
         <translation>Стать</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="409"/>
+        <location filename="../preferencesdlg.cpp" line="431"/>
         <source>Male</source>
-        <translation>Чоловіча</translation>
+        <translation>Чоловік</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="410"/>
+        <location filename="../preferencesdlg.cpp" line="432"/>
         <source>Female</source>
-        <translation>Жіноча</translation>
+        <translation>Жінка</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="267"/>
         <source>BearWare.dk Web Login ID</source>
-        <translation>ID для Web Login BearWare.dk</translation>
+        <translation>Логін BearWare.dk</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="284"/>
         <source>&amp;Activate</source>
-        <translation>Активувати</translation>
+        <translation>&amp;Активувати</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="150"/>
@@ -5393,9 +5434,9 @@ You can download it on the page below:<byte value="xd"/>
         <translation>Встановлювати статус «Відсутній» через</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="411"/>
+        <location filename="../preferencesdlg.cpp" line="433"/>
         <source>Neutral</source>
-        <translation>Середня</translation>
+        <translation>Не вказано</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="167"/>
@@ -5405,12 +5446,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="259"/>
         <source>BearWare.dk Web Login</source>
-        <translation>Web Login BearWare.dk</translation>
+        <translation>Вхід через BearWare.dk</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="306"/>
         <source>Restore volume settings and subscriptions on login for Web Login users</source>
-        <translation>Відновлювати налаштування гучності та підписки під час входу для користувачів Web Login</translation>
+        <translation>Відновлювати налаштування гучності та підписки для користувачів, які входять через BearWare.dk</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="316"/>
@@ -5425,7 +5466,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="331"/>
         <source>&amp;Setup Keys</source>
-        <translation>Налаштувати клавіші</translation>
+        <translation>&amp;Налаштувати клавіші</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="373"/>
@@ -5460,22 +5501,22 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="449"/>
         <source>&amp;Always on top</source>
-        <translation>Завжди зверху</translation>
+        <translation>&amp;Завжди зверху</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="456"/>
         <source>Enable VU-meter updates</source>
-        <translation>Увімкнути оновлення індикатора рівня звуку</translation>
+        <translation>Оновлювати індикатор рівня звуку</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="697"/>
         <source>Show number of users in channel</source>
-        <translation>Відображати кількість користувачів у каналі</translation>
+        <translation>Показувати кількість користувачів у каналі</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="704"/>
         <source>Show username instead of nickname</source>
-        <translation>Відображати логін замість псевдоніма</translation>
+        <translation>Показувати логін замість псевдоніма</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="711"/>
@@ -5485,12 +5526,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="477"/>
         <source>Show both server and channel name in window title</source>
-        <translation>Відображати назви сервера та каналу в заголовку вікна</translation>
+        <translation>Показувати назви сервера та каналу в заголовку вікна</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="622"/>
         <source>Popup dialog when receiving text message</source>
-        <translation>Виводити діалогове вікно при отриманні текстового повідомлення</translation>
+        <translation>Відкривати вікно чату, коли надходить приватне повідомлення</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="629"/>
@@ -5505,7 +5546,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="544"/>
         <source>Show statusbar events in chat-window</source>
-        <translation>Відображати події рядка стану у вікні чату</translation>
+        <translation>Показувати події рядка стану у вікні чату</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="856"/>
@@ -5515,7 +5556,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="581"/>
         <source>Show source in corner of video window</source>
-        <translation>Відображати джерело в куті вікна відео</translation>
+        <translation>Показувати джерело в куті вікна відео</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="187"/>
@@ -5525,12 +5566,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="211"/>
         <source>Status message</source>
-        <translation>Статус</translation>
+        <translation>Текст статусу</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="241"/>
         <source>Status message during inactivity</source>
-        <translation>Повідомлення про стан під час бездіяльності</translation>
+        <translation>Текст статусу під час бездіяльності</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="341"/>
@@ -5545,7 +5586,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="463"/>
         <source>Show voice activation level slider</source>
-        <translation>Показувати повзунок рівня активації голосом</translation>
+        <translation>Показувати повзунок порогу активації голосом</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="470"/>
@@ -5555,7 +5596,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="486"/>
         <source>Setup text message templates</source>
-        <translation>Налаштувати шаблони текстових повідомлень</translation>
+        <translation>Використовувати власні шаблони текстових повідомлень</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="493"/>
@@ -5595,58 +5636,58 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="836"/>
         <source>Software Update</source>
-        <translation>Оновлення ПЗ</translation>
+        <translation>Оновлення програми</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="882"/>
         <source>Connection</source>
-        <translation>З&apos;єднання</translation>
+        <translation>Підключення</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="888"/>
         <source>Client Connection</source>
-        <translation>З&apos;єднання клієнта</translation>
+        <translation>Підключення клієнта</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="894"/>
         <source>Connect to latest host on startup</source>
-        <translation>З&apos;єднуватися з останнім сервером під час запуску</translation>
+        <translation>Підключатися до останнього сервера під час запуску</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="901"/>
         <source>Reconnect on connection dropped</source>
-        <translation>Перепідключатися в разі розриву з&apos;єднання</translation>
+        <translation>Повторно підключатися в разі розриву з&apos;єднання</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="908"/>
         <source>Join root channel upon connection</source>
-        <translation>Заходити до кореневого каналу після з&apos;єднання</translation>
+        <translation>Приєднуватися до кореневого каналу після підключення</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="915"/>
         <source>Query server&apos;s maximum payload upon connection</source>
-        <translation>Запитувати про максимальний обсяг даних сервера після з&apos;єднання</translation>
+        <translation>Визначати максимальний розмір пакетів після підключення</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="922"/>
         <source>Add application to Windows Firewall exceptions list</source>
-        <translation>Додати програму до списку виключень брандмауера Windows</translation>
+        <translation>Додати програму до списку винятків брандмауера Windows</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="929"/>
         <location filename="../preferences.ui" line="932"/>
         <source>Default Subscriptions upon Connection</source>
-        <translation>Типові підписки після з&apos;єднання</translation>
+        <translation>Типові підписки після підключення</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="940"/>
         <source>User Messages</source>
-        <translation>Повідомлення користувачів</translation>
+        <translation>Приватні повідомлення</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="947"/>
         <source>Channel Messages</source>
-        <translation>Повідомлення каналів</translation>
+        <translation>Повідомлення каналу</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="954"/>
@@ -5661,9 +5702,9 @@ You can download it on the page below:<byte value="xd"/>
     </message>
     <message>
         <location filename="../preferences.ui" line="968"/>
-        <location filename="../preferences.ui" line="2019"/>
+        <location filename="../preferences.ui" line="2005"/>
         <source>Video Capture</source>
-        <translation>Захоплення відео</translation>
+        <translation>Відео</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="975"/>
@@ -5673,12 +5714,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="987"/>
         <source>Desktop Access</source>
-        <translation>Доступ до робочого столу</translation>
+        <translation>Керування робочим столом</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="997"/>
         <source>Configure trusted list</source>
-        <translation>Налаштувати список довірених осіб</translation>
+        <translation>Налаштувати список довірених користувачів</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1009"/>
@@ -5689,12 +5730,12 @@ You can download it on the page below:<byte value="xd"/>
         <location filename="../preferences.ui" line="1034"/>
         <location filename="../preferences.ui" line="1037"/>
         <source>Local Socket Settings</source>
-        <translation>Налаштування локальних сокетів</translation>
+        <translation>Налаштування локальних портів</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1043"/>
         <source>TCP port</source>
-        <translation>Порт TCP</translation>
+        <translation>TCP-порт</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1053"/>
@@ -5705,12 +5746,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="1060"/>
         <source>UDP port</source>
-        <translation>Порт UDP</translation>
+        <translation>UDP-порт</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1143"/>
         <location filename="../preferences.ui" line="1170"/>
-        <location filename="../preferencesdlg.cpp" line="945"/>
+        <location filename="../preferencesdlg.cpp" line="973"/>
         <source>Sound System</source>
         <translation>Звукова система</translation>
     </message>
@@ -5720,22 +5761,22 @@ You can download it on the page below:<byte value="xd"/>
         <translation>Налаштування звукової системи</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1945"/>
+        <location filename="../preferences.ui" line="1931"/>
         <source>Speak selected item in lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Зачитувати вибраний елемент у списках</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2217"/>
+        <location filename="../preferences.ui" line="2203"/>
         <source> kbps</source>
-        <translation>Кбіт/с</translation>
+        <translation> Кбіт/с</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="558"/>
+        <location filename="../preferencesdlg.cpp" line="580"/>
         <source>DirectSound</source>
         <translation>DirectSound</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="561"/>
+        <location filename="../preferencesdlg.cpp" line="583"/>
         <source>CoreAudio</source>
         <translation>CoreAudio</translation>
     </message>
@@ -5750,7 +5791,7 @@ You can download it on the page below:<byte value="xd"/>
         <translation>Пристрій виведення</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1983"/>
+        <location filename="../preferences.ui" line="1969"/>
         <source>Double click to configure keys</source>
         <translation>Двічі клацніть, щоб налаштувати клавіші</translation>
     </message>
@@ -5763,22 +5804,22 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="1306"/>
         <source>&amp;Test Selected</source>
-        <translation>Перевірити вибране</translation>
+        <translation>&amp;Перевірити вибране</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1331"/>
         <source>Enable echo cancellation (remove echo from speakers)</source>
-        <translation>Увімкнути усунення еха (усуває відлуння від динаміків)</translation>
+        <translation>Увімкнути усунення відлуння (прибирає звук динаміків із мікрофона)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1338"/>
         <source>Enable automatic gain control (microphone level adjusted automatically)</source>
-        <translation>Увімкнути автоматичне регулювання підсилення (автоматичне налаштування рівня мікрофона)</translation>
+        <translation>Увімкнути автоматичне регулювання підсилення (автоматично налаштовує рівень мікрофона)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1345"/>
         <source>Enable denoising (suppress noise from microphone)</source>
-        <translation>Увімкнути шумозаглушення (пригнічувати шум мікрофона)</translation>
+        <translation>Увімкнути шумозаглушення (пригнічує шум мікрофона)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1354"/>
@@ -5787,15 +5828,15 @@ You can download it on the page below:<byte value="xd"/>
     </message>
     <message>
         <location filename="../preferences.ui" line="1391"/>
-        <location filename="../preferences.ui" line="2283"/>
+        <location filename="../preferences.ui" line="2269"/>
         <source>&amp;Default</source>
-        <translation>Типово</translation>
+        <translation>&amp;Типово</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1417"/>
         <location filename="../preferences.ui" line="1423"/>
         <source>Sound Events</source>
-        <translation>Звукові сповіщення</translation>
+        <translation>Звуки подій</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1431"/>
@@ -5805,23 +5846,23 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="1457"/>
         <source>Sound event volume level</source>
-        <translation>Рівень гучності звукових сповіщень</translation>
+        <translation>Гучність звуків подій</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1515"/>
         <source>Enable/disable Sound Events</source>
-        <translation>Увімкнення/вимкнення звукових подій</translation>
+        <translation>Увімкнути/вимкнути звуки подій</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1521"/>
         <location filename="../preferences.ui" line="1662"/>
         <source>Double click to check/uncheck</source>
-        <translation>Двічі клацніть, щоб вибрати або зняти вибір</translation>
+        <translation>Двічі клацніть, щоб позначити або зняти позначку</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1540"/>
         <source>Sound Event File</source>
-        <translation>Файл звукової події</translation>
+        <translation>Файл звуку події</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1546"/>
@@ -5859,7 +5900,7 @@ You can download it on the page below:<byte value="xd"/>
         <translation>Налаштувати події</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="564"/>
+        <location filename="../preferencesdlg.cpp" line="590"/>
         <source>PulseAudio</source>
         <translation>PulseAudio</translation>
     </message>
@@ -5876,18 +5917,18 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="1656"/>
         <source>Enable/disable Text to Speech Events</source>
-        <translation>Увімкнути/вимкнути озвучення подій синтезом мовлення</translation>
+        <translation>Увімкнути/вимкнути озвучення подій</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1581"/>
         <location filename="../preferences.ui" line="1730"/>
         <source>Enable &amp;all</source>
-        <translation>Увімкнути все</translation>
+        <translation>Ув&amp;імкнути все</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1503"/>
         <source>Use the sound output device selected in TeamTalk for playing sound events</source>
-        <translation>Використовувати пристрій відтворення, вибраний у TeamTalk, для звукових подій</translation>
+        <translation>Відтворювати звуки подій через пристрій, вибраний у TeamTalk</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1506"/>
@@ -5898,13 +5939,13 @@ You can download it on the page below:<byte value="xd"/>
         <location filename="../preferences.ui" line="1601"/>
         <location filename="../preferences.ui" line="1750"/>
         <source>C&amp;lear all</source>
-        <translation>Очистити все</translation>
+        <translation>&amp;Вимкнути все</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1621"/>
         <location filename="../preferences.ui" line="1770"/>
         <source>&amp;Revert</source>
-        <translation>Відновити</translation>
+        <translation>Скас&amp;увати зміни</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1718"/>
@@ -5944,490 +5985,485 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="1904"/>
         <source>Text to Speech output mode</source>
-        <translation>Режим виводу синтезу мовлення</translation>
+        <translation>Режим виведення синтезу мовлення</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1917"/>
-        <source>Use SAPI instead of current screenreader</source>
-        <translation>Використовувати SAPI замість поточного скрінрідера</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="1924"/>
-        <source>Switch to SAPI if current screenreader is not available</source>
-        <translation>Перемикатися на SAPI, якщо поточний скрінрідер недоступний</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="1931"/>
         <source>Interrupt current screenreader speech on new event</source>
         <translation>Переривати мовлення скрінрідера при новій події</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1938"/>
+        <location filename="../preferences.ui" line="1924"/>
         <source>Use toast notification</source>
-        <translation>Використовувати спливаючі сповіщення</translation>
+        <translation>Використовувати спливні сповіщення</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1971"/>
+        <location filename="../preferences.ui" line="1957"/>
         <source>Shortcuts</source>
         <translation>Гарячі клавіші</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1977"/>
+        <location filename="../preferences.ui" line="1963"/>
         <source>Keyboard Shortcuts</source>
         <translation>Комбінації клавіш</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2025"/>
+        <location filename="../preferences.ui" line="2011"/>
         <source>Video Capture Settings</source>
         <translation>Налаштування захоплення відео</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2031"/>
+        <location filename="../preferences.ui" line="2017"/>
         <source>Video Capture Device</source>
         <translation>Пристрій захоплення відео</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2051"/>
+        <location filename="../preferences.ui" line="2037"/>
         <source>Video Resolution</source>
         <translation>Роздільна здатність відео</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2066"/>
+        <location filename="../preferences.ui" line="2052"/>
         <source>Customize video format</source>
         <translation>Налаштувати формат відео</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2078"/>
+        <location filename="../preferences.ui" line="2064"/>
         <source>Image Format</source>
         <translation>Формат зображення</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="659"/>
+        <location filename="../preferencesdlg.cpp" line="687"/>
         <source>RGB32</source>
         <translation>RGB32</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="660"/>
+        <location filename="../preferencesdlg.cpp" line="688"/>
         <source>I420</source>
         <translation>I420</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="661"/>
+        <location filename="../preferencesdlg.cpp" line="689"/>
         <source>YUY2</source>
         <translation>YUY2</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2106"/>
-        <location filename="../preferencesdlg.cpp" line="1278"/>
+        <location filename="../preferences.ui" line="2092"/>
+        <location filename="../preferencesdlg.cpp" line="1319"/>
         <source>Test Selected</source>
         <translation>Перевірити вибране</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2134"/>
-        <location filename="../preferences.ui" line="2137"/>
+        <location filename="../preferences.ui" line="2120"/>
+        <location filename="../preferences.ui" line="2123"/>
         <source>Video Codec Settings</source>
         <translation>Налаштування відеокодека</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2145"/>
+        <location filename="../preferences.ui" line="2131"/>
         <source>Codec</source>
         <translation>Кодек</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2201"/>
+        <location filename="../preferences.ui" line="2187"/>
         <source>Bitrate</source>
         <translation>Бітрейт</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="309"/>
+        <location filename="../preferencesdlg.cpp" line="331"/>
         <source>Default Input Device</source>
         <translation>Типовий пристрій введення</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="342"/>
+        <location filename="../preferencesdlg.cpp" line="364"/>
         <source>Default Output Device</source>
         <translation>Типовий пристрій виведення</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="326"/>
-        <location filename="../preferencesdlg.cpp" line="355"/>
+        <location filename="../preferencesdlg.cpp" line="348"/>
+        <location filename="../preferencesdlg.cpp" line="377"/>
         <source>No Sound Device</source>
         <translation>Немає звукового пристрою</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="396"/>
+        <location filename="../preferencesdlg.cpp" line="418"/>
         <source>Open Wave File</source>
         <translation>Відкрити файл Wave</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="397"/>
+        <location filename="../preferencesdlg.cpp" line="419"/>
         <source>Wave files (*.wav)</source>
         <translation>Файли Wave (*.wav)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="818"/>
-        <location filename="../preferencesdlg.cpp" line="825"/>
+        <location filename="../preferencesdlg.cpp" line="846"/>
+        <location filename="../preferencesdlg.cpp" line="853"/>
         <source>Windows Firewall</source>
         <translation>Брандмауер Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="819"/>
+        <location filename="../preferencesdlg.cpp" line="847"/>
         <source>Failed to add %1 to Windows Firewall exception list</source>
-        <translation>Не вдалося додати %1 до списку виключень брандмауера Windows</translation>
+        <translation>Не вдалося додати %1 до списку винятків брандмауера Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="826"/>
+        <location filename="../preferencesdlg.cpp" line="854"/>
         <source>Failed to remove %1 from Windows Firewall exception list</source>
-        <translation>Не вдалося видалити %1 зі списку виключень брандмауера Windows</translation>
+        <translation>Не вдалося видалити %1 зі списку винятків брандмауера Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1296"/>
+        <location filename="../preferencesdlg.cpp" line="1337"/>
         <source>Sound Initialization</source>
         <translation>Ініціалізація звуку</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1035"/>
         <location filename="../preferencesdlg.cpp" line="1071"/>
+        <location filename="../preferencesdlg.cpp" line="1112"/>
         <source>Video Device</source>
         <translation>Відеопристрій</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="69"/>
+        <location filename="../preferencesdlg.cpp" line="80"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="70"/>
+        <location filename="../preferencesdlg.cpp" line="81"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="418"/>
+        <location filename="../preferencesdlg.cpp" line="440"/>
         <source>&amp;Reset</source>
-        <translation>Скинути</translation>
+        <translation>С&amp;кинути</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="482"/>
-        <location filename="../preferencesdlg.cpp" line="604"/>
+        <location filename="../preferencesdlg.cpp" line="504"/>
+        <location filename="../preferencesdlg.cpp" line="632"/>
         <source>None</source>
         <translation>Немає</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="577"/>
-        <location filename="../preferencesdlg.cpp" line="591"/>
-        <location filename="../preferencesdlg.cpp" line="606"/>
+        <location filename="../preferencesdlg.cpp" line="605"/>
+        <location filename="../preferencesdlg.cpp" line="619"/>
+        <location filename="../preferencesdlg.cpp" line="634"/>
         <source>Default</source>
         <translation>Типово</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="71"/>
+        <location filename="../preferencesdlg.cpp" line="82"/>
         <source>Client settings</source>
         <translation>Налаштування клієнта</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="103"/>
+        <location filename="../preferencesdlg.cpp" line="114"/>
         <source>The day as a number without a leading zero (1 to 31)</source>
         <translation>День у вигляді числа без початкового нуля (від 1 до 31)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="104"/>
+        <location filename="../preferencesdlg.cpp" line="115"/>
         <source>The day as a number with a leading zero (01 to 31)</source>
         <translation>День у вигляді числа з початковим нулем (від 01 до 31)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="105"/>
+        <location filename="../preferencesdlg.cpp" line="116"/>
         <source>The abbreviated day name (&apos;Mon&apos; to &apos;Sun&apos;).</source>
         <translation>Скорочена назва дня (від «Пн» до «Нд»).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="106"/>
+        <location filename="../preferencesdlg.cpp" line="117"/>
         <source>The long day name (&apos;Monday&apos; to &apos;Sunday&apos;).</source>
         <translation>Повна назва дня (від «Понеділок» до «Неділя»).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="107"/>
+        <location filename="../preferencesdlg.cpp" line="118"/>
         <source>The month as a number without a leading zero (1 to 12)</source>
         <translation>Місяць у вигляді числа без початкового нуля (від 1 до 12)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="108"/>
+        <location filename="../preferencesdlg.cpp" line="119"/>
         <source>The month as a number with a leading zero (01 to 12)</source>
         <translation>Місяць у вигляді числа з початковим нулем (від 01 до 12)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="109"/>
+        <location filename="../preferencesdlg.cpp" line="120"/>
         <source>The abbreviated month name (&apos;Jan&apos; to &apos;Dec&apos;).</source>
         <translation>Скорочена назва місяця (від «Січ» до «Груд»).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="110"/>
+        <location filename="../preferencesdlg.cpp" line="121"/>
         <source>The long month name (&apos;January&apos; to &apos;December&apos;).</source>
         <translation>Повна назва місяця (від «Січень» до «Грудень»).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="111"/>
+        <location filename="../preferencesdlg.cpp" line="122"/>
         <source>The year as a two digit number (00 to 99)</source>
         <translation>Рік у вигляді двозначного числа (від 00 до 99)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="112"/>
+        <location filename="../preferencesdlg.cpp" line="123"/>
         <source>The year as a four digit number.</source>
         <translation>Рік у вигляді чотиризначного числа.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="113"/>
+        <location filename="../preferencesdlg.cpp" line="124"/>
         <source>The hour without a leading zero (0 to 23)</source>
         <translation>Години без початкового нуля (від 0 до 23)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="114"/>
+        <location filename="../preferencesdlg.cpp" line="125"/>
         <source>The hour with a leading zero (00 to 23)</source>
         <translation>Години з початковим нулем (від 00 до 23)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="115"/>
+        <location filename="../preferencesdlg.cpp" line="126"/>
         <source>The minute without a leading zero (0 to 59)</source>
         <translation>Хвилини без початкового нуля (від 0 до 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="116"/>
+        <location filename="../preferencesdlg.cpp" line="127"/>
         <source>The minute with a leading zero (00 to 59)</source>
         <translation>Хвилини з початковим нулем (від 00 до 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="117"/>
+        <location filename="../preferencesdlg.cpp" line="128"/>
         <source>The whole second, without any leading zero (0 to 59)</source>
         <translation>Секунди без початкового нуля (від 0 до 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="118"/>
+        <location filename="../preferencesdlg.cpp" line="129"/>
         <source>The whole second, with a leading zero where applicable (00 to 59)</source>
         <translation>Секунди з початковим нулем (від 00 до 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="557"/>
+        <location filename="../preferencesdlg.cpp" line="579"/>
         <source>Windows Audio Session API (WASAPI)</source>
         <translation>Windows Audio Session API (WASAPI)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="559"/>
+        <location filename="../preferencesdlg.cpp" line="581"/>
         <source>Windows legacy audio system</source>
         <translation>Застаріла аудіосистема Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="563"/>
+        <location filename="../preferencesdlg.cpp" line="585"/>
         <source>Advanced Linux Sound Architecture (ALSA)</source>
         <translation>Advanced Linux Sound Architecture (ALSA)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="508"/>
+        <location filename="../preferencesdlg.cpp" line="530"/>
         <source>Do nothing</source>
         <translation>Нічого не робити</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="483"/>
+        <location filename="../preferencesdlg.cpp" line="505"/>
         <source>Emojis</source>
         <translation>Емодзі</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="484"/>
+        <location filename="../preferencesdlg.cpp" line="506"/>
         <source>Text</source>
         <translation>Текст</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="509"/>
+        <location filename="../preferencesdlg.cpp" line="531"/>
         <source>Join only</source>
-        <translation>Тільки приєднання</translation>
+        <translation>Лише приєднатися</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="510"/>
+        <location filename="../preferencesdlg.cpp" line="532"/>
         <source>Leave only</source>
-        <translation>Тільки вихід</translation>
+        <translation>Лише вийти</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="511"/>
+        <location filename="../preferencesdlg.cpp" line="533"/>
         <source>Join or leave</source>
-        <translation>Приєднання або вихід</translation>
+        <translation>Приєднатися або вийти</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="515"/>
+        <location filename="../preferencesdlg.cpp" line="537"/>
         <source>Ascending</source>
-        <translation>За зростанням</translation>
+        <translation>За абеткою</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="516"/>
+        <location filename="../preferencesdlg.cpp" line="538"/>
         <source>Popularity</source>
-        <translation>Популярність</translation>
+        <translation>За популярністю</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="592"/>
+        <location filename="../preferencesdlg.cpp" line="620"/>
         <source>One by One</source>
         <translation>Послідовно</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="593"/>
+        <location filename="../preferencesdlg.cpp" line="621"/>
         <source>Overlapping</source>
         <translation>З накладанням</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="609"/>
-        <source>Tolk</source>
-        <translation>Tolk</translation>
-    </message>
-    <message>
-        <location filename="../preferencesdlg.cpp" line="613"/>
+        <location filename="../preferencesdlg.cpp" line="640"/>
         <source>VoiceOver (via Apple Script)</source>
         <translation>VoiceOver (через Apple Script)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="616"/>
+        <location filename="../preferencesdlg.cpp" line="643"/>
         <source>Qt Accessibility Announcement</source>
-        <translation>Оголошення доступності Qt</translation>
+        <translation>Скрінрідер (через Qt)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="793"/>
+        <location filename="../preferencesdlg.cpp" line="821"/>
         <source>Chat History</source>
         <translation>Історія чату</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="794"/>
+        <location filename="../preferencesdlg.cpp" line="822"/>
         <source>Please restart application to change to chat history control</source>
         <translation>Будь ласка, перезапустіть програму, щоб змінити спосіб відображення історії чату</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1036"/>
         <location filename="../preferencesdlg.cpp" line="1072"/>
-        <location filename="../preferencesdlg.cpp" line="1662"/>
+        <location filename="../preferencesdlg.cpp" line="1113"/>
+        <location filename="../preferencesdlg.cpp" line="1739"/>
         <source>Failed to initialize video device</source>
         <translation>Не вдалося ініціалізувати відеопристрій</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1127"/>
+        <location filename="../preferencesdlg.cpp" line="1168"/>
         <source>Key Combination: %1</source>
         <translation>Комбінація клавіш: %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1182"/>
+        <location filename="../preferencesdlg.cpp" line="1223"/>
         <source>Max Input Channels %1</source>
-        <translation>Макс. вхідних каналів: %1</translation>
+        <translation>Макс. кількість каналів введення: %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1184"/>
-        <location filename="../preferencesdlg.cpp" line="1208"/>
+        <location filename="../preferencesdlg.cpp" line="1225"/>
+        <location filename="../preferencesdlg.cpp" line="1249"/>
         <source>Sample Rates:</source>
         <translation>Частота дискретизації:</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1206"/>
+        <location filename="../preferencesdlg.cpp" line="1247"/>
         <source>Max Output Channels %1</source>
-        <translation>Макс. каналів виведення: %1</translation>
+        <translation>Макс. кількість каналів виведення: %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1237"/>
+        <location filename="../preferencesdlg.cpp" line="1278"/>
         <source>Refresh Sound Devices</source>
         <translation>Оновити звукові пристрої</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1238"/>
-        <source>Failed to restart sound systems. Please restart application.</source>
-        <translation>Не вдалося перезапустити звукові системи. Будь ласка, перезавантажте програму.</translation>
-    </message>
-    <message>
         <location filename="../preferencesdlg.cpp" line="1279"/>
-        <source>This sound device configuration gives suboptimal echo cancellation. Check manual for details.</source>
-        <translation>Ця конфігурація звукового пристрою забезпечує субоптимальне ехозаглушення. Перегляньте посібник для деталей.</translation>
+        <source>Failed to restart sound systems. Please restart application.</source>
+        <translation>Не вдалося перезапустити звукові системи. Перезапустіть програму.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1297"/>
+        <location filename="../preferencesdlg.cpp" line="1320"/>
+        <source>This sound device configuration gives suboptimal echo cancellation. Check manual for details.</source>
+        <translation>З такими звуковими пристроями усунення відлуння працює не найкраще. Докладніше — у посібнику.</translation>
+    </message>
+    <message>
+        <location filename="../preferencesdlg.cpp" line="1338"/>
         <source>Failed to initialize new sound devices</source>
         <translation>Не вдалося ініціалізувати нові звукові пристрої</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1485"/>
-        <source>Use SAPI instead of %1 screenreader</source>
-        <translation>Використовувати SAPI замість скрінрідера %1</translation>
-    </message>
-    <message>
-        <location filename="../preferencesdlg.cpp" line="1486"/>
-        <source>Switch to SAPI if %1 screenreader is not available</source>
-        <translation>Перемикатися на SAPI, якщо скрінрідер %1 недоступний</translation>
-    </message>
-    <message>
-        <location filename="../preferencesdlg.cpp" line="1492"/>
+        <location filename="../preferencesdlg.cpp" line="1545"/>
         <source>Speech and Braille</source>
         <translation>Мовлення та Брайль</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1494"/>
+        <location filename="../preferencesdlg.cpp" line="1547"/>
         <source>Braille only</source>
-        <translation>Тільки Брайль</translation>
+        <translation>Лише Брайль</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1496"/>
+        <location filename="../preferencesdlg.cpp" line="1546"/>
         <source>Speech only</source>
-        <translation>Тільки мовлення</translation>
+        <translation>Лише мовлення</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1621"/>
+        <location filename="../preferencesdlg.cpp" line="590"/>
+        <source>PulseAudio / PipeWire</source>
+        <translation>PulseAudio / PipeWire</translation>
+    </message>
+    <message>
+        <location filename="../preferencesdlg.cpp" line="637"/>
+        <source>Prism</source>
+        <translation>Prism</translation>
+    </message>
+    <message>
+        <location filename="../preferencesdlg.cpp" line="1510"/>
+        <source>Backend</source>
+        <translation>Засіб виведення</translation>
+    </message>
+    <message>
+        <location filename="../preferencesdlg.cpp" line="1517"/>
+        <source>Auto</source>
+        <translation>Автоматично</translation>
+    </message>
+    <message>
+        <location filename="../preferencesdlg.cpp" line="1698"/>
         <source>Custom video format</source>
         <translation>Власний формат відео</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1709"/>
+        <location filename="../preferencesdlg.cpp" line="1786"/>
         <source>Default Video Capture</source>
-        <translation>Типове захоплення відео</translation>
+        <translation>Типовий пристрій захоплення відео</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1710"/>
+        <location filename="../preferencesdlg.cpp" line="1787"/>
         <source>Unable to find preferred video capture settings</source>
         <translation>Не вдалося знайти бажані налаштування захоплення відео</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1773"/>
+        <location filename="../preferencesdlg.cpp" line="1850"/>
         <source>Message for Event &quot;%1&quot;</source>
-        <translation>Повідомлення для події «%1»</translation>
+        <translation>Фраза для озвучення події «%1»</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1843"/>
+        <location filename="../preferencesdlg.cpp" line="1920"/>
         <source>Are you sure you want to restore all TTS messages to default values?</source>
-        <translation>Ви впевнені, що хочете повернути всі налаштовані фрази синтезу мовлення до типових значень?</translation>
+        <translation>Ви впевнені, що хочете повернути всі фрази для озвучення до типових значень?</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1844"/>
-        <location filename="../preferencesdlg.cpp" line="1958"/>
+        <location filename="../preferencesdlg.cpp" line="1921"/>
+        <location filename="../preferencesdlg.cpp" line="2035"/>
         <source>&amp;Yes</source>
-        <translation>Так</translation>
+        <translation>&amp;Так</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1845"/>
-        <location filename="../preferencesdlg.cpp" line="1959"/>
+        <location filename="../preferencesdlg.cpp" line="1922"/>
+        <location filename="../preferencesdlg.cpp" line="2036"/>
         <source>&amp;No</source>
-        <translation>Ні</translation>
+        <translation>&amp;Ні</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1848"/>
+        <location filename="../preferencesdlg.cpp" line="1925"/>
         <source>Restore default values</source>
         <translation>Відновити типові значення</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1957"/>
+        <location filename="../preferencesdlg.cpp" line="2034"/>
         <source>%1 language has been changed. Should the default values of Text-to-Speech events and Status Messages, Chat Templates and Date Time format be restored? This ensures all messages are retranslated, but your custom messages will be lost.</source>
-        <translation>Мову %1 було змінено. Чи варто відновити типові значення для подій синтезу мовлення, повідомлень про статус, шаблонів чату та формату дати й часу? Це дозволить перекласти всі повідомлення, але ваші власні налаштування буде втрачено.</translation>
+        <translation>Мову %1 було змінено. Відновити типові значення для фраз озвучення подій, повідомлень рядка стану, шаблонів чату та формату дати й часу? Так усі повідомлення буде перекладено заново, але ваші власні повідомлення буде втрачено.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1962"/>
+        <location filename="../preferencesdlg.cpp" line="2039"/>
         <source>Language configuration changed</source>
         <translation>Налаштування мови змінено</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="363"/>
         <source>Press to transmit.  Press to stop transmit</source>
-        <translation>Натисніть, щоб почати передачу. Натисніть ще раз, щоб зупинити</translation>
+        <translation>Натисніть, щоб почати передавання. Натисніть ще раз, щоб зупинити</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="366"/>
         <source>Push To Talk Lock</source>
-        <translation>Фіксація режиму «Натисни і говори»</translation>
+        <translation>Клавіша «Натисни і говори» працює як перемикач</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="775"/>
@@ -6452,7 +6488,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="643"/>
         <source>Show dialog box when excluded from channel or server</source>
-        <translation>Показувати діалогове вікно у разі вилучення з каналу чи сервера</translation>
+        <translation>Показувати діалогове вікно, коли вас виганяють з каналу чи сервера</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="842"/>
@@ -6462,7 +6498,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="849"/>
         <source>Check for beta software updates on startup</source>
-        <translation>Перевіряти наявність бета-версій оновлень під час запуску</translation>
+        <translation>Перевіряти наявність бета-версій під час запуску</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1569"/>
@@ -6472,11 +6508,11 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../preferences.ui" line="1681"/>
         <source>Text to Speech Message</source>
-        <translation>Фраза синтезу мовлення</translation>
+        <translation>Фраза для озвучення</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1689"/>
-        <location filename="../preferencesdlg.cpp" line="1773"/>
+        <location filename="../preferencesdlg.cpp" line="1850"/>
         <source>Message</source>
         <translation>Текст</translation>
     </message>
@@ -6484,7 +6520,7 @@ You can download it on the page below:<byte value="xd"/>
         <location filename="../preferences.ui" line="533"/>
         <location filename="../preferences.ui" line="1704"/>
         <source>&amp;Variables...</source>
-        <translation>Змінні...</translation>
+        <translation>З&amp;мінні...</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1711"/>
@@ -6493,34 +6529,136 @@ You can download it on the page below:<byte value="xd"/>
     </message>
 </context>
 <context>
+    <name>ProfilesDlg</name>
+    <message>
+        <location filename="../profiles.ui" line="14"/>
+        <location filename="../profiles.ui" line="27"/>
+        <location filename="../profiles.ui" line="33"/>
+        <source>Profiles</source>
+        <translation>Профілі</translation>
+    </message>
+    <message>
+        <location filename="../profiles.ui" line="70"/>
+        <source>&amp;New Profile</source>
+        <translation>&amp;Новий профіль</translation>
+    </message>
+    <message>
+        <location filename="../profiles.ui" line="77"/>
+        <source>Use &amp;Current Profile</source>
+        <translation>&amp;Запустити з поточним профілем</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="126"/>
+        <location filename="../profilesdlg.cpp" line="135"/>
+        <source>New Profile</source>
+        <translation>Новий профіль</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="126"/>
+        <source>Maximum number of profiles reached.</source>
+        <translation>Досягнуто максимальної кількості профілів.</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="131"/>
+        <location filename="../profilesdlg.cpp" line="181"/>
+        <source>&amp;OK</source>
+        <translation>&amp;Гаразд</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="132"/>
+        <location filename="../profilesdlg.cpp" line="182"/>
+        <source>&amp;Cancel</source>
+        <translation>&amp;Скасувати</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="134"/>
+        <source>Profile %1</source>
+        <translation>Профіль %1</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="136"/>
+        <location filename="../profilesdlg.cpp" line="186"/>
+        <source>Profile name</source>
+        <translation>Назва профілю</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="185"/>
+        <source>Edit Profile</source>
+        <translation>Перейменувати профіль</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="213"/>
+        <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
+        <translation>Ви впевнені, що хочете видалити профіль «%1»?</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="214"/>
+        <source>&amp;Yes</source>
+        <translation>&amp;Так</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="215"/>
+        <source>&amp;No</source>
+        <translation>&amp;Ні</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="218"/>
+        <source>Delete profile</source>
+        <translation>Видалити профіль</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="255"/>
+        <source>&amp;Open Profile</source>
+        <translation>&amp;Запустити з цим профілем</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="256"/>
+        <source>&amp;Edit Profile</source>
+        <translation>&amp;Перейменувати профіль</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="257"/>
+        <source>&amp;Delete Profile</source>
+        <translation>&amp;Видалити профіль</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilesModel</name>
+    <message>
+        <location filename="../profilesmodel.cpp" line="34"/>
+        <source>Profile Name</source>
+        <translation>Назва профілю</translation>
+    </message>
+</context>
+<context>
     <name>QObject</name>
     <message>
-        <location filename="../utilsound.cpp" line="326"/>
+        <location filename="../utilsound.cpp" line="337"/>
         <source>Failed to initialize sound duplex mode: %1 - %2</source>
         <translation>Не вдалося ініціалізувати дуплексний режим звуку: %1 — %2</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="334"/>
+        <location filename="../utilsound.cpp" line="345"/>
         <source>Failed to initialize sound input device: %1</source>
         <translation>Не вдалося ініціалізувати пристрій введення звуку: %1</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="338"/>
+        <location filename="../utilsound.cpp" line="349"/>
         <source>Failed to initialize sound output device: %1</source>
-        <translation>Не вдалося ініціалізувати пристрій відтворення звуку: %1</translation>
+        <translation>Не вдалося ініціалізувати пристрій виведення звуку: %1</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="364"/>
+        <location filename="../utilsound.cpp" line="375"/>
         <source>Switching to default sound devices</source>
         <translation>Перемикання на типові звукові пристрої</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="372"/>
+        <location filename="../utilsound.cpp" line="383"/>
         <source>Unable to get default sound devices</source>
         <translation>Не вдалося отримати типові звукові пристрої</translation>
     </message>
     <message>
-        <location filename="../common.cpp" line="512"/>
+        <location filename="../common.cpp" line="515"/>
         <source>Conference</source>
         <translation>Конференція</translation>
     </message>
@@ -6557,7 +6695,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../utilhotkey.cpp" line="47"/>
         <source>Enable/disable mute all</source>
-        <translation>Увімкнути/вимкнути режим тиші</translation>
+        <translation>Вимкнути / увімкнути звук усіх</translation>
     </message>
     <message>
         <location filename="../utilhotkey.cpp" line="49"/>
@@ -6567,7 +6705,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../utilhotkey.cpp" line="51"/>
         <source>Reinitialize sound devices</source>
-        <translation>Повторна ініціалізація звукових пристроїв</translation>
+        <translation>Повторно ініціалізувати звукові пристрої</translation>
     </message>
     <message>
         <location filename="../utilhotkey.cpp" line="53"/>
@@ -6580,33 +6718,33 @@ You can download it on the page below:<byte value="xd"/>
         <translation>Невідома комбінація клавіш</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="30"/>
+        <location filename="../utilmedia.cpp" line="32"/>
         <source>Stereo</source>
         <translation>Стерео</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="32"/>
+        <location filename="../utilmedia.cpp" line="34"/>
         <source>Mono</source>
         <translation>Моно</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="34"/>
+        <location filename="../utilmedia.cpp" line="36"/>
         <source>%1 audio channels</source>
-        <translation>%1 аудіоканалів</translation>
+        <translation>Аудіоканалів: %1</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="36"/>
+        <location filename="../utilmedia.cpp" line="38"/>
         <source>%1 Hz, %2</source>
         <translation>%1 Гц, %2</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="39"/>
-        <location filename="../utilmedia.cpp" line="49"/>
+        <location filename="../utilmedia.cpp" line="41"/>
+        <location filename="../utilmedia.cpp" line="51"/>
         <source>Unknown format</source>
         <translation>Невідомий формат</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="47"/>
+        <location filename="../utilmedia.cpp" line="49"/>
         <source>%1x%2 %3 FPS</source>
         <translation>%1x%2 %3 FPS</translation>
     </message>
@@ -6626,17 +6764,17 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../serverdlg.ui" line="43"/>
         <source>Host IP-address</source>
-        <translation>IP-адреса хоста</translation>
+        <translation>IP-адреса сервера</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="60"/>
         <source>TCP port</source>
-        <translation>Порт TCP</translation>
+        <translation>TCP-порт</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="72"/>
         <source>TCP Port (Default: 10333)</source>
-        <translation>Порт TCP (типово: 10333)</translation>
+        <translation>TCP-порт (типово: 10333)</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="82"/>
@@ -6647,12 +6785,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../serverdlg.ui" line="91"/>
         <source>UDP port</source>
-        <translation>Порт UDP</translation>
+        <translation>UDP-порт</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="103"/>
         <source>UDP Port (Default: 10333)</source>
-        <translation>Порт UDP (типово: 10333)</translation>
+        <translation>UDP-порт (типово: 10333)</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="124"/>
@@ -6662,7 +6800,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../serverdlg.ui" line="134"/>
         <source>Setup</source>
-        <translation>Налаштування</translation>
+        <translation>Налаштувати</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="156"/>
@@ -6673,7 +6811,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../serverdlg.ui" line="165"/>
         <source>Use BearWare.dk Web Login</source>
-        <translation>Використовувати веблогін BearWare.dk</translation>
+        <translation>Використовувати вхід через BearWare.dk</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="172"/>
@@ -6700,7 +6838,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../serverdlg.ui" line="229"/>
         <source>Status message (optional)</source>
-        <translation>Повідомлення статусу (необов&apos;язково)</translation>
+        <translation>Текст статусу (необов&apos;язково)</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="242"/>
@@ -6711,7 +6849,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../serverdlg.ui" line="251"/>
         <source>Last Joined Channel</source>
-        <translation>Останній відвіданий канал</translation>
+        <translation>Повертатися до останнього каналу</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="258"/>
@@ -6719,80 +6857,95 @@ You can download it on the page below:<byte value="xd"/>
         <translation>Канал</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="302"/>
+        <location filename="../serverdlg.ui" line="299"/>
+        <source>Channel type</source>
+        <translation>Тип каналу</translation>
+    </message>
+    <message>
+        <location filename="../serverdlg.ui" line="309"/>
+        <source>Select the channel types used when creating a missing channel</source>
+        <translation>Виберіть типи каналу, з якими його буде створено, якщо його немає на сервері</translation>
+    </message>
+    <message>
+        <location filename="../serverdlg.ui" line="312"/>
+        <source>Default</source>
+        <translation>Звичайний</translation>
+    </message>
+    <message>
+        <location filename="../serverdlg.ui" line="322"/>
         <source>Join Code for Easy Login</source>
-        <translation type="unfinished"></translation>
+        <translation>Код для швидкого підключення</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="308"/>
+        <location filename="../serverdlg.ui" line="328"/>
         <source>Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Код підключення</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="331"/>
+        <location filename="../serverdlg.ui" line="351"/>
         <source>&amp;Connect to Server on exit</source>
-        <translation>Підключитися до сервера після закриття</translation>
+        <translation>&amp;Підключитися до сервера після закриття вікна</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="42"/>
+        <location filename="../serverdlg.cpp" line="44"/>
         <source>&amp;Save and Close</source>
-        <translation>Зберегти та закрити</translation>
+        <translation>Зберегти &amp;та закрити</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="43"/>
+        <location filename="../serverdlg.cpp" line="45"/>
         <source>&amp;Close without saving</source>
-        <translation>Закрити без збереження</translation>
+        <translation>Закрити &amp;без збереження</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="64"/>
-        <location filename="../serverdlg.cpp" line="65"/>
+        <location filename="../serverdlg.cpp" line="75"/>
+        <location filename="../serverdlg.cpp" line="76"/>
         <source>Add Server</source>
         <translation>Додати сервер</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="69"/>
+        <location filename="../serverdlg.cpp" line="80"/>
         <source>Edit Server</source>
         <translation>Редагувати сервер</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="70"/>
+        <location filename="../serverdlg.cpp" line="81"/>
         <source>Edit Server %1</source>
         <translation>Редагувати сервер %1</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="74"/>
+        <location filename="../serverdlg.cpp" line="85"/>
         <source>View Server Information</source>
         <translation>Переглянути інформацію про сервер</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="75"/>
+        <location filename="../serverdlg.cpp" line="86"/>
         <source>View %1 Information</source>
         <translation>Переглянути інформацію про %1</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="92"/>
+        <location filename="../serverdlg.cpp" line="104"/>
         <source>&amp;Close</source>
-        <translation type="unfinished">Закрити</translation>
+        <translation>&amp;Закрити</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="160"/>
+        <location filename="../serverdlg.cpp" line="179"/>
         <source>Name already used</source>
         <translation>Назва вже використовується</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="160"/>
+        <location filename="../serverdlg.cpp" line="179"/>
         <source>Another server with this name already exists. Please use a different name.</source>
         <translation>Сервер із такою назвою вже існує. Будь ласка, використайте іншу назву.</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="165"/>
+        <location filename="../serverdlg.cpp" line="184"/>
         <source>Missing information</source>
-        <translation>Відсутня інформація</translation>
+        <translation>Бракує даних</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="165"/>
+        <location filename="../serverdlg.cpp" line="184"/>
         <source>Please fill in &quot;Host IP-address&quot; field</source>
-        <translation>Будь ласка, заповніть поле «IP-адреса хоста»</translation>
+        <translation>Будь ласка, заповніть поле «IP-адреса сервера»</translation>
     </message>
 </context>
 <context>
@@ -6800,7 +6953,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../serverlist.ui" line="14"/>
         <source>Connect to a Server</source>
-        <translation>Під&apos;єднатися до сервера</translation>
+        <translation>Підключитися до сервера</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="84"/>
@@ -6810,12 +6963,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../serverlist.ui" line="65"/>
         <source>Include official servers (blue ones)</source>
-        <translation>Включити офіційні сервери (позначені синім)</translation>
+        <translation>Показувати офіційні сервери (позначені синім)</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="72"/>
         <source>Include unofficial servers (orange ones)</source>
-        <translation>Включити неофіційні сервери (позначені помаранчевим)</translation>
+        <translation>Показувати неофіційні сервери (позначені помаранчевим)</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="22"/>
@@ -6841,20 +6994,20 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../serverlist.ui" line="111"/>
         <source>&amp;Add new server</source>
-        <translation>Додати сервер</translation>
+        <translation>&amp;Додати сервер</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="118"/>
         <source>&amp;Export Server list to .tt File</source>
-        <translation>Експортувати список серверів у файл .tt</translation>
+        <translation>&amp;Експортувати список серверів у файл .tt</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="132"/>
-        <location filename="../serverlistdlg.cpp" line="811"/>
-        <location filename="../serverlistdlg.cpp" line="831"/>
-        <location filename="../serverlistdlg.cpp" line="853"/>
+        <location filename="../serverlistdlg.cpp" line="817"/>
+        <location filename="../serverlistdlg.cpp" line="837"/>
+        <location filename="../serverlistdlg.cpp" line="859"/>
         <source>Enter Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Ввести код підключення</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="141"/>
@@ -6867,262 +7020,262 @@ You can download it on the page below:<byte value="xd"/>
         <translation>Останні сервери</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="976"/>
+        <location filename="../serverlistdlg.cpp" line="982"/>
         <source>&amp;Connect</source>
-        <translation>Під&apos;єднатися</translation>
+        <translation>&amp;Підключитися</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="125"/>
         <source>&amp;Import .tt File</source>
-        <translation>Імпортувати файл .tt</translation>
+        <translation>&amp;Імпортувати файл .tt</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="395"/>
+        <location filename="../serverlistdlg.cpp" line="401"/>
         <source>Open File</source>
         <translation>Відкрити файл</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="403"/>
-        <location filename="../serverlistdlg.cpp" line="412"/>
-        <location filename="../serverlistdlg.cpp" line="423"/>
-        <location filename="../serverlistdlg.cpp" line="443"/>
+        <location filename="../serverlistdlg.cpp" line="409"/>
+        <location filename="../serverlistdlg.cpp" line="418"/>
+        <location filename="../serverlistdlg.cpp" line="429"/>
+        <location filename="../serverlistdlg.cpp" line="449"/>
         <source>Load File</source>
-        <translation>Завантажити файл</translation>
+        <translation>Відкрити файл</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="404"/>
-        <location filename="../serverlistdlg.cpp" line="413"/>
-        <location filename="../serverlistdlg.cpp" line="444"/>
+        <location filename="../serverlistdlg.cpp" line="410"/>
+        <location filename="../serverlistdlg.cpp" line="419"/>
+        <location filename="../serverlistdlg.cpp" line="450"/>
         <source>Failed to load file %1</source>
-        <translation>Не вдалося завантажити файл %1</translation>
+        <translation>Не вдалося відкрити файл %1</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="424"/>
+        <location filename="../serverlistdlg.cpp" line="430"/>
         <source>The file &quot;%1&quot; is incompatible with %2</source>
         <translation>Файл «%1» несумісний із %2</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="521"/>
-        <location filename="../serverlistdlg.cpp" line="760"/>
-        <location filename="../serverlistdlg.cpp" line="861"/>
+        <location filename="../serverlistdlg.cpp" line="527"/>
+        <location filename="../serverlistdlg.cpp" line="766"/>
+        <location filename="../serverlistdlg.cpp" line="867"/>
         <source>&amp;Yes</source>
-        <translation>Так</translation>
+        <translation>&amp;Так</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="522"/>
-        <location filename="../serverlistdlg.cpp" line="761"/>
-        <location filename="../serverlistdlg.cpp" line="862"/>
+        <location filename="../serverlistdlg.cpp" line="528"/>
+        <location filename="../serverlistdlg.cpp" line="767"/>
+        <location filename="../serverlistdlg.cpp" line="868"/>
         <source>&amp;No</source>
-        <translation>Ні</translation>
+        <translation>&amp;Ні</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="570"/>
+        <location filename="../serverlistdlg.cpp" line="576"/>
         <source>Duplicate Server Entry</source>
         <translation>Дублювати сервер</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="571"/>
+        <location filename="../serverlistdlg.cpp" line="577"/>
         <source>Entry Name</source>
         <translation>Назва запису</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="572"/>
+        <location filename="../serverlistdlg.cpp" line="578"/>
         <source>%1 - COPY</source>
         <translation>%1 — КОПІЯ</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="645"/>
+        <location filename="../serverlistdlg.cpp" line="651"/>
         <source>Export entire list in single file</source>
         <translation>Експортувати весь список одним файлом</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="646"/>
+        <location filename="../serverlistdlg.cpp" line="652"/>
         <source>Export one server per file</source>
         <translation>Експортувати кожен сервер окремим файлом</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="669"/>
-        <location filename="../serverlistdlg.cpp" line="708"/>
-        <location filename="../serverlistdlg.cpp" line="726"/>
-        <location filename="../serverlistdlg.cpp" line="744"/>
+        <location filename="../serverlistdlg.cpp" line="675"/>
+        <location filename="../serverlistdlg.cpp" line="714"/>
+        <location filename="../serverlistdlg.cpp" line="732"/>
+        <location filename="../serverlistdlg.cpp" line="750"/>
         <source>Export Server List</source>
         <translation>Експортувати список серверів</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="669"/>
-        <location filename="../serverlistdlg.cpp" line="726"/>
+        <location filename="../serverlistdlg.cpp" line="675"/>
+        <location filename="../serverlistdlg.cpp" line="732"/>
         <source>No server to export.</source>
         <translation>Немає серверів для експорту.</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="675"/>
-        <location filename="../serverlistdlg.cpp" line="703"/>
+        <location filename="../serverlistdlg.cpp" line="681"/>
+        <location filename="../serverlistdlg.cpp" line="709"/>
         <source>Save File</source>
         <translation>Зберегти файл</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="396"/>
-        <location filename="../serverlistdlg.cpp" line="676"/>
+        <location filename="../serverlistdlg.cpp" line="402"/>
+        <location filename="../serverlistdlg.cpp" line="682"/>
         <source>TT Files (*.tt)</source>
         <translation>Файли TT (*.tt)</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="703"/>
+        <location filename="../serverlistdlg.cpp" line="709"/>
         <source>Unable to save file</source>
         <translation>Не вдалося зберегти файл</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="708"/>
-        <location filename="../serverlistdlg.cpp" line="744"/>
+        <location filename="../serverlistdlg.cpp" line="714"/>
+        <location filename="../serverlistdlg.cpp" line="750"/>
         <source>All servers have been exported successfully.</source>
         <translation>Усі сервери успішно експортовано.</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="731"/>
+        <location filename="../serverlistdlg.cpp" line="737"/>
         <source>Select Directory</source>
-        <translation>Вибрати теку</translation>
+        <translation>Вибрати папку</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="764"/>
-        <location filename="../serverlistdlg.cpp" line="792"/>
+        <location filename="../serverlistdlg.cpp" line="770"/>
+        <location filename="../serverlistdlg.cpp" line="798"/>
         <source>Publish Server</source>
         <translation>Оприлюднити сервер</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="811"/>
+        <location filename="../serverlistdlg.cpp" line="817"/>
         <source>Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Код підключення</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="832"/>
-        <location filename="../serverlistdlg.cpp" line="893"/>
+        <location filename="../serverlistdlg.cpp" line="838"/>
+        <location filename="../serverlistdlg.cpp" line="899"/>
         <source>Failed to get server information.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../serverlistdlg.cpp" line="854"/>
-        <source>Join Code incorrect</source>
-        <translation type="unfinished"></translation>
+        <translation>Не вдалося отримати інформацію про сервер.</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="860"/>
+        <source>Join Code incorrect</source>
+        <translation>Неправильний код підключення</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="866"/>
         <source>This will publish server&apos;s login information so others can join it using a generated code. Continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Дані для входу на сервер буде оприлюднено, щоб інші могли підключитися до нього за згенерованим кодом. Продовжити?</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="865"/>
-        <location filename="../serverlistdlg.cpp" line="892"/>
-        <location filename="../serverlistdlg.cpp" line="909"/>
+        <location filename="../serverlistdlg.cpp" line="871"/>
+        <location filename="../serverlistdlg.cpp" line="898"/>
+        <location filename="../serverlistdlg.cpp" line="915"/>
         <source>Generate Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Згенерувати код підключення</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="910"/>
+        <location filename="../serverlistdlg.cpp" line="916"/>
         <source>Enter the following Join Code to connect to server:</source>
-        <translation type="unfinished"></translation>
+        <translation>Щоб підключитися до сервера, введіть цей код підключення:</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="949"/>
+        <location filename="../serverlistdlg.cpp" line="955"/>
         <source>Ascending</source>
         <translation>За зростанням</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="949"/>
+        <location filename="../serverlistdlg.cpp" line="955"/>
         <source>Descending</source>
         <translation>За спаданням</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="951"/>
-        <source>De&amp;fault (%1)</source>
-        <translation>Типово (%1)</translation>
-    </message>
-    <message>
         <location filename="../serverlistdlg.cpp" line="957"/>
-        <source>&amp;Name (%1)</source>
-        <translation>Назва (%1)</translation>
+        <source>De&amp;fault (%1)</source>
+        <translation>&amp;Типово (%1)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="963"/>
-        <source>&amp;User Count (%1)</source>
-        <translation>Кількість користувачів (%1)</translation>
+        <source>&amp;Name (%1)</source>
+        <translation>&amp;Назва (%1)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="969"/>
+        <source>&amp;User Count (%1)</source>
+        <translation>&amp;Кількість користувачів (%1)</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="975"/>
         <source>Country (%1)</source>
         <translation>Країна (%1)</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="977"/>
-        <source>&amp;Delete</source>
-        <translation>Видалити</translation>
-    </message>
-    <message>
-        <location filename="../serverlistdlg.cpp" line="978"/>
-        <source>&amp;Edit</source>
-        <translation>Редагувати</translation>
-    </message>
-    <message>
-        <location filename="../serverlistdlg.cpp" line="979"/>
-        <source>D&amp;uplicate</source>
-        <translation>Дублювати</translation>
-    </message>
-    <message>
-        <location filename="../serverlistdlg.cpp" line="982"/>
-        <source>&amp;Generate .tt file</source>
-        <translation>Згенерувати файл .tt</translation>
-    </message>
-    <message>
-        <location filename="../serverlistdlg.cpp" line="981"/>
-        <source>&amp;Publish Publicly</source>
-        <translation>Оприлюднити</translation>
-    </message>
-    <message>
         <location filename="../serverlistdlg.cpp" line="983"/>
+        <source>&amp;Delete</source>
+        <translation>&amp;Видалити</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="984"/>
+        <source>&amp;Edit</source>
+        <translation>&amp;Редагувати</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="985"/>
+        <source>D&amp;uplicate</source>
+        <translation>&amp;Дублювати</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="988"/>
+        <source>&amp;Generate .tt file</source>
+        <translation>&amp;Згенерувати файл .tt</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="987"/>
+        <source>&amp;Publish Publicly</source>
+        <translation>&amp;Оприлюднити</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="989"/>
         <source>Generate &amp;Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Згенерувати &amp;код підключення</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="1037"/>
+        <location filename="../serverlistdlg.cpp" line="1044"/>
         <source>Co&amp;nnect</source>
-        <translation>Під&apos;єднатися</translation>
+        <translation>&amp;Підключитися</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="1038"/>
+        <location filename="../serverlistdlg.cpp" line="1045"/>
         <source>&amp;Remove from Latest Hosts</source>
-        <translation>Вилучити з останніх серверів</translation>
+        <translation>&amp;Вилучити з останніх серверів</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="1039"/>
+        <location filename="../serverlistdlg.cpp" line="1046"/>
         <source>&amp;Add to Saved Hosts</source>
-        <translation>Додати до збережених серверів</translation>
+        <translation>&amp;Додати до збережених серверів</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="1040"/>
+        <location filename="../serverlistdlg.cpp" line="1047"/>
         <source>&amp;Clear Latest Hosts</source>
-        <translation>Очистити останні сервери</translation>
+        <translation>&amp;Очистити останні сервери</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="759"/>
+        <location filename="../serverlistdlg.cpp" line="765"/>
         <source>Are you sure you want to publish the server named &quot;%1&quot;</source>
         <translation>Ви впевнені, що хочете оприлюднити сервер «%1»?</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="270"/>
+        <location filename="../serverlistdlg.cpp" line="276"/>
         <source>Host manager</source>
         <translation>Менеджер серверів</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="793"/>
+        <location filename="../serverlistdlg.cpp" line="799"/>
         <source>Failed to publish server.</source>
         <translation>Не вдалося оприлюднити сервер.</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="797"/>
+        <location filename="../serverlistdlg.cpp" line="803"/>
         <source>Publish Server Completed</source>
         <translation>Оприлюднення сервера завершено</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="798"/>
+        <location filename="../serverlistdlg.cpp" line="804"/>
         <source>Update your server&apos;s properties so its server name includes the text #teamtalkpublish#.
 This will verify that you&apos;re the owner of the server.
 Once the server is verified your server will appear in a couple of minutes.
@@ -7131,70 +7284,75 @@ The #teamtalkpublish# notification can be removed once
 the server has been verified.
 
 Delete the published user account to unregister your server.</source>
-        <translation>Оновіть властивості вашого сервера так, щоб його назва містила текст #teamtalkpublish#.
+        <translation>Змініть властивості вашого сервера так, щоб його назва містила текст #teamtalkpublish#.
 Це підтвердить, що ви є власником сервера.
 Щойно сервер буде підтверджено, він з&apos;явиться в списку за кілька хвилин.
 
-Сповіщення #teamtalkpublish# можна видалити після того,
+Текст #teamtalkpublish# можна прибрати з назви після того,
 як сервер буде підтверджено.
 
 Видаліть оприлюднений обліковий запис користувача, щоб скасувати реєстрацію вашого сервера.</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="948"/>
+        <location filename="../serverlistdlg.cpp" line="954"/>
         <source>Sort By...</source>
         <translation>Сортувати за...</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="525"/>
+        <location filename="../serverlistdlg.cpp" line="531"/>
         <source>Delete Server</source>
         <translation>Видалити сервер</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="520"/>
+        <location filename="../serverlistdlg.cpp" line="526"/>
         <source>Delete server named &quot;%1&quot;</source>
-        <translation>Видалити сервер «%1»</translation>
+        <translation>Видалити сервер «%1»?</translation>
     </message>
 </context>
 <context>
     <name>ServerListModel</name>
     <message>
-        <location filename="../serverlistdlg.cpp" line="93"/>
+        <location filename="../serverlistdlg.cpp" line="94"/>
         <source>Name</source>
         <translation>Назва</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="94"/>
+        <location filename="../serverlistdlg.cpp" line="95"/>
         <source>Users</source>
         <translation>Користувачі</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="95"/>
+        <location filename="../serverlistdlg.cpp" line="96"/>
         <source>Country</source>
         <translation>Країна</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="130"/>
+        <location filename="../serverlistdlg.cpp" line="97"/>
+        <source>MOTD</source>
+        <translation>Повідомлення дня</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="134"/>
         <source>Local server, Name: %1</source>
         <translation>Локальний сервер, назва: %1</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="132"/>
+        <location filename="../serverlistdlg.cpp" line="136"/>
         <source>Official server</source>
         <translation>Офіційний сервер</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="135"/>
+        <location filename="../serverlistdlg.cpp" line="139"/>
         <source>Public server</source>
         <translation>Публічний сервер</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="138"/>
+        <location filename="../serverlistdlg.cpp" line="142"/>
         <source>Unofficial server</source>
         <translation>Неофіційний сервер</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="141"/>
+        <location filename="../serverlistdlg.cpp" line="145"/>
         <source>%1, Name: %2, Users: %3, Country: %4, MOTD: %5</source>
         <translation>%1, назва: %2, користувачів: %3, країна: %4, повідомлення дня: %5</translation>
     </message>
@@ -7209,7 +7367,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="143"/>
         <source>User login caused encryption error</source>
-        <translation type="unfinished"></translation>
+        <translation>Помилка шифрування під час входу користувача</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="149"/>
@@ -7224,22 +7382,22 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="91"/>
         <source>User connected</source>
-        <translation>Користувач під&apos;єднався</translation>
+        <translation>Підключення користувача</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="93"/>
         <source>User disconnected</source>
-        <translation>Користувач від&apos;єднався</translation>
+        <translation>Відключення користувача</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="95"/>
         <source>User logged in</source>
-        <translation>Користувач увійшов</translation>
+        <translation>Вхід користувача на сервер</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="97"/>
         <source>User logged out</source>
-        <translation>Користувач вийшов</translation>
+        <translation>Вихід користувача з сервера</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="99"/>
@@ -7249,107 +7407,107 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="101"/>
         <source>User connection timed out</source>
-        <translation>Час очікування з&apos;єднання користувача вичерпано</translation>
+        <translation>Перевищення часу очікування з&apos;єднання користувача</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="103"/>
         <source>User kicked</source>
-        <translation>Користувача вигнано</translation>
+        <translation>Вигнання користувача</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="105"/>
         <source>User banned</source>
-        <translation>Користувача заблоковано</translation>
+        <translation>Блокування користувача</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="107"/>
         <source>User ban removed</source>
-        <translation>Блокування користувача скасовано</translation>
+        <translation>Скасування блокування користувача</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="109"/>
         <source>User status updated</source>
-        <translation>Статус користувача оновлено</translation>
+        <translation>Зміна статусу користувача</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="111"/>
         <source>User joined channel</source>
-        <translation>Користувач приєднався до каналу</translation>
+        <translation>Приєднання користувача до каналу</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="113"/>
         <source>User left channel</source>
-        <translation>Користувач залишив канал</translation>
+        <translation>Вихід користувача з каналу</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="115"/>
         <source>User moved to other channel</source>
-        <translation>Користувача переміщено до іншого каналу</translation>
+        <translation>Переміщення користувача в інший канал</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="117"/>
         <source>User sent private text message</source>
-        <translation>Користувач надіслав приватне текстове повідомлення</translation>
+        <translation>Надсилання приватного повідомлення</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="119"/>
         <source>User sent custom text message</source>
-        <translation>Користувач надіслав спеціальне текстове повідомлення</translation>
+        <translation>Надсилання спеціального повідомлення</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="121"/>
         <source>User sent channel text message</source>
-        <translation>Користувач надіслав текстове повідомлення в канал</translation>
+        <translation>Надсилання повідомлення в канал</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="123"/>
         <source>User sent broadcast text message</source>
-        <translation>Користувач надіслав загальне текстове повідомлення</translation>
+        <translation>Надсилання загального повідомлення</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="125"/>
         <source>User started new stream</source>
-        <translation type="unfinished"></translation>
+        <translation>Початок нового потоку</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="127"/>
         <source>Channel created</source>
-        <translation>Канал створено</translation>
+        <translation>Створення каналу</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="129"/>
         <source>Channel updated</source>
-        <translation>Канал оновлено</translation>
+        <translation>Зміна каналу</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="131"/>
         <source>Channel removed</source>
-        <translation>Канал видалено</translation>
+        <translation>Видалення каналу</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="133"/>
         <source>File uploaded</source>
-        <translation>Файл вивантажено</translation>
+        <translation>Вивантаження файлу</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="135"/>
         <source>File downloaded</source>
-        <translation>Файл завантажено</translation>
+        <translation>Завантаження файлу</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="137"/>
         <source>File deleted</source>
-        <translation>Файл видалено</translation>
+        <translation>Видалення файлу</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="139"/>
         <source>Server updated</source>
-        <translation>Сервер оновлено</translation>
+        <translation>Зміна властивостей сервера</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="141"/>
         <source>Server configuration saved</source>
-        <translation>Конфігурацію сервера збережено</translation>
+        <translation>Збереження конфігурації сервера</translation>
     </message>
 </context>
 <context>
@@ -7368,7 +7526,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverproperties.ui" line="44"/>
         <source>Max users</source>
-        <translation>Макс. користувачів</translation>
+        <translation>Макс. кількість користувачів</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="70"/>
@@ -7384,27 +7542,27 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverproperties.ui" line="106"/>
         <source>&amp;Variables...</source>
-        <translation>Змінні...</translation>
+        <translation>З&amp;мінні...</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="113"/>
         <source>TCP port</source>
-        <translation>Порт TCP</translation>
+        <translation>TCP-порт</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="142"/>
         <source>UDP port</source>
-        <translation>Порт UDP</translation>
+        <translation>UDP-порт</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="171"/>
         <source>User timeout</source>
-        <translation>Таймаут користувача</translation>
+        <translation>Час очікування відповіді користувача</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="203"/>
         <source>Auto save server changes</source>
-        <translation>Автозбереження змін сервера</translation>
+        <translation>Автоматично зберігати зміни сервера</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="230"/>
@@ -7414,7 +7572,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverproperties.ui" line="263"/>
         <source>Video TX max</source>
-        <translation>Макс. передавання відео</translation>
+        <translation>Макс. швидкість передавання відео</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="256"/>
@@ -7428,22 +7586,22 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverproperties.ui" line="236"/>
         <source>Voice TX max</source>
-        <translation>Макс. передавання голосу</translation>
+        <translation>Макс. швидкість передавання голосу</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="344"/>
         <source>Total TX max</source>
-        <translation>Загальне макс. передавання</translation>
+        <translation>Загальна макс. швидкість передавання</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="317"/>
         <source>Desktop TX max</source>
-        <translation>Макс. передавання роб. столу</translation>
+        <translation>Макс. швидкість передавання робочого столу</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="290"/>
         <source>Media File TX max</source>
-        <translation>Макс. передавання медіафайлів</translation>
+        <translation>Макс. швидкість трансляції медіафайлів</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="374"/>
@@ -7453,7 +7611,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverproperties.ui" line="380"/>
         <source>Max login attempts before ban</source>
-        <translation>Макс. спроб входу до заблокування</translation>
+        <translation>Макс. кількість спроб входу до блокування</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="400"/>
@@ -7464,7 +7622,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverproperties.ui" line="407"/>
         <source>Max logins per IP-address</source>
-        <translation>Макс. сесій на одну IP-адресу</translation>
+        <translation>Макс. кількість входів з однієї IP-адреси</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="434"/>
@@ -7479,12 +7637,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverproperties.ui" line="461"/>
         <source>Server Logging</source>
-        <translation>Журналювання сервера</translation>
+        <translation>Журнал сервера</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="467"/>
         <source>Server events logged</source>
-        <translation>Журналювання подій сервера</translation>
+        <translation>Події, які записуються в журнал сервера</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="489"/>
@@ -7504,17 +7662,17 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="37"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="38"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="47"/>
         <source>&amp;Close</source>
-        <translation>Закрити</translation>
+        <translation>&amp;Закрити</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="54"/>
@@ -7534,7 +7692,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="114"/>
         <source>Server&apos;s time online</source>
-        <translation>Час сервера в мережі</translation>
+        <translation>Час роботи сервера</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="114"/>
@@ -7559,12 +7717,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="173"/>
         <source>&amp;Yes</source>
-        <translation>Так</translation>
+        <translation>&amp;Так</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="174"/>
         <source>&amp;No</source>
-        <translation>Ні</translation>
+        <translation>&amp;Ні</translation>
     </message>
 </context>
 <context>
@@ -7577,32 +7735,32 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverstatsdlg.cpp" line="54"/>
         <source>Total RX/TX</source>
-        <translation>Загалом (отр./над.)</translation>
+        <translation>Загалом (отримано / надіслано)</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="57"/>
         <source>Voice RX/TX</source>
-        <translation>Голос (отр./над.)</translation>
+        <translation>Голос (отримано / надіслано)</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="60"/>
         <source>Video RX/TX</source>
-        <translation>Відео (отр./над.)</translation>
+        <translation>Відео (отримано / надіслано)</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="63"/>
         <source>Media File RX/TX</source>
-        <translation>Отримано/надіслано медіафайлів</translation>
+        <translation>Медіафайли (отримано / надіслано)</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="66"/>
         <source>Desktop RX/TX</source>
-        <translation>Робочий стіл (отр./над.)</translation>
+        <translation>Робочий стіл (отримано / надіслано)</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="78"/>
         <source>Throughput RX/TX</source>
-        <translation>Пропускна здатність (отр./над.)</translation>
+        <translation>Пропускна здатність (отримано / надіслано)</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="78"/>
@@ -7612,7 +7770,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverstatsdlg.cpp" line="87"/>
         <source>Files RX/TX</source>
-        <translation>Файли (отр./над.)</translation>
+        <translation>Файли (отримано / надіслано)</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="90"/>
@@ -7627,7 +7785,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverstatsdlg.cpp" line="93"/>
         <source>Uptime: %1 hours, %2 minutes, %3 seconds</source>
-        <translation>Час у мережі: %1 год, %2 хв, %3 сек</translation>
+        <translation>Час роботи: %1 год, %2 хв, %3 с</translation>
     </message>
 </context>
 <context>
@@ -7656,19 +7814,35 @@ Delete the published user account to unregister your server.</source>
 <context>
     <name>ShortcutsModel</name>
     <message>
-        <location filename="../shortcutsmodel.cpp" line="57"/>
+        <location filename="../shortcutsmodel.cpp" line="55"/>
         <source>Action</source>
         <translation>Дія</translation>
     </message>
     <message>
-        <location filename="../shortcutsmodel.cpp" line="58"/>
+        <location filename="../shortcutsmodel.cpp" line="56"/>
         <source>Shortcut</source>
         <translation>Комбінація клавіш</translation>
     </message>
     <message>
-        <location filename="../shortcutsmodel.cpp" line="89"/>
+        <location filename="../shortcutsmodel.cpp" line="57"/>
+        <source>Type</source>
+        <translation>Тип</translation>
+    </message>
+    <message>
+        <location filename="../shortcutsmodel.cpp" line="94"/>
+        <location filename="../shortcutsmodel.cpp" line="100"/>
         <source>None</source>
         <translation>Немає</translation>
+    </message>
+    <message>
+        <location filename="../shortcutsmodel.cpp" line="104"/>
+        <source>Interface Shortcut</source>
+        <translation>Комбінація в програмі</translation>
+    </message>
+    <message>
+        <location filename="../shortcutsmodel.cpp" line="105"/>
+        <source>Global Shortcut</source>
+        <translation>Глобальна комбінація</translation>
     </message>
 </context>
 <context>
@@ -7686,62 +7860,62 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="105"/>
         <source>User logged in</source>
-        <translation>Користувач увійшов</translation>
+        <translation>Вхід користувача на сервер</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="107"/>
         <source>User logged out</source>
-        <translation>Користувач вийшов</translation>
+        <translation>Вихід користувача з сервера</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="109"/>
         <source>User joined channel</source>
-        <translation>Користувач приєднався до каналу</translation>
+        <translation>Приєднання користувача до каналу</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="111"/>
         <source>User left channel</source>
-        <translation>Користувач залишив канал</translation>
+        <translation>Вихід користувача з каналу</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="113"/>
         <source>Connection to server lost</source>
-        <translation>Зв&apos;язок із сервером втрачено</translation>
+        <translation>Втрата з&apos;єднання з сервером</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="115"/>
         <source>Private message received</source>
-        <translation>Особисте повідомлення отримано</translation>
+        <translation>Отримання приватного повідомлення</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="117"/>
         <source>Private message sent</source>
-        <translation>Особисте повідомлення надіслано</translation>
+        <translation>Надсилання приватного повідомлення</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="119"/>
         <source>User is typing a private message in focused window</source>
-        <translation>Користувач пише особисте повідомлення у фокусованому вікні</translation>
+        <translation>Користувач пише приватне повідомлення в активному вікні</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="121"/>
         <source>Channel message received</source>
-        <translation>Повідомлення каналу отримано</translation>
+        <translation>Отримання повідомлення каналу</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="123"/>
         <source>Channel message sent</source>
-        <translation>Повідомлення каналу надіслано</translation>
+        <translation>Надсилання повідомлення в канал</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="125"/>
         <source>Broadcast message received</source>
-        <translation>Загальне повідомлення отримано</translation>
+        <translation>Отримання загального повідомлення</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="127"/>
         <source>Hotkey pressed</source>
-        <translation>Гарячу клавішу натиснуто</translation>
+        <translation>Натискання гарячої клавіші</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="129"/>
@@ -7761,62 +7935,62 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="135"/>
         <source>Desktop access request</source>
-        <translation>Запит на доступ до робочого столу</translation>
+        <translation>Запит на керування робочим столом</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="137"/>
         <source>Files updated</source>
-        <translation>Оновлено файли</translation>
+        <translation>Оновлення списку файлів</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="139"/>
         <source>File transfer completed</source>
-        <translation>Завершено передавання файлу</translation>
+        <translation>Завершення передавання файлу</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="141"/>
         <source>User enabled question mode</source>
-        <translation>Користувач увімкнув режим запитання</translation>
+        <translation>Увімкнення режиму запитання</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="143"/>
         <source>Voice activation enabled</source>
-        <translation>Увімкнено активацію голосом</translation>
+        <translation>Увімкнення активації голосом</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="145"/>
         <source>Voice activation disabled</source>
-        <translation>Вимкнено активацію голосом</translation>
+        <translation>Вимкнення активації голосом</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="147"/>
         <source>Voice activation enabled via &quot;Me&quot; menu</source>
-        <translation>Активацію голосом увімкнено через меню «Я»</translation>
+        <translation>Увімкнення активації голосом через меню «Я»</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="149"/>
         <source>Voice activation disabled via &quot;Me&quot; menu</source>
-        <translation>Активацію голосом вимкнено через меню «Я»</translation>
+        <translation>Вимкнення активації голосом через меню «Я»</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="151"/>
         <source>Voice activation triggered</source>
-        <translation>Спрацювала активація голосом</translation>
+        <translation>Активація голосом: початок передавання</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="153"/>
         <source>Voice activation stopped</source>
-        <translation>Припинилася активація голосом</translation>
+        <translation>Активація голосом: кінець передавання</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="155"/>
         <source>Mute master volume</source>
-        <translation>Вимкнути загальний звук</translation>
+        <translation>Вимкнення загального звуку</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="157"/>
         <source>Unmute master volume</source>
-        <translation>Увімкнути загальний звук</translation>
+        <translation>Увімкнення загального звуку</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="159"/>
@@ -7836,7 +8010,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="165"/>
         <source>End of interception by another user</source>
-        <translation>Завершено перехоплення іншим користувачем</translation>
+        <translation>Завершення перехоплення іншим користувачем</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="191"/>
@@ -7864,7 +8038,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.ui" line="26"/>
         <source>Double click to check/uncheck</source>
-        <translation>Двічі клацніть, щоб вибрати або скасувати</translation>
+        <translation>Двічі клацніть, щоб позначити або зняти позначку</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="45"/>
@@ -7880,7 +8054,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.ui" line="68"/>
         <source>&amp;Variables...</source>
-        <translation>Змінні...</translation>
+        <translation>З&amp;мінні...</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="75"/>
@@ -7895,27 +8069,27 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.ui" line="94"/>
         <source>Enable &amp;all</source>
-        <translation>Увімкнути все</translation>
+        <translation>&amp;Увімкнути все</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="114"/>
         <source>C&amp;lear all</source>
-        <translation>Очистити все</translation>
+        <translation>&amp;Вимкнути все</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="134"/>
         <source>&amp;Revert</source>
-        <translation>Відновити</translation>
+        <translation>Скасувати &amp;зміни</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="34"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="35"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="95"/>
@@ -7930,12 +8104,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.cpp" line="166"/>
         <source>&amp;Yes</source>
-        <translation>Так</translation>
+        <translation>&amp;Так</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="167"/>
         <source>&amp;No</source>
-        <translation>Ні</translation>
+        <translation>&amp;Ні</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="170"/>
@@ -7953,22 +8127,22 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="117"/>
         <source>User joined current channel</source>
-        <translation>Користувач приєднався до поточного каналу</translation>
+        <translation>Приєднання користувача до поточного каналу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="163"/>
         <source>Server configuration saved</source>
-        <translation>Конфігурацію сервера збережено</translation>
+        <translation>Збереження конфігурації сервера</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="165"/>
         <source>Recording started</source>
-        <translation>Розпочато запис</translation>
+        <translation>Початок запису</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="169"/>
         <source>Sound device detected</source>
-        <translation type="unfinished"></translation>
+        <translation>Виявлення звукового пристрою</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="196"/>
@@ -7983,7 +8157,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="109"/>
         <source>User logged in</source>
-        <translation>Користувач увійшов</translation>
+        <translation>Вхід користувача на сервер</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="83"/>
@@ -7993,132 +8167,132 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="111"/>
         <source>User logged out</source>
-        <translation>Користувач вийшов</translation>
+        <translation>Вихід користувача з сервера</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="113"/>
         <source>User joined channel</source>
-        <translation>Користувач приєднався до каналу</translation>
+        <translation>Приєднання користувача до каналу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="115"/>
         <source>User left channel</source>
-        <translation>Користувач залишив канал</translation>
+        <translation>Вихід користувача з каналу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="119"/>
         <source>User left current channel</source>
-        <translation>Користувач залишив поточний канал</translation>
+        <translation>Вихід користувача з поточного каналу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="121"/>
         <source>Subscription private text message changed</source>
-        <translation>Змінено підписку на приватні повідомлення</translation>
+        <translation>Зміна підписки на приватні повідомлення</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="123"/>
         <source>Subscription channel text message changed</source>
-        <translation>Змінено підписку на повідомлення каналу</translation>
+        <translation>Зміна підписки на повідомлення каналу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="125"/>
         <source>Subscription broadcast text message changed</source>
-        <translation>Змінено підписку на загальні повідомлення</translation>
+        <translation>Зміна підписки на загальні повідомлення</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="127"/>
         <source>Subscription voice stream changed</source>
-        <translation>Змінено підписку на голосовий потік</translation>
+        <translation>Зміна підписки на голосовий потік</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="129"/>
         <source>Subscription webcam stream changed</source>
-        <translation>Змінено підписку на відео з веб-камери</translation>
+        <translation>Зміна підписки на відео з вебкамери</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="131"/>
         <source>Subscription shared desktop stream changed</source>
-        <translation>Змінено підписку на трансляцію роб. столу</translation>
+        <translation>Зміна підписки на потік робочого столу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="133"/>
         <source>Subscription desktop access changed</source>
-        <translation>Змінено підписку на доступ до роб. столу</translation>
+        <translation>Зміна підписки на керування робочим столом</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="135"/>
         <source>Subscription media file stream changed</source>
-        <translation>Змінено підписку на потік медіафайлів</translation>
+        <translation>Зміна підписки на потік медіафайлів</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="137"/>
         <source>Subscription intercept private text message changed</source>
-        <translation>Змінено підписку на перехоплення приватних повідомлень</translation>
+        <translation>Зміна підписки на перехоплення приватних повідомлень</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="139"/>
         <source>Subscription intercept channel text message changed</source>
-        <translation>Змінено підписку на перехоплення повідомлень каналу</translation>
+        <translation>Зміна підписки на перехоплення повідомлень каналу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="141"/>
         <source>Subscription intercept voice stream changed</source>
-        <translation>Змінено підписку на перехоплення голосового потоку</translation>
+        <translation>Зміна підписки на перехоплення голосового потоку</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="143"/>
         <source>Subscription intercept webcam stream changed</source>
-        <translation>Змінено підписку на перехоплення відео з веб-камери</translation>
+        <translation>Зміна підписки на перехоплення відео з вебкамери</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="145"/>
         <source>Subscription intercept desktop stream changed</source>
-        <translation>Змінено підписку на перехоплення трансляції роб. столу</translation>
+        <translation>Зміна підписки на перехоплення потоку робочого столу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="147"/>
         <source>Subscription intercept media file stream changed</source>
-        <translation>Змінено підписку на перехоплення потоку медіафайлів</translation>
+        <translation>Зміна підписки на перехоплення потоку медіафайлів</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="149"/>
         <source>Classroom allow channel messages transmission changed</source>
-        <translation>Навч. клас: змінено дозвіл на повідомлення каналу</translation>
+        <translation>Керований канал: зміна дозволу на повідомлення в каналі</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="151"/>
         <source>Classroom allow voice transmission changed</source>
-        <translation>Навч. клас: змінено дозвіл на передавання голосу</translation>
+        <translation>Керований канал: зміна дозволу на передавання голосу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="153"/>
         <source>Classroom allow webcam transmission changed</source>
-        <translation>Навч. клас: змінено дозвіл на трансляцію з веб-камери</translation>
+        <translation>Керований канал: зміна дозволу на передавання з вебкамери</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="155"/>
         <source>Classroom allow desktop transmission changed</source>
-        <translation>Навч. клас: змінено дозвіл на трансляцію роб. столу</translation>
+        <translation>Керований канал: зміна дозволу на передавання робочого столу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="157"/>
         <source>Classroom allow media file transmission changed</source>
-        <translation>Навч. клас: змінено дозвіл на передавання медіафайлів</translation>
+        <translation>Керований канал: зміна дозволу на трансляцію медіафайлів</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="159"/>
         <source>File added</source>
-        <translation>Файл додано</translation>
+        <translation>Додавання файлу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="161"/>
         <source>File removed</source>
-        <translation>Файл видалено</translation>
+        <translation>Видалення файлу</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="167"/>
         <source>Transmission blocked by channel operator</source>
-        <translation>Передавання заблоковано оператором каналу</translation>
+        <translation>Блокування передавання оператором каналу</translation>
     </message>
 </context>
 <context>
@@ -8131,7 +8305,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../streammediafile.ui" line="20"/>
         <source>Media File Properties</source>
-        <translation>Властивості медіафайла</translation>
+        <translation>Властивості медіафайлу</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="28"/>
@@ -8147,7 +8321,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../streammediafile.ui" line="51"/>
         <source>&amp;B</source>
-        <translation>О</translation>
+        <translation>&amp;О</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="62"/>
@@ -8158,30 +8332,30 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../streammediafile.ui" line="68"/>
         <source>&amp;R</source>
-        <translation>Он</translation>
+        <translation>&amp;Н</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="79"/>
         <location filename="../streammediafile.ui" line="82"/>
         <source>Delete from history</source>
-        <translation>Видалити з історії</translation>
+        <translation>Вилучити з історії</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="85"/>
         <source>&amp;D</source>
-        <translation>В</translation>
+        <translation>&amp;В</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="96"/>
         <location filename="../streammediafile.ui" line="99"/>
-        <location filename="../streammediafiledlg.cpp" line="181"/>
+        <location filename="../streammediafiledlg.cpp" line="182"/>
         <source>Clear history</source>
         <translation>Очистити історію</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="102"/>
         <source>&amp;L</source>
-        <translation>И</translation>
+        <translation>&amp;Ч</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="117"/>
@@ -8201,7 +8375,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../streammediafile.ui" line="178"/>
         <source>Co&amp;ntinuously play media file</source>
-        <translation>Безперервно відтворювати медіафайл</translation>
+        <translation>Відтворювати &amp;медіафайл по колу</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="188"/>
@@ -8216,21 +8390,21 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../streammediafile.ui" line="301"/>
         <source>S&amp;top</source>
-        <translation>Зупинити</translation>
+        <translation>&amp;Зупинити</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="287"/>
-        <location filename="../streammediafiledlg.cpp" line="267"/>
-        <location filename="../streammediafiledlg.cpp" line="292"/>
-        <location filename="../streammediafiledlg.cpp" line="375"/>
-        <location filename="../streammediafiledlg.cpp" line="408"/>
+        <location filename="../streammediafiledlg.cpp" line="269"/>
+        <location filename="../streammediafiledlg.cpp" line="294"/>
+        <location filename="../streammediafiledlg.cpp" line="377"/>
+        <location filename="../streammediafiledlg.cpp" line="410"/>
         <source>&amp;Play</source>
-        <translation>Відтворити</translation>
+        <translation>В&amp;ідтворити</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="209"/>
         <source>&amp;Setup</source>
-        <translation>Налаштувати</translation>
+        <translation>Н&amp;алаштувати</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="236"/>
@@ -8244,9 +8418,9 @@ Delete the published user account to unregister your server.</source>
         <translation>Тестове відтворення</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="264"/>
-        <location filename="../streammediafiledlg.cpp" line="278"/>
-        <location filename="../streammediafiledlg.cpp" line="316"/>
+        <location filename="../streammediafiledlg.cpp" line="266"/>
+        <location filename="../streammediafiledlg.cpp" line="280"/>
+        <location filename="../streammediafiledlg.cpp" line="318"/>
         <source>Play</source>
         <translation>Відтворити</translation>
     </message>
@@ -8269,12 +8443,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../streammediafile.ui" line="489"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="496"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../streammediafiledlg.cpp" line="40"/>
@@ -8282,83 +8456,83 @@ Delete the published user account to unregister your server.</source>
         <translation>Трансляція в канал</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="62"/>
+        <location filename="../streammediafiledlg.cpp" line="63"/>
         <source>No Audio Preprocessor</source>
         <translation>Без попередньої обробки звуку</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="63"/>
+        <location filename="../streammediafiledlg.cpp" line="64"/>
         <source>TeamTalk Audio Preprocessor</source>
         <translation>Попередня обробка звуку TeamTalk</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="64"/>
+        <location filename="../streammediafiledlg.cpp" line="65"/>
         <source>Speex DSP Audio Preprocessor</source>
         <translation>Попередня обробка звуку Speex DSP</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="82"/>
+        <location filename="../streammediafiledlg.cpp" line="83"/>
         <source>No video</source>
         <translation>Без відео</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="135"/>
+        <location filename="../streammediafiledlg.cpp" line="136"/>
         <source>Open Media File</source>
         <translation>Відкрити медіафайл</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="137"/>
+        <location filename="../streammediafiledlg.cpp" line="138"/>
         <source>Media files %1</source>
         <translation>Медіафайли %1</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="176"/>
+        <location filename="../streammediafiledlg.cpp" line="177"/>
         <source>Are you sure you want to clear stream history?</source>
         <translation>Ви впевнені, що хочете очистити історію трансляцій?</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="177"/>
-        <source>&amp;Yes</source>
-        <translation>Так</translation>
-    </message>
-    <message>
         <location filename="../streammediafiledlg.cpp" line="178"/>
-        <source>&amp;No</source>
-        <translation>Ні</translation>
+        <source>&amp;Yes</source>
+        <translation>&amp;Так</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="264"/>
-        <location filename="../streammediafiledlg.cpp" line="278"/>
-        <location filename="../streammediafiledlg.cpp" line="316"/>
+        <location filename="../streammediafiledlg.cpp" line="179"/>
+        <source>&amp;No</source>
+        <translation>&amp;Ні</translation>
+    </message>
+    <message>
+        <location filename="../streammediafiledlg.cpp" line="266"/>
+        <location filename="../streammediafiledlg.cpp" line="280"/>
+        <location filename="../streammediafiledlg.cpp" line="318"/>
         <source>Failed to play media file</source>
         <translation>Не вдалося відтворити медіафайл</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="281"/>
-        <location filename="../streammediafiledlg.cpp" line="370"/>
-        <location filename="../streammediafiledlg.cpp" line="403"/>
+        <location filename="../streammediafiledlg.cpp" line="283"/>
+        <location filename="../streammediafiledlg.cpp" line="372"/>
+        <location filename="../streammediafiledlg.cpp" line="405"/>
         <source>&amp;Pause</source>
-        <translation>Пауза</translation>
+        <translation>&amp;Призупинити</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="324"/>
+        <location filename="../streammediafiledlg.cpp" line="326"/>
         <source>Stream</source>
         <translation>Трансляція</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="324"/>
+        <location filename="../streammediafiledlg.cpp" line="326"/>
         <source>Failed to stream media file</source>
         <translation>Не вдалося транслювати медіафайл</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="349"/>
-        <location filename="../streammediafiledlg.cpp" line="354"/>
+        <location filename="../streammediafiledlg.cpp" line="351"/>
+        <location filename="../streammediafiledlg.cpp" line="356"/>
         <source>Audio Preprocessor</source>
         <translation>Попередня обробка звуку</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="349"/>
-        <location filename="../streammediafiledlg.cpp" line="354"/>
+        <location filename="../streammediafiledlg.cpp" line="351"/>
+        <location filename="../streammediafiledlg.cpp" line="356"/>
         <source>Failed to activate audio preprocessor</source>
         <translation>Не вдалося активувати попередню обробку звуку</translation>
     </message>
@@ -8373,47 +8547,47 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="131"/>
         <source>User joined current channel</source>
-        <translation>Користувач приєднався до поточного каналу</translation>
+        <translation>Приєднання користувача до поточного каналу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="135"/>
         <source>Private message received</source>
-        <translation>Особисте повідомлення отримано</translation>
+        <translation>Отримання приватного повідомлення</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="137"/>
         <source>Private message sent</source>
-        <translation>Особисте повідомлення надіслано</translation>
+        <translation>Надсилання приватного повідомлення</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="139"/>
         <source>User is typing a private message in focused window</source>
-        <translation>Користувач пише особисте повідомлення у фокусованому вікні</translation>
+        <translation>Користувач пише приватне повідомлення в активному вікні</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="141"/>
         <source>User is typing a private message</source>
-        <translation>Користувач пише особисте повідомлення</translation>
+        <translation>Користувач пише приватне повідомлення</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="143"/>
         <source>Channel message received</source>
-        <translation>Повідомлення каналу отримано</translation>
+        <translation>Отримання повідомлення каналу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="145"/>
         <source>Channel message sent</source>
-        <translation>Повідомлення каналу надіслано</translation>
+        <translation>Надсилання повідомлення в канал</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="147"/>
         <source>Broadcast message received</source>
-        <translation>Загальне повідомлення отримано</translation>
+        <translation>Отримання загального повідомлення</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="149"/>
         <source>Broadcast message sent</source>
-        <translation>Загальне повідомлення надіслано</translation>
+        <translation>Надсилання загального повідомлення</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="229"/>
@@ -8428,7 +8602,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="123"/>
         <source>User logged in</source>
-        <translation>Користувач увійшов</translation>
+        <translation>Вхід користувача на сервер</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="97"/>
@@ -8438,132 +8612,132 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="125"/>
         <source>User logged out</source>
-        <translation>Користувач вийшов</translation>
+        <translation>Вихід користувача з сервера</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="127"/>
         <source>User joined channel</source>
-        <translation>Користувач приєднався до каналу</translation>
+        <translation>Приєднання користувача до каналу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="129"/>
         <source>User left channel</source>
-        <translation>Користувач залишив канал</translation>
+        <translation>Вихід користувача з каналу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="133"/>
         <source>User left current channel</source>
-        <translation>Користувач залишив поточний канал</translation>
+        <translation>Вихід користувача з поточного каналу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="151"/>
         <source>User enabled question mode</source>
-        <translation>Користувач увімкнув режим запитання</translation>
+        <translation>Увімкнення режиму запитання</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="153"/>
         <source>Subscription private text message changed</source>
-        <translation>Змінено підписку на приватні повідомлення</translation>
+        <translation>Зміна підписки на приватні повідомлення</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="155"/>
         <source>Subscription channel text message changed</source>
-        <translation>Змінено підписку на повідомлення каналу</translation>
+        <translation>Зміна підписки на повідомлення каналу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="157"/>
         <source>Subscription broadcast text message changed</source>
-        <translation>Змінено підписку на загальні повідомлення</translation>
+        <translation>Зміна підписки на загальні повідомлення</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="159"/>
         <source>Subscription voice stream changed</source>
-        <translation>Змінено підписку на голосовий потік</translation>
+        <translation>Зміна підписки на голосовий потік</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="161"/>
         <source>Subscription webcam stream changed</source>
-        <translation>Змінено підписку на відео з веб-камери</translation>
+        <translation>Зміна підписки на відео з вебкамери</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="163"/>
         <source>Subscription shared desktop stream changed</source>
-        <translation>Змінено підписку на трансляцію роб. столу</translation>
+        <translation>Зміна підписки на потік робочого столу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="165"/>
         <source>Subscription desktop access changed</source>
-        <translation>Змінено підписку на доступ до роб. столу</translation>
+        <translation>Зміна підписки на керування робочим столом</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="167"/>
         <source>Subscription media file stream changed</source>
-        <translation>Змінено підписку на потік медіафайлів</translation>
+        <translation>Зміна підписки на потік медіафайлів</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="169"/>
         <source>Subscription intercept private text message changed</source>
-        <translation>Змінено підписку на перехоплення приватних повідомлень</translation>
+        <translation>Зміна підписки на перехоплення приватних повідомлень</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="171"/>
         <source>Subscription intercept channel text message changed</source>
-        <translation>Змінено підписку на перехоплення повідомлень каналу</translation>
+        <translation>Зміна підписки на перехоплення повідомлень каналу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="173"/>
         <source>Subscription intercept voice stream changed</source>
-        <translation>Змінено підписку на перехоплення голосового потоку</translation>
+        <translation>Зміна підписки на перехоплення голосового потоку</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="175"/>
         <source>Subscription intercept webcam stream changed</source>
-        <translation>Змінено підписку на перехоплення відео з веб-камери</translation>
+        <translation>Зміна підписки на перехоплення відео з вебкамери</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="177"/>
         <source>Subscription intercept desktop stream changed</source>
-        <translation>Змінено підписку на перехоплення трансляції роб. столу</translation>
+        <translation>Зміна підписки на перехоплення потоку робочого столу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="179"/>
         <source>Subscription intercept media file stream changed</source>
-        <translation>Змінено підписку на перехоплення потоку медіафайлів</translation>
+        <translation>Зміна підписки на перехоплення потоку медіафайлів</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="181"/>
         <source>Classroom allow channel messages transmission changed</source>
-        <translation>Навч. клас: змінено дозвіл на повідомлення каналу</translation>
+        <translation>Керований канал: зміна дозволу на повідомлення в каналі</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="183"/>
         <source>Classroom allow voice transmission changed</source>
-        <translation>Навч. клас: змінено дозвіл на передавання голосу</translation>
+        <translation>Керований канал: зміна дозволу на передавання голосу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="185"/>
         <source>Classroom allow webcam transmission changed</source>
-        <translation>Навч. клас: змінено дозвіл на трансляцію з веб-камери</translation>
+        <translation>Керований канал: зміна дозволу на передавання з вебкамери</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="187"/>
         <source>Classroom allow desktop transmission changed</source>
-        <translation>Навч. клас: змінено дозвіл на трансляцію роб. столу</translation>
+        <translation>Керований канал: зміна дозволу на передавання робочого столу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="189"/>
         <source>Classroom allow media file transmission changed</source>
-        <translation>Навч. клас: змінено дозвіл на передавання медіафайлів</translation>
+        <translation>Керований канал: зміна дозволу на трансляцію медіафайлів</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="191"/>
         <source>File added</source>
-        <translation>Файл додано</translation>
+        <translation>Додавання файлу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="193"/>
         <source>File removed</source>
-        <translation>Файл видалено</translation>
+        <translation>Видалення файлу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="195"/>
@@ -8573,17 +8747,17 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="197"/>
         <source>Voice transmission mode toggled</source>
-        <translation>Змінено режим передавання голосу</translation>
+        <translation>Зміна режиму передавання голосу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="199"/>
         <source>Video transmission toggled</source>
-        <translation>Змінено стан передавання відео</translation>
+        <translation>Увімкнення / вимкнення передавання відео</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="201"/>
         <source>Desktop sharing toggled</source>
-        <translation>Змінено стан спільного доступу до роб. столу</translation>
+        <translation>Увімкнення / вимкнення передавання робочого столу</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="203"/>
@@ -8595,7 +8769,7 @@ Delete the published user account to unregister your server.</source>
     <name>TextMessageDlg</name>
     <message>
         <location filename="../textmessage.ui" line="14"/>
-        <location filename="../textmessagedlg.cpp" line="108"/>
+        <location filename="../textmessagedlg.cpp" line="114"/>
         <source>Messages</source>
         <translation>Повідомлення</translation>
     </message>
@@ -8612,27 +8786,27 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../textmessage.ui" line="139"/>
         <source>&amp;Close</source>
-        <translation>Закрити</translation>
+        <translation>&amp;Закрити</translation>
     </message>
     <message>
-        <location filename="../textmessagedlg.cpp" line="153"/>
-        <location filename="../textmessagedlg.cpp" line="211"/>
-        <location filename="../textmessagedlg.cpp" line="254"/>
+        <location filename="../textmessagedlg.cpp" line="159"/>
+        <location filename="../textmessagedlg.cpp" line="217"/>
+        <location filename="../textmessagedlg.cpp" line="260"/>
         <source>New message</source>
         <translation>Нове повідомлення</translation>
     </message>
     <message>
         <location filename="../textmessage.ui" line="120"/>
         <source>&amp;Send</source>
-        <translation>Надіслати</translation>
+        <translation>&amp;Надіслати</translation>
     </message>
     <message>
-        <location filename="../textmessagedlg.cpp" line="109"/>
+        <location filename="../textmessagedlg.cpp" line="115"/>
         <source>Private chat with %1</source>
         <translation>Приватний чат із %1</translation>
     </message>
     <message>
-        <location filename="../textmessagedlg.cpp" line="233"/>
+        <location filename="../textmessagedlg.cpp" line="239"/>
         <source>New message - remote user typing.</source>
         <translation>Нове повідомлення — користувач пише.</translation>
     </message>
@@ -8691,7 +8865,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.ui" line="172"/>
         <source>User Actions Allowed on Server</source>
-        <translation>Дії, дозволені користувачам на сервері</translation>
+        <translation>Дії, дозволені користувачеві на сервері</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="204"/>
@@ -8713,7 +8887,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.ui" line="229"/>
         <source>User will automatically become operator when joining these channels</source>
-        <translation>Користувач автоматично ставатиме оператором при вході у ці канали</translation>
+        <translation>Користувач автоматично ставатиме оператором після приєднання до цих каналів</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="242"/>
@@ -8723,7 +8897,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.ui" line="261"/>
         <source>Set selected user auto operator for selected channels</source>
-        <translation>Призначити вибраного користувача автооператором для вибраних каналів</translation>
+        <translation>Користувач автоматично ставатиме оператором у вибраних каналах</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="264"/>
@@ -8733,7 +8907,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.ui" line="271"/>
         <source>No longer set selected user auto operator for selected channels</source>
-        <translation>Скасувати автооператорство вибраного користувача для вибраних каналів</translation>
+        <translation>Користувач більше не ставатиме оператором у вибраних каналах автоматично</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="274"/>
@@ -8768,12 +8942,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.ui" line="365"/>
         <source>Flood Protection</source>
-        <translation>Захист від флуду</translation>
+        <translation>Обмеження частоти команд</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="371"/>
         <source>Prevent user from e.g. spamming text messages by limiting the number of commands they can issue within a given timeframe.</source>
-        <translation>Заборонити користувачу, наприклад, спамити повідомленнями, обмежуючи кількість команд за певний проміжок часу.</translation>
+        <translation>Не дає користувачу, наприклад, засипати чат повідомленнями: обмежує кількість команд за певний проміжок часу.</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="383"/>
@@ -8783,12 +8957,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.cpp" line="57"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="58"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="65"/>
@@ -8859,7 +9033,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.cpp" line="146"/>
         <source>&amp;Close</source>
-        <translation>Закрити</translation>
+        <translation>&amp;Закрити</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="196"/>
@@ -8869,12 +9043,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.cpp" line="197"/>
         <source>&amp;Yes</source>
-        <translation>Так</translation>
+        <translation>&amp;Так</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="198"/>
         <source>&amp;No</source>
-        <translation>Ні</translation>
+        <translation>&amp;Ні</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="201"/>
@@ -8899,7 +9073,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.cpp" line="438"/>
         <source>Custom (%1 commands per %2 seconds)</source>
-        <translation>Власні (%1 команд на %2 сек)</translation>
+        <translation>Вказано вручну (%1 команд за %2 с)</translation>
     </message>
 </context>
 <context>
@@ -8917,7 +9091,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccounts.ui" line="70"/>
         <source>&amp;New User Account</source>
-        <translation>Новий обліковий запис</translation>
+        <translation>&amp;Новий обліковий запис</translation>
     </message>
     <message>
         <location filename="../useraccounts.ui" line="33"/>
@@ -8927,12 +9101,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsdlg.cpp" line="124"/>
         <source>&amp;Yes</source>
-        <translation>Так</translation>
+        <translation>&amp;Так</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="125"/>
         <source>&amp;No</source>
-        <translation>Ні</translation>
+        <translation>&amp;Ні</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="171"/>
@@ -8952,42 +9126,42 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsdlg.cpp" line="174"/>
         <source>&amp;Username (%1)</source>
-        <translation>Логін (%1)</translation>
+        <translation>&amp;Логін (%1)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="180"/>
         <source>User &amp;Type (%1)</source>
-        <translation>Тип користувача (%1)</translation>
+        <translation>&amp;Тип користувача (%1)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="186"/>
         <source>&amp;Channel (%1)</source>
-        <translation>Канал (%1)</translation>
+        <translation>&amp;Канал (%1)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="192"/>
         <source>&amp;Modified (%1)</source>
-        <translation>Змінено (%1)</translation>
+        <translation>&amp;Змінено (%1)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="198"/>
         <source>&amp;Last Login Time (%1)</source>
-        <translation>Час останнього входу (%1)</translation>
+        <translation>&amp;Час останнього входу (%1)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="203"/>
         <source>&amp;Create New User Account</source>
-        <translation>Створити новий обліковий запис</translation>
+        <translation>&amp;Створити новий обліковий запис</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="204"/>
         <source>&amp;Delete Selected User Account</source>
-        <translation>Видалити вибраний обліковий запис</translation>
+        <translation>&amp;Видалити вибраний обліковий запис</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="205"/>
         <source>&amp;Edit Selected User Account</source>
-        <translation>Редагувати вибраний обліковий запис</translation>
+        <translation>&amp;Редагувати вибраний обліковий запис</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="123"/>
@@ -9079,17 +9253,17 @@ Delete the published user account to unregister your server.</source>
         <location filename="../userdesktopwidget.cpp" line="245"/>
         <location filename="../userdesktopwidget.cpp" line="262"/>
         <source>&amp;Save to Image File</source>
-        <translation>Зберегти як файл зображення</translation>
+        <translation>&amp;Зберегти як файл зображення</translation>
     </message>
     <message>
         <location filename="../userdesktopwidget.cpp" line="251"/>
         <source>Retract &amp;Desktop Access</source>
-        <translation>Відкликати доступ до робочого столу</translation>
+        <translation>&amp;Припинити керування робочим столом</translation>
     </message>
     <message>
         <location filename="../userdesktopwidget.cpp" line="253"/>
         <source>Request &amp;Desktop Access</source>
-        <translation>Запросити доступ до робочого столу</translation>
+        <translation>Запитати &amp;керування робочим столом</translation>
     </message>
     <message>
         <location filename="../userdesktopwidget.cpp" line="259"/>
@@ -9113,12 +9287,12 @@ Delete the published user account to unregister your server.</source>
         <location filename="../userimagewidget.cpp" line="194"/>
         <location filename="../userimagewidget.cpp" line="204"/>
         <source>&amp;Save to Image File</source>
-        <translation>Зберегти як файл зображення</translation>
+        <translation>&amp;Зберегти як файл зображення</translation>
     </message>
     <message>
         <location filename="../userimagewidget.cpp" line="195"/>
         <source>&amp;Flip image</source>
-        <translation>Віддзеркалити зображення</translation>
+        <translation>&amp;Перевернути зображення</translation>
     </message>
     <message>
         <location filename="../userimagewidget.cpp" line="201"/>
@@ -9151,7 +9325,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../userinfodlg.cpp" line="54"/>
         <source>User ID</source>
-        <translation>ID користувача</translation>
+        <translation>Ідентифікатор користувача</translation>
     </message>
     <message>
         <location filename="../userinfodlg.cpp" line="58"/>
@@ -9171,7 +9345,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../userinfodlg.cpp" line="80"/>
         <source>Status message</source>
-        <translation>Повідомлення статусу</translation>
+        <translation>Текст статусу</translation>
     </message>
     <message>
         <location filename="../userinfodlg.cpp" line="105"/>
@@ -9196,12 +9370,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../userinfodlg.cpp" line="125"/>
         <source>Audio file packets loss</source>
-        <translation>Втрата пакетів аудіофайла</translation>
+        <translation>Втрата пакетів аудіофайлу</translation>
     </message>
     <message>
         <location filename="../userinfodlg.cpp" line="126"/>
         <source>Video file frame loss</source>
-        <translation>Втрата кадрів відеофайла</translation>
+        <translation>Втрата кадрів відеофайлу</translation>
     </message>
     <message>
         <location filename="../userinfodlg.cpp" line="52"/>
@@ -9263,7 +9437,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../userinfodlg.cpp" line="101"/>
         <source>Default</source>
-        <translation>Типово</translation>
+        <translation>Звичайний</translation>
     </message>
 </context>
 <context>
@@ -9341,22 +9515,22 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsmodel.cpp" line="263"/>
         <source>Transmit voice data (microphone)</source>
-        <translation>Використовувати мікрофон</translation>
+        <translation>Передавати голос (мікрофон)</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="265"/>
         <source>Transmit video data (webcam)</source>
-        <translation>транслювати відео з вебкамери</translation>
+        <translation>Передавати відео (вебкамера)</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="267"/>
         <source>Transmit desktop sessions (shared desktop)</source>
-        <translation>Транслювати робочий стіл</translation>
+        <translation>Передавати робочий стіл</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="269"/>
         <source>Get remote access to desktop sessions</source>
-        <translation>Отримувати віддалений доступ до робочого столу</translation>
+        <translation>Керувати робочими столами інших користувачів</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="271"/>
@@ -9371,7 +9545,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsmodel.cpp" line="279"/>
         <source>Send private text messages</source>
-        <translation>Надсилати особисті повідомлення</translation>
+        <translation>Надсилати приватні повідомлення</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="281"/>
@@ -9464,13 +9638,13 @@ Delete the published user account to unregister your server.</source>
         <location filename="../uservolume.ui" line="56"/>
         <location filename="../uservolume.ui" line="112"/>
         <source>Mute left</source>
-        <translation>Вимкнути лівий</translation>
+        <translation>Вимкнути звук ліворуч</translation>
     </message>
     <message>
         <location filename="../uservolume.ui" line="63"/>
         <location filename="../uservolume.ui" line="119"/>
         <source>Mute right</source>
-        <translation>Вимкнути правий</translation>
+        <translation>Вимкнути звук праворуч</translation>
     </message>
     <message>
         <location filename="../uservolume.ui" line="76"/>
@@ -9480,7 +9654,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../uservolume.ui" line="147"/>
         <source>&amp;Default</source>
-        <translation>Типово</translation>
+        <translation>&amp;Типово</translation>
     </message>
     <message>
         <location filename="../uservolumedlg.cpp" line="55"/>
@@ -9496,216 +9670,212 @@ Delete the published user account to unregister your server.</source>
 <context>
     <name>UtilTTS</name>
     <message>
-        <location filename="../settings.h" line="437"/>
-        <source>{user} has logged in on {server}</source>
-        <translation>{user} увійшов на {server}</translation>
-    </message>
-    <message>
         <location filename="../settings.h" line="439"/>
-        <source>{user} has logged out from {server}</source>
-        <translation>{user} вийшов із {server}</translation>
+        <source>{user} has logged in on {server}</source>
+        <translation>{user} входить на {server}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="441"/>
-        <source>{user} joined channel {channel}</source>
-        <translation>{user} приєднався до каналу {channel}</translation>
+        <source>{user} has logged out from {server}</source>
+        <translation>{user} виходить із {server}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="443"/>
-        <source>{user} left channel {channel}</source>
-        <translation>{user} покинув канал {channel}</translation>
+        <source>{user} joined channel {channel}</source>
+        <translation>{user} приєднується до каналу {channel}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="445"/>
-        <source>{user} joined channel</source>
-        <translation>{user} приєднався до каналу</translation>
+        <source>{user} left channel {channel}</source>
+        <translation>{user} виходить з каналу {channel}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="447"/>
-        <source>{user} left channel</source>
-        <translation>{user} покинув канал</translation>
+        <source>{user} joined channel</source>
+        <translation>{user} приєднується до каналу</translation>
     </message>
     <message>
         <location filename="../settings.h" line="449"/>
-        <source>Private message from {user}: {message}</source>
-        <translation>Особисте повідомлення від {user}: {message}</translation>
+        <source>{user} left channel</source>
+        <translation>{user} виходить з каналу</translation>
     </message>
     <message>
         <location filename="../settings.h" line="451"/>
-        <source>Private message sent: {message}</source>
-        <translation>Надіслано особисте повідомлення: {message}</translation>
+        <source>Private message from {user}: {message}</source>
+        <translation>Приватне повідомлення від {user}: {message}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="453"/>
+        <source>Private message sent: {message}</source>
+        <translation>Надіслано приватне повідомлення: {message}</translation>
+    </message>
+    <message>
+        <location filename="../settings.h" line="455"/>
         <source>{user} is typing...</source>
         <translation>{user} пише...</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="455"/>
-        <source>{user} set question mode</source>
-        <translation>{user} встановив режим запитання</translation>
-    </message>
-    <message>
         <location filename="../settings.h" line="457"/>
-        <source>Channel message from {user}: {message}</source>
-        <translation>Повідомлення в каналі від {user}: {message}</translation>
+        <source>{user} set question mode</source>
+        <translation>{user} вмикає режим запитання</translation>
     </message>
     <message>
         <location filename="../settings.h" line="459"/>
+        <source>Channel message from {user}: {message}</source>
+        <translation>Повідомлення каналу від {user}: {message}</translation>
+    </message>
+    <message>
+        <location filename="../settings.h" line="461"/>
         <source>Channel message sent: {message}</source>
         <translation>Надіслано повідомлення в канал: {message}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="461"/>
+        <location filename="../settings.h" line="463"/>
         <source>Broadcast message from {user}: {message}</source>
         <translation>Загальне повідомлення від {user}: {message}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="463"/>
+        <location filename="../settings.h" line="465"/>
         <source>Broadcast message sent: {message}</source>
         <translation>Надіслано загальне повідомлення: {message}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="465"/>
+        <location filename="../settings.h" line="467"/>
         <source>Subscription &quot;{type}&quot; {state} for {user}</source>
         <translation>Підписку «{type}» {state} для {user}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="467"/>
-        <source>Transmission &quot;{type}&quot; {state} for {user}</source>
-        <translation>Передачу «{type}» {state} для {user}</translation>
-    </message>
-    <message>
         <location filename="../settings.h" line="469"/>
-        <source>File {filename} added by {user}</source>
-        <translation>Файл {filename} додано користувачем {user}</translation>
+        <source>Transmission &quot;{type}&quot; {state} for {user}</source>
+        <translation>Передавання «{type}» {state} для {user}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="471"/>
+        <source>File {filename} added by {user}</source>
+        <translation>{user} додає файл {filename}</translation>
+    </message>
+    <message>
+        <location filename="../settings.h" line="473"/>
         <source>File {file} removed by {user}</source>
-        <translation>Файл {file} видалено користувачем {user}</translation>
+        <translation>{user} видаляє файл {file}</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="50"/>
+        <location filename="../utiltts.cpp" line="54"/>
         <source>User&apos;s nickname who logged in</source>
-        <translation>Псевдонім користувача, який увійшов</translation>
+        <translation>Псевдонім користувача, який увійшов на сервер</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="50"/>
-        <location filename="../utiltts.cpp" line="51"/>
-        <location filename="../utiltts.cpp" line="56"/>
+        <location filename="../utiltts.cpp" line="54"/>
+        <location filename="../utiltts.cpp" line="55"/>
         <location filename="../utiltts.cpp" line="60"/>
-        <location filename="../utiltts.cpp" line="61"/>
-        <location filename="../utiltts.cpp" line="63"/>
+        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="67"/>
         <source>Server&apos;s name from which event was emited</source>
         <translation>Назва сервера, з якого надійшла подія</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="50"/>
-        <source>User&apos;s username who logged in</source>
-        <translation>Логін користувача, який увійшов</translation>
-    </message>
-    <message>
-        <location filename="../utiltts.cpp" line="51"/>
-        <source>User&apos;s nickname who logged out</source>
-        <translation>Псевдонім користувача, який вийшов</translation>
-    </message>
-    <message>
-        <location filename="../utiltts.cpp" line="51"/>
-        <source>User&apos;s username who logged out</source>
-        <translation>Логін користувача, який вийшов</translation>
-    </message>
-    <message>
-        <location filename="../utiltts.cpp" line="52"/>
         <location filename="../utiltts.cpp" line="54"/>
+        <source>User&apos;s username who logged in</source>
+        <translation>Логін користувача, який увійшов на сервер</translation>
+    </message>
+    <message>
+        <location filename="../utiltts.cpp" line="55"/>
+        <source>User&apos;s nickname who logged out</source>
+        <translation>Псевдонім користувача, який вийшов із сервера</translation>
+    </message>
+    <message>
+        <location filename="../utiltts.cpp" line="55"/>
+        <source>User&apos;s username who logged out</source>
+        <translation>Логін користувача, який вийшов із сервера</translation>
+    </message>
+    <message>
+        <location filename="../utiltts.cpp" line="56"/>
+        <location filename="../utiltts.cpp" line="58"/>
         <source>User&apos;s nickname who joined channel</source>
         <translation>Псевдонім користувача, який приєднався до каналу</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="52"/>
+        <location filename="../utiltts.cpp" line="56"/>
         <source>Channel&apos;s name joined by user</source>
         <translation>Назва каналу, до якого приєднався користувач</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="52"/>
-        <location filename="../utiltts.cpp" line="54"/>
+        <location filename="../utiltts.cpp" line="56"/>
+        <location filename="../utiltts.cpp" line="58"/>
         <source>User&apos;s username who joined channel</source>
         <translation>Логін користувача, який приєднався до каналу</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="53"/>
-        <location filename="../utiltts.cpp" line="55"/>
+        <location filename="../utiltts.cpp" line="57"/>
+        <location filename="../utiltts.cpp" line="59"/>
         <source>User&apos;s nickname who left channel</source>
-        <translation>Псевдонім користувача, який покинув канал</translation>
+        <translation>Псевдонім користувача, який вийшов з каналу</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="53"/>
+        <location filename="../utiltts.cpp" line="57"/>
         <source>Channel&apos;s name left by user</source>
-        <translation>Назва каналу, який покинув користувач</translation>
+        <translation>Назва каналу, з якого вийшов користувач</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="53"/>
-        <location filename="../utiltts.cpp" line="55"/>
+        <location filename="../utiltts.cpp" line="57"/>
+        <location filename="../utiltts.cpp" line="59"/>
         <source>User&apos;s username who left channel</source>
-        <translation>Логін користувача, який покинув канал</translation>
+        <translation>Логін користувача, який вийшов з каналу</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"/>
-        <location filename="../utiltts.cpp" line="61"/>
-        <location filename="../utiltts.cpp" line="63"/>
+        <location filename="../utiltts.cpp" line="60"/>
+        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="67"/>
         <source>User&apos;s nickname who sent message</source>
         <translation>Псевдонім користувача, який надіслав повідомлення</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"/>
-        <location filename="../utiltts.cpp" line="57"/>
+        <location filename="../utiltts.cpp" line="60"/>
         <location filename="../utiltts.cpp" line="61"/>
-        <location filename="../utiltts.cpp" line="62"/>
-        <location filename="../utiltts.cpp" line="63"/>
-        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="66"/>
+        <location filename="../utiltts.cpp" line="67"/>
+        <location filename="../utiltts.cpp" line="68"/>
         <source>Message content</source>
         <translation>Зміст повідомлення</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"/>
-        <location filename="../utiltts.cpp" line="61"/>
-        <location filename="../utiltts.cpp" line="63"/>
+        <location filename="../utiltts.cpp" line="60"/>
+        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="67"/>
         <source>User&apos;s username who sent message</source>
         <translation>Логін користувача, який надіслав повідомлення</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="58"/>
-        <location filename="../utiltts.cpp" line="59"/>
+        <location filename="../utiltts.cpp" line="62"/>
+        <location filename="../utiltts.cpp" line="63"/>
         <source>User&apos;s nickname who is typing</source>
-        <translation>Псевдонім користувача, який пише...</translation>
+        <translation>Псевдонім користувача, який пише</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="58"/>
-        <location filename="../utiltts.cpp" line="59"/>
+        <location filename="../utiltts.cpp" line="62"/>
+        <location filename="../utiltts.cpp" line="63"/>
         <source>User typing</source>
         <translation>Користувач пише</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="58"/>
-        <location filename="../utiltts.cpp" line="59"/>
+        <location filename="../utiltts.cpp" line="62"/>
+        <location filename="../utiltts.cpp" line="63"/>
         <source>User&apos;s username who is typing</source>
-        <translation>Логін користувача, який пише...</translation>
+        <translation>Логін користувача, який пише</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="60"/>
+        <location filename="../utiltts.cpp" line="64"/>
         <source>User&apos;s nickname who set question mode</source>
-        <translation>Псевдонім користувача, який в режимі запитання</translation>
+        <translation>Псевдонім користувача, який увімкнув режим запитання</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="60"/>
+        <location filename="../utiltts.cpp" line="64"/>
         <source>User&apos;s username who set question mode</source>
-        <translation>Логін користувача, який в режимі запитання</translation>
+        <translation>Логін користувача, який увімкнув режим запитання</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="65"/>
-        <location filename="../utiltts.cpp" line="66"/>
-        <location filename="../utiltts.cpp" line="67"/>
-        <location filename="../utiltts.cpp" line="68"/>
         <location filename="../utiltts.cpp" line="69"/>
         <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
@@ -9721,14 +9891,14 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
         <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
+        <location filename="../utiltts.cpp" line="85"/>
+        <location filename="../utiltts.cpp" line="86"/>
+        <location filename="../utiltts.cpp" line="87"/>
         <source>User concerns by change</source>
         <translation>Псевдонім користувача, якого стосуються зміни</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="65"/>
-        <location filename="../utiltts.cpp" line="66"/>
-        <location filename="../utiltts.cpp" line="67"/>
-        <location filename="../utiltts.cpp" line="68"/>
         <location filename="../utiltts.cpp" line="69"/>
         <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
@@ -9739,14 +9909,14 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="76"/>
         <location filename="../utiltts.cpp" line="77"/>
         <location filename="../utiltts.cpp" line="78"/>
+        <location filename="../utiltts.cpp" line="79"/>
+        <location filename="../utiltts.cpp" line="80"/>
+        <location filename="../utiltts.cpp" line="81"/>
+        <location filename="../utiltts.cpp" line="82"/>
         <source>Subscription type</source>
         <translation>Тип підписки</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="65"/>
-        <location filename="../utiltts.cpp" line="66"/>
-        <location filename="../utiltts.cpp" line="67"/>
-        <location filename="../utiltts.cpp" line="68"/>
         <location filename="../utiltts.cpp" line="69"/>
         <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
@@ -9757,14 +9927,14 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="76"/>
         <location filename="../utiltts.cpp" line="77"/>
         <location filename="../utiltts.cpp" line="78"/>
+        <location filename="../utiltts.cpp" line="79"/>
+        <location filename="../utiltts.cpp" line="80"/>
+        <location filename="../utiltts.cpp" line="81"/>
+        <location filename="../utiltts.cpp" line="82"/>
         <source>Subscription state</source>
         <translation>Стан підписки</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="65"/>
-        <location filename="../utiltts.cpp" line="66"/>
-        <location filename="../utiltts.cpp" line="67"/>
-        <location filename="../utiltts.cpp" line="68"/>
         <location filename="../utiltts.cpp" line="69"/>
         <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
@@ -9775,14 +9945,14 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="76"/>
         <location filename="../utiltts.cpp" line="77"/>
         <location filename="../utiltts.cpp" line="78"/>
+        <location filename="../utiltts.cpp" line="79"/>
+        <location filename="../utiltts.cpp" line="80"/>
+        <location filename="../utiltts.cpp" line="81"/>
+        <location filename="../utiltts.cpp" line="82"/>
         <source>Subscription change</source>
         <translation>Зміна підписки</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="65"/>
-        <location filename="../utiltts.cpp" line="66"/>
-        <location filename="../utiltts.cpp" line="67"/>
-        <location filename="../utiltts.cpp" line="68"/>
         <location filename="../utiltts.cpp" line="69"/>
         <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
@@ -9793,64 +9963,68 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="76"/>
         <location filename="../utiltts.cpp" line="77"/>
         <location filename="../utiltts.cpp" line="78"/>
+        <location filename="../utiltts.cpp" line="79"/>
+        <location filename="../utiltts.cpp" line="80"/>
+        <location filename="../utiltts.cpp" line="81"/>
+        <location filename="../utiltts.cpp" line="82"/>
         <source>User&apos;s username concerns by change</source>
         <translation>Логін користувача, якого стосуються зміни</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="79"/>
-        <location filename="../utiltts.cpp" line="80"/>
-        <location filename="../utiltts.cpp" line="81"/>
-        <location filename="../utiltts.cpp" line="82"/>
         <location filename="../utiltts.cpp" line="83"/>
-        <source>Transmission type</source>
-        <translation>Тип передачі</translation>
-    </message>
-    <message>
-        <location filename="../utiltts.cpp" line="79"/>
-        <location filename="../utiltts.cpp" line="80"/>
-        <location filename="../utiltts.cpp" line="81"/>
-        <location filename="../utiltts.cpp" line="82"/>
-        <location filename="../utiltts.cpp" line="83"/>
-        <source>Transmission state</source>
-        <translation>Стан передачі</translation>
-    </message>
-    <message>
-        <location filename="../utiltts.cpp" line="79"/>
-        <location filename="../utiltts.cpp" line="80"/>
-        <location filename="../utiltts.cpp" line="81"/>
-        <location filename="../utiltts.cpp" line="82"/>
-        <location filename="../utiltts.cpp" line="83"/>
-        <source>Classroom transmission authorization change</source>
-        <translation>Зміна авторизації передачі в навчальному класі</translation>
-    </message>
-    <message>
         <location filename="../utiltts.cpp" line="84"/>
         <location filename="../utiltts.cpp" line="85"/>
+        <location filename="../utiltts.cpp" line="86"/>
+        <location filename="../utiltts.cpp" line="87"/>
+        <source>Transmission type</source>
+        <translation>Тип передавання</translation>
+    </message>
+    <message>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
+        <location filename="../utiltts.cpp" line="85"/>
+        <location filename="../utiltts.cpp" line="86"/>
+        <location filename="../utiltts.cpp" line="87"/>
+        <source>Transmission state</source>
+        <translation>Стан передавання</translation>
+    </message>
+    <message>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
+        <location filename="../utiltts.cpp" line="85"/>
+        <location filename="../utiltts.cpp" line="86"/>
+        <location filename="../utiltts.cpp" line="87"/>
+        <source>Classroom transmission authorization change</source>
+        <translation>Зміна дозволу на передавання в керованому каналі</translation>
+    </message>
+    <message>
+        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>File name</source>
         <translation>Назва файлу</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="84"/>
+        <location filename="../utiltts.cpp" line="88"/>
         <source>User&apos;s nickname who added the file</source>
         <translation>Псевдонім користувача, який додав файл</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="84"/>
+        <location filename="../utiltts.cpp" line="88"/>
         <source>File size</source>
         <translation>Розмір файлу</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="84"/>
+        <location filename="../utiltts.cpp" line="88"/>
         <source>User&apos;s username who added the file</source>
         <translation>Логін користувача, який додав файл</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="85"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>User&apos;s nickname who removed the file</source>
         <translation>Псевдонім користувача, який видалив файл</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="85"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>User&apos;s username who removed the file</source>
         <translation>Логін користувача, який видалив файл</translation>
     </message>
@@ -9858,165 +10032,163 @@ Delete the published user account to unregister your server.</source>
 <context>
     <name>UtilUI</name>
     <message>
-        <location filename="../settings.h" line="474"/>
-        <source>{user} has logged in</source>
-        <translation>{user} увійшов</translation>
-    </message>
-    <message>
         <location filename="../settings.h" line="476"/>
-        <source>{user} has logged out</source>
-        <translation>{user} вийшов</translation>
+        <source>{user} has logged in</source>
+        <translation>{user} входить на сервер</translation>
     </message>
     <message>
         <location filename="../settings.h" line="478"/>
-        <source>{user} joined channel {channel}</source>
-        <translation>{user} приєднався до каналу {channel}</translation>
+        <source>{user} has logged out</source>
+        <translation>{user} виходить із сервера</translation>
     </message>
     <message>
         <location filename="../settings.h" line="480"/>
-        <source>{user} left channel {channel}</source>
-        <translation>{user} покинув канал {channel}</translation>
+        <source>{user} joined channel {channel}</source>
+        <translation>{user} приєднується до каналу {channel}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="482"/>
-        <source>{user} joined channel</source>
-        <translation>{user} приєднався до каналу</translation>
+        <source>{user} left channel {channel}</source>
+        <translation>{user} виходить з каналу {channel}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="484"/>
-        <source>{user} left channel</source>
-        <translation>{user} покинув канал</translation>
+        <source>{user} joined channel</source>
+        <translation>{user} приєднується до каналу</translation>
     </message>
     <message>
         <location filename="../settings.h" line="486"/>
+        <source>{user} left channel</source>
+        <translation>{user} виходить з каналу</translation>
+    </message>
+    <message>
+        <location filename="../settings.h" line="488"/>
         <source>Subscription &quot;{type}&quot; {state} for {user}</source>
         <translation>Підписку «{type}» {state} для {user}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="488"/>
-        <source>Transmission &quot;{type}&quot; {state} for {user}</source>
-        <translation>Передачу «{type}» {state} для {user}</translation>
-    </message>
-    <message>
         <location filename="../settings.h" line="490"/>
-        <source>File {filename} added by {user}</source>
-        <translation>Файл {filename} додано користувачем {user}</translation>
+        <source>Transmission &quot;{type}&quot; {state} for {user}</source>
+        <translation>Передавання «{type}» {state} для {user}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="492"/>
-        <source>File {file} removed by {user}</source>
-        <translation>Файл {file} видалено користувачем {user}</translation>
+        <source>File {filename} added by {user}</source>
+        <translation>{user} додає файл {filename}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="495"/>
-        <location filename="../settings.h" line="499"/>
+        <location filename="../settings.h" line="494"/>
+        <source>File {file} removed by {user}</source>
+        <translation>{user} видаляє файл {file}</translation>
+    </message>
+    <message>
+        <location filename="../settings.h" line="497"/>
+        <location filename="../settings.h" line="501"/>
         <source>{date} &lt;{user}&gt;
 {content}</source>
         <translation>{date} &lt;{user}&gt;
 {content}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="497"/>
+        <location filename="../settings.h" line="499"/>
         <source>{date} &lt;{user}-&gt;BROADCAST&gt;
 {content}</source>
         <translation>{date} &lt;{user}-&gt;ЗАГАЛЬНЕ&gt;
 {content}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="501"/>
+        <location filename="../settings.h" line="503"/>
         <source>{date} * {content}</source>
         <translation>{date} * {content}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="503"/>
+        <location filename="../settings.h" line="505"/>
         <source>{date} Server Name: {server}</source>
         <translation>{date} Назва сервера: {server}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="505"/>
+        <location filename="../settings.h" line="507"/>
         <source>{date} Message of the day: {MOTD}</source>
         <translation>{date} Повідомлення дня: {MOTD}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="507"/>
+        <location filename="../settings.h" line="509"/>
         <source>{date} Joined channel: {channelpath}</source>
-        <translation>{date} Приєднався до каналу: {channelpath}</translation>
+        <translation>{date} Ви приєдналися до каналу: {channelpath}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="509"/>
+        <location filename="../settings.h" line="511"/>
         <source>Topic: {channeltopic}</source>
         <translation>Тема: {channeltopic}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="511"/>
+        <location filename="../settings.h" line="513"/>
         <source>Disk quota: {quota}</source>
-        <translation>Квота диска: {quota}</translation>
+        <translation>Дискова квота: {quota}</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="199"/>
+        <location filename="../utilui.cpp" line="201"/>
         <source>User&apos;s nickname who logged in</source>
-        <translation>Псевдонім користувача, який увійшов</translation>
+        <translation>Псевдонім користувача, який увійшов на сервер</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="199"/>
-        <location filename="../utilui.cpp" line="200"/>
         <location filename="../utilui.cpp" line="201"/>
         <location filename="../utilui.cpp" line="202"/>
+        <location filename="../utilui.cpp" line="203"/>
+        <location filename="../utilui.cpp" line="204"/>
         <source>Server&apos;s name from which event was emited</source>
         <translation>Назва сервера, з якого надійшла подія</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="199"/>
-        <source>User&apos;s username who logged in</source>
-        <translation>Логін користувача, який увійшов</translation>
-    </message>
-    <message>
-        <location filename="../utilui.cpp" line="200"/>
-        <source>User&apos;s nickname who logged out</source>
-        <translation>Псевдонім користувача, який вийшов</translation>
-    </message>
-    <message>
-        <location filename="../utilui.cpp" line="200"/>
-        <source>User&apos;s username who logged out</source>
-        <translation>Логін користувача, який вийшов</translation>
-    </message>
-    <message>
         <location filename="../utilui.cpp" line="201"/>
+        <source>User&apos;s username who logged in</source>
+        <translation>Логін користувача, який увійшов на сервер</translation>
+    </message>
+    <message>
+        <location filename="../utilui.cpp" line="202"/>
+        <source>User&apos;s nickname who logged out</source>
+        <translation>Псевдонім користувача, який вийшов із сервера</translation>
+    </message>
+    <message>
+        <location filename="../utilui.cpp" line="202"/>
+        <source>User&apos;s username who logged out</source>
+        <translation>Логін користувача, який вийшов із сервера</translation>
+    </message>
+    <message>
         <location filename="../utilui.cpp" line="203"/>
+        <location filename="../utilui.cpp" line="205"/>
         <source>User&apos;s nickname who joined channel</source>
         <translation>Псевдонім користувача, який приєднався до каналу</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="201"/>
+        <location filename="../utilui.cpp" line="203"/>
         <source>Channel&apos;s name joined by user</source>
         <translation>Назва каналу, до якого приєднався користувач</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="201"/>
         <location filename="../utilui.cpp" line="203"/>
+        <location filename="../utilui.cpp" line="205"/>
         <source>User&apos;s username who joined channel</source>
         <translation>Логін користувача, який приєднався до каналу</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="202"/>
         <location filename="../utilui.cpp" line="204"/>
-        <source>User&apos;s nickname who left channel</source>
-        <translation>Псевдонім користувача, який покинув канал</translation>
-    </message>
-    <message>
-        <location filename="../utilui.cpp" line="202"/>
-        <source>Channel&apos;s name left by user</source>
-        <translation>Назва каналу, який покинув користувач</translation>
-    </message>
-    <message>
-        <location filename="../utilui.cpp" line="202"/>
-        <location filename="../utilui.cpp" line="204"/>
-        <source>User&apos;s username who left channel</source>
-        <translation>Логін користувача, який покинув канал</translation>
-    </message>
-    <message>
-        <location filename="../utilui.cpp" line="205"/>
         <location filename="../utilui.cpp" line="206"/>
+        <source>User&apos;s nickname who left channel</source>
+        <translation>Псевдонім користувача, який вийшов з каналу</translation>
+    </message>
+    <message>
+        <location filename="../utilui.cpp" line="204"/>
+        <source>Channel&apos;s name left by user</source>
+        <translation>Назва каналу, з якого вийшов користувач</translation>
+    </message>
+    <message>
+        <location filename="../utilui.cpp" line="204"/>
+        <location filename="../utilui.cpp" line="206"/>
+        <source>User&apos;s username who left channel</source>
+        <translation>Логін користувача, який вийшов з каналу</translation>
+    </message>
+    <message>
         <location filename="../utilui.cpp" line="207"/>
         <location filename="../utilui.cpp" line="208"/>
         <location filename="../utilui.cpp" line="209"/>
@@ -10034,12 +10206,12 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="221"/>
         <location filename="../utilui.cpp" line="222"/>
         <location filename="../utilui.cpp" line="223"/>
+        <location filename="../utilui.cpp" line="224"/>
+        <location filename="../utilui.cpp" line="225"/>
         <source>User concerns by change</source>
         <translation>Псевдонім користувача, якого стосуються зміни</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="205"/>
-        <location filename="../utilui.cpp" line="206"/>
         <location filename="../utilui.cpp" line="207"/>
         <location filename="../utilui.cpp" line="208"/>
         <location filename="../utilui.cpp" line="209"/>
@@ -10052,12 +10224,12 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="216"/>
         <location filename="../utilui.cpp" line="217"/>
         <location filename="../utilui.cpp" line="218"/>
+        <location filename="../utilui.cpp" line="219"/>
+        <location filename="../utilui.cpp" line="220"/>
         <source>Subscription type</source>
         <translation>Тип підписки</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="205"/>
-        <location filename="../utilui.cpp" line="206"/>
         <location filename="../utilui.cpp" line="207"/>
         <location filename="../utilui.cpp" line="208"/>
         <location filename="../utilui.cpp" line="209"/>
@@ -10070,12 +10242,12 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="216"/>
         <location filename="../utilui.cpp" line="217"/>
         <location filename="../utilui.cpp" line="218"/>
+        <location filename="../utilui.cpp" line="219"/>
+        <location filename="../utilui.cpp" line="220"/>
         <source>Subscription state</source>
         <translation>Стан підписки</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="205"/>
-        <location filename="../utilui.cpp" line="206"/>
         <location filename="../utilui.cpp" line="207"/>
         <location filename="../utilui.cpp" line="208"/>
         <location filename="../utilui.cpp" line="209"/>
@@ -10088,12 +10260,12 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="216"/>
         <location filename="../utilui.cpp" line="217"/>
         <location filename="../utilui.cpp" line="218"/>
+        <location filename="../utilui.cpp" line="219"/>
+        <location filename="../utilui.cpp" line="220"/>
         <source>Subscription change</source>
         <translation>Зміна підписки</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="205"/>
-        <location filename="../utilui.cpp" line="206"/>
         <location filename="../utilui.cpp" line="207"/>
         <location filename="../utilui.cpp" line="208"/>
         <location filename="../utilui.cpp" line="209"/>
@@ -10106,134 +10278,136 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="216"/>
         <location filename="../utilui.cpp" line="217"/>
         <location filename="../utilui.cpp" line="218"/>
+        <location filename="../utilui.cpp" line="219"/>
+        <location filename="../utilui.cpp" line="220"/>
         <source>User&apos;s username concerns by change</source>
         <translation>Логін користувача, якого стосуються зміни</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="219"/>
-        <location filename="../utilui.cpp" line="220"/>
         <location filename="../utilui.cpp" line="221"/>
         <location filename="../utilui.cpp" line="222"/>
         <location filename="../utilui.cpp" line="223"/>
-        <source>Transmission type</source>
-        <translation>Тип передачі</translation>
-    </message>
-    <message>
-        <location filename="../utilui.cpp" line="219"/>
-        <location filename="../utilui.cpp" line="220"/>
-        <location filename="../utilui.cpp" line="221"/>
-        <location filename="../utilui.cpp" line="222"/>
-        <location filename="../utilui.cpp" line="223"/>
-        <source>Transmission state</source>
-        <translation>Стан передачі</translation>
-    </message>
-    <message>
-        <location filename="../utilui.cpp" line="219"/>
-        <location filename="../utilui.cpp" line="220"/>
-        <location filename="../utilui.cpp" line="221"/>
-        <location filename="../utilui.cpp" line="222"/>
-        <location filename="../utilui.cpp" line="223"/>
-        <source>Classroom transmission authorization change</source>
-        <translation>Зміна авторизації передачі в навчальному класі</translation>
-    </message>
-    <message>
         <location filename="../utilui.cpp" line="224"/>
         <location filename="../utilui.cpp" line="225"/>
+        <source>Transmission type</source>
+        <translation>Тип передавання</translation>
+    </message>
+    <message>
+        <location filename="../utilui.cpp" line="221"/>
+        <location filename="../utilui.cpp" line="222"/>
+        <location filename="../utilui.cpp" line="223"/>
+        <location filename="../utilui.cpp" line="224"/>
+        <location filename="../utilui.cpp" line="225"/>
+        <source>Transmission state</source>
+        <translation>Стан передавання</translation>
+    </message>
+    <message>
+        <location filename="../utilui.cpp" line="221"/>
+        <location filename="../utilui.cpp" line="222"/>
+        <location filename="../utilui.cpp" line="223"/>
+        <location filename="../utilui.cpp" line="224"/>
+        <location filename="../utilui.cpp" line="225"/>
+        <source>Classroom transmission authorization change</source>
+        <translation>Зміна дозволу на передавання в керованому каналі</translation>
+    </message>
+    <message>
+        <location filename="../utilui.cpp" line="226"/>
+        <location filename="../utilui.cpp" line="227"/>
         <source>File name</source>
         <translation>Назва файлу</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="224"/>
+        <location filename="../utilui.cpp" line="226"/>
         <source>User&apos;s nickname who added the file</source>
         <translation>Псевдонім користувача, який додав файл</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="224"/>
+        <location filename="../utilui.cpp" line="226"/>
         <source>File size</source>
         <translation>Розмір файлу</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="224"/>
+        <location filename="../utilui.cpp" line="226"/>
         <source>User&apos;s username who added the file</source>
         <translation>Логін користувача, який додав файл</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="225"/>
+        <location filename="../utilui.cpp" line="227"/>
         <source>User&apos;s nickname who removed the file</source>
         <translation>Псевдонім користувача, який видалив файл</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="225"/>
+        <location filename="../utilui.cpp" line="227"/>
         <source>User&apos;s username who removed the file</source>
         <translation>Логін користувача, який видалив файл</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="234"/>
-        <location filename="../utilui.cpp" line="235"/>
         <location filename="../utilui.cpp" line="236"/>
         <location filename="../utilui.cpp" line="237"/>
+        <location filename="../utilui.cpp" line="238"/>
+        <location filename="../utilui.cpp" line="239"/>
         <source>Message date</source>
         <translation>Дата повідомлення</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="234"/>
-        <location filename="../utilui.cpp" line="235"/>
         <location filename="../utilui.cpp" line="236"/>
+        <location filename="../utilui.cpp" line="237"/>
+        <location filename="../utilui.cpp" line="238"/>
         <source>Sender&apos;s nickname</source>
         <translation>Псевдонім відправника</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="234"/>
-        <location filename="../utilui.cpp" line="235"/>
         <location filename="../utilui.cpp" line="236"/>
         <location filename="../utilui.cpp" line="237"/>
+        <location filename="../utilui.cpp" line="238"/>
+        <location filename="../utilui.cpp" line="239"/>
         <source>Message content</source>
         <translation>Зміст повідомлення</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="238"/>
-        <location filename="../utilui.cpp" line="239"/>
         <location filename="../utilui.cpp" line="240"/>
         <location filename="../utilui.cpp" line="241"/>
         <location filename="../utilui.cpp" line="242"/>
+        <location filename="../utilui.cpp" line="243"/>
+        <location filename="../utilui.cpp" line="244"/>
         <source>Date</source>
         <translation>Дата</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="238"/>
+        <location filename="../utilui.cpp" line="240"/>
         <source>Server name</source>
         <translation>Назва сервера</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="239"/>
+        <location filename="../utilui.cpp" line="241"/>
         <source>Server&apos;s Message of the Day</source>
         <translation>Повідомлення дня сервера</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="240"/>
-        <location filename="../utilui.cpp" line="241"/>
         <location filename="../utilui.cpp" line="242"/>
+        <location filename="../utilui.cpp" line="243"/>
+        <location filename="../utilui.cpp" line="244"/>
         <source>Channel Path</source>
         <translation>Шлях до каналу</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="240"/>
-        <location filename="../utilui.cpp" line="241"/>
         <location filename="../utilui.cpp" line="242"/>
+        <location filename="../utilui.cpp" line="243"/>
+        <location filename="../utilui.cpp" line="244"/>
         <source>Channel Name</source>
         <translation>Назва каналу</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="240"/>
-        <location filename="../utilui.cpp" line="241"/>
         <location filename="../utilui.cpp" line="242"/>
+        <location filename="../utilui.cpp" line="243"/>
+        <location filename="../utilui.cpp" line="244"/>
         <source>Channel Topic</source>
         <translation>Тема каналу</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="240"/>
-        <location filename="../utilui.cpp" line="241"/>
         <location filename="../utilui.cpp" line="242"/>
+        <location filename="../utilui.cpp" line="243"/>
+        <location filename="../utilui.cpp" line="244"/>
         <source>Disk Quota</source>
         <translation>Дискова квота</translation>
     </message>
@@ -10243,7 +10417,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../videogridwidget.cpp" line="29"/>
         <source>No active video sessions</source>
-        <translation>Немає активних відеосесій</translation>
+        <translation>Немає активних відеосеансів</translation>
     </message>
 </context>
 <context>
@@ -10334,12 +10508,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../videotextdlg.cpp" line="35"/>
         <source>&amp;OK</source>
-        <translation>Гаразд</translation>
+        <translation>&amp;Гаразд</translation>
     </message>
     <message>
         <location filename="../videotextdlg.cpp" line="36"/>
         <source>&amp;Cancel</source>
-        <translation>Скасувати</translation>
+        <translation>&amp;Скасувати</translation>
     </message>
     <message>
         <location filename="../videotextdlg.cpp" line="37"/>
@@ -10359,7 +10533,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../videotextdlg.cpp" line="189"/>
         <source>Status message</source>
-        <translation>Повідомлення про статус</translation>
+        <translation>Текст статусу</translation>
     </message>
 </context>
 </TS>

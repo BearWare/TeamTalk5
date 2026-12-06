@@ -23,13 +23,9 @@
 
 #include "FFmpegCapture.h"
 
-#include <ace/Message_Block.h>
-#include <ace/SString.h>
-
-#include <cstddef>
+#include <cassert>
 #include <functional>
 #include <memory>
-#include <assert.h>
 
 using namespace std::placeholders;
 using namespace vidcap;
@@ -48,7 +44,7 @@ FFmpegCapture::FFmpegCapture()
 
 FFmpegCapture::~FFmpegCapture() = default;
 
-bool FFmpegCapture::InitVideoCapture(const ACE_TString& deviceid,
+bool FFmpegCapture::InitVideoCapture(const tstring& deviceid,
                                       const media::VideoFormat& vidfmt)
 {
     vidcap_devices_t devs = GetDevices();
@@ -117,15 +113,13 @@ void FFmpegCapture::UnregisterVideoFormat(media::FourCC fcc)
     }
 }
 
-bool FFmpegCapture::MediaStreamVideoCallback(media::VideoFrame& video_frame,
-                                              ACE_Message_Block* mb_video)
+void FFmpegCapture::MediaStreamVideoCallback(media::VideoFrame& video_frame,
+                                              msgblock_t mb_video)
 {
     assert(m_videoinput.get());
-    
+
     if (m_callback)
-        return m_callback(video_frame, mb_video);
-    
-    return false;
+        m_callback(video_frame, std::move(mb_video));
 }
 
 void FFmpegCapture::MediaStreamStatusCallback(const MediaFileProp& /*mfp*/,

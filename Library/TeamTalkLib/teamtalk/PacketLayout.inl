@@ -21,6 +21,51 @@
  *
  */
 
+#include <ace/ACE.h> // ACE::crc32
+
+#if defined(ENABLE_ENCRYPTION)
+#include <openssl/evp.h>
+#endif
+
+namespace teamtalk {
+
+    constexpr auto  CRYPTKEY_SIZE = 32;
+
+    template < typename PACKETTYPE, uint8_t PACKET_KIND_CRYPT, uint8_t PACKET_KIND_DECRYPTED >
+    class CryptPacket : public FieldPacket
+    {
+        using decrypt_pkt_t = std::unique_ptr< PACKETTYPE >;
+    public:
+        CryptPacket(const PACKETTYPE& p, const std::array<uint8_t, CRYPTKEY_SIZE>& encryptkey);
+        CryptPacket(const char* packet, uint16_t packet_size);
+        CryptPacket(const FieldPacket& packet) : FieldPacket(packet) { assert(GetKind() == packet.GetKind()); }
+        std::unique_ptr< PACKETTYPE > Decrypt(const std::array<uint8_t, CRYPTKEY_SIZE>& decryptkey) const;
+
+        enum : uint8_t
+        {
+            FIELDTYPE_CRYPTDATA = FIELDTYPE_LAST + 1,
+        };
+    };
+
+    using CryptVoicePacket = CryptPacket<VoicePacket, PACKET_KIND_VOICE_CRYPT, PACKET_KIND_VOICE>;
+    using CryptAudioFilePacket = CryptPacket<AudioFilePacket, PACKET_KIND_MEDIAFILE_AUDIO_CRYPT, PACKET_KIND_MEDIAFILE_AUDIO>;
+
+    using CryptVideoCapturePacket = CryptPacket<VideoCapturePacket, PACKET_KIND_VIDEO_CRYPT, PACKET_KIND_VIDEO>;
+    using CryptVideoFilePacket = CryptPacket<VideoFilePacket, PACKET_KIND_MEDIAFILE_VIDEO_CRYPT, PACKET_KIND_MEDIAFILE_VIDEO>;
+
+    using CryptDesktopPacket = CryptPacket<DesktopPacket, PACKET_KIND_DESKTOP_CRYPT, PACKET_KIND_DESKTOP>;
+
+    using CryptDesktopAckPacket = CryptPacket<DesktopAckPacket, PACKET_KIND_DESKTOP_ACK_CRYPT, PACKET_KIND_DESKTOP_ACK>;
+
+    using CryptDesktopNakPacket = CryptPacket<DesktopNakPacket, PACKET_KIND_DESKTOP_NAK_CRYPT, PACKET_KIND_DESKTOP_NAK>;
+
+    using CryptDesktopCursorPacket = CryptPacket<DesktopCursorPacket, PACKET_KIND_DESKTOPCURSOR_CRYPT, PACKET_KIND_DESKTOPCURSOR>;
+
+    using CryptDesktopInputPacket = CryptPacket<DesktopInputPacket, PACKET_KIND_DESKTOPINPUT_CRYPT, PACKET_KIND_DESKTOPINPUT>;
+
+    using CryptDesktopInputAckPacket = CryptPacket<DesktopInputAckPacket, PACKET_KIND_DESKTOPINPUT_ACK_CRYPT, PACKET_KIND_DESKTOPINPUT_ACK>;
+
+
 template < typename PACKETTYPE, uint8_t PACKET_KIND_CRYPT, uint8_t PACKET_KIND_DECRYPTED >
 CryptPacket< PACKETTYPE, PACKET_KIND_CRYPT, PACKET_KIND_DECRYPTED >::CryptPacket(const char* packet, uint16_t packet_size)
 : FieldPacket(packet, packet_size)
@@ -58,8 +103,7 @@ CryptPacket< PACKETTYPE, PACKET_KIND_CRYPT, PACKET_KIND_DECRYPTED >::CryptPacket
 
     const EVP_CIPHER* cf = EVP_aes_256_cbc();
     int alloc_size = FIELDVALUE_PREFIX + data_len + 2 /*crc16*/ + EVP_CIPHER_block_size(cf);
-    uint8_t* field_buf;
-    ACE_NEW(field_buf, uint8_t[alloc_size]);
+    uint8_t* field_buf = AllocData(alloc_size);
     uint8_t* encrypt_buf = &field_buf[FIELDVALUE_PREFIX]; //make room for field-prefix
 
     assert(alloc_size - FIELDVALUE_PREFIX >= data_len + 2 /*crc16*/ + EVP_CIPHER_block_size(cf));
@@ -149,9 +193,7 @@ std::unique_ptr< PACKETTYPE > CryptPacket< PACKETTYPE, PACKET_KIND_CRYPT, PACKET
     //        ACE::crc32(encrypt_ptr, encrypt_len));
 
     const EVP_CIPHER* cf = EVP_aes_256_cbc();
-    uint8_t* decrypt_buf;
-    int alloc_size = encrypt_len + EVP_CIPHER_block_size(cf);
-    ACE_NEW_RETURN(decrypt_buf, uint8_t[alloc_size], NULL);
+    std::vector<uint8_t> decrypt_buf(encrypt_len + EVP_CIPHER_block_size(cf));
 
     int status = 0;
     int decrypt_len = 0, tmpLen = 0;
@@ -161,38 +203,41 @@ std::unique_ptr< PACKETTYPE > CryptPacket< PACKETTYPE, PACKET_KIND_CRYPT, PACKET
     assert(status == 1);
     //status = EVP_CIPHER_CTX_set_padding(aesDecCtx, 0);
     //assert(status == 1);
-    status = EVP_DecryptUpdate(aesDecCtx, reinterpret_cast<uint8_t*>(decrypt_buf), 
+    status = EVP_DecryptUpdate(aesDecCtx, decrypt_buf.data(), 
                                &tmpLen, reinterpret_cast<const uint8_t*>(encrypt_ptr), 
                                encrypt_len);
     decrypt_len += tmpLen;
-    assert(decrypt_len <= alloc_size);
+    assert(decrypt_len <= decrypt_buf.size());
     tmpLen = 0;
-    status = EVP_DecryptFinal(aesDecCtx, 
-                              reinterpret_cast<uint8_t*>(&decrypt_buf[decrypt_len]), 
-                              &tmpLen);
+    if(status == 1)
+        status = EVP_DecryptFinal(aesDecCtx,
+                                  reinterpret_cast<uint8_t*>(&decrypt_buf[decrypt_len]),
+                                  &tmpLen);
     decrypt_len += tmpLen;
-    assert(decrypt_len <= alloc_size);
+    assert(decrypt_len <= decrypt_buf.size());
+
+    //data must decrypt and have room for the crc16
+    if(status != 1 || decrypt_len < 2)
+    {
+        MYTRACE(ACE_TEXT("Failed to decrypt packet %d from #%d\n"), PACKET_KIND_CRYPT, GetSrcUserID());
+        return decrypt_pkt_t();
+    }
 
     //crc16 is last 2 bytes of decrypted data chunk
-    const uint8_t* ptr = decrypt_buf;
+    const uint8_t* ptr = decrypt_buf.data();
     ptr += decrypt_len - 2;
-    uint32_t crc32 = ACE::crc32(decrypt_buf, decrypt_len - 2);
+    uint32_t crc32 = ACE::crc32(decrypt_buf.data(), decrypt_len - 2);
     uint16_t crc16 = crc32 & 0xFFFF;
     if(GET_UINT16(ptr) != crc16)
     {
         MYTRACE(ACE_TEXT("Invalid CRC for packet %d from #%d\n"), PACKET_KIND_CRYPT, GetSrcUserID()); 
-        delete [] decrypt_buf;
         return decrypt_pkt_t();
     }
     iovec v;
-    v.iov_base = reinterpret_cast<char*>(decrypt_buf);
+    v.iov_base = reinterpret_cast<char*>(decrypt_buf.data());
     v.iov_len = decrypt_len - 2;
 
-    decrypt_pkt_t p(new (std::nothrow) PACKETTYPE(PACKET_KIND_DECRYPTED, *this, v));
-    if(!p)
-    {
-        delete [] decrypt_buf;
-    }
-    return p;
+    return std::make_unique<PACKETTYPE>(PACKET_KIND_DECRYPTED, *this, v);
 }
 
+} // namespace teamtalk

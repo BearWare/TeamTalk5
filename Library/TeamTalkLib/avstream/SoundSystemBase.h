@@ -28,7 +28,7 @@
 #include "SoundSystemShared.h"
 
 #include "avstream/SoundSystem.h"
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 
 #include <cassert>
 #include <cstddef>
@@ -90,7 +90,7 @@ namespace soundsystem {
         //sndgrp_lock() must be acquired before calling
         soundgroup_t GetSoundGroup(int sndgrpid)
         {
-            std::lock_guard<std::recursive_mutex> g(SndGroupLock());
+            std::scoped_lock<std::recursive_mutex> g(SndGroupLock());
             typename soundgroups_t::iterator i = m_sndgrps.find(sndgrpid);
             if(i != m_sndgrps.end())
                 return i->second;
@@ -101,7 +101,7 @@ namespace soundsystem {
         {
             std::vector<soundgroup_t> result;
 
-            std::lock_guard<std::recursive_mutex> g(SndGroupLock());
+            std::scoped_lock<std::recursive_mutex> g(SndGroupLock());
             for (auto grp : m_sndgrps)
                 result.push_back(grp.second);
             return result;
@@ -120,7 +120,7 @@ namespace soundsystem {
 
         inputstreamer_t GetStream(StreamCapture* capture, bool allowVirtual = true, bool getSharedOrigin = false)
         {
-            std::lock_guard<std::recursive_mutex> g(CaptureLock());
+            std::scoped_lock<std::recursive_mutex> g(CaptureLock());
             typename inputstreamers_t::iterator ii = m_input_streamers.find(capture);
             if(ii != m_input_streamers.end())
             {
@@ -145,7 +145,7 @@ namespace soundsystem {
 
         std::vector<StreamCapture*> GetRecorders(int sndgrpid)
         {
-            std::lock_guard<std::recursive_mutex> g(CaptureLock());
+            std::scoped_lock<std::recursive_mutex> g(CaptureLock());
             std::vector<StreamCapture*> recorders;
             typename inputstreamers_t::const_iterator ite;
             for (ite=m_input_streamers.begin();ite!=m_input_streamers.end();ite++)
@@ -168,7 +168,7 @@ namespace soundsystem {
 
         outputstreamer_t GetStream(StreamPlayer* player)
         {
-            std::lock_guard<std::recursive_mutex> g(PlayersLock());
+            std::scoped_lock<std::recursive_mutex> g(PlayersLock());
             typename outputstreamers_t::iterator ii = m_output_streamers.find(player);
             if(ii != m_output_streamers.end())
                 return ii->second;
@@ -177,7 +177,7 @@ namespace soundsystem {
 
         std::vector<StreamPlayer*> GetPlayers(int sndgrpid)
         {
-            std::lock_guard<std::recursive_mutex> g(PlayersLock());
+            std::scoped_lock<std::recursive_mutex> g(PlayersLock());
             std::vector<StreamPlayer*> players;
             typename outputstreamers_t::const_iterator ite;
             for(ite=m_output_streamers.begin();ite!=m_output_streamers.end();ite++)
@@ -201,7 +201,7 @@ namespace soundsystem {
 
         duplexstreamer_t GetStream(StreamDuplex* duplex)
         {
-            std::lock_guard<std::recursive_mutex> g(DuplexLock());
+            std::scoped_lock<std::recursive_mutex> g(DuplexLock());
             typename duplexstreamers_t::iterator ii = m_duplex_streamers.find(duplex);
             if(ii != m_duplex_streamers.end())
                 return ii->second;
@@ -210,7 +210,7 @@ namespace soundsystem {
 
         std::vector<StreamDuplex*> GetDuplexers(int sndgrpid)
         {
-            std::lock_guard<std::recursive_mutex> g(DuplexLock());
+            std::scoped_lock<std::recursive_mutex> g(DuplexLock());
             std::vector<StreamDuplex*> duplexers;
             typename duplexstreamers_t::const_iterator ite;
             for (ite=m_duplex_streamers.begin();ite!=m_duplex_streamers.end();ite++)
@@ -285,7 +285,7 @@ namespace soundsystem {
 
                 m_shared_streamcaptures[inputdeviceid]->AddInputStreamer(streamer);
 
-                MYTRACE(ACE_TEXT("Added shared capture stream %p, samplerate %d, channels %d\n"),
+                MYTRACE(TTEXT("Added shared capture stream %p, samplerate %d, channels %d\n"),
                         capture, samplerate, channels);
 
                 return streamer;
@@ -304,7 +304,7 @@ namespace soundsystem {
 
             int sharedsamplerate = m_shared_inputsamplerate != 0? m_shared_inputsamplerate : snddev.default_samplerate;
             int sharedchannels = m_shared_inputchannels != 0? m_shared_inputchannels : snddev.max_input_channels;
-            int sharedframesize = m_shared_inputframesize != 0? m_shared_inputframesize : int(snddev.default_samplerate * 0.04);
+            int sharedframesize = m_shared_inputframesize != 0? m_shared_inputframesize : static_cast<int>(snddev.default_samplerate * 0.04);
 
             inputstreamer_t orgstream;
             if (snddev.id == SOUND_DEVICEID_VIRTUAL)
@@ -315,7 +315,7 @@ namespace soundsystem {
             }
             else
             {
-                MYTRACE(ACE_TEXT("Opening shared input device on #%d\n"), snddev.id & SOUND_DEVICEID_MASK);
+                MYTRACE(TTEXT("Opening shared input device on #%d\n"), snddev.id & SOUND_DEVICEID_MASK);
                 orgstream = NewStream(sharedstream.get(),
                                       snddev.id & SOUND_DEVICEID_MASK,
                                       newsndgrpid, sharedsamplerate,
@@ -324,7 +324,7 @@ namespace soundsystem {
 
             if (!orgstream)
             {
-                MYTRACE(ACE_TEXT("Failed to open shared input device on #%d\n"), snddev.id & SOUND_DEVICEID_MASK);
+                MYTRACE(TTEXT("Failed to open shared input device on #%d\n"), snddev.id & SOUND_DEVICEID_MASK);
                 RemoveSoundGroup(newsndgrpid);
                 return inputstreamer_t();
             }
@@ -356,7 +356,7 @@ namespace soundsystem {
                 return inputstreamer_t();
             }
 
-            MYTRACE(ACE_TEXT("Opened shared capture stream %p on device #%d, samplerate %d, channels %d\n"),
+            MYTRACE(TTEXT("Opened shared capture stream %p on device #%d, samplerate %d, channels %d\n"),
                     capture, (inputdeviceid & SOUND_DEVICEID_MASK), samplerate, channels);
 
             return streamer;
@@ -413,7 +413,7 @@ namespace soundsystem {
 
             int sharedsamplerate = m_shared_outputsamplerate != 0? m_shared_outputsamplerate : snddev.default_samplerate;
             int sharedchannels = m_shared_outputchannels != 0? m_shared_outputchannels : snddev.max_output_channels;
-            int sharedframesize = m_shared_outputframesize != 0? m_shared_outputframesize : int(snddev.default_samplerate * 0.04);
+            int sharedframesize = m_shared_outputframesize != 0? m_shared_outputframesize : static_cast<int>(snddev.default_samplerate * 0.04);
 
             outputstreamer_t orgstream;
             if (snddev.id == SOUND_DEVICEID_VIRTUAL)
@@ -423,7 +423,7 @@ namespace soundsystem {
             }
             else
             {
-                MYTRACE(ACE_TEXT("Opening shared output device on #%d\n"), snddev.id & SOUND_DEVICEID_MASK);
+                MYTRACE(TTEXT("Opening shared output device on #%d\n"), snddev.id & SOUND_DEVICEID_MASK);
                 orgstream = NewStream(sharedstream.get(), snddev.id & SOUND_DEVICEID_MASK,
                                       newsndgrpid, sharedsamplerate, sharedchannels, sharedframesize);
             }
@@ -433,7 +433,7 @@ namespace soundsystem {
                 RemoveSoundGroup(newsndgrpid);
 
                 m_shared_streamplayers.erase(outputdeviceid);
-                MYTRACE(ACE_TEXT("Failed to open shared output device on #%d\n"), snddev.id & SOUND_DEVICEID_MASK);
+                MYTRACE(TTEXT("Failed to open shared output device on #%d\n"), snddev.id & SOUND_DEVICEID_MASK);
                 return outputstreamer_t();
             }
 
@@ -456,7 +456,7 @@ namespace soundsystem {
                 return outputstreamer_t();
             }
 
-            MYTRACE(ACE_TEXT("Opened shared output stream %p on device #%d, samplerate %d, channels %d\n"),
+            MYTRACE(TTEXT("Opened shared output stream %p on device #%d, samplerate %d, channels %d\n"),
                     player, (outputdeviceid & SOUND_DEVICEID_MASK), samplerate, channels);
 
             return streamer;
@@ -494,13 +494,13 @@ namespace soundsystem {
             if(!sg)
                 return 0;
 
-            std::lock_guard<std::recursive_mutex> g(SndGroupLock());
+            std::scoped_lock<std::recursive_mutex> g(SndGroupLock());
             int sndgrpid = int(m_sndgrps.size()+1);
             while(sndgrpid && m_sndgrps.find(sndgrpid) != m_sndgrps.end())
                 sndgrpid++;
 
             m_sndgrps[sndgrpid] = sg;
-            MYTRACE(ACE_TEXT("Active sound groups %d\n"), int(m_sndgrps.size()));
+            MYTRACE(TTEXT("Active sound groups %d\n"), int(m_sndgrps.size()));
             return sndgrpid;
         }
 
@@ -512,7 +512,7 @@ namespace soundsystem {
 
             soundgroup_t sg = GetSoundGroup(sndgrpid);
             {
-                std::lock_guard<std::recursive_mutex> g(SndGroupLock());
+                std::scoped_lock<std::recursive_mutex> g(SndGroupLock());
                 m_sndgrps.erase(sndgrpid);
             }
 
@@ -524,7 +524,7 @@ namespace soundsystem {
                              int sndgrpid, int samplerate, int channels,
                              int framesize) override
         {
-            MYTRACE(ACE_TEXT("Opening StreamCapture %p, sample rate %d, channels %d, framesize %d, device #%d\n"),
+            MYTRACE(TTEXT("Opening StreamCapture %p, sample rate %d, channels %d, framesize %d, device #%d\n"),
                     capture, samplerate, channels, framesize, inputdeviceid);
 
             assert(channels <= SHAREDSTREAM_MAX_CHANNELS);
@@ -532,25 +532,29 @@ namespace soundsystem {
 
             inputstreamer_t streamer;
             if(inputdeviceid == SOUND_DEVICEID_VIRTUAL)
+            {
                 streamer = NewVirtualStream(capture, sndgrpid,
                                             samplerate, channels, framesize);
+            }
             else if ((inputdeviceid & SOUND_DEVICE_SHARED_FLAG) != 0)
             {
                 streamer = NewSharedStream(capture, inputdeviceid, sndgrpid,
                                            samplerate, channels, framesize);
             }
             else
+            {
                 streamer = NewStream(capture, inputdeviceid, sndgrpid,
                                      samplerate, channels, framesize);
+            }
 
-            MYTRACE_COND(!streamer, ACE_TEXT("Failed to open StreamCapture %p on device #%d\n"),
+            MYTRACE_COND(!streamer, TTEXT("Failed to open StreamCapture %p on device #%d\n"),
                          capture, inputdeviceid);
 
             if (!streamer)
                 return false;
 
             {
-                std::lock_guard<std::recursive_mutex> g(CaptureLock());
+                std::scoped_lock<std::recursive_mutex> g(CaptureLock());
                 m_input_streamers[capture] = streamer;
             }
 
@@ -561,7 +565,7 @@ namespace soundsystem {
             }
             if (streamer->IsShared())
             {
-                std::lock_guard<std::recursive_mutex> g(CaptureLock());
+                std::scoped_lock<std::recursive_mutex> g(CaptureLock());
 
                 sharedstreamcapture_t sharedstream = m_shared_streamcaptures[inputdeviceid];
                 assert(sharedstream);
@@ -569,11 +573,10 @@ namespace soundsystem {
 
                 return true;
             }
-            else
-            {
-                if(StartStream(streamer))
-                    return true;
-            }
+
+            if(StartStream(streamer))
+                return true;
+
 
             CloseInputStream(capture);
             return false;
@@ -596,7 +599,7 @@ namespace soundsystem {
                 auto sharedstream = m_shared_streamcaptures[streamer->inputdeviceid];
                 sharedstream->RemoveInputStreamer(streamer);
 
-                MYTRACE(ACE_TEXT("Closed shared capture stream %p\n"), streamer->recorder);
+                MYTRACE(TTEXT("Closed shared capture stream %p\n"), streamer->recorder);
 
                 if (!sharedstream->InputStreamsExists())
                 {
@@ -617,9 +620,9 @@ namespace soundsystem {
                 CloseStream(streamer);
             }
 
-            MYTRACE(ACE_TEXT("Closed StreamCapture %p\n"), capture);
+            MYTRACE(TTEXT("Closed StreamCapture %p\n"), capture);
 
-            std::lock_guard<std::recursive_mutex> g(CaptureLock());
+            std::scoped_lock<std::recursive_mutex> g(CaptureLock());
             m_input_streamers.erase(capture);
             return true;
         }
@@ -644,7 +647,7 @@ namespace soundsystem {
                               int sndgrpid, int samplerate, int channels,
                               int framesize) override
         {
-            MYTRACE(ACE_TEXT("Opening StreamPlayer %p, sample rate %d, channels %d, framesize %d, device #%d\n"),
+            MYTRACE(TTEXT("Opening StreamPlayer %p, sample rate %d, channels %d, framesize %d, device #%d\n"),
                     player, samplerate, channels, framesize, outputdeviceid);
 
             outputstreamer_t streamer;
@@ -659,13 +662,13 @@ namespace soundsystem {
                 streamer = NewStream(player, outputdeviceid, sndgrpid,
                                      samplerate, channels, framesize);
 
-            MYTRACE_COND(!streamer, ACE_TEXT("Failed to open StreamPlayer %p on device #%d\n"),
+            MYTRACE_COND(!streamer, TTEXT("Failed to open StreamPlayer %p on device #%d\n"),
                          player, outputdeviceid);
 
             if (!streamer)
                 return false;
 
-            std::lock_guard<std::recursive_mutex> g(PlayersLock());
+            std::scoped_lock<std::recursive_mutex> g(PlayersLock());
             m_output_streamers[player] = streamer;
 
             return true;
@@ -673,7 +676,7 @@ namespace soundsystem {
 
         bool CloseOutputStream(StreamPlayer* player) override
         {
-            MYTRACE(ACE_TEXT("Closing StreamPlayer %p\n"), player);
+            MYTRACE(TTEXT("Closing StreamPlayer %p\n"), player);
 
             outputstreamer_t streamer = GetStream(player);
             if (!streamer)
@@ -713,10 +716,10 @@ namespace soundsystem {
                 CloseStream(streamer);
             }
 
-            std::lock_guard<std::recursive_mutex> g(PlayersLock());
+            std::scoped_lock<std::recursive_mutex> g(PlayersLock());
             m_output_streamers.erase(player);
 
-            MYTRACE(ACE_TEXT("Closed StreamPlayer %p\n"), player);
+            MYTRACE(TTEXT("Closed StreamPlayer %p\n"), player);
 
             return true;
         }
@@ -799,7 +802,7 @@ namespace soundsystem {
                               int samplerate, int input_channels,
                               int output_channels, int framesize) override
         {
-            MYTRACE(ACE_TEXT("Opening StreamDuplex %p, sample rate %d, channels %d-%d, framesize %d, devices #%d-#%d\n"),
+            MYTRACE(TTEXT("Opening StreamDuplex %p, sample rate %d, channels %d-%d, framesize %d, devices #%d-#%d\n"),
                 duplex, samplerate, input_channels, output_channels, framesize, inputdeviceid, outputdeviceid);
 
             duplexstreamer_t streamer;
@@ -822,14 +825,14 @@ namespace soundsystem {
                                     output_channels, framesize);
             }
 
-            MYTRACE_COND(!streamer, ACE_TEXT("Failed to open StreamDuplex %p on devices input #%d output %d\n"),
+            MYTRACE_COND(!streamer, TTEXT("Failed to open StreamDuplex %p on devices input #%d output %d\n"),
                          duplex, inputdeviceid, outputdeviceid);
 
             if (!streamer)
                 return false;
 
             {
-                std::lock_guard<std::recursive_mutex> g(DuplexLock());
+                std::scoped_lock<std::recursive_mutex> g(DuplexLock());
                 m_duplex_streamers[duplex] = streamer;
             }
 
@@ -861,10 +864,10 @@ namespace soundsystem {
                 CloseStream(streamer);
             }
 
-            std::lock_guard<std::recursive_mutex> g(DuplexLock());
+            std::scoped_lock<std::recursive_mutex> g(DuplexLock());
             m_duplex_streamers.erase(duplex);
 
-            MYTRACE(ACE_TEXT("Closed StreamDuplex %p\n"), duplex);
+            MYTRACE(TTEXT("Closed StreamDuplex %p\n"), duplex);
 
             return true;
         }
@@ -888,11 +891,11 @@ namespace soundsystem {
 #endif
             {
                 {
-                    std::lock_guard<std::recursive_mutex> g1(PlayersLock());
+                    std::scoped_lock<std::recursive_mutex> g1(PlayersLock());
                     m_output_streamers[player] = newstreamer;
                 }
 
-                std::lock_guard<std::recursive_mutex> g2(streamer->players_mtx);
+                std::scoped_lock<std::recursive_mutex> g2(streamer->players_mtx);
                 //store in list of duplex players which will receive output-callback
                 streamer->players.push_back(newstreamer.get());
             }
@@ -911,19 +914,22 @@ namespace soundsystem {
                 return false;
 
             {
-                std::lock_guard<std::recursive_mutex> g2(streamer->players_mtx);
+                std::scoped_lock<std::recursive_mutex> g2(streamer->players_mtx);
                 for(size_t i = 0; i<streamer->players.size();)
                 {
                     if(streamer->players[i]->player == player)
                     {
                         streamer->players.erase(streamer->players.begin() + i);
                     }
-                    else i++;
+                    else
+                    {
+                         i++;
+                    }
                 }
             }
 
             // player must be erased after it is removed from streamer->players
-            std::lock_guard<std::recursive_mutex> g1(PlayersLock());
+            std::scoped_lock<std::recursive_mutex> g1(PlayersLock());
             m_output_streamers.erase(player);
 
             return true;
@@ -1009,10 +1015,10 @@ namespace soundsystem {
         bool RestartSoundSystem() override
         {
             {
-                std::lock_guard<std::recursive_mutex> g1(SndGroupLock());
-                std::lock_guard<std::recursive_mutex> g2(CaptureLock());
-                std::lock_guard<std::recursive_mutex> g3(PlayersLock());
-                std::lock_guard<std::recursive_mutex> g4(DuplexLock());
+                std::scoped_lock<std::recursive_mutex> g1(SndGroupLock());
+                std::scoped_lock<std::recursive_mutex> g2(CaptureLock());
+                std::scoped_lock<std::recursive_mutex> g3(PlayersLock());
+                std::scoped_lock<std::recursive_mutex> g4(DuplexLock());
 
                 if(m_input_streamers.size() || m_output_streamers.size() || m_duplex_streamers.size())
                     return false;
@@ -1021,7 +1027,7 @@ namespace soundsystem {
             Close();
 
             {
-                std::lock_guard<std::recursive_mutex> g(m_devs_lock);
+                std::scoped_lock g(m_devs_lock);
                 m_sounddevs.clear();
             }
 
@@ -1030,7 +1036,7 @@ namespace soundsystem {
 
         bool InitSharedInputDevice(int samplerate, int channels, int framesize) override
         {
-            std::lock_guard<std::recursive_mutex> g(CaptureLock());
+            std::scoped_lock<std::recursive_mutex> g(CaptureLock());
             if (m_shared_streamcaptures.size())
                 return false;
 
@@ -1042,7 +1048,7 @@ namespace soundsystem {
 
         bool InitSharedOutputDevice(int samplerate, int channels, int framesize) override
         {
-            std::lock_guard<std::recursive_mutex> g(PlayersLock());
+            std::scoped_lock<std::recursive_mutex> g(PlayersLock());
             if (m_shared_streamplayers.size())
                 return false;
 
@@ -1057,7 +1063,7 @@ namespace soundsystem {
         void RefreshDevices()
         {
             {
-                std::lock_guard<std::recursive_mutex> g(m_devs_lock);
+                std::scoped_lock g(m_devs_lock);
                 m_sounddevs.clear();
             }
 
@@ -1067,7 +1073,7 @@ namespace soundsystem {
 
         bool GetSoundDevices(devices_t& snddevices) override
         {
-            std::lock_guard<std::recursive_mutex> g(m_devs_lock);
+            std::scoped_lock g(m_devs_lock);
 
             auto ii = m_sounddevs.begin();
             while(ii != m_sounddevs.end())
@@ -1111,7 +1117,7 @@ namespace soundsystem {
 
         bool GetDevice(int id, DeviceInfo& dev) override
         {
-            std::lock_guard<std::recursive_mutex> g(m_devs_lock);
+            std::scoped_lock g(m_devs_lock);
 
             auto ii = m_sounddevs.find(id & SOUND_DEVICEID_MASK);
             if(ii != m_sounddevs.end())
@@ -1119,7 +1125,7 @@ namespace soundsystem {
                 dev = ii->second;
                 return true;
             }
-            MYTRACE(ACE_TEXT("Cannot find sound device #%d\n"), id);
+            MYTRACE(TTEXT("Cannot find sound device #%d\n"), id);
             return false;
         }
 
@@ -1160,7 +1166,9 @@ namespace soundsystem {
                 return;
 
             if(mute)
+            {
                 streamer->mute = mute;
+            }
             else
             {
                 streamer->mute = mute;
@@ -1182,52 +1190,49 @@ namespace soundsystem {
         {
             assert(streamer->IsVirtual());
             streamcallback_t scc(new StreamCaptureCallback(streamer.get()));
-            std::lock_guard<std::recursive_mutex> g(m_virtdev_lock);
+            std::scoped_lock g(m_virtdev_lock);
             m_virtual_streams[streamer.get()] = scc;
 
-            int const ret = scc->activate();
-            MYTRACE_COND(ret < 0, ACE_TEXT("Failed to activate StreamCaller\n"));
+            scc->Start();
         }
 
         void StartVirtualStream(outputstreamer_t streamer)
         {
             assert(streamer->IsVirtual());
             streamcallback_t scc(new StreamPlayerCallback(streamer.get()));
-            std::lock_guard<std::recursive_mutex> g(m_virtdev_lock);
+            std::scoped_lock g(m_virtdev_lock);
             m_virtual_streams[streamer.get()] = scc;
 
-            int const ret = scc->activate();
-            MYTRACE_COND(ret < 0, ACE_TEXT("Failed to activate StreamCaller\n"));
+            scc->Start();
         }
 
         void StartVirtualStream(duplexstreamer_t streamer)
         {
             assert(streamer->IsVirtual());
             streamcallback_t scc(new StreamDuplexCallback(this, streamer.get()));
-            std::lock_guard<std::recursive_mutex> g(m_virtdev_lock);
+            std::scoped_lock g(m_virtdev_lock);
             m_virtual_streams[streamer.get()] = scc;
 
-            int const ret = scc->activate();
-            MYTRACE_COND(ret < 0, ACE_TEXT("Failed to activate StreamCaller\n"));
+            scc->Start();
         }
 
         void StopVirtualStream(SoundStreamer* streamer)
         {
-            std::lock_guard<std::recursive_mutex> g(m_virtdev_lock);
+            std::scoped_lock g(m_virtdev_lock);
             m_virtual_streams.erase(streamer);
         }
 
         bool IsVirtualStreamStopped(SoundStreamer* streamer)
         {
-            std::lock_guard<std::recursive_mutex> g(m_virtdev_lock);
+            std::scoped_lock g(m_virtdev_lock);
             return !m_virtual_streams.contains(streamer);
         }
 
         void AddVirtualDevice()
         {
             DeviceInfo device;
-            device.devicename = ACE_TEXT("TeamTalk Virtual Sound Device");
-            device.deviceid = ACE_TEXT("TeamTalk Sound Device #1");
+            device.devicename = TTEXT("TeamTalk Virtual Sound Device");
+            device.deviceid = TTEXT("TeamTalk Sound Device #1");
             device.soundsystem = SOUND_API_NOSOUND;
             device.max_input_channels = 2;
             device.max_output_channels = 2;

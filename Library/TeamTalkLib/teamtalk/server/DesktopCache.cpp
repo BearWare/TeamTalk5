@@ -23,7 +23,7 @@
 
 #include "DesktopCache.h"
 
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 #include "teamtalk/TTAssert.h"
 
 #include <cassert>
@@ -50,15 +50,15 @@ bool DesktopCache::AddDesktopPacket(const DesktopPacket& packet)
     TTASSERT(packet.GetPacketIndex() != DesktopPacket::INVALID_PACKET_INDEX);
     uint32_t const packet_time = packet.GetTime();
 
-//     MYTRACE(ACE_TEXT("Desktop packet index %d, upd %u\n"), 
+//     MYTRACE(TTEXT("Desktop packet index %d, upd %u\n"), 
 //             packet.GetPacketIndex(), packet.GetTime());
     if(packet.GetSessionID() != GetSessionID() ||
        !W32_GEQ(packet_time, m_pending_update_time))
         return false;
 
     uint8_t session_id = 0;
-    uint16_t pkt_index;
-    uint16_t pkt_count;
+    uint16_t pkt_index = 0;
+    uint16_t pkt_count = 0;
     if(!packet.GetUpdateProperties(&session_id, &pkt_index, &pkt_count) &&
        !packet.GetSessionProperties(&session_id, nullptr, nullptr, nullptr, &pkt_index, 
                                     &pkt_count))
@@ -66,7 +66,7 @@ bool DesktopCache::AddDesktopPacket(const DesktopPacket& packet)
 
     TTASSERT(pkt_count);
 
-//     MYTRACE(ACE_TEXT("Packet index %d/%d, upd %u\n"),
+//     MYTRACE(TTEXT("Packet index %d/%d, upd %u\n"),
 //             pkt_index, pkt_count, packet_time);
 
     //special case for initial packet
@@ -85,7 +85,7 @@ bool DesktopCache::AddDesktopPacket(const DesktopPacket& packet)
         m_expected_packets.resize(pkt_count);
         m_expected_packets.assign(pkt_count, false);
         m_pending_update_time = packet_time;
-        MYTRACE(ACE_TEXT("Starting new desktop update %d:%u for #%d\n"),
+        MYTRACE(TTEXT("Starting new desktop update %d:%u for #%d\n"),
             GetSessionID(), packet_time, m_userid);
     }
 
@@ -95,7 +95,7 @@ bool DesktopCache::AddDesktopPacket(const DesktopPacket& packet)
     if(pkt_index < m_expected_packets.size())
     {
         MYTRACE_COND(m_expected_packets[pkt_index], 
-            ACE_TEXT("Desktop RTX for index %d user #%d update %d:%u\n"),
+            TTEXT("Desktop RTX for index %d user #%d update %d:%u\n"),
                      pkt_index, m_userid, GetSessionID(), GetPendingUpdateTime());
         if(m_expected_packets[pkt_index])
             return true; //this is a retransmission
@@ -103,7 +103,9 @@ bool DesktopCache::AddDesktopPacket(const DesktopPacket& packet)
         m_expected_packets[pkt_index] = true;
     }
     else
+    {
         return false;
+    }
 
     //store packet in list of updates
     auto dui = m_block_updates.find(packet_time);
@@ -113,9 +115,7 @@ bool DesktopCache::AddDesktopPacket(const DesktopPacket& packet)
         dui = m_block_updates.find(packet_time);
     }
     desktoppackets_t& update_packets = dui->second;
-    DesktopPacket* p = nullptr;
-    ACE_NEW_RETURN(p, DesktopPacket(packet), false);
-    update_packets.push_back(desktoppacket_t(p));
+    update_packets.push_back(std::make_shared<DesktopPacket>(packet));
 
     //check if all packets which are part of the update has arrived.
     if(update_packets.size() != pkt_count)
@@ -159,7 +159,7 @@ bool DesktopCache::GetMissingPackets(uint32_t upd_time,
     for(size_t i=0;i<m_expected_packets.size();i++)
     {
         if(!m_expected_packets[i])
-            missing_packets.insert((uint16_t)i);
+            missing_packets.insert(static_cast<uint16_t>(i));
     }
     return true;
 }
@@ -173,7 +173,7 @@ bool DesktopCache::GetReceivedPackets(uint32_t upd_time,
     for(size_t i=0;i<m_expected_packets.size();i++)
     {
         if(m_expected_packets[i])
-            recv_packets.insert((uint16_t)i);
+            recv_packets.insert(static_cast<uint16_t>(i));
     }
     return true;
 }
@@ -264,7 +264,7 @@ bool DesktopCache::GetDesktopPackets(uint32_t last_upd_time,
     auto ldi = new_packets.begin();
     for(;ldi != new_packets.end();ldi++)
     {
-        (*ldi)->UpdatePacketCount((uint16_t)new_packets.size());
+        (*ldi)->UpdatePacketCount(static_cast<uint16_t>(new_packets.size()));
         packets.push_back(*ldi);
     }
 
@@ -321,7 +321,7 @@ void DesktopCache::UpdateCurrentDesktopWindow(const desktoppackets_t& update_pac
     //reassemble fragments
     ReassembleDesktopBlocks(block_fragments, m_blocks);
 
-    //MYTRACE(ACE_TEXT("Update %u\n"), m_current_desktop_time);
+    //MYTRACE(TTEXT("Update %u\n"), m_current_desktop_time);
     //process duplicate blocks
     dpi = update_packets.begin();
     for(;dpi!=update_packets.end();dpi++)
@@ -330,23 +330,23 @@ void DesktopCache::UpdateCurrentDesktopWindow(const desktoppackets_t& update_pac
         (*dpi)->GetDuplicateBlocks(dup_blocks);
         InsertDuplicateBlocks(dup_blocks, m_blocks, upd_block_nums);
     }
-    //MYTRACE(ACE_TEXT("Ended %u\n"), m_current_desktop_time);
+    //MYTRACE(TTEXT("Ended %u\n"), m_current_desktop_time);
 
     //update CRC values for updated window
     UpdateBlocksCRC(m_blocks, upd_block_nums, m_block_crcs, m_crc_blocks);
 
     //update which blocks have been updated in this round
-    TTASSERT(m_updated_blocks.find(m_current_desktop_time) == m_updated_blocks.end());
+    TTASSERT(!m_updated_blocks.contains(m_current_desktop_time));
     m_updated_blocks[m_current_desktop_time] = upd_block_nums;
 
-    TTASSERT(m_blocks.size() == (size_t)GetBlocksCount());
+    TTASSERT(m_blocks.size() == static_cast<size_t>(GetBlocksCount()));
 }
 
 void DesktopCache::LimitUpdateHistory(uint32_t update_ref_time, int count)
 {
     auto ii = m_updated_blocks.find(update_ref_time);
     TTASSERT(ii != m_updated_blocks.end());
-    if(ii == m_updated_blocks.end() || m_updated_blocks.size() <= (size_t)count)
+    if(ii == m_updated_blocks.end() || m_updated_blocks.size() <= static_cast<size_t>(count))
         return;
 
     int survive_count = 0;
@@ -368,13 +368,13 @@ void DesktopCache::LimitUpdateHistory(uint32_t update_ref_time, int count)
                             m_updated_blocks.erase(ii--);
         }
     }
-    while(m_updated_blocks.size()>(size_t)count);
+    while(m_updated_blocks.size()>static_cast<size_t>(count));
 
     //erase updates 'update_ref_time' -> m_updated_blocks.end()
     ii = m_updated_blocks.end();
     ii--;
     TTASSERT(!m_updated_blocks.empty());
-    while(ii->first != update_ref_time && m_updated_blocks.size()>(size_t)count)
+    while(ii->first != update_ref_time && m_updated_blocks.size()>static_cast<size_t>(count))
     {
         if(survive_count < count && W32_LT(ii->first, update_ref_time))
             survive_count++;
@@ -420,7 +420,7 @@ bool InsertFragment(uint16_t blockno, uint8_t fragno,
         assert(packet.GetTime() == (*ii)->GetTime());
         block_frags_t frags;
         (*ii)->GetBlockFragments(frags);
-        assert(frags.size());
+        assert(!frags.empty());
         auto bfi = frags.begin();
         while(bfi != frags.end())
         {
@@ -428,14 +428,9 @@ bool InsertFragment(uint16_t blockno, uint8_t fragno,
             {
                 if(fragno < bfi->frag_no)
                 {
-                    DesktopPacket* p = nullptr;
-                    ACE_NEW_NORETURN(p, DesktopPacket(packet));
-                    if(p != nullptr)
-                    {
-                        packets.insert(ii, desktoppacket_t(p));
-                        assert(packets.size() <= bfi->frag_cnt);
-                        return true;
-                    }
+                    packets.insert(ii, std::make_shared<DesktopPacket>(packet));
+                    assert(packets.size() <= bfi->frag_cnt);
+                    return true;
                 }
             }
             bfi++;
@@ -453,7 +448,7 @@ bool BlockComplete(uint16_t blockno, const desktoppackets_t& packets)
 
     block_frags_t frags;
     (*packets.begin())->GetBlockFragments(frags);
-    assert(frags.size());
+    assert(!frags.empty());
     auto ii=frags.begin();
     while(ii != frags.end())
     {

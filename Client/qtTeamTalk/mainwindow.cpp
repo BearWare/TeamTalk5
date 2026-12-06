@@ -24,6 +24,7 @@
 #include "userinfodlg.h"
 #include "bannedusersdlg.h"
 #include "useraccountsdlg.h"
+#include "profilesdlg.h"
 #include "keycompdlg.h"
 #include "textmessagedlg.h"
 #include "filetransferdlg.h"
@@ -73,6 +74,8 @@
 #include <QClipboard>
 #include <QSysInfo>
 #include <QThread>
+#include <QMenu>
+#include <QMenuBar>
 
 #if defined(QT_TEXTTOSPEECH_LIB)
 #include <QTextToSpeech>
@@ -238,6 +241,7 @@ MainWindow::MainWindow(const QString& cfgfile)
 #else
     ui.actionExit->setShortcut(QKeySequence::Quit);
 #endif
+    initializeActionShortcuts();
 
     /* Volume controls */
     connect(ui.micSlider, &QAbstractSlider::valueChanged,
@@ -302,8 +306,10 @@ MainWindow::MainWindow(const QString& cfgfile)
             this, &MainWindow::slotSendChannelMessage);
 
     /* Media-tab */
-    connect(ui.playbackOffsetSlider, &QSlider::sliderMoved,
-            this, &MainWindow::changeMediaFileOffset);
+    // actionTriggered covers keyboard and mouse alike, but unlike valueChanged it
+    // does not fire for the progress updates that move these sliders
+    connect(ui.playbackOffsetSlider, &QAbstractSlider::actionTriggered, this,
+            [this] { changeMediaFileOffset(ui.playbackOffsetSlider->sliderPosition()); });
     connect(ui.playMediaFileButton, &QAbstractButton::clicked, this, [&] {
         switch (m_mfi.value_or(MediaFileInfo()).nStatus)
         {
@@ -319,7 +325,8 @@ MainWindow::MainWindow(const QString& cfgfile)
     connect(ui.stopMediaFileButton, &QAbstractButton::clicked, this,
             &MainWindow::stopStreamMediaFile);
     connect(ui.openMediaFileButton, &QAbstractButton::clicked, this, &MainWindow::openStreamMediaFileDlg);
-    connect(ui.mediaVolumeSlider, &QSlider::sliderMoved, this, &MainWindow::changeMediaFileVolume);
+    connect(ui.mediaVolumeSlider, &QAbstractSlider::actionTriggered, this,
+            [this] { changeMediaFileVolume(ui.mediaVolumeSlider->sliderPosition()); });
 
     /* Files-tab */
     connect(ui.uploadButton, &QAbstractButton::clicked, this, &MainWindow::slotChannelsUploadFile);
@@ -669,6 +676,105 @@ MainWindow::~MainWindow()
     delete ttSettings;
 }
 
+QList<QAction*> MainWindow::shortcutActions() const
+{
+    QList<QAction*> result;
+    QSet<QAction*> added;
+
+    const auto addAction = [&result, &added](QAction* action)
+    {
+        if (!action || action->isSeparator() || action->menu() ||
+            action->objectName().isEmpty() || added.contains(action))
+            return;
+
+        QString text = action->property("teamtalkShortcutText").toString();
+        if (text.isEmpty())
+            text = action->text();
+        text.remove('&');
+        text = text.trimmed();
+        if (text.isEmpty())
+            return;
+
+        result.push_back(action);
+        added.insert(action);
+    };
+
+    std::function<void(QMenu*)> addMenuActions;
+    addMenuActions = [&addAction, &addMenuActions](QMenu* menu)
+    {
+        if (!menu)
+            return;
+
+        for (QAction* action : menu->actions())
+        {
+            if (action && action->menu())
+                addMenuActions(action->menu());
+            else
+                addAction(action);
+        }
+    };
+
+    for (QAction* action : ui.menubar->actions())
+    {
+        if (action && action->menu())
+            addMenuActions(action->menu());
+    }
+
+    // Keep non-menu actions configurable, after the menu-ordered actions.
+    const QList<QAction*> actions = findChildren<QAction*>();
+    for (QAction* action : actions)
+        addAction(action);
+
+    return result;
+}
+
+void MainWindow::initializeActionShortcuts()
+{
+    const QList<QAction*> actions = shortcutActions();
+    for (QAction* action : actions)
+    {
+        if (!action->property("teamtalkDefaultShortcut").isValid())
+        {
+            action->setProperty("teamtalkDefaultShortcut",
+                                QVariant::fromValue(action->shortcut()));
+        }
+    }
+
+    updateActionShortcutTexts();
+}
+
+void MainWindow::updateActionShortcutTexts()
+{
+    const QList<QAction*> actions = findChildren<QAction*>();
+    for (QAction* action : actions)
+    {
+        if (!action || action->isSeparator() || action->objectName().isEmpty())
+            continue;
+
+        QString text = action->text();
+        text.remove('&');
+        text = text.trimmed();
+        if (!text.isEmpty() && text != QStringLiteral("-"))
+            action->setProperty("teamtalkShortcutText", text);
+    }
+}
+
+void MainWindow::setShortcuts()
+{
+    const QList<QAction*> actions = shortcutActions();
+    for (QAction* action : actions)
+    {
+        const QVariant defaultShortcut =
+            action->property("teamtalkDefaultShortcut");
+        if (defaultShortcut.isValid())
+            action->setShortcut(defaultShortcut.value<QKeySequence>());
+
+        QKeySequence shortcut;
+        if (loadActionShortcut(action->objectName(), shortcut))
+            action->setShortcut(shortcut);
+    }
+}
+
 void MainWindow::loadSettings()
 {
     migrateSettings();
@@ -679,7 +785,10 @@ void MainWindow::loadSettings()
         QLocale locale = QLocale::system();
         QString languageCode = locale.name();
         if (switchLanguage(languageCode))
+        {
             this->ui.retranslateUi(this);
+            updateActionShortcutTexts();
+        }
         QMessageBox answer;
         answer.setText(tr("%1 has detected your system language to be %2. Continue in %2?").arg(APPNAME_SHORT).arg(getLanguageDisplayName(languageCode)));
         QAbstractButton *YesButton = answer.addButton(tr("&Yes"), QMessageBox::YesRole);
@@ -724,13 +833,17 @@ void MainWindow::loadSettings()
     if (!lang.isEmpty())
     {
         if (switchLanguage(lang))
+        {
             this->ui.retranslateUi(this);
+            updateActionShortcutTexts();
+        }
         else
         {
             QString langPrefix = lang.section('_', 0, 0);
             if (switchLanguage(langPrefix))
             {
                 this->ui.retranslateUi(this);
+                updateActionShortcutTexts();
                 ttSettings->setValueOrClear(SETTINGS_DISPLAY_LANGUAGE, langPrefix, SETTINGS_DISPLAY_LANGUAGE_DEFAULT);
             }
             else
@@ -743,6 +856,8 @@ void MainWindow::loadSettings()
 
     for (auto c : m_chathistory)
         c->updateTranslation();
+
+    setShortcuts();
 
     initSound();
 
@@ -1347,17 +1462,23 @@ void MainWindow::clienteventCmdFileNew(const RemoteFile& file)
     {
         updateChannelFiles(file.nChannelID);
         playSoundEvent(SOUNDEVENT_FILESUPD);
-        User user;
-        TT_GetUserByUsername(ttInst, file.szUsername, &user);
-        QString name = m_host.username != _Q(file.szUsername)?getDisplayName(user):tr("You");
-        addStatusMsg(STATUSBAR_FILE_ADD, UtilUI::getStatusBarMessage(SETTINGS_STATUSBARMSG_FILE_ADDED, {{"{filename}", _Q(file.szFileName)}, {"{user}", name}, {"{username}", _Q(user.szUsername)}, {"{filesize}", getFormattedSize(file.nFileSize)}}));
-        addTextToSpeechMessage(TTS_FILE_ADD, UtilTTS::getTTSMessage(SETTINGS_TTSMSG_FILE_ADDED, {{"{filename}", _Q(file.szFileName)}, {"{user}", name}, {"{username}", _Q(user.szUsername)}, {"{filesize}", getFormattedSize(file.nFileSize)}}));
+        //user who uploaded the file may not be logged on
+        QString name = _Q(file.szUsername);
+        if ((m_myuseraccount.uUserRights & USERRIGHT_MULTI_LOGIN) == USERRIGHT_NONE)
+        {
+            User user = {};
+            if (m_host.username == _Q(file.szUsername))
+                name = tr("You");
+            else if (TT_GetUserByUsername(ttInst, file.szUsername, &user))
+                name = getDisplayName(user);
+        }
+        addStatusMsg(STATUSBAR_FILE_ADD, UtilUI::getStatusBarMessage(SETTINGS_STATUSBARMSG_FILE_ADDED, {{"{filename}", _Q(file.szFileName)}, {"{user}", name}, {"{username}", _Q(file.szUsername)}, {"{filesize}", getFormattedSize(file.nFileSize)}}));
+        addTextToSpeechMessage(TTS_FILE_ADD, UtilTTS::getTTSMessage(SETTINGS_TTSMSG_FILE_ADDED, {{"{filename}", _Q(file.szFileName)}, {"{user}", name}, {"{username}", _Q(file.szUsername)}, {"{filesize}", getFormattedSize(file.nFileSize)}}));
     }
 }
 
 void MainWindow::clienteventCmdFileRemove(const RemoteFile& file)
 {
-    User user;
     //only update files list if we're not currently logging in or
     //joining a channel
     cmdreply_t::iterator ite = m_commands.find(m_current_cmdid);
@@ -1367,10 +1488,18 @@ void MainWindow::clienteventCmdFileRemove(const RemoteFile& file)
     {
         updateChannelFiles(file.nChannelID);
         playSoundEvent(SOUNDEVENT_FILESUPD);
-        TT_GetUserByUsername(ttInst, file.szUsername, &user);
-        QString name = m_host.username != _Q(file.szUsername)?getDisplayName(user):tr("You");
-        addStatusMsg(STATUSBAR_FILE_REMOVE, UtilUI::getStatusBarMessage(SETTINGS_STATUSBARMSG_FILE_REMOVED, {{"{file}", _Q(file.szFileName)}, {"{user}", name}, {"{username}", _Q(user.szUsername)}}));
-        addTextToSpeechMessage(TTS_FILE_REMOVE, UtilTTS::getTTSMessage(SETTINGS_TTSMSG_FILE_REMOVED, {{"{file}", _Q(file.szFileName)}, {"{user}", name}, {"{username}", _Q(user.szUsername)}}));
+        //user who uploaded the file may not be logged on
+        QString name = _Q(file.szUsername);
+        if ((m_myuseraccount.uUserRights & USERRIGHT_MULTI_LOGIN) == USERRIGHT_NONE)
+        {
+            User user = {};
+            if (m_host.username == _Q(file.szUsername))
+                name = tr("You");
+            else if (TT_GetUserByUsername(ttInst, file.szUsername, &user))
+                name = getDisplayName(user);
+        }
+        addStatusMsg(STATUSBAR_FILE_REMOVE, UtilUI::getStatusBarMessage(SETTINGS_STATUSBARMSG_FILE_REMOVED, {{"{file}", _Q(file.szFileName)}, {"{user}", name}, {"{username}", _Q(file.szUsername)}}));
+        addTextToSpeechMessage(TTS_FILE_REMOVE, UtilTTS::getTTSMessage(SETTINGS_TTSMSG_FILE_REMOVED, {{"{file}", _Q(file.szFileName)}, {"{user}", name}, {"{username}", _Q(file.szUsername)}}));
     }
 }
 
@@ -1517,7 +1646,7 @@ void MainWindow::clienteventUserVideoCapture(int source, int streamid)
 
     //if local video is disabled then don't process pending video
     //frames
-    if (source == 0 && (TT_GetFlags(ttInst) & CLIENT_VIDEOCAPTURE_READY) == 0)
+    if (source == 0 && (TT_GetFlags(ttInst) & CLIENT_VIDEOCAPTURE_READY) == CLIENT_CLOSED)
         return;
 
     //pass new video frame (if it's not being ignored)
@@ -1672,6 +1801,19 @@ void MainWindow::clienteventUserAudioBlock(int source, StreamTypes streamtypes)
 void MainWindow::clienteventSoundDeviceAdded(const SoundDevice& snddev)
 {
     addStatusMsg(STATUSBAR_SOUND_DEVICE_DETECTED, tr("New sound device available: %1. Refresh sound devices to discover new device.").arg(_Q(snddev.szDeviceName)));
+
+    auto devid = getSoundDeviceUID(snddev);
+    // the device the user selected is back, e.g. a headset plugged in again
+    if (devid.size() && (devid == ttSettings->value(SETTINGS_SOUND_INPUTDEVICE_UID, "").toString() ||
+                         devid == ttSettings->value(SETTINGS_SOUND_OUTPUTDEVICE_UID, "").toString()))
+    {
+        initSound();
+    }
+}
+
+void MainWindow::clienteventSoundDeviceUnplugged(const SoundDevice& snddev)
+{
+    addStatusMsg(STATUSBAR_SOUND_DEVICE_DETECTED, tr("Sound device unplugged: %1.").arg(_Q(snddev.szDeviceName)));
 }
 
 void MainWindow::clienteventSoundDeviceRemoved(const SoundDevice& snddev)
@@ -1874,7 +2016,8 @@ void MainWindow::processTTMessage(const TTMessage& msg)
         clienteventSoundDeviceRemoved(msg.sounddevice);
         break;
     case CLIENTEVENT_SOUNDDEVICE_UNPLUGGED:
-        qDebug() << "Unplugged sound device: " << _Q(msg.sounddevice.szDeviceName);
+        Q_ASSERT(msg.ttType == __SOUNDDEVICE);
+        clienteventSoundDeviceUnplugged(msg.sounddevice);
         break;
     case CLIENTEVENT_SOUNDDEVICE_NEW_DEFAULT_INPUT:
         Q_ASSERT(msg.ttType == __SOUNDDEVICE);
@@ -1996,6 +2139,7 @@ void MainWindow::cmdCompleteLoggedIn(int myuserid)
         Channel chan = {};
         chan.nParentID = parentid;
         chan.nMaxUsers = m_srvprop.nMaxUsers;
+        chan.uChannelType = m_host.chantype;
         initDefaultAudioCodec(chan.audiocodec);
 
         chan.audiocfg.bEnableAGC = DEFAULT_CHANNEL_AUDIOCONFIG_ENABLE;
@@ -2101,7 +2245,7 @@ void MainWindow::initSound()
 
 void MainWindow::connectToServer()
 {
-    Q_ASSERT((TT_GetFlags(ttInst) & CLIENT_CONNECTION) == 0);
+    Q_ASSERT((TT_GetFlags(ttInst) & CLIENT_CONNECTION) == CLIENT_CLOSED);
 
     if (!setupEncryption(m_host))
     {
@@ -2120,6 +2264,14 @@ void MainWindow::connectToServer()
 
     TT_Connect(ttInst, _W(m_host.ipaddr), m_host.tcpport, m_host.udpport,
                localtcpport, localudpport, m_host.encrypted);
+}
+
+void MainWindow::drainTTMessages()
+{
+    TTMessage msg;
+    int wait_ms = 0;
+    while(TT_GetMessage(ttInst, &msg, &wait_ms))
+        processTTMessage(msg);
 }
 
 void MainWindow::disconnectFromServer()
@@ -2160,6 +2312,8 @@ void MainWindow::disconnectFromServer()
         if (ui.channelsWidget->getUser(uid, u) && !userCacheID(u).isEmpty())
             m_usercache[userCacheID(u)] = UserCached(u);
     }
+
+    drainTTMessages();
 
     ui.channelsWidget->resetChannels();
     ui.videogridWidget->resetGrid();
@@ -2423,7 +2577,7 @@ void MainWindow::hotkeyToggle(HotKeyID id, bool active)
         break;
     case HOTKEY_VIDEOTX :
         if(active)
-            slotMeEnableVideoTransmission((TT_GetFlags(ttInst) & CLIENT_TX_VIDEOCAPTURE) == 0);
+            slotMeEnableVideoTransmission((TT_GetFlags(ttInst) & CLIENT_TX_VIDEOCAPTURE) == CLIENT_CLOSED);
         break;
     case HOTKEY_REINITSOUNDDEVS :
         if (active)
@@ -2487,24 +2641,19 @@ void MainWindow::timerEvent(QTimerEvent *event)
     switch(*ite)
     {
     case TIMER_PROCESS_TTEVENT :
-    {
-        TTMessage msg;
-        int wait_ms = 0;
-        while(TT_GetMessage(ttInst, &msg, &wait_ms))
-            processTTMessage(msg);
-    }
+        drainTTMessages();
     break;
     case TIMER_ONE_SECOND :
         if(TT_GetFlags(ttInst) & CLIENT_CONNECTED)
         {
             ClientStatistics stats;
             TT_GetClientStatistics(ttInst, &stats);
-            float rx = float(stats.nUdpBytesRecv - m_clientstats.nUdpBytesRecv);
-            float tx = float(stats.nUdpBytesSent - m_clientstats.nUdpBytesSent);
+            m_rxbytes = float(stats.nUdpBytesRecv - m_clientstats.nUdpBytesRecv);
+            m_txbytes = float(stats.nUdpBytesSent - m_clientstats.nUdpBytesSent);
             int ping = stats.nUdpPingTimeMs;
             m_clientstats = stats;
 
-            QString status = QString("RX: %1, TX: %2").arg(getFormattedSize(rx)).arg(getFormattedSize(tx));
+            QString status = QString("RX: %1, TX: %2").arg(getFormattedSize(m_rxbytes)).arg(getFormattedSize(m_txbytes));
 
             if(ping != -1)
                 m_pinglabel->setText(QString("PING: %1").arg(ping));
@@ -2517,7 +2666,7 @@ void MainWindow::timerEvent(QTimerEvent *event)
         }
 
         //check if desktop transfer has been closed
-        if((TT_GetFlags(ttInst) & CLIENT_DESKTOP_ACTIVE) == 0)
+        if((TT_GetFlags(ttInst) & CLIENT_DESKTOP_ACTIVE) == CLIENT_CLOSED)
         {
             m_desktopsession_id = 0;
             m_prev_desktopsession_id = 0;
@@ -2580,7 +2729,7 @@ void MainWindow::timerEvent(QTimerEvent *event)
         break;
     }
     case TIMER_RECONNECT :
-        Q_ASSERT( (TT_GetFlags(ttInst) & CLIENT_CONNECTED) == 0);
+        Q_ASSERT( (TT_GetFlags(ttInst) & CLIENT_CONNECTED) == CLIENT_CLOSED);
         disconnectFromServer();
         addTextToSpeechMessage(TTS_SERVER_CONNECTIVITY, tr("Trying to reconnect to %1 port %2").arg(m_host.ipaddr).arg(m_host.tcpport));
         connectToServer();
@@ -2604,7 +2753,7 @@ void MainWindow::timerEvent(QTimerEvent *event)
         }
         break;
     case TIMER_SEND_DESKTOPWINDOW :
-        if((TT_GetFlags(ttInst) & CLIENT_TX_DESKTOP) == 0)
+        if((TT_GetFlags(ttInst) & CLIENT_TX_DESKTOP) == CLIENT_CLOSED)
         {
             //only update desktop if there's users in the channel
             //(save bandwidth)
@@ -2825,6 +2974,9 @@ void MainWindow::setupChatHistory()
         ui.chatTab->setTabOrder(chat, ui.msgEdit);
         ui.chatTab->setTabOrder(ui.msgEdit, ui.sendButton);
         m_chathistory[TAB_CHAT] = chat;
+        connect(chat, &ChatTextList::replyRequested, this, [this](const QString& sender, const QString& content) {
+            setReplyText(ui.msgEdit, sender, content);
+        });
         delete ui.chatEdit;
         ui.chatEdit = nullptr;
 
@@ -2836,6 +2988,9 @@ void MainWindow::setupChatHistory()
         ui.videoTab->setTabOrder(video, ui.videomsgEdit);
         ui.videoTab->setTabOrder(ui.videomsgEdit, ui.videosendButton);
         m_chathistory[TAB_VIDEO] = video;
+        connect(video, &ChatTextList::replyRequested, this, [this](const QString& sender, const QString& content) {
+            setReplyText(ui.videomsgEdit, sender, content);
+        });
         delete ui.videochatEdit;
         ui.videochatEdit = nullptr;
 
@@ -2847,6 +3002,9 @@ void MainWindow::setupChatHistory()
         ui.desktopTab->setTabOrder(desktop, ui.desktopmsgEdit);
         ui.desktopTab->setTabOrder(ui.desktopmsgEdit, ui.desktopsendButton);
         m_chathistory[TAB_DESKTOP] = desktop;
+        connect(desktop, &ChatTextList::replyRequested, this, [this](const QString& sender, const QString& content) {
+            setReplyText(ui.desktopmsgEdit, sender, content);
+        });
         delete ui.desktopchatEdit;
         ui.desktopchatEdit = nullptr;
     }
@@ -2855,6 +3013,15 @@ void MainWindow::setupChatHistory()
         m_chathistory[TAB_CHAT] = ui.chatEdit;
         m_chathistory[TAB_VIDEO] = ui.videochatEdit;
         m_chathistory[TAB_DESKTOP] = ui.desktopchatEdit;
+        connect(ui.chatEdit, &ChatTextEdit::replyRequested, this, [this](const QString& sender, const QString& content) {
+            setReplyText(ui.msgEdit, sender, content);
+        });
+        connect(ui.videochatEdit, &ChatTextEdit::replyRequested, this, [this](const QString& sender, const QString& content) {
+            setReplyText(ui.videomsgEdit, sender, content);
+        });
+        connect(ui.desktopchatEdit, &ChatTextEdit::replyRequested, this, [this](const QString& sender, const QString& content) {
+            setReplyText(ui.desktopmsgEdit, sender, content);
+        });
     }
 }
 
@@ -3641,7 +3808,7 @@ void MainWindow::processDesktopInput(int userid, const DesktopInput& input)
     if(inputs.isEmpty())return;
 
     //ignore input if we're not sharing a window
-    if((TT_GetFlags(ttInst) & CLIENT_DESKTOP_ACTIVE) == 0)
+    if((TT_GetFlags(ttInst) & CLIENT_DESKTOP_ACTIVE) == CLIENT_CLOSED)
         return;
 /*
     //ignore input if incorrect window has focus
@@ -4097,112 +4264,8 @@ void MainWindow::toggleAllowStreamTypeForAll(bool checked, StreamType st)
 
 void MainWindow::slotClientNewInstance(bool /*checked=false*/)
 {
-    QString inipath = ttSettings->fileName();
-
-    // check if we are creating a new profile from a profile
-    if(ttSettings->value(SETTINGS_GENERAL_PROFILENAME).toString().size())
-    {
-        inipath.remove(QRegularExpression(".\\d{1,2}$"));
-    }
-
-    // load existing profiles
-    QMap<QString, QString> profiles;
-    QStringList profilenames;
-    const int MAX_PROFILES = 16;
-    int freeno = -1;
-    for (int i = 1;i <= MAX_PROFILES;i++)
-    {
-        QString inifile = QString("%1.%2").arg(inipath).arg(i);
-        if(QFile::exists(inifile))
-        {
-            QSettings settings(inifile, QSettings::IniFormat, this);
-            QString name = settings.value(SETTINGS_GENERAL_PROFILENAME).toString();
-            profilenames.push_back(name);
-            profiles[name] = inifile;
-        }
-        else if(freeno < 0)
-            freeno = i;
-    }
-    
-
-    const QString newprofile = tr("New Profile"), delprofile = tr("Delete Profile"), curprofile = tr("Current Profile");
-    if(profiles.size() < MAX_PROFILES)
-        profilenames.push_back(newprofile);
-    if(profiles.size() > 0)
-        profilenames.push_back(delprofile);
-    profilenames.push_back(curprofile);
-
-    bool ok = false;
-    QInputDialog inputDialog;
-    inputDialog.setOkButtonText(tr("&OK"));
-    inputDialog.setCancelButtonText(tr("&Cancel"));
-    inputDialog.setComboBoxItems(profilenames);
-    inputDialog.setComboBoxEditable(false);
-    inputDialog.setWindowTitle(tr("New Client Instance"));
-    inputDialog.setLabelText(tr("Select profile"));
-    ok = inputDialog.exec();
-    QString choice = inputDialog.textValue();
-
-    if (ok)
-    {
-        QStringList args;
-
-        if(choice == delprofile)
-        {
-            profilenames.removeAll(newprofile);
-            profilenames.removeAll(delprofile);
-            QInputDialog inputDialog;
-            inputDialog.setOkButtonText(tr("&OK"));
-            inputDialog.setCancelButtonText(tr("&Cancel"));
-            inputDialog.setComboBoxItems(profilenames);
-            inputDialog.setComboBoxEditable(false);
-            inputDialog.setWindowTitle(tr("New Client Instance"));
-            inputDialog.setLabelText(tr("Delete profile"));
-            ok = inputDialog.exec();
-            QString choice = inputDialog.textValue();
-            if(ok && ttSettings->fileName() != profiles[choice])
-                QFile::remove(profiles[choice]);
-            return;
-        }
-        else if(choice == newprofile)
-        {
-            QInputDialog inputDialog;
-            inputDialog.setOkButtonText(tr("&OK"));
-            inputDialog.setCancelButtonText(tr("&Cancel"));
-            inputDialog.setInputMode(QInputDialog::TextInput);
-            inputDialog.setTextValue(QString("Profile %1").arg(freeno));
-            inputDialog.setWindowTitle(tr("New Profile"));
-            inputDialog.setLabelText(tr("Profile name"));
-            ok = inputDialog.exec();
-            QString newname = inputDialog.textValue();
-            if(ok && newname.size())
-            {
-                inipath = QString("%1.%2").arg(inipath).arg(freeno);
-                QSettings settings(inipath, QSettings::IniFormat, this);
-                settings.setValue(SETTINGS_GENERAL_PROFILENAME, newname);
-            }
-            else return;
-        }
-        else if (choice == curprofile)
-        {
-            inipath = ttSettings->fileName();
-            args.push_back("-noconnect");
-        }
-        else 
-        {
-            inipath = profiles[choice];
-        }
-
-        QString path = QApplication::applicationFilePath();
-        args.push_back(QString("-cfg"));
-        args.push_back(inipath);
-
-#if defined(_DEBUG)
-        QProcess::startDetached(path, args);
-#else
-        QProcess::startDetached(path, args, QApplication::applicationDirPath());
-#endif
-    }
+    ProfilesDlg dlg(this);
+    dlg.exec();
 }
 
 void MainWindow::slotClientConnect(bool /*checked =false */)
@@ -4234,7 +4297,7 @@ void MainWindow::slotClientConnect(bool /*checked =false */)
 
 void MainWindow::slotClientPreferences(bool /*checked =false */)
 {
-    PreferencesDlg dlg(m_devin, m_devout, this);
+    PreferencesDlg dlg(m_devin, m_devout, shortcutActions(), this);
 
     //we need to be able to process local frames (userid 0),
     //so ensure these video frames are not being displayed elsewhere
@@ -4378,9 +4441,12 @@ void MainWindow::slotClientPreferences(bool /*checked =false */)
     if (lang != ttSettings->value(SETTINGS_DISPLAY_LANGUAGE).toString())
     {
         ui.retranslateUi(this);
+        updateActionShortcutTexts();
         for (auto c : m_chathistory)
             c->updateTranslation();
     }
+
+    setShortcuts();
 
     double d = ttSettings->value(SETTINGS_SOUND_MEDIASTREAM_VOLUME,
                                  SETTINGS_SOUND_MEDIASTREAM_VOLUME_DEFAULT).toDouble();
@@ -4736,7 +4802,7 @@ void MainWindow::enableVoiceActivation(bool checked, SoundEvent on, SoundEvent o
 void MainWindow::slotMeEnableVideoTransmission(bool /*checked*/)
 {
     ClientFlags flags = TT_GetFlags(ttInst);
-    if((flags & CLIENT_VIDEOCAPTURE_READY) == 0)
+    if((flags & CLIENT_VIDEOCAPTURE_READY) == CLIENT_CLOSED)
     {
         VideoCodec vidcodec;
         if(!getVideoCaptureCodec(vidcodec) || !initVideoCaptureFromSettings())
@@ -5158,9 +5224,9 @@ void MainWindow::slotUsersAdvancedStoreForMove(int userid /*= 0*/)
     QString listuser;
     for(int i=0; i<m_moveusers.size(); i++)
     {
-        User user;
-        TT_GetUser(ttInst, m_moveusers.value(i), &user);
-        listuser += getDisplayName(user) + ", ";
+        User user = {};
+        if (TT_GetUser(ttInst, m_moveusers.value(i), &user))
+            listuser += getDisplayName(user) + ", ";
     }
     listuser.chop(2);
     addTextToSpeechMessage(TTS_MENU_ACTIONS, tr("%1 selected for move").arg(listuser));
@@ -5729,6 +5795,7 @@ void MainWindow::setMediaFilePosition()
 void MainWindow::setMediaFileTabProgress(const MediaFileInfo& mfi)
 {
     ui.mediaDurationLabel->setText(tr("Duration: %1").arg(durationToString(mfi.uDurationMSec)));
+    setMediaFileSliderSteps(ui.playbackOffsetSlider, mfi.uDurationMSec);
     if (!timerExists(TIMER_CHANGE_MEDIAFILE_POSITION))
     {
         ui.playbackTimeLabel->setText(durationToString(mfi.uElapsedMSec));
@@ -5966,15 +6033,17 @@ void MainWindow::slotServerBannedUsers(bool /*checked =false */)
 
 void MainWindow::slotServerOnlineUsers(bool /*checked=false*/)
 {
+    //only connect signals once, otherwise each action is done several times
     if(m_onlineusersdlg)
-        m_onlineusersdlg->activateWindow();
-    else
     {
-        m_onlineusersdlg = new OnlineUsersDlg();
-        connect(m_onlineusersdlg, &QDialog::finished,
-                this, &MainWindow::slotClosedOnlineUsersDlg);
-        m_onlineusersdlg->setAttribute(Qt::WA_DeleteOnClose);
+        m_onlineusersdlg->activateWindow();
+        return;
     }
+
+    m_onlineusersdlg = new OnlineUsersDlg();
+    connect(m_onlineusersdlg, &QDialog::finished,
+            this, &MainWindow::slotClosedOnlineUsersDlg);
+    m_onlineusersdlg->setAttribute(Qt::WA_DeleteOnClose);
 
     connect(this, &MainWindow::userLogin, m_onlineusersdlg,
             &OnlineUsersDlg::slotUserLoggedIn);
@@ -6652,6 +6721,12 @@ void MainWindow::slotUpdateMediaTabUI()
         break;
     }
 
+    // the range differs per preprocessor, so step by proportion rather than a
+    // fixed amount
+    int volrange = ui.mediaVolumeSlider->maximum() - ui.mediaVolumeSlider->minimum();
+    ui.mediaVolumeSlider->setSingleStep(volrange / 100);
+    ui.mediaVolumeSlider->setPageStep(volrange / 10);
+
     ui.openMediaFileButton->setEnabled(TT_GetFlags(ttInst) & CLIENT_AUTHORIZED);
 }
 
@@ -6829,7 +6904,7 @@ void MainWindow::slotUserDoubleClicked(int id)
         {
             //resubscribe in case disabled
             Subscriptions subs = SUBSCRIBE_NONE;
-            if((user.uLocalSubscriptions & SUBSCRIBE_VIDEOCAPTURE) == 0)
+            if((user.uLocalSubscriptions & SUBSCRIBE_VIDEOCAPTURE) == SUBSCRIBE_NONE)
                 subs |= SUBSCRIBE_VIDEOCAPTURE;
             if(user.nChannelID != m_mychannel.nChannelID)
                 subs |= SUBSCRIBE_INTERCEPT_VIDEOCAPTURE;
@@ -6850,7 +6925,7 @@ void MainWindow::slotUserDoubleClicked(int id)
         {
             //resubscribe in case disabled
             Subscriptions subs = SUBSCRIBE_NONE;
-            if((user.uLocalSubscriptions & SUBSCRIBE_MEDIAFILE) == 0)
+            if((user.uLocalSubscriptions & SUBSCRIBE_MEDIAFILE) == SUBSCRIBE_NONE)
                 subs |= SUBSCRIBE_MEDIAFILE;
             if(user.nChannelID != m_mychannel.nChannelID)
                 subs |= SUBSCRIBE_INTERCEPT_MEDIAFILE;
@@ -7037,7 +7112,7 @@ void MainWindow::updateClassroomChannel(const Channel& oldchan, const Channel& n
 
 void MainWindow::slotInitVideo()
 {
-    if((TT_GetFlags(ttInst) & CLIENT_VIDEOCAPTURE_READY) == 0)
+    if((TT_GetFlags(ttInst) & CLIENT_VIDEOCAPTURE_READY) == CLIENT_CLOSED)
     {
         if(!initVideoCaptureFromSettings())
             QMessageBox::warning(this, tr("Start Webcam"), 
@@ -7082,7 +7157,7 @@ void MainWindow::slotAddUserVideo()
 
         User user;
         if(TT_GetUser(ttInst, users[i], &user) &&
-           (user.uLocalSubscriptions & SUBSCRIBE_VIDEOCAPTURE) == 0)
+           (user.uLocalSubscriptions & SUBSCRIBE_VIDEOCAPTURE) == SUBSCRIBE_NONE)
            menu.addAction(getDisplayName(user))->setData(users[i]);
     }
 
@@ -7269,7 +7344,7 @@ void MainWindow::slotAddUserDesktopGrid()
 
         User user;
         if(TT_GetUser(ttInst, users[i], &user) &&
-           (user.uLocalSubscriptions & SUBSCRIBE_DESKTOP) == 0)
+           (user.uLocalSubscriptions & SUBSCRIBE_DESKTOP) == SUBSCRIBE_NONE)
            menu.addAction(getDisplayName(user))->setData(users[i]);
     }
 
@@ -8078,13 +8153,8 @@ void MainWindow::slotSpeakClientStats(bool /*checked = false*/)
 
 void MainWindow::speakClientStats()
 {
-    ClientStatistics stats = {};
-    TT_GetClientStatistics(ttInst, &stats);
-    float rx = float(stats.nUdpBytesRecv - m_clientstats.nUdpBytesRecv);
-    float tx = float(stats.nUdpBytesSent - m_clientstats.nUdpBytesSent);
-    int ping = stats.nUdpPingTimeMs;
-    QString strstats = QString("RX: %1, TX: %2").arg(getFormattedSize(rx)).arg(getFormattedSize(tx));
-    if (ping >= 0)
-        strstats += QString(", PING: %3").arg(ping);
+    QString strstats = QString("RX: %1, TX: %2").arg(getFormattedSize(m_rxbytes)).arg(getFormattedSize(m_txbytes));
+    if (m_clientstats.nUdpPingTimeMs >= 0)
+        strstats += QString(", PING: %3").arg(m_clientstats.nUdpPingTimeMs);
     addTextToSpeechMessage(strstats);
 }

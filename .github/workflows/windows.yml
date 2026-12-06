@@ -39,25 +39,25 @@ jobs:
             portablearch: win64
             qtarch: win64_msvc2022_64
             qtmodules: 'qtmultimedia qtspeech'
-            qtversion: '6.11.1'
+            qtversion: '6.12.0'
             vcvars: vcvars64.bat
 
     runs-on: windows-latest
     steps:
     - name: Checkout
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
       with:
         submodules: true
 
     - name: Set up Java
-      uses: actions/setup-java@v5
+      uses: actions/setup-java@v6
       with:
         distribution: 'temurin'
         java-version: '${{ matrix.javaversion }}'
         architecture: ${{ matrix.arch }}
 
     - name: Set up Python
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@v7
       with:
         python-version: '3.14'
         architecture: ${{ matrix.arch }}
@@ -103,15 +103,6 @@ jobs:
         7z x nasm.zip
         echo %CD%\nasm-3.01>> %GITHUB_PATH%
 
-    - name: Download and install OpenSSL for Qt 5.15
-      if: matrix.arch == 'x86'
-      working-directory: ${{runner.workspace}}
-      shell: cmd
-      run: |
-        curl -fsSL -o Win32OpenSSL.exe https://slproweb.com/download/Win32OpenSSL-3_6_2.exe
-        start /wait Win32OpenSSL.exe /silent /sp- /suppressmsgboxes /DIR="C:\Program Files (x86)\OpenSSL"
-        echo C:\Program Files (x86)\OpenSSL\bin>> %GITHUB_PATH%
-
     - name: Initialize CodeQL
       if: matrix.arch == 'x64'
       uses: github/codeql-action/init@v4
@@ -123,7 +114,6 @@ jobs:
       working-directory: ${{runner.workspace}}
       run: >-
         cmake -S TeamTalk5 -B output -A ${{ matrix.cmakeplatform }}
-        -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2=ON
         -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2_PERF=OFF
         -DFEATURE_WEBRTC=OFF
         -DTOOLCHAIN_INSTALL_PREFIX=${{runner.workspace}}/install-toolchain
@@ -305,7 +295,6 @@ jobs:
       working-directory: ${{runner.workspace}}
       run: >-
         cmake -S TeamTalk5 -B output-developer -A ${{ matrix.cmakeplatform }}
-        -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2=ON
         -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2_PERF=OFF
         -DFEATURE_WEBRTC=OFF
         -DTOOLCHAIN_BUILD_EXTERNALPROJECTS=OFF

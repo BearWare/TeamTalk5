@@ -22,17 +22,9 @@
  */
 
 #include "PortAudioWrapper.h"
+#include "mystd/MyStd.h"
 
-#include <algorithm>
-#include <cassert>
-#include <cmath>
-#include <cstdint>
-#include <cstdlib>
-#include <cstring>
-#include <memory>
-#include <numbers>
 #include <portaudio.h>
-#include <vector>
 
 #if defined(WIN32)
 
@@ -45,10 +37,22 @@
 #include <atlbase.h>
 #include <MMDeviceApi.h>
 
+#include <array>
+
 constexpr int WINAEC_SAMPLERATE = 22050;
 constexpr int WINAEC_CHANNELS = 1;
 
 #endif /* WIN32 */
+
+#include <algorithm>
+#include <cassert>
+#include <cmath>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <memory>
+#include <numbers>
+#include <vector>
 
 constexpr auto DEBUG_PORTAUDIO = 0;
 
@@ -74,13 +78,13 @@ PortAudio::PortAudio()
 PortAudio::~PortAudio()
 {
     Close();
-    MYTRACE(ACE_TEXT("~PortAudio()\n"));
+    MYTRACE(TTEXT("~PortAudio()\n"));
 }
 
 bool PortAudio::Init()
 {
     PaError const err = Pa_Initialize();
-    MYTRACE_COND(err != paNoError, ACE_TEXT("PortAudio failed to initialize. Error: %d\n"), err);
+    MYTRACE_COND(err != paNoError, TTEXT("PortAudio failed to initialize. Error: %d\n"), err);
     RefreshDevices();
     return err == paNoError;
 }
@@ -88,7 +92,7 @@ bool PortAudio::Init()
 void PortAudio::Close()
 {
     PaError const err = Pa_Terminate();
-    MYTRACE_COND(err != paNoError, ACE_TEXT("PortAudio closed incorrectly. Error: %d\n"), err);
+    MYTRACE_COND(err != paNoError, TTEXT("PortAudio closed incorrectly. Error: %d\n"), err);
 }
 
 std::shared_ptr<PortAudio> PortAudio::GetInstance()
@@ -152,12 +156,12 @@ bool PortAudio::AutoPositionPlayers(int sndgrpid, bool all_players)
             else ++i;
         }
 
-        int const count = (int)players.size()+1;
+        int const count = static_cast<int>(players.size())+1;
 
         for(int i=0; i<count-1; i++)
         {
-            float const x = cos( (float(i+1))/(float)count * std::numbers::pi_v<float>);
-            float const y = sin((float(i+1))/(float)count * std::numbers::pi_v<float>);
+            float const x = cos( (static_cast<float>(i+1))/static_cast<float>(count) * std::numbers::pi_v<float>);
+            float const y = sin((static_cast<float>(i+1))/static_cast<float>(count) * std::numbers::pi_v<float>);
             SetPosition(players[i], x, y, 0.0F);
         }
         return true;
@@ -255,7 +259,7 @@ void PortAudio::FillDevices(sounddevices_t& sounddevs)
         device.id = i;
         device.max_input_channels = devinfo->maxInputChannels;
         device.max_output_channels = devinfo->maxOutputChannels;
-        device.default_samplerate = (int)devinfo->defaultSampleRate;
+        device.default_samplerate = static_cast<int>(devinfo->defaultSampleRate);
 
         FillSampleFormats(devinfo, device);
         SetupDeviceFeatures(devinfo, device);
@@ -266,13 +270,15 @@ void PortAudio::FillDevices(sounddevices_t& sounddevs)
     SetupDefaultCommunicationDevice(sounddevs);
 }
 
-void PortAudio::SetupDeviceFeatures(const PaDeviceInfo*  devinfo, soundsystem::DeviceInfo& device)
+void PortAudio::SetupDeviceFeatures(const PaDeviceInfo* devinfo, soundsystem::DeviceInfo& device)
 {
     device.features |= SOUNDDEVICEFEATURE_DUPLEXMODE;
 
 #if defined(WIN32) && defined(PORTAUDIO_TOOLCHAIN)
     if (devinfo->uniqueID)
         device.deviceid = Utf8ToUnicode(devinfo->uniqueID);
+#else
+    (void)devinfo;
 #endif
 
 #if defined(WIN32)
@@ -303,13 +309,13 @@ void PortAudio::FillSampleFormats(const PaDeviceInfo* devinfo, soundsystem::Devi
     {
         if (devinfo->maxInputChannels > 0)
         {
-            device.input_samplerates.insert(int(devinfo->defaultSampleRate));
+            device.input_samplerates.insert(static_cast<int>(devinfo->defaultSampleRate));
             for (int c = 1; c <= std::min(devinfo->maxInputChannels, 2); ++c)
                 device.input_channels.insert(c);
         }
         if (devinfo->maxOutputChannels > 0)
         {
-            device.output_samplerates.insert(int(devinfo->defaultSampleRate));
+            device.output_samplerates.insert(static_cast<int>(devinfo->defaultSampleRate));
             for (int c = 1; c <= std::min(devinfo->maxOutputChannels, 2); ++c)
                 device.output_channels.insert(c);
         }
@@ -354,10 +360,10 @@ void PortAudio::SetupDefaultCommunicationDevice(sounddevices_t& sounddevs)
     CComPtr<IMMDeviceEnumerator> pEnumerator;
     auto rclsid = __uuidof(MMDeviceEnumerator);
     auto riid = __uuidof(IMMDeviceEnumerator);
-    HRESULT hr = CoCreateInstance(rclsid, NULL, CLSCTX_INPROC_SERVER, riid, (void**)&pEnumerator);
+    HRESULT hr = CoCreateInstance(rclsid, NULL, CLSCTX_INPROC_SERVER, riid, reinterpret_cast<void**>(&pEnumerator));
     if (SUCCEEDED(hr))
     {
-        EDataFlow flows[] = { eCapture, eRender };
+        const std::array<EDataFlow, 2> flows = { eCapture, eRender };
         for (auto flow : flows)
         {
             CComPtr<IMMDevice> device;
@@ -412,8 +418,8 @@ static int InputStreamCallback(const void *inputBuffer, void * /*outputBuffer*/,
 {
     const auto* recorded = static_cast<const short*> (inputBuffer);
 
-    MYTRACE_COND(statusFlags & paInputUnderflow, ACE_TEXT("PORTAUDIO: paInputUnderFlow\n"));
-    MYTRACE_COND(statusFlags & paInputOverflow, ACE_TEXT("PORTAUDIO: paInputOverflow\n"));
+    MYTRACE_COND(statusFlags & paInputUnderflow, TTEXT("PORTAUDIO: paInputUnderFlow\n"));
+    MYTRACE_COND(statusFlags & paInputOverflow, TTEXT("PORTAUDIO: paInputOverflow\n"));
 
     auto* inputStreamer = static_cast<PaInputStreamer*> (userData);
     assert(inputStreamer);
@@ -427,11 +433,11 @@ static int InputStreamCallback(const void *inputBuffer, void * /*outputBuffer*/,
     uint32_t const samplesMSec = inputStreamer->DurationSamplesMSec(inputStreamer->samplerate);
     uint32_t const cbMSec = PCM16_SAMPLES_DURATION(framesPerBuffer, inputStreamer->samplerate);
 
-    int const skewMSec = std::abs(int(durationMSec - samplesMSec));
-    MYTRACE_COND(DEBUG_PORTAUDIO && skewMSec > int(cbMSec) * 3, ACE_TEXT("Input callback is off by %d msec\n"), skewMSec);
+    int const skewMSec = std::abs(static_cast<int>(durationMSec - samplesMSec));
+    MYTRACE_COND(DEBUG_PORTAUDIO && skewMSec > int(cbMSec) * 3, TTEXT("Input callback is off by %d msec\n"), skewMSec);
 
     MYTRACE_COND(inputStreamer->soundsystem == SOUND_API_NOSOUND,
-                 ACE_TEXT("No sound input callback"));
+                 TTEXT("No sound input callback"));
     return paContinue;
 }
 
@@ -443,9 +449,9 @@ inputstreamer_t PortAudio::NewStream(StreamCapture* capture, int inputdeviceid,
     if(indev == nullptr)
         return {};
 
-    inputstreamer_t streamer(new PaInputStreamer(capture, sndgrpid, framesize,
+    inputstreamer_t streamer = std::make_shared<PaInputStreamer>(capture, sndgrpid, framesize,
                                                  samplerate, channels,
-                                                 GetSoundSystem(indev), inputdeviceid));
+                                                 GetSoundSystem(indev), inputdeviceid);
 #if defined(DEBUG)
     streamer->duplex = false;
 #endif
@@ -464,10 +470,10 @@ inputstreamer_t PortAudio::NewStream(StreamCapture* capture, int inputdeviceid,
 #endif /* WIN32 */
 
     PaError const err = Pa_OpenStream(&streamer->stream, &inputParameters, nullptr,
-                                (double)samplerate, framesize, paClipOff,
+                                static_cast<double>(samplerate), framesize, paClipOff,
                                 InputStreamCallback,
                                 static_cast<void*> (streamer.get()) );
-    MYTRACE_COND(err != paNoError, ACE_TEXT("Failed to initialize input device %d\n"), inputdeviceid);
+    MYTRACE_COND(err != paNoError, TTEXT("Failed to initialize input device %d\n"), inputdeviceid);
     if(err != paNoError)
     {
         return {};
@@ -517,8 +523,8 @@ static int OutputStreamCallback(const void * /*inputBuffer*/, void *outputBuffer
     assert(userData);
     auto* streamer = static_cast<PaOutputStreamer*> (userData);
 
-    MYTRACE_COND(statusFlags & paOutputUnderflow, ACE_TEXT("PORTAUDIO: paOutputUnderflow\n"));
-    MYTRACE_COND(statusFlags & paOutputOverflow, ACE_TEXT("PORTAUDIO: paOutputOverflow\n"));
+    MYTRACE_COND(statusFlags & paOutputUnderflow, TTEXT("PORTAUDIO: paOutputUnderflow\n"));
+    MYTRACE_COND(statusFlags & paOutputOverflow, TTEXT("PORTAUDIO: paOutputOverflow\n"));
 
     bool bContinue = false;
     auto* playback = static_cast<short*>(outputBuffer);
@@ -529,7 +535,7 @@ static int OutputStreamCallback(const void * /*inputBuffer*/, void *outputBuffer
     SoftVolume(*streamer, playback, framesPerBuffer, mastervol, mastermute);
 
     MYTRACE_COND(streamer->soundsystem == SOUND_API_NOSOUND,
-                 ACE_TEXT("No sound output callback"));
+                 TTEXT("No sound output callback"));
 
     streamer->Tick(framesPerBuffer);
 
@@ -537,8 +543,8 @@ static int OutputStreamCallback(const void * /*inputBuffer*/, void *outputBuffer
     uint32_t const durationMSec = streamer->DurationMSec();
     uint32_t const samplesMSec = streamer->DurationSamplesMSec(streamer->samplerate);
     uint32_t const cbMSec = PCM16_SAMPLES_DURATION(framesPerBuffer, streamer->samplerate);
-    int const skewMSec = std::abs(int(durationMSec - samplesMSec));
-    MYTRACE_COND(DEBUG_PORTAUDIO && skewMSec > int(cbMSec) * 3, ACE_TEXT("Output callback is off by %d msec\n"), skewMSec);
+    int const skewMSec = std::abs(static_cast<int>(durationMSec - samplesMSec));
+    MYTRACE_COND(DEBUG_PORTAUDIO && skewMSec > int(cbMSec) * 3, TTEXT("Output callback is off by %d msec\n"), skewMSec);
 
     if(bContinue)
         return paContinue;
@@ -567,20 +573,20 @@ outputstreamer_t PortAudio::NewStream(StreamPlayer* player, int outputdeviceid,
 #endif /* WIN32 */
 
     //create stream holder
-    outputstreamer_t streamer(new PaOutputStreamer(player, sndgrpid, framesize, samplerate,
+    outputstreamer_t streamer = std::make_shared<PaOutputStreamer>(player, sndgrpid, framesize, samplerate,
                                                    channels, GetSoundSystem(outdev),
-                                                   outputdeviceid));
+                                                   outputdeviceid);
 
     PaError const err = Pa_OpenStream(&streamer->stream,
                                 nullptr,
                                 &outputParameters,
-                                (double)samplerate,
+                                static_cast<double>(samplerate),
                                 framesize,
                                 paClipOff,
                                 OutputStreamCallback,
                                 static_cast<void*> (streamer.get()) );
 
-    MYTRACE_COND(err != paNoError, ACE_TEXT("Failed to initialize output device %d\n"), outputdeviceid);
+    MYTRACE_COND(err != paNoError, TTEXT("Failed to initialize output device %d\n"), outputdeviceid);
     if(err != paNoError)
     {
         return {};
@@ -589,7 +595,7 @@ outputstreamer_t PortAudio::NewStream(StreamPlayer* player, int outputdeviceid,
     //set master volume so it's relative to master volume
     SetVolume(player, VOLUME_DEFAULT);
 
-    MYTRACE(ACE_TEXT("Created PortAudio output stream %p\n"), streamer->stream);
+    MYTRACE(TTEXT("Created PortAudio output stream %p\n"), streamer->stream);
 
     return streamer;
 }
@@ -608,13 +614,13 @@ void PortAudio::CloseStream(outputstreamer_t streamer)
         err = Pa_AbortStream(paStream);
     assert(err == paNoError);
 
-    MYTRACE(ACE_TEXT("Closing PortAudio output stream %p\n"), streamer->stream);
+    MYTRACE(TTEXT("Closing PortAudio output stream %p\n"), streamer->stream);
     //close the stream
     err = Pa_CloseStream(paStream);
     assert(err == paNoError);
-    MYTRACE(ACE_TEXT("Closed PortAudio output stream %p\n"), streamer->stream);
+    MYTRACE(TTEXT("Closed PortAudio output stream %p\n"), streamer->stream);
     streamer->stream = nullptr;
-    MYTRACE_COND(err != paNoError, ACE_TEXT("PORTAUDIO: Failed to close stream\n"));
+    MYTRACE_COND(err != paNoError, TTEXT("PORTAUDIO: Failed to close stream\n"));
 }
 
 bool PortAudio::StartStream(outputstreamer_t streamer)
@@ -631,7 +637,7 @@ bool PortAudio::StopStream(outputstreamer_t streamer)
     assert(paStream);
 
     PaError const err = Pa_StopStream(paStream);
-    MYTRACE_COND(err != paNoError, ACE_TEXT("PORTAUDIO: Error stopping stream: %d\n"), err);
+    MYTRACE_COND(err != paNoError, TTEXT("PORTAUDIO: Error stopping stream: %d\n"), err);
     return err == paNoError;
 }
 
@@ -657,12 +663,12 @@ bool PortAudio::IsAutoPositioning(StreamPlayer* player)
     return streamer->autoposition;
 }
 
-bool PortAudio::SetPosition(StreamPlayer* player, float  x, float  y, float  z)
+bool PortAudio::SetPosition(StreamPlayer*  /*player*/, float   /*x*/, float   /*y*/, float   /*z*/)
 {
     return false;
 }
 
-bool PortAudio::GetPosition(StreamPlayer* player, float&  x, float&  y, float&  z)
+bool PortAudio::GetPosition(StreamPlayer*  /*player*/, float&   /*x*/, float&   /*y*/, float&   /*z*/)
 {
     return false;
 }
@@ -672,11 +678,11 @@ static int DuplexStreamCallback(const void *inputBuffer,
                          const PaStreamCallbackTimeInfo* timeInfo,
                          PaStreamCallbackFlags statusFlags, void *userData)
 {
-    MYTRACE_COND(statusFlags & paOutputUnderflow, ACE_TEXT("PORTAUDIO: paOutputUnderflow\n"));
-    MYTRACE_COND(statusFlags & paOutputOverflow, ACE_TEXT("PORTAUDIO: paOutputOverflow\n"));
+    MYTRACE_COND(statusFlags & paOutputUnderflow, TTEXT("PORTAUDIO: paOutputUnderflow\n"));
+    MYTRACE_COND(statusFlags & paOutputOverflow, TTEXT("PORTAUDIO: paOutputOverflow\n"));
 
-    MYTRACE_COND(statusFlags & paInputUnderflow, ACE_TEXT("PORTAUDIO: paInputUnderFlow\n"));
-    MYTRACE_COND(statusFlags & paInputOverflow, ACE_TEXT("PORTAUDIO: paInputOverflow\n"));
+    MYTRACE_COND(statusFlags & paInputUnderflow, TTEXT("PORTAUDIO: paInputUnderFlow\n"));
+    MYTRACE_COND(statusFlags & paInputOverflow, TTEXT("PORTAUDIO: paInputOverflow\n"));
     auto* dpxStream = static_cast<PaDuplexStreamer*>(userData);
     const auto* recorded = reinterpret_cast<const short*>(inputBuffer);
     auto* playback = reinterpret_cast<short*>(outputBuffer);
@@ -684,10 +690,10 @@ static int DuplexStreamCallback(const void *inputBuffer,
     // Store the delay between the reported capture time and the expected output time in the streamer
     // (outputBufferDacTime is a time in the future)
     // It will be copied to the Audioblock and eventually used to dynamically set the delay for the WebRTC Echo Canceller
-    int const delayms = (int)((timeInfo->outputBufferDacTime - timeInfo->inputBufferAdcTime) * 1000);
+    int const delayms = static_cast<int>((timeInfo->outputBufferDacTime - timeInfo->inputBufferAdcTime) * 1000);
     dpxStream->last_duplex_callback_delay = delayms;
 
-    assert(framesPerBuffer == dpxStream->framesize);
+    assert(std::cmp_equal(framesPerBuffer, dpxStream->framesize));
 
     // return if initial callback because this call will be in context of NewStream()
     if (dpxStream->Tick(0))
@@ -698,8 +704,8 @@ static int DuplexStreamCallback(const void *inputBuffer,
     uint32_t const durationMSec = dpxStream->DurationMSec();
     uint32_t const samplesMSec = dpxStream->DurationSamplesMSec(dpxStream->samplerate);
     uint32_t const cbMSec = PCM16_SAMPLES_DURATION(framesPerBuffer, dpxStream->samplerate);
-    int const skewMSec = std::abs(int(durationMSec - samplesMSec));
-    MYTRACE_COND(DEBUG_PORTAUDIO && skewMSec > int(cbMSec) * 3, ACE_TEXT("Duplex callback is off by %d msec\n"), skewMSec);
+    int const skewMSec = std::abs(static_cast<int>(durationMSec - samplesMSec));
+    MYTRACE_COND(DEBUG_PORTAUDIO && skewMSec > int(cbMSec) * 3, TTEXT("Duplex callback is off by %d msec\n"), skewMSec);
 
     int const mastervol = PortAudio::GetInstance()->GetMasterVolume(dpxStream->sndgrpid);
     bool const mastermute = PortAudio::GetInstance()->IsAllMute(dpxStream->sndgrpid);
@@ -707,7 +713,7 @@ static int DuplexStreamCallback(const void *inputBuffer,
     if (dpxStream->winaec)
     {
         recorded = dpxStream->winaec->AcquireBuffer();
-        MYTRACE_COND(!recorded, ACE_TEXT("No echo cancelled audio available\n"));
+        MYTRACE_COND(!recorded, TTEXT("No echo cancelled audio available\n"));
 
         if (recorded)
         {
@@ -724,7 +730,7 @@ static int DuplexStreamCallback(const void *inputBuffer,
         uint32_t echosamplesMSec = dpxStream->DurationEchoSamplesMSec(WINAEC_SAMPLERATE);
         uint32_t echosamples_diff = uint32_t(std::abs(int(samplesMSec - echosamplesMSec)));
         MYTRACE_COND(echosamples_diff > cbMSec * 3,
-                     ACE_TEXT("Duplex callback shows player is off by %d msec compared to echo cancellor\n"),
+                     TTEXT("Duplex callback shows player is off by %d msec compared to echo cancellor\n"),
                      echosamples_diff);
     }
     else
@@ -740,7 +746,7 @@ static int DuplexStreamCallback(const void *inputBuffer,
 static void DuplexStreamCallbackEnded(void* userData)
 {
     auto* dpxStream = static_cast<PaDuplexStreamer*>(userData);
-    MYTRACE(ACE_TEXT("PORTAUDIO: Duplex stream %p ended\n"), dpxStream);
+    MYTRACE(TTEXT("PORTAUDIO: Duplex stream %p ended\n"), dpxStream);
     DuplexEnded(PortAudio::GetInstance().get(), *dpxStream);
 }
 
@@ -779,10 +785,10 @@ duplexstreamer_t PortAudio::NewStream(StreamDuplex* duplex, int inputdeviceid,
         outputParameters.hostApiSpecificStreamInfo = &WASAPICONVERT;
 #endif /* WIN32 */
 
-    duplexstreamer_t streamer(new PaDuplexStreamer(duplex, sndgrpid, framesize,
+    duplexstreamer_t streamer = std::make_shared<PaDuplexStreamer>(duplex, sndgrpid, framesize,
                                                    samplerate, input_channels,
                                                    output_channels, GetSoundSystem(outdev),
-                                                   inputdeviceid, outputdeviceid));
+                                                   inputdeviceid, outputdeviceid);
 
 #if defined(WIN32)
     // echo cancel only applies to WASAPI
@@ -802,12 +808,12 @@ duplexstreamer_t PortAudio::NewStream(StreamDuplex* duplex, int inputdeviceid,
 
     //open stream
     PaError err = Pa_OpenStream(&streamer->stream, ((tmpInputParameters != nullptr) ? tmpInputParameters : nullptr),
-                                &outputParameters, (double)samplerate,
+                                &outputParameters, static_cast<double>(samplerate),
                                 framesize, paClipOff,
                                 DuplexStreamCallback,
                                 static_cast<void*> (streamer.get()) );
     MYTRACE_COND(err != paNoError,
-                 ACE_TEXT("Failed to initialize duplex devices, input %d, output %d\n"),
+                 TTEXT("Failed to initialize duplex devices, input %d, output %d\n"),
                  inputdeviceid, outputdeviceid);
     if(err != paNoError)
     {
@@ -894,13 +900,13 @@ void CWMAudioAECCapture::Run()
     CComPtr<IMediaObject> pDMO;
     CComPtr<IPropertyStore> pPS;
 
-    if (FAILED(CoCreateInstance(CLSID_CWMAudioAEC, NULL, CLSCTX_INPROC_SERVER, IID_IMediaObject, (LPVOID*)&pDMO)))
+    if (FAILED(CoCreateInstance(CLSID_CWMAudioAEC, NULL, CLSCTX_INPROC_SERVER, IID_IMediaObject, reinterpret_cast<LPVOID*>(&pDMO))))
     {
         m_started.set_value(false);
         return;
     }
 
-    if (FAILED(pDMO->QueryInterface(IID_IPropertyStore, (LPVOID*)&pPS)))
+    if (FAILED(pDMO->QueryInterface(IID_IPropertyStore, reinterpret_cast<LPVOID*>(&pPS))))
     {
         m_started.set_value(false);
         return;
@@ -911,9 +917,9 @@ void CWMAudioAECCapture::Run()
     int inputsamples = CalcSamples(m_streamer->samplerate, m_streamer->framesize, WINAEC_SAMPLERATE);
     m_input_buffer.resize(inputsamples * WINAEC_CHANNELS);
 
-    const size_t BUFSIZE = PCM16_BYTES(inputsamples * 2, WINAEC_CHANNELS);
-    m_input_queue.high_water_mark(BUFSIZE);
-    m_input_queue.low_water_mark(BUFSIZE);
+    constexpr auto INPUT_BUFFER_FRAME_MULTIPLIER = 2;
+    const size_t BUFSIZE = PCM16_BYTES(inputsamples * INPUT_BUFFER_FRAME_MULTIPLIER, WINAEC_CHANNELS);
+    m_input_queue.SetCapacity(BUFSIZE);
 
     m_resampler = MakeAudioResampler(infmt, media::AudioFormat(m_streamer->samplerate, m_streamer->input_channels), inputsamples);
     if (!m_resampler)
@@ -1034,8 +1040,8 @@ void CWMAudioAECCapture::Run()
         ProcessAudioQueue();
 
         CComPtr<IMediaBuffer> ioutputbuf;
-        HRESULT hr = CMediaBuffer::CreateBuffer(&outputbuf[0], 0, outputbuf.size(), (void**)&ioutputbuf);
-        MYTRACE_COND(FAILED(hr), ACE_TEXT("Failed to create AEC output buffer\n"));
+        HRESULT hr = CMediaBuffer::CreateBuffer(&outputbuf[0], 0, outputbuf.size(), reinterpret_cast<void**>(&ioutputbuf));
+        MYTRACE_COND(FAILED(hr), TTEXT("Failed to create AEC output buffer\n"));
         if (FAILED(hr))
             break;
 
@@ -1054,7 +1060,7 @@ void CWMAudioAECCapture::Run()
             BYTE* outputbufptr;
             if (SUCCEEDED(ioutputbuf->GetBufferAndLength(&outputbufptr, &dwOutputLen)))
             {
-                //MYTRACE(ACE_TEXT("Audio callback with %d msec\n"), PCM16_BYTES_DURATION(dwOutputLen, CHANNELS, SAMPLERATE));
+                //MYTRACE(TTEXT("Audio callback with %d msec\n"), PCM16_BYTES_DURATION(dwOutputLen, CHANNELS, SAMPLERATE));
                 int samples = dwOutputLen / sizeof(short) / WINAEC_CHANNELS;
                 processedBytes += dwOutputLen;
                 m_streamer->TickEcho(samples);
@@ -1075,11 +1081,11 @@ void CWMAudioAECCapture::Run()
             error = true;
             break;
         case WMAAECMA_E_NO_ACTIVE_RENDER_STREAM:
-            MYTRACE(ACE_TEXT("No audio rendered on device: %d\n"), outDevIndex);
+            MYTRACE(TTEXT("No audio rendered on device: %d\n"), outDevIndex);
             error = true;
             break;
         default:
-            MYTRACE(ACE_TEXT("Unknown HRESULT from echo cancellor 0x%x\n"), hr);
+            MYTRACE(TTEXT("Unknown HRESULT from echo cancellor 0x%x\n"), hr);
             error = true;
             break;
         }
@@ -1096,12 +1102,10 @@ void CWMAudioAECCapture::ProcessAudioQueue()
             return;
     }
 
-    ACE_Time_Value tv;
-    ACE_Message_Block* mb;
-    while (m_input_queue.dequeue(mb, &tv) >= 0)
+    std::unique_ptr<MsgBlock> mb;
+    while (m_input_queue.Get(mb, std::chrono::milliseconds(0)))
     {
-        MBGuard g(mb);
-        media::AudioFrame frm(mb);
+        media::AudioFrame frm(mb.get());
         bool ret = ProcessAudioFrame(frm);
         if (!ret)
             break;
@@ -1113,14 +1117,12 @@ void CWMAudioAECCapture::QueueAudioFrame(const media::AudioFrame& frm)
     std::unique_lock<std::recursive_mutex> g(m_mutex);
 
     // if we already have a queue then just add to queue
-    if (m_input_queue.message_count())
+    if (m_input_queue.Size() != 0)
     {
-        ACE_Message_Block* mb = AudioFrameToMsgBlock(frm);
-        ACE_Time_Value tv;
-        if (m_input_queue.enqueue_tail(mb, &tv) < 0)
+        auto mb = AudioFrameToMsgBlock(frm);
+        if (!m_input_queue.Put(std::move(mb)))
         {
-            mb->release();
-            MYTRACE(ACE_TEXT("Failed to queue echo cancelled audio. %d msec\n"),
+            MYTRACE(TTEXT("Failed to queue echo cancelled audio. %d msec\n"),
                     PCM16_SAMPLES_DURATION(frm.input_samples, frm.inputfmt.samplerate));
         }
     }
@@ -1145,7 +1147,7 @@ bool CWMAudioAECCapture::ProcessAudioFrame(const media::AudioFrame& frm)
         int remainsamples = (m_input_buffer.size() - m_input_index) / CHANNELS;
         int copysamples = std::min(samples, remainsamples);
 
-        int copybytes = PCM16_BYTES(copysamples, CHANNELS);
+        size_t copybytes = PCM16_BYTES(copysamples, CHANNELS);
         std::memcpy(&m_input_buffer[m_input_index], &frm.input_buffer[copiedsamples * CHANNELS], copybytes);
         m_input_index += copysamples * CHANNELS;
         assert(m_input_index <= m_input_buffer.size());
@@ -1171,12 +1173,10 @@ bool CWMAudioAECCapture::ProcessAudioFrame(const media::AudioFrame& frm)
         tmp.input_buffer = &frm.input_buffer[copiedsamples * CHANNELS];
         tmp.input_samples = samples;
 
-        ACE_Message_Block* mb = AudioFrameToMsgBlock(tmp);
-        ACE_Time_Value tv;
-        if (m_input_queue.enqueue_head(mb, &tv) < 0)
+        auto mb = AudioFrameToMsgBlock(tmp);
+        if (!m_input_queue.PutFront(std::move(mb)))
         {
-            mb->release();
-            MYTRACE(ACE_TEXT("Failed to reenqueue echo cancelled audio\n"));
+            MYTRACE(TTEXT("Failed to reenqueue echo cancelled audio\n"));
         }
     }
 
@@ -1185,11 +1185,11 @@ bool CWMAudioAECCapture::ProcessAudioFrame(const media::AudioFrame& frm)
 
 short* CWMAudioAECCapture::AcquireBuffer()
 {
-     size_t bytes = m_input_queue.message_length();
-     bytes -= sizeof(media::AudioFrame) * m_input_queue.message_count();
+     size_t bytes = m_input_queue.LengthQueued();
+     bytes -= sizeof(media::AudioFrame) * m_input_queue.Size();
      int duration = PCM16_BYTES_DURATION(bytes, m_streamer->input_channels, m_streamer->samplerate);
-     MYTRACE_COND(DEBUG_WINAEC, ACE_TEXT("Acquire echo audio, duration: %d msec. Full %d%%. Bytes %u\n"),
-             duration, 100 * m_input_index / m_input_buffer.size(), unsigned(m_input_queue.message_length()));
+     MYTRACE_COND(DEBUG_WINAEC, TTEXT("Acquire echo audio, duration: %d msec. Full %d%%. Bytes %u\n"),
+             duration, 100 * m_input_index / m_input_buffer.size(), unsigned(m_input_queue.LengthQueued()));
      
      if (m_resampled_input)
         return m_resampled_input;

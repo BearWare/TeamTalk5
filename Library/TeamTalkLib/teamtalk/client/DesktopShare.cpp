@@ -24,7 +24,7 @@
 #include "DesktopShare.h"
 
 #include "codec/BmpFile.h"
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 #include "teamtalk/PacketLayout.h"
 #include "teamtalk/TTAssert.h"
 
@@ -32,13 +32,12 @@
 #include <zlib.h>
 
 #include <ace/ACE.h>
-#include <ace/SString.h>
 
+#include <cassert>
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include <set>
-#include <cstddef>
-#include <cassert>
 #include <vector>
 
 using namespace teamtalk;
@@ -57,22 +56,22 @@ DesktopInitiator::DesktopInitiator(int userid, const DesktopWindow& wnd,
 
 DesktopInitiator::~DesktopInitiator()
 {
-    TTASSERT(this->thr_count() == 0);
-    MYTRACE(ACE_TEXT("DesktopInitiator::~DesktopInitiator()\n"));
+    TTASSERT(!m_thread_active.load());
+    MYTRACE(TTEXT("DesktopInitiator::~DesktopInitiator()\n"));
 }
 
 int DesktopInitiator::NewBitmap(const char* bmp_bits, int size, uint32_t tm)
 {
-    TTASSERT(this->thr_count() == 0);
+    TTASSERT(!m_thread_active.load());
 
-    //ACE_UINT32 start_tm = GETTIMESTAMP();
+    //uint32_t start_tm = GETTIMESTAMP();
 
-    MYTRACE_COND(!IsValid(), ACE_TEXT("Desktop window is invalid: %dx%d format %d. Block count: %d\n"), GetWidth(), GetHeight(), GetRGBMode(), GetBlocksCount());
+    MYTRACE_COND(!IsValid(), TTEXT("Desktop window is invalid: %dx%d format %d. Block count: %d\n"), GetWidth(), GetHeight(), GetRGBMode(), GetBlocksCount());
     if (!IsValid())
         return -1;
 
     //don't allow new bitmap when thread is working
-    if(this->thr_count() != 0u)
+    if(m_thread_active.load())
         return -1;
     //don't allow new bitmap if there's dirty data
     if(!m_desktop_packets.empty())
@@ -92,10 +91,10 @@ int DesktopInitiator::NewBitmap(const char* bmp_bits, int size, uint32_t tm)
         {
             int const width = (w == m_w_blocks-1 && ((GetWidth() % m_block_width) != 0))? GetWidth() % m_block_width : m_block_width;
 
-            if((int)m_tmp_block.size() != width * height * m_pixel_size)
+            if(m_tmp_block.size() != static_cast<size_t>(width) * height * m_pixel_size)
             {
                 char const def_color = DEFAULT_COLOR;
-                m_tmp_block.resize(size_t(width) * height * m_pixel_size, def_color);
+                m_tmp_block.resize(static_cast<size_t>(width) * height * m_pixel_size, def_color);
             }
 
             for(int i=0;i<height;i++)
@@ -105,16 +104,16 @@ int DesktopInitiator::NewBitmap(const char* bmp_bits, int size, uint32_t tm)
                 TTASSERT(pixel_x < GetWidth());
                 TTASSERT(pixel_y < GetHeight());
 
-                int byte_pos = (pixel_x + pixel_y * GetWidth()) * m_pixel_size;
+                int byte_pos = (pixel_x + (pixel_y * GetWidth())) * m_pixel_size;
                 byte_pos += GetHeight() * m_padding;
                 TTASSERT(byte_pos < size);
                 const char* byte_pos_ptr = &bmp_bits[byte_pos];
-                memcpy(&m_tmp_block[size_t(width)*i*m_pixel_size], byte_pos_ptr, size_t(width) * m_pixel_size);
+                memcpy(&m_tmp_block[static_cast<size_t>(width)*i*m_pixel_size], byte_pos_ptr, static_cast<size_t>(width) * m_pixel_size);
             }
 
             const int BLOCK_INDEX = w + (h * m_w_blocks);
 
-            ACE_UINT32 const crc = ACE::crc32(m_tmp_block.data(), m_tmp_block.size());
+            uint32_t const crc = ACE::crc32(m_tmp_block.data(), m_tmp_block.size());
             
             //only replace if it's different
             auto const ii = m_blocks.find(BLOCK_INDEX);
@@ -125,26 +124,23 @@ int DesktopInitiator::NewBitmap(const char* bmp_bits, int size, uint32_t tm)
             }
         }
     }
-    TTASSERT(m_w_blocks*m_h_blocks == (int)m_blocks.size());
+    TTASSERT(m_w_blocks*m_h_blocks == static_cast<int>(m_blocks.size()));
     TTASSERT(m_abort == false);
 
-    //MYTRACE(ACE_TEXT("Build packets thread new bmp done %u, duration %u. Dirty blocks: %u\n"), 
+    //MYTRACE(TTEXT("Build packets thread new bmp done %u, duration %u. Dirty blocks: %u\n"), 
     //        tm, GETTIMESTAMP() - start_tm, m_dirty_blocknums.size());
 
-    int const n_dirty = int(m_dirty_blocknums.size());
+    int const n_dirty = static_cast<int>(m_dirty_blocknums.size());
     if(n_dirty != 0)
     {
         uint32_t const tmp = m_timestamp;
         m_timestamp = tm;
         
         // ensure thread is shut down properly before activating next one
-        this->wait();
+        JoinThread();
 
-        if(this->activate() < 0)
-        {
-            m_timestamp = tmp;
-            return -1;
-        }
+        m_thread_active = true;
+        m_thread = std::thread([this] { Run(); m_thread_active = false; });
     }
     return n_dirty;
 }
@@ -157,7 +153,7 @@ void DesktopInitiator::Abort()
 void DesktopInitiator::GetDesktopPackets(desktoppackets_t& packets)
 {
     //ensure thread has exited from
-    TTASSERT(this->thr_count() == 0);
+    TTASSERT(!m_thread_active.load());
     TTASSERT(!m_desktop_packets.empty());
     TTASSERT(!m_abort);
     if(m_abort)
@@ -167,7 +163,7 @@ void DesktopInitiator::GetDesktopPackets(desktoppackets_t& packets)
     m_desktop_packets.clear();
 }
 
-int DesktopInitiator::svc()
+void DesktopInitiator::Run()
 {
     TTASSERT(!m_dirty_blocknums.empty());
     TTASSERT(m_desktop_packets.empty());
@@ -177,7 +173,7 @@ int DesktopInitiator::svc()
 
     CompressDirtyBlocks(dirty_blocks);
     if(m_abort)
-        return 0;
+        return;
 
     //update CRC values
     UpdateBlocksCRC(m_blocks, m_dirty_blocknums, m_block_crcs, m_crc_blocks);
@@ -197,7 +193,6 @@ int DesktopInitiator::svc()
                                             dirty_blocks, dups, nullptr, &ignore_blocks);
     m_newsession = false;
     TTASSERT(!m_desktop_packets.empty());
-    return 0;
 }
 
 void DesktopInitiator::CompressDirtyBlocks(map_blocks_t& blocks)
@@ -230,10 +225,10 @@ bool DesktopInitiator::CompressBlock(int block_no, std::vector<char>& outbuf)
 
     assert(ret == Z_OK);
 
-    strm.avail_in = (uInt)ii->second.size();
+    strm.avail_in = static_cast<uInt>(ii->second.size());
     strm.next_in = reinterpret_cast<Bytef*>(ii->second.data());
 
-    strm.avail_out = (uInt)outbuf.size();
+    strm.avail_out = static_cast<uInt>(outbuf.size());
     strm.next_out = reinterpret_cast<Bytef*>(outbuf.data());
 
     ret = deflate(&strm, Z_FINISH);
@@ -290,16 +285,22 @@ void DesktopViewer::AddCompressedBlock(int block_no, const char* inbuf, int in_s
         int const pixel_x = w * m_block_width;
         int const pixel_y = (h * m_block_height) + i;
 
-        int byte_pos = (pixel_x + pixel_y * GetWidth()) * m_pixel_size;
+        int byte_pos = (pixel_x + (pixel_y * GetWidth())) * m_pixel_size;
         byte_pos += GetHeight() * m_padding;
         TTASSERT(byte_pos < m_bitmap.size());
         char* byte_pos_ptr = &m_bitmap[byte_pos];
-        memcpy(byte_pos_ptr, &outbuf[size_t(width)*i*m_pixel_size], size_t(width) * m_pixel_size);
+        memcpy(byte_pos_ptr, &outbuf[static_cast<size_t>(width)*i*m_pixel_size], static_cast<size_t>(width) * m_pixel_size);
     }
 }
 
 void DesktopViewer::AddDuplicateBlock(int src_block_no, int dest_block_no)
 {
+    assert(src_block_no < m_w_blocks * m_h_blocks);
+    assert(dest_block_no < m_w_blocks * m_h_blocks);
+    if(src_block_no >= m_w_blocks * m_h_blocks ||
+       dest_block_no >= m_w_blocks * m_h_blocks)
+        return;
+
     int const src_h = src_block_no / m_w_blocks;
     int const src_w = src_block_no - (src_h * m_w_blocks);
 
@@ -325,22 +326,24 @@ void DesktopViewer::AddDuplicateBlock(int src_block_no, int dest_block_no)
         int const dest_pixel_x = dest_w * m_block_width;
         int const dest_pixel_y = (dest_h * m_block_height) + i;
 
-        int src_byte_pos = (src_pixel_x + src_pixel_y * GetWidth()) * m_pixel_size;
-        int dest_byte_pos = (dest_pixel_x + dest_pixel_y * GetWidth()) * m_pixel_size;
+        int src_byte_pos = (src_pixel_x + (src_pixel_y * GetWidth())) * m_pixel_size;
+        int dest_byte_pos = (dest_pixel_x + (dest_pixel_y * GetWidth())) * m_pixel_size;
         src_byte_pos += GetHeight() * m_padding;
         dest_byte_pos += GetHeight() * m_padding;
         TTASSERT(src_byte_pos < m_bitmap.size());
         TTASSERT(dest_byte_pos < m_bitmap.size());
         char* src_byte_pos_ptr = &m_bitmap[src_byte_pos];
         char* dest_byte_pos_ptr = &m_bitmap[dest_byte_pos];
-        memcpy(dest_byte_pos_ptr, src_byte_pos_ptr, size_t(width) * m_pixel_size);
+        memcpy(dest_byte_pos_ptr, src_byte_pos_ptr, static_cast<size_t>(width) * m_pixel_size);
     }
 }
 
 void DesktopViewer::ResetBitmap(const std::vector<char>* bmp/* = 0*/)
 {
     if((bmp != nullptr) && bmp->size() == m_bitmap.size())
+    {
         m_bitmap =  *bmp;
+    }
     else
     {
         char const def_color = DEFAULT_COLOR;
@@ -361,10 +364,10 @@ bool DesktopViewer::DecompressBlock(const char* inbuf,
     if(ret != Z_OK)
         return false;
 
-    strm.avail_in = (uInt)in_size;
-    strm.total_in = (uInt)in_size;
+    strm.avail_in = static_cast<uInt>(in_size);
+    strm.total_in = static_cast<uInt>(in_size);
     strm.next_in = reinterpret_cast<Bytef*>(const_cast<char*>(inbuf));
-    strm.avail_out = (uInt)outbuf.size();
+    strm.avail_out = static_cast<uInt>(outbuf.size());
     strm.next_out = reinterpret_cast<Bytef*>(outbuf.data());
 
     ret = inflate(&strm, Z_FINISH);
@@ -380,17 +383,17 @@ bool DesktopViewer::DecompressBlock(const char* inbuf,
     return success;
 }
 
-void DesktopViewer::WriteBitmapToFile(const ACE_TString& filename)
+void DesktopViewer::WriteBitmapToFile(const tstring& filename)
 {
     switch (m_pixel_size)
     {
     case 4 :
         WriteBitmap(filename, media::VideoFormat(GetWidth(), GetHeight(), media::FOURCC_RGB32),
-                    m_bitmap.data(), int(m_bitmap.size()));
+                    m_bitmap.data(), static_cast<int>(m_bitmap.size()));
         break;
     case 3 :
         WriteBitmap(filename, media::VideoFormat(GetWidth(), GetHeight(), media::FOURCC_RGB24),
-            m_bitmap.data(), int(m_bitmap.size()));
+            m_bitmap.data(), static_cast<int>(m_bitmap.size()));
         break;
     }
 }
@@ -398,6 +401,6 @@ void DesktopViewer::WriteBitmapToFile(const ACE_TString& filename)
 const char* DesktopViewer::GetBitmap(int* size/* = 0*/) const
 {
     if(size != nullptr)
-        *size = (int)m_bitmap.size();
+        *size = static_cast<int>(m_bitmap.size());
     return m_bitmap.data();
 }

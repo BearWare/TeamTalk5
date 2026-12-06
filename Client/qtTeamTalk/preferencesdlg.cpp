@@ -57,18 +57,18 @@
 
 extern TTInstance* ttInst;
 extern NonDefaultSettings* ttSettings;
-#if defined(QT_TEXTTOSPEECH_LIB)
-extern QTextToSpeech* ttSpeech;
-#endif
 
 #define CUSTOMVIDEOFORMAT_INDEX -2
 
-PreferencesDlg::PreferencesDlg(SoundDevice& devin, SoundDevice& devout, QWidget * parent/* = 0*/)
+PreferencesDlg::PreferencesDlg(SoundDevice& devin, SoundDevice& devout,
+                               const QList<QAction*>& actions,
+                               QWidget * parent/* = 0*/)
 : QDialog(parent, QT_DEFAULT_DIALOG_HINTS)
 , m_devin(devin)
 , m_devout(devout)
 , m_uservideo(nullptr)
 , m_sndloop(nullptr)
+, m_actions(actions)
 {
     ui.setupUi(this);
     setWindowIcon(QIcon(APPICON));
@@ -196,6 +196,17 @@ PreferencesDlg::PreferencesDlg(SoundDevice& devin, SoundDevice& devout, QWidget 
 
     //keyboard shortcuts
     m_shortcutsmodel = new ShortcutsModel(this);
+    m_shortcutsmodel->setActions(m_actions);
+    for (QAction* action : m_actions)
+    {
+        if (!action || action->objectName().isEmpty())
+            continue;
+
+        QKeySequence shortcut;
+        if (loadActionShortcut(action->objectName(), shortcut))
+            m_actionShortcuts.insert(action->objectName(), shortcut);
+    }
+    m_shortcutsmodel->setActionShortcuts(m_actionShortcuts);
     ui.shortcutsTableView->setModel(m_shortcutsmodel);
     connect(ui.shortcutsTableView, &QAbstractItemView::doubleClicked, this, &PreferencesDlg::shortcutSetup);
     auto shortcutshdrsize = ttSettings->value(SETTINGS_DISPLAY_SHORTCUTSHEADER).toByteArray();
@@ -339,6 +350,8 @@ void PreferencesDlg::showDevices(SoundSystem snd)
     uid = ttSettings->value(SETTINGS_SOUND_INPUTDEVICE_UID, "").toString();
     if (getSoundDevice(uid, true, m_sounddevices, dev) && dev.nDeviceID != devid)
         devid = dev.nDeviceID;
+    else
+        devid = getSelectedSndInputDevice();
 
     int index = ui.inputdevBox->findData(devid);
     if(index >= 0)
@@ -368,6 +381,8 @@ void PreferencesDlg::showDevices(SoundSystem snd)
     uid = ttSettings->value(SETTINGS_SOUND_OUTPUTDEVICE_UID, "").toString();
     if (getSoundDevice(uid, false, m_sounddevices, dev) && dev.nDeviceID != devid)
         devid = dev.nDeviceID;
+    else
+        devid = getSelectedSndOutputDevice();
 
     index = ui.outputdevBox->findData(devid);
     if(index >= 0)
@@ -644,6 +659,7 @@ void PreferencesDlg::initTTSEventsTab()
 void PreferencesDlg::initShortcutsTab()
 {
     m_shortcutsmodel->setShortcuts(m_hotkeys);
+    m_shortcutsmodel->setActionShortcuts(m_actionShortcuts);
 }
 
 void PreferencesDlg::initVideoCaptureTab()
@@ -998,6 +1014,14 @@ void PreferencesDlg::slotSaveChanges()
             activeHotkeys |= it.key();
         }
         ttSettings->setValueOrClear(SETTINGS_SHORTCUTS_ACTIVEHKS, activeHotkeys, SETTINGS_SHORTCUTS_ACTIVEHKS_DEFAULT);
+
+        m_actionShortcuts = m_shortcutsmodel->getActionShortcuts();
+        for (auto it = m_actionShortcuts.constBegin();
+             it != m_actionShortcuts.constEnd(); ++it)
+        {
+            saveActionShortcut(it.key(), it.value());
+        }
+
         ttSettings->setValue(SETTINGS_DISPLAY_SHORTCUTSHEADER, ui.shortcutsTableView->horizontalHeader()->saveState());
     }
     if(m_modtab.find(VIDCAP_TAB) != m_modtab.end())
@@ -1083,7 +1107,7 @@ void PreferencesDlg::slotSaveChanges()
 void PreferencesDlg::slotCancelChanges()
 {
     //if user tested video settings, we need to revert to what it was before
-    if(m_video_ready && (TT_GetFlags(ttInst) & CLIENT_VIDEOCAPTURE_READY) == 0)
+    if(m_video_ready && (TT_GetFlags(ttInst) & CLIENT_VIDEOCAPTURE_READY) == CLIENT_CLOSED)
     {
         if(!initVideoCaptureFromSettings())
             QMessageBox::critical(this, tr("Video Device"), 
@@ -1456,20 +1480,20 @@ void PreferencesDlg::slotUpdateTTSTab()
 #if defined(Q_OS_DARWIN)
         ui.ttsSpeakListsChkBox->show();
 #endif
-        delete ttSpeech;
-        ttSpeech = new QTextToSpeech(this);
+        delete m_ttSpeech;
+        m_ttSpeech = new QTextToSpeech(this);
 
         ui.ttsVoiceRateSpinBox->setValue(ttSettings->value(SETTINGS_TTS_RATE, SETTINGS_TTS_RATE_DEFAULT).toDouble());
         ui.ttsVoiceVolumeSpinBox->setValue(ttSettings->value(SETTINGS_TTS_VOLUME, SETTINGS_TTS_VOLUME_DEFAULT).toDouble());
         ui.ttsLocaleComboBox->clear();
-        foreach (const QLocale &locale, ttSpeech->availableLocales())
+        foreach (const QLocale &locale, m_ttSpeech->availableLocales())
         {
             ui.ttsLocaleComboBox->addItem(locale.nativeLanguageName(), locale.nativeLanguageName());
         }
         ui.ttsLocaleComboBox->model()->sort(0);
         setCurrentItemData(ui.ttsLocaleComboBox, ttSettings->value(SETTINGS_TTS_LOCALE));
         ui.ttsVoiceComboBox->clear();
-        foreach (const QVoice &voice, ttSpeech->availableVoices())
+        foreach (const QVoice &voice, m_ttSpeech->availableVoices())
         {
             ui.ttsVoiceComboBox->addItem(voice.name(), voice.name());
         }
@@ -1546,17 +1570,17 @@ void PreferencesDlg::slotUpdateTTSTab()
 void PreferencesDlg::slotTTSLocaleChanged(const QString& locale)
 {
 #if defined(QT_TEXTTOSPEECH_LIB)
-    QVector<QLocale> locales = ttSpeech->availableLocales();
+    QVector<QLocale> locales = m_ttSpeech->availableLocales();
     auto selLocale = std::find_if(locales.begin(), locales.end(), [locale](const QLocale& l) {
        return l.nativeLanguageName() == locale;
     });
 
     if (selLocale != locales.end())
     {
-        ttSpeech->setLocale(*selLocale);
+        m_ttSpeech->setLocale(*selLocale);
 
         ui.ttsVoiceComboBox->clear();
-        foreach (const QVoice &voice, ttSpeech->availableVoices())
+        foreach (const QVoice &voice, m_ttSpeech->availableVoices())
         {
             ui.ttsVoiceComboBox->addItem(voice.name(), voice.name());
         }
@@ -1568,8 +1592,31 @@ void PreferencesDlg::slotTTSLocaleChanged(const QString& locale)
 
 void PreferencesDlg::shortcutSetup(const QModelIndex &index)
 {
+    if (m_shortcutsmodel->isActionShortcut(index))
+    {
+        const QString actionName = m_shortcutsmodel->actionName(index);
+        const QKeySequence current = m_shortcutsmodel->actionShortcut(index);
+
+        if (!current.isEmpty())
+        {
+            m_shortcutsmodel->setActionShortcut(actionName, QKeySequence());
+        }
+        else
+        {
+            KeyCompDlg dlg(m_shortcutsmodel->actionDisplayName(index), this);
+            if (!dlg.exec() || dlg.m_keysequence.isEmpty())
+                return;
+
+            m_shortcutsmodel->setActionShortcut(actionName,
+                                                dlg.m_keysequence);
+        }
+
+        m_actionShortcuts = m_shortcutsmodel->getActionShortcuts();
+        return;
+    }
+
     auto hks = m_shortcutsmodel->getShortcuts();
-    HotKeyID hk = static_cast<HotKeyID>(index.internalId());
+    HotKeyID hk = m_shortcutsmodel->hotKeyId(index);
     if (hks.contains(hk))
     {
         m_hotkeys.remove(hk);

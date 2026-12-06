@@ -24,24 +24,28 @@
 #if !defined(PACKETLAYOUT_H)
 #define PACKETLAYOUT_H
 
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 
-#include <ace/ACE.h>
-
-#if defined(ENABLE_ENCRYPTION)
-#include <openssl/evp.h>
+#if defined(WIN32)
+#include <ace/OS_NS_sys_uio.h> // iovec
+#else
+#include <sys/uio.h>
 #endif
 
 #include <array>
 #include <cassert>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <list>
 #include <map>
 #include <memory>
 #include <set>
 #include <utility>
 #include <vector>
+
+// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
+// NOLINTBEGIN(cppcoreguidelines-pro-bounds-pointer-arithmetic,readability-magic-numbers,misc-use-anonymous-namespace)
 
 /******************************
 *    TEAMTALK PACKET LAYOUT
@@ -59,8 +63,8 @@ constexpr auto MIN_PACKET_PAYLOAD_SIZE = MIN_PAYLOAD_DATA_SIZE + FIELDHEADER_PAY
 constexpr auto MAX_PAYLOAD_DATA_SIZE = 1250;   //The raw data must be split in at most this size;
 constexpr auto MAX_PACKET_PAYLOAD_SIZE = MAX_PAYLOAD_DATA_SIZE + FIELDHEADER_PAYLOAD;   //The maximum size of fields and raw data
 
-static constexpr uint16_t MTU_QUERY_SIZES[] = {MIN_PAYLOAD_DATA_SIZE, 800, 1000, MAX_PAYLOAD_DATA_SIZE};
-constexpr auto MTU_QUERY_SIZES_COUNT = sizeof(MTU_QUERY_SIZES) / sizeof(MTU_QUERY_SIZES[0]);
+static constexpr std::array<uint16_t, 4> MTU_QUERY_SIZES = {MIN_PAYLOAD_DATA_SIZE, 800, 1000, MAX_PAYLOAD_DATA_SIZE};
+constexpr auto MTU_QUERY_SIZES_COUNT = MTU_QUERY_SIZES.size();
 
 constexpr auto MAX_PACKET_SIZE = 1350;           //The maximum size of a packet
 
@@ -216,7 +220,7 @@ constexpr void GET_UINT12_UINT4(const uint8_t* buf, T1& val1, T2& val2)
 template<typename T1>
 constexpr uint8_t* SET_UINT16_PTR(uint8_t* buf, T1 val)
 {
-    assert((int)val <= 0xFFFF);
+    assert(static_cast<int>(val) <= 0xFFFF);
     buf[0] = static_cast<char>(val & 0xFF);
     buf[1] = static_cast<char>(val >> 8);
     return buf += 2;
@@ -407,7 +411,7 @@ template<typename FIELDTYPE, typename T2, typename T3>
 constexpr uint8_t* WRITEFIELD_DATA(uint8_t* buf, FIELDTYPE fieldtype, T2 data, T3 size)
 {
     buf = WRITEFIELD_TYPE(buf, fieldtype, size);
-    memcpy(buf, data, size);
+    std::memcpy(buf, data, size);
     buf += size;
     return buf;
 }
@@ -560,8 +564,13 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
 #ifdef ENABLE_ENCRYPTION
         const std::set<uint8_t>& GetCryptSections() const { return m_crypt_sections; }
 #endif
+        std::size_t Capacity() const { return GetPacketSize(); }
+        std::size_t Length() const { return GetPacketSize(); }
 
     protected:
+        uint8_t* AllocData(std::size_t size, const uint8_t* data = nullptr);
+        iovec AllocIOVec(std::size_t size, const void* data = nullptr);
+
         enum : uint8_t
         {
             /* FIELDTYPE must NOT conflict with sub-classed packet */
@@ -576,7 +585,7 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
         uint8_t* FindFieldNonConst(uint8_t fieldtype) const;
         const uint8_t* FindField(uint8_t fieldtype) const;
         std::vector<iovec> m_iovec;
-        bool m_cleanup = false;
+        std::vector<std::vector<uint8_t>> m_data;
 #ifdef ENABLE_ENCRYPTION
         //Holds which part of 'm_iovec' should be encrypted by 'CryptPacket'
         std::set<uint8_t> m_crypt_sections;
@@ -799,15 +808,15 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
     using videopacket_t = std::shared_ptr< VideoPacket >;
     
     //desktop block with pointer to data
-    struct desktop_block
+    struct DesktopBlock
     {
         const char* block_data = nullptr;
         uint16_t block_size = 0;
     };
     //blockno -> block
-    using map_block_t = std::map< uint16_t, desktop_block >;
+    using map_block_t = std::map< uint16_t, DesktopBlock >;
     //a fragmented block
-    struct block_fragment
+    struct BlockFragment
     {
         uint16_t block_no = 0;
         uint8_t frag_no = 0;
@@ -816,7 +825,7 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
         uint16_t frag_size = 0;
     };
     //blockno -> fragment
-    using block_frags_t = std::list<block_fragment>;
+    using block_frags_t = std::list<BlockFragment>;
     //blockno -> set(block_nums)
     using map_dup_blocks_t = std::map< uint16_t, std::set<uint16_t> >;
     //blockno -> set(block_nums)
@@ -873,8 +882,8 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
         const char* GetBlock(uint16_t block_no, uint16_t& length) const;
         
         static constexpr uint16_t INVALID_PACKET_INDEX = -1;
-        static constexpr uint16_t BLOCKNO_INDEX_MAX = 0xFFF;
-        static constexpr uint16_t BLOCKNUMS_MAX = 0x1000; // uint12 limit
+        static constexpr uint16_t BLOCKNO_INDEX_DUPLICATE = 0xFFF;
+        static constexpr uint16_t BLOCKNUMS_MAX = 0xFFF; // uint12 limit minus BLOCKNO_INDEX_DUPLICATE
         static constexpr uint16_t WIDTH_MAX = 0xFFFF, HEIGHT_MAX = 0xFFFF; // uint16
 
     private:
@@ -918,20 +927,20 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
     {
         //FIELDTYPE_BLOCKNUMS_AND_SIZES & FIELDTYPE_BLOCKS_DATA
         //FIELDTYPE_BLOCKNUMS_FRAGNO_AND_SIZES & FIELDTYPE_BLOCKS_FRAG_DATA
-        return ((blocks_cnt)? (FIELDVALUE_PREFIX + (blocks_cnt) * 3) + FIELDVALUE_PREFIX : 0) + ((frags_cnt)? (FIELDVALUE_PREFIX + (frags_cnt) * 4) + FIELDVALUE_PREFIX : 0);
+        return (blocks_cnt? (FIELDVALUE_PREFIX + blocks_cnt * 3) + FIELDVALUE_PREFIX : 0) + (frags_cnt? (FIELDVALUE_PREFIX + frags_cnt * 4) + FIELDVALUE_PREFIX : 0);
     }
 
     template<typename T1, typename T2>
     constexpr auto DESKTOPPACKET_BLOCKUSAGE(T1 dup_blocks_cnt, T2  total_blocks)
     {
         //FIELDTYPE_BLOCK_DUP
-        return ((dup_blocks_cnt)? (FIELDVALUE_PREFIX + (((((dup_blocks_cnt) * 2 + (total_blocks)) * 12) % 8) ? ((((dup_blocks_cnt) * 2 + (total_blocks)) * 12) / 8 + 1) : ((((dup_blocks_cnt) * 2 + (total_blocks)) * 12) / 8))) : 0);
+        return (dup_blocks_cnt? (FIELDVALUE_PREFIX + ((((dup_blocks_cnt * 2 + total_blocks) * 12) % 8) ? (((dup_blocks_cnt * 2 + total_blocks) * 12) / 8 + 1) : (((dup_blocks_cnt * 2 + total_blocks) * 12) / 8))) : 0);
     }
 
     template<typename T>
     constexpr auto DESKTOPPACKET_BLOCKRANGEUSAGE(T block_range_cnt) {
         //FIELDTYPE_BLOCK_DUP_RANGE
-        return ((block_range_cnt)? (FIELDVALUE_PREFIX + (((((block_range_cnt) * 3 * 12) % 8)? (((block_range_cnt) * 3 * 12) / 8 + 1) :     ((block_range_cnt) * 3 * 12) / 8))) : 0);
+        return (block_range_cnt? (FIELDVALUE_PREFIX + (((block_range_cnt * 3 * 12) % 8)? ((block_range_cnt * 3 * 12) / 8 + 1) :     (block_range_cnt * 3 * 12) / 8)) : 0);
     }
 
     
@@ -1012,7 +1021,7 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
     {
     public:
         DesktopCursorPacket(uint16_t src_userid, uint32_t time, 
-                            uint8_t session_id, int16_t x, int16_t y);
+                            uint8_t session_id, uint16_t x, uint16_t y);
 
         DesktopCursorPacket(uint8_t kind, const FieldPacket& crypt_pkt,
                             iovec& decrypt_fields)
@@ -1022,8 +1031,8 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
 
         DesktopCursorPacket(const DesktopCursorPacket& packet);
 
-        bool GetSessionCursor(uint16_t* dest_userid, uint8_t* session_id, 
-                              int16_t* x, int16_t* y) const;
+        bool GetSessionCursor(uint16_t* dest_userid, uint8_t* session_id,
+                              uint16_t* x, uint16_t* y) const;
 
         uint8_t GetSessionID() const
         {
@@ -1032,16 +1041,16 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
             return streamid;
         }
 
-        int16_t GetX() const
+        uint16_t GetX() const
         {
-            int16_t v = 0;
+            uint16_t v = 0;
             GetSessionCursor(nullptr, nullptr, &v, nullptr);
             return v;
         }
         
-        int16_t GetY() const
+        uint16_t GetY() const
         {
-            int16_t v = 0;
+            uint16_t v = 0;
             GetSessionCursor(nullptr, nullptr, nullptr, &v);
             return v;
         }
@@ -1123,47 +1132,13 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
         };
     };
 
+} // namespace teamtalk
 
 #if defined(ENABLE_ENCRYPTION)
-
-    constexpr auto  CRYPTKEY_SIZE = 32;
-
-    template < typename PACKETTYPE, uint8_t PACKET_KIND_CRYPT, uint8_t PACKET_KIND_DECRYPTED >
-    class CryptPacket : public FieldPacket
-    {
-        using decrypt_pkt_t = std::unique_ptr< PACKETTYPE >;
-    public:
-        CryptPacket(const PACKETTYPE& p, const std::array<uint8_t, CRYPTKEY_SIZE>& encryptkey);
-        CryptPacket(const char* packet, uint16_t packet_size);
-        CryptPacket(const FieldPacket& packet) : FieldPacket(packet) { assert(GetKind() == packet.GetKind()); }
-        std::unique_ptr< PACKETTYPE > Decrypt(const std::array<uint8_t, CRYPTKEY_SIZE>& decryptkey) const;
-
-        enum : uint8_t
-        {
-            FIELDTYPE_CRYPTDATA = FIELDTYPE_LAST+1,
-        };
-    };
-
 #include "PacketLayout.inl"
-
-    using CryptVoicePacket = CryptPacket<VoicePacket, PACKET_KIND_VOICE_CRYPT, PACKET_KIND_VOICE>;
-    using CryptAudioFilePacket = CryptPacket<AudioFilePacket, PACKET_KIND_MEDIAFILE_AUDIO_CRYPT, PACKET_KIND_MEDIAFILE_AUDIO>;
-
-    using CryptVideoCapturePacket = CryptPacket<VideoCapturePacket, PACKET_KIND_VIDEO_CRYPT, PACKET_KIND_VIDEO>;
-    using CryptVideoFilePacket = CryptPacket<VideoFilePacket, PACKET_KIND_MEDIAFILE_VIDEO_CRYPT, PACKET_KIND_MEDIAFILE_VIDEO>;
-
-    using CryptDesktopPacket = CryptPacket<DesktopPacket, PACKET_KIND_DESKTOP_CRYPT, PACKET_KIND_DESKTOP>;
-
-    using CryptDesktopAckPacket = CryptPacket<DesktopAckPacket, PACKET_KIND_DESKTOP_ACK_CRYPT, PACKET_KIND_DESKTOP_ACK>;
-
-    using CryptDesktopNakPacket = CryptPacket<DesktopNakPacket, PACKET_KIND_DESKTOP_NAK_CRYPT, PACKET_KIND_DESKTOP_NAK>;
-    
-    using CryptDesktopCursorPacket = CryptPacket<DesktopCursorPacket, PACKET_KIND_DESKTOPCURSOR_CRYPT, PACKET_KIND_DESKTOPCURSOR>;
-
-    using CryptDesktopInputPacket = CryptPacket<DesktopInputPacket, PACKET_KIND_DESKTOPINPUT_CRYPT, PACKET_KIND_DESKTOPINPUT>;
-
-    using CryptDesktopInputAckPacket = CryptPacket<DesktopInputAckPacket, PACKET_KIND_DESKTOPINPUT_ACK_CRYPT, PACKET_KIND_DESKTOPINPUT_ACK>;
-    
 #endif
-} // namespace teamtalk
+
+// NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic,readability-magic-numbers,misc-use-anonymous-namespace)
+// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)
+
 #endif

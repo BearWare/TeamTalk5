@@ -25,18 +25,21 @@
 
 #include "CodecCommon.h"
 #include "DesktopSession.h"
-#include "myace/MyACE.h"
 #include "TTAssert.h"
+#include "mystd/MyStd.h"
 
-#include <ace/Time_Value.h>
+#include <ace/ACE.h> // ACE::crc32
 
 #include <cassert>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <memory>
 #include <set>
 #include <vector>
 
+// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,cppcoreguidelines-pro-bounds-pointer-arithmetic)
 constexpr auto MAX_PACKETS_ON_WIRE = 16;
 
 namespace teamtalk {
@@ -54,18 +57,18 @@ audiopackets_t BuildAudioPackets(uint16_t  /*src_userid*/,
         int const h_len = AUDIOPACKET_TYPICAL_VBR_HEADER_SIZE;
         int p_len = h_len + enc_length;
         if(enc_frame_sizes->size() % 2 == 1)
-            p_len += int((enc_frame_sizes->size()*12 / 8) + 1);
+            p_len += static_cast<int>((enc_frame_sizes->size()*12 / 8) + 1);
         else
-            p_len += int(enc_frame_sizes->size()*12 / 8);
+            p_len += static_cast<int>(enc_frame_sizes->size()*12 / 8);
 
-        MYTRACE(ACE_TEXT("Packet prediction for %d is %d bytes\n"), 
+        MYTRACE(TTEXT("Packet prediction for %d is %d bytes\n"), 
             packet_no, p_len);
     }
     else
     {
         int const h_len = AUDIOPACKET_TYPICAL_CBR_HEADER_SIZE;
         int const p_len = h_len + enc_length;
-        MYTRACE(ACE_TEXT("Packet prediction for %d is %d bytes\n"), 
+        MYTRACE(TTEXT("Packet prediction for %d is %d bytes\n"), 
             packet_no, p_len);
     }
     return {};
@@ -88,7 +91,7 @@ audiopackets_t BuildAudioFragments(const AudioPacket& in_packet,
     if(fragments >= 0xFF)
         return result;
 
-    AudioPacket* p = nullptr;
+    audiopacket_t p;
     uint8_t const stream_id = in_packet.GetStreamID();
 
     //WARNING: if FieldPacket is changed these additional fields must be 
@@ -101,26 +104,24 @@ audiopackets_t BuildAudioFragments(const AudioPacket& in_packet,
     {
         //only fragment 0 has framesize info
         std::vector<uint16_t> const frame_sizes = in_packet.GetEncodedFrameSizes();
-        ACE_NEW_RETURN(p, AudioPacket(in_packet.GetKind(),
-                                      in_packet.GetSrcUserID(), 
-                                      in_packet.GetTime(),
-                                      stream_id,
-                                      in_packet.GetPacketNumber(),
-                                      (uint8_t)0, &u8_fragments,
-                                      ptr, max_chunk_size,
-                                      &frame_sizes), 
-                                      result);
+        p = std::make_shared<AudioPacket>(in_packet.GetKind(),
+                                          in_packet.GetSrcUserID(),
+                                          in_packet.GetTime(),
+                                          stream_id,
+                                          in_packet.GetPacketNumber(),
+                                          0, &u8_fragments,
+                                          ptr, max_chunk_size,
+                                          &frame_sizes);
     }
     else
     {
-        ACE_NEW_RETURN(p, AudioPacket(in_packet.GetKind(),
-                                      in_packet.GetSrcUserID(), 
-                                      in_packet.GetTime(),
-                                      stream_id,
-                                      in_packet.GetPacketNumber(),
-                                      (uint8_t)0, &u8_fragments,
-                                      ptr, max_chunk_size), 
-                                      result);
+        p = std::make_shared<AudioPacket>(in_packet.GetKind(),
+                                          in_packet.GetSrcUserID(),
+                                          in_packet.GetTime(),
+                                          stream_id,
+                                          in_packet.GetPacketNumber(),
+                                          0, &u8_fragments,
+                                          ptr, max_chunk_size);
     }
     result.push_back(audiopacket_t(p));
 
@@ -130,21 +131,20 @@ audiopackets_t BuildAudioFragments(const AudioPacket& in_packet,
 
     uint16_t copied = max_chunk_size;
 
-    for(uint8_t i=1;i<(uint8_t)fragments;i++)
+    for(uint8_t i=1;i<static_cast<uint8_t>(fragments);i++)
     {
         uint16_t const copy_size = (copied + max_chunk_size > enc_size)?
             enc_size-copied : max_chunk_size;
 
-        ACE_NEW_RETURN(p, AudioPacket(in_packet.GetKind(),
-                                      in_packet.GetSrcUserID(), 
-                                      in_packet.GetTime(),
-                                      stream_id,
-                                      in_packet.GetPacketNumber(),
-                                      i, nullptr,
-                                      &ptr[copied], copy_size), 
-                                      result);
+        p = std::make_shared<AudioPacket>(in_packet.GetKind(),
+                                          in_packet.GetSrcUserID(),
+                                          in_packet.GetTime(),
+                                          stream_id,
+                                          in_packet.GetPacketNumber(),
+                                          i, nullptr,
+                                          &ptr[copied], copy_size);
         copied += copy_size;
-        result.push_back(audiopacket_t(p));
+        result.push_back(p);
 
         if(dest_userid != 0u)
             p->SetDestUser(dest_userid);
@@ -170,7 +170,7 @@ audiopacket_t ReassembleAudioPacket(const audiofragments_t& fragments,
     uint16_t const packet_no = ii->second->GetPacketNumberAndFragNo(frag_no, &frag_cnt);
 
     //MYTRACE_COND(fragments.size() != frag_cnt,
-    //             ACE_TEXT("Ejected packet %d due to missing fragments. Had %d needed %d\n"),
+    //             TTEXT("Ejected packet %d due to missing fragments. Had %d needed %d\n"),
     //             packet_no, fragments.size(), frag_cnt);
     if(fragments.size() != frag_cnt)
         return {};
@@ -196,17 +196,19 @@ audiopacket_t ReassembleAudioPacket(const audiofragments_t& fragments,
             return {};
     }
     else
+    {
         enc_size = available;
+    }
 
     uint16_t copied = 0;
     uint16_t pktenc_len = 0;
     frag_no = 0;
-    std::vector<char> buf((size_t)enc_size);
+    std::vector<char> buf(static_cast<size_t>(enc_size));
     ii = fragments.find(0);
     while(ii != fragments.end())
     {
         const char* ptr = ii->second->GetEncodedAudio(pktenc_len);
-        if((ptr == nullptr) || (pktenc_len == 0u) || (size_t)copied+(size_t)pktenc_len>buf.size())
+        if((ptr == nullptr) || (pktenc_len == 0u) || static_cast<size_t>(copied)+static_cast<size_t>(pktenc_len)>buf.size())
             break;
         memcpy(&buf[copied], ptr, pktenc_len);
         copied += pktenc_len;
@@ -217,24 +219,22 @@ audiopacket_t ReassembleAudioPacket(const audiofragments_t& fragments,
 
     ii = fragments.find(0);
     const AudioPacket& frag0 = *ii->second;
-    AudioPacket* audpkt = nullptr;
+    audiopacket_t audpkt;
     if(!frame_sizes.empty())
-        ACE_NEW_RETURN(audpkt, AudioPacket(frag0.GetKind(),
-                                           frag0.GetSrcUserID(), //VBR
-                                           frag0.GetTime(), 
-                                           frag0.GetStreamID(), 
-                                           packet_no, 
-                                           buf.data(), uint16_t(buf.size()),
-                                           frame_sizes), 
-                                           audiopacket_t());
+        audpkt = std::make_shared<AudioPacket>(frag0.GetKind(),
+                                               frag0.GetSrcUserID(), //VBR
+                                               frag0.GetTime(),
+                                               frag0.GetStreamID(),
+                                               packet_no,
+                                               buf.data(), uint16_t(buf.size()),
+                                               frame_sizes);
     else
-        ACE_NEW_RETURN(audpkt, AudioPacket(frag0.GetKind(),
-                                           frag0.GetSrcUserID(), 
-                                           frag0.GetTime(), 
-                                           frag0.GetStreamID(), 
-                                           packet_no, 
-                                           buf.data(), uint16_t(buf.size())),
-                                           audiopacket_t());
+        audpkt = std::make_shared<AudioPacket>(frag0.GetKind(),
+                                               frag0.GetSrcUserID(),
+                                               frag0.GetTime(),
+                                               frag0.GetStreamID(),
+                                               packet_no,
+                                               buf.data(), uint16_t(buf.size()));
     //WARNING: if FieldPacket is changed these additional fields must be 
     //added here.
     uint16_t const dest_userid = frag0.GetDestUserID();
@@ -244,7 +244,7 @@ audiopacket_t ReassembleAudioPacket(const audiofragments_t& fragments,
     if(chanid != 0u)
         audpkt->SetChannel(chanid);
 
-    return audiopacket_t(audpkt);
+    return audpkt;
 }
 
 std::vector<uint16_t> GetAudioPacketFrameSizes(const AudioPacket& packet,
@@ -252,7 +252,9 @@ std::vector<uint16_t> GetAudioPacketFrameSizes(const AudioPacket& packet,
 {
     std::vector<uint16_t> frame_sizes;
     if(packet.HasFrameSizes())
+    {
         frame_sizes = packet.GetEncodedFrameSizes();
+    }
     else if(GetAudioCodecFramesPerPacket(codec) > 1)
     {
         uint16_t len = 0;
@@ -285,7 +287,7 @@ videopackets_t BuildVideoPackets(uint8_t kind,
 {
     videopackets_t result;
     uint16_t fragno = 0;
-    auto fragcnt = (uint16_t)(enc_len / max_chunk_size);
+    auto fragcnt = static_cast<uint16_t>(enc_len / max_chunk_size);
     if((enc_len % max_chunk_size) != 0u)
         fragcnt++;
 
@@ -296,53 +298,28 @@ videopackets_t BuildVideoPackets(uint8_t kind,
     if(fragcnt > 1)
     {
         const char* payload_ptr = enc_data;
-        VideoPacket* vp = nullptr;
-        ACE_NEW_RETURN(vp, VideoPacket(kind, src_userid, time, streamid, 
-                                       packet_no, width, height, payload_ptr,
-                                       max_chunk_size, fragcnt),
-                       result);
-        if(vp != nullptr)
-            result.push_back(vp);
+        result.push_back(std::make_unique<VideoPacket>(kind, src_userid, time, streamid,
+                                                       packet_no, width, height, payload_ptr,
+                                                       max_chunk_size, fragcnt));
 
         for(fragno=1;fragno<fragcnt-1;fragno++)
         {
             payload_ptr += max_chunk_size;
-            ACE_NEW_NORETURN(vp, VideoPacket(kind, src_userid, time, streamid, 
-                                             packet_no, payload_ptr,
-                                             max_chunk_size, fragno));
-            if(vp != nullptr)
-                result.push_back(vp);
-            else
-            {
-                for(auto & i : result)
-                    delete i;
-                result.clear();
-                return result;
-            }
+            result.push_back(std::make_unique<VideoPacket>(kind, src_userid, time, streamid,
+                                                           packet_no, payload_ptr,
+                                                           max_chunk_size, fragno));
         }
         payload_ptr += max_chunk_size;
-        auto const remaining = (uint16_t)(enc_len - ((fragcnt - 1) * max_chunk_size));
-        ACE_NEW_NORETURN(vp, VideoPacket(kind, src_userid, time, streamid, 
-                                         packet_no, payload_ptr, 
-                                         remaining, fragno));
-        if(vp != nullptr)
-            result.push_back(vp);
-        else
-        {
-            for(auto & i : result)
-                delete i;
-            result.clear();
-            return result;
-        }
+        auto const remaining = static_cast<uint16_t>(enc_len - ((fragcnt - 1) * max_chunk_size));
+        result.push_back(std::make_unique<VideoPacket>(kind, src_userid, time, streamid,
+                                                       packet_no, payload_ptr,
+                                                       remaining, fragno));
     }
     else
     {
-        VideoPacket* vp = nullptr;
-        ACE_NEW_NORETURN(vp, VideoPacket(kind, src_userid, time, streamid, 
-                                         packet_no, width, height, enc_data,
-                                         enc_len));
-        if(vp != nullptr)
-            result.push_back(vp);
+        result.push_back(std::make_unique<VideoPacket>(kind, src_userid, time, streamid,
+                                                       packet_no, width, height, enc_data,
+                                                       enc_len));
     }
     return result;
 
@@ -386,7 +363,9 @@ bool ReassembleVideoPackets(const video_fragments_t& fragments,
             frame_size += frag_size;
         }
         else
+        {
             return false;
+        }
     }
     enc_frame.resize(frame_size);
     uint32_t copied = 0;
@@ -397,17 +376,19 @@ bool ReassembleVideoPackets(const video_fragments_t& fragments,
         if(frag_ite != fragments.end())
         {
             data = frag_ite->second->GetEncodedData(frag_size);
-            ACE_OS::memcpy(&enc_frame[copied], data, frag_size);
+            std::memcpy(&enc_frame[copied], data, frag_size);
             copied += frag_size;
         }
         else if(i == packet.GetFragmentNo())
         {
             data = packet.GetEncodedData(frag_size);
-            ACE_OS::memcpy(&enc_frame[copied], data, frag_size);
+            std::memcpy(&enc_frame[copied], data, frag_size);
             copied += frag_size;
         }
         else
+        {
             return false;
+        }
     }
     assert(enc_frame.size() == copied);
     return true;
@@ -449,7 +430,10 @@ void UpdateBlocksCRC(const map_blocks_t& blocks,
                 crc32 = ACE::crc32(bi->second.data(), bi->second.size());
                 block_crcs[*si] = crc32;
             }
-            else continue;
+            else
+            {
+                continue;
+            }
         }
 
         //search for duplicate block
@@ -482,7 +466,7 @@ void DuplicateBlocks(const std::set<uint16_t>& dirty_blocks,
     auto si=dirty_blocks.begin();
     for(;si!=dirty_blocks.end();si++)
     {
-        ACE_UINT32 crc32 = 0;
+        uint32_t crc32 = 0;
         auto const bci = block_crcs.find(*si);
         TTASSERT(bci != block_crcs.end());
         if(bci != block_crcs.end())
@@ -511,7 +495,9 @@ void DuplicateBlocks(const std::set<uint16_t>& dirty_blocks,
             TTASSERT(dup_blockno != 0xFFFF);
             auto const dbi = dup_blocks.find(dup_blockno);
             if(dbi != dup_blocks.end())
+            {
                 dbi->second.insert(*si);
+            }
             else
             {
                 std::set<uint16_t> dups;
@@ -532,19 +518,19 @@ void InsertDuplicateBlocks(const map_dup_blocks_t& dup_blocks,
     for(;dbi!=dup_blocks.end();dbi++)
     {
         auto const bi = blocks.find(dbi->first);
-        //MYTRACE(ACE_TEXT("%d => "), dbi->first);
+        //MYTRACE(TTEXT("%d => "), dbi->first);
         TTASSERT(bi != blocks.end());
         if(bi != blocks.end())
         {
             auto ii = dbi->second.begin();
             for(;ii!=dbi->second.end();ii++)
             {
-                //MYTRACE(ACE_TEXT("%d, "), *ii);
+                //MYTRACE(TTEXT("%d, "), *ii);
                 blocks[*ii] = bi->second;
                 updated_blocks.insert(*ii);
             }
         }
-        //MYTRACE(ACE_TEXT("\n"));
+        //MYTRACE(TTEXT("\n"));
     }
 }
 
@@ -566,7 +552,9 @@ bool ExtractBlockRange(const std::set<uint16_t>& blocknums,
             bi++;
         }
         else if(count > 1)
+        {
             break;
+        }
         else
         {
             start_no = *bi;
@@ -610,9 +598,9 @@ desktoppackets_t BuildDesktopPackets(bool new_session,
 
         if(ii->second.size() <= max_chunk_size) //block is small enough
         {
-            desktop_block db;
+            DesktopBlock db;
             db.block_data = ii->second.data();
-            db.block_size = uint16_t(ii->second.size());
+            db.block_size = static_cast<uint16_t>(ii->second.size());
 
             send_blocks[ii->first] = db;
         }
@@ -621,11 +609,11 @@ desktoppackets_t BuildDesktopPackets(bool new_session,
             size_t const n_frags = (ii->second.size() / max_chunk_size) +
                 (((ii->second.size() % max_chunk_size) != 0u) ? 1 : 0);
             assert(n_frags <= 0xFF);
-            auto const frag_cnt = uint8_t(n_frags);
+            auto const frag_cnt = static_cast<uint8_t>(n_frags);
 
             for(uint8_t i=0;i<frag_cnt;i++)
             {
-                block_fragment bf;
+                BlockFragment bf;
                 bf.block_no = ii->first;
                 bf.frag_no = i;
                 bf.frag_cnt = frag_cnt;
@@ -639,7 +627,7 @@ desktoppackets_t BuildDesktopPackets(bool new_session,
 
                 send_frags.push_back(bf);
             }
-            //MYTRACE(ACE_TEXT("Block #%d fragmented into %d\n"), ii->first, frag_cnt);
+            //MYTRACE(TTEXT("Block #%d fragmented into %d\n"), ii->first, frag_cnt);
         }
     }
 
@@ -649,42 +637,38 @@ desktoppackets_t BuildDesktopPackets(bool new_session,
     block_frags_t packet_frags;
     mmap_dup_blocks_t packet_dup_blocks;
 
-    //MYTRACE(ACE_TEXT("Update %u:%d: "), time, packet_index);
+    //MYTRACE(TTEXT("Update %u:%d: "), time, packet_index);
     int send_queue_bytes = SelectDesktopBlocks(new_session, send_blocks, 
                                                send_frags, send_dup_blocks,
                                                packet_blocks, packet_frags,
                                                packet_dup_blocks,
                                                max_payload_size);
     TTASSERT(send_queue_bytes>0);
-    //MYTRACE(ACE_TEXT("\nTotal: %d\n"), send_queue_bytes);
+    //MYTRACE(TTEXT("\nTotal: %d\n"), send_queue_bytes);
     if(new_session)
     {
-        DesktopPacket* p = nullptr;
-        ACE_NEW_NORETURN(p, DesktopPacket(src_userid, time,
-                                          dwnd.session_id,
-                                          dwnd.width, dwnd.height, 
-                                          (uint8_t)dwnd.rgb_mode,
-                                          packet_index++,
-                                          0,//specified in UpdatePacketCount()
-                                          packet_blocks, packet_frags,
-                                          packet_dup_blocks));
-
-        result.push_back(desktoppacket_t(p));
+        auto p = std::make_shared<DesktopPacket>(src_userid, time,
+                                                 dwnd.session_id,
+                                                 dwnd.width, dwnd.height,
+                                                 static_cast<uint8_t>(dwnd.rgb_mode),
+                                                 packet_index++,
+                                                 0,//specified in UpdatePacketCount()
+                                                 packet_blocks, packet_frags,
+                                                 packet_dup_blocks);
         packets_size += p->GetPacketSize();
+        result.push_back(std::move(p));
     }
     else
     {
-        DesktopPacket* p = nullptr;
-        ACE_NEW_NORETURN(p, DesktopPacket(src_userid, time,
-                                          dwnd.session_id,
-                                          packet_index++,
-                                          0, //specified in UpdatePacketCount()
-                                          packet_blocks, 
-                                          packet_frags,
-                                          packet_dup_blocks));
-
-        result.push_back(desktoppacket_t(p));
+        auto p = std::make_shared<DesktopPacket>(src_userid, time,
+                                                 dwnd.session_id,
+                                                 packet_index++,
+                                                 0, //specified in UpdatePacketCount()
+                                                 packet_blocks,
+                                                 packet_frags,
+                                                 packet_dup_blocks);
         packets_size += p->GetPacketSize();
+        result.push_back(std::move(p));
     }
 
     packet_blocks.clear();
@@ -693,30 +677,28 @@ desktoppackets_t BuildDesktopPackets(bool new_session,
 
     while((!send_blocks.empty()) || (!send_frags.empty()) || (!send_dup_blocks.empty()))
     {
-        //MYTRACE(ACE_TEXT("Update %u:%d: "), time, packet_index);
+        //MYTRACE(TTEXT("Update %u:%d: "), time, packet_index);
         send_queue_bytes = SelectDesktopBlocks(false, send_blocks, send_frags,
                                                send_dup_blocks, packet_blocks, 
                                                packet_frags, packet_dup_blocks,
                                                max_payload_size);
-        //MYTRACE(ACE_TEXT("\nTotal: %d\n"), send_queue_bytes);
+        //MYTRACE(TTEXT("\nTotal: %d\n"), send_queue_bytes);
         TTASSERT(send_queue_bytes>0);
         TTASSERT(send_queue_bytes <= max_chunk_size + FIELDHEADER_PAYLOAD);
 
-        DesktopPacket* p = nullptr;
-        ACE_NEW_NORETURN(p, DesktopPacket(src_userid, time,
-                                          dwnd.session_id,
-                                          packet_index++,
-                                          0, //specified in UpdatePacketCount()
-                                          packet_blocks, 
-                                          packet_frags,
-                                          packet_dup_blocks));
-
+        auto p = std::make_shared<DesktopPacket>(src_userid, time,
+                                                 dwnd.session_id,
+                                                 packet_index++,
+                                                 0, //specified in UpdatePacketCount()
+                                                 packet_blocks,
+                                                 packet_frags,
+                                                 packet_dup_blocks);
         packet_blocks.clear();
         packet_frags.clear();
         packet_dup_blocks.clear();
 
-        result.push_back(desktoppacket_t(p));
         packets_size += p->GetPacketSize();
+        result.push_back(std::move(p));
     }
 
     //now specify packet count for update
@@ -746,7 +728,7 @@ int SelectDesktopBlocks(bool initial_desktoppacket,
 
     int send_queue_bytes = 0;
     int old_fields_usage = 0;
-    int new_fields_usage;
+    int new_fields_usage = 0;
     int data_usage = 0;
     int fields_usage = 0;
     int blocks_cnt = 0;
@@ -777,7 +759,9 @@ int SelectDesktopBlocks(bool initial_desktoppacket,
             send_blocks.erase(blocks_ite++);
         }
         else
+        {
             blocks_ite++;
+        }
     }
 
     //select the fragments which can fit in a packet
@@ -800,7 +784,9 @@ int SelectDesktopBlocks(bool initial_desktoppacket,
             send_frags.erase(frags_ite++);
         }
         else
+        {
             frags_ite++;
+        }
     }
 
     int single_blocks = 0;
@@ -830,14 +816,17 @@ int SelectDesktopBlocks(bool initial_desktoppacket,
                 if(dub_ite->second.empty())
                     send_dup_blocks.erase(dub_ite++);
             }
-            else dub_ite++;
+            else
+            {
+                dub_ite++;
+            }
         }
         else
         {
             old_fields_usage = DESKTOPPACKET_BLOCKUSAGE(single_blocks_cnt,
                                                         single_blocks);
             new_fields_usage = DESKTOPPACKET_BLOCKUSAGE(single_blocks_cnt+1, 
-                                        single_blocks + int(dub_ite->second.size()));
+                                        single_blocks + static_cast<int>(dub_ite->second.size()));
             int const diff_usage = new_fields_usage - old_fields_usage;
             TTASSERT(diff_usage>0);
             if(send_queue_bytes + diff_usage <= max_payload_size)
@@ -845,11 +834,14 @@ int SelectDesktopBlocks(bool initial_desktoppacket,
                 send_queue_bytes += diff_usage;
                 fields_usage += diff_usage;
                 packet_dup_blocks.insert(dup_block_pair_t(dub_ite->first, dub_ite->second));
-                single_blocks += int(dub_ite->second.size());
+                single_blocks += static_cast<int>(dub_ite->second.size());
                 single_blocks_cnt++;
                 send_dup_blocks.erase(dub_ite++);
             }
-            else dub_ite++;
+            else
+            {
+                dub_ite++;
+            }
         }
     }
 
@@ -863,12 +855,12 @@ int SelectDesktopBlocks(bool initial_desktoppacket,
     TTASSERT(new_fields_usage + data_usage == send_queue_bytes);
 #endif
 
-    //MYTRACE(ACE_TEXT("\nRanges: %d, single entries: %d, single blocks: %d"),
+    //MYTRACE(TTEXT("\nRanges: %d, single entries: %d, single blocks: %d"),
     //        range_cnt, single_blocks_cnt, single_blocks);
-    //MYTRACE(ACE_TEXT("\nData usage: %d, field usage: %d"), data_usage,
+    //MYTRACE(TTEXT("\nData usage: %d, field usage: %d"), data_usage,
     //    new_fields_usage);
 
-    TTASSERT(send_queue_bytes <= max_payload_size);
+    TTASSERT(std::cmp_less_equal(send_queue_bytes, max_payload_size));
     TTASSERT(send_queue_bytes > 0);
     return send_queue_bytes;
 }
@@ -932,7 +924,9 @@ void ReassembleDesktopBlocks(map_desktoppacket_t& frag_packets,
             frag_packets.erase(ii++);
         }
         else
+        {
             ii++;
+        }
     }
 }
 
@@ -967,7 +961,10 @@ int RemoveObsoleteDesktopPackets(const DesktopPacket& packet,
             packets.erase(ii++);
             count++;
         }
-        else ii++;
+        else
+        {
+            ii++;
+        }
     }
     return count;
 }
@@ -992,11 +989,11 @@ void DesktopTransmitter::AddSentDesktopPacket(const DesktopPacket& packet)
     uint16_t const packet_no = packet.GetPacketIndex();
 
     //MYTRACE_COND(m_sent_pkts.find(packet_no) == m_sent_pkts.end(),
-    //    ACE_TEXT("Desktop tx %d:%u - pkt index %d, %u\n"),
+    //    TTEXT("Desktop tx %d:%u - pkt index %d, %u\n"),
     //    GetSessionID(), GetUpdateID(), packet_no, GETTIMESTAMP());
 
     MYTRACE_COND(m_sent_pkts.find(packet_no) != m_sent_pkts.end(),
-        ACE_TEXT("Desktop tx retransmitting %d:%u - pkt index %d, %u\n"),
+        TTEXT("Desktop tx retransmitting %d:%u - pkt index %d, %u\n"),
         GetSessionID(), GetUpdateID(), packet_no, GETTIMESTAMP());
     TTASSERT(packet.GetTime() == GetUpdateID());
 
@@ -1023,7 +1020,7 @@ bool DesktopTransmitter::ProcessDesktopAckPacket(const DesktopAckPacket& ack_pac
 {
     uint32_t const tm = GETTIMESTAMP();
     //static int ack_size = ack_packet.GetPacketSize();
-    //MYTRACE(ACE_TEXT("Ack Packet is %d bytes\n"), ack_size);
+    //MYTRACE(TTEXT("Ack Packet is %d bytes\n"), ack_size);
     //if(ack_packet.GetPacketSize()> ack_size)
     //    ack_size = ack_packet.GetPacketSize();
 
@@ -1041,21 +1038,21 @@ bool DesktopTransmitter::ProcessDesktopAckPacket(const DesktopAckPacket& ack_pac
     if(!ack_packet.GetPacketsAcked(packet_nums))
         return false;
     //{
-    //MYTRACE(ACE_TEXT("Ack'ed: "));
+    //MYTRACE(TTEXT("Ack'ed: "));
     //std::set<uint16_t>::const_iterator ii = packet_nums.begin();
     //while(ii != packet_nums.end())
     //{
-    //    MYTRACE(ACE_TEXT("%d,"), *ii);
+    //    MYTRACE(TTEXT("%d,"), *ii);
     //    ii++;
     //}
-    //MYTRACE(ACE_TEXT("\n"));
+    //MYTRACE(TTEXT("\n"));
     //}
     TTASSERT(!packet_nums.empty());
     if(packet_nums.empty())
         return true;
 
     //remove packets which have been reported ack'ed
-    //MYTRACE(ACE_TEXT("Ack'ed "));
+    //MYTRACE(TTEXT("Ack'ed "));
     auto dpi = m_sent_pkts.begin();
     while(dpi != m_sent_pkts.end())
     {
@@ -1063,7 +1060,7 @@ bool DesktopTransmitter::ProcessDesktopAckPacket(const DesktopAckPacket& ack_pac
 
         if(packet_nums.contains(ack_packetno))
         {
-            //MYTRACE(ACE_TEXT("%d,"), (int)packetno);
+            //MYTRACE(TTEXT("%d,"), (int)packetno);
             m_sent_times.erase(ack_packetno);
             m_acked_missing.erase(ack_packetno);
 
@@ -1072,7 +1069,7 @@ bool DesktopTransmitter::ProcessDesktopAckPacket(const DesktopAckPacket& ack_pac
             if(sti != m_sent_ack_times.end())
             {
                 m_pingtime = std::max(GETTIMESTAMP() - sti->second, m_pingtime);
-                m_pingtime = std::max((uint32_t)1, m_pingtime);
+                m_pingtime = std::max(static_cast<uint32_t>(1), m_pingtime);
                 
                 m_sent_ack_times.erase(ack_packetno);
             }
@@ -1084,26 +1081,31 @@ bool DesktopTransmitter::ProcessDesktopAckPacket(const DesktopAckPacket& ack_pac
             
             TTASSERT(!m_sent_pkts.empty() || m_tx_count>0);
             //never allow more than MAX_PACKETS_ON_WIRE packets on the wire
-            if((int)m_sent_pkts.size() >= MAX_PACKETS_ON_WIRE)
+            if(static_cast<int>(m_sent_pkts.size()) >= MAX_PACKETS_ON_WIRE)
                 m_tx_count = 0;
-            else if((int)m_sent_pkts.size() + m_tx_count >= MAX_PACKETS_ON_WIRE)
-                m_tx_count = MAX_PACKETS_ON_WIRE - (int)m_sent_pkts.size();
+            else if(static_cast<int>(m_sent_pkts.size()) + m_tx_count >= MAX_PACKETS_ON_WIRE)
+                m_tx_count = MAX_PACKETS_ON_WIRE - static_cast<int>(m_sent_pkts.size());
 
             TTASSERT(m_tx_count>=0);
             TTASSERT(m_tx_count<=MAX_PACKETS_ON_WIRE);
-            //MYTRACE(ACE_TEXT("Ack'ed desktop packet %d, tx_count is now %d\n"), ack_packetno, m_tx_count);
+            //MYTRACE(TTEXT("Ack'ed desktop packet %d, tx_count is now %d\n"), ack_packetno, m_tx_count);
             TTASSERT(!m_sent_pkts.empty() || m_tx_count>0);
         }
-        else dpi++;
+        else
+        {
+            dpi++;
+        }
     }
-    //MYTRACE(ACE_TEXT("\n"));
+    //MYTRACE(TTEXT("\n"));
 
     //store max packet
     uint16_t const max_packet_no = *(--packet_nums.end());
 
-    //store which packets have been reported missing (holes in packet order)
-    for(uint16_t packet_no=0;packet_no<=max_packet_no;packet_no++)
+    //store which packets have been reported missing (holes in packet order).
+    //int so the loop ends when max_packet_no is 0xFFFF
+    for(int i=0;i<=max_packet_no;i++)
     {
+        auto const packet_no = static_cast<uint16_t>(i);
         if(packet_nums.contains(packet_no))
             continue;
 
@@ -1121,9 +1123,11 @@ bool DesktopTransmitter::ProcessDesktopAckPacket(const DesktopAckPacket& ack_pac
                 m_tx_count = std::max(m_tx_count, 0);
         }
         else
+        {
             ali->second++;
+        }
     }
-//     MYTRACE(ACE_TEXT("Ack took %u, max packet index %d\n"), GETTIMESTAMP() - tm, max_packet_no);
+//     MYTRACE(TTEXT("Ack took %u, max packet index %d\n"), GETTIMESTAMP() - tm, max_packet_no);
 
     TTASSERT(!m_sent_pkts.empty() || m_tx_count>0);
 
@@ -1183,7 +1187,7 @@ void DesktopTransmitter::GetDupAckLostDesktopPackets(desktoppackets_t& packets)
                     m_tx_count--;
                     AddSentDesktopPacket(*dpi->second);
 
-                    MYTRACE(ACE_TEXT("Desktop packet %d in session %d:%u DUP ack lost, tx_count is %d\n"),
+                    MYTRACE(TTEXT("Desktop packet %d in session %d:%u DUP ack lost, tx_count is %d\n"),
                         dpi->first, GetSessionID(), GetUpdateID(), m_tx_count);
                 }
             }
@@ -1192,17 +1196,17 @@ void DesktopTransmitter::GetDupAckLostDesktopPackets(desktoppackets_t& packets)
     }
 }
 
-void DesktopTransmitter::GetLostDesktopPackets(const ACE_Time_Value& rtx_timeout,
+void DesktopTransmitter::GetLostDesktopPackets(std::chrono::milliseconds rtx_timeout,
                                                desktoppackets_t& packets, int count)
 {
-    uint32_t const rtx_ms = rtx_timeout.msec();
+    uint32_t const rtx_ms = static_cast<uint32_t>(rtx_timeout.count());
     uint32_t const cur_time = GETTIMESTAMP();
     map_sent_time_t::const_iterator ii;
     for(ii=m_sent_times.begin();ii != m_sent_times.end() && count-->0;ii++)
     {
         if(W32_GEQ(cur_time, ii->second + rtx_ms))
         {
-            MYTRACE(ACE_TEXT("Desktop packet %d in session %d:%u lost by %d, tx_count is %d\n"),
+            MYTRACE(TTEXT("Desktop packet %d in session %d:%u lost by %d, tx_count is %d\n"),
                     ii->first, GetSessionID(), GetUpdateID(),
                     cur_time - ii->second, m_tx_count);
             auto const dpi = m_sent_pkts.find(ii->first);
@@ -1214,7 +1218,7 @@ void DesktopTransmitter::GetLostDesktopPackets(const ACE_Time_Value& rtx_timeout
             }
         }
     }
-//     MYTRACE(ACE_TEXT("Sent packets %d, queued packets %d, tx_count = %d\n"), 
+//     MYTRACE(TTEXT("Sent packets %d, queued packets %d, tx_count = %d\n"), 
 //             m_sent_pkts.size(), m_queued_pkts.size(), m_tx_count);
     
     //'m_sent_pkts' is not filled unless a transmission is successful,
@@ -1252,10 +1256,9 @@ void GetPacketRanges(const std::set<uint16_t>& packet_indexes,
     }
 }
 
-ACE_Time_Value GetDesktopPacketRTxTimeout(int udp_pingtime)
+std::chrono::milliseconds GetDesktopPacketRTxTimeout(int udp_pingtime)
 {
-    ACE_Time_Value rtx_timeout(udp_pingtime / 1000, (udp_pingtime % 1000) * 1000);
-    rtx_timeout *= 4; //RTX is set to 4 * round-trip
+    auto rtx_timeout = std::chrono::milliseconds(udp_pingtime * 4); //RTX is set to 4 * round-trip
     if(rtx_timeout < DESKTOP_RTX_MIN_TIMEOUT)
         rtx_timeout = DESKTOP_RTX_MIN_TIMEOUT;
     return rtx_timeout;
@@ -1268,3 +1271,5 @@ DesktopNakTransmitter::DesktopNakTransmitter(uint8_t session_id, uint32_t upd_ti
 }
 
 } //namespace teamtalk
+
+// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,cppcoreguidelines-pro-bounds-pointer-arithmetic)

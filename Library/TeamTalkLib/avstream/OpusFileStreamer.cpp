@@ -22,16 +22,14 @@
  */
 
 #include "OpusFileStreamer.h"
-
 #include "codec/OggFileIO.h"
-#include "myace/MyACE.h"
 #include "mystd/MyStd.h"
 
 #include <cassert>
 #include <cstdint>
 #include <vector>
 
-bool GetOpusFileMediaFileProp(const ACE_TString& filename, MediaFileProp& mfp)
+bool GetOpusFileMediaFileProp(const tstring& filename, MediaFileProp& mfp)
 {
     OpusDecFile odf;
     if (odf.Open(filename))
@@ -44,7 +42,7 @@ bool GetOpusFileMediaFileProp(const ACE_TString& filename, MediaFileProp& mfp)
     return false;
 }
 
-OpusFileStreamer::OpusFileStreamer(const ACE_TString& filename, const MediaStreamOutput& out_prop)
+OpusFileStreamer::OpusFileStreamer(const tstring& filename, const MediaStreamOutput& out_prop)
     : MediaFileStreamer(filename, out_prop)
 {
 }
@@ -72,7 +70,7 @@ void OpusFileStreamer::Run()
     }
 
     // max opus frame size is 120 msec
-    std::vector<short> framebuf(size_t(m_decoder.GetSampleRate()) * m_decoder.GetChannels());
+    std::vector<short> framebuf(static_cast<size_t>(m_decoder.GetSampleRate()) * m_decoder.GetChannels());
     std::vector<short> resample_framebuf;
 
     if (infmt != m_media_out.audio)
@@ -83,7 +81,7 @@ void OpusFileStreamer::Run()
             m_open.set(false);
             return;
         }
-        resample_framebuf.resize(size_t(m_media_out.audio.samplerate) * m_media_out.audio.channels);
+        resample_framebuf.resize(static_cast<size_t>(m_media_out.audio.samplerate) * m_media_out.audio.channels);
     }
 
     // setup the audio format of input file
@@ -96,7 +94,7 @@ void OpusFileStreamer::Run()
     InitBuffers();
 
     //wait for start signal
-    MYTRACE(ACE_TEXT("OpusFileStreamer waiting to start streaming: %s\n"), m_media_in.filename.c_str());
+    MYTRACE(TTEXT("OpusFileStreamer waiting to start streaming: %s\n"), m_media_in.filename.c_str());
     bool start = false;
     m_run.get(start);
 
@@ -120,7 +118,7 @@ void OpusFileStreamer::Run()
             auto pausetime = GETTIMESTAMP();
             if ((m_run.get(start) >= 0 && !start) || m_stop)
             {
-                MYTRACE(ACE_TEXT("Media playback aborted during pause\n"));
+                MYTRACE(TTEXT("Media playback aborted during pause\n"));
                 break;
             }
 
@@ -128,7 +126,7 @@ void OpusFileStreamer::Run()
             status = MEDIASTREAM_STARTED;
 
             pausetime = GETTIMESTAMP() - pausetime;
-            MYTRACE_COND(pausetime > 0, ACE_TEXT("Paused %s for %u msec\n"), m_media_in.filename.c_str(), pausetime);
+            MYTRACE_COND(pausetime > 0, TTEXT("Paused %s for %u msec\n"), m_media_in.filename.c_str(), pausetime);
 
             totalpausetime += pausetime;
         }
@@ -174,7 +172,7 @@ void OpusFileStreamer::Run()
         bool submitted = false;
         if (m_resampler)
         {
-            assert(resample_framebuf.size());
+            assert(!resample_framebuf.empty());
             int const outsamples = m_resampler->Resample(framebuf.data(), framesize, resample_framebuf.data(), m_media_out.audio.samplerate);
             assert(outsamples > 0);
             auto resampleindex = CalcSamples(infmt.samplerate, sampleindex, m_media_out.audio.samplerate);
@@ -189,7 +187,7 @@ void OpusFileStreamer::Run()
             submitted = QueueAudio(frm);
         }
 
-        MYTRACE_COND(!submitted, ACE_TEXT("Failed to submit OPUS audio from media streamer. File: %s. Elapsed: %u\n"),
+        MYTRACE_COND(!submitted, TTEXT("Failed to submit OPUS audio from media streamer. File: %s. Elapsed: %u\n"),
                      m_media_in.filename.c_str(), m_media_in.elapsed_ms);
 
         // update elapsed
