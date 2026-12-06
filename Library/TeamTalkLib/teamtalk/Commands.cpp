@@ -323,8 +323,12 @@ namespace teamtalk {
                 codec.opus.frames_per_packet = 1;
             if (codec_type.size() > 12)
                 codec.opus.enable_dred = (codec_type[12] != 0);
+            else
+                codec.opus.enable_dred = false;
             if (codec_type.size() > 13)
                 codec.opus.enable_osce = (codec_type[13] != 0);
+            else
+                codec.opus.enable_osce = false;
             codec.codec = CODEC_OPUS;
             return true;
         default :

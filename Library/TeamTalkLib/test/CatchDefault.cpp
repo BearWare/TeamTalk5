@@ -1597,6 +1597,40 @@ TEST_CASE("OPUSStreamer")
 
 #endif
 
+TEST_CASE("OPUS codec command property DRED/OSCE")
+{
+    teamtalk::AudioCodec codec;
+    codec.codec = teamtalk::CODEC_OPUS;
+    codec.opus.samplerate = 48000;
+    codec.opus.channels = 1;
+    codec.opus.application = 2048;
+    codec.opus.complexity = 10;
+    codec.opus.bitrate = 32000;
+    codec.opus.frame_size = 960;
+    codec.opus.frames_per_packet = 1;
+    codec.opus.enable_dred = true;
+    codec.opus.enable_osce = true;
+
+    tstring cmd = TTEXT("makechannel");
+    teamtalk::AppendProperty(TTEXT("audiocodec"), codec, cmd);
+    teamtalk::mstrings_t properties;
+    teamtalk::ExtractProperties(cmd, properties);
+    teamtalk::AudioCodec parsed;
+    REQUIRE(teamtalk::GetProperty(properties, TTEXT("audiocodec"), parsed));
+    CHECK(parsed == codec);
+
+    // property from a peer without DRED/OSCE must not keep previous values
+    tstring oldcmd = TTEXT("makechannel");
+    teamtalk::AppendProperty(TTEXT("audiocodec"),
+                             std::vector<int>{teamtalk::CODEC_OPUS, 48000, 1, 2048, 10, 0, 0, 32000, 0, 0, 960, 1},
+                             oldcmd);
+    teamtalk::mstrings_t oldproperties;
+    teamtalk::ExtractProperties(oldcmd, oldproperties);
+    REQUIRE(teamtalk::GetProperty(oldproperties, TTEXT("audiocodec"), parsed));
+    CHECK(!parsed.opus.enable_dred);
+    CHECK(!parsed.opus.enable_osce);
+}
+
 #if defined(ENABLE_OPUS)
 TEST_CASE("OpusDREDOSCEEncDec")
 {
