@@ -25,16 +25,13 @@
 
 #include "mystd/MyStd.h"
 
-#include <ace/OS_NS_Thread.h>
-#include <ace/Thread_Manager.h>
-
 #include <algorithm>
 #include <cassert>
 #include <cstddef>
+#include <future>
 #include <iterator>
-#include <set>
-
-using namespace std;
+#include <system_error>
+#include <thread>
 
 HotKey *HotKey::Instance()
 {
@@ -51,7 +48,7 @@ void HotKey::RegisterHotKey(const HotKeyHook& hotkey)
     assert(hotkey.listener);
     for(auto & m_hotkey : m_hotkeys)
     {
-        if(    m_hotkey.hotkeyid == hotkey.hotkeyid && 
+        if (m_hotkey.hotkeyid == hotkey.hotkeyid && 
             m_hotkey.listener == hotkey.listener)
             UnregisterHotKey(hotkey.listener, hotkey.hotkeyid);
     }
@@ -75,12 +72,15 @@ void HotKey::KeyToggle(UINT vkcode, BOOL keydown)
     {
         m_ActiveKeys.insert(vkcode);
 
-        for (auto &m_hotkey : m_hotkeys) {
-            if (!m_hotkey.active) {
+        for (auto &m_hotkey : m_hotkeys)
+        {
+            if (!m_hotkey.active)
+            {
                 intset_t res;
                 std::ranges::set_intersection(m_hotkey.keys, m_ActiveKeys, std::inserter(res, res.begin()));
                 assert(m_hotkey.listener);
-                if (res.size() == m_hotkey.keys.size()) {
+                if (res.size() == m_hotkey.keys.size())
+                {
                     m_hotkey.listener->OnHotKeyActive(m_hotkey.hotkeyid);
                     m_hotkey.active = true;
                     MYTRACE(TTEXT("HK Active %d\n"), m_hotkey.hotkeyid);
@@ -99,10 +99,10 @@ void HotKey::KeyToggle(UINT vkcode, BOOL keydown)
     {
         m_ActiveKeys.erase(vkcode);
 
-        for (auto & m_hotkey : m_hotkeys) {
+        for (auto & m_hotkey : m_hotkeys)
+        {
             assert(m_hotkey.listener);
-            if(m_hotkey.active && 
-                m_hotkey.keys.contains(vkcode))
+            if (m_hotkey.active &&  m_hotkey.keys.contains(vkcode))
             {
                 MYTRACE(TTEXT("HK Inactive %d\n"), m_hotkey.hotkeyid);
                 m_hotkey.listener->OnHotKeyInactive(m_hotkey.hotkeyid);
@@ -110,7 +110,7 @@ void HotKey::KeyToggle(UINT vkcode, BOOL keydown)
             }
         }
 
-        if(!m_keyTesters.empty())
+        if (!m_keyTesters.empty())
         {
             keytesters_t::iterator ite;
             for(ite=m_keyTesters.begin();ite!=m_keyTesters.end();ite++)
@@ -121,7 +121,8 @@ void HotKey::KeyToggle(UINT vkcode, BOOL keydown)
 
 int HotKey::IsHotKeyActive(HotKeyListener *listener, int hotkeyid)
 {
-    for (auto &m_hotkey : m_hotkeys) {
+    for (auto &m_hotkey : m_hotkeys)
+    {
         if (m_hotkey.listener == listener && m_hotkey.hotkeyid == hotkeyid)
             return static_cast<int>(m_hotkey.active);
     }
@@ -162,8 +163,6 @@ BOOL HotKey::HotKeyExists(HotKeyListener *listener, int hotkeyid)
     return FALSE;
 }
 
-
-
 //For hotkey hooks
 static HHOOK hKeyHook = nullptr;
 static HHOOK hMouseHook = nullptr;
@@ -184,23 +183,20 @@ static LRESULT CALLBACK KeyHookProc(int nCode, WPARAM wParam, LPARAM lParam)
             HOTKEY->KeyToggle(static_cast<UINT>(wParam), TRUE);
         }
     }
-    return CallNextHookEx(hKeyHook,
-                           nCode,
-                           wParam,
-                           lParam); //pass control to next hook in the hook chain.
+    return CallNextHookEx(hKeyHook, nCode, wParam, lParam); //pass control to next hook in the hook chain.
 }
 
 /* low level key hook for win2k - xp */
 
 static std::set<DWORD> activekeys;
 
-static LRESULT CALLBACK LowLevelKeyHookProc(  int nCode,     // hook code
-                                                                         WPARAM wParam, // message identifier
-                                                                         LPARAM lParam  // message data
-                                                                         )
+static LRESULT CALLBACK LowLevelKeyHookProc(int nCode,     // hook code
+                                            WPARAM wParam, // message identifier
+                                            LPARAM lParam)  // message data
 {
     if (wParam == WM_KEYDOWN || wParam == WM_KEYUP || wParam == WM_SYSKEYDOWN
-        || wParam == WM_SYSKEYUP) {
+        || wParam == WM_SYSKEYUP)
+    {
         auto *lp = reinterpret_cast<KBDLLHOOKSTRUCT *>(lParam);
         LPARAM const code = lp->scanCode;
         auto const ite = activekeys.find(lp->vkCode);
@@ -227,10 +223,9 @@ static LRESULT CALLBACK LowLevelKeyHookProc(  int nCode,     // hook code
 
 static std::set<DWORD> activebuttons;
 
-static LRESULT CALLBACK LowLevelMouseHookProc(  int nCode,     // hook code
-                                                                             WPARAM wParam, // message identifier
-                                                                             LPARAM lParam  // message data
-                                                                             )
+static LRESULT CALLBACK LowLevelMouseHookProc(int nCode,     // hook code
+                                              WPARAM wParam, // message identifier
+                                              LPARAM lParam)  // message data
 {
     if(nCode == HC_ACTION)
     {
@@ -272,70 +267,76 @@ static LRESULT CALLBACK LowLevelMouseHookProc(  int nCode,     // hook code
     return CallNextHookEx(hMouseHook,nCode,wParam,lParam);
 }
 
-struct HookInfo
+static DWORD dwHookThreadID = 0;
+static std::thread hookThread;
+
+static void HookLoop(HINSTANCE hInstance, BOOL bLowLevel, std::promise<BOOL> startup)
 {
-    HINSTANCE hInstance;
-    BOOL bLowLevel;
-    int nResult;
-};
-
-static ACE_thread_t dwHookThreadID = 0;
-
-static ACE_THR_FUNC_RETURN HookLoop(void *arg)
-{
-    auto* hook = static_cast<HookInfo*> (arg);
-
-    hKeyHook = SetWindowsHookEx( WH_KEYBOARD_LL,
-        LowLevelKeyHookProc,
-        hook->hInstance,
-        NULL);
-    assert(hKeyHook);
-
-    int const nMouseHook = (hook->bLowLevel != 0) ? WH_MOUSE_LL : WH_MOUSE;
-    hMouseHook = SetWindowsHookEx( nMouseHook,
-        LowLevelMouseHookProc,
-        hook->hInstance,
-        NULL);
-    assert(hMouseHook);
-
-    hook->nResult = static_cast<int>((static_cast<int>(hMouseHook != nullptr) != 0) && hKeyHook != nullptr);
-
     MSG msg = {};
-    while (GetMessage(&msg, nullptr, NULL, NULL) && msg.message != WM_QUIT)
-        return 0;
+    PeekMessage(&msg, nullptr, WM_USER, WM_USER, PM_NOREMOVE);
+    dwHookThreadID = GetCurrentThreadId();
 
-    return 1;
+    hKeyHook = SetWindowsHookEx(WH_KEYBOARD_LL,
+                                LowLevelKeyHookProc,
+                                hInstance,
+                                0);
+    int const nMouseHook = (bLowLevel != 0) ? WH_MOUSE_LL : WH_MOUSE;
+    hMouseHook = SetWindowsHookEx(nMouseHook,
+                                  LowLevelMouseHookProc,
+                                  hInstance,
+                                  0);
+
+    if (hKeyHook == nullptr || hMouseHook == nullptr)
+    {
+        if (hMouseHook != nullptr)
+            UnhookWindowsHookEx(hMouseHook);
+        hMouseHook = nullptr;
+        if (hKeyHook != nullptr)
+            UnhookWindowsHookEx(hKeyHook);
+        hKeyHook = nullptr;
+        startup.set_value(FALSE);
+        return;
+    }
+
+    startup.set_value(TRUE);
+
+    while (GetMessage(&msg, nullptr, 0, 0) > 0) {
+    }
 }
-
 
 BOOL InstallHook(HINSTANCE hInstance, BOOL bLLMouseHook)
 {
     assert(dwHookThreadID == 0);
-    if(dwHookThreadID != 0u)
+    if (dwHookThreadID != 0u)
         return FALSE;
 
-    HookInfo info;
-    info.hInstance = hInstance;
-    info.bLowLevel = bLLMouseHook;
-    info.nResult = -1;
+    std::promise<BOOL> startup;
+    std::future<BOOL> result = startup.get_future();
+    try {
+        hookThread = std::thread(HookLoop, hInstance, bLLMouseHook, std::move(startup));
+    }
+    catch (const std::system_error&) {
+        return FALSE;
+    }
 
-    if (ACE_Thread_Manager::instance()->spawn(HookLoop,
-                                              &info,
-                                              THR_NEW_LWP | THR_JOINABLE | THR_INHERIT_SCHED,
-                                              &dwHookThreadID)
-        < 0)
-        return 0;
-
-    while(info.nResult == -1)Sleep(10);
-
-    return static_cast<BOOL>(hKeyHook != nullptr && hMouseHook != nullptr);
+    BOOL const success = result.get();
+    if (success == FALSE) {
+        hookThread.join();
+        dwHookThreadID = 0;
+    }
+    return success;
 }
 
 void RemoveHook()
 {
-    if (dwHookThreadID != 0u) {
-        BOOL const bRet = PostThreadMessage(dwHookThreadID, WM_QUIT, 0, 0);
-        assert(bRet);
+    if (hookThread.joinable())
+    {
+        if (dwHookThreadID != 0u)
+        {
+            BOOL const bRet = PostThreadMessage(dwHookThreadID, WM_QUIT, 0, 0);
+            assert(bRet);
+        }
+        hookThread.join();
         dwHookThreadID = 0;
     }
 
@@ -346,4 +347,3 @@ void RemoveHook()
         UnhookWindowsHookEx(hKeyHook);
     hKeyHook = nullptr;
 }
-
