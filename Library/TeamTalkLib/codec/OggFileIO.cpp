@@ -25,8 +25,8 @@
 #include "mystd/MyStd.h"
 
 #include <array>
-#include <cstring>
 #include <cassert>
+#include <cstring>
 
 OggOutput::OggOutput()
     : m_os()

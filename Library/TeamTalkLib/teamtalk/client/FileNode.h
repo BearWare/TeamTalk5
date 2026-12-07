@@ -31,15 +31,11 @@
 #include "teamtalk/Common.h"
 #include "teamtalk/StreamHandler.h"
 
-#include <ace/Basic_Types.h>
 #include <ace/INET_Addr.h>
 #include <ace/Message_Queue.h>
-#include <ace/Synch.h>
-#include <ace/Synch_Traits.h>
 #include <ace/Reactor.h>
 
 #include <vector>
-
 
 namespace teamtalk {
 

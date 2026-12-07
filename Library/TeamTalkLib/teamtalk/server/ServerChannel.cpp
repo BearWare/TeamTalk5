@@ -30,8 +30,8 @@
 #include <algorithm>
 
 #if defined(ENABLE_ENCRYPTION)
-#include <openssl/rand.h>
 #include <chrono>
+#include <openssl/rand.h>
 #endif
 
 using namespace teamtalk;

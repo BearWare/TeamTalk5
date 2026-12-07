@@ -28,10 +28,8 @@
 #include "codec/MediaUtil.h"
 #include "mystd/MyStd.h"
 #if defined(ENABLE_WEBRTC)
-#include "avstream/WebRTCPreprocess.h"
+#include "avstream/WebRTCPreprocess.h" // NOLINT(misc-include-cleaner)
 #endif
-
-#include <ace/OS.h>
 
 #include <chrono>
 #include <cstdint>

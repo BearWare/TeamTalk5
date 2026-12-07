@@ -55,9 +55,8 @@
 #include "win32/Mixer.h"
 #include "win32/WinFirewall.h"
 
-#include <mmdeviceapi.h>
 
-HINSTANCE hInstance = nullptr;
+static HINSTANCE hInstance = nullptr;
 
 #elif defined(__APPLE__)
 #include <TargetConditionals.h>
@@ -257,7 +256,7 @@ static std::mutex soundloops_mutex;
 static soundloops_t soundloops;
 
 #if defined(WIN32)
-BOOL APIENTRY DllMain(HANDLE hModule,
+static BOOL APIENTRY DllMain(HANDLE hModule,
                       DWORD  ul_reason_for_call,
                       VOID*  /*lpReserved*/)
 {
@@ -289,7 +288,7 @@ BOOL APIENTRY DllMain(HANDLE hModule,
     return TRUE;
 }
 
-void HOTKEY_USAGE(int num)
+static void HotkeyUsage(int num)
 {
     static int HOTKEY_USAGE_COUNT = 0;
 
@@ -367,7 +366,7 @@ TEAMTALKDLL_API TTInstance* TT_InitTeamTalk(IN HWND hWnd, IN UINT32 uMsg)
 
     LicenseCheck();
 
-    std::lock_guard<std::mutex> g(clients_mutex);
+    std::scoped_lock g(clients_mutex);
     clients.push_back(inst);
 
     return inst.get();
@@ -2678,7 +2677,7 @@ struct CheckWindow
     int nIndex;
 };
 
-BOOL CALLBACK CheckWindowTitle( HWND hwnd, LPARAM lParam )
+static BOOL CALLBACK CheckWindowTitle( HWND hwnd, LPARAM lParam )
 {
     if(IsWindowVisible(hwnd) == 0)
         return TRUE;
@@ -2699,7 +2698,7 @@ TEAMTALKDLL_API TTBOOL TT_Windows_GetDesktopWindowHWND(IN INT32 nIndex,
     wnd.nIndex = nIndex;
 
     EnumWindows(reinterpret_cast<WNDENUMPROC>(CheckWindowTitle), reinterpret_cast<LPARAM>(&wnd));
-    if((wnd.hWnd != 0) && (lpHWnd))    
+    if (wnd.hWnd != 0 && lpHWnd != nullptr)
         *lpHWnd = wnd.hWnd;
     
     return static_cast<TTBOOL>(wnd.hWnd != nullptr);
@@ -3308,7 +3307,7 @@ TEAMTALKDLL_API TTBOOL TT_HotKey_Register(IN TTInstance* lpTTInstance,
     hotkey.listener = inst->eventhandler.get();
 
     if(!HOTKEY->HotKeyExists(inst->eventhandler.get(), nHotKeyID))
-        HOTKEY_USAGE(1);
+        HotkeyUsage(1);
     HOTKEY->RegisterHotKey(hotkey);
     return TRUE;
 }
@@ -3323,7 +3322,7 @@ TEAMTALKDLL_API TTBOOL TT_HotKey_Unregister(IN TTInstance* lpTTInstance,
     if(HOTKEY->HotKeyExists(inst->eventhandler.get(), nHotKeyID))
     {
         HOTKEY->UnregisterHotKey(inst->eventhandler.get(), nHotKeyID);
-        HOTKEY_USAGE(-1);
+        HotkeyUsage(-1);
     }
     return TRUE;
 }
@@ -3344,7 +3343,7 @@ TEAMTALKDLL_API TTBOOL TT_HotKey_InstallTestHook(IN TTInstance* lpTTInstance,
     if(!inst)
         return FALSE;
 
-    HOTKEY_USAGE(1);
+    HotkeyUsage(1);
 
     inst->eventhandler->SetKeyHWND(hWnd, uMsg);
     HOTKEY->AddKeyTester(inst->eventhandler.get());
@@ -3357,7 +3356,7 @@ TEAMTALKDLL_API TTBOOL TT_HotKey_RemoveTestHook(IN TTInstance* lpTTInstance)
     if(!inst)
         return FALSE;
 
-    HOTKEY_USAGE(-1);
+    HotkeyUsage(-1);
 
     inst->eventhandler->SetKeyHWND(nullptr, 0);
     HOTKEY->RemoveKeyTester(inst->eventhandler.get());
@@ -3994,7 +3993,7 @@ TEAMTALKDLL_API INT32 TT_DesktopInput_Execute(IN const DesktopInput* lpDesktopIn
             inputs.push_back(input);
         }
     }
-    if(!inputs.empty() != 0u)
+    if (!inputs.empty())
         return static_cast<INT32>(SendInput(static_cast<UINT>(inputs.size()), inputs.data(), sizeof(inputs[0])) != 0);
     return 0;
 

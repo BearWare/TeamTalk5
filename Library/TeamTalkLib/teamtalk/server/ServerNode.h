@@ -29,7 +29,7 @@
 #include "ServerChannel.h"
 #include "ServerUser.h"
 
-#include "myace/MyACE.h"
+#include "myace/MyACE.h" // NOLINT(misc-include-cleaner)
 #include "myace/TimerHandler.h"
 #include "teamtalk/Commands.h"
 #include "teamtalk/Common.h"

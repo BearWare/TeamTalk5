@@ -24,7 +24,6 @@
 #if !defined(PACKETLAYOUT_H)
 #define PACKETLAYOUT_H
 
-#include "mystd/MyStd.h"
 
 #if defined(WIN32)
 #include <ace/OS_NS_sys_uio.h> // iovec

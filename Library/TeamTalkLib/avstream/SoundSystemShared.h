@@ -30,9 +30,6 @@
 #include "codec/MediaUtil.h"
 #include "mystd/MyQueue.h"
 
-#include <ace/Synch_Traits.h>
-#include <ace/Time_Value.h>
-
 #include <algorithm>
 #include <cassert>
 #include <cstdint>

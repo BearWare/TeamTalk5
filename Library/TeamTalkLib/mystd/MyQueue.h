@@ -133,7 +133,7 @@ public:
 
 private:
     // sum of T::Capacity() of the queued blocks; caller must hold m_mtx
-    std::size_t BytesQueued_i() const;
+    std::size_t BytesQueuedI() const;
 
     mutable std::mutex m_mtx;
     std::condition_variable m_cv;
@@ -168,7 +168,7 @@ std::size_t BasicMsgQueue<T>::GetCapacity() const
 }
 
 template <MsgBlockType T>
-std::size_t BasicMsgQueue<T>::BytesQueued_i() const
+std::size_t BasicMsgQueue<T>::BytesQueuedI() const
 {
     std::size_t bytes = 0;
     for (auto const& mb : m_queue)
@@ -180,7 +180,7 @@ template <MsgBlockType T>
 std::size_t BasicMsgQueue<T>::BytesQueued() const
 {
     std::scoped_lock<std::mutex> lk(m_mtx);
-    return BytesQueued_i();
+    return BytesQueuedI();
 }
 
 template <MsgBlockType T>
@@ -201,7 +201,7 @@ bool BasicMsgQueue<T>::Put(std::unique_ptr<T> mb)
         std::scoped_lock<std::mutex> lk(m_mtx);
         if (m_closed)
             return false; // queue closed
-        if (m_water_mark != 0 && BytesQueued_i() + len > m_water_mark)
+        if (m_water_mark != 0 && BytesQueuedI() + len > m_water_mark)
             return false; // water mark would be exceeded
         m_queue.push_back(std::move(mb));
     }
@@ -232,7 +232,7 @@ bool BasicMsgQueue<T>::PutFront(std::unique_ptr<T> mb)
         std::scoped_lock<std::mutex> lk(m_mtx);
         if (m_closed)
             return false; // queue closed
-        if (m_water_mark != 0 && BytesQueued_i() + mb->Length() > m_water_mark)
+        if (m_water_mark != 0 && BytesQueuedI() + mb->Length() > m_water_mark)
             return false;
         m_queue.push_front(std::move(mb));
     }

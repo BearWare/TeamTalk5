@@ -29,6 +29,7 @@
 #include "StreamPlayers.h"
 #include "avstream/SoundSystem.h"
 #include "codec/MediaUtil.h"
+#include "myace/MyACE.h"
 #include "teamtalk/Common.h"
 #include "teamtalk/PacketHelper.h"
 #include "teamtalk/PacketLayout.h"
@@ -40,7 +41,6 @@
 #include <memory>
 #include <queue>
 #include <set>
-#include "myace/MyACE.h"
 
 constexpr auto DESKTOPINPUT_QUEUE_MAX_SIZE = 100;
 constexpr auto DESKTOPINPUT_MAX_RTX_PACKETS = 16;

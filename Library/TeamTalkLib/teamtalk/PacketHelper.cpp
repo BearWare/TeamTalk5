@@ -1177,7 +1177,7 @@ void DesktopTransmitter::GetDupAckLostDesktopPackets(desktoppackets_t& packets)
     while(ali != m_acked_missing.end() && m_tx_count>0)
     {
         auto const sti = m_sent_times.find(ali->first);
-        if(((m_pingtime != 0u) && sti != m_sent_times.end()) && (W32_GEQ(GETTIMESTAMP() - sti->second, m_pingtime * 2)))
+        if (m_pingtime != 0u && sti != m_sent_times.end() && W32_GEQ(GETTIMESTAMP() - sti->second, m_pingtime * 2))
         {
             auto const dpi = m_sent_pkts.find(ali->first);
             if(dpi != m_sent_pkts.end())

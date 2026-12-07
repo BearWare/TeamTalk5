@@ -28,12 +28,8 @@
 #include "mystd/MyQueue.h"
 #include "mystd/MyStd.h"
 
-#include <ace/OS.h> // Windows.h
-#include <ace/Synch.h>
-#include <ace/Synch_Traits.h>
-
-#include <mfapi.h>
-#include <atlbase.h>
+#include <atlbase.h> // NOLINT(misc-include-cleaner)
+#include <mfapi.h> // NOLINT(misc-include-cleaner)
 
 #include <memory>
 #include <vector>

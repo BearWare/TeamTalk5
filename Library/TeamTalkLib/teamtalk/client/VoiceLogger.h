@@ -27,8 +27,8 @@
 #include "ClientUser.h"
 
 #include "codec/WaveFile.h"
-#include "mystd/MyStd.h"
 #include "myace/TimerHandler.h"
+#include "mystd/MyStd.h"
 #include "teamtalk/Common.h"
 #include "teamtalk/PacketLayout.h"
 #include "teamtalk/client/ClientChannel.h"

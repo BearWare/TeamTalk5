@@ -24,8 +24,8 @@
 #include "ServerXML.h"
 
 #include "TeamTalkDefs.h"
-#include "settings/Settings.h"
 #include "mystd/MyStd.h"
+#include "settings/Settings.h"
 
 #include <algorithm>
 #include <cassert>

@@ -26,7 +26,6 @@
 
 #include "mystd/MyStd.h"
 
-#include <ace/OS.h>
 #include <netfw.h>
 
 class WinFirewall

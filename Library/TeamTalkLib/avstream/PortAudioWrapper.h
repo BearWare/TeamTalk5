@@ -36,8 +36,8 @@
 #include <cstdint>
 #include <memory>
 #if defined(WIN32)
-#include <future>
 #include "mystd/MyQueue.h"
+#include <future>
 #endif /* WIN32 */
 
 namespace soundsystem
@@ -104,15 +104,15 @@ namespace soundsystem
         std::shared_ptr<class CWMAudioAECCapture> winaec;
         void TickEcho(int echosamples)
         {
-            echosamples22050 += echosamples;
+            m_echosamples22050 += echosamples;
         }
         uint32_t DurationEchoSamplesMSec(int samplerate) const
         {
             assert(samplerate == 22050);
-            return static_cast<uint32_t>(PCM16_SAMPLES_DURATION(echosamples22050, samplerate));
+            return static_cast<uint32_t>(PCM16_SAMPLES_DURATION(m_echosamples22050, samplerate));
         }
     private:
-        uint64_t echosamples22050 = 0;
+        uint64_t m_echosamples22050 = 0;
 #endif /* WIN32 */
     };
 

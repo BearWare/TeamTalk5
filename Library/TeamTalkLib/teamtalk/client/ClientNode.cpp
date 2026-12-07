@@ -30,8 +30,6 @@
 #include "teamtalk/DesktopSession.h"
 #include "teamtalk/TTAssert.h"
 
-#include <ace/OS.h>
-
 #if defined(ENABLE_ENCRYPTION)
 #include <openssl/rand.h>
 #endif
@@ -328,14 +326,14 @@ void ClientNode::UpdateKeepAlive(const ClientKeepAlive& keepalive)
 
     bool restarttcp = false;
     bool restartudp = false;
-    if ((m_keepalive.tcp_keepalive_interval != keepalive.tcp_keepalive_interval) && (TimerExists(TIMER_TCPKEEPALIVE_ID)))
+    if (m_keepalive.tcp_keepalive_interval != keepalive.tcp_keepalive_interval && TimerExists(TIMER_TCPKEEPALIVE_ID))
     {
         restarttcp = true;
         StopTimer(TIMER_TCPKEEPALIVE_ID);
     }
 
     if ((m_keepalive.udp_keepalive_interval != keepalive.udp_keepalive_interval ||
-        m_keepalive.udp_keepalive_rtx != keepalive.udp_keepalive_rtx) && (TimerExists(TIMER_UDPKEEPALIVE_ID)))
+        m_keepalive.udp_keepalive_rtx != keepalive.udp_keepalive_rtx) && TimerExists(TIMER_UDPKEEPALIVE_ID))
     {
         restartudp = true;
         StopTimer(TIMER_UDPKEEPALIVE_ID);
@@ -3740,7 +3738,7 @@ int ClientNode::SendDesktopWindow(int width, int height, RGBMode rgb,
 
     //ensure we don't get the same timestamp for next desktop update
     if (m_desktop_tx)
-        DUP_TIMESTAMP_DELAY(m_desktop_tx->GetUpdateID());
+        DuplicateTimestampDelay(m_desktop_tx->GetUpdateID());
 
     uint32_t const tm = GETTIMESTAMP();
 

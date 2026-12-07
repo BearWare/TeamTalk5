@@ -27,8 +27,8 @@
 #include "PacketLayout.h"
 #include "TTAssert.h"
 
-#include <cassert>
 #include <array>
+#include <cassert>
 #include <cstddef>
 #include <cstring>
 #include <utility>

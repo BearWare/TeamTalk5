@@ -201,7 +201,7 @@ static key_map_t tt_keymap, local_keymap;
 * enhanced 101 - or 102 - key keyboard. The value is 1 if it is an extended key; otherwise, it is 0.
 */
 
-void FillKeys()
+static void FillKeys()
 {
     tt_keymap[TTKEY_ESCAPE] = TTKEY_ESCAPE;
 

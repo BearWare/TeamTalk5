@@ -27,12 +27,13 @@
 #include "ServerConfig.h"
 #include "ServerXML.h"
 #include "TeamTalkDefs.h"
+#include "myace/MyACE.h"
 #include "myace/MyINet.h"
 #include "settings/Settings.h"
 #include "teamtalk/Log.h"
+#include "teamtalk/TTAssert.h"
 #include "teamtalk/server/ServerChannel.h"
 #include "teamtalk/server/ServerUser.h"
-#include "teamtalk/TTAssert.h"
 
 #include <cassert>
 #include <set>
@@ -832,7 +833,7 @@ void ServerGuard::WebLoginComplete(ServerNode* servernode, uint32_t userid,
 
 #endif /* ENABLE_TEAMTALKPRO */
 
-ErrorMsg ServerGuard::AuthenticateUser(ServerNode*  servernode, ServerUser& user, UserAccount& useraccount)
+ErrorMsg ServerGuard::AuthenticateUser(ServerNode* servernode, ServerUser& user, UserAccount& useraccount)
 {
     BannedUser ban;
     ban.ipaddr = user.GetIpAddress();

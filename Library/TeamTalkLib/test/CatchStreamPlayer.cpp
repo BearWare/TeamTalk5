@@ -21,6 +21,10 @@
  *
  */
 
+#if defined(WIN32)
+#include <winsock2.h> // NOLINT(misc-include-cleaner) prevent collision with Windows.h
+#endif
+
 #include "AudioAnalyze.h"
 #include "avstream/AudioResampler.h"
 #include "avstream/SoundSystem.h"

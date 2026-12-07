@@ -27,11 +27,9 @@
 #include "mystd/MyStd.h"
 
 #include <cassert>
-#include <shlwapi.h> //QITAB
 #include <mfidl.h>
 #include <mfreadwrite.h>
 #include <propvarutil.h>
-#include <VersionHelpers.h>
 
 bool GetMFMediaFileProp(const tstring &filename, MediaFileProp &fileprop)
 {

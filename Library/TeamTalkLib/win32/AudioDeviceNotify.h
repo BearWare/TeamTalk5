@@ -24,7 +24,7 @@
 #if !defined(AUDIODEVICENOTIFY_H)
 #define AUDIODEVICENOTIFY_H
 
-#include <ace/ace_wchar.h>
+#include <Windows.h>
 
 #include <functional>
 

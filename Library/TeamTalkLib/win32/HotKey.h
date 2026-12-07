@@ -23,12 +23,15 @@
 
 #pragma once
 
-#include <ace/OS.h>
-
 #include "mystd/MyStd.h"
 
-#include <vector>
+#if defined(WIN32)
+#include <winsock2.h> // NOLINT(misc-include-cleaner)
+#endif
+#include <Windows.h> // NOLINT(misc-include-cleaner)
+
 #include <set>
+#include <vector>
 
 class HotKeyListener
 {
@@ -42,13 +45,11 @@ public:
 
 struct HotKeyHook
 {
-    int hotkeyid;
+    int hotkeyid{0};
     intset_t keys;
-    bool active;
-    HotKeyListener* listener;
-    HotKeyHook() : hotkeyid(0), active(false), listener(NULL)
-    {
-    }
+    bool active{false};
+    HotKeyListener* listener{nullptr};
+    HotKeyHook() { }
 };
 
 class HotKey

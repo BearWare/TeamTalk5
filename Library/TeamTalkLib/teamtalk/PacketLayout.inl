@@ -21,6 +21,8 @@
  *
  */
 
+#include "mystd/MyStd.h"
+
 #include <ace/ACE.h> // ACE::crc32
 
 #if defined(ENABLE_ENCRYPTION)

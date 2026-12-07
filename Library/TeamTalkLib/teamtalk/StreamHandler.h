@@ -33,7 +33,6 @@
 #include <ace/Null_Mutex.h>
 #include <ace/Reactor.h>
 #include <ace/Svc_Handler.h>
-#include <ace/Synch.h>
 #include <ace/Synch_Traits.h>
 #include <ace/Thread_Manager.h>
 

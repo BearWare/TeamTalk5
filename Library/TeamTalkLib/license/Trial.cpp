@@ -34,14 +34,8 @@
 #include <atomic>
 #include <cassert>
 #include <cstdint>
-#include <cstdlib>
-#include <ctime>
 #include <iostream>
 #include <map>
-
-#if defined(WIN32)
-#include <tchar.h>
-#endif
 
 tstring g_lpszRegName;
 tstring g_lpszRegKey;
@@ -111,7 +105,7 @@ tstring GetProcessName()
 
 using http_prop_t = std::map<std::string, std::string>;
 
-ACE_THR_FUNC_RETURN perform_check(void * /*arg*/)
+static ACE_THR_FUNC_RETURN PerformCheck(void * /*arg*/)
 {
     std::string url(TEAMTALK_SDK_URL);
 
@@ -173,5 +167,5 @@ ACE_THR_FUNC_RETURN perform_check(void * /*arg*/)
 
 void ValidTeamTalkSDK()
 {
-    ACE_Thread_Manager::instance ()->spawn(perform_check, nullptr);
+    ACE_Thread_Manager::instance ()->spawn(PerformCheck, nullptr);
 }

@@ -28,7 +28,6 @@
 #include "teamtalk/Common.h"
 
 #include <cstdint>
-#include <ctime>
 #include <map>
 #include <string>
 #include <vector>

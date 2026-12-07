@@ -26,8 +26,6 @@
 
 #include "VideoCapture.h"
 
-#include <ace/Future.h>
-
 namespace vidcap {
 
     class MFCapture : public VideoCapture

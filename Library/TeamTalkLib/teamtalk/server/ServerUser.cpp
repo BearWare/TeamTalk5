@@ -1462,7 +1462,7 @@ void ServerUser::DoRemoveUser(const ServerUser& user, const ServerChannel& chann
     TransmitCommand(command);
 }
 
-void ServerUser::DoAddChannel(const ServerChannel& channel, bool  encrypted)
+void ServerUser::DoAddChannel(const ServerChannel& channel, bool encrypted)
 {
     TTASSERT(IsAuthorized());
 

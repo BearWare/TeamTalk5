@@ -28,7 +28,9 @@
 #include "AppInfo.h"
 #include "ServerXML.h"
 #include "TeamTalkDefs.h"
+#if defined(ENABLE_TEAMTALKPRO)
 #include "myace/MyINet.h"
+#endif
 #include "mystd/MyStd.h"
 #include "teamtalk/Commands.h"
 #include "teamtalk/Common.h"
@@ -37,10 +39,8 @@
 #include "teamtalk/server/ServerChannel.h"
 
 #include <ace/INET_Addr.h>
-#include <ace/OS.h>
 
 #include <algorithm>
-#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
@@ -50,7 +50,9 @@
 #include <queue>
 #include <regex>
 #include <system_error>
+#if defined(ENABLE_TEAMTALKPRO)
 #include <thread>
+#endif
 #include <vector>
 
 using namespace std;
@@ -148,7 +150,7 @@ void RemoveFacebookLogins(teamtalk::ServerXML& xmlSettings)
     }
 }
 
-void ConfigureUserAccount(UserAccount user, teamtalk::ServerXML& xmlSettings)
+static void ConfigureUserAccount(UserAccount user, teamtalk::ServerXML& xmlSettings)
 {
     if (user.username.empty())
     {
@@ -281,7 +283,7 @@ void ConfigureUserAccount(UserAccount user, teamtalk::ServerXML& xmlSettings)
 }
 
 #if defined(ENABLE_TEAMTALKPRO)
-void ConfigureEncryption(bool& certverifyonce, int& certdepth,
+static void ConfigureEncryption(bool& certverifyonce, int& certdepth,
                          tstring& cadir, tstring& keyfile,
                          tstring& certfile, tstring& cafile,
                          bool& certverifypeer)

@@ -25,10 +25,11 @@
 
 #include "TTAssert.h"
 #include "TeamTalkDefs.h"
-#include "mystd/MyStd.h"
 #include "myace/MyINet.h"
+#include "mystd/MyStd.h"
 
 #include <array>
+#include <cctype>
 #include <ctime>
 
 namespace teamtalk {
@@ -166,7 +167,7 @@ namespace teamtalk {
         if((val).length() == 0) return false;                    \
         if((val)[0] == '-') i++;                                 \
         for(;i<(val).length();i++)                               \
-            if(ACE_OS::ace_isdigit((val)[i]) == 0) return false; \
+            if (std::isdigit((val)[i]) == 0) return false; \
     } while(0)
 
 #define UINT_OR_RET(val)                                       \
@@ -174,7 +175,7 @@ namespace teamtalk {
         size_t i = 0;                                          \
         if((val).length() == 0) return false;                    \
         for(;i<(val).length();i++)                               \
-            if(ACE_OS::ace_isdigit((val)[i]) == 0) return false; \
+            if (std::isdigit((val)[i]) == 0) return false; \
     } while(0)
 
     bool GetProperty(const mstrings_t& properties, 

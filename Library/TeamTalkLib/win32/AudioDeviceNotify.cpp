@@ -25,7 +25,7 @@
 
 #include "mystd/MyStd.h"
 
-#include <atlbase.h>
+#include <atlbase.h> // NOLINT(misc-include-cleaner)
 #include <mmdeviceapi.h>
 #include <Functiondiscoverykeys_devpkey.h>
 
@@ -265,7 +265,7 @@ void RegisterAudioDeviceChange(void* owner, audio_device_change_callback_t cb, b
 
         void SetupCallback(void* owner, audio_device_change_callback_t cb, bool enable)
         {
-            std::lock_guard<std::mutex> const g(m_mutex);
+            std::scoped_lock const g(m_mutex);
             if (enable)
                 m_callbacks[owner] = std::move(cb);
             else
@@ -274,7 +274,7 @@ void RegisterAudioDeviceChange(void* owner, audio_device_change_callback_t cb, b
 
         void AudioDeviceChange(AudioDevEvent event, const LPCWSTR& name, const LPCWSTR& id)
         {
-            std::lock_guard<std::mutex> const g(m_mutex);
+            std::scoped_lock const g(m_mutex);
             for (auto& cb : m_callbacks)
                 cb.second(event, name, id);
         }
