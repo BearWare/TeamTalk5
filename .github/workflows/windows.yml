@@ -95,6 +95,14 @@ jobs:
         install: base-devel
         release: false
 
+    - name: Install Windows SDK 10.0.28000
+      run: |
+        $p = Start-Process "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vs_installer.exe" -ArgumentList 'modify --installPath "C:\Program Files\Microsoft Visual Studio\18\Enterprise" --add Microsoft.VisualStudio.Component.Windows11SDK.28000 --quiet --norestart --nocache' -Wait -PassThru
+        if ($p.ExitCode -notin 0,3010) { exit $p.ExitCode }
+        $sdk = Get-ItemProperty HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -like 'Windows Software Development Kit - Windows 10.0.28000*'
+        $p = Start-Process $sdk.BundleCachePath -ArgumentList '/features OptionId.WindowsDesktopDebuggers /quiet /norestart' -Wait -PassThru
+        if ($p.ExitCode -notin 0,3010) { exit $p.ExitCode }
+
     - name: Check out WebRTC
       working-directory: ${{runner.workspace}}
       run: |
