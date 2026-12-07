@@ -30,14 +30,13 @@
 #include "myace/MyACE.h"
 #include "mystd/MyStd.h"
 
-#include <ace/Reactor.h>
 #include <ace/Event_Handler.h>
-
-#include <thread>
+#include <ace/Reactor.h>
 #include <ace/Time_Value.h>
 
 #include <cassert>
 #include <cstdint>
+#include <thread>
 #include <vector>
 
 namespace soundsystem {

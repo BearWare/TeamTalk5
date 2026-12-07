@@ -73,7 +73,7 @@ bool SpeexEncoder::InitCommon(int bandmode, int complexity)
 
 bool SpeexEncoder::Initialize(int bandmode, int complexity, int quality)
 {
-    if((InitCommon(bandmode, complexity)) && (speex_encoder_ctl(m_encstate, SPEEX_SET_QUALITY, &quality) == 0))    
+    if (InitCommon(bandmode, complexity) && speex_encoder_ctl(m_encstate, SPEEX_SET_QUALITY, &quality) == 0)
         return true;
 
     Close();

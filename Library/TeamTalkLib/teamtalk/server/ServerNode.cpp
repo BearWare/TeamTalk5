@@ -26,14 +26,14 @@
 #include "DesktopCache.h"
 #include "TeamTalkDefs.h"
 
+#include "myace/MyACE.h"
 #include "myace/MyINet.h"
 #include "mystd/MyStd.h"
 #include "teamtalk/CodecCommon.h"
 
-#include <ace/FILE_IO.h>
 #include <ace/FILE_Addr.h>
 #include <ace/FILE_Connector.h>
-#include <ace/OS.h>
+#include <ace/FILE_IO.h>
 
 #include <algorithm>
 #include <array>

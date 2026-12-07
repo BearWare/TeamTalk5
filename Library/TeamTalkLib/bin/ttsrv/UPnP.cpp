@@ -27,21 +27,19 @@
 
 #include <miniupnpc/miniupnpc.h>
 #include <miniupnpc/upnpcommands.h>
-#include <miniupnpc/upnperrors.h>
 
 #include <array>
-#include <cstring>
 #include <string>
 
 static struct UPNPUrls s_urls = {};
 static struct IGDdatas s_data = {};
-std::string lanIPAddr;
+static std::string lanIPAddr;
 
 bool UPnP_AddPortMapping(uint16_t tcpport, uint16_t udpport, std::string& externalIP)
 {
     int error = 0;
     struct UPNPDev* devlist = upnpDiscover(2000, nullptr, nullptr, 0, 0, 2, &error);
-    if (!devlist)
+    if (devlist == nullptr)
     {
         TT_LOG(TTEXT("UPnP: No IGD devices found."));
         return false;

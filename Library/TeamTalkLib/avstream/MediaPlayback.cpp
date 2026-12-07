@@ -243,7 +243,7 @@ void MediaPlayback::MediaStreamStatusCallback(const MediaFileProp& mfp,
     switch (status)
     {
     case MEDIASTREAM_STARTED :
-        if ((m_sndsys->IsStreamStopped(this)) && (!m_sndsys->StartStream(this)))
+        if (m_sndsys->IsStreamStopped(this) && !m_sndsys->StartStream(this))
         {
             std::scoped_lock const g(m_mutex);
             m_status = MEDIASTREAM_ERROR;

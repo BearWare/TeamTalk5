@@ -39,11 +39,9 @@
 #include "teamtalk/client/VoiceLogger.h"
 
 #if defined(WIN32)
-#include "win32/HotKey.h"
 #include "win32/AudioDeviceNotify.h"
+#include "win32/HotKey.h"
 #endif
-
-#include <ace/Time_Value.h>
 
 #include <mutex>
 

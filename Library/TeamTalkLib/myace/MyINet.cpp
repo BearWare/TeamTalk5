@@ -22,7 +22,6 @@
  */
 
 #include "MyINet.h"
-#include "MyACE.h"
 #include "mystd/MyStd.h"
 
 #include <ace/INET_Addr.h>
@@ -35,16 +34,11 @@
 #endif
 
 #include <ace/OS.h>
-#if defined(WIN32)
-#else
-#include <arpa/inet.h>
-#endif
 
 #include <algorithm>
 #include <array>
 #include <cassert>
 #include <cctype>
-#include <cerrno>
 #include <cstring>
 #include <iomanip>
 #include <memory>

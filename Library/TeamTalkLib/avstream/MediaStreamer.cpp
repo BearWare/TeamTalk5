@@ -42,8 +42,8 @@
 #endif /* ENABLE_OPUSTOOLS && ENABLE_OPUS */
 
 #include <algorithm>
-#include <chrono>
 #include <cassert>
+#include <chrono>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>

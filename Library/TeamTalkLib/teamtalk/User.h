@@ -27,8 +27,6 @@
 #include "Common.h"
 #include "PacketLayout.h"
 
-#include <ace/Basic_Types.h>
-
 #include <map>
 
 namespace teamtalk {

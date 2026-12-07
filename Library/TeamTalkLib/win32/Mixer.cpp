@@ -22,11 +22,8 @@
  */
 
 #include "Mixer.h"
-#include "mystd/MyStd.h"
 
-#include <tchar.h>
-#include <windows.h>
-#include <mmsystem.h>
+#include <Windows.h> // NOLINT(misc-include-cleaner)
 
 #include <cstring>
 #include <utility>

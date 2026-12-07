@@ -37,11 +37,7 @@
 
 #include <ace/INET_Addr.h>
 #include <ace/Message_Queue.h>
-#include <ace/Synch.h>
-#include <ace/Synch_Traits.h>
-#include <ace/Time_Value.h>
 
-#include <array>
 #include <chrono>
 #include <cstdint>
 #include <map>

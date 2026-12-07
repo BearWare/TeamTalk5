@@ -48,10 +48,7 @@
 
 #endif /* ENABLE_OGG */
 
-#include <ace/Synch.h>
-#include <ace/Synch_Traits.h>
 #include <ace/Reactor.h>
-#include <ace/Time_Value.h>
 
 #include <cstdint>
 #include <functional>

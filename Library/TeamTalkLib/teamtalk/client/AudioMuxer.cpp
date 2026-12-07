@@ -21,12 +21,16 @@
  *
  */
 
+#if defined(WIN32)
+#include <winsock2.h>
+#endif
+
 #include "AudioMuxer.h"
 
+#include "myace/MyACE.h"
 #include "mystd/MyStd.h"
 #include "teamtalk/CodecCommon.h"
 #include "teamtalk/TTAssert.h"
-#include "myace/MyACE.h"
 
 #include <algorithm>
 #include <cstring>

@@ -27,11 +27,9 @@
 #include "AudioResampler.h"
 #include "codec/MediaUtil.h"
 
-#include <ace/OS.h>
+#include <wmcodecdsp.h> // NOLINT(misc-include-cleaner)
 
-#include <wmcodecdsp.h>
-#include <dmort.h>
-
+#include <dmort.h> // NOLINT(misc-include-cleaner)
 
 enum SampleFormat
 {

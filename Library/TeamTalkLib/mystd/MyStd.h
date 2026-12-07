@@ -129,7 +129,7 @@ std::regex BuildRegex(const std::string& regexstr);
 
 uint32_t GETTIMESTAMP();
 
-void DUP_TIMESTAMP_DELAY(uint32_t tm);
+void DuplicateTimestampDelay(uint32_t tm);
 
 //tchar versions of tstrncpy, tsnprintf and tstrsncpy
 inline tchar* tstrncpy(tchar* dest, const tchar* src, size_t n)

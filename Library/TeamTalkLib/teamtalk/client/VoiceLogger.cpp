@@ -30,12 +30,11 @@
 #include "teamtalk/TTAssert.h"
 
 #include <ace/Date_Time.h>
-#include <ace/Sched_Params.h>
 
 #include <array>
-#include <filesystem>
 #include <cstddef>
 #include <ctime>
+#include <filesystem>
 #include <memory>
 #include <utility>
 

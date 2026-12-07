@@ -26,12 +26,11 @@
 
 #include "ServerXML.h"
 
-#include "teamtalk/Common.h"
 #include "teamtalk/Commands.h"
+#include "teamtalk/Common.h"
 #include "teamtalk/server/Server.h"
 #include "teamtalk/server/ServerNode.h"
 
-#include <cstddef>
 #include <vector>
 
 namespace teamtalk {

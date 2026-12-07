@@ -34,14 +34,12 @@
 #include <TeamTalkSrv.h>
 
 #include <ace/ACE.h>
-#include <ace/OS_Memory.h>
 #include <ace/OS_NS_Thread.h>
 #include <ace/OS_NS_string.h>
 #include <ace/Reactor.h>
 #include <ace/SSL/SSL_Context.h>
 #include <ace/Select_Reactor.h>
 
-#include <csignal>
 #include <iostream>
 #include <map>
 #include <memory>
@@ -64,7 +62,7 @@ struct ServerInstance
     int tcp_thread{-1};
 
     explicit ServerInstance(bool spawn_thread)
-        : tcpReactor(&selectReactor)         
+        : tcpReactor(&selectReactor), udp_thread(ACE_Thread_Manager::instance()->spawn(EventLoop, &udpReactor))         
         {
             auto m = std::make_unique<ServerMonitor>();
             m->m_ttInst = this;
@@ -72,7 +70,6 @@ struct ServerInstance
             monitor = std::move(m);
             server = std::move(s);
 
-            udp_thread = ACE_Thread_Manager::instance()->spawn(EventLoop, &udpReactor);
             SyncReactor(udpReactor);
             if(spawn_thread)
             {
@@ -529,7 +526,7 @@ TEAMTALKDLL_API TTBOOL TTS_RegisterUserConnectedCallback(IN TTSInstance* lpTTSIn
     if(ttInst == nullptr)
         return FALSE;
 
-    if(bEnable != 0)
+    if (bEnable != FALSE)
         ttInst->monitor->m_userconnected[lpUserData] = lpCallback;
     else
         ttInst->monitor->m_userconnected.erase(lpUserData);
@@ -545,7 +542,7 @@ TEAMTALKDLL_API TTBOOL TTS_RegisterUserLoggedInCallback(IN TTSInstance* lpTTSIns
     if(ttInst == nullptr)
         return FALSE;
 
-    if(bEnable != 0)
+    if (bEnable != FALSE)
         ttInst->monitor->m_userloggedin[lpUserData] = lpCallback;
     else
         ttInst->monitor->m_userloggedin.erase(lpUserData);

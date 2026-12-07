@@ -24,17 +24,14 @@
 #include "MyStd.h"
 
 #if defined(UNICODE)
-#if defined(WIN32)
-#include <windows.h>
-#endif
 #include <cwchar>
 #include <cwctype>
+#include <windows.h>
 #endif
 
 #include <algorithm>
 #include <array>
 #include <cassert>
-#include <cctype>
 #include <chrono>
 #include <cstdarg>
 #include <cstdint>
@@ -447,7 +444,7 @@ std::chrono::system_clock::time_point StringToDate(const tstring& date, bool fro
     return {};
 }
 
-void DUP_TIMESTAMP_DELAY(uint32_t tm)
+void DuplicateTimestampDelay(uint32_t tm)
 {
     while(tm == GETTIMESTAMP())
         std::this_thread::yield();

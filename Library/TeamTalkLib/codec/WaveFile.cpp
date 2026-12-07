@@ -25,8 +25,6 @@
 
 #include "mystd/MyStd.h"
 
-#include <ace/OS.h>
-
 #include <array>
 #include <cassert>
 #include <cstddef>
@@ -113,11 +111,9 @@ bool UpdateWaveFileHeader(MyFile& file)
     return file.Seek(origin, std::ios_base::beg) && success;
 }
 
-WaveFile::WaveFile()
-= default;
+WaveFile::WaveFile() = default;
 
-WaveFile::~WaveFile()
-= default;
+WaveFile::~WaveFile() = default;
 
 bool WaveFile::NewFile(const tstring& filename, const WAVEFORMATEX* waveformat, int len)
 {
@@ -208,10 +204,7 @@ int WavePCMFile::ReadSamples(short* buffer, int buffer_len)
 
     std::streamsize bytes = buffer_len * sizeof(short) * channels;
     bytes = m_wavfile.Read(reinterpret_cast<char*>(buffer), bytes);
-#ifdef _DEBUG
-    assert(bytes>=0);
-    bytes = ACE_OS::last_error();
-#endif
+    assert(bytes >= 0);
     auto pos2 = m_wavfile.Tell();
     assert(pos2-pos>=0);
     return static_cast<int>(pos2-pos)/2/channels;

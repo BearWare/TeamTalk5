@@ -28,7 +28,6 @@
 #include "avstream/SoundSystem.h"
 #include "codec/MediaUtil.h"
 #include "myace/TimerHandler.h"
-#include "mystd/MyStd.h"
 #include "teamtalk/Common.h"
 #include "teamtalk/PacketLayout.h"
 #include "teamtalk/TTAssert.h"

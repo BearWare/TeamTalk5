@@ -26,7 +26,6 @@
 #include <vpx/vp8dx.h>
 
 #include <cassert>
-#include <cstddef>
 #include <cstdint>
 #include <cstring>
 

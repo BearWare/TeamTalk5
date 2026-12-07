@@ -24,8 +24,8 @@
 #include "MFCapture.h"
 #include "MFTransform.h"
 
-#include <atlbase.h>
-#include <mfapi.h>
+#include <ace/Future.h>
+
 #include <mfidl.h>
 #include <mfreadwrite.h>
 

@@ -32,6 +32,7 @@
 #include <vector>
 
 #if defined(WIN32)
+#include <Windows.h>
 #undef CreateFile
 #endif
 

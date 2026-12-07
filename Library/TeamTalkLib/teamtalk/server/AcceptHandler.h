@@ -30,10 +30,9 @@
 #include <ace/Acceptor.h>
 #include <ace/INET_Addr.h>
 #include <ace/Reactor.h>
-#include <ace/SOCK_Acceptor.h>
 
 #if defined(ENABLE_ENCRYPTION)
-#include <ace/SSL/SSL_SOCK_Acceptor.h>
+#include <ace/SOCK_Acceptor.h>
 #include <ace/SSL/SSL_SOCK_Stream.h>
 #endif
 

@@ -29,9 +29,9 @@
 
 #include <cstdint>
 #include <cstring>
+#include <memory>
 #include <span>
 #include <vector>
-#include <memory>
 
 constexpr auto ONE_SEC_MILLIS = 1000;
 

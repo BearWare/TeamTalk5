@@ -54,8 +54,6 @@
 
 #include <ace/INET_Addr.h>
 #include <ace/Message_Queue.h>
-#include <ace/Synch.h>
-#include <ace/Synch_Traits.h>
 #include <ace/Time_Value.h>
 #if defined(ENABLE_ENCRYPTION)
 #include <ace/SSL/SSL_Context.h>

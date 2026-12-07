@@ -23,13 +23,12 @@
 
 #include "BmpFile.h"
 
-#include <ace/OS.h> // BITMAPFILEHEADER
-
 #include <cassert>
 #include <cstdint>
 #include <vector>
 
 #if defined(WIN32)
+#include <Windows.h> // NOLINT(misc-include-cleaner) BITMAPFILEHEADER
 using BitmapFileHeader = BITMAPFILEHEADER;
 #else
 struct BitmapFileHeader
@@ -105,7 +104,7 @@ bool WriteBitmap(const tstring& filename, const media::VideoFormat fmt,
     bmpfile.Write(reinterpret_cast<const char*>(&bmphdr), BMPHDR_SIZE);
     bmpfile.Write(reinterpret_cast<const char*>(&bmiHeader), BMIHEADER_SIZE);
 
-    ssize_t const written = bmpfile.Write(data, size);
+    auto const written = bmpfile.Write(data, size);
     return written == size;
 }
 
@@ -147,7 +146,7 @@ std::vector<char> LoadRawBitmap(const tstring& filename, media::VideoFormat& fmt
         return buff;
 
     auto startpos = bmpfile.Tell();
-    if ((bmiHeader.biSizeImage == 0) && (bmpfile.Seek(0, std::ios_base::end)))
+    if ((bmiHeader.biSizeImage == 0) && bmpfile.Seek(0, std::ios_base::end))
     {
         bmiHeader.biSizeImage = static_cast<uint32_t>(bmpfile.Tell());
         bmiHeader.biSizeImage -= static_cast<uint32_t>(startpos);

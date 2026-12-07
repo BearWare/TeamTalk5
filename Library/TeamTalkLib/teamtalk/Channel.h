@@ -25,12 +25,15 @@
 #define CHANNEL_H
 
 #include "Common.h"
-#include "PacketLayout.h"
 #include "TTAssert.h"
 #include "TeamTalkDefs.h"
 #include "mystd/MyStd.h"
 
+#if defined(ENABLE_ENCRYPTION)
+#include "PacketLayout.h"
 #include <array>
+#endif
+
 #include <chrono>
 #include <cstddef>
 #include <map>
