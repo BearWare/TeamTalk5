@@ -3478,6 +3478,10 @@ TEAMTALKDLL_API INT32 TT_DBG_SIZEOF(IN TTType nType)
         return sizeof(DesktopWindow);
     case __ABUSEPREVENTION:
         return sizeof(AbusePrevention);
+    case __WAVCODEC:
+        return sizeof(WavCodec);
+    case __FLACCODEC:
+        return sizeof(FlacCodec);
     }
     return 0;
 }
