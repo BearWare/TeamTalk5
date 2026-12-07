@@ -385,7 +385,6 @@ namespace teamtalk {
                                 ACE_Message_Block* mb_audio);
         void AudioInputStatusCallback(const AudioInputStatus& ais);
 
-        void SetStreamMuxer(audiomuxer_t muxer);
         // AudioMuxer callback - separate thread
         void AudioMuxCallback(teamtalk::StreamTypes sts, const media::AudioFrame& audio_frame);
         // AudioPlayer listener - separate thread
@@ -521,6 +520,7 @@ namespace teamtalk {
         void ReceivedDesktopInputAckPacket(const DesktopInputAckPacket& ack_pkt);
         void CloseDesktopSession(bool stop_nak_timer);
 
+        void SetStreamMuxer(audiomuxer_t muxer);
         void ResetAudioPlayers();
 
         // shared sound system instance
