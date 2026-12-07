@@ -23,7 +23,7 @@
 
 #include "HotKey.h"
 
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 
 #include <ace/OS_NS_Thread.h>
 #include <ace/Thread_Manager.h>
@@ -78,16 +78,12 @@ void HotKey::KeyToggle(UINT vkcode, BOOL keydown)
         for (auto &m_hotkey : m_hotkeys) {
             if (!m_hotkey.active) {
                 intset_t res;
-                set_intersection(m_hotkey.keys.begin(),
-                                 m_hotkey.keys.end(),
-                                 m_ActiveKeys.begin(),
-                                 m_ActiveKeys.end(),
-                                 std::inserter(res, res.begin()));
+                std::ranges::set_intersection(m_hotkey.keys, m_ActiveKeys, std::inserter(res, res.begin()));
                 assert(m_hotkey.listener);
                 if (res.size() == m_hotkey.keys.size()) {
                     m_hotkey.listener->OnHotKeyActive(m_hotkey.hotkeyid);
                     m_hotkey.active = true;
-                    MYTRACE(ACE_TEXT("HK Active %d\n"), m_hotkey.hotkeyid);
+                    MYTRACE(TTEXT("HK Active %d\n"), m_hotkey.hotkeyid);
                 }
             }
         }
@@ -103,14 +99,14 @@ void HotKey::KeyToggle(UINT vkcode, BOOL keydown)
     {
         m_ActiveKeys.erase(vkcode);
 
-        for (size_t i = 0; i < m_hotkeys.size(); i++) {
-            assert(m_hotkeys[i].listener);
-            if(m_hotkeys[i].active && 
-                m_hotkeys[i].keys.contains(vkcode))
+        for (auto & m_hotkey : m_hotkeys) {
+            assert(m_hotkey.listener);
+            if(m_hotkey.active && 
+                m_hotkey.keys.contains(vkcode))
             {
-                MYTRACE(ACE_TEXT("HK Inactive %d\n"), m_hotkeys[i].hotkeyid);
-                m_hotkeys[i].listener->OnHotKeyInactive(m_hotkeys[i].hotkeyid);
-                m_hotkeys[i].active = false;
+                MYTRACE(TTEXT("HK Inactive %d\n"), m_hotkey.hotkeyid);
+                m_hotkey.listener->OnHotKeyInactive(m_hotkey.hotkeyid);
+                m_hotkey.active = false;
             }
         }
 
@@ -182,16 +178,16 @@ static LRESULT CALLBACK KeyHookProc(int nCode, WPARAM wParam, LPARAM lParam)
     {
         if ((lParam & 0x80000000) != 0) //a key is up
         {
-            HOTKEY->KeyToggle((UINT) wParam, FALSE);
+            HOTKEY->KeyToggle(static_cast<UINT>(wParam), FALSE);
         } else if (((0x40000000 & lParam) == 0) && ((lParam & 0x80000000) == 0)) //key is down
         {
-            HOTKEY->KeyToggle((UINT)wParam, TRUE);
+            HOTKEY->KeyToggle(static_cast<UINT>(wParam), TRUE);
         }
     }
-    return (CallNextHookEx(hKeyHook,
+    return CallNextHookEx(hKeyHook,
                            nCode,
                            wParam,
-                           lParam)); //pass control to next hook in the hook chain.
+                           lParam); //pass control to next hook in the hook chain.
 }
 
 /* low level key hook for win2k - xp */
@@ -302,7 +298,7 @@ static ACE_THR_FUNC_RETURN HookLoop(void *arg)
         NULL);
     assert(hMouseHook);
 
-    hook->nResult = (static_cast<int>(hMouseHook != nullptr) && (hKeyHook) != nullptr);
+    hook->nResult = static_cast<int>((static_cast<int>(hMouseHook != nullptr) != 0) && hKeyHook != nullptr);
 
     MSG msg = {};
     while (GetMessage(&msg, nullptr, NULL, NULL) && msg.message != WM_QUIT)

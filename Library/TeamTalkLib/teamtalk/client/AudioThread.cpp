@@ -22,8 +22,6 @@
  */
 
 #include "AudioThread.h"
-
-#include "myace/MyACE.h"
 #include "teamtalk/CodecCommon.h"
 #include "teamtalk/PacketLayout.h"
 #include "teamtalk/TTAssert.h"
@@ -35,6 +33,7 @@
 #endif
 
 #include <cassert>
+#include <chrono>
 #include <cstddef>
 #include <cstdlib>
 #include <cstring>
@@ -50,17 +49,17 @@ AudioThread::AudioThread()
 
 AudioThread::~AudioThread()
 {
-    MYTRACE(ACE_TEXT("AudioThread\n"));
+    MYTRACE(TTEXT("AudioThread\n"));
 }
 
 bool AudioThread::StartEncoder(const audioencodercallback_t& callback,
                                const teamtalk::AudioCodec& codec,
                                bool spawn_thread)
 {
-    if(this->thr_count() != 0)
+    if (m_thread.joinable())
         return false;
 
-    TTASSERT(this->msg_queue()->is_empty());
+    TTASSERT(m_msg_queue.Size() == 0);
 
     int const callback_samples = GetAudioCodecCbSamples(codec);
     int const sample_rate = GetAudioCodecSampleRate(codec);
@@ -156,31 +155,33 @@ bool AudioThread::StartEncoder(const audioencodercallback_t& callback,
     m_callback = callback;
 
     //allow one second of audio to build up in the queue
-    int max_queue = PCM16_BYTES(sample_rate, GetAudioCodecChannels(codec));
+    size_t max_queue = PCM16_BYTES(sample_rate, GetAudioCodecChannels(codec));
     max_queue += (1 + (sample_rate / callback_samples)) * sizeof(media::AudioFrame);
 
-    this->msg_queue()->activate();
-    this->msg_queue()->high_water_mark(max_queue);
-    this->msg_queue()->low_water_mark(max_queue);
+    m_msg_queue.Activate();
+    m_msg_queue.SetCapacity(max_queue);
 
-    if(spawn_thread && this->activate() < 0)
+    if (spawn_thread)
     {
-        StopEncoder();
-        return false;
+        try { m_thread = std::thread([this] { Run(); }); }
+        catch (const std::system_error&) {
+            StopEncoder();
+            return false;
+        }
     }
 
     MYTRACE_COND(codec.codec == CODEC_SPEEX,
-                 ACE_TEXT("Launched Speex encoder, samplerate %d, bitrate %d, cb %d, fpp %d\n"),
+                 TTEXT("Launched Speex encoder, samplerate %d, bitrate %d, cb %d, fpp %d\n"),
                  GetAudioCodecSampleRate(codec), GetAudioCodecBitRate(codec),
                  GetAudioCodecFrameSize(codec), GetAudioCodecFramesPerPacket(codec));
 
     MYTRACE_COND(codec.codec == CODEC_SPEEX_VBR,
-                 ACE_TEXT("Launched Speex VBR encoder, samplerate %d, bitrate %d, cb %d, fpp %d\n"),
+                 TTEXT("Launched Speex VBR encoder, samplerate %d, bitrate %d, cb %d, fpp %d\n"),
                  GetAudioCodecSampleRate(codec), GetAudioCodecBitRate(codec),
                  GetAudioCodecFrameSize(codec), GetAudioCodecFramesPerPacket(codec));
 
     MYTRACE_COND(codec.codec == CODEC_OPUS,
-                 ACE_TEXT("Launched OPUS VBR encoder, samplerate %d, bitrate %d, cb %d, channels %d\n"),
+                 TTEXT("Launched OPUS VBR encoder, samplerate %d, bitrate %d, cb %d, channels %d\n"),
                  GetAudioCodecSampleRate(codec), GetAudioCodecBitRate(codec),
                  GetAudioCodecFrameSize(codec), GetAudioCodecChannels(codec));
 
@@ -189,9 +190,9 @@ bool AudioThread::StartEncoder(const audioencodercallback_t& callback,
 
 void AudioThread::StopEncoder()
 {
-    int const ret = this->msg_queue()->close();
-    TTASSERT(ret >= 0);
-    wait();
+    m_msg_queue.Close();
+    if (m_thread.joinable())
+        m_thread.join();
 
 #if defined(ENABLE_SPEEXDSP)
     m_preprocess_left.reset();
@@ -199,7 +200,7 @@ void AudioThread::StopEncoder()
 #endif
 
 #if defined(ENABLE_WEBRTC)
-    m_apm.release();
+    m_apm = nullptr;
     m_aps.reset();
 #endif
 
@@ -218,12 +219,6 @@ void AudioThread::StopEncoder()
 
     memset(&m_codec, 0, sizeof(m_codec));
     m_codec.codec = teamtalk::CODEC_NO_CODEC;
-}
-
-int AudioThread::close(u_long /*flags*/)
-{
-    MYTRACE( ACE_TEXT("Audio Encoder thread closed\n") );
-    return 0;
 }
 
 bool AudioThread::UpdatePreprocessor(const teamtalk::AudioPreprocessor& preprocess)
@@ -245,7 +240,7 @@ bool AudioThread::UpdatePreprocessor(const teamtalk::AudioPreprocessor& preproce
 #if defined(ENABLE_WEBRTC)
     if (preprocess.preprocessor != AUDIOPREPROCESSOR_WEBRTC)
     {
-        m_apm.release();
+        m_apm = nullptr;
         m_aps.reset();
     }
 #endif
@@ -254,7 +249,7 @@ bool AudioThread::UpdatePreprocessor(const teamtalk::AudioPreprocessor& preproce
     if (Codec().codec == CODEC_NO_CODEC)
         return true;
 
-    MYTRACE(ACE_TEXT("Setting up audio preprocessor: %d\n"), preprocess.preprocessor);
+    MYTRACE(TTEXT("Setting up audio preprocessor: %d\n"), preprocess.preprocessor);
     switch (preprocess.preprocessor)
     {
     case AUDIOPREPROCESSOR_WEBRTC_OBSOLETE_R4332 :
@@ -274,7 +269,7 @@ bool AudioThread::UpdatePreprocessor(const teamtalk::AudioPreprocessor& preproce
         // WebRTC requires 10 msec audio frames
         if (GetAudioCodecCbMillis(m_codec) % 10 != 0)
         {
-            MYTRACE(ACE_TEXT("Failed to initialize WebRTC audio preprocessor. Not 10 msec frames.\n"));
+            MYTRACE(TTEXT("Failed to initialize WebRTC audio preprocessor. Not 10 msec frames.\n"));
             return false;
         }
 
@@ -283,12 +278,12 @@ bool AudioThread::UpdatePreprocessor(const teamtalk::AudioPreprocessor& preproce
         m_apm->ApplyConfig(preprocess.webrtc);
         if (m_apm->Initialize() != webrtc::AudioProcessing::kNoError)
         {
-            m_apm.release();
-            MYTRACE(ACE_TEXT("Failed to initialize WebRTC audio preprocessor\n"));
+            m_apm = nullptr;
+            MYTRACE(TTEXT("Failed to initialize WebRTC audio preprocessor\n"));
             return false;
         }
         
-                    MYTRACE(ACE_TEXT("Initialized WebRTC: gain2=%d level=%g, denoise=%d suppress=%d, echo%d\n"),
+                    MYTRACE(TTEXT("Initialized WebRTC: gain2=%d level=%g, denoise=%d suppress=%d, echo%d\n"),
                     static_cast<int>(m_apm->GetConfig().gain_controller2.enabled),
                     static_cast<double>(m_apm->GetConfig().gain_controller2.fixed_digital.gain_db),
                     static_cast<int>(m_apm->GetConfig().noise_suppression.enabled),
@@ -382,18 +377,18 @@ bool AudioThread::UpdatePreprocess(const teamtalk::SpeexDSP& speexdsp)
         m_preprocess_right->EnableDereverb(dereverb);
 
     MYTRACE_COND(!agc_success && speexdsp.enable_agc,
-                 ACE_TEXT("Failed to set SpeexDSP AGC settings\n"));
+                 TTEXT("Failed to set SpeexDSP AGC settings\n"));
     MYTRACE_COND(!denoise_success && speexdsp.enable_denoise,
-                 ACE_TEXT("Failed to set SpeexDSP denoise settings\n"));
+                 TTEXT("Failed to set SpeexDSP denoise settings\n"));
     MYTRACE_COND(!aec_success && speexdsp.enable_aec,
-                 ACE_TEXT("Failed to set SpeexDSP AEC settings\n"));
+                 TTEXT("Failed to set SpeexDSP AEC settings\n"));
 
     if ((speexdsp.enable_agc && !agc_success) ||
         (speexdsp.enable_denoise && !denoise_success) ||
         (speexdsp.enable_aec && !aec_success))
         return false;
 
-    MYTRACE(ACE_TEXT("Set audio cfg. AGC: %d, %d, %d, %d, %d. Denoise: %d, %d. AEC: %d, %d, %d.\n"),
+    MYTRACE(TTEXT("Set audio cfg. AGC: %d, %d, %d, %d, %d. Denoise: %d, %d. AEC: %d, %d, %d.\n"),
             static_cast<int>(speexdsp.enable_agc), speexdsp.agc_gainlevel,
             speexdsp.agc_maxincdbsec, speexdsp.agc_maxdecdbsec,
             speexdsp.agc_maxgaindb, static_cast<int>(speexdsp.enable_denoise),
@@ -417,19 +412,18 @@ void AudioThread::QueueAudio(const media::AudioFrame& audframe)
     assert(audframe.inputfmt.channels == audframe.outputfmt.channels || audframe.outputfmt.channels == 0);
     assert(audframe.input_samples == audframe.output_samples || audframe.output_samples == 0);
 
-    ACE_Message_Block* mb = AudioFrameToMsgBlock(audframe);
+    auto mb = AudioFrameToMsgBlock(audframe);
     if (mb != nullptr)
-        QueueAudio(mb);
+        QueueAudio(std::move(mb));
 }
 
-void AudioThread::QueueAudio(ACE_Message_Block* mb_audio)
+void AudioThread::QueueAudio(std::unique_ptr<MsgBlock> mb_audio)
 {
     //add audio
-    ACE_Time_Value tv;
-    if(putq(mb_audio, &tv)<0)
+    bool ok = m_msg_queue.Put(std::move(mb_audio));
+    if(!ok)
     {
-        MYTRACE(ACE_TEXT("AudioThread msg_q full, dropped frame\n"));
-        mb_audio->release();
+        MYTRACE(TTEXT("AudioThread msg_q full, dropped frame\n"));
     }
 }
 
@@ -442,11 +436,11 @@ bool AudioThread::IsVoiceActive()
     {
         assert(m_aps);
         return m_aps->voice_detected.value_or(false) ||
-            m_lastActive + m_voiceact_delay > ACE_OS::gettimeofday();
+            m_lastActive + m_voiceact_delay > std::chrono::system_clock::now();
     }
 #endif
     return m_voicelevel >= m_voiceactlevel ||
-        m_lastActive + m_voiceact_delay > ACE_OS::gettimeofday();
+        m_lastActive + m_voiceact_delay > std::chrono::system_clock::now();
 }
 
 int AudioThread::GetCurrentVoiceLevel() const
@@ -454,23 +448,21 @@ int AudioThread::GetCurrentVoiceLevel() const
     return m_voicelevel;
 }
 
-void AudioThread::ProcessQueue(ACE_Time_Value* tm)
+void AudioThread::ProcessQueue(std::chrono::milliseconds* tm)
 {
     TTASSERT(m_codec.codec != CODEC_NO_CODEC);
     TTASSERT(m_callback);
-    ACE_Message_Block* mb = nullptr;
-    while (getq(mb, tm) >= 0)
+    std::unique_ptr<MsgBlock> mb;
+    while (m_msg_queue.Get(mb, (tm != nullptr) ? *tm : std::chrono::milliseconds::max()))
     {
-        MBGuard const g(mb);
-        media::AudioFrame af(mb);
+        media::AudioFrame af(mb.get());
         ProcessAudioFrame(af);
     }
 }
 
-int AudioThread::svc()
+void AudioThread::Run()
 {
     ProcessQueue(nullptr);
-    return 0;
 }
 
 void AudioThread::ProcessAudioFrame(media::AudioFrame& audblock)
@@ -599,7 +591,7 @@ void AudioThread::MeasureVoiceLevel(const media::AudioFrame& audblock)
     this->m_voicelevel = avg > VU_METER_MAX ? VU_METER_MAX : avg;
 
     if (this->m_voicelevel >= this->m_voiceactlevel)
-        m_lastActive = ACE_OS::gettimeofday();
+        m_lastActive = std::chrono::system_clock::now();
 }
 
 #if defined(ENABLE_SPEEXDSP)
@@ -682,7 +674,7 @@ void AudioThread::PreprocessWebRTC(media::AudioFrame& audblock)
 
     if (WebRTCPreprocess(*m_apm, audblock, audblock, m_aps.get()) != audblock.input_samples)
     {
-        MYTRACE(ACE_TEXT("WebRTC failed to process audio\n"));
+        MYTRACE(TTEXT("WebRTC failed to process audio\n"));
     }
 }
 #endif

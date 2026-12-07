@@ -30,29 +30,30 @@
 
 #include "avstream/MediaPlayback.h"
 #include "codec/WaveFile.h"
-#include "myace/MyACE.h"
 
 #include <array>
 #include <cstring>
+#include <filesystem>
+#include <system_error>
 
 TEST_CASE("AudioMuxerStreamRestart")
 {
     auto rxclient = InitTeamTalk();
     REQUIRE(InitSound(rxclient));
     REQUIRE(Connect(rxclient));
-    REQUIRE(Login(rxclient, ACE_TEXT("RxClient")));
+    REQUIRE(Login(rxclient, TTEXT("RxClient")));
     REQUIRE(JoinRoot(rxclient));
     auto rxuserid = TT_GetMyUserID(rxclient);
 
     auto txclient = InitTeamTalk();
     REQUIRE(InitSound(txclient));
     REQUIRE(Connect(txclient));
-    REQUIRE(Login(txclient, ACE_TEXT("TxClient")));
+    REQUIRE(Login(txclient, TTEXT("TxClient")));
     REQUIRE(JoinRoot(txclient));
     auto txuserid = TT_GetMyUserID(txclient);
 
-    AudioBlock* ab;
-    int n_frames;
+    AudioBlock* ab = nullptr;
+    int n_frames = 0;
     constexpr int MAX_AUDIO_BLOCK_WAIT_RETRIES = 50;
 
     REQUIRE(TT_EnableAudioBlockEvent(rxclient, TT_MUXED_USERID, STREAMTYPE_VOICE, TRUE));
@@ -62,7 +63,7 @@ TEST_CASE("AudioMuxerStreamRestart")
         REQUIRE(TT_EnableVoiceTransmission(txclient, TRUE));
 
         n_frames = MAX_AUDIO_BLOCK_WAIT_RETRIES;
-        while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+        while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
         {
             ab = TT_AcquireUserAudioBlock(rxclient, STREAMTYPE_VOICE, TT_MUXED_USERID);
             REQUIRE(ab);
@@ -78,7 +79,7 @@ TEST_CASE("AudioMuxerStreamRestart")
         REQUIRE(TT_EnableVoiceTransmission(txclient, FALSE));
 
         n_frames = MAX_AUDIO_BLOCK_WAIT_RETRIES;
-        while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+        while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
         {
             ab = TT_AcquireUserAudioBlock(rxclient, STREAMTYPE_VOICE, TT_MUXED_USERID);
             REQUIRE(ab);
@@ -103,7 +104,7 @@ TEST_CASE("AudioMuxerStreamRestart")
     mfi.audioFmt.nChannels = 2;
     mfi.audioFmt.nSampleRate = 44100;
     mfi.uDurationMSec = 60000;
-    ACE_OS::strncpy(mfi.szFileName, ACE_TEXT("myfile.wav"), TT_STRLEN);
+    tstrncpy(mfi.szFileName, TTEXT("myfile.wav"), TT_STRLEN);
     REQUIRE(TT_DBG_WriteAudioFileTone(&mfi, 500));
 
     REQUIRE(TT_EnableAudioBlockEvent(rxclient, TT_MUXED_USERID, STREAMTYPE_MEDIAFILE_AUDIO, TRUE));
@@ -113,7 +114,7 @@ TEST_CASE("AudioMuxerStreamRestart")
         REQUIRE(TT_StartStreamingMediaFileToChannel(txclient, mfi.szFileName, nullptr));
 
         n_frames = MAX_AUDIO_BLOCK_WAIT_RETRIES;
-        while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+        while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
         {
             ab = TT_AcquireUserAudioBlock(rxclient, STREAMTYPE_MEDIAFILE_AUDIO, TT_MUXED_USERID);
             REQUIRE(ab);
@@ -129,7 +130,7 @@ TEST_CASE("AudioMuxerStreamRestart")
         REQUIRE(TT_StopStreamingMediaFileToChannel(txclient));
 
         n_frames = MAX_AUDIO_BLOCK_WAIT_RETRIES;
-        while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+        while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
         {
             ab = TT_AcquireUserAudioBlock(rxclient, STREAMTYPE_MEDIAFILE_AUDIO, TT_MUXED_USERID);
             REQUIRE(ab);
@@ -146,9 +147,9 @@ TEST_CASE("AudioMuxerStreamRestart")
 
 TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
 {
-    AudioBlock* ab;
-    StreamTypes sts;
-    INT32 session;
+    AudioBlock* ab = nullptr;
+    StreamTypes sts = 0;
+    INT32 session = 0;
 
     constexpr int MAX_AUDIO_BLOCK_WAIT_FRAMES = 50;
     MediaFileInfo mfi = {};
@@ -156,7 +157,7 @@ TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
     mfi.audioFmt.nChannels = 2;
     mfi.audioFmt.nSampleRate = 44100;
     mfi.uDurationMSec = 60000;
-    ACE_OS::strncpy(mfi.szFileName, ACE_TEXT("myfile.wav"), TT_STRLEN);
+    tstrncpy(mfi.szFileName, TTEXT("myfile.wav"), TT_STRLEN);
     REQUIRE(TT_DBG_WriteAudioFileTone(&mfi, 500));
 
     MediaFilePlayback mfp = {};
@@ -167,14 +168,14 @@ TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
     auto rxclient = InitTeamTalk();
     REQUIRE(InitSound(rxclient));
     REQUIRE(Connect(rxclient));
-    REQUIRE(Login(rxclient, ACE_TEXT("RxClient")));
+    REQUIRE(Login(rxclient, TTEXT("RxClient")));
     REQUIRE(JoinRoot(rxclient));
     auto rxuserid = TT_GetMyUserID(rxclient);
 
     auto txclient = InitTeamTalk();
     REQUIRE(InitSound(txclient));
     REQUIRE(Connect(txclient));
-    REQUIRE(Login(txclient, ACE_TEXT("TxClient")));
+    REQUIRE(Login(txclient, TTEXT("TxClient")));
     REQUIRE(JoinRoot(txclient));
     auto txuserid = TT_GetMyUserID(txclient);
 
@@ -260,7 +261,7 @@ TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
     }
     REQUIRE(TT_EnableVoiceTransmission(txclient, TRUE));
     int n_frames = MAX_AUDIO_BLOCK_WAIT_FRAMES;
-    while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+    while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
     {
         ab = TT_AcquireUserAudioBlock(rxclient, sts, TT_MUXED_USERID);
         REQUIRE(ab);
@@ -274,7 +275,7 @@ TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
     REQUIRE(TT_ReleaseUserAudioBlock(rxclient, ab));
     REQUIRE(TT_StartStreamingMediaFileToChannel(txclient, mfi.szFileName, nullptr));
     n_frames = MAX_AUDIO_BLOCK_WAIT_FRAMES;
-    while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+    while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
     {
         ab = TT_AcquireUserAudioBlock(rxclient, sts, TT_MUXED_USERID);
         REQUIRE(ab);
@@ -289,7 +290,7 @@ TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
     session = TT_InitLocalPlayback(rxclient, mfi.szFileName, &mfp);
     REQUIRE(session > 0);
     n_frames = MAX_AUDIO_BLOCK_WAIT_FRAMES;
-    while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+    while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
     {
         ab = TT_AcquireUserAudioBlock(rxclient, sts, TT_MUXED_USERID);
         REQUIRE(ab);
@@ -305,11 +306,11 @@ TEST_CASE("AudioMuxerAllStreamTypesIntoAudioBlock")
     REQUIRE(TT_StopStreamingMediaFileToChannel(txclient));
     REQUIRE(TT_StopLocalPlayback(rxclient, session));
     n_frames = MAX_AUDIO_BLOCK_WAIT_FRAMES;
-    while (n_frames-- && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
+    while (((n_frames--) != 0) && WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK))
     {
         ab = TT_AcquireUserAudioBlock(rxclient, sts, TT_MUXED_USERID);
         REQUIRE(ab);
-        if (ab->uStreamTypes == (STREAMTYPE_NONE))
+        if (ab->uStreamTypes == STREAMTYPE_NONE)
             break;
         REQUIRE(TT_ReleaseUserAudioBlock(rxclient, ab));
         ab = nullptr;
@@ -327,7 +328,7 @@ TEST_CASE( "AudioMuxerPauseLocalPlayback" )
     mfi.audioFmt.nChannels = 2;
     mfi.audioFmt.nSampleRate = 48000;
     mfi.uDurationMSec = 10 * 1000;
-    ACE_OS::snprintf(mfi.szFileName, TT_STRLEN, ACE_TEXT("tone500hz.wav"));
+    tsnprintf(mfi.szFileName, TT_STRLEN, TTEXT("tone500hz.wav"));
 
     REQUIRE(TT_DBG_WriteAudioFileTone(&mfi, 500));
 
@@ -335,7 +336,7 @@ TEST_CASE( "AudioMuxerPauseLocalPlayback" )
 
     REQUIRE(InitSound(ttclient));
     REQUIRE(Connect(ttclient));
-    REQUIRE(Login(ttclient, ACE_TEXT("RxClient")));
+    REQUIRE(Login(ttclient, TTEXT("RxClient")));
     REQUIRE(JoinRoot(ttclient));
 
     MediaFilePlayback mfp = {};
@@ -344,7 +345,7 @@ TEST_CASE( "AudioMuxerPauseLocalPlayback" )
     mfp.bPaused = FALSE;
 
     WavePCMFile wavfile;
-    REQUIRE(wavfile.NewFile(ACE_TEXT("tone500hz_mix.wav"), mfi.audioFmt.nSampleRate, mfi.audioFmt.nChannels));
+    REQUIRE(wavfile.NewFile(TTEXT("tone500hz_mix.wav"), mfi.audioFmt.nSampleRate, mfi.audioFmt.nChannels));
 
     auto session = TT_InitLocalPlayback(ttclient, mfi.szFileName, &mfp);
     REQUIRE(session > 0);
@@ -410,27 +411,27 @@ TEST_CASE("AudioMuxerMixedVoiceAndLocalPlayback")
         mfi.audioFmt.nChannels = 2;
         mfi.audioFmt.nSampleRate = 48000;
         mfi.uDurationMSec = 1000;
-        ACE_OS::snprintf(mfi.szFileName, TT_STRLEN, ACE_TEXT("tone_1000.wav"));
+        tsnprintf(mfi.szFileName, TT_STRLEN, TTEXT("tone_1000.wav"));
         REQUIRE(TT_DBG_WriteAudioFileTone(&mfi, 1000));
 
 #if 0
         // mix music with tone
-        ACE_OS::snprintf(mfi.szFileName, TT_STRLEN, ACE_TEXT("testdata/Opus/giana.ogg"));
+        tsnprintf(mfi.szFileName, TT_STRLEN, TTEXT("testdata/Opus/giana.ogg"));
 #endif
 
         auto rxclient = InitTeamTalk();
         REQUIRE(InitSound(rxclient));
         REQUIRE(Connect(rxclient));
-        REQUIRE(Login(rxclient, ACE_TEXT("RxClient"), ACE_TEXT("admin"), ACE_TEXT("admin")));
+        REQUIRE(Login(rxclient, TTEXT("RxClient"), TTEXT("admin"), TTEXT("admin")));
 
-        auto chan = MakeChannel(rxclient, ACE_TEXT("Channel6"), TT_GetRootChannelID(rxclient), ac);
+        auto chan = MakeChannel(rxclient, TTEXT("Channel6"), TT_GetRootChannelID(rxclient), ac);
         chan.uChannelType = CHANNEL_HIDDEN;
         REQUIRE(WaitForCmdSuccess(rxclient, TT_DoJoinChannel(rxclient, &chan)));
 
         auto txclient = InitTeamTalk();
         REQUIRE(InitSound(txclient));
         REQUIRE(Connect(txclient));
-        REQUIRE(Login(txclient, ACE_TEXT("TxClient")));
+        REQUIRE(Login(txclient, TTEXT("TxClient")));
         REQUIRE(WaitForCmdSuccess(txclient, TT_DoJoinChannel(txclient, &chan)));
         REQUIRE(TT_DBG_SetSoundInputTone(txclient, STREAMTYPE_VOICE, 500));
         REQUIRE(TT_EnableVoiceTransmission(txclient, true));
@@ -444,11 +445,11 @@ TEST_CASE("AudioMuxerMixedVoiceAndLocalPlayback")
 
         WavePCMFile wavfile;
         std::array<TTCHAR, TT_STRLEN> wavfilename{};
-        ACE_OS::snprintf(wavfilename.data(), wavfilename.size(), ACE_TEXT("mixedvoicelocalplayback_%d.wav"), ac.opus.nTxIntervalMSec);
+        tsnprintf(wavfilename.data(), wavfilename.size(), TTEXT("mixedvoicelocalplayback_%d.wav"), ac.opus.nTxIntervalMSec);
         REQUIRE(wavfile.NewFile(wavfilename.data(), af.nSampleRate, af.nChannels));
 
         std::array<TTCHAR, TT_STRLEN> recordfilename{};
-        ACE_OS::snprintf(recordfilename.data(), recordfilename.size(), ACE_TEXT("recordvoicelocalplayback_%d.wav"), ac.opus.nTxIntervalMSec);
+        tsnprintf(recordfilename.data(), recordfilename.size(), TTEXT("recordvoicelocalplayback_%d.wav"), ac.opus.nTxIntervalMSec);
         REQUIRE(TT_StartRecordingMuxedStreams(rxclient, sts, &ac, recordfilename.data(), AFF_WAVE_FORMAT));
 
         MediaFilePlayback mfp = {};
@@ -461,7 +462,7 @@ TEST_CASE("AudioMuxerMixedVoiceAndLocalPlayback")
         bool stop = false;
         TTMessage msg;
         auto waittime = DEFWAIT;
-        while (TT_GetMessage(rxclient, &msg, &waittime) && !stop)
+        while ((TT_GetMessage(rxclient, &msg, &waittime) != 0) && !stop)
         {
             switch (msg.nClientEvent)
             {
@@ -503,11 +504,11 @@ TEST_CASE("LocalPlaybackLatency")
 {
     // Call TT_InitLocalPlayback for file 1, PAUSE=FALSE
     MediaFilePlayback mfp = {};
-    mfp.bPaused = false;
+    mfp.bPaused = 0;
     mfp.uOffsetMSec = TT_MEDIAPLAYBACK_OFFSET_IGNORE;
 
     MediaFileInfo mfi;
-    REQUIRE(TT_GetMediaFileInfo(ACE_TEXT("testdata/Opus/off.ogg"), &mfi));
+    REQUIRE(TT_GetMediaFileInfo(TTEXT("testdata/Opus/off.ogg"), &mfi));
 
     std::vector< std::vector<short> > buffers;
     std::vector< std::vector<AudioBlock> > abs_shared;
@@ -525,7 +526,7 @@ TEST_CASE("LocalPlaybackLatency")
         TTMessage msg;
         REQUIRE(WaitForEvent(ttclient, CLIENTEVENT_USER_AUDIOBLOCK, msg));
 
-        MYTRACE(ACE_TEXT("Latency for SHARED_INPUT_OUTPUT: %u"), GETTIMESTAMP() - starttime);
+        MYTRACE(TTEXT("Latency for SHARED_INPUT_OUTPUT: %u"), GETTIMESTAMP() - starttime);
 
         while (WaitForEvent(ttclient, CLIENTEVENT_LOCAL_MEDIAFILE, msg) && msg.mediafileinfo.nStatus != MFS_FINISHED);
 
@@ -533,15 +534,15 @@ TEST_CASE("LocalPlaybackLatency")
         while (true)
         {
             ABPtr ab(ttclient, TT_AcquireUserAudioBlock(ttclient, STREAMTYPE_LOCALMEDIAPLAYBACK_AUDIO, onid));
-            if (!ab)
+            if (ab == nullptr)
                 break;
 
             buffers.resize(buffers.size() + 1);
             int index = buffers.size() - 1;
             buffers[index].resize(ab->nSamples * ab->nChannels);
-            std::memcpy(&buffers[index][0], ab->lpRawAudio, ab->nSamples * ab->nChannels * sizeof(short));
+            std::memcpy(buffers[index].data(), ab->lpRawAudio, ab->nSamples * ab->nChannels * sizeof(short));
             AudioBlock store = *ab;
-            store.lpRawAudio = &buffers[index][0];
+            store.lpRawAudio = buffers[index].data();
             abs_shared[i].push_back(store);
         }
 
@@ -578,7 +579,7 @@ TEST_CASE("LocalPlaybackLatency")
         TTMessage msg;
         REQUIRE(WaitForEvent(ttclient, CLIENTEVENT_USER_AUDIOBLOCK, msg));
 
-        MYTRACE(ACE_TEXT("Latency for DEFAULT: %u\n"), GETTIMESTAMP() - starttime);
+        MYTRACE(TTEXT("Latency for DEFAULT: %u\n"), GETTIMESTAMP() - starttime);
 
         while (WaitForEvent(ttclient, CLIENTEVENT_LOCAL_MEDIAFILE, msg) && msg.mediafileinfo.nStatus != MFS_FINISHED);
 
@@ -587,7 +588,7 @@ TEST_CASE("LocalPlaybackLatency")
         while (true)
         {
             ABPtr ab(ttclient, TT_AcquireUserAudioBlock(ttclient, STREAMTYPE_LOCALMEDIAPLAYBACK_AUDIO, onid));
-            if (!ab)
+            if (ab == nullptr)
                 break;
 
             REQUIRE(index < abs_shared.size());
@@ -610,7 +611,7 @@ TEST_CASE("MaxUsersAndMaxChannels")
         auto txclient = InitTeamTalk();
 
         REQUIRE(Connect(txclient));
-        ACE_TString name = ACE_TEXT("Client - #") + I2String(TT_GetMyUserID(txclient));
+        tstring name = TTEXT("Client - #") + I2String(TT_GetMyUserID(txclient));
         REQUIRE(Login(txclient, name.c_str()));
         int n_users;
         REQUIRE(TT_GetServerUsers(txclient, nullptr, &n_users));
@@ -634,7 +635,7 @@ TEST_CASE("MaxUsersAndMaxChannels")
     //    auto txclient = InitTeamTalk();
 
     //    REQUIRE(Connect(txclient));
-    //    ACE_TString name = ACE_TEXT("Client - #") + I2String(TT_GetMyUserID(txclient));
+    //    tstring name = TTEXT("Client - #") + I2String(TT_GetMyUserID(txclient));
     //    REQUIRE(Login(txclient, name.c_str()));
 
 }
@@ -646,9 +647,9 @@ TEST_CASE("MaxChannels")
 
     REQUIRE(Connect(txclient));
 
-    REQUIRE(Login(txclient, ACE_TEXT("admin"), ACE_TEXT("admin"), ACE_TEXT("admin")));
+    REQUIRE(Login(txclient, TTEXT("admin"), TTEXT("admin"), TTEXT("admin")));
 
-    int n_channels;
+    int n_channels = 0;
     REQUIRE(TT_GetServerChannels(txclient, nullptr, &n_channels));
 
     //int n_create = 0xffe - n_channels; //takes too long
@@ -658,19 +659,19 @@ TEST_CASE("MaxChannels")
     {
         AudioCodec codec;
         codec.nCodec = NO_CODEC;
-        ACE_TString name = ACE_TEXT("TestChannel - #") + I2String(i);
+        tstring name = TTEXT("TestChannel - #") + I2String(i);
         Channel chan = MakeChannel(txclient, name.c_str(), TT_GetRootChannelID(txclient), codec);
         REQUIRE(WaitForCmdSuccess(txclient, TT_DoMakeChannel(txclient, &chan)));
     }
 
     auto rxclient = InitTeamTalk();
     REQUIRE(Connect(rxclient));
-    REQUIRE(Login(rxclient, ACE_TEXT("RxClient")));
+    REQUIRE(Login(rxclient, TTEXT("RxClient")));
     REQUIRE(JoinRoot(rxclient));
 
     for (int i = 0; i < n_create; ++i)
     {
-        ACE_TString name = ACE_TEXT("TestChannel - #") + I2String(i);
+        tstring name = TTEXT("TestChannel - #") + I2String(i);
         int chanid = TT_GetChannelIDFromPath(txclient, name.c_str());
         REQUIRE(WaitForCmdSuccess(txclient, TT_DoRemoveChannel(txclient, chanid)));
     }
@@ -678,55 +679,26 @@ TEST_CASE("MaxChannels")
 
 TEST_CASE("Last voice packet - wav files")
 {
-    std::array<TTCHAR, 1024> curdir{};
-    ACE_OS::getcwd(curdir.data(), curdir.size());
+    std::error_code ec;
+    std::filesystem::path curdir = std::filesystem::current_path(ec);
+    curdir /= TTEXT("wav");
 
 
     //clean up wav files from previous runs
     //they are not deleted after the test, so they are available for inspection afterwards
-    ACE_TCHAR delim = ACE_DIRECTORY_SEPARATOR_CHAR;
-    ACE_OS::strncat(curdir.data(), &delim, 1);
-    ACE_OS::strncat(curdir.data(), ACE_TEXT("wav"), 4);
+    ec.clear();
+    std::filesystem::create_directories(curdir, ec);
+    REQUIRE(!ec);
 
-    ACE_stat fileInfo;
-    ACE_DIR* dir = ACE_OS::opendir(curdir.data());
-    if (!dir)
+    for (const std::filesystem::directory_entry& entry : std::filesystem::directory_iterator(curdir, ec))
     {
-        ACE_OS::mkdir(curdir.data());
-        dir = ACE_OS::opendir(curdir.data());
-    }
-    REQUIRE(dir);
-
-    if (ACE_OS::stat(curdir.data(), &fileInfo) == -1)
-    {
-        ACE_OS::mkdir(curdir.data());
-        dir = ACE_OS::opendir(curdir.data());
-    }
-    dirent* dirInfo = ACE_OS::readdir(dir);
-    std::array<ACE_TCHAR, 1024> fileToDelete{};
-    do
-    {
-        if ((ACE_OS::strcmp(dirInfo->d_name, ACE_TEXT(".")) == 0) || (ACE_OS::strcmp(dirInfo->d_name, ACE_TEXT("..")) == 0))
-        {
+        auto const name = entry.path().filename().native();
+        if (name.length() < 4 || name.substr(name.length() - 4) != TTEXT(".wav"))
             continue;
-        }
 
-        std::array<TTCHAR, 1024> buf{};
-        ACE_OS::strncpy(buf.data(), dirInfo->d_name + ACE_OS::strlen(dirInfo->d_name) - 4, 4);
-        int index = ACE_OS::strncmp(buf.data(), ACE_TEXT(".wav"), 4);
-
-        if (index == 0)
-        {
-            ACE_OS::strncpy(fileToDelete.data(), curdir.data(), fileToDelete.size());
-            ACE_OS::strncat(fileToDelete.data(), &delim, 1);
-            ACE_OS::strncat(fileToDelete.data(), dirInfo->d_name, ACE_OS::strlen(dirInfo->d_name));
-            ACE_OS::unlink(fileToDelete.data());
-        }
-
-
-    } while ((dirInfo = ACE_OS::readdir(dir)) != NULL);
-
-    ACE_OS::closedir(dir);
+        std::error_code rmEc;
+        std::filesystem::remove(entry.path(), rmEc);
+    }
 
     SoundDevice indev, outdev;
     REQUIRE(GetSoundDevices(indev, outdev));
@@ -734,7 +706,7 @@ TEST_CASE("Last voice packet - wav files")
     {
         SoundDevice indev;
     public:
-        SharedInputReset(SoundDevice in) : indev(in)
+        explicit SharedInputReset(SoundDevice in) : indev(in)
         {
             // By default a shared device uses default sample rate, max channels and 40 msec framesize.
             // We reduce it to 20 msec in order to get the 240 msec frame faster.
@@ -758,11 +730,11 @@ TEST_CASE("Last voice packet - wav files")
 
         REQUIRE(InitSound(txclient, SHARED_INPUT, indev.nDeviceID, outdev.nDeviceID));
         REQUIRE(Connect(txclient));
-        REQUIRE(Login(txclient, ACE_TEXT("TxClient")));
+        REQUIRE(Login(txclient, TTEXT("TxClient")));
 
         REQUIRE(InitSound(rxclient, SHARED_INPUT, indev.nDeviceID, outdev.nDeviceID));
         REQUIRE(Connect(rxclient));
-        REQUIRE(Login(rxclient, ACE_TEXT("RxClient")));
+        REQUIRE(Login(rxclient, TTEXT("RxClient")));
 
         AudioCodec audiocodec = {};
         audiocodec.nCodec = OPUS_CODEC;
@@ -777,17 +749,17 @@ TEST_CASE("Last voice packet - wav files")
         audiocodec.opus.nChannels = 2;
         audiocodec.opus.nComplexity = 10;
         audiocodec.opus.nSampleRate = 48000;
-        audiocodec.opus.bDTX = true;
-        audiocodec.opus.bFEC = true;
-        audiocodec.opus.bVBR = false;
-        audiocodec.opus.bVBRConstraint = false;
+        audiocodec.opus.bDTX = 1;
+        audiocodec.opus.bFEC = 1;
+        audiocodec.opus.bVBR = 0;
+        audiocodec.opus.bVBRConstraint = 0;
 
-        Channel chan = MakeChannel(txclient, ACE_TEXT("foo"), TT_GetRootChannelID(txclient), audiocodec);
+        Channel chan = MakeChannel(txclient, TTEXT("foo"), TT_GetRootChannelID(txclient), audiocodec);
         REQUIRE(WaitForCmdSuccess(txclient, TT_DoJoinChannel(txclient, &chan)));
-        REQUIRE(WaitForCmdSuccess(rxclient, TT_DoJoinChannelByID(rxclient, TT_GetMyChannelID(txclient), ACE_TEXT(""))));
+        REQUIRE(WaitForCmdSuccess(rxclient, TT_DoJoinChannelByID(rxclient, TT_GetMyChannelID(txclient), TTEXT(""))));
 
         REQUIRE(TT_DBG_SetSoundInputTone(txclient, STREAMTYPE_VOICE, 600));
-        REQUIRE(TT_SetUserMediaStorageDir(rxclient, TT_GetMyUserID(txclient), curdir.data(), ACE_TEXT(""), AFF_WAVE_FORMAT));
+        REQUIRE(TT_SetUserMediaStorageDir(rxclient, TT_GetMyUserID(txclient), curdir.c_str(), TTEXT(""), AFF_WAVE_FORMAT));
 
         auto voicestop = [&](TTMessage msg)
             {
@@ -806,7 +778,7 @@ TEST_CASE("Last voice packet - wav files")
          * A duration which ends on a third of a package size, will produce different wav outputs (files are generated which last 1220 ms (5x nTxIntervalMSec)
          * and files are generated which last 1440ms (6x nTxIntervalMSec)
          */
-        int duration = int(audiocodec.opus.nTxIntervalMSec * 5 + audiocodec.opus.nTxIntervalMSec * 0.33);
+        int duration = static_cast<int>((audiocodec.opus.nTxIntervalMSec * 5) + (audiocodec.opus.nTxIntervalMSec * 0.33));
         WaitForEvent(txclient, CLIENTEVENT_NONE, duration);
         ClientStatistics stats = {};
         REQUIRE(TT_GetClientStatistics(txclient, &stats));
@@ -829,39 +801,24 @@ TEST_CASE("Last voice packet - wav files")
 
     //check file sizes. All files should hvae the same size (but some are missing the last frame, so this test fails)
     long long fileSize = -1;
-    dir = ACE_OS::opendir(curdir.data());
-    dirInfo = ACE_OS::readdir(dir);
-    do
+    for (const std::filesystem::directory_entry& entry : std::filesystem::directory_iterator(curdir, ec))
     {
-        if ((ACE_OS::strcmp(dirInfo->d_name, ACE_TEXT(".")) == 0) || (ACE_OS::strcmp(dirInfo->d_name, ACE_TEXT("..")) == 0))
-        {
+        auto const name = entry.path().filename().native();
+        if (name.length() < 4 || name.substr(name.length() - 4) != TTEXT(".wav"))
             continue;
-        }
 
-        std::array<TTCHAR, 1024> buf{};
-        ACE_OS::strncpy(buf.data(), dirInfo->d_name + ACE_OS::strlen(dirInfo->d_name) - 4, 4);
-        int index = ACE_OS::strncmp(buf.data(), ACE_TEXT(".wav"), 4);
-
-        std::array<ACE_TCHAR, 1024> fileToCheck{};
-        if (index == 0)
+        std::error_code sizeEc;
+        auto const wavSize = entry.file_size(sizeEc);
+        if (!sizeEc)
         {
-            ACE_OS::strncpy(fileToCheck.data(), curdir.data(), fileToCheck.size());
-            ACE_OS::strncat(fileToCheck.data(), &delim, 1);
-            ACE_OS::strncat(fileToCheck.data(), dirInfo->d_name, ACE_OS::strlen(dirInfo->d_name));
-
-            if (ACE_OS::stat(fileToCheck.data(), &fileInfo) != -1)
+            if (fileSize == -1)
             {
-                if (fileSize == -1)
-                {
-                    fileSize = fileInfo.st_size;
-                }
-
-                REQUIRE(fileSize == fileInfo.st_size);
+                fileSize = static_cast<long long>(wavSize);
             }
-        }
-    } while ((dirInfo = ACE_OS::readdir(dir)) != NULL);
 
-    ACE_OS::closedir(dir);
+            REQUIRE(std::cmp_equal(fileSize ,wavSize));
+        }
+    }
 }
 
 TEST_CASE("AudioMuxerInOutOfChannel")
@@ -869,7 +826,7 @@ TEST_CASE("AudioMuxerInOutOfChannel")
     auto ttclient = InitTeamTalk();
 
     REQUIRE(Connect(ttclient));
-    REQUIRE(Login(ttclient, ACE_TEXT("TxClient")));
+    REQUIRE(Login(ttclient, TTEXT("TxClient")));
     REQUIRE(InitSound(ttclient));
 
     MediaFileInfo mfi = {};
@@ -877,7 +834,7 @@ TEST_CASE("AudioMuxerInOutOfChannel")
     mfi.audioFmt.nChannels = 2;
     mfi.audioFmt.nSampleRate = 48000;
     mfi.uDurationMSec = 60 * 1000;
-    ACE_OS::snprintf(mfi.szFileName, TT_STRLEN, ACE_TEXT("playfile.wav"));
+    tsnprintf(mfi.szFileName, TT_STRLEN, TTEXT("playfile.wav"));
 
     REQUIRE(TT_DBG_WriteAudioFileTone(&mfi, 0));
 

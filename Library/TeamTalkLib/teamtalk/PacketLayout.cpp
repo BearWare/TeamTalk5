@@ -125,9 +125,9 @@ namespace teamtalk
         return true;
     }
 
-    static void WriteUInt12ArrayToIOVec(const std::vector<uint16_t>& input,
-                                 uint8_t field_type,
-                                 std::vector<iovec>& out_iovec)
+    static iovec WriteUInt12ArrayToIOVec(const std::vector<uint16_t>& input,
+                                        uint8_t field_type,
+                                        std::vector<std::vector<uint8_t>>& out_field_data)
     {
         std::vector<uint8_t> field_data;
         ConvertToUInt12Array(input, field_data);
@@ -136,9 +136,9 @@ namespace teamtalk
         int alloc_size = 0;
         alloc_size += FIELDVALUE_PREFIX + static_cast<int>(field_data.size());
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
-
+        out_field_data.emplace_back();
+        out_field_data.back().resize(alloc_size);
+        uint8_t* data_buf = out_field_data.back().data();
         uint8_t* data_ptr = data_buf;
         iovec v;
         v.iov_base = reinterpret_cast<char*>(data_buf);
@@ -147,7 +147,7 @@ namespace teamtalk
         data_ptr = WRITEFIELD_DATA(data_ptr, field_type, field_data.data(), field_data.size());
 
         assert(alloc_size == data_ptr - reinterpret_cast<const uint8_t*>(v.iov_base));
-        out_iovec.push_back(v);
+        return v;
     }
 
     static bool ReadUInt16Array(const uint8_t* ptr, uint8_t  field_type,
@@ -170,9 +170,9 @@ namespace teamtalk
         return true;
     }
 
-    static void WriteUInt16ArrayToIOVec(const std::vector<uint16_t>& input,
-                                 uint8_t field_type,
-                                 std::vector<iovec>& out_iovec)
+    static iovec WriteUInt16ArrayToIOVec(const std::vector<uint16_t>& input,
+                                         uint8_t field_type,
+                                         std::vector<std::vector<uint8_t>>& out_field_data)
     {
         std::vector<uint8_t> field_data(input.size()*sizeof(uint16_t));
         uint8_t* field_ptr = field_data.data();
@@ -183,9 +183,9 @@ namespace teamtalk
         int alloc_size = 0;
         alloc_size += FIELDVALUE_PREFIX + static_cast<int>(field_data.size());
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
-
+        out_field_data.emplace_back();
+        out_field_data.back().resize(alloc_size);
+        uint8_t* data_buf = out_field_data.back().data();
         uint8_t* data_ptr = data_buf;
         iovec v;
         v.iov_base = reinterpret_cast<char*>(data_buf);
@@ -194,7 +194,7 @@ namespace teamtalk
         data_ptr = WRITEFIELD_DATA(data_ptr, field_type, field_data.data(), field_data.size());
 
         assert(alloc_size == data_ptr - reinterpret_cast<const uint8_t*>(v.iov_base));
-        out_iovec.push_back(v);
+        return v;
     }
 
     static uint16_t GetHdrSize(PacketHdrType hdr_type)
@@ -342,7 +342,7 @@ namespace teamtalk
         int pos = 0;
         for(int i=0;i<buffers;i++)
         {
-            while(std::cmp_less(pos_buf ,vv[i].iov_len))
+            while(std::cmp_less_equal(pos_buf + FIELDVALUE_PREFIX, vv[i].iov_len))
             {
                 uint16_t const field_size = READFIELD_SIZE(&reinterpret_cast<const uint8_t*>(vv[i].iov_base)[pos_buf]);
                 pos_buf += field_size + FIELDVALUE_PREFIX;
@@ -365,10 +365,7 @@ namespace teamtalk
         m_iovec.reserve(16);
 
         int const HDR_SIZE = GetHdrSize(hdr_type);
-
-        uint8_t* packet_hdr = nullptr;
-        ACE_NEW(packet_hdr, uint8_t[HDR_SIZE]);
-        m_cleanup = true;
+        uint8_t* packet_hdr = AllocData(HDR_SIZE);
 
         if(hdr_type == PACKETHDR_DEST_USER)
         {
@@ -402,6 +399,25 @@ namespace teamtalk
         return chanid>0;
     }
 
+    uint8_t* FieldPacket::AllocData(std::size_t size, const uint8_t* data/* = nullptr*/)
+    {
+        std::vector<uint8_t> newdata;
+        if (data != nullptr)
+            newdata.assign(data, data + size);
+        else
+            newdata.resize(size);
+        m_data.push_back(newdata);
+        return m_data.back().data();
+    }
+
+    iovec FieldPacket::AllocIOVec(std::size_t size, const void* data/* = nullptr*/)
+    {
+        iovec v;
+        v.iov_base = reinterpret_cast<char*>(AllocData(size, reinterpret_cast<const uint8_t*>(data)));
+        v.iov_len = size;
+        return v;
+    }
+
     PacketHdrType FieldPacket::GetHdrType() const
     {
         int const buffers = 0;
@@ -432,8 +448,6 @@ namespace teamtalk
     {
         for(size_t i=0;i<buffers;i++)
             m_iovec.push_back(v[i]);
-
-        m_cleanup = false;
     }
 
     FieldPacket::FieldPacket(const FieldPacket& p)
@@ -442,17 +456,11 @@ namespace teamtalk
         const iovec* v = p.GetPacket(buffers);
         for(int i=0;i<buffers;i++)
         {
-            iovec new_v;
-            ACE_NEW(new_v.iov_base, char[v[i].iov_len]);
-            memcpy(new_v.iov_base, v[i].iov_base, v[i].iov_len);
-            new_v.iov_len = v[i].iov_len;
-            m_iovec.push_back(new_v);
+            m_iovec.push_back(AllocIOVec(v[i].iov_len, v[i].iov_base));
         }
 #ifdef ENABLE_ENCRYPTION
         m_crypt_sections = p.GetCryptSections();
 #endif
-        m_cleanup = true;
-
         assert(p.GetKind() == GetKind()); //cannot copy packet of different kind
     }
 
@@ -470,20 +478,13 @@ namespace teamtalk
             SetChannel(crypt_pkt.GetChannel());
 
         assert(m_iovec.size() == 1);
-        m_iovec.push_back(decrypt_fields);
+        m_iovec.push_back(AllocIOVec(decrypt_fields.iov_len, decrypt_fields.iov_base));
 #ifdef ENABLE_ENCRYPTION
         m_crypt_sections.insert(static_cast<uint8_t>(m_iovec.size()-1));
 #endif
     }
 
-    FieldPacket::~FieldPacket()
-    {
-        if(m_cleanup)
-        {
-            for(auto & i : m_iovec)
-                delete [] reinterpret_cast<uint8_t*>(i.iov_base);
-        }
-    }
+    FieldPacket::~FieldPacket() = default;
 
     uint8_t* FieldPacket::FindFieldNonConst(uint8_t fieldtype) const
     {
@@ -529,8 +530,7 @@ namespace teamtalk
 
         int const alloc_size = static_cast<int>(FIELDVALUE_PREFIX + protocol.size()); //FIELDTYPE_PAYLOAD
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
+        uint8_t* data_buf = AllocData(alloc_size);
         
         uint8_t* ptr = data_buf;
         iovec v;
@@ -567,9 +567,7 @@ namespace teamtalk
 
         int const alloc_size = FIELDVALUE_PREFIX + payload_size; //FIELDTYPE_PAYLOAD
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
-        
+        uint8_t* data_buf = AllocData(alloc_size);
         uint8_t* ptr = data_buf;
         iovec v;
         v.iov_base = reinterpret_cast<char*>(data_buf);
@@ -667,8 +665,7 @@ namespace teamtalk
             alloc_size += static_cast<int>(FIELDVALUE_PREFIX + enc_array_size);
         }
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
+        uint8_t* data_buf = AllocData(alloc_size);
         //store data indexes
         uint8_t* ptr = data_buf;
         iovec v;
@@ -960,8 +957,7 @@ namespace teamtalk
 
         int const alloc_size = FIELDVALUE_PREFIX + field_size + FIELDVALUE_PREFIX + enc_len;
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW_RETURN(data_buf, uint8_t[alloc_size], nullptr);
+        uint8_t* data_buf = AllocData(alloc_size);
 
         //store data indexes
         uint8_t* ptr = data_buf;
@@ -1209,8 +1205,7 @@ namespace teamtalk
 
         alloc_size += FIELDVALUE_PREFIX + field_size;
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
+        uint8_t* data_buf = AllocData(alloc_size);
 
         iovec v;
         v.iov_base = reinterpret_cast<char*>(data_buf);
@@ -1269,7 +1264,7 @@ namespace teamtalk
         fields += DESKTOPPACKET_BLOCKUSAGE(static_cast<uint16_t>(single_entries), static_cast<uint16_t>(single_blocks));
         fields += DESKTOPPACKET_BLOCKRANGEUSAGE(static_cast<uint16_t>(range_blocks));
 
-        assert(fields + data_size == fieldsize_alloced + (uint16_t)v.iov_len);
+        assert(fields + data_size == fieldsize_alloced + static_cast<uint16_t>(v.iov_len));
         assert(GetPacketSize() <= MAX_PACKET_SIZE);
 #endif
     }
@@ -1290,8 +1285,7 @@ namespace teamtalk
         int const field_size = sizeof(uint8_t) + sizeof(uint16_t) + sizeof(uint16_t);
         alloc_size += FIELDVALUE_PREFIX + field_size;
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
+        uint8_t* data_buf = AllocData(alloc_size);
 
         iovec v;
         v.iov_base = reinterpret_cast<char*>(data_buf);
@@ -1347,7 +1341,7 @@ namespace teamtalk
         fields += DESKTOPPACKET_BLOCKUSAGE(single_entries, single_blocks);
         fields += DESKTOPPACKET_BLOCKRANGEUSAGE(range_blocks);
 
-        assert(fields + data_size == fieldsize_alloced + (uint16_t)v.iov_len);
+        assert(fields + data_size == fieldsize_alloced + static_cast<uint16_t>(v.iov_len));
         assert(GetPacketSize() <= MAX_PACKET_SIZE);
 #endif
     }
@@ -1441,9 +1435,7 @@ namespace teamtalk
             //FIELDTYPE_BLOCKS_DATA
             alloc_size += FIELDVALUE_PREFIX + blocks_size;
 
-            uint8_t* data_buf = nullptr;
-            ACE_NEW_RETURN(data_buf, uint8_t[alloc_size], alloced);
-            
+            uint8_t* data_buf = AllocData(alloc_size);
             uint8_t* data_ptr = data_buf;
             iovec v;
             v.iov_base = reinterpret_cast<char*>(data_buf);
@@ -1503,9 +1495,7 @@ namespace teamtalk
             //FIELDTYPE_BLOCKS_FRAG_DATA
             alloc_size += FIELDVALUE_PREFIX + frags_size;
 
-            uint8_t* data_buf = nullptr;
-            ACE_NEW_RETURN(data_buf, uint8_t[alloc_size], alloced);
-            
+            uint8_t* data_buf = AllocData(alloc_size);
             uint8_t* data_ptr = data_buf;
             iovec v;
             v.iov_base = reinterpret_cast<char*>(data_buf);
@@ -1595,9 +1585,7 @@ namespace teamtalk
                 alloc_size += static_cast<int>(FIELDVALUE_PREFIX + blocknums_range_output.size());
             }
 
-            uint8_t* data_buf = nullptr;
-            ACE_NEW_RETURN(data_buf, uint8_t[alloc_size], alloced);
-            
+            uint8_t* data_buf = AllocData(alloc_size);
             uint8_t* data_ptr = data_buf;
             iovec v;
             v.iov_base = reinterpret_cast<char*>(data_buf);
@@ -1928,9 +1916,7 @@ namespace teamtalk
         int const info_size = sizeof(uint8_t) + sizeof(uint16_t) + sizeof(uint32_t);
         alloc_size += FIELDVALUE_PREFIX + info_size;
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
-        
+        uint8_t* data_buf = AllocData(alloc_size);
         uint8_t* data_ptr = data_buf;
         iovec v;
         v.iov_base = reinterpret_cast<char*>(data_buf);
@@ -1989,8 +1975,9 @@ namespace teamtalk
                                                    packets_ack.end());
 
             //FIELDTYPE_PACKETS_ACK
-            WriteUInt16ArrayToIOVec(packetnums_input, FIELDTYPE_PACKETS_ACK,
-                                    m_iovec);
+            iovec v = WriteUInt16ArrayToIOVec(packetnums_input, FIELDTYPE_PACKETS_ACK,
+                                              m_data);
+            m_iovec.push_back(v);
 
 #ifdef ENABLE_ENCRYPTION
             m_crypt_sections.insert(static_cast<uint8_t>(m_iovec.size())-1);
@@ -2011,8 +1998,9 @@ namespace teamtalk
             }
 
             //FIELDTYPE_PACKETRANGE_ACK
-            WriteUInt16ArrayToIOVec(packetnums_input, FIELDTYPE_PACKETRANGE_ACK,
-                                    m_iovec);
+            iovec v = WriteUInt16ArrayToIOVec(packetnums_input, FIELDTYPE_PACKETRANGE_ACK,
+                                              m_data);
+            m_iovec.push_back(v);
 #ifdef ENABLE_ENCRYPTION
             m_crypt_sections.insert(static_cast<uint8_t>(m_iovec.size())-1);
 #endif
@@ -2050,7 +2038,7 @@ namespace teamtalk
         {
             assert(packetnums[i+1] > packetnums[i]);
             //int so the loop ends when the range stops at 0xFFFF
-            for(int b_low=packetnums[i];b_low<=packetnums[i+1];b_low++)
+            for(int b_low=packetnums[i];std::cmp_less_equal(b_low,packetnums[i+1]);b_low++)
                 packets_ack.insert(static_cast<uint16_t>(b_low));
         }
         return true;
@@ -2064,9 +2052,7 @@ namespace teamtalk
     {
         int const alloc_size = FIELDVALUE_PREFIX + sizeof(uint8_t); //FIELDTYPE_SESSIONID_NAK
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
-
+        uint8_t* data_buf = AllocData(alloc_size);
         //store data indexes
         uint8_t* ptr = data_buf;
         iovec v;
@@ -2121,8 +2107,7 @@ namespace teamtalk
 
         alloc_size += FIELDVALUE_PREFIX + field_size;
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
+        uint8_t* data_buf = AllocData(alloc_size);
 
         iovec v;
         v.iov_base = reinterpret_cast<char*>(data_buf);
@@ -2230,8 +2215,7 @@ namespace teamtalk
 
         std::size_t const alloc_size = FIELDVALUE_PREFIX + field_size;
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
+        uint8_t* data_buf = AllocData(alloc_size);
 
         iovec v;
         v.iov_base = reinterpret_cast<char*>(data_buf);
@@ -2375,9 +2359,7 @@ namespace teamtalk
         int const info_size = sizeof(uint8_t) + sizeof(uint8_t);
         alloc_size += FIELDVALUE_PREFIX + info_size;
 
-        uint8_t* data_buf = nullptr;
-        ACE_NEW(data_buf, uint8_t[alloc_size]);
-        
+        uint8_t* data_buf = AllocData(alloc_size);
         uint8_t* data_ptr = data_buf;
         iovec v;
         v.iov_base = reinterpret_cast<char*>(data_buf);

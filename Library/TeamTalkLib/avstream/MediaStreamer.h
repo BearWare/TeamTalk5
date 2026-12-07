@@ -25,19 +25,18 @@
 #define MEDIASTREAMER_H
 
 #include "codec/MediaUtil.h"
-#include "myace/MyACE.h"
+#include "mystd/MyQueue.h"
 
-#include <ace/ACE.h>
 #include <ace/Future.h>
-#include <ace/SString.h>
 
 #include <cstdint>
 #include <functional>
 #include <memory>
 #include <mutex>
 #include <thread>
+#include <utility>
 
-constexpr auto DEBUG_MEDIASTREAMER = 0;
+constexpr auto DEBUG_MEDIASTREAMER = false;
 
 struct MediaStream
 {
@@ -53,10 +52,10 @@ struct MediaStream
 struct MediaFileProp : public MediaStream
 {
     uint32_t duration_ms = 0, elapsed_ms = 0;
-    ACE_TString filename;
+    tstring filename;
 
     MediaFileProp() = default;
-    MediaFileProp(const ACE_TString& fname) : filename(fname) { }
+    explicit MediaFileProp(tstring  fname) : filename(std::move(fname)) { }
 };
 
 struct MediaStreamOutput : public MediaStream
@@ -68,7 +67,7 @@ struct MediaStreamOutput : public MediaStream
     MediaStreamOutput() = default;
 
     MediaStreamOutput(const media::AudioFormat& afmt, int audio_samples) : audio_samples(audio_samples) { audio = afmt; }
-    MediaStreamOutput(const media::VideoFormat& vfmt) { video = vfmt; }
+    explicit MediaStreamOutput(const media::VideoFormat& vfmt) { video = vfmt; }
     MediaStreamOutput(const media::AudioFormat& afmt, int audio_samples, const media::VideoFormat& vfmt)
     : audio_samples(audio_samples) { audio = afmt; video = vfmt; }
     MediaStreamOutput(const media::AudioFormat& afmt, int audio_samples, media::FourCC fourcc)
@@ -89,7 +88,7 @@ struct MediaStreamOutput : public MediaStream
     }
 };
 
-bool GetMediaFileProp(const ACE_TString& filename, MediaFileProp& fileprop);
+bool GetMediaFileProp(const tstring& filename, MediaFileProp& fileprop);
 
 enum MediaStreamStatus
 {
@@ -101,13 +100,12 @@ enum MediaStreamStatus
     MEDIASTREAM_PLAYING     = 5,
 };
 
-using mediastream_videocallback_t = std::function< bool (media::VideoFrame& video_frame,
-                             ACE_Message_Block* mb_video) >;
+using mediastream_videocallback_t = std::function< void (media::VideoFrame& video_frame,
+                             msgblock_t mb_video) >;
 
 //'audio_frame' is a reference to mb_audio->rd_ptr()
-//@return if false 'mb_audio' will be deleted
-using mediastream_audiocallback_t = std::function< bool (media::AudioFrame& audio_frame,
-                             ACE_Message_Block* mb_audio) >;
+using mediastream_audiocallback_t = std::function< void (media::AudioFrame& audio_frame,
+                             msgblock_t mb_audio) >;
 
 using mediastream_statuscallback_t = std::function< void (const MediaFileProp& mfp,
                              MediaStreamStatus status) >;
@@ -118,7 +116,7 @@ static const uint32_t MEDIASTREAMER_OFFSET_IGNORE = 0xFFFFFFFF;
 class MediaStreamer
 {
 public:
-    MediaStreamer(const MediaStreamOutput& out_prop);
+    explicit MediaStreamer(const MediaStreamOutput& out_prop);
     virtual ~MediaStreamer();
 
     void RegisterVideoCallback(mediastream_videocallback_t cb, bool enable);
@@ -141,7 +139,7 @@ protected:
     virtual void AudioProgress(uint32_t queuedmsec, uint32_t elapsedmsec) {}
 
     bool QueueAudio(const media::AudioFrame& frame);
-    bool QueueAudio(ACE_Message_Block* mb);
+    bool QueueAudio(std::unique_ptr<MsgBlock> mb);
     bool QueueVideo(const media::VideoFrame& frame);
     
     void InitBuffers();
@@ -168,14 +166,14 @@ private:
     bool ProcessAudioFrame(uint32_t starttime, uint32_t curtime, bool flush);
     bool ProcessVideoFrame(uint32_t starttime, uint32_t curtime);
     
-    msg_queue_t m_audio_frames;
-    msg_queue_t m_video_frames;
+    MsgQueue m_audio_frames;
+    MsgQueue m_video_frames;
 };
 
 class MediaFileStreamer : public MediaStreamer
 {
 public:
-    MediaFileStreamer(const ACE_TString& filename, const MediaStreamOutput& out_prop);
+    MediaFileStreamer(const tstring& filename, const MediaStreamOutput& out_prop);
     
     void RegisterStatusCallback(mediastream_statuscallback_t cb, bool enable);
     
@@ -201,6 +199,6 @@ protected:
 
 using mediafile_streamer_t = std::shared_ptr< MediaFileStreamer >;
 
-mediafile_streamer_t MakeMediaFileStreamer(const ACE_TString& filename, const MediaStreamOutput& out_prop);
+mediafile_streamer_t MakeMediaFileStreamer(const tstring& filename, const MediaStreamOutput& out_prop);
 
 #endif

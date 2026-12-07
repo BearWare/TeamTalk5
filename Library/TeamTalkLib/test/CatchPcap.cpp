@@ -24,10 +24,10 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "TTUnitTest.h"
-
 #include "avstream/SoundSystem.h"
 #include "bin/dll/TTClientMsg.h"
 #include "codec/WaveFile.h"
+#include "mystd/MyStd.h"
 #include "teamtalk/PacketLayout.h"
 #include "teamtalk/client/AudioMuxer.h"
 #include "teamtalk/client/ClientNodeBase.h"
@@ -42,6 +42,7 @@
 
 #include <array>
 #include <arpa/inet.h>
+#include <chrono>
 #include <net/ethernet.h>
 #include <netinet/ip.h>
 #include <netinet/udp.h>
@@ -50,15 +51,16 @@
 
 #include <iostream>
 #include <map>
+#include <thread>
 #include <vector>
 
 
 typedef std::map< ACE_Time_Value, std::vector<char> > ttpackets_t;
 
-ttpackets_t GetTTPackets(const ACE_CString& filename,
-                         const ACE_CString& srcip,
+ttpackets_t GetTTPackets(const tstring& filename,
+                         const tstring& srcip,
                          int srcport,
-                         const ACE_CString& destip,
+                         const tstring& destip,
                          int destport)
 {
     std::map< ACE_Time_Value, std::vector<char> > result;
@@ -72,7 +74,7 @@ ttpackets_t GetTTPackets(const ACE_CString& filename,
     const u_char *data;
     while (int returnValue = pcap_next_ex(pcap, &header, &data) >= 0)
     {
-        struct iphdr *iph = (struct iphdr*)(data + sizeof(struct ethhdr));
+        struct iphdr *iph = reinterpret_cast<struct iphdr*>(const_cast<u_char*>(data + sizeof(struct ethhdr)));
         struct sockaddr_in src = {}, dest = {};
         src.sin_addr.s_addr = iph->saddr;
         dest.sin_addr.s_addr = iph->daddr;
@@ -96,7 +98,7 @@ ttpackets_t GetTTPackets(const ACE_CString& filename,
 
         case 17: //UDP Protocol
         {
-            struct udphdr *udph = (struct udphdr*)(data + iphdrlen + sizeof(struct ethhdr));
+            struct udphdr *udph = reinterpret_cast<struct udphdr*>(const_cast<u_char*>(data + iphdrlen + sizeof(struct ethhdr)));
             if (srcport && srcport != ntohs(udph->source))
                 continue;
             if (destport && destport != ntohs(udph->dest))
@@ -157,18 +159,18 @@ TEST_CASE("AudioMuxerJitter")
     std::vector<short> frame(PLAYBACK_FRAME_SIZE_SAMPLES * CHANNEL_COUNT);
 
     WavePCMFile wavefile;
-    REQUIRE(wavefile.NewFile(ACE_TEXT("netem.wav"), SAMPLE_RATE_HZ, CHANNEL_COUNT));
+    REQUIRE(wavefile.NewFile(TTEXT("netem.wav"), SAMPLE_RATE_HZ, CHANNEL_COUNT));
     uint32_t sampleno = 0;
 
 #define DIRECTRECORDER 0
 #if DIRECTRECORDER
     AudioMuxer directrecorder;
-    REQUIRE(directrecorder.SaveFile(codec, ACE_TEXT("netem_muxer_direct.wav"), teamtalk::AFF_WAVE_FORMAT));
+    REQUIRE(directrecorder.SaveFile(codec, TTEXT("netem_muxer_direct.wav"), teamtalk::AFF_WAVE_FORMAT));
 #endif
 
     AudioMuxer playbackrecorder(teamtalk::STREAMTYPE_VOICE);
     // playbackrecorder.SetMuxInterval(2000);
-    REQUIRE(playbackrecorder.SaveFile(codec, ACE_TEXT("netem_muxer_playback.wav"), teamtalk::AFF_WAVE_FORMAT));
+    REQUIRE(playbackrecorder.SaveFile(codec, TTEXT("netem_muxer_playback.wav"), teamtalk::AFF_WAVE_FORMAT));
 
     teamtalk::useraudio_callback_t audiocb = [&](int userid, teamtalk::StreamType stream_type, const media::AudioFrame& frm)
     {
@@ -235,7 +237,7 @@ TEST_CASE("AudioMuxerJitter")
         }
         ACE_Time_Value wait = i.first - last;
         // std::cout << "Sleeping " << wait << std::endl;
-        ACE_OS::sleep(wait);
+        std::this_thread::sleep_for(std::chrono::seconds(wait.sec()) + std::chrono::microseconds(wait.usec()));
         last = i.first;
     }
 
@@ -383,7 +385,7 @@ TEST_CASE("PlaybackJitter")
         // Get ID of current channel (0 = not set)
         int GetChannelID() override { return m_mychan->GetChannelID(); }
         // Queue packet for transmission
-        bool QueuePacket(teamtalk::FieldPacket* packet) override { return true; }
+        bool QueuePacket(teamtalk::packet_ptr_t) override { return true; }
         // Get logger for writing audio streams to disk (wav, ogg, etc)
         teamtalk::VoiceLogger& GetVoiceLogger() override { return m_vl; }
         // Callback function for teamtalk::AudioPlayer-class
@@ -391,5 +393,5 @@ TEST_CASE("PlaybackJitter")
     } myclientnode(57, mychan, &events, ttpackets);
 
     TTMessage msg;
-    while (events.GetMessage(msg, nullptr) && msg.nClientEvent != CLIENTEVENT_CON_LOST);
+    while (events.GetMessage(msg, std::chrono::milliseconds::max()) && msg.nClientEvent != CLIENTEVENT_CON_LOST);
 }

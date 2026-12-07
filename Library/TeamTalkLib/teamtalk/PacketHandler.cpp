@@ -25,14 +25,10 @@
 
 #include "PacketLayout.h"
 #include "TTAssert.h"
-#include "myace/MyACE.h"
 #include "myace/MyINet.h"
+#include "mystd/MyStd.h"
 
-#include <ace/Event_Handler.h>
-#include <ace/Message_Block.h>
-#include <ace/Reactor.h>
-
-#include <cstring>
+#include <memory>
 #include <queue>
 #include <vector>
 
@@ -40,74 +36,55 @@ using namespace teamtalk;
 
 PacketQueue::PacketQueue()
 {
-    this->high_water_mark(sizeof(FieldPacket*)*1000);
-    this->low_water_mark(sizeof(FieldPacket*)*1000);
+    constexpr auto QUEUE_CAPACITY_BYTES = 2 * 1024 * 1024;
+    m_queue.SetCapacity(QUEUE_CAPACITY_BYTES);
 }
 
 void PacketQueue::Reset()
 {
-    ACE_Time_Value tv;
-    ACE_Message_Block* mb = nullptr;
-    while(dequeue(mb, &tv)>=0)
-    {
-        FieldPacket* p = nullptr;
-        memcpy(&p, mb->rd_ptr(), sizeof(p));
-        mb->release();
-        delete p;
-    }
+    m_queue.Flush();
 }
 
 void PacketQueue::RemoveChannelPackets()
 {
-    std::queue<FieldPacket*> packets;
+    std::queue<packet_ptr_t> packets;
     packet_ptr_t p;
-    while((p = GetNextPacket()))
+    while ((p = GetNextPacket()))
     {
         switch (p->GetKind())
         {
         case PACKET_KIND_HELLO :
         case PACKET_KIND_KEEPALIVE :
-            packets.push(p.release());
+            packets.push(std::move(p));
             break;
         default :
-            MYTRACE(ACE_TEXT("Packet of kind %d was removed from transmit queue\n"), p->GetKind());
+            MYTRACE(TTEXT("Packet of kind %d was removed from transmit queue\n"), p->GetKind());
             break;
         }
     }
 
     while(!packets.empty())
     {
-        QueuePacket(packets.front());
+        QueuePacket(std::move(packets.front()));
         packets.pop();
     }
 }
 
 packet_ptr_t PacketQueue::GetNextPacket()
 {
-    FieldPacket* p = nullptr;
-    ACE_Message_Block* mb = nullptr;
-    ACE_Time_Value tv;
-    if(this->dequeue(mb, &tv)>=0)
-    {
-        memcpy(&p, mb->rd_ptr(), sizeof(p));
-        mb->release();
-    }
-    return packet_ptr_t(p);
+    packet_ptr_t p;
+    m_queue.Get(p, std::chrono::milliseconds(0));
+    return p;
 }
 
-
-int PacketQueue::QueuePacket(FieldPacket* packet)
+int PacketQueue::QueuePacket(packet_ptr_t packet)
 {
-    ACE_Message_Block* mb = nullptr;
-    ACE_NEW_RETURN(mb, ACE_Message_Block(sizeof(packet)), -1);
-    mb->copy(reinterpret_cast<const char*>(&packet), sizeof(packet));
-    ACE_Time_Value tv;
-    return this->enqueue(mb, &tv);
+    return m_queue.Put(std::move(packet)) ? 1 : 0;
 }
 
 int PacketQueue::PacketCount()
 {
-    return static_cast<int>(this->message_count());
+    return static_cast<int>(m_queue.Size());
 }
 
 
@@ -115,7 +92,7 @@ int PacketQueue::PacketCount()
 PacketHandler::PacketHandler(ACE_Reactor* r)
 : ACE_Event_Handler(r, HI_PRIORITY)
 {
-    //MYTRACE(ACE_TEXT("%p PacketHandler()\n"), this);
+    //MYTRACE(TTEXT("%p PacketHandler()\n"), this);
     TTASSERT(r);
     constexpr auto PACKETBUFFER = 0x10000;
     m_buffer.resize(PACKETBUFFER);
@@ -123,7 +100,7 @@ PacketHandler::PacketHandler(ACE_Reactor* r)
 
 PacketHandler::~PacketHandler()
 {
-    MYTRACE(ACE_TEXT("~PacketHandler()\n"));
+    MYTRACE(TTEXT("~PacketHandler()\n"));
     Close();
 }
 
@@ -179,7 +156,7 @@ int PacketHandler::handle_input(ACE_HANDLE /*fd*/)
     else
     {
         int const err = ACE_OS::last_error();
-        MYTRACE(ACE_TEXT("UDP receive failed from %s, errno: %d\n"), InetAddrToString(addr).c_str(), err);
+        MYTRACE(TTEXT("UDP receive failed from %s, errno: %d\n"), InetAddrToString(addr).c_str(), err);
     }
 
     return 0;
@@ -272,12 +249,12 @@ SocketOptGuard::SocketOptGuard(ACE_SOCK_Dgram& dgram, int level, int option, int
         else
         {
             int const ret = m_dgram.set_option(m_level, m_option, &value, sizeof(value));
-            MYTRACE_COND(ret, ACE_TEXT("Failed to set socket level %d option %d\n"), level, option);
+            MYTRACE_COND(ret, TTEXT("Failed to set socket level %d option %d\n"), level, option);
         }
     }
     else
     {
-        MYTRACE(ACE_TEXT("Failed to get socket level %d option %d\n"), level, option);
+        MYTRACE(TTEXT("Failed to get socket level %d option %d\n"), level, option);
     }
 }
 
@@ -286,6 +263,6 @@ SocketOptGuard::~SocketOptGuard()
     if (m_level != 0)
     {
         int const ret = m_dgram.set_option(m_level, m_option, &m_value, sizeof(m_value));
-        MYTRACE_COND(ret, ACE_TEXT("Failed to revert socket level %d option %d\n"), m_level, m_option);
+        MYTRACE_COND(ret, TTEXT("Failed to revert socket level %d option %d\n"), m_level, m_option);
     }
 }

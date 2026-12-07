@@ -24,19 +24,19 @@
 #if !defined(PACKETLAYOUT_H)
 #define PACKETLAYOUT_H
 
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 
-#include <ace/ACE.h>
-
-#if defined(ENABLE_ENCRYPTION)
-#include <openssl/evp.h>
+#if defined(WIN32)
+#include <ace/OS_NS_sys_uio.h> // iovec
+#else
+#include <sys/uio.h>
 #endif
 
 #include <array>
 #include <cassert>
 #include <cstddef>
-#include <array>
 #include <cstdint>
+#include <cstring>
 #include <list>
 #include <map>
 #include <memory>
@@ -220,7 +220,7 @@ constexpr void GET_UINT12_UINT4(const uint8_t* buf, T1& val1, T2& val2)
 template<typename T1>
 constexpr uint8_t* SET_UINT16_PTR(uint8_t* buf, T1 val)
 {
-    assert((int)val <= 0xFFFF);
+    assert(static_cast<int>(val) <= 0xFFFF);
     buf[0] = static_cast<char>(val & 0xFF);
     buf[1] = static_cast<char>(val >> 8);
     return buf += 2;
@@ -411,7 +411,7 @@ template<typename FIELDTYPE, typename T2, typename T3>
 constexpr uint8_t* WRITEFIELD_DATA(uint8_t* buf, FIELDTYPE fieldtype, T2 data, T3 size)
 {
     buf = WRITEFIELD_TYPE(buf, fieldtype, size);
-    memcpy(buf, data, size);
+    std::memcpy(buf, data, size);
     buf += size;
     return buf;
 }
@@ -519,7 +519,7 @@ constexpr uint8_t* FINDFIELD_TYPE(uint8_t* buf, FIELDTYPE fieldtype, T2 buf_size
     enum PacketHdrType
     {
         PACKETHDR_CHANNEL_ONLY = 1, //TT_CHANNEL_HEADER_SIZE
-        PACKETHDR_DEST_USER    = 2  //TT_USER_HEADER_SIZE
+        PACKETHDR_DEST_USER    = 2,  //TT_USER_HEADER_SIZE
     };
 
 //The minimum size of a packet
@@ -564,13 +564,18 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
 #ifdef ENABLE_ENCRYPTION
         const std::set<uint8_t>& GetCryptSections() const { return m_crypt_sections; }
 #endif
+        std::size_t Capacity() const { return GetPacketSize(); }
+        std::size_t Length() const { return GetPacketSize(); }
 
     protected:
+        uint8_t* AllocData(std::size_t size, const uint8_t* data = nullptr);
+        iovec AllocIOVec(std::size_t size, const void* data = nullptr);
+
         enum : uint8_t
         {
             /* FIELDTYPE must NOT conflict with sub-classed packet */
             /* New fields here to be compatible */
-            FIELDTYPE_LAST = 0
+            FIELDTYPE_LAST = 0,
             //WARNING: If new fields are added ensure Crypt*Packet are 
             //updated with these new fields. BuildAudioPackets() and
             //ReassembleAudioPacket() also need to support these new fields
@@ -580,7 +585,7 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
         uint8_t* FindFieldNonConst(uint8_t fieldtype) const;
         const uint8_t* FindField(uint8_t fieldtype) const;
         std::vector<iovec> m_iovec;
-        bool m_cleanup = false;
+        std::vector<std::vector<uint8_t>> m_data;
 #ifdef ENABLE_ENCRYPTION
         //Holds which part of 'm_iovec' should be encrypted by 'CryptPacket'
         std::set<uint8_t> m_crypt_sections;
@@ -695,7 +700,7 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
 
         AudioPacket(const char* packet, uint16_t packet_size);
 
-        AudioPacket(const FieldPacket& packet);
+        explicit AudioPacket(const FieldPacket& packet);
         AudioPacket(const AudioPacket& packet);
 
         enum : uint8_t
@@ -744,7 +749,7 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
                    const uint16_t* fragmentno, const uint16_t* fragmentcnt);
     public:
         VideoPacket(const VideoPacket& p); //copy constructor
-        VideoPacket(const FieldPacket& p);
+        explicit VideoPacket(const FieldPacket& p);
         VideoPacket(const char* packet, uint16_t packet_size);
         VideoPacket(uint8_t kind, const FieldPacket& crypt_pkt,
                     iovec& decrypt_fields)
@@ -904,7 +909,7 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
             //[[blockno(uint12_t), ..., 0xFFF], ...]
             FIELDTYPE_BLOCK_DUP,
             //[[blockno(uint12_t), startno(uint12_t), endno(uint12_t)], ...]
-            FIELDTYPE_BLOCK_DUP_RANGE
+            FIELDTYPE_BLOCK_DUP_RANGE,
         };
     };
 
@@ -922,20 +927,20 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
     {
         //FIELDTYPE_BLOCKNUMS_AND_SIZES & FIELDTYPE_BLOCKS_DATA
         //FIELDTYPE_BLOCKNUMS_FRAGNO_AND_SIZES & FIELDTYPE_BLOCKS_FRAG_DATA
-        return (blocks_cnt? (FIELDVALUE_PREFIX + blocks_cnt * 3) + FIELDVALUE_PREFIX : 0) + (frags_cnt? (FIELDVALUE_PREFIX + frags_cnt * 4) + FIELDVALUE_PREFIX : 0);
+        return (blocks_cnt? (FIELDVALUE_PREFIX + (blocks_cnt * 3)) + FIELDVALUE_PREFIX : 0) + (frags_cnt? (FIELDVALUE_PREFIX + (frags_cnt * 4)) + FIELDVALUE_PREFIX : 0);
     }
 
     template<typename T1, typename T2>
     constexpr auto DESKTOPPACKET_BLOCKUSAGE(T1 dup_blocks_cnt, T2  total_blocks)
     {
         //FIELDTYPE_BLOCK_DUP
-        return (dup_blocks_cnt? (FIELDVALUE_PREFIX + ((((dup_blocks_cnt * 2 + total_blocks) * 12) % 8) ? (((dup_blocks_cnt * 2 + total_blocks) * 12) / 8 + 1) : (((dup_blocks_cnt * 2 + total_blocks) * 12) / 8))) : 0);
+        return (dup_blocks_cnt? (FIELDVALUE_PREFIX + (((((dup_blocks_cnt * 2) + total_blocks) * 12) % 8) ? (((((dup_blocks_cnt * 2) + total_blocks) * 12) / 8) + 1) : ((((dup_blocks_cnt * 2) + total_blocks) * 12) / 8))) : 0);
     }
 
     template<typename T>
     constexpr auto DESKTOPPACKET_BLOCKRANGEUSAGE(T block_range_cnt) {
         //FIELDTYPE_BLOCK_DUP_RANGE
-        return (block_range_cnt? (FIELDVALUE_PREFIX + (((block_range_cnt * 3 * 12) % 8)? ((block_range_cnt * 3 * 12) / 8 + 1) :     (block_range_cnt * 3 * 12) / 8)) : 0);
+        return (block_range_cnt? (FIELDVALUE_PREFIX + (((block_range_cnt * 3 * 12) % 8)? (((block_range_cnt * 3 * 12) / 8) + 1) :     (block_range_cnt * 3 * 12) / 8)) : 0);
     }
 
     
@@ -1127,49 +1132,11 @@ constexpr auto MAX_ENC_FRAMESIZE = 0xFFF /* 12 bits */;
         };
     };
 
+} // namespace teamtalk
 
 #if defined(ENABLE_ENCRYPTION)
-
-    constexpr auto  CRYPTKEY_SIZE = 32;
-
-    template < typename PACKETTYPE, uint8_t PACKET_KIND_CRYPT, uint8_t PACKET_KIND_DECRYPTED >
-    class CryptPacket : public FieldPacket
-    {
-        using decrypt_pkt_t = std::unique_ptr< PACKETTYPE >;
-    public:
-        CryptPacket(const PACKETTYPE& p, const std::array<uint8_t, CRYPTKEY_SIZE>& encryptkey);
-        CryptPacket(const char* packet, uint16_t packet_size);
-        CryptPacket(const FieldPacket& packet) : FieldPacket(packet) { assert(GetKind() == packet.GetKind()); }
-        std::unique_ptr< PACKETTYPE > Decrypt(const std::array<uint8_t, CRYPTKEY_SIZE>& decryptkey) const;
-
-        enum : uint8_t
-        {
-            FIELDTYPE_CRYPTDATA = FIELDTYPE_LAST+1,
-        };
-    };
-
 #include "PacketLayout.inl"
-
-    using CryptVoicePacket = CryptPacket<VoicePacket, PACKET_KIND_VOICE_CRYPT, PACKET_KIND_VOICE>;
-    using CryptAudioFilePacket = CryptPacket<AudioFilePacket, PACKET_KIND_MEDIAFILE_AUDIO_CRYPT, PACKET_KIND_MEDIAFILE_AUDIO>;
-
-    using CryptVideoCapturePacket = CryptPacket<VideoCapturePacket, PACKET_KIND_VIDEO_CRYPT, PACKET_KIND_VIDEO>;
-    using CryptVideoFilePacket = CryptPacket<VideoFilePacket, PACKET_KIND_MEDIAFILE_VIDEO_CRYPT, PACKET_KIND_MEDIAFILE_VIDEO>;
-
-    using CryptDesktopPacket = CryptPacket<DesktopPacket, PACKET_KIND_DESKTOP_CRYPT, PACKET_KIND_DESKTOP>;
-
-    using CryptDesktopAckPacket = CryptPacket<DesktopAckPacket, PACKET_KIND_DESKTOP_ACK_CRYPT, PACKET_KIND_DESKTOP_ACK>;
-
-    using CryptDesktopNakPacket = CryptPacket<DesktopNakPacket, PACKET_KIND_DESKTOP_NAK_CRYPT, PACKET_KIND_DESKTOP_NAK>;
-    
-    using CryptDesktopCursorPacket = CryptPacket<DesktopCursorPacket, PACKET_KIND_DESKTOPCURSOR_CRYPT, PACKET_KIND_DESKTOPCURSOR>;
-
-    using CryptDesktopInputPacket = CryptPacket<DesktopInputPacket, PACKET_KIND_DESKTOPINPUT_CRYPT, PACKET_KIND_DESKTOPINPUT>;
-
-    using CryptDesktopInputAckPacket = CryptPacket<DesktopInputAckPacket, PACKET_KIND_DESKTOPINPUT_ACK_CRYPT, PACKET_KIND_DESKTOPINPUT_ACK>;
-    
 #endif
-} // namespace teamtalk
 
 // NOLINTEND(cppcoreguidelines-pro-bounds-pointer-arithmetic,readability-magic-numbers,misc-use-anonymous-namespace)
 // NOLINTEND(cppcoreguidelines-avoid-magic-numbers,cppcoreguidelines-pro-bounds-avoid-unchecked-container-access)

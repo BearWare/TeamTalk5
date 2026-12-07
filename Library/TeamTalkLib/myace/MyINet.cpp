@@ -23,6 +23,7 @@
 
 #include "MyINet.h"
 #include "MyACE.h"
+#include "mystd/MyStd.h"
 
 #include <ace/INET_Addr.h>
 #include <ace/INet/HTTP_ClientRequestHandler.h>
@@ -44,11 +45,12 @@
 #include <cassert>
 #include <cctype>
 #include <cerrno>
+#include <cstring>
 #include <iomanip>
 #include <memory>
 #include <sstream>
 
-std::vector<ACE_INET_Addr> DetermineHostAddress(const ACE_TString& host, uint16_t port)
+std::vector<ACE_INET_Addr> DetermineHostAddress(const tstring& host, uint16_t port)
 {
     std::vector<ACE_INET_Addr> result;
 
@@ -66,7 +68,7 @@ std::vector<ACE_INET_Addr> DetermineHostAddress(const ACE_TString& host, uint16_
 #endif
     if (addrinfoerror != 0)
     {
-        MYTRACE(ACE_TEXT("Failed to resolve %s. Error: %d"), host.c_str(), addrinfoerror);
+        MYTRACE(TTEXT("Failed to resolve %s. Error: %d"), host.c_str(), addrinfoerror);
         return {};
     }
 
@@ -80,7 +82,7 @@ std::vector<ACE_INET_Addr> DetermineHostAddress(const ACE_TString& host, uint16_
 #endif /* ACE_HAS_IPV6 */
         } addr{};
 
-        ACE_OS::memcpy(&addr, curr->ai_addr, curr->ai_addrlen);
+        std::memcpy(&addr, curr->ai_addr, curr->ai_addrlen);
 #ifdef ACE_HAS_IPV6
         if (curr->ai_family == AF_INET6)
         {
@@ -117,11 +119,11 @@ static void AceSingletons()
 #endif /* ENABLE_ENCRYPTION */
 }
 
-int HttpGetRequest(const ACE_CString& url, std::string& result, ACE::HTTP::Status::Code* statusCode /*= nullptr*/)
+int HttpGetRequest(const std::string& url, std::string& result, ACE::HTTP::Status::Code* statusCode /*= nullptr*/)
 {
     AceSingletons();
 
-    std::unique_ptr<ACE::INet::URL_Base> url_safe(ACE::INet::URL_Base::create_from_string(url));
+    std::unique_ptr<ACE::INet::URL_Base> url_safe(ACE::INet::URL_Base::create_from_string(url.c_str()));
     if (!url_safe)
         return -1;
 
@@ -134,10 +136,10 @@ int HttpGetRequest(const ACE_CString& url, std::string& result, ACE::HTTP::Statu
 
     ACE::HTTP::Status const httpCode = http.response().get_status();
 #if defined(UNICODE)
-    MYTRACE_COND(!httpCode.is_ok(), ACE_TEXT("HTTP request failed:\n%s\n"),
+    MYTRACE_COND(!httpCode.is_ok(), TTEXT("HTTP request failed:\n%s\n"),
         Utf8ToUnicode(result.c_str()).c_str());
 #else
-    MYTRACE_COND(!httpCode.is_ok(), ACE_TEXT("HTTP request failed:\n%s\n"), result.c_str());
+    MYTRACE_COND(!httpCode.is_ok(), TTEXT("HTTP request failed:\n%s\n"), result.c_str());
 #endif
     if (statusCode != nullptr)
         *statusCode = httpCode.get_status();
@@ -149,13 +151,13 @@ int HttpGetRequest(const ACE_CString& url, std::string& result, ACE::HTTP::Statu
     return httpCode.is_ok() ? 1 : 0;
 }
 
-int HttpPostRequest(const ACE_CString& url, const char* data, int len,
+int HttpPostRequest(const std::string& url, const char* data, int len,
                     const std::map<std::string, std::string>& headers,
                     std::string& result, ACE::HTTP::Status::Code* statusCode /*= nullptr*/)
 {
     AceSingletons();
 
-    std::unique_ptr<ACE::INet::URL_Base> url_safe(ACE::INet::URL_Base::create_from_string(url));
+    std::unique_ptr<ACE::INet::URL_Base> url_safe(ACE::INet::URL_Base::create_from_string(url.c_str()));
     if (!url_safe)
         return -1;
 
@@ -252,7 +254,7 @@ int HttpPostRequest(const ACE_CString& url, const char* data, int len,
     return httpCode.is_ok() ? 1 : 0;
 }
 
-int HttpPostRequest(const ACE_CString& url, const std::map<std::string,std::string>& unencodedformdata,
+int HttpPostRequest(const std::string& url, const std::map<std::string,std::string>& unencodedformdata,
                     std::string& result, ACE::HTTP::Status::Code* statusCode/* = nullptr*/)
 {
     std::string content;
@@ -261,7 +263,7 @@ int HttpPostRequest(const ACE_CString& url, const std::map<std::string,std::stri
     {
         content += URLEncode(vp.first) + "=" + URLEncode(vp.second);
         if (--count > 0)
-            content += "&";
+            content += '&';
     }
     std::map<std::string, std::string> headers;
     headers["Content-Type"] = "application/x-www-form-urlencoded";
@@ -292,14 +294,14 @@ std::string URLEncode(const std::string& utf8)
     return escaped.str();
 }
 
-ACE_TString InetAddrToString(const ACE_INET_Addr& addr)
+tstring InetAddrToString(const ACE_INET_Addr& addr)
 {
-    std::array<ACE_TCHAR, INET6_ADDRSTRLEN+1> buf{};
+    std::array<tchar, INET6_ADDRSTRLEN+1> buf{};
     addr.addr_to_string(buf.data(), INET6_ADDRSTRLEN);
     return buf.data();
 }
 
-int InetAddrFamily(const ACE_TString& addr_str)
+int InetAddrFamily(const tstring& addr_str)
 {
     std::array<char, INET6_ADDRSTRLEN> buf{};
     if (ACE_OS::inet_pton(AF_INET, UnicodeToUtf8(addr_str).c_str(), buf.data()) > 0)
@@ -309,7 +311,7 @@ int InetAddrFamily(const ACE_TString& addr_str)
     return -1;
 }
 
-ACE_TString INetAddrNetwork(const ACE_TString& ipaddr, uint32_t prefix)
+tstring INetAddrNetwork(const tstring& ipaddr, uint32_t prefix)
 {
     int const af = InetAddrFamily(ipaddr);
     switch (af)
@@ -317,7 +319,7 @@ ACE_TString INetAddrNetwork(const ACE_TString& ipaddr, uint32_t prefix)
     case AF_INET :
     {
         struct sockaddr_in ipv4addr;
-        if (inet_pton(AF_INET, UnicodeToUtf8(ipaddr).c_str(), &(ipv4addr.sin_addr)) <= 0)
+        if (inet_pton(AF_INET, UnicodeToUtf8(ipaddr).c_str(), &ipv4addr.sin_addr) <= 0)
             return {};
         prefix = std::min(prefix, static_cast<uint32_t>(32));
         uint32_t const shift = 32-prefix;
@@ -332,7 +334,7 @@ ACE_TString INetAddrNetwork(const ACE_TString& ipaddr, uint32_t prefix)
     case AF_INET6 :
     {
         struct sockaddr_in6 ipv6addr;
-        if (inet_pton(AF_INET6, UnicodeToUtf8(ipaddr).c_str(), &(ipv6addr.sin6_addr)) <= 0)
+        if (inet_pton(AF_INET6, UnicodeToUtf8(ipaddr).c_str(), &ipv6addr.sin6_addr) <= 0)
             return {};
         prefix = std::min(prefix, static_cast<uint32_t>(128));
         for (int i = 0; i < 16; ++i)
@@ -344,7 +346,7 @@ ACE_TString INetAddrNetwork(const ACE_TString& ipaddr, uint32_t prefix)
         }
 
         std::array<char, INET6_ADDRSTRLEN> strnet{};
-        if (inet_ntop(AF_INET6, &(ipv6addr.sin6_addr), strnet.data(), strnet.size()) != nullptr)
+        if (inet_ntop(AF_INET6, &ipv6addr.sin6_addr, strnet.data(), strnet.size()) != nullptr)
             return Utf8ToUnicode(strnet.data());
     }
     }

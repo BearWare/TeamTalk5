@@ -22,8 +22,10 @@
  */
 
 #include "OggFileIO.h"
+#include "mystd/MyStd.h"
 
 #include <array>
+#include <cstring>
 #include <cassert>
 
 OggOutput::OggOutput()
@@ -113,12 +115,12 @@ OggFile::~OggFile()
     Close();
 }
 
-bool OggFile::NewFile(const ACE_TString& filename)
+bool OggFile::NewFile(const tstring& filename)
 {
     return m_file.NewFile(filename);
 }
 
-bool OggFile::Open(const ACE_TString& filename)
+bool OggFile::Open(const tstring& filename)
 {
     if (!m_file.Open(filename))
         return false;
@@ -484,15 +486,15 @@ int SpeexOgg::PutEncoded(const char* enc_data, int len,
     m_last_timestamp = timestamp;
     m_last_packetno = packetno;
 
-    ogg_int64_t const total_samples = ((m_counter) * m_frame_size) + m_frame_size;
+    ogg_int64_t const total_samples = (m_counter * m_frame_size) + m_frame_size;
 
     ogg_packet op;
-    op.packet = (unsigned char*)enc_data;
+    op.packet = reinterpret_cast<unsigned char*>(const_cast<char*>(enc_data));
     op.bytes = len;
     op.b_o_s = 0;
     op.e_o_s = static_cast<long>(last);
     //do not modify unless also changing 'speex_granule_time(..)'
-    op.granulepos = ((m_counter)*m_frame_size) - m_lookahead;
+    op.granulepos = (m_counter*m_frame_size) - m_lookahead;
     op.granulepos = std::min(op.granulepos, total_samples);
 
     op.packetno = m_counter+1;
@@ -517,7 +519,7 @@ int SpeexPacketJump(int msec_per_packet,
     int const packet_diff = time_diff / msec_per_packet;
     if(time_diff >= 250)
     {
-        MYTRACE(ACE_TEXT("Time diff skipped: %u\n"), time_diff);
+        MYTRACE(TTEXT("Time diff skipped: %u\n"), time_diff);
         return packet_diff;
     }
     return 0;
@@ -546,7 +548,7 @@ SpeexFile::~SpeexFile()
     Close();
 }
 
-bool SpeexFile::Open(const ACE_TString& filename,
+bool SpeexFile::Open(const tstring& filename,
                      int bandmode,
                      bool vbr)
 {
@@ -652,7 +654,7 @@ int SpeexFile::WriteEncoded(const char* enc_data, int len,
     return ret;
 }
 
-bool SpeexEncFile::Open(const ACE_TString& filename,
+bool SpeexEncFile::Open(const tstring& filename,
                         int bandmode, int complexity, float vbr_quality,
                         int bitrate, int maxbitrate, bool dtx)
 {
@@ -695,7 +697,7 @@ OpusFile::~OpusFile()
     Close();
 }
 
-bool OpusFile::NewFile(const ACE_TString& filename,
+bool OpusFile::NewFile(const tstring& filename,
                        int channels, int samplerate,
                        int  /*framesize*/)
 {
@@ -732,7 +734,7 @@ bool OpusFile::NewFile(const ACE_TString& filename,
                                     /* Vendor String Length */
                                     0x0, 0x0, 0x0, 0x0,
                                     /* User Comment List Length */
-                                    0x0, 0x0, 0x0, 0x0};
+                                    0x0, 0x0, 0x0, 0x0,};
     op = {};
     op.packet = comment_data.data();
     op.bytes = comment_data.size();
@@ -752,7 +754,7 @@ bool OpusFile::NewFile(const ACE_TString& filename,
     return ret >= 0;
 }
 
-bool OpusFile::OpenFile(const ACE_TString& filename)
+bool OpusFile::OpenFile(const tstring& filename)
 {
     if (!m_oggfile.Open(filename))
     {
@@ -969,7 +971,7 @@ ogg_int64_t OpusFile::GetSamplesPosition() const
 
 #if defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
 
-bool OpusEncFile::Open(const ACE_TString& filename, int channels, 
+bool OpusEncFile::Open(const tstring& filename, int channels, 
                        int samplerate, int framesize, int app)
 {
     if(!m_encoder.Open(samplerate, channels, app))
@@ -1001,7 +1003,7 @@ int OpusEncFile::Encode(const short* input_buffer, int input_samples, bool last)
     return ret;
 }
 
-bool OpusDecFile::Open(const ACE_TString& filename)
+bool OpusDecFile::Open(const tstring& filename)
 {
     if (m_file.OpenFile(filename) && m_decoder.Open(m_file.GetSampleRate(), m_file.GetChannels()))
         return true;

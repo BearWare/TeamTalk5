@@ -25,26 +25,29 @@
 #define MFTRANSFORM_H
 
 #include "codec/MediaUtil.h"
+#include "mystd/MyQueue.h"
+#include "mystd/MyStd.h"
+
+#include <ace/OS.h> // Windows.h
+#include <ace/Synch.h>
+#include <ace/Synch_Traits.h>
 
 #include <mfapi.h>
 #include <atlbase.h>
-
-#include <ace/Message_Queue_T.h>
-#include <ace/SString.h>
 
 #include <memory>
 #include <vector>
 
 media::FourCC ConvertSubType(const GUID& native_subtype);
 const GUID& ConvertFourCC(media::FourCC fcc);
-ACE_TString FourCCToString(media::FourCC fcc);
+tstring FourCCToString(media::FourCC fcc);
 media::VideoFormat ConvertVideoMediaType(IMFMediaType* pInputType);
 // returns WAVEFORMATEX-struct
 WAVEFORMATEX* MediaTypeToWaveFormatEx(IMFMediaType* pMediaType, std::vector<char>& buf);
 CComPtr<IMFMediaType> ConvertAudioFormat(const media::AudioFormat& format);
-ACE_Message_Block* ConvertVideoSample(IMFSample* pSample, const media::VideoFormat& fmt);
-ACE_Message_Block* ConvertAudioSample(IMFSample* pSample, const media::AudioFormat& fmt);
-std::vector<ACE_Message_Block*> ConvertRawSample(IMFSample* pSample);
+msgblock_t ConvertVideoSample(IMFSample* pSample, const media::VideoFormat& fmt);
+msgblock_t ConvertAudioSample(IMFSample* pSample, const media::AudioFormat& fmt);
+std::vector<msgblock_t> ConvertRawSample(IMFSample* pSample);
 CComPtr<IMFSample> CreateSample(const media::AudioFrame& frame);
 
 enum TransformState
@@ -57,23 +60,23 @@ enum TransformState
     TRANSFORM_INPUT_BLOCKED = TRANSFORM_ERROR | TRANSFORM_OUTPUTREADY,
 };
 
-typedef std::unique_ptr<class MFTransform> mftransform_t;
+using mftransform_t = std::unique_ptr<class MFTransform>;
 
-typedef CComPtr<IMFSample> imfsample_t;
-typedef std::vector< CComPtr<IMFSample> > imfsamples_t;
+using imfsample_t = CComPtr<IMFSample>;
+using imfsamples_t = std::vector< CComPtr<IMFSample> >;
 
 class MFTransform
 {
 public:
-    virtual ~MFTransform() {}
+    virtual ~MFTransform() = default;
     static mftransform_t Create(IMFMediaType* pInputType, const GUID& dest_videoformat);
     static mftransform_t Create(const media::VideoFormat& inputfmt, media::FourCC outputfmt);
     static mftransform_t Create(media::AudioFormat inputfmt, media::AudioFormat outputfmt, int output_samples);
-    static mftransform_t Create(const media::AudioFormat& inputfmt, const GUID& audioSubType, UINT uBitrate, const ACE_TCHAR* szOutputFilename = nullptr);
-    static mftransform_t CreateMP3(const media::AudioFormat& inputfmt, UINT uBitrate, const ACE_TCHAR* szOutputFilename = nullptr);
-    static mftransform_t CreateWMA(const media::AudioFormat& inputfmt, UINT uBitrate, const ACE_TCHAR* szOutputFilename = nullptr);
-    static mftransform_t CreateAAC(const media::AudioFormat& inputfmt, UINT uBitrate, const ACE_TCHAR* szOutputFilename = nullptr);
-    static mftransform_t CreateWav(const media::AudioFormat& inputfmt, const media::AudioFormat& outputfmt, const ACE_TCHAR* szOutputFilename);
+    static mftransform_t Create(const media::AudioFormat& inputfmt, const GUID& audioSubType, UINT uBitrate, const tchar* szOutputFilename = nullptr);
+    static mftransform_t CreateMP3(const media::AudioFormat& inputfmt, UINT uBitrate, const tchar* szOutputFilename = nullptr);
+    static mftransform_t CreateWMA(const media::AudioFormat& inputfmt, UINT uBitrate, const tchar* szOutputFilename = nullptr);
+    static mftransform_t CreateAAC(const media::AudioFormat& inputfmt, UINT uBitrate, const tchar* szOutputFilename = nullptr);
+    static mftransform_t CreateWav(const media::AudioFormat& inputfmt, const media::AudioFormat& outputfmt, const tchar* szOutputFilename);
 
     virtual CComPtr<IMFMediaType> GetInputType() = 0;
     virtual CComPtr<IMFMediaType> GetOutputType() = 0;
@@ -85,16 +88,16 @@ public:
 
     virtual TransformState SubmitSample(const media::VideoFrame& frame) = 0;
     virtual TransformState SubmitSample(const media::AudioFrame& frame) = 0;
-    virtual std::vector<ACE_Message_Block*> RetrieveVideoFrames() = 0;
-    virtual std::vector<ACE_Message_Block*> RetrieveAudioFrames() = 0;
-    virtual std::vector<ACE_Message_Block*> RetrieveRawFrames() = 0;
+    virtual std::vector<msgblock_t> RetrieveVideoFrames() = 0;
+    virtual std::vector<msgblock_t> RetrieveAudioFrames() = 0;
+    virtual std::vector<msgblock_t> RetrieveRawFrames() = 0;
 
     virtual std::vector< CComPtr<IMFSample> > ProcessSample(CComPtr<IMFSample>& pInSample) = 0;
-    // return ACE_Message_Block containing media::AudioFrame or media::VideoFrame
-    virtual std::vector<ACE_Message_Block*> ProcessMBSample(CComPtr<IMFSample>& pInSample) = 0;
-    // return ACE_Message_Block containing media::AudioFrame
-    virtual std::vector<ACE_Message_Block*> ProcessAudioResampler(const media::AudioFrame& sample) = 0;
-    virtual std::vector<ACE_Message_Block*> ProcessAudioEncoder(const media::AudioFrame& sample, bool bEraseOutput) = 0;
+    // return MsgBlock containing media::AudioFrame or media::VideoFrame
+    virtual std::vector<msgblock_t> ProcessMBSample(CComPtr<IMFSample>& pInSample) = 0;
+    // return MsgBlock containing media::AudioFrame
+    virtual std::vector<msgblock_t> ProcessAudioResampler(const media::AudioFrame& sample) = 0;
+    virtual std::vector<msgblock_t> ProcessAudioEncoder(const media::AudioFrame& sample) = 0;
 
 };
 #endif

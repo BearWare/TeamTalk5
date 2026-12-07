@@ -33,19 +33,21 @@
 #include <ace/FILE_IO.h>
 #include <ace/FILE_Addr.h>
 #include <ace/FILE_Connector.h>
-#include <ace/Dirent_Selector.h>
 #include <ace/OS.h>
 
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <cstdlib>
+#include <filesystem>
 #include <memory>
 #include <stack>
+#include <system_error>
 #include <utility>
 
 using namespace teamtalk;
 
-ServerNode::ServerNode(const ACE_TString& version,
+ServerNode::ServerNode(const tstring& version,
                        ACE_Reactor* timerReactor,
                        ACE_Reactor* tcpReactor, 
                        ACE_Reactor* udpReactor, 
@@ -73,7 +75,7 @@ ServerNode::ServerNode(const ACE_TString& version,
 ServerNode::~ServerNode()
 {
     StopServer(true);
-    MYTRACE(ACE_TEXT("~ServerNode()\n"));
+    MYTRACE(TTEXT("~ServerNode()\n"));
 
 #if defined(ENABLE_ENCRYPTION)
     CryptStreamHandler::RemoveSSLContext(m_tcp_reactor);
@@ -102,30 +104,30 @@ const ServerStats& ServerNode::GetServerStats() const
     return m_stats;
 }
 
-ACE_TString ServerNode::GetMessageOfTheDay(int ignore_userid/* = 0*/)
+tstring ServerNode::GetMessageOfTheDay(int ignore_userid/* = 0*/)
 {
     GUARD_OBJ(this, Lock());
 
     //%users% %uptime% %voicetx% %voicerx% %admins% %lastuser%
     size_t const users = GetAuthorizedUsers(true).size();
     size_t const admins = GetAdministrators().size();
-    ACE_TString const uptime = UptimeHours(GetUptime());
+    tstring const uptime = UptimeHours(GetUptime());
 
-    ACE_TString lastuser;
-    ACE_Time_Value const duration = ACE_Time_Value::max_time;
+    tstring lastuser;
+    auto const duration = std::chrono::milliseconds::max();
     for (const auto& u : GetAuthorizedUsers(false))
     {
         if (u->GetDuration() < duration &&
             u->GetUserID() != ignore_userid)
             lastuser = u->GetNickname();
     }
-    ACE_TString motd = m_properties.motd;
-    ReplaceAll(motd, ACE_TEXT("%users%"), I2String(static_cast<int>(users)));
-    ReplaceAll(motd, ACE_TEXT("%admins%"), I2String(static_cast<int>(admins)));
-    ReplaceAll(motd, ACE_TEXT("%uptime%"), uptime);
-    ReplaceAll(motd, ACE_TEXT("%voicetx%"), I2String((m_stats.total_bytessent / 1024)));
-    ReplaceAll(motd, ACE_TEXT("%voicerx%"), I2String((m_stats.total_bytesreceived / 1024)));
-    ReplaceAll(motd, ACE_TEXT("%lastuser%"), lastuser);
+    tstring motd = m_properties.motd;
+    ReplaceAll(motd, TTEXT("%users%"), I2String(static_cast<int>(users)));
+    ReplaceAll(motd, TTEXT("%admins%"), I2String(static_cast<int>(admins)));
+    ReplaceAll(motd, TTEXT("%uptime%"), uptime);
+    ReplaceAll(motd, TTEXT("%voicetx%"), I2String((m_stats.total_bytessent / 1024)));
+    ReplaceAll(motd, TTEXT("%voicerx%"), I2String((m_stats.total_bytesreceived / 1024)));
+    ReplaceAll(motd, TTEXT("%lastuser%"), lastuser);
 
     return motd;
 }
@@ -142,10 +144,11 @@ void ServerNode::SetAutoSaving(bool autosave)
     m_properties.autosave = autosave;
 }
 
-ACE_Time_Value ServerNode::GetUptime() const
+std::chrono::milliseconds ServerNode::GetUptime() const
 {
     ASSERT_SERVERNODE_LOCKED(this);
-    return ACE_OS::gettimeofday() - m_stats.starttime;
+    return std::chrono::duration_cast<std::chrono::milliseconds>(
+        std::chrono::system_clock::now() - m_stats.starttime);
 }
 
 serverchannel_t& ServerNode::GetRootChannel()
@@ -217,13 +220,13 @@ ServerChannel::users_t ServerNode::GetNotificationUsers(UserRights urights, cons
     return notifyusers;
 }
 
-bool ServerNode::SetFileSharing(const ACE_TString& rootdir)
+bool ServerNode::SetFileSharing(const tstring& rootdir)
 {
     ASSERT_SERVERNODE_LOCKED(this);
 
-    ACE_TString const fixedpath = FixFilePath(rootdir);
-    ACE_Dirent_Selector dir;
-    if(dir.open(fixedpath.c_str()) < 0)
+    tstring const fixedpath = FixFilePath(rootdir);
+    std::error_code ec;
+    if (!std::filesystem::is_directory(fixedpath, ec))
         return false;
 
     m_properties.filesroot = fixedpath;
@@ -287,7 +290,7 @@ bool ServerNode::IsEncrypted() const
     return m_def_acceptors.empty();
 }
 
-int ServerNode::GetChannelID(const ACE_TString& chanpath)
+int ServerNode::GetChannelID(const tstring& chanpath)
 {
     GUARD_OBJ(this, Lock());
 
@@ -345,7 +348,7 @@ ErrorMsg ServerNode::UserBeginFileTransfer(FileTransfer& transfer,
     if(!chan)
         return ErrorMsg(TT_CMDERR_CHANNEL_NOT_FOUND);
 
-    if(transfer.inbound && (chan->FileExists(transfer.filename)))
+    if(transfer.inbound && chan->FileExists(transfer.filename))
         return ErrorMsg(TT_CMDERR_FILE_ALREADY_EXISTS);
 
     // don't hold lock while creating file. It could be slow operation
@@ -405,21 +408,23 @@ ErrorMsg ServerNode::FileInboundCompleted(const ServerUser& user, const ServerCh
 
     m_file_id_counter = remotefile.fileid;
 
-    ACE_TString internalpath = m_properties.filesroot + ACE_DIRECTORY_SEPARATOR_STR;
+    tstring internalpath = m_properties.filesroot + tstring(1, DIRECTORY_SEPARATOR_CHAR);
 
-    std::array<ACE_TCHAR, MAX_STRING_LENGTH+1> newfilename{};
+    std::array<tchar, MAX_STRING_LENGTH+1> newfilename{};
     uint32_t dat_id = m_file_id_counter;
-    ACE_TString local_filename;
+    tstring local_filename;
+    std::error_code ec;
     do
     {
-        ACE_OS::snprintf(newfilename.data(), MAX_STRING_LENGTH, ACE_TEXT("data_%x") CHANNELFILEEXTENSION,
+        tsnprintf(newfilename.data(), MAX_STRING_LENGTH, TTEXT("data_%x") CHANNELFILEEXTENSION,
                          static_cast<unsigned int>(dat_id++));
         local_filename = internalpath + newfilename.data();
     }
-    while(ACE_OS::filesize(local_filename.c_str())>=0 && std::cmp_not_equal(dat_id , m_file_id_counter));
+    while (std::filesystem::exists(local_filename.c_str(), ec) && std::cmp_not_equal(dat_id, m_file_id_counter));
 
     internalpath += newfilename.data();
-    if(ACE_OS::rename(transfer.localfile.c_str(), internalpath.c_str()) != 0)
+    std::filesystem::rename(transfer.localfile.c_str(), internalpath.c_str(), ec);
+    if(ec)
         return ErrorMsg(TT_CMDERR_OPENFILE_FAILED);
 
     remotefile.username = user.GetUsername();
@@ -464,7 +469,7 @@ ErrorMsg ServerNode::FileOutboundCompleted(const ServerUser& user,
 }
 
 ErrorMsg ServerNode::UserDeleteFile(int userid, int channelid, 
-                                    const ACE_TString& filename)
+                                    const tstring& filename)
 {
     GUARD_OBJ(this, Lock());
 
@@ -506,7 +511,7 @@ ErrorMsg ServerNode::UserDeleteFile(int userid, int channelid,
             m_srvguard->OnSaveConfiguration(user.get());
     }
 
-    ACE_TString const filepath = m_properties.filesroot + ACE_DIRECTORY_SEPARATOR_STR + remotefile.internalname;
+    tstring const filepath = (std::filesystem::path(m_properties.filesroot) / remotefile.internalname).native();
     g.release();
 
     ACE_FILE_Connector con;
@@ -523,11 +528,9 @@ int ServerNode::StartTimer(ServerTimer timer, timer_userdata userdata,
                            const ACE_Time_Value& delay, 
                            const ACE_Time_Value& interval)
 {
-    TimerHandler* th = nullptr;
-    ACE_NEW_RETURN(th, TimerHandler(*this, timer,
-                                    userdata), -1);
+    auto th = std::make_unique<TimerHandler>(*this, timer, userdata);
 
-    return m_timer_reactor->schedule_timer(th, delay, interval);
+    return m_timer_reactor->schedule_timer(th.release(), delay, interval);  // NOLINT(bugprone-unused-return-value)
 }
 
 int ServerNode::TimerEvent(uint32_t timer_event_id, long userdata)
@@ -563,10 +566,10 @@ int ServerNode::TimerEvent(uint32_t timer_event_id, long userdata)
         UpdateSoloTransmitChannels();
 
         // erase login delays
-        ACE_Time_Value const now = ACE_OS::gettimeofday();
+        auto const now = std::chrono::system_clock::now();
         for (auto it = m_logindelay.begin();it != m_logindelay.end();)
         {
-            if (now > it->second + ToTimeValue(m_properties.logindelay * 2))
+            if (now > it->second + std::chrono::milliseconds(m_properties.logindelay * 2))
                 m_logindelay.erase(it++);
             else
                 ++it;
@@ -584,11 +587,11 @@ int ServerNode::TimerEvent(uint32_t timer_event_id, long userdata)
                                      tm_data.dest_userid))
         {
             m_desktop_rtx_timers.erase(tm_data.userdata);
-            MYTRACE(ACE_TEXT("Cancelled RTO for #%d -> #%d\n"), tm_data.src_userid, 
+            MYTRACE(TTEXT("Cancelled RTO for #%d -> #%d\n"), tm_data.src_userid, 
                     tm_data.dest_userid);
             return -1;
         }
-//         MYTRACE(ACE_TEXT("RTO for #%d -> #%d\n"), tm_data.src_userid, 
+//         MYTRACE(TTEXT("RTO for #%d -> #%d\n"), tm_data.src_userid, 
 //                 tm_data.dest_userid);
         return 0;
     }
@@ -731,13 +734,13 @@ bool ServerNode::SendDesktopAckPacket(int userid)
         SendPacket(ack_pkt, user);
     }
     //set<uint16_t>::const_iterator ii=recv_packets.begin();
-    //MYTRACE(ACE_TEXT("Received packets in upd %u: "), time_ack);
+    //MYTRACE(TTEXT("Received packets in upd %u: "), time_ack);
     //while(ii != recv_packets.end())
     //{
-    //    MYTRACE(ACE_TEXT("%d,"), *ii);
+    //    MYTRACE(TTEXT("%d,"), *ii);
     //    ii++;
     //}
-    //MYTRACE(ACE_TEXT("\n"));
+    //MYTRACE(TTEXT("\n"));
 
     uint16_t max_packet = 0;
     if(!recv_single.empty())
@@ -749,7 +752,7 @@ bool ServerNode::SendDesktopAckPacket(int userid)
         max_packet = std::max(max_packet, ii->second);
     }
 
-//     MYTRACE(ACE_TEXT("Ack sent %u, mac packet index %d\n"), GETTIMESTAMP(), 
+//     MYTRACE(TTEXT("Ack sent %u, mac packet index %d\n"), GETTIMESTAMP(), 
 //             max_packet);
 
 
@@ -779,7 +782,7 @@ bool ServerNode::RetransmitDesktopPackets(int src_userid, int dest_userid)
     desktoppackets_t rtx_packets;
     desktop_tx->GetLostDesktopPackets(DESKTOP_DEFAULT_RTX_TIMEOUT, rtx_packets, 1);
     auto dpi = rtx_packets.begin();
-//     MYTRACE_COND(dpi == rtx_packets.end(), ACE_TEXT("No packets for RTO\n"));
+//     MYTRACE_COND(dpi == rtx_packets.end(), TTEXT("No packets for RTO\n"));
     for(;dpi != rtx_packets.end();dpi++)
     {
         TTASSERT(chan->GetChannelID() == (*dpi)->GetChannel());
@@ -878,17 +881,16 @@ bool ServerNode::StartDesktopTransmitter(const ServerUser& src_user,
         return true;
 
     //start RTX timer
-    TimerHandler* th = nullptr;
-    ACE_NEW_NORETURN(th, TimerHandler(*this,
-                                      TIMERSRV_DESKTOPPACKET_RTX_TIMEOUT_ID,
-                                      tm_data.userdata));
-    if(th != nullptr)
+    auto th = std::make_unique<TimerHandler>(*this,
+                                             TIMERSRV_DESKTOPPACKET_RTX_TIMEOUT_ID,
+                                             tm_data.userdata);
+    long const timerid = m_timer_reactor->schedule_timer(th.get(), nullptr,
+                                                         ToAceDuration(DESKTOP_DEFAULT_RTX_TIMEOUT),
+                                                         ToAceDuration(DESKTOP_DEFAULT_RTX_TIMEOUT));
+    if (timerid >= 0)
     {
-        long const timerid = m_timer_reactor->schedule_timer(th, nullptr, 
-                                                    DESKTOP_DEFAULT_RTX_TIMEOUT, 
-                                                    DESKTOP_DEFAULT_RTX_TIMEOUT);
-        if(timerid>=0)
-            m_desktop_rtx_timers[tm_data.userdata] = timerid;
+        th.release(); // NOLINT(bugprone-unused-return-value)
+        m_desktop_rtx_timers[tm_data.userdata] = timerid;
     }
     return true;
 }
@@ -914,18 +916,21 @@ void ServerNode::StopDesktopTransmitter(const ServerUser& src_user,
 
     if(start_nak_timer)
     {
-        TimerHandler* th = nullptr;
         timer_userdata tm_data;
         tm_data.src_userid = src_user.GetUserID();
         tm_data.dest_userid = dest_user.GetUserID();
-        ACE_NEW_NORETURN(th, TimerHandler(*this, TIMERSRV_CLOSE_DESKTOPSESSION_ID,
-                                          tm_data.userdata));
-        long const timerid = m_timer_reactor->schedule_timer(th, nullptr, ACE_Time_Value(1));
+        auto th = std::make_unique<TimerHandler>(*this, TIMERSRV_CLOSE_DESKTOPSESSION_ID,
+                                                 tm_data.userdata);
+        long const timerid = m_timer_reactor->schedule_timer(th.get(), nullptr, ACE_Time_Value(1));
         TTASSERT(timerid>=0);
+        if (timerid >= 0)
+        {
+            th.release(); // NOLINT(bugprone-unused-return-value)
+        }
     }
 }
 
-bool ServerNode::StartServer(bool encrypted, const ACE_TString& sysid)
+bool ServerNode::StartServer(bool encrypted, const tstring& sysid)
 {
     GUARD_OBJ(this, Lock());
 
@@ -974,9 +979,9 @@ bool ServerNode::StartServer(bool encrypted, const ACE_TString& sysid)
         TTASSERT(m_onesec_timerid>=0);
 
         //uptime
-        m_stats.starttime = ACE_OS::gettimeofday();
+        m_stats.starttime = std::chrono::system_clock::now();
         //init random numbers
-        ACE_OS::srand(ACE_OS::gettimeofday().msec());
+        std::srand(static_cast<unsigned>(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now().time_since_epoch()).count()));
 
         // system id in welcome message
         if(!sysid.empty())
@@ -1131,7 +1136,7 @@ void ServerNode::OnOpened(CryptStreamHandler::StreamHandler_t& handler)
 #if defined(ENABLE_ENCRYPTION)
         handler.peer().peer().get_remote_addr(addr);
 #endif
-        ACE_TString str;
+        tstring str;
 #if defined(UNICODE)
         str = ACE_Ascii_To_Wide(addr.get_host_addr()).wchar_rep();
 #else
@@ -1160,7 +1165,7 @@ void ServerNode::OnOpened(DefaultStreamHandler::StreamHandler_t& handler)
 
         ACE_INET_Addr addr;
         handler.peer().get_remote_addr(addr);
-        ACE_TString str;
+        tstring str;
 #if defined(UNICODE)
         str = ACE_Ascii_To_Wide(addr.get_host_addr()).wchar_rep();
 #else
@@ -1265,7 +1270,7 @@ void ServerNode::IncLoginAttempt(const ServerUser& user)
     ASSERT_SERVERNODE_LOCKED(this);
 
     //ban user's IP if logged in to many times
-    m_failedlogins[user.GetIpAddress()].push_back(ACE_OS::gettimeofday());
+    m_failedlogins[user.GetIpAddress()].push_back(std::chrono::system_clock::now());
 
     if (m_properties.maxloginattempts > 0 && 
         m_failedlogins[user.GetIpAddress()].size() >= static_cast<size_t>(m_properties.maxloginattempts))
@@ -1295,14 +1300,14 @@ bool ServerNode::LoginsExceeded(const ServerUser& user)
     if (m_properties.logindelay == 0)
         return false;
 
-    ACE_Time_Value const now = ACE_OS::gettimeofday();
+    auto const now = std::chrono::system_clock::now();
     if (!m_logindelay.contains(user.GetIpAddress()))
     {
         m_logindelay[user.GetIpAddress()] = now;
         return false;
     }
 
-    ACE_Time_Value const delay = ToTimeValue(m_properties.logindelay);
+    auto const delay = std::chrono::milliseconds(m_properties.logindelay);
     if (m_logindelay[user.GetIpAddress()] + delay > now)
     {
         m_logindelay[user.GetIpAddress()] = now;
@@ -1331,7 +1336,7 @@ int ServerNode::SendPacket(const FieldPacket& packet,
             if ((m_properties.txloss != 0) && ((m_stats.packets_sent % m_properties.txloss) == 0))
             {
                 ret = packet.GetPacketSize();
-                MYTRACE(ACE_TEXT("Simulated TX dropped packet. Kind %d\n"), static_cast<int>(packet.GetKind()));
+                MYTRACE(TTEXT("Simulated TX dropped packet. Kind %d\n"), static_cast<int>(packet.GetKind()));
             }
             else
             {
@@ -1475,7 +1480,7 @@ int ServerNode::SendPackets(const FieldPacket& packet,
 #endif
             break;
         default:
-            MYTRACE(ACE_TEXT("Unknown packet sent %d\n"), packet.GetKind());
+            MYTRACE(TTEXT("Unknown packet sent %d\n"), packet.GetKind());
             break;
         }
     }
@@ -1494,15 +1499,15 @@ void ServerNode::ReceivedPacket(PacketHandler* ph, const char* packet_data,
 
     if ((m_properties.rxloss != 0) && ((m_stats.packets_received % m_properties.rxloss) == 0))
     {
-        MYTRACE(ACE_TEXT("Simulated RX dropped packet. Kind %d\n"), static_cast<int>(packet.GetKind()));
+        MYTRACE(TTEXT("Simulated RX dropped packet. Kind %d\n"), static_cast<int>(packet.GetKind()));
         return;
     }
     
     m_stats.total_bytesreceived += packet_size;
-//     MYTRACE(ACE_TEXT("Packet %d size %d\n"), packet.GetKind(), packet_size);
+//     MYTRACE(TTEXT("Packet %d size %d\n"), packet.GetKind(), packet_size);
     if(!packet.ValidatePacket())
     {
-        MYTRACE(ACE_TEXT("Received invalid packet from %s\n"), 
+        MYTRACE(TTEXT("Received invalid packet from %s\n"), 
                 InetAddrToString(remoteaddr).c_str());
         return;
     }
@@ -1517,7 +1522,7 @@ void ServerNode::ReceivedPacket(PacketHandler* ph, const char* packet_data,
     if(!remoteaddr.is_ip_equal(user->GetUdpAddress()) && 
        !user->GetUdpAddress().is_any())
     {
-        MYTRACE(ACE_TEXT("User #%d sent UDP packet from invalid IP-address %s. Should be %s\n"),
+        MYTRACE(TTEXT("User #%d sent UDP packet from invalid IP-address %s. Should be %s\n"),
                 user->GetUserID(), InetAddrToString(remoteaddr).c_str(), 
                 InetAddrToString(user->GetUdpAddress()).c_str());
         return;
@@ -1679,7 +1684,7 @@ void ServerNode::ReceivedPacket(PacketHandler* ph, const char* packet_data,
         m_stats.desktop_bytesreceived += packet_size;
         break;
     default :
-        MYTRACE(ACE_TEXT("Received an unknown packet %d from #%d\n"),
+        MYTRACE(TTEXT("Received an unknown packet %d from #%d\n"),
                 static_cast<int>(packet.GetKind()), packet.GetSrcUserID());
         break;
     }
@@ -1727,7 +1732,7 @@ void ServerNode::ReceivedKeepAlivePacket(ServerUser& user,
     {
         user.SetMaxDataChunkSize(payload_data_size);
         user.SetMaxPayloadSize(payload_data_size + FIELDHEADER_PAYLOAD);
-        MYTRACE(ACE_TEXT("Updated #%d %s to payload size: %d\n"), 
+        MYTRACE(TTEXT("Updated #%d %s to payload size: %d\n"), 
                 user.GetUserID(), user.GetNickname().c_str(), 
                 payload_data_size);
     }
@@ -1812,9 +1817,16 @@ ServerChannel::users_t ServerNode::GetPacketDestinations(const ServerUser& user,
 
     if (dest_userid != 0u) //the packet is only for certain users
     {
+        //in channel type CHANNEL_OPERATOR_RECVONLY a default user
+        //can only send to operators and admins
+        bool const recvonly = ((channel.GetChannelType() & CHANNEL_OPERATOR_RECVONLY) != 0u) &&
+            !channel.IsOperator(fromuserid) &&
+            (user.GetUserType() & USERTYPE_ADMIN) == 0;
         for (const auto &u : channel.GetUsers())
         {
             if (u->GetUserID() == dest_userid &&
+                (!recvonly || channel.IsOperator(u->GetUserID()) ||
+                 ((u->GetUserType() & USERTYPE_ADMIN) != USERTYPE_NONE)) &&
                 ((u->GetSubscriptions(user) & subscrip_check) != SUBSCRIBE_NONE) &&
                 u->GetPacketProtocol() >= pp_min)
             {
@@ -2152,7 +2164,7 @@ void ServerNode::ReceivedDesktopPacket(ServerUser& user,
     }
 
     bool const add_pkt = user.AddDesktopPacket(packet);
-    MYTRACE_COND(!add_pkt, ACE_TEXT("Failed to DesktopPacket %d to session %d:%u\n"),
+    MYTRACE_COND(!add_pkt, TTEXT("Failed to DesktopPacket %d to session %d:%u\n"),
                  packet.GetPacketIndex(), packet.GetSessionID(), packet.GetTime());
 
     //start delayed ack
@@ -2160,11 +2172,13 @@ void ServerNode::ReceivedDesktopPacket(ServerUser& user,
     if(!m_desktop_ack_timers.contains(userid))
     {
         ACE_Time_Value const interval(0, 2000); //delayed ack time
-        TimerHandler* th = nullptr;
-        ACE_NEW(th, TimerHandler(*this, TIMERSRV_DESKTOPACKPACKET_ID, userid));
-        long const timerid = m_timer_reactor->schedule_timer(th, nullptr, interval, interval);
+        auto th = std::make_unique<TimerHandler>(*this, TIMERSRV_DESKTOPACKPACKET_ID, userid);
+        long const timerid = m_timer_reactor->schedule_timer(th.get(), nullptr, interval, interval);
         if(timerid >= 0)
+        {
+            th.release(); // NOLINT(bugprone-unused-return-value)
             m_desktop_ack_timers[userid] = timerid;
+        }
     }
 
     //don't forward the desktop packet if no session is ready
@@ -2189,7 +2203,7 @@ void ServerNode::ReceivedDesktopPacket(ServerUser& user,
              SESSIONID_GEQ(session_id, prev_session_id) &&
              W32_GEQ(update_time, prev_update_id));
 
-    MYTRACE(ACE_TEXT("Desktop update %d:%u completed for #%d\n"), 
+    MYTRACE(TTEXT("Desktop update %d:%u completed for #%d\n"), 
             session_id, update_time, userid);
 
     //don't process packet if it's not for the users current channel.
@@ -2198,7 +2212,7 @@ void ServerNode::ReceivedDesktopPacket(ServerUser& user,
     serverchannel_t const user_chan = user.GetChannel();
     if(!user_chan || user_chan->GetChannelID() != chan.GetChannelID())
     {
-        MYTRACE(ACE_TEXT("Ignored desktop packet from #%d to %s\n"),
+        MYTRACE(TTEXT("Ignored desktop packet from #%d to %s\n"),
                 user.GetUserID(), chan.GetChannelPath().c_str());
         return;
     }
@@ -2225,7 +2239,7 @@ void ServerNode::ReceivedDesktopPacket(ServerUser& user,
             else if(!dtx->Done())
                 continue; //skip new transmitter if one is already active
         }
-        MYTRACE(ACE_TEXT("Starting new DTX for #%d\n"), ui->GetUserID());
+        MYTRACE(TTEXT("Starting new DTX for #%d\n"), ui->GetUserID());
         //start or resume transmitter
         StartDesktopTransmitter(user, *ui, chan);
     }
@@ -2302,7 +2316,7 @@ void ServerNode::ReceivedDesktopAckPacket(ServerUser& user,
 #else
         SendPacket(nak_pkt, remoteaddr, localaddr);
 #endif
-        MYTRACE(ACE_TEXT("Sending NAK to #%d for user #%d's session %d\n"),
+        MYTRACE(TTEXT("Sending NAK to #%d for user #%d's session %d\n"),
                 user.GetUserID(), owner_userid, session_id);
         return;
     }
@@ -2350,7 +2364,7 @@ void ServerNode::ReceivedDesktopAckPacket(ServerUser& user,
             m_timer_reactor->cancel_timer(ii->second, nullptr, 0);
             m_desktop_rtx_timers.erase(ii);
         }
-        MYTRACE(ACE_TEXT("Desktop TX update %d:%u completed for #%d\n"),
+        MYTRACE(TTEXT("Desktop TX update %d:%u completed for #%d\n"),
             dtx->GetSessionID(), dtx->GetUpdateID(), user.GetUserID());
 
         //check if a new update is ready
@@ -2399,7 +2413,7 @@ void ServerNode::ReceivedDesktopNakPacket(ServerUser& user,
     if (desktop && desktop->GetSessionID() == packet.GetSessionID())
     {
         user.CloseDesktopSession();
-        MYTRACE(ACE_TEXT("Close desktop session %d for user #%d\n"),
+        MYTRACE(TTEXT("Close desktop session %d for user #%d\n"),
                 packet.GetSessionID(), user.GetUserID());
     }
     std::vector<ACE_INET_Addr> const addrs;
@@ -2651,8 +2665,8 @@ void ServerNode::CheckKeepAlive()
     }
 }
 
-ErrorMsg ServerNode::UserLogin(int userid, const ACE_TString& username,
-                               const ACE_TString& passwd)
+ErrorMsg ServerNode::UserLogin(int userid, const tstring& username,
+                               const tstring& passwd)
 {
     GUARD_OBJ(this, Lock());
 
@@ -2857,7 +2871,7 @@ ErrorMsg ServerNode::UserLogout(int userid)
     return ErrorMsg(TT_CMDERR_SUCCESS);
 }
 
-ErrorMsg ServerNode::UserChangeNickname(int userid, const ACE_TString& newnick)
+ErrorMsg ServerNode::UserChangeNickname(int userid, const tstring& newnick)
 {
     GUARD_OBJ(this, Lock());
 
@@ -2874,7 +2888,7 @@ ErrorMsg ServerNode::UserChangeNickname(int userid, const ACE_TString& newnick)
     return err;
 }
 
-ErrorMsg ServerNode::UserChangeStatus(int userid, int mode, const ACE_TString& status)
+ErrorMsg ServerNode::UserChangeStatus(int userid, int mode, const tstring& status)
 {
     GUARD_OBJ(this, Lock());
 
@@ -3073,14 +3087,15 @@ ErrorMsg ServerNode::UserJoinChannel(int userid, const ChannelProp& chanprop)
         {
             //Start delayed timers for desktop transmission, so the new 
             //user will have received the channel's channel-key.
-            TimerHandler* th = nullptr;
             timer_userdata tm_data;
             tm_data.src_userid = cu->GetUserID();
             tm_data.dest_userid = user->GetUserID();
-            ACE_NEW_NORETURN(th, TimerHandler(*this, TIMERSRV_START_DESKTOPTX_ID,
-                                              tm_data.userdata));
-            long const timerid = m_timer_reactor->schedule_timer(th, nullptr, ACE_Time_Value(1));
+            auto th = std::make_unique<TimerHandler>(*this, TIMERSRV_START_DESKTOPTX_ID,
+                                                     tm_data.userdata);
+            long const timerid = m_timer_reactor->schedule_timer(th.get(), nullptr, ACE_Time_Value(1));
             TTASSERT(timerid>=0);
+            if (timerid >= 0)
+                th.release(); // NOLINT(bugprone-unused-return-value)
         }
         //TODO: user could actually reuse the desktop session (but restarts at the moment)
 //         if (user->GetDesktopSession() && 
@@ -3205,7 +3220,7 @@ void ServerNode::UserDisconnected(int userid)
 }
 
 ErrorMsg ServerNode::UserOpDeOp(int userid, int channelid, 
-                                const ACE_TString& oppasswd, int op_userid, bool op)
+                                const tstring& oppasswd, int op_userid, bool op)
 {
     GUARD_OBJ(this, Lock());
 
@@ -3230,7 +3245,7 @@ ErrorMsg ServerNode::UserOpDeOp(int userid, int channelid,
 
         return ErrorMsg(TT_CMDERR_SUCCESS);
     }
-    if(!oppasswd.empty() != 0u)
+    if (!oppasswd.empty())
         return ErrorMsg(TT_CMDERR_INCORRECT_OP_PASSWORD);
     return ErrorMsg(TT_CMDERR_NOT_AUTHORIZED);
 }
@@ -3300,7 +3315,7 @@ ErrorMsg ServerNode::UserBan(int userid, BannedUser ban)
 
     if ((ban.bantype & BANTYPE_CHANNEL) != BANTYPE_NONE)
     {
-        if(ban.chanpath.is_empty())
+        if(ban.chanpath.empty())
             return TT_CMDERR_CHANNEL_NOT_FOUND;
 
         banchan = ChangeChannel(GetRootChannel(), ban.chanpath);
@@ -3480,7 +3495,7 @@ ErrorMsg ServerNode::UserListServerBans(int userid, int chanid, int index, int c
         m_srvguard->GetUserBans(*user, bans);
     }
 
-    for(;index<static_cast<int>(bans.size()) && count > 0;++index, --count)
+    for(;std::cmp_less(index, bans.size()) && count > 0;++index, --count)
     {
         user->DoShowBan(bans[index]);
     }
@@ -3539,14 +3554,14 @@ ErrorMsg ServerNode::UserNewUserAccount(int userid, const UserAccount& regusr)
         }
         for (const auto& au : GetAdministrators())
         {
-            if (VersionSameOrLater(au->GetStreamProtocol(), ACE_TEXT("5.11")))
+            if (VersionSameOrLater(au->GetStreamProtocol(), TTEXT("5.11")))
                 au->DoAddUserAccount(regusr);
         }
     }
     return err;
 }
 
-ErrorMsg ServerNode::UserDeleteUserAccount(int userid, const ACE_TString& username)
+ErrorMsg ServerNode::UserDeleteUserAccount(int userid, const tstring& username)
 {
     GUARD_OBJ(this, Lock());
 
@@ -3565,7 +3580,7 @@ ErrorMsg ServerNode::UserDeleteUserAccount(int userid, const ACE_TString& userna
         }
         for (const auto& au : GetAdministrators())
         {
-            if (VersionSameOrLater(au->GetStreamProtocol(), ACE_TEXT("5.11")))
+            if (VersionSameOrLater(au->GetStreamProtocol(), TTEXT("5.11")))
                 au->DoRemoveUserAccount(username);
         }
     }
@@ -3702,7 +3717,7 @@ ErrorMsg ServerNode::MakeChannel(const ChannelProp& chanprop,
             return ErrorMsg(TT_CMDERR_CHANNEL_ALREADY_EXISTS);
 
         if(parent->GetChannelPath().length() + chanprop.name.length() + 
-            ACE_TString(CHANNEL_SEPARATOR).length() >= MAX_STRING_LENGTH)
+            tstring(CHANNEL_SEPARATOR).length() >= MAX_STRING_LENGTH)
             return ErrorMsg(TT_CMDERR_CHANNEL_NOT_FOUND);
 
         if ((parent->GetChannelType() & CHANNEL_HIDDEN) != CHANNEL_DEFAULT)
@@ -3755,9 +3770,9 @@ ErrorMsg ServerNode::MakeChannel(const ChannelProp& chanprop,
     chan->SetChannelTextMsgUsers(chanprop.GetTransmitUsers(STREAMTYPE_CHANNELMSG));
     chan->SetTransmitQueue(chanprop.transmitqueue);
     if (chanprop.transmitswitchdelay > 0) // inherit default from ServerChannel
-        chan->SetTransmitSwitchDelay(ToTimeValue(chanprop.transmitswitchdelay));
-    chan->SetTimeOutTimerVoice(ToTimeValue(chanprop.totvoice));
-    chan->SetTimeOutTimerMediaFile(ToTimeValue(chanprop.totmediafile));
+        chan->SetTransmitSwitchDelay(std::chrono::milliseconds(chanprop.transmitswitchdelay));
+    chan->SetTimeOutTimerVoice(std::chrono::milliseconds(chanprop.totvoice));
+    chan->SetTimeOutTimerMediaFile(std::chrono::milliseconds(chanprop.totmediafile));
     if (user != nullptr)
         chan->SetOwner(*user);
 
@@ -3856,9 +3871,9 @@ ErrorMsg ServerNode::UpdateChannel(const ChannelProp& chanprop,
     chan->SetMediaFileUsers(chanprop.GetTransmitUsers(STREAMTYPE_MEDIAFILE));
     chan->SetChannelTextMsgUsers(chanprop.GetTransmitUsers(STREAMTYPE_CHANNELMSG));
     chan->SetTransmitQueue(chanprop.transmitqueue);
-    chan->SetTransmitSwitchDelay(ToTimeValue(chanprop.transmitswitchdelay));
-    chan->SetTimeOutTimerVoice(ToTimeValue(chanprop.totvoice));
-    chan->SetTimeOutTimerMediaFile(ToTimeValue(chanprop.totmediafile));
+    chan->SetTransmitSwitchDelay(std::chrono::milliseconds(chanprop.transmitswitchdelay));
+    chan->SetTimeOutTimerVoice(std::chrono::milliseconds(chanprop.totvoice));
+    chan->SetTimeOutTimerMediaFile(std::chrono::milliseconds(chanprop.totmediafile));
 
     UpdateChannel(chan, user);
 
@@ -4236,8 +4251,8 @@ ErrorMsg ServerNode::UserRegFileTransfer(FileTransfer& transfer)
         if(m_filetransfers.contains(id)) //no IDs left
             return ErrorMsg(TT_CMDERR_OPENFILE_FAILED);
 
-        ACE_TString const tmpfilename = ACE_TEXT("tmp_") + I2String(id) + CHANNELFILEEXTENSION;
-        ACE_TString const filepath = m_properties.filesroot + ACE_DIRECTORY_SEPARATOR_STR + tmpfilename;
+        tstring const tmpfilename = TTEXT("tmp_") + I2String(id) + CHANNELFILEEXTENSION;
+        tstring const filepath = (std::filesystem::path(m_properties.filesroot) / tmpfilename).native();
         if(chan->FileExists(transfer.filename))
             return ErrorMsg(TT_CMDERR_FILE_ALREADY_EXISTS);
                     transfer.localfile = filepath;
@@ -4250,8 +4265,9 @@ ErrorMsg ServerNode::UserRegFileTransfer(FileTransfer& transfer)
         if(!chan->GetFile(transfer.filename, remotefile))
             return ErrorMsg(TT_CMDERR_FILE_NOT_FOUND);
 
-        ACE_TString const internalpath = m_properties.filesroot + ACE_DIRECTORY_SEPARATOR_STR + remotefile.internalname;
-        if(ACE_OS::filesize(internalpath.c_str())<0)
+        tstring const internalpath = (std::filesystem::path(m_properties.filesroot) / remotefile.internalname).native();
+        std::error_code ec;
+        if (!std::filesystem::exists(internalpath.c_str(), ec))
             return ErrorMsg(TT_CMDERR_FILE_NOT_FOUND);
 
         transfer.localfile = internalpath;
@@ -4382,7 +4398,7 @@ ErrorMsg ServerNode::AddFileToChannel(const RemoteFile& remotefile)
     return {};
 }
 
-ErrorMsg ServerNode::RemoveFileFromChannel(const ACE_TString& filename, int channelid)
+ErrorMsg ServerNode::RemoveFileFromChannel(const tstring& filename, int channelid)
 {
     ASSERT_SERVERNODE_LOCKED(this);
 
@@ -4397,7 +4413,7 @@ ErrorMsg ServerNode::RemoveFileFromChannel(const ACE_TString& filename, int chan
 
         ACE_FILE_Connector con;
         ACE_FILE_IO file;
-        ACE_TString const internalpath = m_properties.filesroot + ACE_DIRECTORY_SEPARATOR_STR + remotefile.internalname;
+        tstring const internalpath = (std::filesystem::path(m_properties.filesroot) / remotefile.internalname).native();
         if(con.connect(file, ACE_FILE_Addr(internalpath.c_str())) >= 0)
             file.remove();
 

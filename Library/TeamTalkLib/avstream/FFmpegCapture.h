@@ -29,9 +29,6 @@
 #include "VideoCapture.h"
 #include "codec/MediaUtil.h"
 
-#include <ace/Message_Block.h>
-#include <ace/SString.h>
-
 #include <memory>
 
 namespace vidcap {
@@ -65,7 +62,7 @@ namespace vidcap {
         ~FFmpegCapture() override;
 
         // VideoCapture interface
-        bool InitVideoCapture(const ACE_TString& deviceid,
+        bool InitVideoCapture(const tstring& deviceid,
                               const media::VideoFormat& vidfmt) override;
 
         bool StartVideoCapture() override;
@@ -78,8 +75,8 @@ namespace vidcap {
         void UnregisterVideoFormat(media::FourCC fcc) override;
 
         // MediaStreamListener interface
-        bool MediaStreamVideoCallback(media::VideoFrame& video_frame,
-                                      ACE_Message_Block* mb_video);
+        void MediaStreamVideoCallback(media::VideoFrame& video_frame,
+                                      msgblock_t mb_video);
 
         void MediaStreamStatusCallback(const MediaFileProp& mfp,
                                        MediaStreamStatus status);
