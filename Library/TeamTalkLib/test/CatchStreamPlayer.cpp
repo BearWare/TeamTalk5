@@ -140,8 +140,9 @@ TEST_CASE("OpusPlayer packetloss")
     codec.opus.bitrate = BITRATE;
     codec.opus.channels = CHANNELS;
     codec.opus.complexity = COMPLEXITY;
-    codec.opus.dtx = true;
-    codec.opus.fec = true;
+    // DTX and FEC would switch the encoder from CELT to SILK/Hybrid, so PLC is measured without them
+    codec.opus.dtx = false;
+    codec.opus.fec = false;
     codec.opus.frame_size = PCM16_DURATION_SAMPLES(FRAME_DURATION_MSEC, SAMPLERATE);
     codec.opus.frames_per_packet = 1;
     codec.opus.samplerate = SAMPLERATE;
