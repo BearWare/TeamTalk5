@@ -154,9 +154,6 @@ void MediaStreamer::Close()
         m_thread->join();
         m_thread.reset();
     }
-
-    m_open.cancel();
-    m_run.cancel();
 }
 
 bool MediaStreamer::StartStream()
