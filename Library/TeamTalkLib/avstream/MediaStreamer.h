@@ -149,8 +149,8 @@ protected:
     int GetQueuedAudioDataSize();
 
     MediaStreamOutput m_media_out;
-    
-    std::shared_ptr< std::thread > m_thread;
+
+    std::thread m_thread;
     std::promise<bool> m_open;
     ACE_Future<bool> m_run;
     bool m_pause = false;

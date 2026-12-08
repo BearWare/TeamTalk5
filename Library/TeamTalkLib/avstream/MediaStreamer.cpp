@@ -109,7 +109,7 @@ MediaStreamer::MediaStreamer(const MediaStreamOutput& out_prop) : m_media_out(ou
 MediaStreamer::~MediaStreamer()
 {
     // subclasses must call ::Close() manually to finish their ::Run() method
-    assert(!m_thread);
+    assert(!m_thread.joinable());
     MYTRACE(TTEXT("~MediaStreamer()\n"));
 }
 
@@ -131,9 +131,9 @@ void MediaStreamer::RegisterAudioCallback(mediastream_audiocallback_t cb, bool e
 
 bool MediaStreamer::Open()
 {
-    assert(!m_thread);
+    assert(!m_thread.joinable());
     MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p opening\n"), this);
-    m_thread = std::make_shared<std::thread>(&MediaStreamer::Run, this);
+    m_thread = std::thread(&MediaStreamer::Run, this);
 
     bool const ret = m_open.get_future().get();
 
@@ -145,13 +145,12 @@ bool MediaStreamer::Open()
 
 void MediaStreamer::Close()
 {
-    if (m_thread)
+    if (m_thread.joinable())
     {
         m_stop = true;
         m_run.set(false);
 
-        m_thread->join();
-        m_thread.reset();
+        m_thread.join();
     }
 }
 
@@ -510,9 +509,9 @@ void MediaFileStreamer::RegisterStatusCallback(mediastream_statuscallback_t cb, 
 
 bool MediaFileStreamer::Completed() const
 {
-    MYTRACE_COND(DEBUG_MEDIASTREAMER && !m_thread, TTEXT("Completed %s - thread closed\n"), GetMediaFile().filename.c_str());
+    MYTRACE_COND(DEBUG_MEDIASTREAMER && !m_thread.joinable(), TTEXT("Completed %s - thread closed\n"), GetMediaFile().filename.c_str());
     MYTRACE_COND(DEBUG_MEDIASTREAMER && m_completed, TTEXT("Completed %s - Player reported complete\n"), GetMediaFile().filename.c_str());
-    return !m_thread || m_completed;
+    return !m_thread.joinable() || m_completed;
 }
 
 uint32_t MediaFileStreamer::SetOffset(uint32_t offset)
