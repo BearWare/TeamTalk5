@@ -95,7 +95,7 @@ void AudioInputStreamer::AudioProgress(uint32_t queuedmsec, uint32_t elapsedmsec
 void AudioInputStreamer::Run()
 {
     bool const ready = GetMediaOutput().audio.IsValid();
-    m_open.set(ready);
+    m_open.set_value(ready);
 
     if (!ready)
         return;

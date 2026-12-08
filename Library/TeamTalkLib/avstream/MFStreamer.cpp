@@ -119,7 +119,7 @@ void MFStreamer::Run()
     do {                                    \
         if (error)                          \
         {                                   \
-            m_open.set(false);              \
+            m_open.set_value(false);        \
             return;                         \
         }                                   \
     } while (0)
@@ -301,7 +301,7 @@ void MFStreamer::Run()
 
     RETURNONERROR(!m_media_in.IsValid());
 
-    m_open.set(m_media_in.IsValid());
+    m_open.set_value(m_media_in.IsValid());
 
     // wait for semaphore to be notified from ::StartStream()
     m_run.get(start);

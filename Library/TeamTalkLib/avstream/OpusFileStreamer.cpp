@@ -56,7 +56,7 @@ void OpusFileStreamer::Run()
 {
     if (!m_decoder.Open(m_media_in.filename))
     {
-        m_open.set(false);
+        m_open.set_value(false);
         return;
     }
 
@@ -78,7 +78,7 @@ void OpusFileStreamer::Run()
         m_resampler = MakeAudioResampler(infmt, m_media_out.audio);
         if (!m_resampler)
         {
-            m_open.set(false);
+            m_open.set_value(false);
             return;
         }
         resample_framebuf.resize(static_cast<size_t>(m_media_out.audio.samplerate) * m_media_out.audio.channels);
@@ -89,7 +89,7 @@ void OpusFileStreamer::Run()
     m_media_in.duration_ms = m_decoder.GetDurationMSec();
 
     // notify ready
-    m_open.set(true);
+    m_open.set_value(true);
 
     InitBuffers();
 

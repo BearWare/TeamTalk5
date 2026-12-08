@@ -31,6 +31,7 @@
 
 #include <cstdint>
 #include <functional>
+#include <future>
 #include <memory>
 #include <mutex>
 #include <thread>
@@ -150,7 +151,8 @@ protected:
     MediaStreamOutput m_media_out;
     
     std::shared_ptr< std::thread > m_thread;
-    ACE_Future<bool> m_open, m_run;
+    std::promise<bool> m_open;
+    ACE_Future<bool> m_run;
     bool m_pause = false;
     // stop thread
     bool m_stop = false;

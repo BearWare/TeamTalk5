@@ -135,8 +135,7 @@ bool MediaStreamer::Open()
     MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p opening\n"), this);
     m_thread = std::make_shared<std::thread>(&MediaStreamer::Run, this);
 
-    bool ret = false;
-    m_open.get(ret);
+    bool const ret = m_open.get_future().get();
 
     if (!ret)
         Close();

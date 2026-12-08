@@ -303,7 +303,7 @@ void FFmpegStreamer::Run()
                    audio_stream_index, video_stream_index))
     {
         MYTRACE(TTEXT("Failed to setup input: %s\n"), m_media_in.filename.c_str());
-        m_open.set(false);
+        m_open.set_value(false);
         goto end;
     }
 
@@ -327,7 +327,7 @@ void FFmpegStreamer::Run()
 
         if(audio_filter_graph == nullptr)
         {
-            m_open.set(false);
+            m_open.set_value(false);
             goto end;
         }
     }
@@ -346,7 +346,7 @@ void FFmpegStreamer::Run()
                                                     AV_PIX_FMT_RGB32);
         if(video_filter_graph == nullptr)
         {
-            m_open.set(false);
+            m_open.set_value(false);
             MYTRACE(TTEXT("Failed to create video filter. Device: %s, fmt %dx%d@%d fourCC: %u\n"),
                     m_media_in.filename.c_str(), m_media_out.video.width, m_media_out.video.height,
                     ((m_media_out.video.fps_denominator != 0) ? m_media_out.video.fps_numerator / m_media_out.video.fps_denominator : -1),
@@ -364,7 +364,7 @@ void FFmpegStreamer::Run()
     }
 
     //open and ready to start
-    m_open.set(true);
+    m_open.set_value(true);
 
     InitBuffers();
 
