@@ -3353,15 +3353,15 @@ int ClientNode::InitMediaPlayback(const tstring& filename, uint32_t offset, bool
         GEN_NEXT_ID_MAX(m_mediaplayback_counter, LOCAL_MEDIAPLAYBACK_SESSIONID_MAX);
     }
 
-    mediaplayback_t playback;
-    playback = std::make_shared<MediaPlayback>(m_mediaplayback_counter, m_soundsystem,
-                                     [this](auto && PH1, auto && PH2, auto && PH3) { MediaPlaybackStatus(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2), std::forward<decltype(PH3)>(PH3)); },
-                                     [this](auto && PH1, auto && PH2) { MediaPlaybackAudio(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2)); });
+    mediaplayback_t playback = std::make_shared<MediaPlayback>(m_mediaplayback_counter, m_soundsystem,
+                                                               [this](auto && PH1, auto && PH2, auto && PH3) {
+        MediaPlaybackStatus(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2), std::forward<decltype(PH3)>(PH3));
+    },
+                                                               [this](auto && PH1, auto && PH2) {
+        MediaPlaybackAudio(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2));
+    });
     
-    if (!playback)
-        return 0;
-
-    if(!playback->OpenFile(filename))
+    if (!playback->OpenFile(filename))
         return 0;
 
     if ((m_soundprop.soundgroupid != 0) && m_soundprop.outputdeviceid != SOUNDDEVICE_IGNORE_ID)
@@ -3442,7 +3442,7 @@ bool ClientNode::UpdateMediaPlayback(int id, uint32_t offset, bool paused,
 
     if (paused)
         return playback->Pause();
-            return playback->PlayMedia();
+    return playback->PlayMedia();
 }
 
 bool ClientNode::StopMediaPlayback(int id)

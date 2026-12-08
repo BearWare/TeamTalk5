@@ -57,7 +57,6 @@ static LONGLONG SeekInStream(CComPtr<IMFSourceReader> &pSourceReader,
                              LONGLONG llOffset,
                              const MediaFileProp &prop)
 {
-    LONGLONG llInitialTimestamp = -1;
     LONGLONG llTimestamp = 0;
 
     // advance to the new offset (apparently we have to do this manually)
@@ -81,15 +80,7 @@ static LONGLONG SeekInStream(CComPtr<IMFSourceReader> &pSourceReader,
             break;
         }
 
-        if(llInitialTimestamp == -1)
-            llInitialTimestamp = llTimestamp;
-
-        // forward
-        if (llInitialTimestamp <= llOffset && llTimestamp >= llOffset)
-            break;
-
-        //rewind
-        if (llInitialTimestamp >= llOffset && llTimestamp <= llOffset)
+        if (llTimestamp >= llOffset)
             break;
     }
 
@@ -113,13 +104,13 @@ void MFStreamer::Run()
     DWORD dwAudioStreamIndex = 0;
     LONGLONG llAudioTimestamp = 0;
     LONGLONG llVideoTimestamp = 0;
-    bool start = false;
+    bool stop = false, initial_mediastream_ctl = true;
     mftransform_t transform;
 #define RETURNONERROR(error)                \
     do {                                    \
         if (error)                          \
         {                                   \
-            m_open.set(false);              \
+            m_open.set_value(false);        \
             return;                         \
         }                                   \
     } while (0)
@@ -169,18 +160,18 @@ void MFStreamer::Run()
     }
     else
     {
-        m_media_out.audio = media::AudioFormat();
+        ModifyMediaOutput().audio = media::AudioFormat();
     }
 
-    if (m_media_in.HasAudio() && !m_media_out.HasAudio() && (m_media_out.audio_duration_ms != 0u))
+    if (m_media_in.HasAudio() && !GetMediaOutput().HasAudio() && (GetMediaOutput().audio_duration_ms != 0u))
     {
-        int const audio_samples = PCM16_DURATION_SAMPLES(m_media_out.audio_duration_ms,
+        int const audio_samples = PCM16_DURATION_SAMPLES(GetMediaOutput().audio_duration_ms,
                                                          m_media_in.audio.samplerate);
-        MediaStreamOutput const newoutput(m_media_in.audio, audio_samples, m_media_out.video);
-        m_media_out = newoutput;
+        MediaStreamOutput const newoutput(m_media_in.audio, audio_samples, GetMediaOutput().video);
+        ModifyMediaOutput() = newoutput;
     }
 
-    if (m_media_in.HasAudio() && m_media_out.HasAudio())
+    if (m_media_in.HasAudio() && GetMediaOutput().HasAudio())
     {
         CComPtr<IMFMediaType> pAudioOutputType;
         hr = MFCreateMediaType(&pAudioOutputType);
@@ -192,16 +183,16 @@ void MFStreamer::Run()
         hr = pAudioOutputType->SetGUID(MF_MT_SUBTYPE, MFAudioFormat_PCM);
         RETURNONERROR(FAILED(hr));
 
-        hr = pAudioOutputType->SetUINT32(MF_MT_AUDIO_NUM_CHANNELS, m_media_out.audio.channels);
+        hr = pAudioOutputType->SetUINT32(MF_MT_AUDIO_NUM_CHANNELS, GetMediaOutput().audio.channels);
         RETURNONERROR(FAILED(hr));
 
-        hr = pAudioOutputType->SetUINT32(MF_MT_AUDIO_SAMPLES_PER_SECOND, m_media_out.audio.samplerate);
+        hr = pAudioOutputType->SetUINT32(MF_MT_AUDIO_SAMPLES_PER_SECOND, GetMediaOutput().audio.samplerate);
         RETURNONERROR(FAILED(hr));
 
-        hr = pAudioOutputType->SetUINT32(MF_MT_AUDIO_BLOCK_ALIGNMENT, PCM16_BYTES(1, m_media_out.audio.channels));
+        hr = pAudioOutputType->SetUINT32(MF_MT_AUDIO_BLOCK_ALIGNMENT, PCM16_BYTES(1, GetMediaOutput().audio.channels));
         RETURNONERROR(FAILED(hr));
 
-        hr = pAudioOutputType->SetUINT32(MF_MT_AUDIO_AVG_BYTES_PER_SECOND, PCM16_BYTES(m_media_out.audio.samplerate, m_media_out.audio.channels));
+        hr = pAudioOutputType->SetUINT32(MF_MT_AUDIO_AVG_BYTES_PER_SECOND, PCM16_BYTES(GetMediaOutput().audio.samplerate, GetMediaOutput().audio.channels));
         RETURNONERROR(FAILED(hr));
 
         hr = pAudioOutputType->SetUINT32(MF_MT_AUDIO_BITS_PER_SAMPLE, 16);
@@ -210,13 +201,13 @@ void MFStreamer::Run()
         hr = pAudioOutputType->SetUINT32(MF_MT_ALL_SAMPLES_INDEPENDENT, TRUE);
         RETURNONERROR(FAILED(hr));
 
-        hr = pAudioOutputType->SetUINT32(MF_MT_AUDIO_SAMPLES_PER_BLOCK, m_media_out.audio_samples);
+        hr = pAudioOutputType->SetUINT32(MF_MT_AUDIO_SAMPLES_PER_BLOCK, GetMediaOutput().audio_samples);
         RETURNONERROR(FAILED(hr));
 
         // Resampling is not supported prior to Windows 8.
         // In order to at least support PCM16 wave-files on Windows 7 we select 'pAudioInputType'
         // as the destination format.
-        if (m_media_in.audio == m_media_out.audio && (bWavePCM16 != 0)) {
+        if (m_media_in.audio == GetMediaOutput().audio && (bWavePCM16 != 0)) {
             hr = pSourceReader->SetCurrentMediaType(MF_SOURCE_READER_FIRST_AUDIO_STREAM, nullptr, pInputAudioType);
         } else {
             // setup resampler (this is very slow ~250 msec)
@@ -256,7 +247,7 @@ void MFStreamer::Run()
         RETURNONERROR(FAILED(hr));
 
         // check whether user wants to transform video stream
-        switch (m_media_out.video.fourcc)
+        switch (GetMediaOutput().video.fourcc)
         {
         case media::FOURCC_NONE :
             break;
@@ -265,7 +256,7 @@ void MFStreamer::Run()
             hr = pVideoType->GetGUID(MF_MT_SUBTYPE, &oldSubType);
             assert(SUCCEEDED(hr));
 
-            hr = pVideoType->SetGUID(MF_MT_SUBTYPE, ConvertFourCC(m_media_out.video.fourcc));
+            hr = pVideoType->SetGUID(MF_MT_SUBTYPE, ConvertFourCC(GetMediaOutput().video.fourcc));
             RETURNONERROR(FAILED(hr));
 
             hr = pSourceReader->SetCurrentMediaType(MF_SOURCE_READER_FIRST_VIDEO_STREAM, nullptr, pVideoType);
@@ -274,18 +265,18 @@ void MFStreamer::Run()
                 hr = pVideoType->SetGUID(MF_MT_SUBTYPE, oldSubType);
                 assert(SUCCEEDED(hr));
 
-                transform = MFTransform::Create(pVideoType, ConvertFourCC(m_media_out.video.fourcc));
+                transform = MFTransform::Create(pVideoType, ConvertFourCC(GetMediaOutput().video.fourcc));
                 RETURNONERROR(!transform.get());
             }
 
-            m_media_out.video.width = static_cast<int>(w);
-            m_media_out.video.height = static_cast<int>(h);
-            m_media_out.video.fps_numerator = static_cast<int>(numerator);
-            m_media_out.video.fps_denominator = static_cast<int>(denominator);
+            ModifyMediaOutput().video.width = static_cast<int>(w);
+            ModifyMediaOutput().video.height = static_cast<int>(h);
+            ModifyMediaOutput().video.fps_numerator = static_cast<int>(numerator);
+            ModifyMediaOutput().video.fps_denominator = static_cast<int>(denominator);
             break;
         }
     } else {
-        m_media_out.video = media::VideoFormat();
+        ModifyMediaOutput().video = media::VideoFormat();
     }
 
     // find duration
@@ -301,17 +292,15 @@ void MFStreamer::Run()
 
     RETURNONERROR(!m_media_in.IsValid());
 
-    m_open.set(m_media_in.IsValid());
+    m_open.set_value(m_media_in.IsValid());
 
     // wait for semaphore to be notified from ::StartStream()
-    m_run.get(start);
-
-    if(!start)
-        return;
+    auto state = GetStreamControl();
+    stop = state == MEDIASTREAM_CTRL_STOP;
 
     InitBuffers(); // requires m_media_out is specified
 
-    if (m_media_in.HasAudio() && m_media_out.HasAudio())
+    if (m_media_in.HasAudio() && GetMediaOutput().HasAudio())
     {
         dwAudioStreamIndex = MF_SOURCE_READER_FIRST_AUDIO_STREAM;
     }
@@ -320,7 +309,7 @@ void MFStreamer::Run()
         llAudioTimestamp = -1;
     }
 
-    if (m_media_in.HasVideo() && m_media_out.HasVideo())
+    if (m_media_in.HasVideo() && GetMediaOutput().HasVideo())
     {
         dwVideoStreamIndex = MF_SOURCE_READER_FIRST_VIDEO_STREAM;
     }
@@ -338,7 +327,7 @@ void MFStreamer::Run()
     uint32_t offset = 0;
     bool error = false;
     bool initialread = true;
-    while(!m_stop && !error && (llAudioTimestamp >= 0 || llVideoTimestamp >= 0))
+    while (!stop && !error && (llAudioTimestamp >= 0 || llVideoTimestamp >= 0))
     {
         MYTRACE_COND(DEBUG_MEDIASTREAMER, 
                      TTEXT("Sync. Audio %u, Video %u\n"), unsigned(llAudioTimestamp/10000), unsigned(llVideoTimestamp/10000));
@@ -348,25 +337,43 @@ void MFStreamer::Run()
         else if (llVideoTimestamp >= 0)
             m_media_in.elapsed_ms = static_cast<uint32_t>(llVideoTimestamp / 10000);
 
-        // check if we should pause
-        if (m_pause)
+        switch (state)
         {
-            if (m_statuscallback)
+        // use requested pause
+        case MEDIASTREAM_CTRL_PAUSE:
+        {
+            if (m_statuscallback && !initial_mediastream_ctl)
                 m_statuscallback(m_media_in, MEDIASTREAM_PAUSED);
 
             uint32_t pausetime = GETTIMESTAMP();
-            if ((m_run.get(start) >= 0 && !start) || m_stop)
+            // wait for pause to be cancelled
+            state = GetStreamControl();
+            switch (state)
             {
-                MYTRACE(TTEXT("Media playback aborted during pause\n"));
+            case MEDIASTREAM_CTRL_RESUME:
+                // ensure we don't submit MEDIASTREAM_STARTED twice (also for seek)
+                status = MEDIASTREAM_STARTED;
+                pausetime = GETTIMESTAMP() - pausetime;
+                MYTRACE_COND(pausetime > 0, TTEXT("MediaStreamer %p pause %s for %u msec\n"), this, GetMediaFile().filename.c_str(), pausetime);
+                totalpausetime += pausetime;
+                break;
+            case MEDIASTREAM_CTRL_NONE:
+                assert(false); // unknown state;
+            case MEDIASTREAM_CTRL_STOP:
+                stop = true;
+                MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p media playback aborted during pause\n"), this);
+                break;
+            case MEDIASTREAM_CTRL_PAUSE :
                 break;
             }
-
-            // ensure we don't submit MEDIASTREAM_STARTED twice (also for seek)
-            status = MEDIASTREAM_STARTED;
-
-            pausetime = GETTIMESTAMP() - pausetime;
-            MYTRACE_COND(pausetime > 0, TTEXT("Pause %s for %u msec\n"), GetMediaFile().filename.c_str(), pausetime);
-            totalpausetime += pausetime;
+            break;
+        }
+        case MEDIASTREAM_CTRL_RESUME:
+        case MEDIASTREAM_CTRL_NONE:
+            break;
+        case MEDIASTREAM_CTRL_STOP:
+            stop = true;
+            break;
         }
 
         uint32_t const newoffset = SetOffset(MEDIASTREAMER_OFFSET_IGNORE);
@@ -389,9 +396,9 @@ void MFStreamer::Run()
             {
                 // advance to the new offset (apparently we have to do this manually)
                 if (llAudioTimestamp >= 0)
-                    SeekInStream(pSourceReader, dwAudioStreamIndex, static_cast<LONGLONG>(newoffset) * 10000, GetMediaFile());
+                    llAudioTimestamp = SeekInStream(pSourceReader, dwAudioStreamIndex, static_cast<LONGLONG>(newoffset) * 10000, GetMediaFile());
                 if (llVideoTimestamp >= 0)
-                    SeekInStream(pSourceReader, dwVideoStreamIndex, static_cast<LONGLONG>(newoffset) * 10000, GetMediaFile());
+                    llVideoTimestamp = SeekInStream(pSourceReader, dwVideoStreamIndex, static_cast<LONGLONG>(newoffset) * 10000, GetMediaFile());
 
                 m_media_in.elapsed_ms = newoffset;
                 start_time = GETTIMESTAMP();
@@ -462,13 +469,13 @@ void MFStreamer::Run()
 
             error |= (dwStreamFlags & MF_SOURCE_READERF_ERROR);
             assert(!error);
-            MYTRACE_COND(error, TTEXT("Error in video stream\n"));
+            MYTRACE_COND(error, TTEXT("MediaStreamer %p error in video stream\n"), this);
             if(error || llVideoTimestamp < 0)
                 continue;
 
             static int chunks = 0;
             static int vframes = 0;
-            MYTRACE(TTEXT("Video chunks %d, extracted: %d\n"), ++chunks, vframes);
+            MYTRACE(TTEXT("MediaStreamer %p video chunks %d, extracted: %d\n"), this, ++chunks, vframes);
 
             if (pSample != nullptr) {
                 if (transform)
@@ -490,22 +497,33 @@ void MFStreamer::Run()
         if (m_statuscallback)
             m_statuscallback(this->GetMediaFile(), MEDIASTREAM_PLAYING);
 
-        while(!m_stop && !error && ProcessAVQueues(start_time, GETTIMESTAMP() - totalpausetime + offset, false));
+        while (!stop && !error && ProcessAVQueues(start_time, GETTIMESTAMP() - totalpausetime + offset, false))
+        {
+            // check for new user request
+            state = GetStreamControl(std::chrono::milliseconds(0));
+            if (state != MEDIASTREAM_CTRL_NONE)
+                break;
+        }
+
+        initial_mediastream_ctl = false;
+        state = state != MEDIASTREAM_CTRL_NONE ? state : GetStreamControl(std::chrono::milliseconds(0));
     }
 
-    while(!m_stop && !error && ProcessAVQueues(start_time, GETTIMESTAMP() - totalpausetime + offset, true));
+    // flushing. Only check for MEDIASTREAM_CTRL_STOP
+    while (!stop && !error && ProcessAVQueues(start_time, GETTIMESTAMP() - totalpausetime + offset, true))
+    {
+        stop = GetStreamControl(std::chrono::milliseconds(0)) == MEDIASTREAM_CTRL_STOP;
+    }
 
-    if (!error && !m_stop)
+    if (!error && !stop)
     {
         assert(GetQueuedAudioDataSize() == 0);
     }
 
-    assert(m_stop || GetQueuedAudioDataSize() == 0);
+    assert(stop || GetQueuedAudioDataSize() == 0);
 
-    // thread can now be joined
-    m_completed = true;
-
-    if (m_statuscallback && !m_stop)
+    SetCompleted();
+    if (m_statuscallback && !stop)
         m_statuscallback(m_media_in, error? MEDIASTREAM_ERROR : MEDIASTREAM_FINISHED);
 }
 
@@ -534,9 +552,9 @@ int MFStreamer::QueueAudioSample(CComPtr<IMFSample>& pSample, int64_t sampletime
             media::AudioFrame media_frame;
             media_frame.timestamp = static_cast<uint32_t>(sampletime / 10000);
             media_frame.input_buffer = reinterpret_cast<short*>(pBuffer);
-            assert(m_media_out.audio.channels > 0);
-            media_frame.input_samples = dwCurLen / sizeof(uint16_t) / m_media_out.audio.channels;
-            media_frame.inputfmt = m_media_out.audio;
+            assert(GetMediaOutput().audio.channels > 0);
+            media_frame.input_samples = dwCurLen / sizeof(uint16_t) / GetMediaOutput().audio.channels;
+            media_frame.inputfmt = GetMediaOutput().audio;
 
             QueueAudio(media_frame);
             aframes++;
@@ -572,7 +590,7 @@ int MFStreamer::QueueVideoSample(CComPtr<IMFSample>& pSample, int64_t sampletime
         assert(SUCCEEDED(hr));
         if(SUCCEEDED(hr))
         {
-            media::VideoFrame media_frame(m_media_out.video,
+            media::VideoFrame media_frame(GetMediaOutput().video,
                 reinterpret_cast<char*>(pBuffer), dwCurLen);
             media_frame.timestamp = static_cast<uint32_t>(llSampleTimeStamp / 10000);
             QueueVideo(media_frame);

@@ -56,32 +56,32 @@ void OpusFileStreamer::Run()
 {
     if (!m_decoder.Open(m_media_in.filename))
     {
-        m_open.set(false);
+        m_open.set_value(false);
         return;
     }
 
     media::AudioFormat const infmt = media::AudioFormat(m_decoder.GetSampleRate(), m_decoder.GetChannels());
 
-    if (infmt.IsValid() && !m_media_out.HasAudio() && (m_media_out.audio_duration_ms != 0u))
+    if (infmt.IsValid() && !GetMediaOutput().HasAudio() && (GetMediaOutput().audio_duration_ms != 0u))
     {
-        int const audio_samples = PCM16_DURATION_SAMPLES(m_media_out.audio_duration_ms, infmt.samplerate);
-        MediaStreamOutput const newoutput(infmt, audio_samples, m_media_out.video);
-        m_media_out = newoutput;
+        int const audio_samples = PCM16_DURATION_SAMPLES(GetMediaOutput().audio_duration_ms, infmt.samplerate);
+        MediaStreamOutput const newoutput(infmt, audio_samples, GetMediaOutput().video);
+        ModifyMediaOutput() = newoutput;
     }
 
     // max opus frame size is 120 msec
     std::vector<short> framebuf(static_cast<size_t>(m_decoder.GetSampleRate()) * m_decoder.GetChannels());
     std::vector<short> resample_framebuf;
 
-    if (infmt != m_media_out.audio)
+    if (infmt != GetMediaOutput().audio)
     {
-        m_resampler = MakeAudioResampler(infmt, m_media_out.audio);
+        m_resampler = MakeAudioResampler(infmt, GetMediaOutput().audio);
         if (!m_resampler)
         {
-            m_open.set(false);
+            m_open.set_value(false);
             return;
         }
-        resample_framebuf.resize(static_cast<size_t>(m_media_out.audio.samplerate) * m_media_out.audio.channels);
+        resample_framebuf.resize(static_cast<size_t>(GetMediaOutput().audio.samplerate) * GetMediaOutput().audio.channels);
     }
 
     // setup the audio format of input file
@@ -89,17 +89,14 @@ void OpusFileStreamer::Run()
     m_media_in.duration_ms = m_decoder.GetDurationMSec();
 
     // notify ready
-    m_open.set(true);
+    m_open.set_value(true);
 
     InitBuffers();
 
     //wait for start signal
     MYTRACE(TTEXT("OpusFileStreamer waiting to start streaming: %s\n"), m_media_in.filename.c_str());
-    bool start = false;
-    m_run.get(start);
-
-    if (!start)
-        return; // user doesn't want to start stream
+    auto state = GetStreamControl();
+    bool stop = state == MEDIASTREAM_CTRL_STOP, initial_media_ctl = true;
 
     MediaStreamStatus status = MEDIASTREAM_STARTED;
     uint32_t sampleindex = 0;
@@ -107,28 +104,44 @@ void OpusFileStreamer::Run()
     uint32_t totalpausetime = 0;
     uint32_t startoffset = 0;
 
-    while (!m_stop)
+    while (!stop)
     {
-        // check if user requested pause
-        if (m_pause)
+        switch (state)
         {
-            if (m_statuscallback)
+        // user requested pause
+        case MEDIASTREAM_CTRL_PAUSE:
+        {
+            if (m_statuscallback && !initial_media_ctl)
                 m_statuscallback(m_media_in, MEDIASTREAM_PAUSED);
 
             auto pausetime = GETTIMESTAMP();
-            if ((m_run.get(start) >= 0 && !start) || m_stop)
+            // wait for pause to be cancelled
+            state = GetStreamControl();
+            switch (state)
             {
-                MYTRACE(TTEXT("Media playback aborted during pause\n"));
+            case MEDIASTREAM_CTRL_RESUME:
+                // ensure we don't submit MEDIASTREAM_STARTED twice (also for seek)
+                status = MEDIASTREAM_STARTED;
+                pausetime = GETTIMESTAMP() - pausetime;
+                MYTRACE_COND(pausetime > 0, TTEXT("MediaStreamer %p paused %s for %u msec\n"), this, m_media_in.filename.c_str(), pausetime);
+                totalpausetime += pausetime;
+                break;
+            case MEDIASTREAM_CTRL_NONE:
+                assert(false); // unknown state;
+            case MEDIASTREAM_CTRL_STOP:
+                stop = true;
+                MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p media playback aborted during pause\n"), this);
+                break;
+            case MEDIASTREAM_CTRL_PAUSE :
                 break;
             }
-
-            // ensure we don't submit MEDIASTREAM_STARTED twice (also for seek)
-            status = MEDIASTREAM_STARTED;
-
-            pausetime = GETTIMESTAMP() - pausetime;
-            MYTRACE_COND(pausetime > 0, TTEXT("Paused %s for %u msec\n"), m_media_in.filename.c_str(), pausetime);
-
-            totalpausetime += pausetime;
+        }
+        case MEDIASTREAM_CTRL_RESUME:
+        case MEDIASTREAM_CTRL_NONE:
+            break;
+        case MEDIASTREAM_CTRL_STOP:
+            stop = true;
+            break;
         }
 
         // check if we need to seek into stream
@@ -147,7 +160,7 @@ void OpusFileStreamer::Run()
             }
             else
             {
-                if (m_statuscallback && !m_stop)
+                if (m_statuscallback && !stop)
                     m_statuscallback(m_media_in, MEDIASTREAM_ERROR);
                 return;
             }
@@ -173,22 +186,22 @@ void OpusFileStreamer::Run()
         if (m_resampler)
         {
             assert(!resample_framebuf.empty());
-            int const outsamples = m_resampler->Resample(framebuf.data(), framesize, resample_framebuf.data(), m_media_out.audio.samplerate);
+            int const outsamples = m_resampler->Resample(framebuf.data(), framesize, resample_framebuf.data(), GetMediaOutput().audio.samplerate);
             assert(outsamples > 0);
-            auto resampleindex = CalcSamples(infmt.samplerate, sampleindex, m_media_out.audio.samplerate);
-            media::AudioFrame frm(m_media_out.audio, resample_framebuf.data(), outsamples, resampleindex);
+            auto resampleindex = CalcSamples(infmt.samplerate, sampleindex, GetMediaOutput().audio.samplerate);
+            media::AudioFrame frm(GetMediaOutput().audio, resample_framebuf.data(), outsamples, resampleindex);
             frm.timestamp = m_media_in.elapsed_ms - startoffset;
             submitted = QueueAudio(frm);
         }
         else
         {
-            media::AudioFrame frm(infmt, framebuf.data(), framesize, sampleindex);
+            media::AudioFrame frm(GetMediaOutput().audio, framebuf.data(), framesize, sampleindex);
             frm.timestamp = m_media_in.elapsed_ms - startoffset;
             submitted = QueueAudio(frm);
         }
 
-        MYTRACE_COND(!submitted, TTEXT("Failed to submit OPUS audio from media streamer. File: %s. Elapsed: %u\n"),
-                     m_media_in.filename.c_str(), m_media_in.elapsed_ms);
+        MYTRACE_COND(!submitted, TTEXT("MediaStreamer %p failed to submit OPUS audio from media streamer. File: %s. Elapsed: %u\n"),
+                     this, m_media_in.filename.c_str(), m_media_in.elapsed_ms);
 
         // update elapsed
         sampleindex += framesize;
@@ -198,12 +211,26 @@ void OpusFileStreamer::Run()
         if (m_statuscallback)
             m_statuscallback(m_media_in, MEDIASTREAM_PLAYING);
 
-        while (!m_stop && ProcessAVQueues(starttime, GETTIMESTAMP() - totalpausetime, false));
+        while (!stop && ProcessAVQueues(starttime, GETTIMESTAMP() - totalpausetime, false))
+        {
+            // check for new user request
+            state = GetStreamControl(std::chrono::milliseconds(0));
+            if (state != MEDIASTREAM_CTRL_NONE)
+                break;
+        }
+
+        initial_media_ctl = false;
+        state = state != MEDIASTREAM_CTRL_NONE ? state : GetStreamControl(std::chrono::milliseconds(0));
     }
 
-    while(!m_stop && ProcessAVQueues(starttime, GETTIMESTAMP() - totalpausetime, true));
+    // flushing. Only check for MEDIASTREAM_CTRL_STOP
+    while (!stop && ProcessAVQueues(starttime, GETTIMESTAMP() - totalpausetime, true))
+    {
+        stop = GetStreamControl(std::chrono::milliseconds(0)) == MEDIASTREAM_CTRL_STOP;
+    }
 
     // don't do callback if thread is asked to quit
-    if (m_statuscallback && !m_stop)
+    SetCompleted();
+    if (m_statuscallback && !stop)
         m_statuscallback(m_media_in, MEDIASTREAM_FINISHED);
 }
