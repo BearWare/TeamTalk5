@@ -297,47 +297,48 @@ void FFmpegStreamer::Run()
     AVFrame* filt_frame = av_frame_alloc();
 
     int ret = 0;
-    bool start = false;
+    bool stop = false, initial_mediastream_ctl = true;;
+    MediaStreamControl state = MEDIASTREAM_CTRL_NONE;
 
     if(!SetupInput(in_fmt, options, fmt_ctx, aud_dec_ctx, vid_dec_ctx,
                    audio_stream_index, video_stream_index))
     {
         MYTRACE(TTEXT("Failed to setup input: %s\n"), m_media_in.filename.c_str());
-        m_open.set(false);
+        m_open.set_value(false);
         goto end;
     }
 
     FillMediaFileProp(fmt_ctx, aud_dec_ctx, vid_dec_ctx, video_stream_index, m_media_in);
 
-    if (m_media_in.HasAudio() && !m_media_out.HasAudio() && (m_media_out.audio_duration_ms != 0u))
+    if (m_media_in.HasAudio() && !GetMediaOutput().HasAudio() && (GetMediaOutput().audio_duration_ms != 0u))
     {
-        int const audio_samples = PCM16_DURATION_SAMPLES(m_media_out.audio_duration_ms, m_media_in.audio.samplerate);
-        MediaStreamOutput const newoutput(m_media_in.audio, audio_samples, m_media_out.video);
-        m_media_out = newoutput;
+        int const audio_samples = PCM16_DURATION_SAMPLES(GetMediaOutput().audio_duration_ms, m_media_in.audio.samplerate);
+        MediaStreamOutput const newoutput(m_media_in.audio, audio_samples, GetMediaOutput().video);
+        ModifyMediaOutput() = newoutput;
     }
 
-    if(m_media_out.HasAudio() && audio_stream_index >= 0)
+    if(GetMediaOutput().HasAudio() && audio_stream_index >= 0)
     {
         audio_filter_graph = CreateAudioFilterGraph(fmt_ctx, aud_dec_ctx,
                                                     aud_buffersink_ctx,
                                                     aud_buffersrc_ctx,
                                                     audio_stream_index,
-                                                    m_media_out.audio.channels,
-                                                    m_media_out.audio.samplerate);
+                                                    GetMediaOutput().audio.channels,
+                                                    GetMediaOutput().audio.samplerate);
 
         if(audio_filter_graph == nullptr)
         {
-            m_open.set(false);
+            m_open.set_value(false);
             goto end;
         }
     }
     else
     {
         audio_stream_index = -1; //disable audio processing
-        m_media_out.audio = media::AudioFormat();
+        ModifyMediaOutput().audio = media::AudioFormat();
     }
 
-    if (m_media_out.video.fourcc != media::FOURCC_NONE && video_stream_index >= 0)
+    if (GetMediaOutput().video.fourcc != media::FOURCC_NONE && video_stream_index >= 0)
     {
         video_filter_graph = CreateVideoFilterGraph(fmt_ctx, vid_dec_ctx,
                                                     vid_buffersink_ctx,
@@ -346,33 +347,33 @@ void FFmpegStreamer::Run()
                                                     AV_PIX_FMT_RGB32);
         if(video_filter_graph == nullptr)
         {
-            m_open.set(false);
+            m_open.set_value(false);
             MYTRACE(TTEXT("Failed to create video filter. Device: %s, fmt %dx%d@%d fourCC: %u\n"),
-                    m_media_in.filename.c_str(), m_media_out.video.width, m_media_out.video.height,
-                    ((m_media_out.video.fps_denominator != 0) ? m_media_out.video.fps_numerator / m_media_out.video.fps_denominator : -1),
-                    m_media_out.video.fourcc);
+                    m_media_in.filename.c_str(), GetMediaOutput().video.width, GetMediaOutput().video.height,
+                    ((GetMediaOutput().video.fps_denominator != 0) ? GetMediaOutput().video.fps_numerator / GetMediaOutput().video.fps_denominator : -1),
+                    GetMediaOutput().video.fourcc);
             goto end;
         }
 
-        m_media_out.video = m_media_in.video;
-        m_media_out.video.fourcc = media::FOURCC_RGB32;
+        ModifyMediaOutput().video = m_media_in.video;
+        ModifyMediaOutput().video.fourcc = media::FOURCC_RGB32;
     }
     else
     {
         video_stream_index = -1;
-        m_media_out.video = media::VideoFormat();
+        ModifyMediaOutput().video = media::VideoFormat();
     }
 
     //open and ready to start
-    m_open.set(true);
+    m_open.set_value(true);
 
     InitBuffers();
 
     //wait for start signal
-    MYTRACE(TTEXT("FFmpeg waiting to start streaming: %s\n"), m_media_in.filename.c_str());
-    m_run.get(start);
-    if(!start)
-        goto fail;
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p FFmpeg waiting to start streaming: %s\n"),
+                 this, m_media_in.filename.c_str());
+    state = GetStreamControl();
+    stop = state == MEDIASTREAM_CTRL_STOP;
 
     MediaStreamStatus status;
     uint32_t start_time;
@@ -390,10 +391,10 @@ void FFmpegStreamer::Run()
     /* read all packets */
     AVPacket packet;
 
-    while (!m_stop)
+    while (!stop)
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Sync. Audio %u, Video %u\n"), uint32_t(curaudiotime),
-                uint32_t(curvideotime));
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p time sync: Audio %u, Video %u\n"),
+                     this, uint32_t(curaudiotime), uint32_t(curvideotime));
 
         if (curaudiotime >= 0)
             m_media_in.elapsed_ms = static_cast<uint32_t>(curaudiotime);
@@ -403,25 +404,47 @@ void FFmpegStreamer::Run()
         if (start_offset != MEDIASTREAMER_OFFSET_IGNORE)
             m_media_in.elapsed_ms += start_offset;
 
-        // check if we should pause
-        if (m_pause)
+        switch (state)
         {
-            if (m_statuscallback)
+        case MEDIASTREAM_CTRL_PAUSE:
+        {
+            // we have been told to pause. If stream started in paused state then we don't
+            // send a status update that we're paused (backwards compatible)
+            if (m_statuscallback && !initial_mediastream_ctl)
                 m_statuscallback(m_media_in, MEDIASTREAM_PAUSED);
 
+            MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p playback pausing\n"), this);
+
             uint32_t pausetime = GETTIMESTAMP();
-            if ((m_run.get(start) >= 0 && !start) || m_stop)
+            // wait for pause to be cancelled
+            state = GetStreamControl();
+            switch (state)
             {
-                MYTRACE(TTEXT("Media playback aborted during pause\n"));
+            case MEDIASTREAM_CTRL_RESUME:
+                // ensure we don't submit MEDIASTREAM_STARTED twice (also for seek)
+                status = MEDIASTREAM_STARTED;
+                pausetime = GETTIMESTAMP() - pausetime;
+                MYTRACE_COND(pausetime > 0, TTEXT("MediaStreamer %p paused %s for %u msec\n"), this, m_media_in.filename.c_str(), pausetime);
+                totalpausetime += pausetime;
+                MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p playback resumed\n"), this);
+                break;
+            case MEDIASTREAM_CTRL_NONE:
+                assert(false); // unknown state;
+            case MEDIASTREAM_CTRL_STOP:
+                stop = true;
+                MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p playback aborted during pause\n"), this);
+                break;
+            case MEDIASTREAM_CTRL_PAUSE :
                 break;
             }
-
-            // ensure we don't submit MEDIASTREAM_STARTED twice (also for seek)
-            status = MEDIASTREAM_STARTED;
-
-            pausetime = GETTIMESTAMP() - pausetime;
-            MYTRACE_COND(pausetime > 0, TTEXT("Paused %s for %u msec\n"), m_media_in.filename.c_str(), pausetime);
-            totalpausetime += pausetime;
+            break;
+        }
+        case MEDIASTREAM_CTRL_RESUME:
+        case MEDIASTREAM_CTRL_NONE:
+            break;
+        case MEDIASTREAM_CTRL_STOP:
+            stop = true;
+            break;
         }
 
         // check if we should seek
@@ -576,29 +599,37 @@ void FFmpegStreamer::Run()
         if (m_statuscallback)
             m_statuscallback(m_media_in, MEDIASTREAM_PLAYING);
 
-        while(!m_stop && ProcessAVQueues(start_time, GETTIMESTAMP() - totalpausetime, false));
+        while (!stop && ProcessAVQueues(start_time, GETTIMESTAMP() - totalpausetime, false))
+        {
+            // check for new user request to break loop
+            state = GetStreamControl(std::chrono::milliseconds(0));
+            if (state != MEDIASTREAM_CTRL_NONE)
+                break;
+        }
 
+        initial_mediastream_ctl = false;
+        // check for new user request
+        state = state != MEDIASTREAM_CTRL_NONE ? state : GetStreamControl(std::chrono::milliseconds(0));
     } // while
 
-    while(!m_stop && ProcessAVQueues(start_time, GETTIMESTAMP() - totalpausetime, true));
-
-    // thread can now be joined
-    m_completed = true;
+    // flushing. Only check for MEDIASTREAM_CTRL_STOP
+    while (!stop && ProcessAVQueues(start_time, GETTIMESTAMP() - totalpausetime, true))
+    {
+        stop = GetStreamControl(std::chrono::milliseconds(0)) == MEDIASTREAM_CTRL_STOP;
+    }
 
     //don't do callback if thread is asked to quit
-    if (m_statuscallback && !m_stop)
+    SetCompleted();
+    if (m_statuscallback && !stop)
         m_statuscallback(m_media_in, MEDIASTREAM_FINISHED);
 
-    MYTRACE(TTEXT("FFmpeg finished streaming: %s\n"), m_media_in.filename.c_str());
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p FFmpeg finished streaming: %s\n"),
+                 this, m_media_in.filename.c_str());
     goto end;
 
 fail:
-
-    // thread can now be joined
-    m_completed = true;
-
     //don't do callback if thread is asked to quit
-    if (m_statuscallback && !m_stop)
+    if (m_statuscallback && !stop)
         m_statuscallback(m_media_in, MEDIASTREAM_ERROR);
 
 end:
@@ -615,7 +646,7 @@ end:
     av_frame_free(&aud_frame);
     av_frame_free(&vid_frame);
     av_frame_free(&filt_frame);
-    MYTRACE(TTEXT("Quitting FFmpegStreamer thread\n"));
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p quitting FFmpegStreamer thread\n"), this);
 }
 
 int64_t FFmpegStreamer::ProcessAudioBuffer(AVFilterContext* aud_buffersink_ctx,
@@ -637,7 +668,7 @@ int64_t FFmpegStreamer::ProcessAudioBuffer(AVFilterContext* aud_buffersink_ctx,
     int64_t const frame_tm = filt_frame->best_effort_timestamp;
     double frame_sec = frame_tm * av_q2d(aud_stream->time_base);
     // initial frame may be -0.000072
-    MYTRACE_COND(frame_sec < 0., TTEXT("Audio frame time is less than 0: %g\n"), frame_sec);
+    MYTRACE_COND(frame_sec < 0., TTEXT("MediaStreamer %p audio frame time is less than 0: %g\n"), this, frame_sec);
     frame_sec = std::max(0., frame_sec);
     auto frame_timestamp = static_cast<uint32_t>(frame_sec * 1000.0); //msec
 
@@ -657,8 +688,8 @@ int64_t FFmpegStreamer::ProcessAudioBuffer(AVFilterContext* aud_buffersink_ctx,
     media_frame.timestamp = frame_timestamp;
     media_frame.input_buffer = audio_data;
     media_frame.input_samples = filt_frame->nb_samples;
-    assert(m_media_out.audio.channels == n_channels);
-    media_frame.inputfmt = m_media_out.audio;
+    assert(GetMediaOutput().audio.channels == n_channels);
+    media_frame.inputfmt = GetMediaOutput().audio;
     QueueAudio(media_frame);
 
     av_frame_unref(filt_frame);
@@ -684,7 +715,7 @@ int64_t FFmpegStreamer::ProcessVideoBuffer(AVFilterContext* vid_buffersink_ctx,
 
     int64_t const frame_tm = filt_frame->best_effort_timestamp;
     double frame_sec = frame_tm * av_q2d(vid_stream->time_base);
-    MYTRACE_COND(frame_sec < 0., TTEXT("Video frame time is less than 0: %g\n"), frame_sec);
+    MYTRACE_COND(frame_sec < 0., TTEXT("MediaStreamer %p video frame time is less than 0: %g\n"), this, frame_sec);
     frame_sec = std::max(0., frame_sec);
     auto frame_timestamp = static_cast<uint32_t>(frame_sec * 1000.0); //msec
 
@@ -722,13 +753,13 @@ int64_t FFmpegStreamer::ProcessVideoBuffer(AVFilterContext* vid_buffersink_ctx,
     }
 
     MYTRACE_COND(DEBUG_FFMPEG,
-                 TTEXT("Frame time: %u, Tick: %u. Duration: %u msec, pts: %.3f\n"),
-                 frame_timestamp, GETTIMESTAMP(), GETTIMESTAMP() - start_time, frame_sec);
+                 TTEXT("MediaStreamer %p Frame time: %u, Tick: %u. Duration: %u msec, pts: %.3f\n"),
+                 this, frame_timestamp, GETTIMESTAMP(), GETTIMESTAMP() - start_time, frame_sec);
 
     int const bmp_size = filt_frame->height * filt_frame->linesize[0];
     VideoFrame media_frame(reinterpret_cast<char*>(filt_frame->data[0]),
                            bmp_size, filt_frame->width, filt_frame->height,
-                           m_media_out.video.fourcc, true);
+                           GetMediaOutput().video.fourcc, true);
     media_frame.timestamp = frame_timestamp;
 
     assert(filt_frame->width == m_media_in.video.width);

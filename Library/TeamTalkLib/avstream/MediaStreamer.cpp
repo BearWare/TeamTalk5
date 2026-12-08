@@ -29,10 +29,6 @@
 #include "MFStreamer.h"
 #endif /* ENABLE_MEDIAFOUNDATION */
 
-#if defined(ENABLE_DSHOW)
-#include "WinMedia.h"
-#endif /* ENABLE_DSHOW */
-
 #if defined(ENABLE_FFMPEG)
 #include "FFmpegStreamer.h"
 #endif /* ENABLE_FFMPEG*/
@@ -67,8 +63,6 @@ bool GetMediaFileProp(const tstring& filename, MediaFileProp& fileprop)
     return GetMFMediaFileProp(filename, fileprop);
 #elif defined(ENABLE_MEDIAFOUNDATION)
     return GetMFMediaFileProp(filename, fileprop);
-#elif defined(ENABLE_DSHOW)
-    return GetDSMediaFileProp(filename, fileprop);
 #elif defined(ENABLE_FFMPEG)
     return GetAVMediaFileProp(filename, fileprop);
 #endif
@@ -77,8 +71,6 @@ bool GetMediaFileProp(const tstring& filename, MediaFileProp& fileprop)
 
 mediafile_streamer_t MakeMediaFileStreamer(const tstring& filename, const MediaStreamOutput& out_prop)
 {
-    mediafile_streamer_t streamer;
-
 #if defined(WIN32) && defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
     MediaFileProp fileprop;
     if (GetOpusFileMediaFileProp(filename, fileprop))
@@ -88,18 +80,18 @@ mediafile_streamer_t MakeMediaFileStreamer(const tstring& filename, const MediaS
 #if defined(ENABLE_FFMPEG) && defined(ENABLE_MEDIAFOUNDATION)
     MediaFileProp ffmpegProp;
     if (GetAVMediaFileProp(filename, ffmpegProp))
-        streamer = std::make_shared<FFmpegStreamer>(filename, out_prop);
+        return std::make_shared<FFmpegStreamer>(filename, out_prop);
     else
-        streamer = std::make_shared<MFStreamer>(filename, out_prop);
+        return std::make_shared<MFStreamer>(filename, out_prop);
 #elif defined(ENABLE_MEDIAFOUNDATION)
-    streamer.reset(new MFStreamer(filename, out_prop));
-#elif defined(ENABLE_DSHOW)
-    streamer.reset(new DSWrapperThread());
+    return std::make_shared<MFStreamer>(filename, out_prop);
 #elif defined(ENABLE_FFMPEG)
-    streamer = std::make_shared<FFmpegStreamer>(filename, out_prop);
+    return std::make_shared<FFmpegStreamer>(filename, out_prop);
+#else
+    assert(false && "No media streamer available.");
 #endif
 
-    return streamer;
+    return nullptr;
 }
 
 MediaStreamer::MediaStreamer(const MediaStreamOutput& out_prop) : m_media_out(out_prop)
@@ -109,7 +101,7 @@ MediaStreamer::MediaStreamer(const MediaStreamOutput& out_prop) : m_media_out(ou
 MediaStreamer::~MediaStreamer()
 {
     // subclasses must call ::Close() manually to finish their ::Run() method
-    assert(!m_thread);
+    assert(!m_thread.joinable());
     MYTRACE(TTEXT("~MediaStreamer()\n"));
 }
 
@@ -131,12 +123,11 @@ void MediaStreamer::RegisterAudioCallback(mediastream_audiocallback_t cb, bool e
 
 bool MediaStreamer::Open()
 {
-    assert(!m_thread);
+    assert(!m_thread.joinable());
     MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p opening\n"), this);
-    m_thread = std::make_shared<std::thread>(&MediaStreamer::Run, this);
+    m_thread = std::thread(&MediaStreamer::Run, this);
 
-    bool ret = false;
-    m_open.get(ret);
+    bool const ret = m_open.get_future().get();
 
     if (!ret)
         Close();
@@ -146,42 +137,34 @@ bool MediaStreamer::Open()
 
 void MediaStreamer::Close()
 {
-    if (m_thread)
+    if (m_thread.joinable())
     {
-        m_stop = true;
-        m_run.set(false);
-
-        m_thread->join();
-        m_thread.reset();
+        m_stream_control_queue.Put(MEDIASTREAM_CTRL_STOP);
+        m_thread.join();
     }
-
-    m_open.cancel();
-    m_run.cancel();
 }
 
 bool MediaStreamer::StartStream()
 {
-    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p starting\n"), this);
-    m_pause = false;
+    MYTRACE_COND(DEBUG_MEDIASTREAMER && !m_thread.joinable(), TTEXT("MediaStreamer %p is not opened\n"), this);
+    if (!m_thread.joinable())
+        return false;
 
-    // avoid doing a double start
-    if (m_run.ready() == 0)
-        m_run.set(true);
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p starting\n"), this);
+    m_stream_control_queue.Put(MEDIASTREAM_CTRL_RESUME);
 
     return true;
 }
 
 bool MediaStreamer::Pause()
 {
+    MYTRACE_COND(DEBUG_MEDIASTREAMER && !m_thread.joinable(), TTEXT("MediaStreamer %p is not opened\n"), this);
+
+    if (!m_thread.joinable())
+        return false;
+
     MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p pausing\n"), this);
-
-    m_pause = true;
-
-    // only cancel semaphore if it's already active (set). Otherwise a double pause
-    // will occur and invalidate the current semaphore (waiting thread on
-    // current semaphore will not be notified)
-    if (m_run.ready() != 0)
-        return m_run.cancel() >= 0;
+    m_stream_control_queue.Put(MEDIASTREAM_CTRL_PAUSE);
 
     return true;
 }
@@ -203,7 +186,7 @@ bool MediaStreamer::QueueAudio(std::unique_ptr<MsgBlock> mb)
     auto timestamp = media::AudioFrame(mb.get()).timestamp;
     if(m_audio_frames.Put(std::move(mb)))
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Queue audio frame ts: %u\n"), timestamp);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p queue audio frame ts: %u\n"), this, timestamp);
         return true;
     }
     MYTRACE(TTEXT("Dropped audio frame at ts %u\n"), timestamp);
@@ -218,7 +201,7 @@ bool MediaStreamer::QueueVideo(const media::VideoFrame& frame)
 
     if (m_video_frames.Put(std::move(mb)))
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Queue video frame ts: %u\n"), frame.timestamp);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p queue video frame ts: %u\n"), this, frame.timestamp);
         return true;
     }
     MYTRACE(TTEXT("Dropped video frame ts: %u\n"), frame.timestamp);
@@ -235,8 +218,8 @@ void MediaStreamer::InitBuffers()
         size_t const buffer_size = PCM16_BYTES(m_media_out.audio.samplerate *
             BUFFER_DURATION_SECONDS, m_media_out.audio.channels);
 
-        m_audio_frames.Activate();
         m_audio_frames.SetCapacity(buffer_size);
+        m_audio_frames.Activate();
     }
 
     if (m_media_out.HasVideo())
@@ -246,8 +229,8 @@ void MediaStreamer::InitBuffers()
         size_t const fps = m_media_out.video.fps_numerator / std::max(1, m_media_out.video.fps_denominator);
 
         size_t const buffer_size = fps * BUFFER_DURATION_SECONDS * media_frame_size;
-        m_video_frames.Activate();
         m_video_frames.SetCapacity(buffer_size);
+        m_video_frames.Activate();
     }
 }
 
@@ -299,6 +282,12 @@ int MediaStreamer::GetQueuedAudioDataSize()
     return queued_audio_bytes;
 }
 
+MediaStreamControl MediaStreamer::GetStreamControl(std::chrono::milliseconds timeout/* = std::chrono::milliseconds::max()*/,
+                                                   MediaStreamControl default_value/* = MEDIASTREAM_CTRL_NONE*/)
+{
+    return m_stream_control_queue.Get(timeout, default_value);
+}
+
 bool MediaStreamer::ProcessAVQueues(uint32_t starttime, uint32_t curtime, bool flush)
 {
     assert(m_media_out.HasAudio() || m_media_out.HasVideo());
@@ -310,7 +299,7 @@ bool MediaStreamer::ProcessAVQueues(uint32_t starttime, uint32_t curtime, bool f
     if (!need_audio && !need_video)
     {
         uint32_t const wait_ms = GetMinimumFrameDurationMSec();
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Sleeping %d msec... waiting for frames\n"), wait_ms);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p sleeping %d msec... waiting for frames\n"), this, wait_ms);
         std::this_thread::sleep_for(std::chrono::milliseconds(wait_ms));
         return true;
     }
@@ -318,7 +307,7 @@ bool MediaStreamer::ProcessAVQueues(uint32_t starttime, uint32_t curtime, bool f
     if (flush)
     {
         uint32_t const wait_ms = GetMinimumFrameDurationMSec();
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Sleeping %d msec... flushing frames\n"), wait_ms);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p sleeping %d msec... flushing frames\n"), this, wait_ms);
         std::this_thread::sleep_for(std::chrono::milliseconds(wait_ms));
         return (m_audio_frames.Size() != 0u) || (m_video_frames.Size() != 0u);
     }
@@ -335,7 +324,7 @@ bool MediaStreamer::ProcessAudioFrame(uint32_t starttime, uint32_t curtime, bool
     MsgBlock* mb = m_audio_frames.PeekHead();
     if(mb == nullptr)
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio ts: %u - Queue empty\n"), curtime - starttime);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p audio ts: %u - Queue empty\n"), this, curtime - starttime);
         return true;
     }
 
@@ -343,7 +332,7 @@ bool MediaStreamer::ProcessAudioFrame(uint32_t starttime, uint32_t curtime, bool
     int const required_audio_bytes = PCM16_BYTES(m_media_out.audio_samples, m_media_out.audio.channels);
     if (queued_audio_bytes < required_audio_bytes && !flush)
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio ts: %u - Insufficent data\n"), curtime - starttime);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p audio ts: %u - Insufficent data\n"), this, curtime - starttime);
         return true;
     }
 
@@ -352,14 +341,14 @@ bool MediaStreamer::ProcessAudioFrame(uint32_t starttime, uint32_t curtime, bool
 
     // check if head is already ahead of time
     auto* first_frame = AudioFrameFromMsgBlock(*mb);
-    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio ts: %u - Checking ts: %u. Queue duration: %u msec, bytes %u\n"),
-        curtime - starttime, first_frame->timestamp, queue_duration,
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p audio ts: %u - Checking ts: %u. Queue duration: %u msec, bytes %u\n"),
+                 this, curtime - starttime, first_frame->timestamp, queue_duration,
             unsigned(m_audio_frames.LengthQueued()));
 
     if (W32_GT(first_frame->timestamp, curtime - starttime))
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio ts: %u - Data in future ts: %u\n"),
-            curtime - starttime, first_frame->timestamp);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p audio ts: %u - Data in future ts: %u\n"),
+                     this, curtime - starttime, first_frame->timestamp);
         return false;
     }
 
@@ -418,10 +407,9 @@ bool MediaStreamer::ProcessAudioFrame(uint32_t starttime, uint32_t curtime, bool
     }
     while(write_bytes > 0 && m_audio_frames.PeekHead() != nullptr);
 
-    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio %u - Writebytes %u, audio size %d, q size %u, msg cnt: %u\n"),
-            curtime - starttime, write_bytes, GetQueuedAudioDataSize(),
-            unsigned(m_audio_frames.LengthQueued()),
-            unsigned(m_audio_frames.Size()));
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p audio %u - Writebytes %u, audio size %d, q size %u, msg cnt: %u\n"),
+            this, curtime - starttime, write_bytes, GetQueuedAudioDataSize(), static_cast<unsigned>(m_audio_frames.LengthQueued()),
+            static_cast<unsigned>(m_audio_frames.Size()));
 
     assert(flush || write_bytes == 0);
 
@@ -434,9 +422,9 @@ bool MediaStreamer::ProcessAudioFrame(uint32_t starttime, uint32_t curtime, bool
 
     uint32_t const timestamp = media_frame->timestamp;
     bool const need_more = GetQueuedAudioDataSize() < required_audio_bytes;
-    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Audio ts: %u - Submitted ts: %u. Diff ts: %d. Need more: %d\n"), curtime - starttime,
-            timestamp - starttime, int((curtime - starttime) - (timestamp - starttime)),
-            int(need_more));
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p audio ts: %u - Submitted ts: %u. Diff ts: %d. Need more: %d\n"),
+                 this, curtime - starttime, timestamp - starttime,
+                 static_cast<int>((curtime - starttime) - (timestamp - starttime)), static_cast<int>(need_more));
     //MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Ejecting audio frame %u\n"), media_frame.timestamp);
     
     uint32_t const newduration = PCM16_BYTES_DURATION(GetQueuedAudioDataSize(),
@@ -460,8 +448,8 @@ bool MediaStreamer::ProcessVideoFrame(uint32_t starttime, uint32_t curtime)
     if (m_video_frames.PeekHead() != nullptr)
     {
         auto* media_frame = VideoFrameFromMsgBlock(*m_video_frames.PeekHead());
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Video ts: %u - First ts: %u\n"),
-                curtime - starttime, media_frame->timestamp);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p video ts: %u - First ts: %u\n"),
+                     this, curtime - starttime, media_frame->timestamp);
 
         if (W32_LEQ(media_frame->timestamp, curtime - starttime))
         {
@@ -473,24 +461,23 @@ bool MediaStreamer::ProcessVideoFrame(uint32_t starttime, uint32_t curtime)
 
             media_frame->timestamp = starttime + media_frame->timestamp;
 
-            MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Video ts: %u - Submitted video frame ts: %u. Diff: %u. Queue count: %u\n"),
-                    curtime - starttime,
-                    media_frame->timestamp - starttime, curtime - media_frame->timestamp,
-                    unsigned(m_video_frames.Size()));
+            MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p video ts: %u - Submitted video frame ts: %u. Diff: %u. Queue count: %u\n"),
+                    this, curtime - starttime, media_frame->timestamp - starttime, curtime - media_frame->timestamp,
+                    static_cast<unsigned>(m_video_frames.Size()));
 
             if (m_videocallback)
                 m_videocallback(*media_frame, std::move(mb));
         }
         else
         {
-            MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Video ts: %u - Not video ts: %u. Queue count: %u\n"),
-                    curtime - starttime, media_frame->timestamp, unsigned(m_video_frames.Size()));
+            MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p video ts: %u - Not video ts: %u. Queue count: %u\n"),
+                         this, curtime - starttime, media_frame->timestamp, unsigned(m_video_frames.Size()));
             return false;
         }
     }
     else
     {
-        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("Video ts: %u - Queue empty\n"), curtime - starttime);
+        MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p video ts: %u - Queue empty\n"), this, curtime - starttime);
     }
 
 
@@ -510,13 +497,6 @@ void MediaFileStreamer::RegisterStatusCallback(mediastream_statuscallback_t cb, 
         m_statuscallback = std::move(cb);
     else
         m_statuscallback = {};
-}
-
-bool MediaFileStreamer::Completed() const
-{
-    MYTRACE_COND(DEBUG_MEDIASTREAMER && !m_thread, TTEXT("Completed %s - thread closed\n"), GetMediaFile().filename.c_str());
-    MYTRACE_COND(DEBUG_MEDIASTREAMER && m_completed, TTEXT("Completed %s - Player reported complete\n"), GetMediaFile().filename.c_str());
-    return !m_thread || m_completed;
 }
 
 uint32_t MediaFileStreamer::SetOffset(uint32_t offset)
