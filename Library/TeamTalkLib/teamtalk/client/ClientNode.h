@@ -66,6 +66,7 @@
 #include <cstdint>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <set>
 #include <vector>
 
@@ -521,6 +522,7 @@ namespace teamtalk {
         void ReceivedDesktopInputAckPacket(const DesktopInputAckPacket& ack_pkt);
         void CloseDesktopSession(bool stop_nak_timer);
 
+        void SetStreamMuxer(audiomuxer_t muxer);
         void ResetAudioPlayers();
 
         // shared sound system instance
@@ -536,6 +538,7 @@ namespace teamtalk {
         // muxed audio into files
         ChannelAudioMuxer m_channelrecord;
         // muxed audio into stream
+        std::mutex m_audiomuxer_stream_mtx;
         audiomuxer_t m_audiomuxer_stream;
         //TCP connector
         connector_t m_connector;
