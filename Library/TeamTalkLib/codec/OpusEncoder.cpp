@@ -119,6 +119,17 @@ bool OpusEncode::SetFEC(bool enable)
     return err == 0;
 }
 
+bool OpusEncode::SetPacketLossPerc(int perc)
+{
+    assert(m_encoder);
+    if(m_encoder == nullptr)
+        return false;
+
+    int const err = opus_encoder_ctl(m_encoder, OPUS_SET_PACKET_LOSS_PERC(perc));
+    assert(err == 0);
+    return err == 0;
+}
+
 bool OpusEncode::SetBitrate(int bitrate)
 {
     assert(m_encoder);
@@ -164,6 +175,21 @@ bool OpusEncode::SetDTX(bool enable)
     int const err = opus_encoder_ctl(m_encoder, OPUS_SET_DTX(value));
     assert(err == 0);
     return err == 0;
+}
+
+bool OpusEncode::SetDREDDuration(int duration_10ms)
+{
+    assert(m_encoder);
+    if(m_encoder == nullptr)
+        return false;
+
+#ifdef OPUS_SET_DRED_DURATION_REQUEST
+    int const err = opus_encoder_ctl(m_encoder, OPUS_SET_DRED_DURATION(duration_10ms));
+    // libopus built without DRED rejects the request even when disabling DRED
+    return err == OPUS_OK || (err == OPUS_UNIMPLEMENTED && duration_10ms == 0);
+#else
+    return duration_10ms == 0;
+#endif
 }
 
 int OpusEncode::Encode(const short* input_buffer, int input_samples,
