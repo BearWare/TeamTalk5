@@ -112,6 +112,14 @@ using mediastream_statuscallback_t = std::function< void (const MediaFileProp& m
                              MediaStreamStatus status) >;
 
 
+enum MediaStreamControl
+{
+    MEDIASTREAM_CTRL_NONE = 0,
+    MEDIASTREAM_CTRL_PAUSE = 1,
+    MEDIASTREAM_CTRL_RESUME = 2,
+    MEDIASTREAM_CTRL_SEEK = 3,
+};
+
 static const uint32_t MEDIASTREAMER_OFFSET_IGNORE = 0xFFFFFFFF;
 
 class MediaStreamer
@@ -161,6 +169,7 @@ protected:
     bool ProcessAVQueues(uint32_t starttime, uint32_t curtime, bool flush);
 
 private:
+    BlockingQueue<MediaStreamControl> m_stream_control_queue;
 
     mediastream_videocallback_t m_videocallback;
     mediastream_audiocallback_t m_audiocallback;
