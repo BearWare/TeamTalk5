@@ -50,6 +50,7 @@ jobs:
            libavfilter-dev
            libavformat-dev
            libavutil-dev
+           libflac-dev
            libminiupnpc-dev
            libogg-dev
            libopus-dev
@@ -69,6 +70,7 @@ jobs:
            -DFEATURE_WEBRTC=OFF
            -DTOOLCHAIN_ACE=OFF
            -DTOOLCHAIN_FFMPEG=OFF
+           -DTOOLCHAIN_FLAC=OFF
            -DTOOLCHAIN_LIBVPX=OFF
            -DTOOLCHAIN_MINIUPNPC=OFF
            -DTOOLCHAIN_OGG=OFF

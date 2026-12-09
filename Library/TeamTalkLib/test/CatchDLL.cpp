@@ -1071,6 +1071,238 @@ TEST_CASE("NewVoiceStreamMatch")
     REQUIRE(msg.nSource == streamid + 1);
 }
 
+TEST_CASE("WAV voice transmission")
+{
+    auto txclient = InitTeamTalk();
+    auto rxclient = InitTeamTalk();
+
+    REQUIRE(InitSound(txclient));
+    REQUIRE(Connect(txclient));
+    REQUIRE(Login(txclient, TTEXT("TxClient")));
+
+    REQUIRE(InitSound(rxclient));
+    REQUIRE(Connect(rxclient));
+    REQUIRE(Login(rxclient, TTEXT("RxClient")));
+
+    AudioCodec audiocodec = MakeDefaultAudioCodec(WAV_CODEC);
+    audiocodec.wav.nChannels = 2;
+
+    Channel const chan = MakeChannel(txclient, TTEXT("wav"), TT_GetRootChannelID(txclient), audiocodec);
+    REQUIRE(WaitForCmdSuccess(txclient, TT_DoJoinChannel(txclient, &chan)));
+    REQUIRE(WaitForCmdSuccess(rxclient, TT_DoJoinChannelByID(rxclient, TT_GetMyChannelID(txclient), TTEXT(""))));
+
+    Channel joined = {};
+    REQUIRE(TT_GetChannel(rxclient, TT_GetMyChannelID(rxclient), &joined));
+    REQUIRE(joined.audiocodec.nCodec == WAV_CODEC);
+    REQUIRE(joined.audiocodec.wav.nSampleRate == 48000);
+    REQUIRE(joined.audiocodec.wav.nChannels == 2);
+    REQUIRE(joined.audiocodec.wav.nSampleFormat == WAV_SAMPLEFORMAT_INT16);
+    REQUIRE(joined.audiocodec.wav.nTxIntervalMSec == 40);
+
+    REQUIRE(TT_EnableAudioBlockEvent(rxclient, TT_GetMyUserID(txclient), STREAMTYPE_VOICE, TRUE));
+    REQUIRE(TT_DBG_SetSoundInputTone(txclient, STREAMTYPE_VOICE, 600));
+    REQUIRE(TT_EnableVoiceTransmission(txclient, TRUE));
+
+    bool tone = false;
+    for (int i = 0; i < 25 && !tone; ++i)
+    {
+        REQUIRE(WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK));
+        AudioBlock* ab = TT_AcquireUserAudioBlock(rxclient, STREAMTYPE_VOICE, TT_GetMyUserID(txclient));
+        REQUIRE(ab != nullptr);
+        CHECK(ab->nSampleRate == 48000);
+        CHECK(ab->nChannels == 2);
+        const auto* samples = static_cast<const short*>(ab->lpRawAudio);
+        tone = std::any_of(samples, samples + (ab->nSamples * ab->nChannels),
+                           [](short sample) { return sample != 0; });
+        REQUIRE(TT_ReleaseUserAudioBlock(rxclient, ab));
+    }
+    CHECK(tone);
+    REQUIRE(TT_EnableVoiceTransmission(txclient, FALSE));
+}
+
+TEST_CASE("WAV insert and acquire audio block")
+{
+    struct WavTest
+    {
+        int samplerate;
+        int channels;
+        WavSampleFormat sampleformat;
+    };
+
+    const std::vector<WavTest> wavtests = {
+        {8000, 1, WAV_SAMPLEFORMAT_UINT8},
+        {11025, 2, WAV_SAMPLEFORMAT_INT16},
+        {44100, 1, WAV_SAMPLEFORMAT_INT16},
+        {48000, 2, WAV_SAMPLEFORMAT_UINT8},
+        {48000, 2, WAV_SAMPLEFORMAT_INT16},
+        {96000, 2, WAV_SAMPLEFORMAT_INT16},
+    };
+
+    for (const auto& wavtest : wavtests)
+    {
+        INFO("Sample rate " << wavtest.samplerate << ", channels " << wavtest.channels << ", sample format " << wavtest.sampleformat);
+
+        auto txclient = InitTeamTalk();
+        auto rxclient = InitTeamTalk();
+
+        REQUIRE(InitSound(txclient, DEFAULT, TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL, TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL));
+        REQUIRE(Connect(txclient));
+        REQUIRE(Login(txclient, TTEXT("TxClient")));
+
+        REQUIRE(InitSound(rxclient, DEFAULT, TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL, TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL));
+        REQUIRE(Connect(rxclient));
+        REQUIRE(Login(rxclient, TTEXT("RxClient")));
+
+        AudioCodec audiocodec = MakeDefaultAudioCodec(WAV_CODEC);
+        audiocodec.wav.nSampleRate = wavtest.samplerate;
+        audiocodec.wav.nChannels = wavtest.channels;
+        audiocodec.wav.nSampleFormat = wavtest.sampleformat;
+
+        Channel const chan = MakeChannel(txclient, TTEXT("wav"), TT_GetRootChannelID(txclient), audiocodec);
+        REQUIRE(WaitForCmdSuccess(txclient, TT_DoJoinChannel(txclient, &chan)));
+        REQUIRE(WaitForCmdSuccess(rxclient, TT_DoJoinChannelByID(rxclient, TT_GetMyChannelID(txclient), TTEXT(""))));
+
+        int const txuserid = TT_GetMyUserID(txclient);
+        REQUIRE(TT_EnableAudioBlockEvent(rxclient, txuserid, STREAMTYPE_VOICE, TRUE));
+
+        auto const N_FRAMES = 10;
+        int const cbsamples = PCM16_DURATION_SAMPLES(audiocodec.wav.nTxIntervalMSec, wavtest.samplerate);
+        std::vector<short> sent(static_cast<size_t>(cbsamples) * N_FRAMES * wavtest.channels);
+        for (size_t i = 0; i < sent.size(); ++i)
+        {
+            auto const sample = static_cast<short>(1000 + ((i * 7919) % 30000));
+            sent[i] = (i % 2 == 0) ? sample : static_cast<short>(-sample);
+        }
+
+        std::vector<short> expected = sent;
+        if (wavtest.sampleformat == WAV_SAMPLEFORMAT_UINT8)
+        {
+            for (auto& sample : expected)
+                sample = static_cast<short>(sample & ~0xFF);
+        }
+
+        AudioBlock ab = {};
+        ab.nStreamID = 1;
+        ab.nSampleRate = wavtest.samplerate;
+        ab.nChannels = wavtest.channels;
+        ab.lpRawAudio = sent.data();
+        ab.nSamples = cbsamples * N_FRAMES;
+        REQUIRE(TT_InsertAudioBlock(txclient, &ab));
+
+        std::vector<short> received;
+        while (received.size() < expected.size())
+        {
+            REQUIRE(WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK));
+            AudioBlock* rxab = TT_AcquireUserAudioBlock(rxclient, STREAMTYPE_VOICE, txuserid);
+            REQUIRE(rxab != nullptr);
+            int const samplerate = rxab->nSampleRate;
+            int const channels = rxab->nChannels;
+            const auto* samples = static_cast<const short*>(rxab->lpRawAudio);
+            const auto* samples_end = samples + (static_cast<size_t>(rxab->nSamples) * rxab->nChannels);
+            if (std::any_of(samples, samples_end, [](short sample) { return sample != 0; }))
+                received.insert(received.end(), samples, samples_end);
+            REQUIRE(TT_ReleaseUserAudioBlock(rxclient, rxab));
+            REQUIRE(samplerate == wavtest.samplerate);
+            REQUIRE(channels == wavtest.channels);
+        }
+
+        REQUIRE(received.size() == expected.size());
+        REQUIRE(std::equal(received.begin(), received.end(), expected.begin()));
+    }
+}
+
+#if defined(ENABLE_FLAC)
+TEST_CASE("FLAC insert and acquire audio block")
+{
+    struct FlacTest
+    {
+        int samplerate;
+        int channels;
+        int compressionlevel;
+    };
+
+    const std::vector<FlacTest> flactests = {
+        {8000, 1, 0},
+        {11025, 2, 5},
+        {44100, 1, 8},
+        {48000, 2, 5},
+        {96000, 2, 8},
+    };
+
+    for (const auto& flactest : flactests)
+    {
+        INFO("Sample rate " << flactest.samplerate << ", channels " << flactest.channels << ", compression level " << flactest.compressionlevel);
+
+        auto txclient = InitTeamTalk();
+        auto rxclient = InitTeamTalk();
+
+        REQUIRE(InitSound(txclient, DEFAULT, TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL, TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL));
+        REQUIRE(Connect(txclient));
+        REQUIRE(Login(txclient, TTEXT("TxClient")));
+
+        REQUIRE(InitSound(rxclient, DEFAULT, TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL, TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL));
+        REQUIRE(Connect(rxclient));
+        REQUIRE(Login(rxclient, TTEXT("RxClient")));
+
+        AudioCodec audiocodec = MakeDefaultAudioCodec(FLAC_CODEC);
+        audiocodec.flac.nSampleRate = flactest.samplerate;
+        audiocodec.flac.nChannels = flactest.channels;
+        audiocodec.flac.nCompressionLevel = flactest.compressionlevel;
+
+        Channel const chan = MakeChannel(txclient, TTEXT("flac"), TT_GetRootChannelID(txclient), audiocodec);
+        REQUIRE(WaitForCmdSuccess(txclient, TT_DoJoinChannel(txclient, &chan)));
+        REQUIRE(WaitForCmdSuccess(rxclient, TT_DoJoinChannelByID(rxclient, TT_GetMyChannelID(txclient), TTEXT(""))));
+
+        Channel joined = {};
+        REQUIRE(TT_GetChannel(rxclient, TT_GetMyChannelID(rxclient), &joined));
+        REQUIRE(joined.audiocodec.nCodec == FLAC_CODEC);
+        REQUIRE(joined.audiocodec.flac.nSampleRate == flactest.samplerate);
+        REQUIRE(joined.audiocodec.flac.nChannels == flactest.channels);
+        REQUIRE(joined.audiocodec.flac.nCompressionLevel == flactest.compressionlevel);
+
+        int const txuserid = TT_GetMyUserID(txclient);
+        REQUIRE(TT_EnableAudioBlockEvent(rxclient, txuserid, STREAMTYPE_VOICE, TRUE));
+
+        auto const N_FRAMES = 10;
+        int const cbsamples = PCM16_DURATION_SAMPLES(audiocodec.flac.nTxIntervalMSec, flactest.samplerate);
+        std::vector<short> sent(static_cast<size_t>(cbsamples) * N_FRAMES * flactest.channels);
+        for (size_t i = 0; i < sent.size(); ++i)
+        {
+            auto const sample = static_cast<short>(1000 + ((i * 7919) % 30000));
+            sent[i] = (i % 2 == 0) ? sample : static_cast<short>(-sample);
+        }
+
+        AudioBlock ab = {};
+        ab.nStreamID = 1;
+        ab.nSampleRate = flactest.samplerate;
+        ab.nChannels = flactest.channels;
+        ab.lpRawAudio = sent.data();
+        ab.nSamples = cbsamples * N_FRAMES;
+        REQUIRE(TT_InsertAudioBlock(txclient, &ab));
+
+        std::vector<short> received;
+        while (received.size() < sent.size())
+        {
+            REQUIRE(WaitForEvent(rxclient, CLIENTEVENT_USER_AUDIOBLOCK));
+            AudioBlock* rxab = TT_AcquireUserAudioBlock(rxclient, STREAMTYPE_VOICE, txuserid);
+            REQUIRE(rxab != nullptr);
+            int const samplerate = rxab->nSampleRate;
+            int const channels = rxab->nChannels;
+            const auto* samples = static_cast<const short*>(rxab->lpRawAudio);
+            const auto* samples_end = samples + (static_cast<size_t>(rxab->nSamples) * rxab->nChannels);
+            if (std::any_of(samples, samples_end, [](short sample) { return sample != 0; }))
+                received.insert(received.end(), samples, samples_end);
+            REQUIRE(TT_ReleaseUserAudioBlock(rxclient, rxab));
+            REQUIRE(samplerate == flactest.samplerate);
+            REQUIRE(channels == flactest.channels);
+        }
+
+        REQUIRE(received.size() == sent.size());
+        REQUIRE(std::equal(received.begin(), received.end(), sent.begin()));
+    }
+}
+#endif
+
 #if defined(ENABLE_WEBRTC)
 
 #if 0 /* gain_controller1 doesn't work */
