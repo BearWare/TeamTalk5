@@ -54,6 +54,6 @@ Dependencies for Raspberry PI OS (Bookworm) / Ubuntu 24.04 / Ubuntu 26.04
 
 To install the packages run the following command as 'root':
 
-apt install libqt6dbus6 libqt6multimedia6 libqt6network6 \
-  libqt6texttospeech6 libqt6widgets6 libqt6xml6 \
-  libasound2 libpulse0 libxss1
+apt install libasound2 libpulse0 libqt6dbus6 libqt6multimedia6 \
+  libqt6network6 libqt6texttospeech6 libqt6widgets6 libqt6xml6 \
+  libspeechd2 libxss1 speech-dispatcher
