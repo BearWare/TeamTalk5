@@ -27,8 +27,6 @@
 #include "codec/MediaUtil.h"
 #include "mystd/MyQueue.h"
 
-#include <ace/Future.h>
-
 #include <cstdint>
 #include <functional>
 #include <future>
@@ -114,10 +112,10 @@ using mediastream_statuscallback_t = std::function< void (const MediaFileProp& m
 
 enum MediaStreamControl
 {
-    MEDIASTREAM_CTRL_NONE = 0,
-    MEDIASTREAM_CTRL_PAUSE = 1,
-    MEDIASTREAM_CTRL_RESUME = 2,
-    MEDIASTREAM_CTRL_SEEK = 3,
+    MEDIASTREAM_CTRL_NONE,
+    MEDIASTREAM_CTRL_PAUSE,
+    MEDIASTREAM_CTRL_RESUME,
+    MEDIASTREAM_CTRL_STOP,
 };
 
 static const uint32_t MEDIASTREAMER_OFFSET_IGNORE = 0xFFFFFFFF;
@@ -138,9 +136,12 @@ public:
     bool Pause();
 
     const MediaStreamOutput& GetMediaOutput() const { return m_media_out; }
+    bool Completed() const;
 
 protected:
     static constexpr int BUFFER_DURATION_SECONDS = 3;
+
+    MediaStreamOutput& ModifyMediaOutput() { return m_media_out; }
 
     void Close();
 
@@ -156,19 +157,16 @@ protected:
     uint32_t GetMinimumFrameDurationMSec() const;
     int GetQueuedAudioDataSize();
 
-    MediaStreamOutput m_media_out;
-
-    std::thread m_thread;
+    MediaStreamControl GetStreamControl(std::chrono::milliseconds timeout = std::chrono::milliseconds::max(),
+                                        MediaStreamControl default_value = MEDIASTREAM_CTRL_NONE);
     std::promise<bool> m_open;
-    ACE_Future<bool> m_run;
-    bool m_pause = false;
-    // stop thread
-    bool m_stop = false;
     
     //return 'true' if it should be called again
     bool ProcessAVQueues(uint32_t starttime, uint32_t curtime, bool flush);
 
 private:
+    MediaStreamOutput m_media_out;
+    std::thread m_thread;
     BlockingQueue<MediaStreamControl> m_stream_control_queue;
 
     mediastream_videocallback_t m_videocallback;
@@ -193,19 +191,13 @@ public:
 
     const MediaFileProp& GetMediaFile() const { return m_media_in; }
 
-    bool Completed() const;
-
 private:
     uint32_t m_offset = MEDIASTREAMER_OFFSET_IGNORE;
     std::mutex m_mutex;
 
 protected:
-    MediaFileProp m_media_in;
-    
+    MediaFileProp m_media_in;    
     mediastream_statuscallback_t m_statuscallback;
-
-    // 'm_completed=true' means thread is ready to be joined
-    bool m_completed = false;
 };
 
 using mediafile_streamer_t = std::shared_ptr< MediaFileStreamer >;
