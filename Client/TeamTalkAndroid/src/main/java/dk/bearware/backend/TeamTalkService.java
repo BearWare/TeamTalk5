@@ -611,10 +611,7 @@ public class TeamTalkService extends Service
             return false;
         }
 
-        VideoCodec vidcodec = new VideoCodec();
-        vidcodec.nCodec = Codec.WEBM_VP8_CODEC;
-        vidcodec.webm_vp8.nRcTargetBitrate = 800;
-
+        VideoCodec vidcodec = new VideoCodec(true);
         if (!ttclient.startVideoCaptureTransmission(vidcodec)) {
             Log.e(TAG, "startVideoCaptureTransmission failed");
             stopVideoCapture();
