@@ -31,4 +31,8 @@ public class VideoCodec
     public VideoCodec() {
         nCodec = Codec.NO_CODEC;
     }
+    public VideoCodec(boolean set_defaults) {
+        nCodec = Codec.WEBM_VP8_CODEC;
+        webm_vp8 = new WebMVP8Codec(set_defaults);
+    }
 }

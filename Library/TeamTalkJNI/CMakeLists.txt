@@ -200,6 +200,7 @@ if (Java_FOUND)
     src/dk/bearware/VideoFormat.java
     src/dk/bearware/VideoFrame.java
     src/dk/bearware/WebMVP8Codec.java
+    src/dk/bearware/WebMVP8Constants.java
     src/dk/bearware/WebRTCAudioPreprocessor.java
     src/dk/bearware/WebRTCConstants.java
     src/dk/bearware/WindowsHelper.java)
