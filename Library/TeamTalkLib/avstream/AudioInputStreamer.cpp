@@ -105,7 +105,7 @@ void AudioInputStreamer::Run()
 
     //wait for start signal
     auto state = GetStreamControl();
-    bool stop = state != MEDIASTREAM_CTRL_STOP;
+    bool stop = state == MEDIASTREAM_CTRL_STOP;
 
     uint32_t const starttime = GETTIMESTAMP();
 
