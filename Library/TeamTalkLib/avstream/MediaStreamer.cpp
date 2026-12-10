@@ -109,7 +109,7 @@ MediaStreamer::MediaStreamer(const MediaStreamOutput& out_prop) : m_media_out(ou
 MediaStreamer::~MediaStreamer()
 {
     // subclasses must call ::Close() manually to finish their ::Run() method
-    assert(!m_thread);
+    assert(!m_thread.joinable());
     MYTRACE(TTEXT("~MediaStreamer()\n"));
 }
 
@@ -131,12 +131,11 @@ void MediaStreamer::RegisterAudioCallback(mediastream_audiocallback_t cb, bool e
 
 bool MediaStreamer::Open()
 {
-    assert(!m_thread);
+    assert(!m_thread.joinable());
     MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p opening\n"), this);
-    m_thread = std::make_shared<std::thread>(&MediaStreamer::Run, this);
+    m_thread = std::thread(&MediaStreamer::Run, this);
 
-    bool ret = false;
-    m_open.get(ret);
+    bool const ret = m_open.get_future().get();
 
     if (!ret)
         Close();
@@ -146,44 +145,41 @@ bool MediaStreamer::Open()
 
 void MediaStreamer::Close()
 {
-    if (m_thread)
+    if (m_thread.joinable())
     {
-        m_stop = true;
-        m_run.set(false);
-
-        m_thread->join();
-        m_thread.reset();
+        m_stream_control_queue.Put(MEDIASTREAM_CTRL_STOP);
+        m_thread.join();
     }
-
-    m_open.cancel();
-    m_run.cancel();
 }
 
 bool MediaStreamer::StartStream()
 {
-    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p starting\n"), this);
-    m_pause = false;
+    MYTRACE_COND(DEBUG_MEDIASTREAMER && !m_thread.joinable(), TTEXT("MediaStreamer %p is not opened\n"), this);
+    if (!m_thread.joinable())
+        return false;
 
-    // avoid doing a double start
-    if (m_run.ready() == 0)
-        m_run.set(true);
+    MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p starting\n"), this);
+    m_stream_control_queue.Put(MEDIASTREAM_CTRL_RESUME);
 
     return true;
 }
 
 bool MediaStreamer::Pause()
 {
+    MYTRACE_COND(DEBUG_MEDIASTREAMER && !m_thread.joinable(), TTEXT("MediaStreamer %p is not opened\n"), this);
+
+    if (!m_thread.joinable())
+        return false;
+
     MYTRACE_COND(DEBUG_MEDIASTREAMER, TTEXT("MediaStreamer %p pausing\n"), this);
-
-    m_pause = true;
-
-    // only cancel semaphore if it's already active (set). Otherwise a double pause
-    // will occur and invalidate the current semaphore (waiting thread on
-    // current semaphore will not be notified)
-    if (m_run.ready() != 0)
-        return m_run.cancel() >= 0;
+    m_stream_control_queue.Put(MEDIASTREAM_CTRL_PAUSE);
 
     return true;
+}
+
+bool MediaStreamer::Completed() const
+{
+    return !m_thread.joinable();
 }
 
 bool MediaStreamer::QueueAudio(const media::AudioFrame& frame)
@@ -235,8 +231,8 @@ void MediaStreamer::InitBuffers()
         size_t const buffer_size = PCM16_BYTES(m_media_out.audio.samplerate *
             BUFFER_DURATION_SECONDS, m_media_out.audio.channels);
 
-        m_audio_frames.Activate();
         m_audio_frames.SetCapacity(buffer_size);
+        m_audio_frames.Activate();
     }
 
     if (m_media_out.HasVideo())
@@ -246,8 +242,8 @@ void MediaStreamer::InitBuffers()
         size_t const fps = m_media_out.video.fps_numerator / std::max(1, m_media_out.video.fps_denominator);
 
         size_t const buffer_size = fps * BUFFER_DURATION_SECONDS * media_frame_size;
-        m_video_frames.Activate();
         m_video_frames.SetCapacity(buffer_size);
+        m_video_frames.Activate();
     }
 }
 
@@ -297,6 +293,12 @@ int MediaStreamer::GetQueuedAudioDataSize()
     queued_audio_bytes -= static_cast<int>(hdrs_size);
 
     return queued_audio_bytes;
+}
+
+MediaStreamControl MediaStreamer::GetStreamControl(std::chrono::milliseconds timeout/* = std::chrono::milliseconds::max()*/,
+                                                   MediaStreamControl default_value/* = MEDIASTREAM_CTRL_NONE*/)
+{
+    return m_stream_control_queue.Get(timeout, default_value);
 }
 
 bool MediaStreamer::ProcessAVQueues(uint32_t starttime, uint32_t curtime, bool flush)
@@ -510,13 +512,6 @@ void MediaFileStreamer::RegisterStatusCallback(mediastream_statuscallback_t cb, 
         m_statuscallback = std::move(cb);
     else
         m_statuscallback = {};
-}
-
-bool MediaFileStreamer::Completed() const
-{
-    MYTRACE_COND(DEBUG_MEDIASTREAMER && !m_thread, TTEXT("Completed %s - thread closed\n"), GetMediaFile().filename.c_str());
-    MYTRACE_COND(DEBUG_MEDIASTREAMER && m_completed, TTEXT("Completed %s - Player reported complete\n"), GetMediaFile().filename.c_str());
-    return !m_thread || m_completed;
 }
 
 uint32_t MediaFileStreamer::SetOffset(uint32_t offset)

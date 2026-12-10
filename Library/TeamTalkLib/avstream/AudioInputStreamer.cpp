@@ -95,35 +95,48 @@ void AudioInputStreamer::AudioProgress(uint32_t queuedmsec, uint32_t elapsedmsec
 void AudioInputStreamer::Run()
 {
     bool const ready = GetMediaOutput().audio.IsValid();
-    m_open.set(ready);
+    m_open.set_value(ready);
+    MYTRACE_COND(DEBUG_MEDIASTREAMER && !ready, TTEXT("MediaStreamer %p cannot open\n"), this);
 
     if (!ready)
         return;
 
-    bool start = true;
-    m_run.get(start);
-
-    if (!start)
-        return;
-
     InitBuffers();
+
+    //wait for start signal
+    auto state = GetStreamControl();
+    bool stop = state == MEDIASTREAM_CTRL_STOP;
 
     uint32_t const starttime = GETTIMESTAMP();
 
     bool flush = false;
-    while (!m_stop)
+    while (!stop)
     {
-        if (!ProcessAVQueues(starttime, GETTIMESTAMP(), flush))
+        // inherig state from initial call to GetStreamControl()
+        state = GetStreamControl(std::chrono::milliseconds(0), state);
+        switch (state)
         {
-            if (flush)
-                break;
+        case MEDIASTREAM_CTRL_PAUSE:
+            assert(false); // unsupported
+            break;
+        case MEDIASTREAM_CTRL_STOP:
+            stop = true;
+            break;
+        case MEDIASTREAM_CTRL_RESUME:
+        case MEDIASTREAM_CTRL_NONE:
+            if (!ProcessAVQueues(starttime, GETTIMESTAMP(), flush))
+            {
+                if (flush)
+                    break;
 
-            // wait for more data
-            flush = ProcessResample();
+                // wait for more data
+                flush = ProcessResample();
+            }
+            break;
         }
     }
 
-    if (!m_stop && flush && m_statuscb)
+    if (!stop && flush && m_statuscb)
         m_statuscb(AudioInputStatus(0, 0, m_streamid));
 }
 
@@ -137,7 +150,7 @@ bool AudioInputStreamer::ProcessResample()
 
     if (frame.input_samples == 0)
     {
-        return true; // 'mb' auto-released
+        return true;
     }
 
     if (frame.inputfmt != GetMediaOutput().audio)
