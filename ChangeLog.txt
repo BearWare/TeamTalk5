@@ -5,7 +5,8 @@ Version 5.24, unreleased
 Desktop Client
 -
 Android Client
--
+- Support for webcam
+- Minimum supported Android version is now 7.0 (Nougat)
 iOS Client
 -
 Server
