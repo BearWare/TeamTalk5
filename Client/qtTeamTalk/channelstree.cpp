@@ -1712,6 +1712,11 @@ QString ChannelsTree::getItemText() const
 {
     QTreeWidgetItem* item = currentItem();
     if (item)
+    {
+        QString text = item->data(COLUMN_ITEM, Qt::AccessibleTextRole).toString();
+        if (!text.isEmpty())
+            return text;
         return item->data(COLUMN_ITEM, Qt::DisplayRole).toString();
+    }
     return QString();
 }
