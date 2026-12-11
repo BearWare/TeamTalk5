@@ -2729,76 +2729,97 @@ TEAMTALKDLL_API INT32 TT_SendDesktopWindowFromHWND(IN TTInstance* lpTTInstance,
                                                    IN BitmapFormat nBitmapFormat,
                                                    IN DesktopProtocol nDesktopProtocol)
 {
-
     clientnode_t clientnode;
     GET_CLIENTNODE_RET(clientnode, lpTTInstance, FALSE);
 
-    int nX = 0, nY = 0, nX2 = 0, nY2 = 0;       // coordinates of rectangle to grab
-    int nWidth = 0, nHeight = 0;        // DIB width and height
-
-    RECT r;
-    if(::GetWindowRect(hWnd, &r) == 0)
+    if (hWnd == nullptr)
         return -1;
 
-    nWidth = r.right - r.left;
-    nHeight = r.bottom - r.top;
-
-    if(nWidth <= 0 || nHeight <= 0)
-        return -1;
-
-    const tchar* szDriver = TTEXT("DISPLAY");
-    const tchar* szDeviceName = nullptr;
-/*
-    HMONITOR hMon = MonitorFromWindow(hWnd, MONITOR_DEFAULTTONEAREST);
-    if(hMon)
+    RECT r = {};
+    if (hWnd == ::GetDesktopWindow())
     {
-        MONITORINFOEX moninfo;
-        moninfo.cbSize = sizeof(moninfo);
-        if(GetMonitorInfo(hMon, &moninfo))
+        int const vx = ::GetSystemMetrics(SM_XVIRTUALSCREEN);
+        int const vy = ::GetSystemMetrics(SM_YVIRTUALSCREEN);
+        int const vw = ::GetSystemMetrics(SM_CXVIRTUALSCREEN);
+        int const vh = ::GetSystemMetrics(SM_CYVIRTUALSCREEN);
+        if (vw > 0 && vh > 0)
         {
-            moninfo.cbSize = moninfo.cbSize;
-            szDeviceName = moninfo.szDevice;
+            r.left = vx;
+            r.top = vy;
+            r.right = vx + vw;
+            r.bottom = vy + vh;
+        }
+        else if (::GetWindowRect(hWnd, &r) == 0)
+        {
+            return -1;
         }
     }
-*/
-    HDC hDC = CreateDC(szDriver, szDeviceName, nullptr, nullptr);     
-    HDC hMemDC = ::CreateCompatibleDC(hDC);
-
-    nX = r.left;
-    nY = r.top;
-    nX2 = r.right;
-    nY2 = r.bottom;
-
-    HBITMAP hBitmap = ::CreateCompatibleBitmap(hDC, nWidth, nHeight);
-    HGDIOBJ hObj = ::SelectObject(hMemDC, hBitmap);
-    ::BitBlt(hMemDC, 0, 0, nWidth, nHeight, hDC, nX, nY, SRCCOPY);
-
-	BITMAPINFO bmpinfo;
-	ZeroMemory(&bmpinfo, sizeof(bmpinfo));
-	bmpinfo.bmiHeader.biSize = sizeof(bmpinfo.bmiHeader);
-	bmpinfo.bmiHeader.biBitCount = 0;
-
-    std::vector<char> buf;
-
-    int ret = ::GetDIBits(hMemDC, hBitmap, 0, 0, nullptr, &bmpinfo, DIB_RGB_COLORS);
-    if(ret != 0)
+    else if (::GetWindowRect(hWnd, &r) == 0)
     {
-        buf.resize(bmpinfo.bmiHeader.biSizeImage);
-
-        bmpinfo.bmiHeader.biCompression = 0;
-        bmpinfo.bmiHeader.biHeight *= -1;
-
-        ret = ::GetDIBits(hMemDC, hBitmap, 0, bmpinfo.bmiHeader.biHeight*-1, buf.data(), &bmpinfo, DIB_RGB_COLORS);
-        bmpinfo.bmiHeader.biHeight *= -1;
+        return -1;
     }
 
-    BOOL b = DeleteObject(hBitmap);
+    int const nX = r.left;
+    int const nY = r.top;
+    int const nWidth = r.right - r.left;
+    int const nHeight = r.bottom - r.top;
+
+    if (nWidth <= 0 || nHeight <= 0)
+        return -1;
+
+    // GetDC(nullptr) retrieves the virtual-screen DC spanning all monitors
+    // (including negative coordinates on secondary displays).
+    HDC hDC = ::GetDC(nullptr);
+    if (hDC == nullptr)
+        return -1;
+
+    HDC hMemDC = ::CreateCompatibleDC(hDC);
+    if (hMemDC == nullptr)
+    {
+        ::ReleaseDC(nullptr, hDC);
+        return -1;
+    }
+
+    HBITMAP hBitmap = ::CreateCompatibleBitmap(hDC, nWidth, nHeight);
+    if (hBitmap == nullptr)
+    {
+        ::DeleteDC(hMemDC);
+        ::ReleaseDC(nullptr, hDC);
+        return -1;
+    }
+
+    HGDIOBJ hObj = ::SelectObject(hMemDC, hBitmap);
+    BOOL const blt_ok = ::BitBlt(hMemDC, 0, 0, nWidth, nHeight, hDC, nX, nY, SRCCOPY);
+    ::SelectObject(hMemDC, hObj);
+
+    BITMAPINFO bmpinfo = {};
+    bmpinfo.bmiHeader.biSize = sizeof(bmpinfo.bmiHeader);
+    bmpinfo.bmiHeader.biBitCount = 0;
+
+    std::vector<char> buf;
+    int ret = 0;
+    if (blt_ok != FALSE)
+    {
+        ret = ::GetDIBits(hMemDC, hBitmap, 0, 0, nullptr, &bmpinfo, DIB_RGB_COLORS);
+        if (ret != 0)
+        {
+            buf.resize(bmpinfo.bmiHeader.biSizeImage);
+
+            bmpinfo.bmiHeader.biCompression = 0;
+            bmpinfo.bmiHeader.biHeight *= -1;
+
+            ret = ::GetDIBits(hMemDC, hBitmap, 0, bmpinfo.bmiHeader.biHeight * -1, buf.data(), &bmpinfo, DIB_RGB_COLORS);
+            bmpinfo.bmiHeader.biHeight *= -1;
+        }
+    }
+
+    BOOL b = ::DeleteObject(hBitmap);
     assert(b);
-    b = DeleteDC(hMemDC);
+    b = ::DeleteDC(hMemDC);
     assert(b);
-    b = DeleteDC(hDC);
-    assert(b);
-    if(ret == 0)
+    int const rel = ::ReleaseDC(nullptr, hDC);
+    assert(rel == 1);
+    if (blt_ok == FALSE || ret == 0)
         return -1;
 
     teamtalk::RGBMode bmp_mode = teamtalk::BMP_NONE;
