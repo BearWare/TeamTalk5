@@ -146,7 +146,10 @@ constexpr auto VOLUME_MIN = 0;
                 return 0;
             if(output_channels.contains(preffered_channels))
                 return preffered_channels;
-            auto ii = output_channels.end();
+            auto ii = output_channels.lower_bound(preffered_channels);
+            if (ii != output_channels.end())
+                return *ii;
+            ii = output_channels.end();
             return *(--ii);
         }
 

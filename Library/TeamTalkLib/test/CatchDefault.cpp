@@ -30,6 +30,7 @@
 #include "TTUnitTest.h"
 #include "avstream/AudioResampler.h"
 #include "avstream/MediaStreamer.h"
+#include "avstream/SoundSystem.h"
 #include "avstream/VideoCapture.h"
 #include "bin/ttsrv/ServerUtil.h"
 #include "codec/MediaUtil.h"
@@ -2716,4 +2717,56 @@ TEST_CASE("MsgQueue test")
         b.Length(100); // clamps to capacity
         REQUIRE(b.Length() == 5);
     }
+}
+
+TEST_CASE("PulseAudioMonoFallbackToStereo", "[sound]")
+{
+    soundsystem::DeviceInfo pulse_stereo;
+    pulse_stereo.soundsystem = soundsystem::SOUND_API_PULSEAUDIO;
+    pulse_stereo.max_output_channels = 6;
+    pulse_stereo.default_samplerate = 48000;
+    pulse_stereo.output_samplerates.insert(48000);
+    pulse_stereo.output_channels.insert(2);
+    pulse_stereo.output_channels.insert(6);
+
+    // Mono should not be treated as natively supported when stereo+ is advertised
+    REQUIRE_FALSE(pulse_stereo.SupportsOutputFormat(1, 48000));
+    REQUIRE(pulse_stereo.SupportsOutputFormat(2, 48000));
+    // Must prefer stereo (2) over max channel count (6) when mono is absent
+    REQUIRE(pulse_stereo.GetSupportedOutputChannels(1) == 2);
+
+    // Genuine mono-only output device still falls back to mono when stereo requested
+    soundsystem::DeviceInfo mono_only;
+    mono_only.output_channels.insert(1);
+    REQUIRE(mono_only.GetSupportedOutputChannels(2) == 1);
+
+#if !defined(ENABLE_DMORESAMPLER) && (defined(ENABLE_FFMPEG) || defined(ENABLE_SPEEXDSP))
+    constexpr int SAMPLERATE = 48000;
+    constexpr int FRAMESIZE = 480;
+    auto resampler = MakeAudioResampler(media::AudioFormat(SAMPLERATE, 1),
+                                        media::AudioFormat(SAMPLERATE, 2),
+                                        FRAMESIZE);
+    REQUIRE(resampler != nullptr);
+
+    std::vector<short> mono_in(FRAMESIZE, 4000);
+    std::vector<short> stereo_out(static_cast<size_t>(FRAMESIZE) * 2, 0);
+    // Warm up resampler (FIR filters may delay first samples slightly)
+    for (int iter = 0; iter < 3; ++iter)
+    {
+        int const out_frames = resampler->Resample(mono_in.data(), stereo_out.data());
+        REQUIRE(out_frames > 0);
+    }
+
+    int left_nonzero = 0;
+    int right_nonzero = 0;
+    for (int i = 0; i < FRAMESIZE; ++i)
+    {
+        if (stereo_out[static_cast<size_t>(i) * 2] > 1000)
+            ++left_nonzero;
+        if (stereo_out[static_cast<size_t>(i) * 2 + 1] > 1000)
+            ++right_nonzero;
+    }
+    REQUIRE(left_nonzero > FRAMESIZE / 2);
+    REQUIRE(right_nonzero > FRAMESIZE / 2);
+#endif
 }

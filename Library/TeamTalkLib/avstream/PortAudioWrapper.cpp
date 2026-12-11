@@ -343,12 +343,23 @@ void PortAudio::FillSampleFormats(const PaDeviceInfo* devinfo, soundsystem::Devi
                 device.input_channels.insert(c);
         }
 
-        for (int c = 1; c <= devinfo->maxOutputChannels; c++)
+        // PortAudio's PulseAudio backend maps 1-channel streams to the front-left
+        // channel on stereo/multi-channel sinks. Skip mono output when >=2 channels
+        // exist so TeamTalk upmixes mono streams to stereo via AudioResampler.
+        bool const is_pulse = (devinfo->hostApi == Pa_HostApiTypeIdToHostApiIndex(paPulseAudio));
+        int const min_out_channels = (is_pulse && devinfo->maxOutputChannels >= 2) ? 2 : 1;
+        for (int c = min_out_channels; c <= devinfo->maxOutputChannels; c++)
         {
             //check output channels
             streamParameters.channelCount = c;
             if (Pa_IsFormatSupported(nullptr, &streamParameters, device.default_samplerate) == paFormatIsSupported)
                 device.output_channels.insert(c);
+        }
+        if (device.output_channels.empty() && min_out_channels > 1)
+        {
+            streamParameters.channelCount = 1;
+            if (Pa_IsFormatSupported(nullptr, &streamParameters, device.default_samplerate) == paFormatIsSupported)
+                device.output_channels.insert(1);
         }
     }
 }
