@@ -2697,4 +2697,39 @@ TEST_CASE("SSLBlocking_BUG")
     TT_CloseTeamTalk(ttclient);
 }
 
+#if defined(WIN32)
+TEST_CASE("WindowsSendDesktopWindowFromHWND")
+{
+    auto txclient = InitTeamTalk();
+    REQUIRE(txclient);
+
+    REQUIRE(TT_SendDesktopWindowFromHWND(txclient, nullptr, BMP_NONE, DESKTOPPROTOCOL_ZLIB_1) == -1);
+
+    REQUIRE(Connect(txclient));
+    REQUIRE(Login(txclient, TTEXT("DesktopTx")));
+    REQUIRE(JoinRoot(txclient));
+
+    HWND desktop_wnd = TT_Windows_GetDesktopHWND();
+    REQUIRE(desktop_wnd != nullptr);
+    REQUIRE(TT_SendDesktopWindowFromHWND(txclient, desktop_wnd, BMP_NONE, DESKTOPPROTOCOL_ZLIB_1) > 0);
+    REQUIRE(TT_CloseDesktopWindow(txclient));
+
+    // Also verify a window positioned at negative virtual-screen coordinates
+    // (as on a secondary monitor placed to the left of or above primary)
+    HWND test_wnd = ::CreateWindowExW(0, L"STATIC", L"TeamTalkSecondaryMonitorTest",
+                                      WS_POPUP, -40, 20, 120, 80,
+                                      nullptr, nullptr, nullptr, nullptr);
+    REQUIRE(test_wnd != nullptr);
+    ShareWindow sw = {};
+    REQUIRE(TT_Windows_GetWindow(test_wnd, &sw));
+    REQUIRE(sw.nWndX == -40);
+    REQUIRE(sw.nWndY == 20);
+    REQUIRE(sw.nWidth == 120);
+    REQUIRE(sw.nHeight == 80);
+    REQUIRE(TT_SendDesktopWindowFromHWND(txclient, test_wnd, BMP_NONE, DESKTOPPROTOCOL_ZLIB_1) > 0);
+    REQUIRE(TT_CloseDesktopWindow(txclient));
+    REQUIRE(::DestroyWindow(test_wnd) != FALSE);
+}
+#endif
+
 // NOLINTEND(cppcoreguidelines-avoid-magic-numbers)
