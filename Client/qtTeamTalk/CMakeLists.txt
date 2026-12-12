@@ -167,8 +167,6 @@ if (Qt5_FOUND OR Qt6_FOUND)
     set_source_files_properties (${TEAMTALK_ICON_FILE} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
   endif()
 
-  option (BUILD_TEAMTALK_CLIENT_QTTEAMTALK "Build Qt TeamTalk client example" ON)
-
   if (BUILD_TEAMTALK_CLIENT_PRISM)
     list (APPEND TEAMTALK_LINK_FLAGS Prism)
   endif()
@@ -179,187 +177,183 @@ if (Qt5_FOUND OR Qt6_FOUND)
     find_program(WINDEPLOYQT_EXE_PATH windeployqt)
   endif()
 
-  if (BUILD_TEAMTALK_CLIENT_QTTEAMTALK)
+  if (MSVC)
+    add_executable (${TEAMTALK_TARGET} WIN32 ${QTTEAMTALK_SOURCES})
 
-    if (MSVC)
-      add_executable (${TEAMTALK_TARGET} WIN32 ${QTTEAMTALK_SOURCES})
+    option (BUILD_TEAMTALK_CLIENT_QT_DEPLOY "Deploy Qt shared libraries into 'windeployqt' subdirectory" ON)
 
-      option (BUILD_TEAMTALK_CLIENT_QT_DEPLOY "Deploy Qt shared libraries into 'windeployqt' subdirectory" ON)
+    if (BUILD_TEAMTALK_CLIENT_QT_DEPLOY)
 
-      if (BUILD_TEAMTALK_CLIENT_QT_DEPLOY)
-
-        if (WINDEPLOYQT_EXE_PATH-NOTFOUND)
-          message(WARNING "Cannot deploy Qt to TeamTalk 5 Installer due to missing windeployqt")
-        else()
-
-          if (Qt6_FOUND)
-            set (QT_DEPLOY_ARGS --verbose 2)
-          else()
-            # Qt5_FOUND
-            set (QT_DEPLOY_ARGS --no-webkit2 --no-angle)
-          endif()
-
-          add_custom_target (QtTeamTalk5-windeploy-release ALL
-            COMMAND ${CMAKE_COMMAND} -E remove_directory "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt"
-            COMMAND ${WINDEPLOYQT_EXE_PATH} --no-quick-import --no-translations --no-system-d3d-compiler ${QT_DEPLOY_ARGS} --no-opengl-sw --release --dir "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt" "$<TARGET_FILE_DIR:${TEAMTALK_TARGET}>/$<TARGET_FILE_NAME:${TEAMTALK_TARGET}>"
-            DEPENDS ${TEAMTALK_TARGET})
-
-          add_custom_target (QtTeamTalk5-windeploy-debug
-            COMMAND ${CMAKE_COMMAND} -E remove_directory "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt-debug"
-            COMMAND ${WINDEPLOYQT_EXE_PATH} --no-quick-import --no-translations --no-system-d3d-compiler ${QT_DEPLOY_ARGS} --no-opengl-sw --debug --dir "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt-debug" "$<TARGET_FILE_DIR:${TEAMTALK_TARGET}>/$<TARGET_FILE_NAME:${TEAMTALK_TARGET}>"
-            DEPENDS ${TEAMTALK_TARGET})
-
-          install (DIRECTORY windeployqt DESTINATION Client/qtTeamTalk/)
-        endif()
-      endif()
-    elseif (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
-      add_executable (${TEAMTALK_TARGET} ${QTTEAMTALK_SOURCES})
-      set_target_properties(${TEAMTALK_TARGET} PROPERTIES
-        MACOSX_BUNDLE TRUE
-        MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/Info.plist)
-      target_link_options(${TEAMTALK_TARGET} PRIVATE -sectcreate __TEXT __info_plist ${CMAKE_CURRENT_SOURCE_DIR}/Info.plist)
-    else()
-      add_executable (${TEAMTALK_TARGET} ${QTTEAMTALK_SOURCES})
-    endif()
-
-    if (WIN32)
-      target_link_libraries (${TEAMTALK_TARGET} WinToast)
-    endif()
-
-    if (BUILD_TEAMTALK_LIBRARY_DLL)
-      target_include_directories (${TEAMTALK_TARGET} PUBLIC ./)
-      target_link_libraries (${TEAMTALK_TARGET} ${TEAMTALK_LINK_FLAGS} TeamTalk5DLL)
-    else()
-      target_include_directories (${TEAMTALK_TARGET} PUBLIC ../../Library/TeamTalk_DLL ./)
-      find_library(TEAMTALK5_LIBRARY TeamTalk5 PATHS ../../Library/TeamTalk_DLL)
-      if (NOT TEAMTALK5_LIBRARY)
-        message(WARNING "Cannot find TeamTalk5 shared library in ../../Library/TeamTalk_DLL")
+      if (WINDEPLOYQT_EXE_PATH-NOTFOUND)
+        message(WARNING "Cannot deploy Qt to TeamTalk 5 Installer due to missing windeployqt")
       else()
-        target_link_libraries (${TEAMTALK_TARGET} ${TEAMTALK_LINK_FLAGS} ${TEAMTALK5_LIBRARY})
-      endif()
-    endif()
 
-    if (MSVC)
-      target_compile_options(${TEAMTALK_TARGET} PUBLIC -DUNICODE -D_UNICODE -D_CRT_SECURE_NO_WARNINGS)
-    endif()
-
-    if (BUILD_TEAMTALK_CLIENT_PRISM)
-      target_compile_definitions(${TEAMTALK_TARGET} PUBLIC ENABLE_PRISM)
-    endif()
-
-    # Build translations
-    file (GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/languages/*.ts)
-    set_source_files_properties(${TS_FILES} PROPERTIES OUTPUT_LOCATION ${CMAKE_CURRENT_SOURCE_DIR}/languages)
-    if (Qt6_FOUND)
-      find_package(Qt6LinguistTools)
-      if (Qt6LinguistTools_FOUND)
-        # This generates target "update_translations" and "${TEAMTALK_TARGET}_lupdate"
-        qt_add_lupdate (${TEAMTALK_TARGET} TS_FILES ${TS_FILES} OPTIONS -no-obsolete)
-        qt6_add_translation (QM_FILES ${TS_FILES})
-        add_custom_target(QtTeamTalk5-Translations DEPENDS ${QM_FILES})
-        install (FILES ${QM_FILES} DESTINATION Client/qtTeamTalk/languages)
-      endif()
-    else()
-      find_package(Qt5LinguistTools)
-      if (Qt5LinguistTools_FOUND)
-        qt5_add_translation (QM_FILES ${TS_FILES})
-        add_custom_target(QtTeamTalk5-Translations DEPENDS ${QM_FILES})
-        install (FILES ${QM_FILES} DESTINATION Client/qtTeamTalk/languages)
-      endif()
-    endif()
-
-    if (Qt5LinguistTools_FOUND OR Qt6LinguistTools_FOUND)
-      add_dependencies(${TEAMTALK_TARGET} QtTeamTalk5-Translations)
-    endif()
-
-    set_property(TARGET ${TEAMTALK_TARGET} PROPERTY VS_DEBUGGER_WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../../Library/TeamTalk_DLL)
-
-    set_output_dir(${TEAMTALK_TARGET} "${CMAKE_CURRENT_SOURCE_DIR}/")
-
-    if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
-
-      option (BUILD_TEAMTALK_CLIENT_QTTEAMTALK_PRODUCT "Build Qt TeamTalk 5 Installer" OFF)
-
-      if (BUILD_TEAMTALK_CLIENT_QTTEAMTALK_PRODUCT)
-
-        if (MACDEPLOYQT_EXECUTABLE-NOTFOUND)
-          message(WARNING "Cannot deploy Qt to TeamTalk 5 Installer due to missing macdeployqt")
+        if (Qt6_FOUND)
+          set (QT_DEPLOY_ARGS --verbose 2)
         else()
+          # Qt5_FOUND
+          set (QT_DEPLOY_ARGS --no-webkit2 --no-angle)
+        endif()
 
-          # Applies 'macdeployqt' for installing Qt frameworks, i.e. folder: TeamTalk5.app/Contents/Frameworks
-          add_custom_command(TARGET ${TEAMTALK_TARGET} POST_BUILD
-            COMMAND ${MACDEPLOYQT_EXE_PATH} $<TARGET_FILE_DIR:${TEAMTALK_TARGET}>/../.. -always-overwrite
-            COMMENT "Running macdeployqt on ${TEAMTALK_TARGET}.app")
+        add_custom_target (QtTeamTalk5-windeploy-release ALL
+          COMMAND ${CMAKE_COMMAND} -E remove_directory "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt"
+          COMMAND ${WINDEPLOYQT_EXE_PATH} --no-quick-import --no-translations --no-system-d3d-compiler ${QT_DEPLOY_ARGS} --no-opengl-sw --release --dir "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt" "$<TARGET_FILE_DIR:${TEAMTALK_TARGET}>/$<TARGET_FILE_NAME:${TEAMTALK_TARGET}>"
+          DEPENDS ${TEAMTALK_TARGET})
 
-          # Prepare deployed TeamTalk5.app folder with client resources, i.e. language files, sounds, etc.
-          add_custom_target(QtTeamTalk5ClientProduct ALL
-            # Copy language files
-            COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Languages
-            COMMAND ${CMAKE_COMMAND} -E copy ${QM_FILES} ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Languages
-            # Copy sounds
-            COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Sounds
-            COMMAND ${CMAKE_COMMAND} -E copy_directory ${TEAMTALK_ROOT}/Setup/Client/Sounds ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Sounds
-            # Copy help
-            COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Help
-            COMMAND ${CMAKE_COMMAND} -E copy ${TEAMTALK_ROOT}/Documentation/TeamTalk/output/* ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Help
-            # Copy config file
-            COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Config
-            COMMAND ${CMAKE_COMMAND} -E copy ${TEAMTALK_ROOT}/Setup/Client/Mac/TeamTalk5.ini ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Config/TeamTalk5.ini
-            COMMENT "Applying TeamTalk client to TeamTalk 5 Installer for macOS"
+        add_custom_target (QtTeamTalk5-windeploy-debug
+          COMMAND ${CMAKE_COMMAND} -E remove_directory "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt-debug"
+          COMMAND ${WINDEPLOYQT_EXE_PATH} --no-quick-import --no-translations --no-system-d3d-compiler ${QT_DEPLOY_ARGS} --no-opengl-sw --debug --dir "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt-debug" "$<TARGET_FILE_DIR:${TEAMTALK_TARGET}>/$<TARGET_FILE_NAME:${TEAMTALK_TARGET}>"
+          DEPENDS ${TEAMTALK_TARGET})
+
+        install (DIRECTORY windeployqt DESTINATION Client/qtTeamTalk/)
+      endif()
+    endif()
+  elseif (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
+    add_executable (${TEAMTALK_TARGET} ${QTTEAMTALK_SOURCES})
+    set_target_properties(${TEAMTALK_TARGET} PROPERTIES
+      MACOSX_BUNDLE TRUE
+      MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/Info.plist)
+    target_link_options(${TEAMTALK_TARGET} PRIVATE -sectcreate __TEXT __info_plist ${CMAKE_CURRENT_SOURCE_DIR}/Info.plist)
+  else()
+    add_executable (${TEAMTALK_TARGET} ${QTTEAMTALK_SOURCES})
+  endif()
+
+  if (WIN32)
+    target_link_libraries (${TEAMTALK_TARGET} WinToast)
+  endif()
+
+  if (BUILD_TEAMTALK_LIBRARY_DLL)
+    target_include_directories (${TEAMTALK_TARGET} PUBLIC ./)
+    target_link_libraries (${TEAMTALK_TARGET} ${TEAMTALK_LINK_FLAGS} TeamTalk5DLL)
+  else()
+    target_include_directories (${TEAMTALK_TARGET} PUBLIC ../../Library/TeamTalk_DLL ./)
+    find_library(TEAMTALK5_LIBRARY TeamTalk5 PATHS ../../Library/TeamTalk_DLL)
+    if (NOT TEAMTALK5_LIBRARY)
+      message(WARNING "Cannot find TeamTalk5 shared library in ../../Library/TeamTalk_DLL")
+    else()
+      target_link_libraries (${TEAMTALK_TARGET} ${TEAMTALK_LINK_FLAGS} ${TEAMTALK5_LIBRARY})
+    endif()
+  endif()
+
+  if (MSVC)
+    target_compile_options(${TEAMTALK_TARGET} PUBLIC -DUNICODE -D_UNICODE -D_CRT_SECURE_NO_WARNINGS)
+  endif()
+
+  if (BUILD_TEAMTALK_CLIENT_PRISM)
+    target_compile_definitions(${TEAMTALK_TARGET} PUBLIC ENABLE_PRISM)
+  endif()
+
+  # Build translations
+  file (GLOB TS_FILES ${CMAKE_CURRENT_SOURCE_DIR}/languages/*.ts)
+  set_source_files_properties(${TS_FILES} PROPERTIES OUTPUT_LOCATION ${CMAKE_CURRENT_SOURCE_DIR}/languages)
+  if (Qt6_FOUND)
+    find_package(Qt6LinguistTools)
+    if (Qt6LinguistTools_FOUND)
+      # This generates target "update_translations" and "${TEAMTALK_TARGET}_lupdate"
+      qt_add_lupdate (${TEAMTALK_TARGET} TS_FILES ${TS_FILES} OPTIONS -no-obsolete)
+      qt6_add_translation (QM_FILES ${TS_FILES})
+      add_custom_target(QtTeamTalk5-Translations DEPENDS ${QM_FILES})
+      install (FILES ${QM_FILES} DESTINATION Client/qtTeamTalk/languages)
+    endif()
+  else()
+    find_package(Qt5LinguistTools)
+    if (Qt5LinguistTools_FOUND)
+      qt5_add_translation (QM_FILES ${TS_FILES})
+      add_custom_target(QtTeamTalk5-Translations DEPENDS ${QM_FILES})
+      install (FILES ${QM_FILES} DESTINATION Client/qtTeamTalk/languages)
+    endif()
+  endif()
+
+  if (Qt5LinguistTools_FOUND OR Qt6LinguistTools_FOUND)
+    add_dependencies(${TEAMTALK_TARGET} QtTeamTalk5-Translations)
+  endif()
+
+  set_property(TARGET ${TEAMTALK_TARGET} PROPERTY VS_DEBUGGER_WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../../Library/TeamTalk_DLL)
+
+  set_output_dir(${TEAMTALK_TARGET} "${CMAKE_CURRENT_SOURCE_DIR}/")
+
+  if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
+
+    option (BUILD_TEAMTALK_CLIENT_QTTEAMTALK_PRODUCT "Build Qt TeamTalk 5 Installer" OFF)
+
+    if (BUILD_TEAMTALK_CLIENT_QTTEAMTALK_PRODUCT)
+
+      if (MACDEPLOYQT_EXECUTABLE-NOTFOUND)
+        message(WARNING "Cannot deploy Qt to TeamTalk 5 Installer due to missing macdeployqt")
+      else()
+
+        # Applies 'macdeployqt' for installing Qt frameworks, i.e. folder: TeamTalk5.app/Contents/Frameworks
+        add_custom_command(TARGET ${TEAMTALK_TARGET} POST_BUILD
+          COMMAND ${MACDEPLOYQT_EXE_PATH} $<TARGET_FILE_DIR:${TEAMTALK_TARGET}>/../.. -always-overwrite
+          COMMENT "Running macdeployqt on ${TEAMTALK_TARGET}.app")
+
+        # Prepare deployed TeamTalk5.app folder with client resources, i.e. language files, sounds, etc.
+        add_custom_target(QtTeamTalk5ClientProduct ALL
+          # Copy language files
+          COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Languages
+          COMMAND ${CMAKE_COMMAND} -E copy ${QM_FILES} ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Languages
+          # Copy sounds
+          COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Sounds
+          COMMAND ${CMAKE_COMMAND} -E copy_directory ${TEAMTALK_ROOT}/Setup/Client/Sounds ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Sounds
+          # Copy help
+          COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Help
+          COMMAND ${CMAKE_COMMAND} -E copy ${TEAMTALK_ROOT}/Documentation/TeamTalk/output/* ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Help
+          # Copy config file
+          COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Config
+          COMMAND ${CMAKE_COMMAND} -E copy ${TEAMTALK_ROOT}/Setup/Client/Mac/TeamTalk5.ini ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Resources/Config/TeamTalk5.ini
+          COMMENT "Applying TeamTalk client to TeamTalk 5 Installer for macOS"
+          WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+          DEPENDS QtTeamTalk5-Translations ${TEAMTALK_TARGET} TeamTalk-dox)
+
+        # Copies TeamTalk server to TeamTalk5.app folder, i.e. TeamTalk5.app/Contents/Server
+        add_custom_target(QtTeamTalk5ServerProduct ALL
+          # Copy server
+          COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Server
+          COMMAND ${CMAKE_COMMAND} -E copy ${TEAMTALK_ROOT}/Server/tt5srv ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Server
+          COMMENT "Applying TeamTalk server to TeamTalk 5 Installer for macOS"
+          WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+          DEPENDS tt5srv QtTeamTalk5ClientProduct)
+
+        option (BUILD_TEAMTALK_CLIENT_QTTEAMTALK_PRODUCT_CODESIGN "Sign Qt TeamTalk 5 Install Package" OFF)
+
+        if (BUILD_TEAMTALK_CLIENT_QTTEAMTALK_PRODUCT_CODESIGN)
+
+          # Build TeamTalk 5 installer for Apple AppStore, i.e. without server application
+          add_custom_target(QtTeamTalk5Product ALL
+            # Copy Provisioning Profile
+            COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/Entitlements.plist ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/embedded.provisionprofile
+            # Run code sign
+            COMMAND codesign --deep -f --sign "Apple Distribution: Bjoern Rasmussen" --entitlements ${CMAKE_CURRENT_SOURCE_DIR}/Entitlements.plist ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app
+            # Run productbuild
+            COMMAND productbuild --component ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app /Applications --sign "3rd Party Mac Developer Installer: Bjoern Rasmussen" ${TEAMTALK_TARGET}_AppStore_Setup.pkg
+            COMMAND productsign --sign "3rd Party Mac Developer Installer: Bjoern Rasmussen" ${TEAMTALK_TARGET}_AppStore_Setup.pkg ${TEAMTALK_TARGET}_AppStore_Setup_Signed.pkg
+            COMMENT "Building TeamTalk 5 Installer for AppStore"
             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-            DEPENDS QtTeamTalk5-Translations ${TEAMTALK_TARGET} TeamTalk-dox)
+            BYPRODUCTS ${TEAMTALK_TARGET}_AppStore_Setup_Signed.pkg
+            DEPENDS QtTeamTalk5ClientProduct)
 
-          # Copies TeamTalk server to TeamTalk5.app folder, i.e. TeamTalk5.app/Contents/Server
-          add_custom_target(QtTeamTalk5ServerProduct ALL
-            # Copy server
-            COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Server
-            COMMAND ${CMAKE_COMMAND} -E copy ${TEAMTALK_ROOT}/Server/tt5srv ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/Server
-            COMMENT "Applying TeamTalk server to TeamTalk 5 Installer for macOS"
+          install (FILES ${TEAMTALK_TARGET}_AppStore_Setup_Signed.pkg DESTINATION Client/qtTeamTalk)
+
+          # Build TeamTalk 5 install for macOS with server application
+          add_custom_target(QtTeamTalk5WithServerProduct ALL
+            # Run code sign
+            COMMAND codesign --deep -f --sign "Apple Distribution: Bjoern Rasmussen" ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app
+            # Run productbuild
+            COMMAND productbuild --component ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app /Applications --sign "3rd Party Mac Developer Installer: Bjoern Rasmussen" ${TEAMTALK_TARGET}_Setup.pkg
+            COMMAND productsign --sign "3rd Party Mac Developer Installer: Bjoern Rasmussen" ${TEAMTALK_TARGET}_Setup.pkg ${TEAMTALK_TARGET}_Setup_Signed.pkg
+            COMMENT "Building TeamTalk 5 Installer for macOS with server"
             WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-            DEPENDS tt5srv QtTeamTalk5ClientProduct)
+            BYPRODUCTS ${TEAMTALK_TARGET}_Setup_Signed.pkg
+            DEPENDS QtTeamTalk5Product QtTeamTalk5ServerProduct)
 
-          option (BUILD_TEAMTALK_CLIENT_QTTEAMTALK_PRODUCT_CODESIGN "Sign Qt TeamTalk 5 Install Package" OFF)
-
-          if (BUILD_TEAMTALK_CLIENT_QTTEAMTALK_PRODUCT_CODESIGN)
-
-            # Build TeamTalk 5 installer for Apple AppStore, i.e. without server application
-            add_custom_target(QtTeamTalk5Product ALL
-              # Copy Provisioning Profile
-              COMMAND ${CMAKE_COMMAND} -E copy ${CMAKE_CURRENT_SOURCE_DIR}/Entitlements.plist ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app/Contents/embedded.provisionprofile
-              # Run code sign
-              COMMAND codesign --deep -f --sign "Apple Distribution: Bjoern Rasmussen" --entitlements ${CMAKE_CURRENT_SOURCE_DIR}/Entitlements.plist ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app
-              # Run productbuild
-              COMMAND productbuild --component ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app /Applications --sign "3rd Party Mac Developer Installer: Bjoern Rasmussen" ${TEAMTALK_TARGET}_AppStore_Setup.pkg
-              COMMAND productsign --sign "3rd Party Mac Developer Installer: Bjoern Rasmussen" ${TEAMTALK_TARGET}_AppStore_Setup.pkg ${TEAMTALK_TARGET}_AppStore_Setup_Signed.pkg
-              COMMENT "Building TeamTalk 5 Installer for AppStore"
-              WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-              BYPRODUCTS ${TEAMTALK_TARGET}_AppStore_Setup_Signed.pkg
-              DEPENDS QtTeamTalk5ClientProduct)
-
-            install (FILES ${TEAMTALK_TARGET}_AppStore_Setup_Signed.pkg DESTINATION Client/qtTeamTalk)
-
-            # Build TeamTalk 5 install for macOS with server application
-            add_custom_target(QtTeamTalk5WithServerProduct ALL
-              # Run code sign
-              COMMAND codesign --deep -f --sign "Apple Distribution: Bjoern Rasmussen" ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app
-              # Run productbuild
-              COMMAND productbuild --component ${CMAKE_CURRENT_SOURCE_DIR}/${TEAMTALK_TARGET}.app /Applications --sign "3rd Party Mac Developer Installer: Bjoern Rasmussen" ${TEAMTALK_TARGET}_Setup.pkg
-              COMMAND productsign --sign "3rd Party Mac Developer Installer: Bjoern Rasmussen" ${TEAMTALK_TARGET}_Setup.pkg ${TEAMTALK_TARGET}_Setup_Signed.pkg
-              COMMENT "Building TeamTalk 5 Installer for macOS with server"
-              WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-              BYPRODUCTS ${TEAMTALK_TARGET}_Setup_Signed.pkg
-              DEPENDS QtTeamTalk5Product QtTeamTalk5ServerProduct)
-
-            install (FILES ${TEAMTALK_TARGET}_Setup_Signed.pkg DESTINATION Client/qtTeamTalk)
-          endif()
-
+          install (FILES ${TEAMTALK_TARGET}_Setup_Signed.pkg DESTINATION Client/qtTeamTalk)
         endif()
 
       endif()
+
     endif()
-
-    install (TARGETS ${TEAMTALK_TARGET} DESTINATION Client/qtTeamTalk)
-
   endif()
+
+  install (TARGETS ${TEAMTALK_TARGET} DESTINATION Client/qtTeamTalk)
 
 endif()
