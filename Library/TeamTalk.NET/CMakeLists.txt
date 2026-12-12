@@ -27,4 +27,7 @@ if (MSVC)
   endif()
 endif()
 
-add_subdirectory (TeamTalkTest.NET)
+option (BUILD_TEAMTALK_LIBRARY_UNITTEST_DOTNET "Build TeamTalk 5 Unit Test for TeamTalk 5 Standard Edition" ON)
+if (BUILD_TEAMTALK_LIBRARY_UNITTEST_DOTNET)
+  add_subdirectory (TeamTalkTest.NET)
+endif()
