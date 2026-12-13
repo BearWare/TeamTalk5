@@ -68,7 +68,7 @@
 #include "avstream/SoundSystemBase.h"
 #endif
 
-#if defined(ENABLE_PORTAUDIO)
+#if defined(ENABLE_PORTAUDIO) && defined(WIN32)
 #include "avstream/PortAudioWrapper.h"
 #endif
 
@@ -109,7 +109,7 @@
 #include <utility>
 #include <vector>
 
-// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers)
+// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)
 
 #if defined(WIN32)
 
@@ -1178,7 +1178,7 @@ TEST_CASE("PortAudio_SamplesPerSec")
     REQUIRE(snd->OpenOutputStream(&player, outputdeviceid, grp, SAMPLERATE, CHANNELS, uint32_t(SAMPLERATE * 0.04)));
     REQUIRE(snd->StartStream(&player));
 
-    while (std::cmp_less(samples ,outdev.default_samplerate * 2))
+    while (std::cmp_less(samples, outdev.default_samplerate * 2))
     {
         Pa_Sleep(1000);
 
@@ -1261,11 +1261,11 @@ TEST_CASE("ReactorLockedTimerStart_BUG")
         // Get ID of current channel (0 = not set)
         int GetChannelID() override { return 0; }
 
-        bool QueuePacket(packet_ptr_t /*packet*/) override { return 0; }
+        bool QueuePacket(packet_ptr_t /*packet*/) override { return false; }
         VoiceLogger& GetVoiceLogger() override { return m_vlog; }
 
-        void AudioUserCallback(int  /*userid*/, teamtalk::StreamType  /*st*/,
-                               const media::AudioFrame &  /*audio_frame*/) override {}
+        void AudioUserCallback(int /*userid*/, teamtalk::StreamType /*st*/,
+                               const media::AudioFrame & /*audio_frame*/) override {}
 
         int TimerEvent(uint32_t  /*timer_event_id*/, long  /*userdata*/) override
         {
@@ -1845,7 +1845,6 @@ TEST_CASE( "MatchBan" )
     REQUIRE(banned_ipv6.Match(bancheck) == false);
 }
 
-// NOLINTEND(cppcoreguidelines-avoid-magic-numbers)
 #if defined(ENABLE_SPEEX) || defined(ENABLE_OPUS)
 namespace {
 
@@ -2978,3 +2977,4 @@ TEST_CASE("MsgQueue test")
         REQUIRE(b.Length() == 5);
     }
 }
+// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)

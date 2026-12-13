@@ -33,8 +33,9 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <iostream>
 #include <vector>
+
+// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)
 
 constexpr int TEST_TONE_FREQUENCY_HZ = 500;
 
@@ -275,3 +276,5 @@ TEST_CASE("webrtc-double-gain")
         REQUIRE(apmfile_gain2.AppendSamples(apm_buff.data(), out_cfg.num_frames()));
     }
 }
+
+// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)

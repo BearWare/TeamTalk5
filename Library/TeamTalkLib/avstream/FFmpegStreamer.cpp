@@ -454,7 +454,7 @@ void FFmpegStreamer::Run()
             double offset_sec = newoffset;
             offset_sec /= 1000.0;
 
-            bool success = true;
+            bool seek_success = true;
 
             if (audio_stream_index >= 0)
             {
@@ -466,7 +466,7 @@ void FFmpegStreamer::Run()
                                   (offset_sec > curaudio_sec? 0 : AVSEEK_FLAG_BACKWARD)) < 0)
                 {
                     MYTRACE(TTEXT("Failed to seek to audio position %u in %s\n"), static_cast<uint32_t>(offset_sec * 1000), m_media_in.filename.c_str());
-                    success = false;
+                    seek_success = false;
                 }
                 else
                 {
@@ -484,7 +484,7 @@ void FFmpegStreamer::Run()
                                   (offset_sec > curvideo_sec? 0 : AVSEEK_FLAG_BACKWARD)) < 0)
                 {
                     MYTRACE(TTEXT("Failed to seek to video position %u in %s\n"), static_cast<uint32_t>(offset_sec * 1000), m_media_in.filename.c_str());
-                    success = false;
+                    seek_success = false;
                 }
                 else
                 {
@@ -493,7 +493,7 @@ void FFmpegStreamer::Run()
 
             }
 
-            if (success)
+            if (seek_success)
             {
                 m_media_in.elapsed_ms = newoffset;
                 start_time = GETTIMESTAMP();

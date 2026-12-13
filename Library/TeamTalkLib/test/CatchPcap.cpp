@@ -40,8 +40,8 @@
 #include <ace/OS.h>
 #include <ace/Time_Value.h>
 
-#include <array>
 #include <arpa/inet.h>
+#include <array>
 #include <chrono>
 #include <net/ethernet.h>
 #include <netinet/ip.h>
@@ -49,11 +49,11 @@
 #include <pcap/pcap.h>
 #include <sys/socket.h>
 
-#include <iostream>
 #include <map>
 #include <thread>
 #include <vector>
 
+// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)
 
 typedef std::map< ACE_Time_Value, std::vector<char> > ttpackets_t;
 
@@ -395,3 +395,5 @@ TEST_CASE("PlaybackJitter")
     TTMessage msg;
     while (events.GetMessage(msg, std::chrono::milliseconds::max()) && msg.nClientEvent != CLIENTEVENT_CON_LOST);
 }
+
+// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)
