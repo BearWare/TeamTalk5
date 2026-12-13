@@ -35,11 +35,13 @@
 #include "teamtalk/client/AudioThread.h"
 #include "teamtalk/client/StreamPlayers.h"
 
-#include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_approx.hpp>
+#include <catch2/catch_test_macros.hpp>
 
 #include <future>
 #include <set>
+
+// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)
 
 static void PlayAudioPackets(const std::set<uint16_t>& drop_packets,
                              const teamtalk::AudioCodec& codec,
@@ -124,7 +126,6 @@ static void PlayAudioPackets(const std::set<uint16_t>& drop_packets,
     sndsys->RemoveSoundGroup(sndgrp);
 }
 
-// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers)
 TEST_CASE("OpusPlayer packetloss")
 {
     constexpr std::size_t SAMPLERATE = 48000, CHANNELS = 1, FRAME_DURATION_MSEC = 40;
@@ -177,4 +178,5 @@ TEST_CASE("OpusPlayer packetloss")
     REQUIRE(CompareAudioRMSE(packetlossSamples[0], packetlossSamples[2], 0, CHANNELS) ==  Catch::Approx(0.03).margin(0.005));
     REQUIRE(CompareAudioRMSE(packetlossSamples[0], packetlossSamples[3], 0, CHANNELS) ==  Catch::Approx(0.1).margin(0.05));
 }
-// NOLINTEND(cppcoreguidelines-avoid-magic-numbers)
+
+// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)

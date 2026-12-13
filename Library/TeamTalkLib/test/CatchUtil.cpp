@@ -25,21 +25,19 @@
 
 #if defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
 
+#include "codec/OggFileIO.h"
 #include "codec/WaveFile.h"
 
-#if defined(ENABLE_OPUS)
-#include "avstream/OpusFileStreamer.h"
-#include "codec/OpusDecoder.h"
-#endif
-
 #include <catch2/catch_test_macros.hpp>
+
+#include <span>
 
 void CreateOpusFile(const MediaFileInfo& mfi, const tstring& oggfilename, const int FRAMESIZE)
 {
     REQUIRE(TT_DBG_WriteAudioFileTone(&mfi, 500));
 
     WavePCMFile wavfile;
-    REQUIRE(wavfile.OpenFile(mfi.szFileName, true));
+    REQUIRE(wavfile.OpenFile(std::span(mfi.szFileName).data(), true));
 
     OpusEncFile opusenc;
     REQUIRE(opusenc.Open(oggfilename, mfi.audioFmt.nChannels, mfi.audioFmt.nSampleRate, FRAMESIZE, OPUS_APPLICATION_AUDIO));
