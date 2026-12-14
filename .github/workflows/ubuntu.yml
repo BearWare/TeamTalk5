@@ -161,6 +161,7 @@ jobs:
       run: killall tt5prosrv
 
     - name: Build jSpamBot using Gradle
+      if: matrix.os == 'ubuntu-26.04'
       working-directory: ${{github.workspace}}/Client/jSpamBot
       run: gradle build
 
