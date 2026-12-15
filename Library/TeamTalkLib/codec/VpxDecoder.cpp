@@ -125,7 +125,7 @@ media::VideoFrame VpxDecoder::GetImage()
         assert(img->fmt == VPX_IMG_FMT_I420);
 
         return {reinterpret_cast<char*>(img->img_data),
-            static_cast<int>(img->d_w * img->d_h * img->bps / 8),
+            img->d_w * img->d_h * img->bps / 8,
             static_cast<int>(img->d_w), static_cast<int>(img->d_h), media::FOURCC_I420, false};
     }
 

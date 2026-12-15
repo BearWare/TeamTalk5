@@ -1335,14 +1335,15 @@ void ClientNode::VideoCaptureRGB32Callback(media::VideoFrame& video_frame,
 {
     msgblock_t mb = mb_video ? std::move(mb_video) : VideoFrameToMsgBlock(video_frame);
 
-    if (!m_local_vidcapframes.Put(std::move(mb)))
+    if (m_local_vidcapframes.LengthQueued() + mb->Length() > m_local_vidcapframes.GetCapacity())
     {
         //make room by deleting oldest video frame
-        std::unique_ptr<MsgBlock> old;
+        msgblock_t old;
         m_local_vidcapframes.Get(old, std::chrono::milliseconds(0));
-        if(!m_local_vidcapframes.Put(VideoFrameToMsgBlock(video_frame)))
-            return;
     }
+
+    if (!m_local_vidcapframes.Put(std::move(mb)))
+        return;
 
     m_listener->OnUserVideoCaptureFrame(0, m_vidcap_stream_id);
 }
@@ -3650,7 +3651,7 @@ void ClientNode::EncodedVideoCaptureFrame(msgblock_t org_frame,
     ACE_Time_Value const tm_zero;
     if (org_frame)
     {
-        VideoFrame vid_frm(org_frame.get());
+        VideoFrame vid_frm(*org_frame.get());
         vid_frm.stream_id = m_vidcap_stream_id;
 
         if (vid_frm.fourcc == media::FOURCC_RGB32)
