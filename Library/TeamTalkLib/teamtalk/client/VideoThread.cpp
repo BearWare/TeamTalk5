@@ -150,7 +150,7 @@ void VideoThread::Run()
 
     while(m_msg_queue.Get(mb))
     {
-        VideoFrame const vid(mb.get());
+        VideoFrame const vid(*mb.get());
         assert(m_callback);
         
         switch(m_codec.codec)
