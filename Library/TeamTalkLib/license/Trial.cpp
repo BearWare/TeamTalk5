@@ -28,14 +28,16 @@
 #include <ace/INet/HTTP_ClientRequestHandler.h>
 #include <ace/INet/HTTP_Status.h>
 #include <ace/INet/HTTP_URL.h>
-#include <ace/Thread_Manager.h>
 
+#if defined(WIN32)
 #include <array>
+#endif
 #include <atomic>
 #include <cassert>
 #include <cstdint>
 #include <iostream>
 #include <map>
+#include <thread>
 
 tstring g_lpszRegName;
 tstring g_lpszRegKey;
@@ -105,7 +107,7 @@ tstring GetProcessName()
 
 using http_prop_t = std::map<std::string, std::string>;
 
-static ACE_THR_FUNC_RETURN PerformCheck(void * /*arg*/)
+static void PerformCheck()
 {
     std::string url(TEAMTALK_SDK_URL);
 
@@ -161,11 +163,9 @@ static ACE_THR_FUNC_RETURN PerformCheck(void * /*arg*/)
             break;
         }
     }
-
-    return {};
 }
 
 void ValidTeamTalkSDK()
 {
-    ACE_Thread_Manager::instance ()->spawn(PerformCheck, nullptr);
+    std::thread(PerformCheck).detach();
 }
