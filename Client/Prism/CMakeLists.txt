@@ -25,7 +25,7 @@ if (MSVC)
   ExternalProject_Add(prism-md-src
     GIT_REPOSITORY    https://github.com/ethindp/prism.git
     GIT_TAG           v0.17.1
-    PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0001-Add-PRISM_USE_STATIC_CRT-option-to-select-MT-d-runti.patch
+    PATCH_COMMAND     ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0001-Add-PRISM_USE_STATIC_CRT-option-to-select-MT-d-runti.patch -P ${TEAMTALK_GIT_APPLY}
     UPDATE_COMMAND    ""
     CMAKE_ARGS        -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
                       -DBUILD_SHARED_LIBS=OFF
@@ -44,7 +44,7 @@ if (MSVC)
   ExternalProject_Add(prism-mt-src
     GIT_REPOSITORY    https://github.com/ethindp/prism.git
     GIT_TAG           v0.17.1
-    PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0001-Add-PRISM_USE_STATIC_CRT-option-to-select-MT-d-runti.patch
+    PATCH_COMMAND     ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0001-Add-PRISM_USE_STATIC_CRT-option-to-select-MT-d-runti.patch -P ${TEAMTALK_GIT_APPLY}
     UPDATE_COMMAND    ""
     CMAKE_ARGS        -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
                       -DBUILD_SHARED_LIBS=OFF

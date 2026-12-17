@@ -23,7 +23,7 @@ if (MSVC)
       GIT_REPOSITORY    https://github.com/miniupnp/miniupnp.git
       GIT_TAG           miniupnpc_2_3_3
       UPDATE_COMMAND    ""
-      PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0001-Build-MT-configurations-for-Visual-Studio.patch
+      PATCH_COMMAND     ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0001-Build-MT-configurations-for-Visual-Studio.patch -P ${TEAMTALK_GIT_APPLY}
       SOURCE_SUBDIR     miniupnpc
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/miniupnpc
       CMAKE_ARGS        -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR>
