@@ -6983,7 +6983,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../serverlist.ui" line="46"/>
         <source>Users</source>
-        <translation>最少用户数</translation>
+        <translation>用户数</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="90"/>

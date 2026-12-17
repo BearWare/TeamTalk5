@@ -461,7 +461,7 @@
 "Play sound when voice transmission is toggled" = "切换语音传输时播放声音";
 
 /* preferences */
-"Pop up text message when new messages are received" = "收到新私信时自动打开对话";
+"Pop up text message when new messages are received" = "收到新私信时弹出显示";
 
 /* preferences */
 "Popularity" = "热度";

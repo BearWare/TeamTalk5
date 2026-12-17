@@ -384,7 +384,7 @@
     <string name="err_channel_remove">无法删除频道 %1$s</string>
     <string name="err_download_path">下载路径 %1$s 不可用</string>
     <string name="download_progress">已下载 %1$d%%</string>
-    <string name="upload_progress_title">文件上传：%1$s</string>
+    <string name="upload_progress_title">正在上传 %1$s</string>
     <string name="upload_progress">%1$d%%，点击取消</string>
     <string name="upload_started">已开始上传</string>
     <string name="transfer_stopped">传输已停止</string>
