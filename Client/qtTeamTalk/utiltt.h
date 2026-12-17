@@ -65,7 +65,7 @@ inline void CopyTTStr(char* dst, const QString& src)
     const QByteArray utf8 = src.toUtf8();
     qsizetype len = std::min<qsizetype>(utf8.size(), TT_STRLEN - 1);
     // a continuation byte (10xxxxxx) at the cut means the last character is not complete
-    while (len > 0 && len < utf8.size() && (static_cast<unsigned char>(utf8[len]) & 0xC0) == 0x80)
+    while (len > 0 && len < utf8.size() && (static_cast<unsigned char>(utf8.at(static_cast<int>(len))) & 0xC0) == 0x80)
         len--;
     std::memcpy(dst, utf8.constData(), len);
     dst[len] = '\0';

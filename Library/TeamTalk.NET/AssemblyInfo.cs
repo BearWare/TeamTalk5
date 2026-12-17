@@ -58,5 +58,5 @@ using System.Runtime.InteropServices;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("5.23.1.5210")]
+[assembly: AssemblyVersion("5.24.0.5211")]
 

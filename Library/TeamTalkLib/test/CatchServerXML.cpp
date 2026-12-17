@@ -24,17 +24,19 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "bin/ttsrv/ServerXML.h"
-#include "codec/OpusEncoder.h" // OPUS_APPLICATION_AUDIO/OPUS_APPLICATION_VOIP
+#include "codec/OpusEncoder.h" // NOLINT(misc-include-cleaner) OPUS_APPLICATION_AUDIO/OPUS_APPLICATION_VOIP
 
-#include <array>
 #include <cstdio>
 #include <string>
 #include <vector>
 
 #if defined(WIN32)
+#include <array>
 #include <Windows.h>
 #undef CreateFile
 #endif
+
+// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)
 
 using namespace teamtalk;
 
@@ -620,3 +622,5 @@ TEST_CASE("ServerXML WebLogin Write/Read")
 
     RemoveFile(xmlFile);
 }
+
+// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)

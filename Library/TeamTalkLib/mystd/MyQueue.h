@@ -283,4 +283,60 @@ T* BasicMsgQueue<T>::PeekHead()
     return m_queue.empty() ? nullptr : m_queue.front().get();
 }
 
+template <typename T>
+class BlockingQueue
+{
+public:
+    void Put(T e)
+    {
+        {
+            std::scoped_lock<std::mutex> lk(m_mtx);
+            m_queue.push_back(std::move(e));
+        }
+        m_cv.notify_one();
+    }
+
+    T Get(std::chrono::milliseconds timeout = std::chrono::milliseconds::max(), T default_value = T())
+    {
+        std::unique_lock<std::mutex> lk(m_mtx);
+        //wait without timeout when 'timeout' is max (wait_for with max() overflows the clock)
+        if (timeout == std::chrono::milliseconds::max())
+            m_cv.wait(lk, [this] { return !m_queue.empty(); });
+        else if (!m_cv.wait_for(lk, timeout, [this] { return !m_queue.empty(); }))
+            return default_value; // timed out
+        if (m_queue.empty())
+            return default_value; // closed and drained
+        auto e = std::move(m_queue.front());
+        m_queue.pop_front();
+        return e;
+    }
+
+    void Close()
+    {
+        Flush();
+        m_cv.notify_all();
+    }
+
+    std::list<std::unique_ptr<T>> Flush()
+    {
+        std::list<T> removed;
+        {
+            std::scoped_lock<std::mutex> lk(m_mtx);
+            removed.swap(m_queue);
+        }
+        return removed;
+    }
+
+    // number of elements in queue
+    std::size_t Size() const
+    {
+        std::scoped_lock<std::mutex> lk(m_mtx);
+        return m_queue.size();
+    }
+
+private:
+    mutable std::mutex m_mtx;
+    std::condition_variable m_cv;
+    std::list<T> m_queue;
+};
 #endif

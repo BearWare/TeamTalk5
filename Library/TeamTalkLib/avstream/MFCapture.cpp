@@ -393,7 +393,7 @@ void MFCapture::Run(CaptureSession* session, const tstring& deviceid)
                 auto mbs = transform.second->ProcessMBSample(pSample);
                 for (auto& mb : mbs)
                 {
-                    media::VideoFrame media_frame(mb.get());
+                    media::VideoFrame media_frame(*mb.get());
                     assert(media_frame.frame_length);
                     media_frame.timestamp = uTimeStamp;
                     session->PerformCallback(media_frame, std::move(mb));

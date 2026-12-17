@@ -36,6 +36,8 @@
 #include <filesystem>
 #include <system_error>
 
+// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)
+
 TEST_CASE("AudioMuxerStreamRestart")
 {
     auto rxclient = InitTeamTalk();
@@ -923,3 +925,5 @@ TEST_CASE("AudioMuxerInOutOfChannel")
     } while ((n_blocks--) != 0);
     REQUIRE(n_blocks > 0);
 }
+
+// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)

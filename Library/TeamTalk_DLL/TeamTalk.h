@@ -16,7 +16,7 @@
  * client's version can be seen in the @a szVersion member of the
  * #User struct. */
 
-#define TEAMTALK_VERSION "5.23.1.5210"
+#define TEAMTALK_VERSION "5.24.0.5211"
 
 
 #if defined(WIN32)

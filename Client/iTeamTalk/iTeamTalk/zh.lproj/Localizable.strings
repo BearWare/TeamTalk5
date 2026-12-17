@@ -121,7 +121,7 @@
 "Bluetooth A2DP Playback" = "蓝牙 A2DP 播放";
 
 /* Sound Devices */
-"Bluetooth playback should use Advanced Audio Distribution Profile" = "蓝牙播放使用高级音频分发协议（A2DP）";
+"Bluetooth playback should use Advanced Audio Distribution Profile" = "蓝牙播放使用高级音频分发协议 (A2DP)";
 
 /* text message type */
 "Broadcast message" = "广播消息";
@@ -338,7 +338,7 @@
 "Mono" = "单声道";
 
 /* channel list */
-"Move user" = "移动用户";
+"Move user" = "选择待移动用户";
 
 /* channel list */
 "Move users here" = "移动用户至此";
@@ -388,7 +388,7 @@
 "No password" = "无密码";
 
 /* serverlist */
-"No server found" = "未找到服务器";
+"No server found" = "找不到服务器";
 
 /* create channel */
 "No Voice Activation" = "禁止语音激活";
@@ -461,7 +461,7 @@
 "Play sound when voice transmission is toggled" = "切换语音传输时播放声音";
 
 /* preferences */
-"Pop up text message when new messages are received" = "收到新消息时弹出显示";
+"Pop up text message when new messages are received" = "收到新私信时弹出显示";
 
 /* preferences */
 "Popularity" = "热度";
@@ -497,7 +497,7 @@
 "Push To Talk Lock" = "锁定按键说话";
 
 /* codec detail */
-"Quality" = "质量";
+"Quality" = "音质";
 
 /* preferences */
 "Receive broadcast messages by default" = "默认接收广播消息";
@@ -560,7 +560,7 @@
 "Show male or female icon" = "显示男性或女性图标";
 
 /* preferences */
-"Show Text Messages Instantly" = "立即显示消息";
+"Show Text Messages Instantly" = "立即显示私信";
 
 /* preferences */
 "Show Usernames" = "显示用户名";
@@ -713,7 +713,7 @@
 "Username or password incorrect" = "用户名或密码不正确";
 
 /* server entry */
-"Users Online" = "在线用户";
+"Users Online" = "在线用户数";
 
 /* serverlist */
 "Users: %d, Country: %@" = "用户：%1$d，国家：%2$@";
@@ -744,7 +744,7 @@
 "Voice Activation Level: Disabled" = "语音激活阈值：已禁用";
 
 /* preferences */
-"Voice Activation Triggered" = "语音激活已触发";
+"Voice Activation Triggered" = "语音激活触发";
 
 /* preferences */
 "Voice Preprocessing" = "语音预处理";
@@ -825,7 +825,7 @@
 "Show user details" = "显示用户详情";
 "Message this user" = "给此用户发私信";
 "Deselect user" = "取消选择用户";
-"No users selected to move" = "没有待移动用户";
+"No users selected to move" = "尚未选择待移动用户";
 "%@ selected" = "已选择 %@";
 "%@ deselected" = "已取消选择 %@";
 "1 user selected to move here" = "已选择 1 个待移动用户";
@@ -845,8 +845,8 @@
 "Setup Sound Events" = "设置提示音";
 "Choose sounds events to play" = "选择要播放的提示音";
 "Speech" = "语音";
-"Select the text-to-speech voice to use" = "选择文字转语音使用的声音";
-"Text-to-Speech Voice" = "文字转语音声音";
+"Select the text-to-speech voice to use" = "选择文字转语音使用的语音";
+"Text-to-Speech Voice" = "语音";
 "Setup Announcements" = "设置播报";
 "Choose events to playback" = "选择要播报的事件";
 
@@ -855,5 +855,5 @@
 "Use OPUS Codec" = "使用 OPUS 编解码器";
 "Use Speex Codec" = "使用 Speex 编解码器";
 "Use Speex VBR Codec" = "使用 Speex VBR 编解码器";
-"%lld KB/s" = "%lld KB/s";
+"%lld KB/s" = "%lld kbps";
 "%lld ms" = "%lld 毫秒";

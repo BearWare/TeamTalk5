@@ -27,6 +27,7 @@
 #include "MediaStreamer.h"
 #include "mystd/MyStd.h"
 
+#include <atomic>
 #include <cstdint>
 
 // compatible with ffmpeg tag n1.1.13
@@ -51,10 +52,9 @@ protected:
                             struct AVCodecContext*& vid_dec_ctx,
                             int& audio_stream_index,
                             int& video_stream_index);
-
-private:
     void Run() override;
 
+private:
     int64_t ProcessAudioBuffer(struct AVFilterContext* aud_buffersink_ctx,
                                struct AVFrame* filt_frame,
                                struct AVStream* aud_stream,

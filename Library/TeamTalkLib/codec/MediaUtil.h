@@ -207,7 +207,7 @@ namespace media
     struct VideoFrame
     {
         char* frame;
-        int frame_length;
+        std::size_t frame_length;
         int width;
         int height;
         FourCC fourcc;
@@ -216,7 +216,7 @@ namespace media
         int stream_id;
         uint32_t timestamp;
 
-        VideoFrame(char* frm_data, int frm_len,
+        VideoFrame(char* frm_data, std::size_t frm_len,
                    int w, int h, FourCC pic_type, bool top_down_bmp)
         : frame(frm_data), frame_length(frm_len)
         , width(w), height(h)
@@ -224,17 +224,16 @@ namespace media
         , top_down(top_down_bmp)
         , key_frame(true), stream_id(0), timestamp(GETTIMESTAMP())
         {
-            
         }
 
-        VideoFrame(const VideoFormat& fmt, char* buf, int len)
+        VideoFrame(const VideoFormat& fmt, char* buf, std::size_t len)
         : VideoFrame(buf, len, fmt.width, fmt.height, fmt.fourcc, false) {}
 
         VideoFrame() : VideoFrame(nullptr, 0, 0, 0, FOURCC_NONE, false) {}
 
-        explicit VideoFrame(MsgBlock* mb)
+        explicit VideoFrame(MsgBlock& mb)
         {
-            auto* frm = reinterpret_cast<media::VideoFrame*>(mb->Data());
+            auto* frm = reinterpret_cast<media::VideoFrame*>(mb.Data());
             frame = frm->frame;
             frame_length = frm->frame_length;
             width = frm->width;
@@ -251,6 +250,11 @@ namespace media
         VideoFormat GetVideoFormat() const 
         {
             return {width, height, fourcc};
+        }
+
+        std::size_t GetVideoFrameSize() const
+        {
+            return frame_length + sizeof(*this);
         }
     };
 

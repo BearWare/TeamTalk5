@@ -69,7 +69,7 @@
 #include "avstream/SoundSystemBase.h"
 #endif
 
-#if defined(ENABLE_PORTAUDIO)
+#if defined(ENABLE_PORTAUDIO) && defined(WIN32)
 #include "avstream/PortAudioWrapper.h"
 #endif
 
@@ -110,7 +110,7 @@
 #include <utility>
 #include <vector>
 
-// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers)
+// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)
 
 #if defined(WIN32)
 
@@ -1179,7 +1179,7 @@ TEST_CASE("PortAudio_SamplesPerSec")
     REQUIRE(snd->OpenOutputStream(&player, outputdeviceid, grp, SAMPLERATE, CHANNELS, uint32_t(SAMPLERATE * 0.04)));
     REQUIRE(snd->StartStream(&player));
 
-    while (std::cmp_less(samples ,outdev.default_samplerate * 2))
+    while (std::cmp_less(samples, outdev.default_samplerate * 2))
     {
         Pa_Sleep(1000);
 
@@ -1262,11 +1262,11 @@ TEST_CASE("ReactorLockedTimerStart_BUG")
         // Get ID of current channel (0 = not set)
         int GetChannelID() override { return 0; }
 
-        bool QueuePacket(packet_ptr_t /*packet*/) override { return 0; }
+        bool QueuePacket(packet_ptr_t /*packet*/) override { return false; }
         VoiceLogger& GetVoiceLogger() override { return m_vlog; }
 
-        void AudioUserCallback(int  /*userid*/, teamtalk::StreamType  /*st*/,
-                               const media::AudioFrame &  /*audio_frame*/) override {}
+        void AudioUserCallback(int /*userid*/, teamtalk::StreamType /*st*/,
+                               const media::AudioFrame & /*audio_frame*/) override {}
 
         int TimerEvent(uint32_t  /*timer_event_id*/, long  /*userdata*/) override
         {
@@ -1846,7 +1846,6 @@ TEST_CASE( "MatchBan" )
     REQUIRE(banned_ipv6.Match(bancheck) == false);
 }
 
-// NOLINTEND(cppcoreguidelines-avoid-magic-numbers)
 #if defined(ENABLE_SPEEX) || defined(ENABLE_OPUS)
 namespace {
 
@@ -2420,51 +2419,89 @@ TEST_CASE("ACE_Message_Queue test")
 
 TEST_CASE("Test seek forward offset in media file")
 {
+    enum Streamer
+    {
+        FFMPEGSTREAMER,
+        OPUSSTREAMER,
+        MFSTREAMER,
+    };
     const auto audio_output_fmt = media::AudioFormat(16000, 2);
     MediaStreamOutput output_fmt(audio_output_fmt, audio_output_fmt.samplerate * 0.04);
-    auto streamer = MakeMediaFileStreamer(TTEXT("testdata/Audio/test.wma"), output_fmt);
-    REQUIRE(streamer);
 
+    // static storage since GENERATE's from_range() keeps iterators into the container
+    static const std::vector<std::pair<Streamer, tstring>> streamers = {
+#if defined(ENABLE_FFMPEG)
+        { FFMPEGSTREAMER, TTEXT("testdata/Audio/test.wma") },
+        { FFMPEGSTREAMER, TTEXT("testdata/Opus/giana.ogg") },
+#endif
+#if defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
+        { OPUSSTREAMER, TTEXT("testdata/Opus/giana.ogg") },
+#endif
+#if defined(ENABLE_MEDIAFOUNDATION)
+        { MFSTREAMER, TTEXT("testdata/Audio/test.wma") },
+#endif
+    };
+
+    auto const [streamer_type, filename] = GENERATE(from_range(streamers));
+
+    std::unique_ptr<MediaFileStreamer> streamer;
+    switch (streamer_type)
+    {
+    case FFMPEGSTREAMER:
+#if defined(ENABLE_FFMPEG)
+        streamer = std::make_unique<FFmpegStreamer>(filename, output_fmt);
+#endif
+        break;
+    case OPUSSTREAMER:
+#if defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
+        streamer = std::make_unique<OpusFileStreamer>(filename, output_fmt);
+#endif
+        break;
+    case MFSTREAMER:
+#if defined(ENABLE_MEDIAFOUNDATION)
+        streamer = std::make_unique<MFStreamer>(filename, output_fmt);
+#endif
+        break;
+    }
     constexpr uint32_t SEEK_OFFSET_TRIGGER_MSEC = 1000, SEEK_OFFSET_MSEC = 8000;
     constexpr uint32_t MEDIAFILE_DURATION_MSEC = 10000;
     std::queue<MediaFileProp> updates;
     std::promise<bool> done, seek;
+    bool seeked = false;
     auto sig_done = done.get_future();
     auto sig_seek = seek.get_future();
     std::mutex mtx;
-    streamer->RegisterStatusCallback([&](const MediaFileProp& mfp,
-                                         MediaStreamStatus status) {
+    streamer->RegisterStatusCallback([&](const MediaFileProp& mfp, MediaStreamStatus status) {
         std::scoped_lock lk(mtx);
         updates.push(mfp);
         REQUIRE(mfp.duration_ms > SEEK_OFFSET_TRIGGER_MSEC);
         REQUIRE(MEDIAFILE_DURATION_MSEC == Catch::Approx(mfp.duration_ms).margin(100));
-        static bool seeked = false;
         switch (status)
         {
-        case MEDIASTREAM_PLAYING :
+        case MEDIASTREAM_PLAYING:
             if (mfp.elapsed_ms > SEEK_OFFSET_TRIGGER_MSEC && !seeked)
             {
                 seek.set_value(true);
                 seeked = true;
             }
             break;
-        case MEDIASTREAM_FINISHED :
+        case MEDIASTREAM_FINISHED:
             done.set_value(true);
         default:
             break;
         }
-    }, true);
+        }, true);
 
     WavePCMFile wavfile;
     std::size_t outputsamples = 0;
     constexpr auto STREAM_SEEK_FILENAME = TTEXT("stream_seek.wav");
     REQUIRE(wavfile.NewFile(STREAM_SEEK_FILENAME, audio_output_fmt));
     streamer->RegisterAudioCallback([&](media::AudioFrame& audio_frame,
-                                        msgblock_t /*mb_audio*/) {
-        REQUIRE(audio_frame.inputfmt == audio_output_fmt);
-        wavfile.AppendSamples(audio_frame.InputSamples().data(), audio_frame.input_samples);
-        outputsamples += audio_frame.input_samples;
-    }, true);
+        msgblock_t /*mb_audio*/) {
+            REQUIRE(audio_frame.inputfmt == audio_output_fmt);
+            wavfile.AppendSamples(audio_frame.InputSamples().data(), audio_frame.input_samples);
+            outputsamples += audio_frame.input_samples;
+        }, true);
 
     REQUIRE(streamer->Open());
     REQUIRE(streamer->StartStream());
@@ -2480,6 +2517,229 @@ TEST_CASE("Test seek forward offset in media file")
     REQUIRE(wavfile2.OpenFile(STREAM_SEEK_FILENAME, true));
     constexpr auto STREAM_DURATION_MSEC = SEEK_OFFSET_TRIGGER_MSEC + MEDIAFILE_DURATION_MSEC - SEEK_OFFSET_MSEC;
     REQUIRE(PCM16_DURATION_SAMPLES(STREAM_DURATION_MSEC, audio_output_fmt.samplerate) == Catch::Approx(outputsamples).margin(audio_output_fmt.samplerate * 1.5));
+}
+
+TEST_CASE("Test seek backward offset in media file")
+{
+    enum Streamer
+    {
+        FFMPEGSTREAMER,
+        OPUSSTREAMER,
+        MFSTREAMER,
+    };
+    const auto audio_output_fmt = media::AudioFormat(16000, 2);
+    MediaStreamOutput output_fmt(audio_output_fmt, audio_output_fmt.samplerate * 0.04);
+
+    static const std::vector<std::pair<Streamer, tstring>> streamers = {
+#if defined(ENABLE_FFMPEG)
+        { FFMPEGSTREAMER, TTEXT("testdata/Audio/test.wma") },
+        { FFMPEGSTREAMER, TTEXT("testdata/Opus/giana.ogg") },
+#endif
+#if defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
+        { OPUSSTREAMER, TTEXT("testdata/Opus/giana.ogg") },
+#endif
+#if defined(ENABLE_MEDIAFOUNDATION)
+        { MFSTREAMER, TTEXT("testdata/Audio/test.wma") },
+#endif
+    };
+
+    auto const [streamer_type, filename] = GENERATE(from_range(streamers));
+    std::unique_ptr<MediaFileStreamer> streamer;
+    switch (streamer_type)
+    {
+    case FFMPEGSTREAMER:
+#if defined(ENABLE_FFMPEG)
+        streamer = std::make_unique<FFmpegStreamer>(filename, output_fmt);
+#endif
+        break;
+    case OPUSSTREAMER:
+#if defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
+        streamer = std::make_unique<OpusFileStreamer>(filename, output_fmt);
+#endif
+        break;
+    case MFSTREAMER:
+#if defined(ENABLE_MEDIAFOUNDATION)
+        streamer = std::make_unique<MFStreamer>(filename, output_fmt);
+#endif
+        break;
+    }
+
+    constexpr uint32_t SEEK_OFFSET_TRIGGER_MSEC = 1000;
+    constexpr uint32_t FORWARD_OFFSET_MSEC = 8000;
+    constexpr uint32_t REWIND_OFFSET_MSEC = 3000;
+    constexpr uint32_t MEDIAFILE_DURATION_MSEC = 10000;
+    std::promise<bool> seek, forwarded, done;
+    auto sig_seek = seek.get_future();
+    auto sig_forwarded = forwarded.get_future();
+    auto sig_done = done.get_future();
+    bool seek_requested = false;
+    bool forward_completed = false;
+    std::mutex mtx;
+    streamer->RegisterStatusCallback([&](const MediaFileProp& mfp, MediaStreamStatus status) {
+        std::scoped_lock lk(mtx);
+        REQUIRE(mfp.duration_ms > SEEK_OFFSET_TRIGGER_MSEC);
+        REQUIRE(MEDIAFILE_DURATION_MSEC == Catch::Approx(mfp.duration_ms).margin(100));
+        switch (status)
+        {
+        case MEDIASTREAM_PLAYING:
+            if (mfp.elapsed_ms > SEEK_OFFSET_TRIGGER_MSEC && !seek_requested)
+            {
+                seek.set_value(true);
+                seek_requested = true;
+            }
+            break;
+        case MEDIASTREAM_STARTED:
+            if (seek_requested && mfp.elapsed_ms >= FORWARD_OFFSET_MSEC && !forward_completed)
+            {
+                forwarded.set_value(true);
+                forward_completed = true;
+            }
+            break;
+        case MEDIASTREAM_FINISHED:
+            done.set_value(true);
+            break;
+        default:
+            break;
+        }
+    }, true);
+
+    WavePCMFile wavfile;
+    std::size_t outputsamples = 0;
+    constexpr auto STREAM_SEEK_FILENAME = TTEXT("stream_seek.wav");
+    REQUIRE(wavfile.NewFile(STREAM_SEEK_FILENAME, audio_output_fmt));
+    streamer->RegisterAudioCallback([&](media::AudioFrame& audio_frame, msgblock_t /*mb_audio*/) {
+        REQUIRE(audio_frame.inputfmt == audio_output_fmt);
+        wavfile.AppendSamples(audio_frame.InputSamples().data(), audio_frame.input_samples);
+        outputsamples += audio_frame.input_samples;
+    }, true);
+
+    REQUIRE(streamer->Open());
+    REQUIRE(streamer->StartStream());
+    REQUIRE(sig_seek.get());
+    REQUIRE(streamer->SetOffset(FORWARD_OFFSET_MSEC) >= SEEK_OFFSET_TRIGGER_MSEC);
+    REQUIRE(sig_forwarded.get());
+    REQUIRE(streamer->SetOffset(REWIND_OFFSET_MSEC) >= SEEK_OFFSET_TRIGGER_MSEC);
+    REQUIRE(sig_done.get());
+
+    wavfile.Close();
+    WavePCMFile wavfile2;
+    REQUIRE(wavfile2.OpenFile(STREAM_SEEK_FILENAME, true));
+    constexpr auto STREAM_DURATION_MSEC = SEEK_OFFSET_TRIGGER_MSEC + MEDIAFILE_DURATION_MSEC - REWIND_OFFSET_MSEC;
+    REQUIRE(PCM16_DURATION_SAMPLES(STREAM_DURATION_MSEC, audio_output_fmt.samplerate) == Catch::Approx(outputsamples).margin(audio_output_fmt.samplerate * 1.5));
+}
+
+TEST_CASE("Test pause and resume media file stream")
+{
+    enum Streamer
+    {
+        FFMPEGSTREAMER,
+        OPUSSTREAMER,
+        MFSTREAMER,
+    };
+    const auto audio_output_fmt = media::AudioFormat(16000, 2);
+    MediaStreamOutput output_fmt(audio_output_fmt, audio_output_fmt.samplerate * 0.04);
+
+    static const std::vector<std::pair<Streamer, tstring>> streamers = {
+#if defined(ENABLE_FFMPEG)
+        { FFMPEGSTREAMER, TTEXT("testdata/Audio/test.wma") },
+        { FFMPEGSTREAMER, TTEXT("testdata/Opus/giana.ogg") },
+#endif
+#if defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
+        { OPUSSTREAMER, TTEXT("testdata/Opus/giana.ogg") },
+#endif
+#if defined(ENABLE_MEDIAFOUNDATION)
+        { MFSTREAMER, TTEXT("testdata/Audio/test.wma") },
+#endif
+    };
+
+    auto const [streamer_type, filename] = GENERATE(from_range(streamers));
+    std::unique_ptr<MediaFileStreamer> streamer;
+    switch (streamer_type)
+    {
+    case FFMPEGSTREAMER:
+#if defined(ENABLE_FFMPEG)
+        streamer = std::make_unique<FFmpegStreamer>(filename, output_fmt);
+#endif
+        break;
+    case OPUSSTREAMER:
+#if defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
+        streamer = std::make_unique<OpusFileStreamer>(filename, output_fmt);
+#endif
+        break;
+    case MFSTREAMER:
+#if defined(ENABLE_MEDIAFOUNDATION)
+        streamer = std::make_unique<MFStreamer>(filename, output_fmt);
+#endif
+        break;
+    }
+
+    constexpr uint32_t PAUSE_TRIGGER_MSEC = 1000;
+    constexpr uint32_t MEDIAFILE_DURATION_MSEC = 10000;
+    std::promise<bool> play_trigger, paused, resumed, done;
+    auto sig_play_trigger = play_trigger.get_future();
+    auto sig_paused = paused.get_future();
+    auto sig_resumed = resumed.get_future();
+    auto sig_done = done.get_future();
+    bool play_trigger_seen = false;
+    bool pause_seen = false;
+    bool resume_seen = false;
+    std::mutex mtx;
+    streamer->RegisterStatusCallback([&](const MediaFileProp& mfp, MediaStreamStatus status) {
+        std::scoped_lock lk(mtx);
+        REQUIRE(mfp.duration_ms > PAUSE_TRIGGER_MSEC);
+        REQUIRE(MEDIAFILE_DURATION_MSEC == Catch::Approx(mfp.duration_ms).margin(100));
+        switch (status)
+        {
+        case MEDIASTREAM_PLAYING:
+            if (mfp.elapsed_ms > PAUSE_TRIGGER_MSEC && !play_trigger_seen)
+            {
+                play_trigger.set_value(true);
+                play_trigger_seen = true;
+            }
+            break;
+        case MEDIASTREAM_PAUSED:
+            pause_seen = true;
+            paused.set_value(true);
+            break;
+        case MEDIASTREAM_STARTED:
+            if (pause_seen && !resume_seen)
+            {
+                resumed.set_value(true);
+                resume_seen = true;
+            }
+            break;
+        case MEDIASTREAM_FINISHED:
+            done.set_value(true);
+            break;
+        default:
+            break;
+        }
+    }, true);
+
+    WavePCMFile wavfile;
+    std::size_t outputsamples = 0;
+    constexpr auto STREAM_PAUSE_FILENAME = TTEXT("stream_pause.wav");
+    REQUIRE(wavfile.NewFile(STREAM_PAUSE_FILENAME, audio_output_fmt));
+    streamer->RegisterAudioCallback([&](media::AudioFrame& audio_frame, msgblock_t /*mb_audio*/) {
+        REQUIRE(audio_frame.inputfmt == audio_output_fmt);
+        wavfile.AppendSamples(audio_frame.InputSamples().data(), audio_frame.input_samples);
+        outputsamples += audio_frame.input_samples;
+    }, true);
+
+    REQUIRE(streamer->Open());
+    REQUIRE(streamer->StartStream());
+    REQUIRE(sig_play_trigger.get());
+    REQUIRE(streamer->Pause());
+    REQUIRE(sig_paused.get());
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    REQUIRE(streamer->StartStream());
+    REQUIRE(sig_resumed.get());
+    REQUIRE(sig_done.get());
+
+    wavfile.Close();
+    WavePCMFile wavfile2;
+    REQUIRE(wavfile2.OpenFile(STREAM_PAUSE_FILENAME, true));
+    REQUIRE(PCM16_DURATION_SAMPLES(MEDIAFILE_DURATION_MSEC, audio_output_fmt.samplerate) == Catch::Approx(outputsamples).margin(audio_output_fmt.samplerate * 1.5));
 }
 
 TEST_CASE("MsgQueue test")
@@ -2770,3 +3030,4 @@ TEST_CASE("PulseAudioMonoFallbackToStereo", "[sound]")
     REQUIRE(right_nonzero > FRAMESIZE / 2);
 #endif
 }
+// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)

@@ -40,7 +40,7 @@ public:
 
 protected:
     void Run() override;
-
+private:
     int QueueAudioSample(CComPtr<IMFSample>& pSample, int64_t sampletime);
     int QueueVideoSample(CComPtr<IMFSample>& pSample, int64_t sampletime);
 };
