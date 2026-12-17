@@ -3,16 +3,22 @@
 ----------------------------------------------
 Version 5.24, unreleased
 Desktop Client
+- Option to enable AI packet loss recovery (DRED), making outgoing voice more resilient on unstable networks
+- Option to enable AI speech enhancement (OSCE) to improve clarity of received voice
 - Fall back to default sound device if selected in unavailable
 - Volume level of stored audio file is now unaffected by volume settings
 - Desktop sharing now possible with multiple monitors
 - Fixed invalid user information being sent to Text-To-Speech when user is not found
 Android Client
+- Option to enable AI packet loss recovery (DRED), making outgoing voice more resilient on unstable networks
+- Option to enable AI speech enhancement (OSCE) to improve clarity of received voice
 - Microphone selection (Android 12)
 - Support for webcam
 - Minimum supported Android version is now 7.0 (Nougat)
 - Fixed red/blue image channel mix up when playing video
 iOS Client
+- Option to enable AI packet loss recovery (DRED), making outgoing voice more resilient on unstable networks
+- Option to enable AI speech enhancement (OSCE) to improve clarity of received voice
 - Fixed voice preprocessing not activating
 Server
 - Fixed channel rename accepting a name containing '/'
