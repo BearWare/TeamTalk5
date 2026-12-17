@@ -6544,7 +6544,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../profiles.ui" line="77"/>
         <source>Use &amp;Current Profile</source>
-        <translation>使用当前配置(&amp;C)</translation>
+        <translation>用当前配置启动(&amp;C)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="126"/>
@@ -6583,7 +6583,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../profilesdlg.cpp" line="185"/>
         <source>Edit Profile</source>
-        <translation>编辑配置</translation>
+        <translation>重命名配置</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="213"/>
@@ -6608,12 +6608,12 @@ Should these settings be applied?</source>
     <message>
         <location filename="../profilesdlg.cpp" line="255"/>
         <source>&amp;Open Profile</source>
-        <translation>打开配置(&amp;O)</translation>
+        <translation>用此配置启动(&amp;O)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="256"/>
         <source>&amp;Edit Profile</source>
-        <translation>编辑配置(&amp;E)</translation>
+        <translation>重命名配置(&amp;E)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="257"/>
