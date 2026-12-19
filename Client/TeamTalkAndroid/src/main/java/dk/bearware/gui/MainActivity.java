@@ -408,6 +408,8 @@ extends AppCompatActivity
         menu.findItem(R.id.action_broadcast).setEnabled(broadcastRight).setVisible(broadcastRight);
         menu.findItem(R.id.action_stream).setEnabled(isMyChannel).setVisible(isMyChannel);
         menu.findItem(R.id.action_stream).setTitle(isStreaming ? R.string.action_stop : R.string.action_stream);
+        boolean banRight = (myuseraccount.uUserRights & UserRight.USERRIGHT_BAN_USERS) != UserRight.USERRIGHT_NONE;
+        menu.findItem(R.id.action_banned_users).setEnabled(banRight).setVisible(banRight);
         return super.onPrepareOptionsMenu(menu);
     }
 
@@ -466,6 +468,9 @@ extends AppCompatActivity
             intent = intent.putExtra(ChannelPropActivity.EXTRA_PARENTID, parent_chan_id);
 
             startActivityForResult(intent, REQUEST_NEWCHANNEL);
+        } else if (itemId == R.id.action_banned_users) {
+            Intent intent = new Intent(MainActivity.this, BannedUsersActivity.class);
+            startActivity(intent);
         } else if (itemId == R.id.action_settings) {
             Intent intent = new Intent(MainActivity.this, PreferencesActivity.class);
             startActivity(intent);
@@ -1706,6 +1711,7 @@ private EditText newmsg;
 
     Channel selectedChannel;
     User selectedUser;
+    final KickBanHelper kickBanHelper = new KickBanHelper(this);
     List<Integer> userIDS = new ArrayList<>();
 
     private boolean onChannelItemLongClick(Object item, View v) {
@@ -1776,21 +1782,9 @@ private EditText newmsg;
 
         int itemId = item.getItemId();
         if (itemId == R.id.action_banchan) {
-            alert.setMessage(getString(R.string.ban_confirmation, selectedUser.szNickname));
-            alert.setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
-                getClient().doBanUser(selectedUser.nUserID, selectedUser.nChannelID);
-                getClient().doKickUser(selectedUser.nUserID, selectedUser.nChannelID);
-            });
-            alert.setNegativeButton(android.R.string.no, null);
-            alert.show();
+            kickBanHelper.confirmBan(selectedUser, selectedUser.nChannelID);
         } else if (itemId == R.id.action_bansrv) {
-            alert.setMessage(getString(R.string.ban_confirmation, selectedUser.szNickname));
-            alert.setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
-                getClient().doBanUser(selectedUser.nUserID, 0);
-                getClient().doKickUser(selectedUser.nUserID, 0);
-            });
-            alert.setNegativeButton(android.R.string.no, null);
-            alert.show();
+            kickBanHelper.confirmBan(selectedUser, 0);
         } else if (itemId == R.id.action_edit) {
             editChannelProperties(selectedChannel);
         } else if (itemId == R.id.action_edituser) {
@@ -1801,15 +1795,9 @@ private EditText newmsg;
             Intent intent = new Intent(MainActivity.this, TextMessageActivity.class);
             startActivity(intent.putExtra(TextMessageActivity.EXTRA_USERID, selectedUser.nUserID));
         } else if (itemId == R.id.action_kickchan) {
-            alert.setMessage(getString(R.string.kick_confirmation, selectedUser.szNickname));
-            alert.setPositiveButton(android.R.string.yes, (dialog, whichButton) -> getClient().doKickUser(selectedUser.nUserID, selectedUser.nChannelID));
-            alert.setNegativeButton(android.R.string.no, null);
-            alert.show();
+            kickBanHelper.confirmKick(selectedUser, selectedUser.nChannelID);
         } else if (itemId == R.id.action_kicksrv) {
-            alert.setMessage(getString(R.string.kick_confirmation, selectedUser.szNickname));
-            alert.setPositiveButton(android.R.string.yes, (dialog, whichButton) -> getClient().doKickUser(selectedUser.nUserID, 0));
-            alert.setNegativeButton(android.R.string.no, null);
-            alert.show();
+            kickBanHelper.confirmKick(selectedUser, 0);
         } else if (itemId == R.id.action_makeop) {
             if ((myuseraccount.uUserRights & UserRight.USERRIGHT_OPERATOR_ENABLE) != UserRight.USERRIGHT_NONE) {
                 getClient().doChannelOp(selectedUser.nUserID, selectedUser.nChannelID, !getClient().isChannelOperator(selectedUser.nUserID, selectedUser.nChannelID));
@@ -2154,6 +2142,7 @@ private EditText newmsg;
         service.getEventHandler().registerOnUserStateChange(this, true);
         service.getEventHandler().registerOnUserVideoCapture(this, true);
         service.getEventHandler().registerOnVoiceActivation(this, true);
+        kickBanHelper.setTeamTalkService(service);
 
         service.setOnVoiceTransmissionToggleListener(this);
         service.setOnVideoCaptureStateListener(this);
@@ -2207,6 +2196,7 @@ private EditText newmsg;
         closeFullscreenVideo();
 
         service.getEventHandler().unregisterListener(this);
+        kickBanHelper.setTeamTalkService(null);
 
         filesAdapter.setTeamTalkService(null);
         mediaAdapter.clearTeamTalkService(service);
