@@ -2,6 +2,10 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android" >
 
     <item
+        android:id="@+id/action_edit_useraccount"
+        android:title="@string/action_edit_useraccount"/>
+
+    <item
         android:id="@+id/action_share_ttfile"
         android:title="@string/action_share_ttfile"/>
 
