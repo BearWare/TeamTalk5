@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ServerPropActivity">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/activity_vertical_margin"
+        android:paddingLeft="@dimen/activity_horizontal_margin"
+        android:paddingRight="@dimen/activity_horizontal_margin"
+        android:paddingTop="@dimen/activity_vertical_margin">
+
+        <TextView
+            android:id="@+id/srvprop_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite" />
+
+        <TextView
+            android:id="@+id/srvprop_version"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:text="@string/srvprop_section_general"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <TextView
+            android:id="@+id/srvprop_name_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_name"
+            android:text="@string/srvprop_name" />
+
+        <EditText
+            android:id="@+id/srvprop_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:id="@+id/srvprop_motd_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_motd"
+            android:text="@string/srvprop_motd" />
+
+        <EditText
+            android:id="@+id/srvprop_motd"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:gravity="top|start"
+            android:importantForAutofill="no" />
+
+        <Button
+            android:id="@+id/srvprop_motd_variable_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/srvprop_motd_insert_variable" />
+
+        <TextView
+            android:id="@+id/srvprop_maxusers_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_maxusers"
+            android:text="@string/srvprop_maxusers" />
+
+        <EditText
+            android:id="@+id/srvprop_maxusers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:id="@+id/srvprop_usertimeout_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_usertimeout"
+            android:text="@string/srvprop_usertimeout" />
+
+        <EditText
+            android:id="@+id/srvprop_usertimeout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <CheckBox
+            android:id="@+id/srvprop_autosave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/srvprop_autosave" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:text="@string/srvprop_section_login"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <TextView
+            android:id="@+id/srvprop_maxloginattempts_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_maxloginattempts"
+            android:text="@string/srvprop_maxloginattempts" />
+
+        <EditText
+            android:id="@+id/srvprop_maxloginattempts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:id="@+id/srvprop_maxiplogins_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_maxiplogins"
+            android:text="@string/srvprop_maxiplogins" />
+
+        <EditText
+            android:id="@+id/srvprop_maxiplogins"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:id="@+id/srvprop_logindelay_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_logindelay"
+            android:text="@string/srvprop_logindelay" />
+
+        <EditText
+            android:id="@+id/srvprop_logindelay"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:text="@string/srvprop_section_bandwidth"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <TextView
+            android:id="@+id/srvprop_voicetx_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_voicetx"
+            android:text="@string/srvprop_voicetx" />
+
+        <EditText
+            android:id="@+id/srvprop_voicetx"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:id="@+id/srvprop_videotx_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_videotx"
+            android:text="@string/srvprop_videotx" />
+
+        <EditText
+            android:id="@+id/srvprop_videotx"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:id="@+id/srvprop_mediafiletx_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_mediafiletx"
+            android:text="@string/srvprop_mediafiletx" />
+
+        <EditText
+            android:id="@+id/srvprop_mediafiletx"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:id="@+id/srvprop_desktoptx_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_desktoptx"
+            android:text="@string/srvprop_desktoptx" />
+
+        <EditText
+            android:id="@+id/srvprop_desktoptx"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:id="@+id/srvprop_totaltx_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_totaltx"
+            android:text="@string/srvprop_totaltx" />
+
+        <EditText
+            android:id="@+id/srvprop_totaltx"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:text="@string/srvprop_section_network"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <TextView
+            android:id="@+id/srvprop_tcpport_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_tcpport"
+            android:text="@string/srvprop_tcpport" />
+
+        <EditText
+            android:id="@+id/srvprop_tcpport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:id="@+id/srvprop_udpport_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/srvprop_udpport"
+            android:text="@string/srvprop_udpport" />
+
+        <EditText
+            android:id="@+id/srvprop_udpport"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="number"
+            android:singleLine="true"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:accessibilityHeading="true"
+            android:text="@string/srvprop_section_log"
+            android:textAppearance="?android:attr/textAppearanceMedium" />
+
+        <Button
+            android:id="@+id/srvprop_logevents_btn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/srvprop_logevents" />
+
+    </LinearLayout>
+</ScrollView>
