@@ -27,6 +27,10 @@
             android:enabled="false"
             android:singleLine="true"
             android:title="Igor B. Poretsky" />
+        <EditTextPreference
+            android:enabled="false"
+            android:singleLine="true"
+            android:title="Mohamad Mehdi Hashembeigi" />
     </PreferenceCategory>
 
     <PreferenceCategory android:title="@string/pref_title_translator">
