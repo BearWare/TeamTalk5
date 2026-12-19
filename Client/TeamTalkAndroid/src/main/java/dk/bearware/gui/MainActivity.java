@@ -33,6 +33,7 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -59,6 +60,7 @@ import android.text.TextUtils;
 import android.util.Log;
 import android.util.SparseArray;
 import android.util.SparseIntArray;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -75,6 +77,7 @@ import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ExpandableListView;
+import android.widget.GridLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ListView;
@@ -82,6 +85,7 @@ import android.widget.PopupMenu;
 import android.widget.PopupMenu.OnMenuItemClickListener;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
+import android.widget.RelativeLayout;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -91,6 +95,7 @@ import androidx.annotation.OptIn;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.NotificationCompat;
+import androidx.core.view.ViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
@@ -199,11 +204,21 @@ extends AppCompatActivity
                      REQUEST_SELECT_FILE = 4;
 
     private static final String KEY_CURRENT_CHANNEL_ID = "current_channel_id";
+    private static final int LAYOUT_NORMAL = 0;
+    private static final int LAYOUT_COMPACT = 1;
+    private static final int LAYOUT_ULTRA_COMPACT = 2;
 
     CountDownTimer stats_timer = null;
     TeamTalkConnection mConnection;
     private boolean serviceBindRequested = false;
     private int savedChannelId = 0;
+    private int currentLayoutMode = LAYOUT_NORMAL;
+    private boolean currentScrollableTabs = false;
+    private boolean currentShowStats = true;
+    private int defaultIconBtnPaddingLeft, defaultIconBtnPaddingTop,
+                defaultIconBtnPaddingRight, defaultIconBtnPaddingBottom;
+    private ImageView.ScaleType defaultIconScaleType;
+    private int defaultTabPaddingTop, defaultTabPaddingBottom;
 
     // The channel currently being displayed
     Channel curchannel;
@@ -365,6 +380,26 @@ extends AppCompatActivity
 
         setupButtons();
 
+        ImageButton speakerBtn = findViewById(R.id.speakerBtn);
+        defaultIconBtnPaddingLeft = speakerBtn.getPaddingLeft();
+        defaultIconBtnPaddingTop = speakerBtn.getPaddingTop();
+        defaultIconBtnPaddingRight = speakerBtn.getPaddingRight();
+        defaultIconBtnPaddingBottom = speakerBtn.getPaddingBottom();
+        defaultIconScaleType = speakerBtn.getScaleType();
+        defaultTabPaddingTop = mTabLayout.getPaddingTop();
+        defaultTabPaddingBottom = mTabLayout.getPaddingBottom();
+
+        View mainRoot = findViewById(R.id.main_root_layout);
+        mainRoot.addOnLayoutChangeListener((v, left, top, right, bottom,
+                                            oldLeft, oldTop, oldRight, oldBottom) -> {
+            int widthPx = right - left;
+            int heightPx = bottom - top;
+            if (widthPx > 0 && heightPx > 0 &&
+                (widthPx != (oldRight - oldLeft) || heightPx != (oldBottom - oldTop))) {
+                v.post(() -> updateLayoutFromRoot(v));
+            }
+        });
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             final MediaPlayer mMediaPlayer = MediaPlayer.create(ctx, R.raw.silence);
             if (mMediaPlayer != null) {
@@ -385,6 +420,209 @@ extends AppCompatActivity
         super.onSaveInstanceState(outState);
         if (curchannel != null) {
             outState.putInt(KEY_CURRENT_CHANNEL_ID, curchannel.nChannelID);
+        }
+    }
+
+    @Override
+    public void onConfigurationChanged(@NonNull Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        ViewCompat.requestApplyInsets(getWindow().getDecorView());
+        View mainRoot = findViewById(R.id.main_root_layout);
+        if (mainRoot != null) {
+            mainRoot.post(() -> updateLayoutFromRoot(mainRoot));
+        }
+    }
+
+    @Override
+    public void onMultiWindowModeChanged(boolean isInMultiWindowMode, @NonNull Configuration newConfig) {
+        super.onMultiWindowModeChanged(isInMultiWindowMode, newConfig);
+        ViewCompat.requestApplyInsets(getWindow().getDecorView());
+        View mainRoot = findViewById(R.id.main_root_layout);
+        if (mainRoot != null) {
+            mainRoot.post(() -> updateLayoutFromRoot(mainRoot));
+        }
+    }
+
+    private void updateLayoutFromRoot(View mainRoot) {
+        if (mainRoot == null)
+            return;
+        int widthPx = mainRoot.getWidth();
+        int heightPx = mainRoot.getHeight();
+        if (widthPx <= 0 || heightPx <= 0)
+            return;
+        float density = getResources().getDisplayMetrics().density;
+        int widthDp = Math.round(widthPx / density);
+        int heightDp = Math.round(heightPx / density);
+        updateLayoutForDimensions(widthDp, heightDp);
+    }
+
+    private static GridLayout.LayoutParams gridParams(int width, int height,
+                                                      int row, int col,
+                                                      float colWeight, int gravity) {
+        GridLayout.Spec rowSpec = GridLayout.spec(row);
+        GridLayout.Spec colSpec = (colWeight > 0f)
+                ? GridLayout.spec(col, colWeight)
+                : GridLayout.spec(col);
+        GridLayout.LayoutParams lp = new GridLayout.LayoutParams(rowSpec, colSpec);
+        lp.width = width;
+        lp.height = height;
+        lp.setGravity(gravity);
+        return lp;
+    }
+
+    private void updateLayoutForDimensions(int widthDp, int heightDp) {
+        if (widthDp <= 0 || heightDp <= 0)
+            return;
+        int mode;
+        if (heightDp < 230) {
+            mode = LAYOUT_ULTRA_COMPACT;
+        } else if (heightDp < 430 || widthDp < 300) {
+            mode = LAYOUT_COMPACT;
+        } else {
+            mode = LAYOUT_NORMAL;
+        }
+        boolean scrollableTabs = (mode == LAYOUT_ULTRA_COMPACT) || (widthDp < 360);
+        boolean showStats = (mode == LAYOUT_NORMAL) ||
+                            (mode == LAYOUT_COMPACT && widthDp >= 520);
+
+        if (mode == currentLayoutMode &&
+            scrollableTabs == currentScrollableTabs &&
+            showStats == currentShowStats) {
+            return;
+        }
+
+        currentLayoutMode = mode;
+        currentScrollableTabs = scrollableTabs;
+        currentShowStats = showStats;
+
+        View statsGrid = findViewById(R.id.stats_grid);
+        GridLayout audioGrid = findViewById(R.id.audio_controls_grid);
+        View volText = findViewById(R.id.vollevel_text);
+        View masterSeek = findViewById(R.id.master_volSeekBar);
+        View micText = findViewById(R.id.miclevel_text);
+        View micSeek = findViewById(R.id.mic_gainSeekBar);
+        ImageButton speakerBtn = findViewById(R.id.speakerBtn);
+        ImageButton voxSwitch = findViewById(R.id.voxSwitch);
+        Button txBtn = findViewById(R.id.transmit_voice);
+
+        if (statsGrid == null || audioGrid == null || speakerBtn == null || voxSwitch == null || txBtn == null)
+            return;
+
+        float density = getResources().getDisplayMetrics().density;
+        int dp4 = Math.round(4 * density);
+
+        statsGrid.setVisibility(showStats ? View.VISIBLE : View.GONE);
+        mTabLayout.setTabMode(scrollableTabs ? TabLayout.MODE_SCROLLABLE : TabLayout.MODE_FIXED);
+        int tabPadTop = (mode == LAYOUT_NORMAL) ? defaultTabPaddingTop : 0;
+        int tabPadBottom = (mode == LAYOUT_NORMAL) ? defaultTabPaddingBottom : 0;
+        mTabLayout.setPadding(mTabLayout.getPaddingLeft(), tabPadTop, mTabLayout.getPaddingRight(), tabPadBottom);
+
+        audioGrid.setColumnCount(GridLayout.UNDEFINED);
+        audioGrid.setRowCount(GridLayout.UNDEFINED);
+
+        if (mode == LAYOUT_NORMAL) {
+            RelativeLayout.LayoutParams gridLp = new RelativeLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            gridLp.addRule(RelativeLayout.CENTER_HORIZONTAL);
+            gridLp.addRule(RelativeLayout.CENTER_VERTICAL);
+            audioGrid.setLayoutParams(gridLp);
+
+            volText.setVisibility(View.VISIBLE);
+            masterSeek.setVisibility(View.VISIBLE);
+            micText.setVisibility(View.VISIBLE);
+
+            volText.setLayoutParams(gridParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    0, 0, 0f, Gravity.CENTER));
+            masterSeek.setLayoutParams(gridParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    1, 0, 0f, Gravity.CENTER_HORIZONTAL));
+            speakerBtn.setScaleType(defaultIconScaleType);
+            speakerBtn.setAdjustViewBounds(false);
+            speakerBtn.setPadding(defaultIconBtnPaddingLeft, defaultIconBtnPaddingTop,
+                    defaultIconBtnPaddingRight, defaultIconBtnPaddingBottom);
+            speakerBtn.setLayoutParams(gridParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    2, 0, 0f, Gravity.CENTER));
+
+            micText.setLayoutParams(gridParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    3, 0, 0f, Gravity.CENTER));
+            micSeek.setLayoutParams(gridParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    4, 0, 0f, Gravity.CENTER_HORIZONTAL));
+            voxSwitch.setScaleType(defaultIconScaleType);
+            voxSwitch.setAdjustViewBounds(false);
+            voxSwitch.setPadding(defaultIconBtnPaddingLeft, defaultIconBtnPaddingTop,
+                    defaultIconBtnPaddingRight, defaultIconBtnPaddingBottom);
+            voxSwitch.setLayoutParams(gridParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    5, 0, 0f, Gravity.CENTER));
+
+            audioGrid.setColumnCount(1);
+            audioGrid.setRowCount(6);
+
+            int txSize = Math.round(100 * density);
+            RelativeLayout.LayoutParams txLp = new RelativeLayout.LayoutParams(txSize, txSize);
+            txLp.addRule(RelativeLayout.ALIGN_PARENT_END);
+            txLp.addRule(RelativeLayout.CENTER_VERTICAL);
+            txBtn.setLayoutParams(txLp);
+        } else {
+            RelativeLayout.LayoutParams gridLp = new RelativeLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            gridLp.addRule(RelativeLayout.CENTER_VERTICAL);
+            gridLp.addRule(RelativeLayout.START_OF, R.id.transmit_voice);
+            if (showStats) {
+                gridLp.addRule(RelativeLayout.END_OF, R.id.stats_grid);
+            } else {
+                gridLp.addRule(RelativeLayout.ALIGN_PARENT_START);
+            }
+            gridLp.setMarginEnd(dp4);
+            audioGrid.setLayoutParams(gridLp);
+
+            boolean showSliders = (mode == LAYOUT_COMPACT);
+            volText.setVisibility(showSliders ? View.VISIBLE : View.GONE);
+            masterSeek.setVisibility(showSliders ? View.VISIBLE : View.GONE);
+            micText.setVisibility(showSliders ? View.VISIBLE : View.GONE);
+
+            int iconSize = Math.round(40 * density);
+            volText.setLayoutParams(gridParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    0, 0, 1f, Gravity.CENTER_HORIZONTAL));
+            masterSeek.setLayoutParams(gridParams(0, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    1, 0, 1f, Gravity.FILL_HORIZONTAL));
+            speakerBtn.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            speakerBtn.setAdjustViewBounds(true);
+            speakerBtn.setPadding(dp4, dp4, dp4, dp4);
+            speakerBtn.setLayoutParams(gridParams(iconSize, iconSize,
+                    2, 0, 1f, Gravity.CENTER_HORIZONTAL));
+
+            micText.setLayoutParams(gridParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    0, 1, 1f, Gravity.CENTER_HORIZONTAL));
+            micSeek.setLayoutParams(gridParams(0, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    1, 1, 1f, Gravity.FILL_HORIZONTAL));
+            voxSwitch.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            voxSwitch.setAdjustViewBounds(true);
+            voxSwitch.setPadding(dp4, dp4, dp4, dp4);
+            voxSwitch.setLayoutParams(gridParams(iconSize, iconSize,
+                    2, 1, 1f, Gravity.CENTER_HORIZONTAL));
+
+            audioGrid.setColumnCount(2);
+            audioGrid.setRowCount(3);
+
+            int txWidth = Math.round((mode == LAYOUT_ULTRA_COMPACT ? 64 : 68) * density);
+            int txHeight = Math.round((mode == LAYOUT_ULTRA_COMPACT ? 40 : 56) * density);
+            RelativeLayout.LayoutParams txLp = new RelativeLayout.LayoutParams(txWidth, txHeight);
+            txLp.addRule(RelativeLayout.ALIGN_PARENT_END);
+            txLp.addRule(RelativeLayout.CENTER_VERTICAL);
+            txBtn.setLayoutParams(txLp);
+        }
+
+        if (mode == LAYOUT_ULTRA_COMPACT) {
+            micSeek.setVisibility(View.GONE);
+        } else if (isServiceBound()) {
+            adjustVoiceGain();
+        } else {
+            micSeek.setVisibility(View.VISIBLE);
         }
     }
 
@@ -2030,7 +2268,8 @@ private EditText newmsg;
 
         // if channel has audio configuration enabled then we should switch to AGC
 
-        boolean showMicSeekBar = mychannel == null || !mychannel.audiocfg.bEnableAGC ||  getService().isVoiceActivationEnabled();
+        boolean showMicSeekBar = (currentLayoutMode != LAYOUT_ULTRA_COMPACT) &&
+                (mychannel == null || !mychannel.audiocfg.bEnableAGC || getService().isVoiceActivationEnabled());
 
         findViewById(R.id.mic_gainSeekBar).setVisibility(showMicSeekBar ? View.VISIBLE : View.GONE);
     }
