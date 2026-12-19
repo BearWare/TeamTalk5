@@ -97,6 +97,7 @@ public class UserAccountsActivity extends AppCompatActivity implements
             UserRight.USERRIGHT_TEXTMESSAGE_CHANNEL;
 
     private static final String TTFILES_DIR = "ttfiles";
+    private static final int REQUEST_EDIT_ACCOUNT = 1;
 
     private TeamTalkConnection mConnection;
     private UserAccountAdapter adapter;
@@ -229,8 +230,28 @@ public class UserAccountsActivity extends AppCompatActivity implements
     }
 
     private String getUserTypeName(UserAccount account) {
-        return getString((account.uUserType & UserType.USERTYPE_ADMIN) != UserType.USERTYPE_NONE ?
-                R.string.useraccount_type_admin : R.string.useraccount_type_default);
+        if ((account.uUserType & UserType.USERTYPE_ADMIN) != UserType.USERTYPE_NONE)
+            return getString(R.string.useraccount_type_admin);
+        if ((account.uUserType & UserType.USERTYPE_DEFAULT) != UserType.USERTYPE_NONE)
+            return getString(R.string.useraccount_type_default);
+        return getString(R.string.useraccount_type_disabled);
+    }
+
+    private void editAccount(UserAccount account) {
+        Intent intent = new Intent(this, EditUserAccountActivity.class);
+        startActivityForResult(EditUserAccountActivity.putAccount(intent, account), REQUEST_EDIT_ACCOUNT);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQUEST_EDIT_ACCOUNT && resultCode == RESULT_OK) {
+            UserAccount account = EditUserAccountActivity.getAccount(data);
+            if (account != null) {
+                updateAccount(account);
+                announce(getString(R.string.useraccount_saved, account.szUsername));
+            }
+        }
     }
 
     private String getAccountDescription(UserAccount account) {
@@ -248,7 +269,10 @@ public class UserAccountsActivity extends AppCompatActivity implements
         actions.inflate(R.menu.useraccount_actions);
         actions.setOnMenuItemClickListener(item -> {
             int itemId = item.getItemId();
-            if (itemId == R.id.action_share_ttfile) {
+            if (itemId == R.id.action_edit_useraccount) {
+                editAccount(account);
+                return true;
+            } else if (itemId == R.id.action_share_ttfile) {
                 shareTTFile(account);
                 return true;
             } else if (itemId == R.id.action_delete_useraccount) {
@@ -488,6 +512,12 @@ public class UserAccountsActivity extends AppCompatActivity implements
 
                 // expose the row's actions in TalkBack's actions menu
                 View row = convertView;
+                ViewCompat.replaceAccessibilityAction(row,
+                        new AccessibilityActionCompat(R.id.action_edit_useraccount, null),
+                        getString(R.string.action_edit_useraccount), (v, args) -> {
+                            editAccount(account);
+                            return true;
+                        });
                 ViewCompat.replaceAccessibilityAction(row,
                         new AccessibilityActionCompat(R.id.action_share_ttfile, null),
                         getString(R.string.action_share_ttfile), (v, args) -> {
