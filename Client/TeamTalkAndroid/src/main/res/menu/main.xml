@@ -55,6 +55,10 @@
         app:showAsAction="ifRoom|withText"
         android:title="@string/online_users"/>
     <item
+        android:id="@+id/action_user_accounts"
+        app:showAsAction="never"
+        android:title="@string/action_user_accounts"/>
+    <item
         android:id="@+id/action_broadcast"
         app:showAsAction="ifRoom|withText"
         android:title="@string/action_broadcast"/>

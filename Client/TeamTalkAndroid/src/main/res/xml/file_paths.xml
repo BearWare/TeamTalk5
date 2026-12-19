@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- .tt files generated for sharing user accounts -->
+    <cache-path name="ttfiles" path="ttfiles/" />
+</paths>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    tools:context=".UserAccountsActivity">
+
+    <Button
+        android:id="@+id/add_useraccount_btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/action_add_useraccount" />
+
+    <TextView
+        android:id="@+id/useraccounts_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:accessibilityLiveRegion="polite" />
+
+    <TextView
+        android:id="@+id/useraccounts_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/useraccounts_empty"
+        android:visibility="gone" />
+
+    <ListView
+        android:id="@+id/useraccounts_list"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/useraccounts_list_desc" />
+
+</LinearLayout>
