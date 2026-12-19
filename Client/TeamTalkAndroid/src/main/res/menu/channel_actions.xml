@@ -7,6 +7,9 @@
     <item
         android:id="@+id/action_move"
         android:title="@string/action_move"/>
+    <item
+        android:id="@+id/action_move_users_here"
+        android:title="@string/action_move_users_here"/>
 
     <item
         android:id="@+id/action_remove"

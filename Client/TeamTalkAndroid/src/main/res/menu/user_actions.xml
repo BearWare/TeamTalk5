@@ -32,4 +32,8 @@
         android:id="@+id/action_select"
         android:title="@string/action_select"/>
 
+    <item
+        android:id="@+id/action_move_user"
+        android:title="@string/action_move_user"/>
+
 </menu>

@@ -28,4 +28,8 @@
         android:id="@+id/action_makeop"
         android:title="@string/action_make_operator"/>
 
+    <item
+        android:id="@+id/action_move_user"
+        android:title="@string/action_move_user"/>
+
 </menu>
