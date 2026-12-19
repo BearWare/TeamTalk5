@@ -65,6 +65,7 @@ import dk.bearware.backend.TeamTalkConnectionListener;
 import dk.bearware.backend.TeamTalkConstants;
 import dk.bearware.backend.TeamTalkService;
 import dk.bearware.data.Preferences;
+import dk.bearware.data.ServerEntry;
 import dk.bearware.data.TTSWrapper;
 
 /**
@@ -91,7 +92,7 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
     }
 
     TeamTalkBase getClient() {
-        return getService().getTTInstance();
+        return (mConnection != null) ? mConnection.getClient() : null;
     }
 
     @Override
@@ -192,12 +193,15 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
     }
 
     void updateSettings() {
+        if (mConnection == null || !mConnection.isBound() || getClient() == null)
+            return;
 
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
 
         User myself = getService().getUsers().get(getClient().getMyUserID());
         if (myself != null) {
-            String nickname = getService().getServerEntry().nickname;
+            ServerEntry serverEntry = getService().getServerEntry();
+            String nickname = (serverEntry != null) ? serverEntry.nickname : "";
             if (TextUtils.isEmpty(nickname)) {
                 nickname = prefs.getString(Preferences.PREF_GENERAL_NICKNAME, "");
             }
@@ -205,7 +209,7 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
                 getClient().doChangeNickname(nickname);
             }
             int statusmode = (myself.nStatusMode & ~TeamTalkConstants.STATUSMODE_GENDER_MASK);
-            String statusmsg = getService().getServerEntry().statusmsg;
+            String statusmsg = (serverEntry != null) ? serverEntry.statusmsg : "";
             if (TextUtils.isEmpty(statusmsg)) {
                 statusmsg = prefs.getString(Preferences.PREF_GENERAL_STATUSMSG, "");
             }

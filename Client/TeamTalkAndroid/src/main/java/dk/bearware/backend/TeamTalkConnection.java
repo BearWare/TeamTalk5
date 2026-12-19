@@ -27,6 +27,7 @@ import dk.bearware.TeamTalkBase;
 import android.content.ComponentName;
 import android.content.ServiceConnection;
 import android.os.IBinder;
+import android.os.Looper;
 import android.util.Log;
 
 public class TeamTalkConnection implements ServiceConnection {
@@ -49,6 +50,7 @@ public class TeamTalkConnection implements ServiceConnection {
 
         synchronized (waitService) {
             ttservice = binder.getService();
+            bound = true;
             waitService.notifyAll();
         }
 
@@ -57,47 +59,62 @@ public class TeamTalkConnection implements ServiceConnection {
                 " running v. " + TeamTalkBase.getVersion() + " connected";
         Log.i(TAG, s);
 
-        setBound(true);
         ttlistener.onServiceConnected(ttservice);
     }
 
     @Override
     public void onServiceDisconnected(ComponentName arg0) {
-        ttlistener.onServiceDisconnected(ttservice);
-        setBound(false);
-        
-        String s = "TeamTalk instance 0x" +
-            Integer.toHexString(ttservice.getTTInstance().hashCode() & 0xFFFFFFFF) +
-            " disconnected";
-        Log.i(TAG, s);
-
+        TeamTalkService disconnectedService;
         synchronized (waitService) {
+            disconnectedService = ttservice;
             ttservice = null;
+            bound = false;
+        }
+
+        if (disconnectedService != null) {
+            ttlistener.onServiceDisconnected(disconnectedService);
+
+            String s = "TeamTalk instance 0x" +
+                Integer.toHexString(disconnectedService.getTTInstance().hashCode() & 0xFFFFFFFF) +
+                " disconnected";
+            Log.i(TAG, s);
         }
     }
 
     public TeamTalkService getService() {
         synchronized (waitService) {
             if (ttservice == null) {
+                if (Looper.myLooper() == Looper.getMainLooper()) {
+                    Log.w(TAG, "getService() called on main thread while service is not connected");
+                    return null;
+                }
                 try {
                     waitService.wait();
                 } catch (InterruptedException e) {
                     throw new RuntimeException(e);
                 }
             }
+            return ttservice;
         }
-        return ttservice;
     }
 
     public TeamTalkBase getClient() {
-        return getService().getTTInstance();
+        TeamTalkService service = getService();
+        return (service != null) ? service.getTTInstance() : null;
     }
 
-    boolean bound = false;
+    volatile boolean bound = false;
     public void setBound(boolean bound) {
-        this.bound = bound;
+        synchronized (waitService) {
+            this.bound = bound;
+            if (!bound) {
+                ttservice = null;
+            }
+        }
     }
     public boolean isBound() {
-        return bound;
+        synchronized (waitService) {
+            return bound && (ttservice != null);
+        }
     }
 }

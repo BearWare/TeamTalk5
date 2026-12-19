@@ -198,8 +198,12 @@ extends AppCompatActivity
                      REQUEST_EDITUSER = 3,
                      REQUEST_SELECT_FILE = 4;
 
+    private static final String KEY_CURRENT_CHANNEL_ID = "current_channel_id";
+
     CountDownTimer stats_timer = null;
     TeamTalkConnection mConnection;
+    private boolean serviceBindRequested = false;
+    private int savedChannelId = 0;
 
     // The channel currently being displayed
     Channel curchannel;
@@ -301,6 +305,9 @@ extends AppCompatActivity
         mSensorManager = (SensorManager) getSystemService(SENSOR_SERVICE);
         mSensor = mSensorManager.getDefaultSensor(Sensor.TYPE_PROXIMITY);
         restarting = (savedInstanceState != null);
+        if (savedInstanceState != null) {
+            savedChannelId = savedInstanceState.getInt(KEY_CURRENT_CHANNEL_ID, 0);
+        }
         accessibilityAssistant = new AccessibilityAssistant(this);
         audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         if (CommunicationDeviceHelper.isSupported()) {
@@ -359,10 +366,11 @@ extends AppCompatActivity
         setupButtons();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            final MediaPlayer mMediaPlayer;
-            mMediaPlayer = MediaPlayer.create(ctx, R.raw.silence);
-            mMediaPlayer.setOnCompletionListener(mediaPlayer -> mMediaPlayer.release());
-            mMediaPlayer.start();
+            final MediaPlayer mMediaPlayer = MediaPlayer.create(ctx, R.raw.silence);
+            if (mMediaPlayer != null) {
+                mMediaPlayer.setOnCompletionListener(mediaPlayer -> mMediaPlayer.release());
+                mMediaPlayer.start();
+            }
         }
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -370,6 +378,14 @@ extends AppCompatActivity
                 handleBackNavigation();
             }
         });
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (curchannel != null) {
+            outState.putInt(KEY_CURRENT_CHANNEL_ID, curchannel.nChannelID);
+        }
     }
 
     @Override
@@ -381,6 +397,9 @@ extends AppCompatActivity
 
     @Override
     public boolean onPrepareOptionsMenu(Menu menu) {
+        if (!isServiceBound()) {
+            return false;
+        }
         UserAccount myuseraccount = new UserAccount();
         getClient().getMyUserAccount(myuseraccount);
         MediaFileInfo mfi = getService().currentMediaFileInfo;
@@ -415,6 +434,16 @@ extends AppCompatActivity
     public boolean onOptionsItemSelected(MenuItem item) {
         AlertDialog.Builder alert = new AlertDialog.Builder(this);
         int itemId = item.getItemId();
+        if (itemId == R.id.action_settings) {
+            Intent intent = new Intent(MainActivity.this, PreferencesActivity.class);
+            startActivity(intent);
+            return true;
+        } else if (itemId == android.R.id.home) {
+            handleBackNavigation();
+            return true;
+        } else if (!isServiceBound()) {
+            return true;
+        }
         if (itemId == R.id.action_join) {
             if (curchannel != null)
                 joinChannel(curchannel);
@@ -466,16 +495,11 @@ extends AppCompatActivity
             intent = intent.putExtra(ChannelPropActivity.EXTRA_PARENTID, parent_chan_id);
 
             startActivityForResult(intent, REQUEST_NEWCHANNEL);
-        } else if (itemId == R.id.action_settings) {
-            Intent intent = new Intent(MainActivity.this, PreferencesActivity.class);
-            startActivity(intent);
         } else if (itemId == R.id.action_statusnick) {
             showChangeNicknameStatusDialog();
         } else if (itemId == R.id.action_online_users) {
             Intent intent = new Intent(MainActivity.this, OnlineUsersActivity.class);
             startActivity(intent);
-        } else if (itemId == android.R.id.home) {
-            handleBackNavigation();
         } else {
             return super.onOptionsItemSelected(item);
         }
@@ -489,7 +513,7 @@ extends AppCompatActivity
         } 
         
         // 2. Navigate upward safely
-        else if (curchannel != null) {
+        else if (curchannel != null && isServiceBound()) {
             setCurrentChannel(getService().getChannels().get(curchannel.nParentID));
             channelsAdapter.notifyDataSetChanged();
         } 
@@ -513,8 +537,11 @@ extends AppCompatActivity
     }
 
     private void showChangeNicknameStatusDialog() {
+        if (!isServiceBound())
+            return;
         User myself = getService().getUsers().get(getClient().getMyUserID());
-        if (myself == null) {
+        ServerEntry serverEntry = getService().getServerEntry();
+        if (myself == null || serverEntry == null) {
             Toast.makeText(this, R.string.text_con_cmderr, Toast.LENGTH_SHORT).show();
             return;
         }
@@ -532,7 +559,6 @@ extends AppCompatActivity
         EditText statusMessageInput = layout.findViewById(R.id.status_message_input);
         RadioGroup modeGroup = layout.findViewById(R.id.mode_group);
 
-        ServerEntry serverEntry = getService().getServerEntry();
         nicknameInput.setText(serverEntry.nickname);
         nicknameInput.setSelection(nicknameInput.getText().length());
         statusMessageInput.setText(serverEntry.statusmsg);
@@ -572,9 +598,11 @@ extends AppCompatActivity
     }
 
     private void applyNicknameStatusChange(String nickname, int mode, String statusMessage) {
+        if (!isServiceBound())
+            return;
         User myself = getService().getUsers().get(getClient().getMyUserID());
         ServerEntry serverEntry = getService().getServerEntry();
-        if (myself == null)
+        if (myself == null || serverEntry == null)
             return;
 
         serverEntry.nickname = nickname;
@@ -605,10 +633,11 @@ extends AppCompatActivity
             // Bind to LocalService
             Intent intent = new Intent(ctx, TeamTalkService.class);
             Log.d(TAG, "Binding TeamTalk service");
-            if(!bindService(intent, mConnection, Context.BIND_AUTO_CREATE))
+            serviceBindRequested = bindService(intent, mConnection, Context.BIND_AUTO_CREATE);
+            if (!serviceBindRequested)
                 Log.e(TAG, "Failed to bind to TeamTalk service");
         }
-        else {
+        else if (isServiceBound()) {
             adjustSoundSystem();
             if (prefs.get(Preferences.PREF_SOUNDSYSTEM_BLUETOOTH_HEADSET, false)) {
                 if (Permissions.BLUETOOTH.request(this))
@@ -762,6 +791,7 @@ extends AppCompatActivity
                 onServiceDisconnected(getService());
                 unbindService(mConnection);
                 mConnection.setBound(false);
+                serviceBindRequested = false;
             }
             notificationManager.cancelAll();
             mViewPager.removeOnPageChangeListener(mSectionsPagerAdapter);
@@ -771,6 +801,21 @@ extends AppCompatActivity
     @Override
     protected void onDestroy() {
         closeFullscreenVideo();
+        if (stats_timer != null) {
+            stats_timer.cancel();
+            stats_timer = null;
+        }
+        if (audioIcons != null) {
+            audioIcons.release();
+            audioIcons = null;
+        }
+        if (ttsWrapper != null) {
+            ttsWrapper.shutdown();
+            ttsWrapper = null;
+        }
+        if (mViewPager != null && mSectionsPagerAdapter != null) {
+            mViewPager.removeOnPageChangeListener(mSectionsPagerAdapter);
+        }
         super.onDestroy();
 
         if (audioDeviceCallback != null)
@@ -781,12 +826,19 @@ extends AppCompatActivity
             isProximitySensorRegistered = false;
         }
         // Unbind from the service
-        if(mConnection.isBound()) {
+        if (mConnection.isBound()) {
             Log.d(TAG, "Unbinding TeamTalk service");
             // no double unregister on ttservice (see onStop())
             onServiceDisconnected(getService());
             unbindService(mConnection);
             mConnection.setBound(false);
+            serviceBindRequested = false;
+        } else if (serviceBindRequested) {
+            try {
+                unbindService(mConnection);
+            } catch (IllegalArgumentException ignored) {
+            }
+            serviceBindRequested = false;
         }
 
         Log.d(TAG, "Activity destroyed " + this.hashCode());
@@ -813,6 +865,9 @@ extends AppCompatActivity
     }
 
     private boolean startFileUpload(String path) {
+        if (!isServiceBound() || curchannel == null) {
+            return false;
+        }
         String remoteName = filesAdapter.getRemoteName(path);
         if (remoteName != null) {
             Toast.makeText(this, getString(R.string.remote_file_exists, remoteName), Toast.LENGTH_LONG).show();
@@ -1005,6 +1060,8 @@ extends AppCompatActivity
     }
 
     private void leaveChannel() {
+        if (!isServiceBound())
+            return;
         getClient().doLeaveChannel();
         accessibilityAssistant.lockEvents();
         channelsAdapter.notifyDataSetChanged();
@@ -1012,6 +1069,8 @@ extends AppCompatActivity
     }
 
     private void joinChannelUnsafe(Channel channel, String passwd) {
+        if (!isServiceBound())
+            return;
         int cmdid = getClient().doJoinChannelByID(channel.nChannelID, passwd);
         if(cmdid>0) {
             activecmds.put(cmdid, CmdComplete.CMD_COMPLETE_JOIN);
@@ -1112,6 +1171,8 @@ extends AppCompatActivity
     }
 
     private boolean isVisibleChannel(int chanid) {
+        if (!isServiceBound())
+            return false;
         if (curchannel != null) {
             if (curchannel.nParentID == chanid)
                 return true;
@@ -1184,6 +1245,8 @@ private EditText newmsg;
         }
 
         private void sendMsgToChannel() {
+            if (mainActivity == null || !mainActivity.isServiceBound())
+                return;
             String text = newmsg.getText().toString();
             if (text.isEmpty())
                 return;
@@ -1271,6 +1334,9 @@ private EditText newmsg;
 
         @Override
         public void onDestroyView() {
+            if (mainActivity != null && mainActivity.mediaFragment == this) {
+                mainActivity.mediaFragment = null;
+            }
             toggleVideoBtn = null;
             switchCameraBtn = null;
             localCameraContainer = null;
@@ -1343,6 +1409,11 @@ private EditText newmsg;
             stickychannels.clear();
             currentusers.clear();
 
+            if (!isServiceBound()) {
+                super.notifyDataSetChanged();
+                return;
+            }
+
             int chanid;
             if(curchannel != null) {
                 chanid = curchannel.nChannelID;
@@ -1408,7 +1479,7 @@ private EditText newmsg;
 
             if ((curchannel != null) && (curchannel.nParentID > 0)) {
                 if(position == 0) {
-                    Channel parent = getService().getChannels().get(curchannel.nParentID);
+                    Channel parent = isServiceBound() ? getService().getChannels().get(curchannel.nParentID) : null;
 
                     if(parent != null)
                         return parent;
@@ -1475,7 +1546,7 @@ private EditText newmsg;
 
                         parenttopic.setText(channel.szTopic);
 
-                        int parentusers = Utils.getUsers(channel.nChannelID, getService().getUsers()).size();
+                        int parentusers = isServiceBound() ? Utils.getUsers(channel.nChannelID, getService().getUsers()).size() : 0;
                         parentpopulation.setText((parentusers > 0) ? String.format(Locale.ROOT, "(%d)", parentusers) : "");
 
                         break;
@@ -1504,7 +1575,8 @@ private EditText newmsg;
                         if(channel.nParentID == 0) {
                             // show server name as channel name for root channel
                             ServerProperties srvprop = new ServerProperties();
-                            getClient().getServerProperties(srvprop);
+                            if (isServiceBound())
+                                getClient().getServerProperties(srvprop);
                             name.setText(srvprop.szServerName);
                         }
                         else {
@@ -1519,10 +1591,10 @@ private EditText newmsg;
                         };
                         join.setOnClickListener(listener);
                         join.setAccessibilityDelegate(accessibilityAssistant);
-                        join.setEnabled(channel.nChannelID != getClient().getMyChannelID());
+                        join.setEnabled(!isServiceBound() || channel.nChannelID != getClient().getMyChannelID());
 
                         if (channel.nMaxUsers > 0) {
-                            int population = Utils.getUsers(channel.nChannelID, getService().getUsers()).size();
+                            int population = isServiceBound() ? Utils.getUsers(channel.nChannelID, getService().getUsers()).size() : 0;
                             ((TextView)convertView.findViewById(R.id.population)).setText((population > 0) ? String.format(Locale.ROOT, "(%d)", population) : "");
                         }
 
@@ -1551,7 +1623,7 @@ private EditText newmsg;
                 status.setText(user.szStatusMsg);
                 
                 boolean selected = userIDS.contains(user.nUserID);
-                boolean isOperator = getClient().isChannelOperator(user.nUserID, user.nChannelID);
+                boolean isOperator = isServiceBound() && getClient().isChannelOperator(user.nUserID, user.nChannelID);
                 boolean isAdmin = (user.uUserType & UserType.USERTYPE_ADMIN) != 0;
                 boolean talking = (user.uUserState & UserState.USERSTATE_VOICE) != 0;
                 boolean female = (user.nStatusMode & TeamTalkConstants.STATUSMODE_FEMALE) != 0;
@@ -1560,7 +1632,7 @@ private EditText newmsg;
                 boolean isStreaming = (user.nStatusMode & TeamTalkConstants.STATUSMODE_STREAM_MEDIAFILE) != 0;
                 int icon_resource;
                 
-                if(user.nUserID == getService().getTTInstance().getMyUserID()) {
+                if(isServiceBound() && user.nUserID == getClient().getMyUserID()) {
                     talking = getService().isVoiceTransmitting();
                 }
 
@@ -1629,7 +1701,7 @@ private EditText newmsg;
                 
                 public void onTick(long millisUntilFinished) {
                 
-                    if (accessibilityAssistant.isUiUpdateDiscouraged())
+                    if (accessibilityAssistant.isUiUpdateDiscouraged() || !isServiceBound())
                         return;
                     filesAdapter.performPendingUpdate();
 
@@ -1709,6 +1781,8 @@ private EditText newmsg;
     List<Integer> userIDS = new ArrayList<>();
 
     private boolean onChannelItemLongClick(Object item, View v) {
+        if (!isServiceBound())
+            return false;
         UserAccount myuseraccount = new UserAccount();
         getClient().getMyUserAccount(myuseraccount);
 
@@ -1766,6 +1840,8 @@ private EditText newmsg;
 
     @Override
     public boolean onMenuItemClick(MenuItem item) {
+        if (!isServiceBound())
+            return false;
         AlertDialog.Builder alert = new AlertDialog.Builder(this);
 
         UserAccount myuseraccount = new UserAccount();
@@ -1876,7 +1952,7 @@ private EditText newmsg;
 
     @SuppressWarnings("deprecation")
     private void adjustSoundSystem() {
-        if (audioManager.isBluetoothA2dpOn())
+        if (!isServiceBound() || audioManager.isBluetoothA2dpOn())
             return;
         boolean voiceProcessing = prefs.get(Preferences.PREF_SOUNDSYSTEM_VOICEPROCESSING, false);
         audioManager.setMode(voiceProcessing ?
@@ -1949,6 +2025,8 @@ private EditText newmsg;
     }
 
     private void adjustVoiceGain() {
+        if (!isServiceBound())
+            return;
 
         // if channel has audio configuration enabled then we should switch to AGC
 
@@ -1972,6 +2050,8 @@ private EditText newmsg;
 
             @Override
             public boolean onTouch(View v, MotionEvent event) {
+                if (!isServiceBound())
+                    return true;
                 boolean tx = event.getAction() != MotionEvent.ACTION_UP;
 
                 if(tx != tx_state) {
@@ -1998,6 +2078,8 @@ private EditText newmsg;
 
             @Override
             public void onClick(View v) {
+                if (!isServiceBound())
+                    return;
                 if(System.currentTimeMillis() - tx_down_start < 800) {
                     tx_state = true;
                     tx_down_start = 0;
@@ -2024,6 +2106,8 @@ private EditText newmsg;
         SeekBar.OnSeekBarChangeListener volListener = new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                if (!fromUser || !isServiceBound())
+                    return;
                 if (seekBar == masterSeekBar) {
                     if (getService().isMute()) {
                         getService().setMute(false);
@@ -2099,9 +2183,15 @@ private EditText newmsg;
         this.users = new HashMap<>(service.getUsers());
 
         int mychanid = getClient().getMyChannelID();
-        if (mychanid > 0) {
+        Channel displayChannel = (savedChannelId > 0) ? service.getChannels().get(savedChannelId) : null;
+        if (displayChannel != null) {
+            setCurrentChannel(displayChannel);
+        } else if (mychanid > 0) {
             setCurrentChannel(service.getChannels().get(mychanid));
+        } else {
+            invalidateOptionsMenu();
         }
+        savedChannelId = 0;
 
         setMyChannel(service.getChannels().get(mychanid));
 
@@ -2222,12 +2312,16 @@ private EditText newmsg;
         closeTeamTalkService(service);
     }
 
+    boolean isServiceBound() {
+        return (mConnection != null) && mConnection.isBound() && (mConnection.getClient() != null);
+    }
+
     TeamTalkService getService() {
         return mConnection.getService();
     }
 
     TeamTalkBase getClient() {
-        return getService().getTTInstance();
+        return (mConnection != null) ? mConnection.getClient() : null;
     }
 
     @Override

@@ -70,7 +70,7 @@ public class ServerEntryActivity extends AppCompatActivity
     }
 
     TeamTalkBase getClient() {
-        return getService().getTTInstance();
+        return (mConnection != null) ? mConnection.getClient() : null;
     }
 
     @Override
@@ -214,7 +214,9 @@ public class ServerEntryActivity extends AppCompatActivity
 
     private void unbindFromTeamTalkService() {
         if (mConnection.isBound()) {
-            getService().resetState();
+            if (isFinishing()) {
+                getService().resetState();
+            }
             onServiceDisconnected(getService());
             unbindService(mConnection);
             mConnection.setBound(false);
@@ -245,6 +247,9 @@ public class ServerEntryActivity extends AppCompatActivity
 
     private void connectToServer() {
         serverentry = getServerEntry();
+        if (mConnection == null || !mConnection.isBound() || getService() == null) {
+            return;
+        }
         getService().setServerEntry(serverentry);
         if (!getService().reconnect()) {
             Toast.makeText(this, R.string.err_connection, Toast.LENGTH_LONG).show();
