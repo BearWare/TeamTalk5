@@ -406,6 +406,8 @@ extends AppCompatActivity
         menu.findItem(R.id.action_leave).setEnabled(isLeaveable).setVisible(isLeaveable);
         menu.findItem(R.id.action_upload).setEnabled(uploadRight).setVisible(uploadRight);
         menu.findItem(R.id.action_broadcast).setEnabled(broadcastRight).setVisible(broadcastRight);
+        boolean isAdmin = (myuseraccount.uUserType & UserType.USERTYPE_ADMIN) != UserType.USERTYPE_NONE;
+        menu.findItem(R.id.action_user_accounts).setEnabled(isAdmin).setVisible(isAdmin);
         menu.findItem(R.id.action_stream).setEnabled(isMyChannel).setVisible(isMyChannel);
         menu.findItem(R.id.action_stream).setTitle(isStreaming ? R.string.action_stop : R.string.action_stream);
         return super.onPrepareOptionsMenu(menu);
@@ -473,6 +475,9 @@ extends AppCompatActivity
             showChangeNicknameStatusDialog();
         } else if (itemId == R.id.action_online_users) {
             Intent intent = new Intent(MainActivity.this, OnlineUsersActivity.class);
+            startActivity(intent);
+        } else if (itemId == R.id.action_user_accounts) {
+            Intent intent = new Intent(MainActivity.this, UserAccountsActivity.class);
             startActivity(intent);
         } else if (itemId == android.R.id.home) {
             handleBackNavigation();
