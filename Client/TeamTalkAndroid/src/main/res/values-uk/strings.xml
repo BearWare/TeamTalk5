@@ -557,4 +557,21 @@
 		<string name="online_user_info_ip">IP-адреса</string>
 		<string name="online_user_info_client">Клієнт</string>
 		<string name="text_copy">Копіювати</string>
+		<string name="permission_camera">Передавання відео з камери буде недоступним</string>
+		<string name="action_start_video">Увімкнути камеру</string>
+		<string name="action_stop_video">Вимкнути камеру</string>
+		<string name="action_switch_camera">Перемкнути камеру</string>
+		<string name="video_started_front">Увімкнено передню камеру</string>
+		<string name="video_started_back">Увімкнено задню камеру</string>
+		<string name="video_stopped">Камеру вимкнено</string>
+		<string name="err_start_video">Не вдалося ввімкнути камеру</string>
+		<string name="err_video_not_in_channel">Щоб передавати відео з камери, спершу приєднайтеся до каналу</string>
+		<string name="local_camera_preview_desc">Відео з вашої камери</string>
+		<string name="action_fullscreen_video">На весь екран</string>
+		<string name="action_fullscreen_video_user">Показати відео на весь екран: %1$s</string>
+		<string name="action_exit_fullscreen">Вийти з повноекранного режиму</string>
+		<string name="action_video_fill_screen">Заповнити екран</string>
+		<string name="action_video_fit_screen">Вмістити зображення на екрані</string>
+		<string name="fullscreen_self_title">Моя камера</string>
+		<string name="video_stream_ended">Передавання відео завершено</string>
 </resources>
