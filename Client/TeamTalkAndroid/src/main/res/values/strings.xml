@@ -172,6 +172,10 @@
     <string name="pref_summary_bluetooth_headset_checkbox">When a Bluetooth headset is connected, use its microphone</string>
     <string name="pref_title_voice_processing_checkbox">Enable voice preprocessing</string>
     <string name="pref_summary_voice_processing_checkbox">Use echo cancellation and automatic gain control</string>
+    <string name="pref_title_echo_cancellation_checkbox">Echo cancellation</string>
+    <string name="pref_summary_echo_cancellation_checkbox">Remove sound from the speaker in your microphone, so others do not hear themselves. Requires voice preprocessing</string>
+    <string name="pref_title_noise_suppression_checkbox">Noise suppression</string>
+    <string name="pref_summary_noise_suppression_checkbox">Reduce steady background noise in your microphone, such as fans, traffic or typing</string>
     <string name="pref_title_microphone">Microphone</string>
     <string name="pref_microphone_automatic">Automatic</string>
     <string name="pref_microphone_builtin">Phone microphone</string>
