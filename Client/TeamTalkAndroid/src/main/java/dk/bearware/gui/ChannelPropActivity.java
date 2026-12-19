@@ -51,6 +51,8 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import java.util.Locale;
+
 public class ChannelPropActivity
 extends AppCompatActivity
 implements TeamTalkConnectionListener, ClientEventListener.OnCmdErrorListener, ClientEventListener.OnCmdSuccessListener {
@@ -185,6 +187,9 @@ implements TeamTalkConnectionListener, ClientEventListener.OnCmdErrorListener, C
         CheckBox chanNoVoiceAct = findViewById(R.id.chan_novoiceact);
         CheckBox chanNoAudioRec = findViewById(R.id.chan_noaudiorecord);
         CheckBox chanHidden = findViewById(R.id.chan_hidden);
+        EditText chanVoiceTimeout = findViewById(R.id.chanvoicetimeout);
+        EditText chanMediaTimeout = findViewById(R.id.chanmediatimeout);
+        EditText chanQueueDelay = findViewById(R.id.chanqueuedelay);
 
         if (store) {
             channel.szName = chanName.getText().toString();
@@ -202,6 +207,22 @@ implements TeamTalkConnectionListener, ClientEventListener.OnCmdErrorListener, C
                 Log.e(TAG, "Invalid input for channel's disk quota");
             }
             channel.nDiskQuota *= 1024;
+            // transmission time-out timers are shown in seconds like the Qt client
+            try {
+                channel.nTimeOutTimerVoiceMSec = (int) Math.round(Double.parseDouble(chanVoiceTimeout.getText().toString()) * 1000);
+            } catch (NumberFormatException e) {
+                Log.e(TAG, "Invalid input for channel's voice transmission timeout");
+            }
+            try {
+                channel.nTimeOutTimerMediaFileMSec = (int) Math.round(Double.parseDouble(chanMediaTimeout.getText().toString()) * 1000);
+            } catch (NumberFormatException e) {
+                Log.e(TAG, "Invalid input for channel's media file transmission timeout");
+            }
+            try {
+                channel.nTransmitUsersQueueDelayMSec = Integer.parseInt(chanQueueDelay.getText().toString());
+            } catch (NumberFormatException e) {
+                Log.e(TAG, "Invalid input for channel's transmit queue delay");
+            }
             
             if(chanPermanent.isChecked())
                 channel.uChannelType |= ChannelType.CHANNEL_PERMANENT;
@@ -240,6 +261,9 @@ implements TeamTalkConnectionListener, ClientEventListener.OnCmdErrorListener, C
             chanOpPasswd.setText(channel.szOpPassword);
             chanMaxUsers.setText(Integer.toString(channel.nMaxUsers));
             chanDiskQuota.setText(Long.toString(channel.nDiskQuota / 1024));
+            chanVoiceTimeout.setText(formatSeconds(channel.nTimeOutTimerVoiceMSec));
+            chanMediaTimeout.setText(formatSeconds(channel.nTimeOutTimerMediaFileMSec));
+            chanQueueDelay.setText(Integer.toString(channel.nTransmitUsersQueueDelayMSec));
             
             chanPermanent.setChecked((channel.uChannelType & ChannelType.CHANNEL_PERMANENT) != 0);
             chanNoInterrupt.setChecked((channel.uChannelType & ChannelType.CHANNEL_SOLO_TRANSMIT) != 0);
@@ -249,6 +273,12 @@ implements TeamTalkConnectionListener, ClientEventListener.OnCmdErrorListener, C
             chanNoAudioRec.setChecked((channel.uChannelType & ChannelType.CHANNEL_NO_RECORDING) != 0);
             chanHidden.setChecked((channel.uChannelType & ChannelType.CHANNEL_HIDDEN) != 0);
         }
+    }
+
+    private static String formatSeconds(int msec) {
+        if (msec % 1000 == 0)
+            return Integer.toString(msec / 1000);
+        return String.format(Locale.ROOT, "%.1f", msec / 1000.0);
     }
 
     @Override
