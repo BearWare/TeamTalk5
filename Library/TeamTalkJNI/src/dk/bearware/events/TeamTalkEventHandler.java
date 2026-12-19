@@ -38,6 +38,7 @@ import dk.bearware.FileTransfer;
 import dk.bearware.MediaFileInfo;
 import dk.bearware.RemoteFile;
 import dk.bearware.ServerProperties;
+import dk.bearware.ServerStatistics;
 import dk.bearware.TTMessage;
 import dk.bearware.TTType;
 import dk.bearware.TeamTalkBase;
@@ -345,6 +346,15 @@ public class TeamTalkEventHandler {
                 void processTTMessage(TTMessage pMsg) {
                     assert (pMsg.ttType == TTType.__SERVERPROPERTIES);
                     l.onCmdServerUpdate(pMsg.serverproperties);
+                }
+            });
+    }
+    public void registerOnCmdServerStatistics(ClientEventListener.OnCmdServerStatisticsListener l, boolean enable) {
+        register(ClientEvent.CLIENTEVENT_CMD_SERVERSTATISTICS, l, enable, new ProcessTTMessage(l) {
+                @Override
+                void processTTMessage(TTMessage pMsg) {
+                    assert (pMsg.ttType == TTType.__SERVERSTATISTICS);
+                    l.onCmdServerStatistics(pMsg.serverstatistics);
                 }
             });
     }
