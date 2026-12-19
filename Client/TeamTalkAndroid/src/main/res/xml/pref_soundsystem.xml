@@ -19,6 +19,19 @@
         android:title="@string/pref_title_voice_processing_checkbox"
         android:summary="@string/pref_summary_voice_processing_checkbox" />
 
+    <CheckBoxPreference
+        android:key="echo_cancellation_checkbox"
+        android:dependency="voiceprocessing_checkbox"
+        android:defaultValue="true"
+        android:title="@string/pref_title_echo_cancellation_checkbox"
+        android:summary="@string/pref_summary_echo_cancellation_checkbox" />
+
+    <CheckBoxPreference
+        android:key="noise_suppression_checkbox"
+        android:defaultValue="true"
+        android:title="@string/pref_title_noise_suppression_checkbox"
+        android:summary="@string/pref_summary_noise_suppression_checkbox" />
+
     <ListPreference
         android:key="microphone_list"
         android:dependency="voiceprocessing_checkbox"
