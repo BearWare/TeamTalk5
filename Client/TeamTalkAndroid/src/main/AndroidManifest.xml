@@ -144,6 +144,16 @@
         </activity>
 
         <activity
+            android:name=".EditUserAccountActivity"
+            android:label="@string/action_edit_useraccount"
+            android:parentActivityName=".UserAccountsActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="dk.bearware.gui.UserAccountsActivity" />
+        </activity>
+
+        <activity
             android:name=".UserAccountsActivity"
             android:label="@string/title_activity_user_accounts"
             android:parentActivityName=".MainActivity"
