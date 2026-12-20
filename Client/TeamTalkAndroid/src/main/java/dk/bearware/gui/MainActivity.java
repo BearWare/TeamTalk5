@@ -50,6 +50,8 @@ import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.PowerManager;
 import android.os.PowerManager.WakeLock;
 import android.os.Vibrator;
@@ -214,6 +216,9 @@ extends AppCompatActivity
     final Map<Integer, Vector<MyTextMessage>> txtmsgMergeBuffer = new HashMap<>();
     MediaAdapter mediaAdapter;
     TTSWrapper ttsWrapper = null;
+
+    // operator state of the users in my channel, used to announce operator changes
+    private final Map<Integer, Boolean> operatorState = new HashMap<>();
     AccessibilityAssistant accessibilityAssistant;
     AudioManager audioManager;
     boolean microphoneSelected;
@@ -2294,6 +2299,7 @@ private EditText newmsg;
         accessibilityAssistant.lockEvents();
         channelsAdapter.notifyDataSetChanged();
         accessibilityAssistant.unlockEvents();
+        announceKicked(null);
     }
 
     @Override
@@ -2301,6 +2307,61 @@ private EditText newmsg;
         accessibilityAssistant.lockEvents();
         channelsAdapter.notifyDataSetChanged();
         accessibilityAssistant.unlockEvents();
+        announceKicked(kicker);
+    }
+
+    // Tell the user that they were kicked and by whom. A kick from the server is
+    // followed by the server closing the connection, so wait a moment and check
+    // whether we are still logged in to tell the two cases apart.
+    private void announceKicked(User kicker) {
+        final String name = (kicker != null) ? Utils.getDisplayName(getBaseContext(), kicker) : null;
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            if (isFinishing() || getService() == null)
+                return;
+            boolean loggedIn = (getClient().getFlags() & ClientFlag.CLIENT_AUTHORIZED) == ClientFlag.CLIENT_AUTHORIZED;
+            String text;
+            if (loggedIn)
+                text = (name != null) ? getString(R.string.text_kicked_from_channel_by, name) : getString(R.string.text_kicked_from_channel);
+            else
+                text = (name != null) ? getString(R.string.text_kicked_from_server_by, name) : getString(R.string.text_kicked_from_server);
+            Toast.makeText(MainActivity.this, text, Toast.LENGTH_LONG).show();
+            if (ttsWrapper != null && prefs.get("kicked_announce_checkbox", true))
+                ttsWrapper.speak(text);
+        }, 1000);
+    }
+
+    // Announce when a user in my channel is made operator or loses operator
+    // status. With announce false the current state is only remembered.
+    private void updateOperatorState(boolean announce) {
+        if (mychannel == null || getService() == null) {
+            operatorState.clear();
+            return;
+        }
+        int chanid = mychannel.nChannelID;
+        int myuserid = getClient().getMyUserID();
+        Map<Integer, Boolean> current = new HashMap<>();
+        for (User u : getService().getUsers().values()) {
+            if (u.nChannelID == chanid)
+                current.put(u.nUserID, getClient().isChannelOperator(u.nUserID, chanid));
+        }
+        boolean speak = announce && ttsWrapper != null && prefs.get("operator_change_checkbox", false);
+        for (Map.Entry<Integer, Boolean> e : current.entrySet()) {
+            Boolean before = operatorState.get(e.getKey());
+            if (!speak || before == null || before.equals(e.getValue()))
+                continue;
+            String text;
+            if (e.getKey() == myuserid) {
+                text = getString(e.getValue() ? R.string.text_tts_myself_operator_on : R.string.text_tts_myself_operator_off);
+            }
+            else {
+                User u = getService().getUsers().get(e.getKey());
+                String name = Utils.getDisplayName(getBaseContext(), u);
+                text = getString(e.getValue() ? R.string.text_tts_operator_on : R.string.text_tts_operator_off, name);
+            }
+            ttsWrapper.speak(text);
+        }
+        operatorState.clear();
+        operatorState.putAll(current);
     }
 
     @Override
@@ -2346,6 +2407,8 @@ private EditText newmsg;
         subscriptionChange(user);
 
         users.put(user.nUserID, user);
+        if (mychannel != null && mychannel.nChannelID == user.nChannelID)
+            updateOperatorState(true);
         accessibilityAssistant.lockEvents();
         textmsgAdapter.notifyDataSetChanged();
         accessibilityAssistant.unlockEvents();
@@ -2363,6 +2426,7 @@ private EditText newmsg;
             filesAdapter.update(curchannel);
 
             setMyChannel(chan);
+            updateOperatorState(false);
 
             //update the displayed channel to the one we're currently in
             accessibilityAssistant.lockEvents();
@@ -2375,6 +2439,7 @@ private EditText newmsg;
         
         if(mychannel != null && mychannel.nChannelID == user.nChannelID) {
             //event took place in current channel
+            operatorState.put(user.nUserID, getClient().isChannelOperator(user.nUserID, user.nChannelID));
             
             if(user.nUserID != getClient().getMyUserID()) {
                 accessibilityAssistant.lockEvents();
@@ -2412,6 +2477,7 @@ private EditText newmsg;
     public void onCmdUserLeftChannel(int channelid, User user) {
 
         users.put(user.nUserID, user);
+        operatorState.remove(user.nUserID);
         
         if(user.nUserID == getClient().getMyUserID()) {
             //myself left current channel
@@ -2420,6 +2486,7 @@ private EditText newmsg;
 
             setCurrentChannel(null);
             setMyChannel(null);
+            operatorState.clear();
         }
         else if(curchannel != null && channelid == curchannel.nChannelID){
             //other user left current channel
@@ -2592,6 +2659,7 @@ private EditText newmsg;
             }
 
             setMyChannel(channel);
+            updateOperatorState(true);
         }
         accessibilityAssistant.lockEvents();
         textmsgAdapter.notifyDataSetChanged();
