@@ -65,6 +65,18 @@
         android:title="@string/pref_title_channel_leave" />
 
     <CheckBoxPreference
+        android:defaultValue="true"
+        android:key="kicked_announce_checkbox"
+        android:summary="@string/pref_summary_kicked_announce"
+        android:title="@string/pref_title_kicked_announce" />
+
+    <CheckBoxPreference
+        android:defaultValue="false"
+        android:key="operator_change_checkbox"
+        android:summary="@string/pref_summary_operator_change"
+        android:title="@string/pref_title_operator_change" />
+
+    <CheckBoxPreference
         android:defaultValue="false"
         android:key="typing_checkbox"
         android:summary="@string/pref_summary_typing"
