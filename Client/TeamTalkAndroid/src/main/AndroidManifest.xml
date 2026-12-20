@@ -143,6 +143,36 @@
                 android:value="dk.bearware.gui.MainActivity" />
         </activity>
 
+        <activity
+            android:name=".EditUserAccountActivity"
+            android:label="@string/action_edit_useraccount"
+            android:parentActivityName=".UserAccountsActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="dk.bearware.gui.UserAccountsActivity" />
+        </activity>
+
+        <activity
+            android:name=".UserAccountsActivity"
+            android:label="@string/title_activity_user_accounts"
+            android:parentActivityName=".MainActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="dk.bearware.gui.MainActivity" />
+        </activity>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <receiver android:name=".MediaButtonEventReceiver"
             android:enabled="true"
             android:exported="true">
