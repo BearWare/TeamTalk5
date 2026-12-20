@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/activity_vertical_margin"
+        android:paddingLeft="@dimen/activity_horizontal_margin"
+        android:paddingRight="@dimen/activity_horizontal_margin"
+        android:paddingTop="@dimen/activity_vertical_margin">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/useraccount_username"
+            android:text="@string/useraccount_username" />
+
+        <EditText
+            android:id="@+id/useraccount_username"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:singleLine="true"
+            android:hint="@string/useraccount_username"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/useraccount_password"
+            android:text="@string/useraccount_password" />
+
+        <EditText
+            android:id="@+id/useraccount_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textVisiblePassword"
+            android:singleLine="true"
+            android:hint="@string/useraccount_password"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:id="@+id/useraccount_usertype_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/useraccount_usertype" />
+
+        <RadioGroup
+            android:id="@+id/useraccount_usertype"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/useraccount_usertype"
+            android:orientation="vertical">
+
+            <RadioButton
+                android:id="@+id/useraccount_type_default"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/useraccount_type_default" />
+
+            <RadioButton
+                android:id="@+id/useraccount_type_admin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/useraccount_type_admin" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/useraccount_note"
+            android:text="@string/useraccount_note" />
+
+        <EditText
+            android:id="@+id/useraccount_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text"
+            android:singleLine="true"
+            android:hint="@string/useraccount_note_hint"
+            android:importantForAutofill="no" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/useraccount_initchannel"
+            android:text="@string/useraccount_initchannel" />
+
+        <Spinner
+            android:id="@+id/useraccount_initchannel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/useraccount_initchannel" />
+
+    </LinearLayout>
+</ScrollView>
