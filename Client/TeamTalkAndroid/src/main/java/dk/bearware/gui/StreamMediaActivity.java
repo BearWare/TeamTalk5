@@ -62,7 +62,7 @@ extends AppCompatActivity implements TeamTalkConnectionListener {
     }
 
     TeamTalkBase getClient() {
-        return getService().getTTInstance();
+        return (mConnection != null) ? mConnection.getClient() : null;
     }
 
     @Override
@@ -145,6 +145,8 @@ extends AppCompatActivity implements TeamTalkConnectionListener {
                     mediaSelectionStart();
                 }
             } else if (id == R.id.media_file_stream_btn) {
+                if (mConnection == null || !mConnection.isBound() || getClient() == null)
+                    return;
                 String path = file_path.getText().toString();
                 if(path.isEmpty())
                     return;

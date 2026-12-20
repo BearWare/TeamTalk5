@@ -1,6 +1,7 @@
 <LinearLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main_root_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
@@ -18,16 +19,17 @@
 	<androidx.viewpager.widget.ViewPager
 	    android:id="@+id/pager"
 	    android:layout_width="match_parent"
-	    android:layout_height="wrap_content"
+	    android:layout_height="0dp"
 	    android:layout_weight="1.0" />
 
 	<RelativeLayout
+	    android:id="@+id/bottom_controls_layout"
 	    android:layout_width="match_parent"
 	    android:layout_height="wrap_content"
-	    android:layout_weight="0.1"
 	    android:orientation="horizontal" >
 
 	    <GridLayout
+	        android:id="@+id/stats_grid"
             android:layout_width="wrap_content"
 	        android:layout_height="wrap_content"
 	        android:layout_centerVertical="true"
@@ -67,6 +69,7 @@
 	    </GridLayout>
 
 	    <GridLayout
+	        android:id="@+id/audio_controls_grid"
             android:layout_width="wrap_content"
 	        android:layout_height="wrap_content"
 	        android:layout_centerHorizontal="true"

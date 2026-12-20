@@ -64,7 +64,7 @@ public class UserPropActivity extends AppCompatActivity implements TeamTalkConne
     }
 
     TeamTalkBase getClient() {
-        return getService().getTTInstance();
+        return (mConnection != null) ? mConnection.getClient() : null;
     }
 
     @Override
@@ -205,6 +205,8 @@ public class UserPropActivity extends AppCompatActivity implements TeamTalkConne
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress,
                 boolean fromUser) {
+                if (mConnection == null || !mConnection.isBound() || getClient() == null)
+                    return;
                 if(seekBar == voiceVol) {
                     getClient().setUserVolume(user.nUserID,
                         StreamType.STREAMTYPE_VOICE, Utils.refVolume(progress));
@@ -241,6 +243,8 @@ public class UserPropActivity extends AppCompatActivity implements TeamTalkConne
         defMfBtn.setOnClickListener(defListener);
 
         CompoundButton.OnCheckedChangeListener muteListener = (btn, checked) -> {
+            if (mConnection == null || !mConnection.isBound() || getClient() == null)
+                return;
             if(btn == voiceMute) {
                 getClient().setUserMute(user.nUserID, StreamType.STREAMTYPE_VOICE, checked);
                 getClient().pumpMessage(ClientEvent.CLIENTEVENT_USER_STATECHANGE, user.nUserID);

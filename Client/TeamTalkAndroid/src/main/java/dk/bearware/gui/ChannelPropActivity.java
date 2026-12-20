@@ -71,7 +71,7 @@ implements TeamTalkConnectionListener, ClientEventListener.OnCmdErrorListener, C
     }
 
     TeamTalkBase getClient() {
-        return getService().getTTInstance();
+        return (mConnection != null) ? mConnection.getClient() : null;
     }
 
     @Override
@@ -112,6 +112,8 @@ implements TeamTalkConnectionListener, ClientEventListener.OnCmdErrorListener, C
     public boolean onOptionsItemSelected(MenuItem item) {
         int id = item.getItemId();
         if (id == R.id.action_updatechannel) {
+            if (mConnection == null || !mConnection.isBound() || getClient() == null)
+                return true;
             exchangeChannel(true);
             if(channel.nChannelID > 0) {
 

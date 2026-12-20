@@ -67,6 +67,8 @@ extends AppCompatActivity implements TeamTalkConnectionListener, ClientEventList
     private Handler typingHandler = new Handler();
     private Runnable stopTypingRunnable = () -> sendTypingStatus(false);
     private Runnable remoteTypingTimeoutRunnable = () -> updateTitle(false);
+    private TextWatcher typingWatcher;
+
     TeamTalkService getService() {
         return mConnection.getService();
     }
@@ -126,6 +128,9 @@ extends AppCompatActivity implements TeamTalkConnectionListener, ClientEventList
     protected void onStop() {
         super.onStop();
 
+        typingHandler.removeCallbacks(stopTypingRunnable);
+        typingHandler.removeCallbacks(remoteTypingTimeoutRunnable);
+
         // Unbind from the service
         if(mConnection.isBound()) {
             onServiceDisconnected(getService());
@@ -184,7 +189,10 @@ extends AppCompatActivity implements TeamTalkConnectionListener, ClientEventList
         
         service.getEventHandler().registerOnCmdUserTextMessage(this, true);
 
-        send_msg.addTextChangedListener(new TextWatcher() {
+        if (typingWatcher != null) {
+            send_msg.removeTextChangedListener(typingWatcher);
+        }
+        typingWatcher = new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
                 if (System.currentTimeMillis() - lastTypingTime > 2000) {
@@ -195,7 +203,8 @@ extends AppCompatActivity implements TeamTalkConnectionListener, ClientEventList
                 typingHandler.postDelayed(stopTypingRunnable, 7000);
             }
             @Override public void afterTextChanged(Editable s) {}
-        });
+        };
+        send_msg.addTextChangedListener(typingWatcher);
 
         updateTitle();
     }
@@ -210,6 +219,8 @@ extends AppCompatActivity implements TeamTalkConnectionListener, ClientEventList
     }
 
     void updateTitle(boolean isTyping) {
+        if (mConnection == null || !mConnection.isBound() || getService() == null)
+            return;
         String title = getResources().getString(R.string.title_activity_text_message);
         int userid = this.getIntent().getExtras().getInt(EXTRA_USERID);
         typingHandler.removeCallbacks(remoteTypingTimeoutRunnable);
@@ -247,12 +258,14 @@ extends AppCompatActivity implements TeamTalkConnectionListener, ClientEventList
     }
 
     private void sendTypingStatus(boolean typing) {
+        if (mConnection == null || !mConnection.isBound() || mConnection.getClient() == null)
+            return;
         TextMessage msg = new TextMessage();
         msg.nMsgType = TextMsgType.MSGTYPE_CUSTOM;
         msg.nToUserID = getIntent().getExtras().getInt(EXTRA_USERID);
         msg.nChannelID = 0;
-        msg.nFromUserID = getService().getTTInstance().getMyUserID();
+        msg.nFromUserID = mConnection.getClient().getMyUserID();
         msg.szMessage = "typing\r\n" + (typing ? "1" : "0");
-        getService().getTTInstance().doTextMessage(msg);
+        mConnection.getClient().doTextMessage(msg);
     }
 }

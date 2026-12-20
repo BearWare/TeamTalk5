@@ -170,7 +170,7 @@ public class ServerListActivity extends AppCompatActivity
     }
 
     TeamTalkBase getClient() {
-        return getService().getTTInstance();
+        return (mConnection != null) ? mConnection.getClient() : null;
     }
 
     @Override
@@ -385,6 +385,9 @@ public class ServerListActivity extends AppCompatActivity
 
     private void onServerClick(ServerEntry entry) {
         this.serverentry = entry;
+        if (mConnection == null || !mConnection.isBound() || getService() == null) {
+            return;
+        }
         getService().setServerEntry(this.serverentry);
 
         if (!getService().reconnect()) {
@@ -1041,6 +1044,9 @@ public class ServerListActivity extends AppCompatActivity
             runOnUiThread(() -> {
                 if (!finalEntries.isEmpty()) {
                     ServerListActivity.this.serverentry = finalEntries.firstElement();
+                    if (mConnection == null || !mConnection.isBound() || getService() == null) {
+                        return;
+                    }
                     getService().setServerEntry(this.serverentry);
 
                     if (!getService().reconnect()) {

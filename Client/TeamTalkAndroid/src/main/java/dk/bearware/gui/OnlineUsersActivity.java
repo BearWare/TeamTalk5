@@ -86,7 +86,7 @@ public class OnlineUsersActivity extends AppCompatActivity implements
     }
 
     TeamTalkBase getClient() {
-        return getService().getTTInstance();
+        return (mConnection != null) ? mConnection.getClient() : null;
     }
 
     @Override
@@ -113,6 +113,8 @@ public class OnlineUsersActivity extends AppCompatActivity implements
         onlineUsersList.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View v, int position, long id) {
+                if (mConnection == null || !mConnection.isBound() || getClient() == null)
+                    return false;
                 User selectedUser = onlineUsers.get(position);
                 AlertDialog.Builder alert = new AlertDialog.Builder(OnlineUsersActivity.this);
                 UserAccount myuseraccount = new UserAccount();
@@ -195,6 +197,7 @@ public class OnlineUsersActivity extends AppCompatActivity implements
         if (mConnection.isBound()) {
             getService().getEventHandler().unregisterListener(this);
             unbindService(mConnection);
+            mConnection.setBound(false);
         }
         super.onDestroy();
     }
@@ -207,6 +210,8 @@ public class OnlineUsersActivity extends AppCompatActivity implements
     }
 
     private void banAndKick(User user, int channelId) {
+        if (mConnection == null || !mConnection.isBound() || getClient() == null)
+            return;
         getClient().doBanUser(user.nUserID, channelId);
         getClient().doKickUser(user.nUserID, channelId);
     }
@@ -326,7 +331,7 @@ public class OnlineUsersActivity extends AppCompatActivity implements
                     userInfo.append(", ").append(getString(R.string.online_user_info_statusmsg)).append(": ").append(user.szStatusMsg);
                 }
 
-                if (getService().getChannels() != null) {
+                if (mConnection != null && mConnection.isBound() && getService().getChannels() != null) {
                     Channel userChannel = getService().getChannels().get(user.nChannelID);
                     if (userChannel != null) {
                         userInfo.append(", ").append(getString(R.string.online_user_info_channel)).append(": ").append(userChannel.szName);
