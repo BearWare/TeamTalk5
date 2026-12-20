@@ -14,6 +14,20 @@ if (MSVC)
 
   if (TOOLCHAIN_BUILD_EXTERNALPROJECTS)
 
+    ExternalProject_Add(MPC
+      GIT_REPOSITORY    https://github.com/DOCGroup/MPC.git
+      GIT_TAG           ACE+TAO-8_0_5
+      GIT_SHALLOW       TRUE
+      UPDATE_COMMAND    ""
+      PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/MPC
+      CONFIGURE_COMMAND ""
+      BUILD_COMMAND     ""
+      INSTALL_COMMAND   ""
+      )
+    ExternalProject_Get_Property(MPC SOURCE_DIR)
+    # build_win.bat passes MPC to ACE's mwc.pl as MPC_ROOT
+    file(TO_NATIVE_PATH ${SOURCE_DIR} MPC_DIR)
+
     configure_file(${CMAKE_CURRENT_LIST_DIR}/build_win.bat_sample ${CMAKE_CURRENT_BINARY_DIR}/build_win.bat @ONLY)
 
     if (${CMAKE_SIZEOF_VOID_P} EQUAL 8)
@@ -23,13 +37,9 @@ if (MSVC)
         GIT_SUBMODULES_RECURSE TRUE
         GIT_SHALLOW       TRUE
         UPDATE_COMMAND    ""
-        PATCH_COMMAND     git reset --hard
-        COMMAND           git clean -ffdx
-        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
-        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0003-Static-build-config-for-Windows.patch
-        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
-        COMMAND           git submodule add https://github.com/DOCGroup/MPC.git ACE/MPC
-        COMMAND           git -C ACE/MPC checkout ACE+TAO-8_0_5
+        PATCH_COMMAND     ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch -P ${TEAMTALK_GIT_APPLY}
+        COMMAND           ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0003-Static-build-config-for-Windows.patch -P ${TEAMTALK_GIT_APPLY}
+        COMMAND           ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch -P ${TEAMTALK_GIT_APPLY}
         PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
         CONFIGURE_COMMAND ""
         BUILD_IN_SOURCE   TRUE
@@ -45,7 +55,7 @@ if (MSVC)
         INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
         INSTALL_COMMAND   cd <SOURCE_DIR>
         COMMAND           ${CMAKE_CURRENT_LIST_DIR}\\install.bat <INSTALL_DIR>
-        DEPENDS           openssl-src
+        DEPENDS           MPC openssl-src
         BUILD_BYPRODUCTS  <INSTALL_DIR>/lib/ACEsd.lib
                           <INSTALL_DIR>/lib/ACEs.lib
                           <INSTALL_DIR>/lib/ACE_SSLsd.lib
@@ -63,13 +73,9 @@ if (MSVC)
         GIT_SUBMODULES_RECURSE TRUE
         GIT_SHALLOW       TRUE
         UPDATE_COMMAND    ""
-        PATCH_COMMAND     git reset --hard
-        COMMAND           git clean -ffdx
-        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
-        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0003-Static-build-config-for-Windows.patch
-        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
-        COMMAND           git submodule add https://github.com/DOCGroup/MPC.git ACE/MPC
-        COMMAND           git -C ACE/MPC checkout ACE+TAO-8_0_5
+        PATCH_COMMAND     ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch -P ${TEAMTALK_GIT_APPLY}
+        COMMAND           ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0003-Static-build-config-for-Windows.patch -P ${TEAMTALK_GIT_APPLY}
+        COMMAND           ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch -P ${TEAMTALK_GIT_APPLY}
         PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
         CONFIGURE_COMMAND ""
         BUILD_IN_SOURCE   TRUE
@@ -85,7 +91,7 @@ if (MSVC)
         INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
         INSTALL_COMMAND   cd <SOURCE_DIR>
         COMMAND           ${CMAKE_CURRENT_LIST_DIR}\\install.bat <INSTALL_DIR>
-        DEPENDS           openssl-src
+        DEPENDS           MPC openssl-src
         BUILD_BYPRODUCTS  <INSTALL_DIR>/lib/ACEsd.lib
                           <INSTALL_DIR>/lib/ACEs.lib
                           <INSTALL_DIR>/lib/ACE_SSLsd.lib
@@ -156,9 +162,8 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
       GIT_SHALLOW       TRUE
       INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
       UPDATE_COMMAND    ""
-      PATCH_COMMAND     git reset --hard
-      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
-      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
+      PATCH_COMMAND     ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch -P ${TEAMTALK_GIT_APPLY}
+      COMMAND           ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch -P ${TEAMTALK_GIT_APPLY}
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
       # Create 'platform_macros.GNU'
       CONFIGURE_COMMAND echo "shared_libs=0" > <SOURCE_DIR>/ACE/include/makeinclude/platform_macros.GNU
@@ -256,9 +261,8 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
       GIT_TAG           ACE+TAO-8_0_5
       GIT_SUBMODULES_RECURSE TRUE
       GIT_SHALLOW       TRUE
-      PATCH_COMMAND     git reset --hard
-      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
-      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
+      PATCH_COMMAND     ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch -P ${TEAMTALK_GIT_APPLY}
+      COMMAND           ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch -P ${TEAMTALK_GIT_APPLY}
       INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
       UPDATE_COMMAND    ""
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
@@ -348,9 +352,8 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
       GIT_TAG           ACE+TAO-8_0_5
       INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
       UPDATE_COMMAND    ""
-      PATCH_COMMAND     git reset --hard
-      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
-      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
+      PATCH_COMMAND     ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch -P ${TEAMTALK_GIT_APPLY}
+      COMMAND           ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch -P ${TEAMTALK_GIT_APPLY}
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
       # Create 'platform_macros.GNU'
       CONFIGURE_COMMAND echo "shared_libs=0" > <SOURCE_DIR>/ACE/include/makeinclude/platform_macros.GNU
@@ -447,10 +450,9 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Android")
       GIT_TAG           ACE+TAO-8_0_5
       INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
       UPDATE_COMMAND    ""
-      PATCH_COMMAND     git reset --hard
-      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0001-Make-CROSS_COMPILE-configurable-for-Android.patch
-      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
-      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
+      PATCH_COMMAND     ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0001-Make-CROSS_COMPILE-configurable-for-Android.patch -P ${TEAMTALK_GIT_APPLY}
+      COMMAND           ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch -P ${TEAMTALK_GIT_APPLY}
+      COMMAND           ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch -P ${TEAMTALK_GIT_APPLY}
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
       # Create 'platform_macros.GNU'
       CONFIGURE_COMMAND echo "shared_libs=0" > <SOURCE_DIR>/ACE/include/makeinclude/platform_macros.GNU

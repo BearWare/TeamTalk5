@@ -13,8 +13,7 @@ if (MSVC)
     ExternalProject_Add(opus-src
       GIT_REPOSITORY    https://github.com/xiph/opus.git
       GIT_TAG           v1.6.1
-      PATCH_COMMAND     git reset --hard
-      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0001-Add-d-suffix-to-debug-build.patch
+      PATCH_COMMAND     ${CMAKE_COMMAND} -DPATCH_FILE=${CMAKE_CURRENT_LIST_DIR}/0001-Add-d-suffix-to-debug-build.patch -P ${TEAMTALK_GIT_APPLY}
       UPDATE_COMMAND    ""
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/opus
       CMAKE_ARGS        -DCMAKE_INSTALL_PREFIX=<INSTALL_DIR> -DOPUS_STATIC_RUNTIME=ON
