@@ -207,6 +207,7 @@ extends AppCompatActivity
     Channel mychannel;
 
     SparseArray<CmdComplete> activecmds = new SparseArray<>();
+    final ServerAdminHelper serverAdminHelper = new ServerAdminHelper(this);
 
     ChannelListAdapter channelsAdapter;
     FileListAdapter filesAdapter;
@@ -402,6 +403,11 @@ extends AppCompatActivity
         menu.findItem(R.id.action_pause).setEnabled(isStreaming).setVisible(isStreaming);
         menu.findItem(R.id.action_pause).setTitle(isPaused ? R.string.action_resume : R.string.action_pause);
         menu.findItem(R.id.action_edit).setEnabled(isEditable).setVisible(isEditable);
+        boolean srvpropRight = ServerPropActivity.canViewServerProperties(myuseraccount);
+        boolean serverAdmin = ServerAdminHelper.isAdmin(myuseraccount);
+        menu.findItem(R.id.action_server_properties).setEnabled(srvpropRight).setVisible(srvpropRight);
+        menu.findItem(R.id.action_server_stats).setEnabled(serverAdmin).setVisible(serverAdmin);
+        menu.findItem(R.id.action_save_server_config).setEnabled(serverAdmin).setVisible(serverAdmin);
         menu.findItem(R.id.action_join).setEnabled(isJoinable).setVisible(isJoinable);
         menu.findItem(R.id.action_leave).setEnabled(isLeaveable).setVisible(isLeaveable);
         menu.findItem(R.id.action_upload).setEnabled(uploadRight).setVisible(uploadRight);
@@ -471,6 +477,12 @@ extends AppCompatActivity
             startActivity(intent);
         } else if (itemId == R.id.action_statusnick) {
             showChangeNicknameStatusDialog();
+        } else if (itemId == R.id.action_server_properties) {
+            startActivity(new Intent(MainActivity.this, ServerPropActivity.class));
+        } else if (itemId == R.id.action_server_stats) {
+            startActivity(new Intent(MainActivity.this, ServerStatsActivity.class));
+        } else if (itemId == R.id.action_save_server_config) {
+            serverAdminHelper.confirmSaveConfig();
         } else if (itemId == R.id.action_online_users) {
             Intent intent = new Intent(MainActivity.this, OnlineUsersActivity.class);
             startActivity(intent);
@@ -2151,6 +2163,7 @@ private EditText newmsg;
         service.getEventHandler().registerOnCmdChannelRemove(this, true);
         service.getEventHandler().registerOnCmdFileNew(this, true);
         service.getEventHandler().registerOnCmdFileRemove(this, true);
+        serverAdminHelper.setTeamTalkService(service);
         service.getEventHandler().registerOnUserStateChange(this, true);
         service.getEventHandler().registerOnUserVideoCapture(this, true);
         service.getEventHandler().registerOnVoiceActivation(this, true);

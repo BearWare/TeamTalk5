@@ -94,6 +94,24 @@
         </activity>
 
         <activity
+            android:name=".ServerPropActivity"
+            android:label="@string/action_server_properties"
+            android:parentActivityName=".MainActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="dk.bearware.gui.MainActivity" />
+        </activity>
+
+        <activity
+            android:name=".ServerStatsActivity"
+            android:label="@string/action_server_stats"
+            android:parentActivityName=".MainActivity">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="dk.bearware.gui.MainActivity" />
+        </activity>
+
+        <activity
             android:name=".StreamMediaActivity"
             android:label="@string/title_activity_stream_media"
             android:exported="false">

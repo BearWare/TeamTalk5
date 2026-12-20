@@ -15,6 +15,24 @@
         android:title="@string/action_statusnick"/>
 
     <item
+        android:id="@+id/action_server_properties"
+        android:orderInCategory="102"
+        app:showAsAction="never"
+        android:title="@string/action_server_properties"/>
+
+    <item
+        android:id="@+id/action_server_stats"
+        android:orderInCategory="103"
+        app:showAsAction="never"
+        android:title="@string/action_server_stats"/>
+
+    <item
+        android:id="@+id/action_save_server_config"
+        android:orderInCategory="104"
+        app:showAsAction="never"
+        android:title="@string/action_save_server_config"/>
+
+    <item
         android:id="@+id/action_newchannel"
         app:showAsAction="ifRoom|withText"
         android:title="@string/action_new_channel"/>
