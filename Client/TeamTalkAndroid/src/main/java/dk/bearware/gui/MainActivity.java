@@ -609,6 +609,7 @@ extends AppCompatActivity
                 Log.e(TAG, "Failed to bind to TeamTalk service");
         }
         else {
+            getService().updateVoiceProcessing();
             adjustSoundSystem();
             if (prefs.get(Preferences.PREF_SOUNDSYSTEM_BLUETOOTH_HEADSET, false)) {
                 if (Permissions.BLUETOOTH.request(this))
@@ -2159,6 +2160,7 @@ private EditText newmsg;
         service.setOnVideoCaptureStateListener(this);
         refreshVideoUi();
 
+        service.updateVoiceProcessing();
         adjustSoundSystem();
 
         if (prefs.get(Preferences.PREF_SOUNDSYSTEM_BLUETOOTH_HEADSET, false)

@@ -96,6 +96,7 @@ import dk.bearware.MediaFileStatus;
 import dk.bearware.RemoteFile;
 import dk.bearware.ServerProperties;
 import dk.bearware.SoundDeviceConstants;
+import dk.bearware.SoundDeviceEffects;
 import dk.bearware.SoundLevel;
 import dk.bearware.StreamType;
 import dk.bearware.Subscription;
@@ -172,6 +173,7 @@ public class TeamTalkService extends Service
 
     private BluetoothHeadsetHelper bluetoothHeadsetHelper;
     private boolean microphoneSelected;
+    private boolean echoCancellation;
     private TelephonyManager telephonyManager;
     OnVoiceTransmissionToggleListener onVoiceTransmissionToggleListener;
     public interface OnVideoCaptureStateListener {
@@ -777,8 +779,9 @@ public class TeamTalkService extends Service
     /** When "use bluetooth headset microphone" is on and headset SCO is active, use VOICECOM
      * so that input is routed to the Bluetooth headset mic. */
 	private int getPreferredSoundInputDeviceId() {
-		// a selected microphone is routed as voice communication audio
-		return shouldUseBluetoothVoiceCom() || microphoneSelected
+		// a selected microphone is routed as voice communication audio and
+		// Android only applies its echo canceller to voice communication audio
+		return shouldUseBluetoothVoiceCom() || microphoneSelected || echoCancellation
 				? SoundDeviceConstants.TT_SOUNDDEVICE_ID_OPENSLES_VOICECOM
 				: SoundDeviceConstants.TT_SOUNDDEVICE_ID_OPENSLES_DEFAULT;
 	}
@@ -1109,9 +1112,31 @@ public class TeamTalkService extends Service
         }
     }
 
+    /** Apply changed echo cancellation and noise suppression preferences. */
+    public void updateVoiceProcessing() {
+        boolean echocancel = echoCancellation;
+        setupAudioPreprocessor();
+        // echo cancellation records from the voice communication device
+        if (echocancel != echoCancellation)
+            reinitSoundInputDevice();
+    }
+
     private void setupAudioPreprocessor() {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+
+        // Android's echo canceller is a sound device effect. It is disabled unless requested
+        echoCancellation = prefs.getBoolean(Preferences.PREF_SOUNDSYSTEM_VOICEPROCESSING, false) &&
+                prefs.getBoolean(Preferences.PREF_SOUNDSYSTEM_ECHOCANCEL, true);
+        SoundDeviceEffects effects = new SoundDeviceEffects();
+        effects.bEnableEchoCancellation = echoCancellation;
+        ttclient.setSoundDeviceEffects(effects);
+
+        // WebRTC noise suppression works on every device and also without echo cancellation
+        boolean denoise = prefs.getBoolean(Preferences.PREF_SOUNDSYSTEM_NOISESUPPRESSION, true);
+
         if (mychannel != null && mychannel.audiocfg.bEnableAGC) {
             AudioPreprocessor ap = new AudioPreprocessor(AudioPreprocessorType.WEBRTC_AUDIOPREPROCESSOR, true);
+            ap.webrtc.noisesuppression.bEnable = denoise;
             ap.webrtc.gaincontroller2.bEnable = true;
             float gainPercent = mychannel.audiocfg.nGainLevel / (float)TeamTalkConstants.CHANNEL_AUDIOCONFIG_MAX;
             ap.webrtc.gaincontroller2.fixeddigital.fGainDB = WebRTCConstants.WEBRTC_GAINCONTROLLER2_FIXEDGAIN_MAX * gainPercent;
@@ -1119,8 +1144,12 @@ public class TeamTalkService extends Service
             ttclient.setSoundInputGainLevel(SoundLevel.SOUND_GAIN_DEFAULT);
         }
         else {
-            ttclient.setSoundInputPreprocess(new AudioPreprocessor());
-            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+            AudioPreprocessor ap = new AudioPreprocessor();
+            if (denoise) {
+                ap = new AudioPreprocessor(AudioPreprocessorType.WEBRTC_AUDIOPREPROCESSOR, true);
+                ap.webrtc.noisesuppression.bEnable = true;
+            }
+            ttclient.setSoundInputPreprocess(ap);
             int gain = prefs.getInt(Preferences.PREF_SOUNDSYSTEM_MICROPHONEGAIN, SoundLevel.SOUND_GAIN_DEFAULT);
             ttclient.setSoundInputGainLevel(gain);
         }
