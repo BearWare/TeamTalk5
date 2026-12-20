@@ -135,6 +135,16 @@
         </activity>
 
         <activity
+            android:name=".BannedUsersActivity"
+            android:label="@string/title_activity_banned_users"
+            android:parentActivityName=".MainActivity"
+            android:exported="false">
+            <meta-data
+                android:name="android.support.PARENT_ACTIVITY"
+                android:value="dk.bearware.gui.MainActivity" />
+        </activity>
+
+        <activity
             android:name=".OnlineUsersActivity"
             android:label="@string/online_users"
             android:parentActivityName=".MainActivity">

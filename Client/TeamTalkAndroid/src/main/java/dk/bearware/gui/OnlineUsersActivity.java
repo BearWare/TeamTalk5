@@ -45,6 +45,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -80,6 +81,7 @@ public class OnlineUsersActivity extends AppCompatActivity implements
     private ListView onlineUsersList;
     private OnlineUserAdapter adapter;
     private final ArrayList<User> onlineUsers = new ArrayList<>();
+    private final KickBanHelper kickBanHelper = new KickBanHelper(this);
 
     TeamTalkService getService() {
         return mConnection.getService();
@@ -137,20 +139,16 @@ public class OnlineUsersActivity extends AppCompatActivity implements
                         startActivity(intent.putExtra(TextMessageActivity.EXTRA_USERID, selectedUser.nUserID));
                         return true;
                     } else if (itemId == R.id.action_banchan) {
-                        confirmAction(alert, R.string.ban_confirmation, selectedUser,
-                                () -> banAndKick(selectedUser, selectedUser.nChannelID));
+                        kickBanHelper.confirmBan(selectedUser, selectedUser.nChannelID);
                         return true;
                     } else if (itemId == R.id.action_bansrv) {
-                        confirmAction(alert, R.string.ban_confirmation, selectedUser,
-                                () -> banAndKick(selectedUser, 0));
+                        kickBanHelper.confirmBan(selectedUser, 0);
                         return true;
                     } else if (itemId == R.id.action_kickchan) {
-                        confirmAction(alert, R.string.kick_confirmation, selectedUser,
-                                () -> getClient().doKickUser(selectedUser.nUserID, selectedUser.nChannelID));
+                        kickBanHelper.confirmKick(selectedUser, selectedUser.nChannelID);
                         return true;
                     } else if (itemId == R.id.action_kicksrv) {
-                        confirmAction(alert, R.string.kick_confirmation, selectedUser,
-                                () -> getClient().doKickUser(selectedUser.nUserID, 0));
+                        kickBanHelper.confirmKick(selectedUser, 0);
                         return true;
                     } else if (itemId == R.id.action_makeop) {
                         boolean isOp = getClient().isChannelOperator(selectedUser.nUserID, selectedUser.nChannelID);
@@ -194,21 +192,10 @@ public class OnlineUsersActivity extends AppCompatActivity implements
     protected void onDestroy() {
         if (mConnection.isBound()) {
             getService().getEventHandler().unregisterListener(this);
+            kickBanHelper.setTeamTalkService(null);
             unbindService(mConnection);
         }
         super.onDestroy();
-    }
-
-    private void confirmAction(AlertDialog.Builder alert, int messageResId, User user, Runnable action) {
-        alert.setMessage(getString(messageResId, user.szNickname));
-        alert.setPositiveButton(android.R.string.yes, (dialog, which) -> action.run());
-        alert.setNegativeButton(android.R.string.no, null);
-        alert.show();
-    }
-
-    private void banAndKick(User user, int channelId) {
-        getClient().doBanUser(user.nUserID, channelId);
-        getClient().doKickUser(user.nUserID, channelId);
     }
 
     private void registerEventListeners() {
@@ -286,6 +273,7 @@ public class OnlineUsersActivity extends AppCompatActivity implements
     @Override
     public void onServiceConnected(TeamTalkService service) {
         registerEventListeners();
+        kickBanHelper.setTeamTalkService(service);
         populateUserList();
     }
 
@@ -344,9 +332,40 @@ public class OnlineUsersActivity extends AppCompatActivity implements
                 }
 
                 textView.setText(userInfo.toString());
+                setupAccessibilityActions(convertView, user);
             }
 
             return convertView;
+        }
+
+        // expose kick and ban from server in TalkBack's actions menu
+        private void setupAccessibilityActions(View row, User user) {
+            Object oldActions = row.getTag(R.id.online_users_list);
+            if (oldActions instanceof int[]) {
+                for (int actionId : (int[]) oldActions) {
+                    if (actionId != View.NO_ID)
+                        ViewCompat.removeAccessibilityAction(row, actionId);
+                }
+            }
+
+            UserAccount myuseraccount = new UserAccount();
+            getClient().getMyUserAccount(myuseraccount);
+            boolean kickRight = (myuseraccount.uUserRights & UserRight.USERRIGHT_KICK_USERS) != UserRight.USERRIGHT_NONE;
+            boolean banRight = (myuseraccount.uUserRights & UserRight.USERRIGHT_BAN_USERS) != UserRight.USERRIGHT_NONE;
+            int kickAction = View.NO_ID, banAction = View.NO_ID;
+            if (kickRight) {
+                kickAction = ViewCompat.addAccessibilityAction(row, getString(R.string.action_kicksrv), (v, args) -> {
+                    kickBanHelper.confirmKick(user, 0);
+                    return true;
+                });
+            }
+            if (banRight) {
+                banAction = ViewCompat.addAccessibilityAction(row, getString(R.string.action_bansrv), (v, args) -> {
+                    kickBanHelper.confirmBan(user, 0);
+                    return true;
+                });
+            }
+            row.setTag(R.id.online_users_list, new int[] {kickAction, banAction});
         }
     }
 }

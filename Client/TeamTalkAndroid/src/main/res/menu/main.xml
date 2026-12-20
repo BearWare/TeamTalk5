@@ -58,5 +58,9 @@
         android:id="@+id/action_broadcast"
         app:showAsAction="ifRoom|withText"
         android:title="@string/action_broadcast"/>
+    <item
+        android:id="@+id/action_banned_users"
+        app:showAsAction="never"
+        android:title="@string/action_banned_users"/>
 
 </menu>
