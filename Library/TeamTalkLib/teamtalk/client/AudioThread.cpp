@@ -137,6 +137,14 @@ bool AudioThread::StartEncoder(const audioencodercallback_t& callback,
             StopEncoder();
             return false;
         }
+
+        // Not fatal since libopus may be built without DRED. DRED gets no bits unless packet loss is expected.
+        if (codec.opus.enable_dred &&
+            (!m_opus->SetDREDDuration(OPUS_DEFAULT_DRED_DURATION_10MS) ||
+             !m_opus->SetPacketLossPerc(OPUS_DEFAULT_PACKET_LOSS_PERC)))
+        {
+            MYTRACE(TTEXT("Failed to enable OPUS DRED\n"));
+        }
     }
     break;
 #else
