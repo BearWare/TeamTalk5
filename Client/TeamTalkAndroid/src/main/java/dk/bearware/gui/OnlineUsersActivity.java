@@ -45,6 +45,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -77,6 +78,7 @@ public class OnlineUsersActivity extends AppCompatActivity implements
     private static final String TAG = "OnlineUsersActivity";
 
     private TeamTalkConnection mConnection;
+    private final MoveUsersHelper moveUsersHelper = new MoveUsersHelper(this);
     private ListView onlineUsersList;
     private OnlineUserAdapter adapter;
     private final ArrayList<User> onlineUsers = new ArrayList<>();
@@ -153,20 +155,10 @@ public class OnlineUsersActivity extends AppCompatActivity implements
                                 () -> getClient().doKickUser(selectedUser.nUserID, 0));
                         return true;
                     } else if (itemId == R.id.action_makeop) {
-                        boolean isOp = getClient().isChannelOperator(selectedUser.nUserID, selectedUser.nChannelID);
-                        if ((myuseraccount.uUserRights & UserRight.USERRIGHT_OPERATOR_ENABLE) != UserRight.USERRIGHT_NONE) {
-                            getClient().doChannelOp(selectedUser.nUserID, selectedUser.nChannelID, !isOp);
-                            return true;
-                        }
-                        alert.setTitle(!isOp ? R.string.action_revoke_operator : R.string.action_make_operator);
-                        alert.setMessage(R.string.text_operator_password);
-                        final EditText input = new EditText(OnlineUsersActivity.this);
-                        input.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
-                        alert.setPositiveButton(android.R.string.yes, (dialog, whichButton) ->
-                                getClient().doChannelOpEx(selectedUser.nUserID, selectedUser.nChannelID, input.getText().toString(), !isOp));
-                        alert.setNegativeButton(android.R.string.no, null);
-                        alert.setView(input);
-                        DialogHelper.showWithImeSubmit(alert, input);
+                        toggleOperator(selectedUser);
+                        return true;
+                    } else if (itemId == R.id.action_move_user) {
+                        moveUsersHelper.chooseChannel(selectedUser);
                         return true;
                     } else {
                         return false;
@@ -178,6 +170,8 @@ public class OnlineUsersActivity extends AppCompatActivity implements
             onlineActions.getMenu().findItem(R.id.action_banchan).setEnabled(banRight | operatorRight).setVisible(banRight | operatorRight);
             onlineActions.getMenu().findItem(R.id.action_bansrv).setEnabled(banRight).setVisible(banRight);
             onlineActions.getMenu().findItem(R.id.action_makeop).setTitle(getClient().isChannelOperator(selectedUser.nUserID , selectedUser.nChannelID) ? R.string.action_revoke_operator : R.string.action_make_operator);
+            boolean moveRight = MoveUsersHelper.hasMoveRight(myuseraccount);
+            onlineActions.getMenu().findItem(R.id.action_move_user).setEnabled(moveRight).setVisible(moveRight);
 
                 onlineActions.show();
                 return true;
@@ -192,6 +186,7 @@ public class OnlineUsersActivity extends AppCompatActivity implements
 
     @Override
     protected void onDestroy() {
+        moveUsersHelper.setTeamTalkService(null);
         if (mConnection.isBound()) {
             getService().getEventHandler().unregisterListener(this);
             unbindService(mConnection);
@@ -217,6 +212,7 @@ public class OnlineUsersActivity extends AppCompatActivity implements
         getService().getEventHandler().registerOnCmdUserJoinedChannel(this, true);
         getService().getEventHandler().registerOnCmdUserLeftChannel(this, true);
         getService().getEventHandler().registerOnCmdUserUpdate(this, true);
+        moveUsersHelper.setTeamTalkService(getService());
     }
 
     private void populateUserList() {
@@ -247,6 +243,61 @@ public class OnlineUsersActivity extends AppCompatActivity implements
             onlineUsers.add(user);
         }
         sortAndNotifyDataSetChanged();
+    }
+
+    // Grant or revoke channel operator, asking for the channel's operator
+    // password when the account doesn't have USERRIGHT_OPERATOR_ENABLE.
+    private void toggleOperator(User user) {
+        UserAccount myuseraccount = new UserAccount();
+        getClient().getMyUserAccount(myuseraccount);
+        boolean isOp = getClient().isChannelOperator(user.nUserID, user.nChannelID);
+        if ((myuseraccount.uUserRights & UserRight.USERRIGHT_OPERATOR_ENABLE) != UserRight.USERRIGHT_NONE) {
+            getClient().doChannelOp(user.nUserID, user.nChannelID, !isOp);
+            return;
+        }
+        AlertDialog.Builder alert = new AlertDialog.Builder(this);
+        alert.setTitle(isOp ? R.string.action_revoke_operator : R.string.action_make_operator);
+        alert.setMessage(R.string.text_operator_password);
+        final EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_TEXT_VARIATION_PASSWORD | InputType.TYPE_CLASS_TEXT);
+        alert.setPositiveButton(android.R.string.yes, (dialog, whichButton) ->
+                getClient().doChannelOpEx(user.nUserID, user.nChannelID, input.getText().toString(), !isOp));
+        alert.setNegativeButton(android.R.string.no, null);
+        alert.setView(input);
+        DialogHelper.showWithImeSubmit(alert, input);
+    }
+
+    // Expose "Move to channel" and "Grant/Revoke Operator" of a row in
+    // TalkBack's actions menu.
+    private void setupAdminAccessibilityActions(View row, User user) {
+        // remove the actions added when this row showed another user
+        Object oldActions = row.getTag(R.id.action_move_user);
+        if (oldActions instanceof int[]) {
+            for (int actionId : (int[]) oldActions) {
+                if (actionId != View.NO_ID)
+                    ViewCompat.removeAccessibilityAction(row, actionId);
+            }
+        }
+        int moveAction = View.NO_ID, opAction = View.NO_ID;
+        if (mConnection.isBound()) {
+            UserAccount myuseraccount = new UserAccount();
+            getClient().getMyUserAccount(myuseraccount);
+            if (MoveUsersHelper.hasMoveRight(myuseraccount)) {
+                moveAction = ViewCompat.addAccessibilityAction(row, getString(R.string.action_move_user), (v, args) -> {
+                    moveUsersHelper.chooseChannel(user);
+                    return true;
+                });
+            }
+            if (user.nChannelID > 0) {
+                boolean isOp = getClient().isChannelOperator(user.nUserID, user.nChannelID);
+                opAction = ViewCompat.addAccessibilityAction(row,
+                        getString(isOp ? R.string.action_revoke_operator : R.string.action_make_operator), (v, args) -> {
+                            toggleOperator(user);
+                            return true;
+                        });
+            }
+        }
+        row.setTag(R.id.action_move_user, new int[] {moveAction, opAction});
     }
 
     @Override
@@ -313,6 +364,7 @@ public class OnlineUsersActivity extends AppCompatActivity implements
             User user = getItem(position);
 
             if (user != null) {
+                setupAdminAccessibilityActions(convertView, user);
                 StringBuilder userInfo = new StringBuilder();
                 userInfo.append(getString(R.string.online_user_info_nickname)).append(": ").append(user.szNickname);
 

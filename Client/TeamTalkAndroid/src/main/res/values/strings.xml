@@ -557,6 +557,26 @@
     <string name="online_user_info_channel">Channel</string>
     <string name="online_user_info_ip">IPAddress</string>
     <string name="online_user_info_client">Client</string>
+
+    <!-- Moving users and channel timers (admin) -->
+    <string name="action_move_user">Move to channel</string>
+    <string name="action_move_users_here">Move users here</string>
+    <string name="button_move">Move</string>
+    <string name="move_user_title">Move %1$s to channel</string>
+    <string name="move_users_here_title">Move users to %1$s</string>
+    <string name="move_root_channel">Root channel %1$s</string>
+    <string name="move_user_item">%1$s, in %2$s</string>
+    <string name="move_user_item_nochannel">%1$s, not in a channel</string>
+    <string name="move_no_channels">There are no other channels</string>
+    <string name="move_no_users">All users are already in this channel</string>
+    <string name="move_no_users_selected">No users selected</string>
+    <string name="user_moved">%1$s moved to %2$s</string>
+    <string name="err_move_user">Failed to move %1$s</string>
+    <string name="channel_prop_title_voicetimeout">Voice transmission timeout (seconds)</string>
+    <string name="channel_prop_title_mediatimeout">Media file transmission timeout (seconds)</string>
+    <string name="channel_prop_hint_timeout">0 means no timeout</string>
+    <string name="channel_prop_title_queuedelay">Transmit queue delay for No Interruptions (msec)</string>
+    <string name="channel_prop_hint_queuedelay">Delay before next in queue may talk</string>
     <string name="text_copy">Copy</string>
     <string name="permission_camera">Camera video transmission will be unavailable</string>
     <string name="action_start_video">Start webcam</string>
