@@ -39,6 +39,7 @@ import android.preference.Preference;
 import android.preference.PreferenceActivity;
 import android.preference.PreferenceCategory;
 import android.preference.PreferenceFragment;
+import android.preference.PreferenceGroup;
 import android.preference.PreferenceManager;
 import android.preference.RingtonePreference;
 import android.speech.tts.TextToSpeech.EngineInfo;
@@ -392,11 +393,61 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
         }
     }
 
+    /**
+     * Add "Turn all on" and "Turn all off" at the top of a screen with many
+     * checkboxes, so a screen reader user does not have to tick each one.
+     * Checkboxes inside the category named by skipCategory are left alone.
+     */
+    private static void addToggleAllPreferences(PreferenceFragment fragment, PreferenceGroup screen, String skipCategory) {
+        Preference allOn = new Preference(fragment.getActivity());
+        allOn.setKey("toggle_all_on");
+        allOn.setTitle(R.string.pref_title_all_on);
+        allOn.setPersistent(false);
+        allOn.setOrder(-2);
+        allOn.setOnPreferenceClickListener(p -> {
+            setAllCheckBoxes(screen, true, skipCategory);
+            return true;
+        });
+
+        Preference allOff = new Preference(fragment.getActivity());
+        allOff.setKey("toggle_all_off");
+        allOff.setTitle(R.string.pref_title_all_off);
+        allOff.setPersistent(false);
+        allOff.setOrder(-1);
+        allOff.setOnPreferenceClickListener(p -> {
+            setAllCheckBoxes(screen, false, skipCategory);
+            return true;
+        });
+
+        screen.setOrderingAsAdded(false);
+        screen.addPreference(allOn);
+        screen.addPreference(allOff);
+    }
+
+    private static void setAllCheckBoxes(PreferenceGroup group, boolean checked, String skipCategory) {
+        for (int i = 0; i < group.getPreferenceCount(); i++) {
+            Preference p = group.getPreference(i);
+            if (p instanceof PreferenceGroup) {
+                if (skipCategory == null || !skipCategory.equals(p.getKey()))
+                    setAllCheckBoxes((PreferenceGroup) p, checked, skipCategory);
+            }
+            else if (p instanceof CheckBoxPreference && p.isEnabled()) {
+                CheckBoxPreference box = (CheckBoxPreference) p;
+                if (box.isChecked() == checked)
+                    continue;
+                Preference.OnPreferenceChangeListener listener = box.getOnPreferenceChangeListener();
+                if (listener == null || listener.onPreferenceChange(box, checked))
+                    box.setChecked(checked);
+            }
+        }
+    }
+
     public static class SoundEventsPreferenceFragment extends PreferenceFragment {
         @Override
         public void onCreate(Bundle savedInstanceState) {
             super.onCreate(savedInstanceState);
             addPreferencesFromResource(R.xml.pref_soundevents);
+            addToggleAllPreferences(this, getPreferenceScreen(), null);
         }
     }
 
@@ -426,6 +477,8 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
             }
             enginePrefs.setEntries(entries.toArray(new CharSequence[engines.size()]));
             enginePrefs.setEntryValues(values.toArray(new CharSequence[engines.size()]));
+
+            addToggleAllPreferences(this, getPreferenceScreen(), "tts_def");
 
             if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.O) {
                 CheckBoxPreference mTtsPref = (CheckBoxPreference) findPreference("pref_a11y_volume");
