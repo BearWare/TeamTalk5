@@ -33,6 +33,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"></uses-permission>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"></uses-permission>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA"></uses-permission>
+    <!-- FOREGROUND_SERVICE_MEDIA_PROJECTION is needed to send the phone's audio to a channel -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"></uses-permission>
     <uses-permission android:name="android.hardware.sensor.proximity"></uses-permission>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
@@ -101,7 +103,7 @@
 
         <service
             android:name="dk.bearware.backend.TeamTalkService"
-            android:foregroundServiceType="microphone|camera"
+            android:foregroundServiceType="microphone|camera|mediaProjection"
             android:enabled="true"
             android:exported="false"
             android:stopWithTask="true" />

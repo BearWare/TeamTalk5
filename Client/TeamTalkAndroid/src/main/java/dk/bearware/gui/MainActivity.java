@@ -48,6 +48,7 @@ import android.media.SoundPool;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
+import android.media.projection.MediaProjectionManager;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.PowerManager;
@@ -143,6 +144,7 @@ import dk.bearware.backend.OnVoiceTransmissionToggleListener;
 import dk.bearware.backend.TeamTalkConnection;
 import dk.bearware.backend.TeamTalkConnectionListener;
 import dk.bearware.backend.TeamTalkConstants;
+import dk.bearware.backend.ConversationRecorder;
 import dk.bearware.backend.TeamTalkService;
 import dk.bearware.data.FileListAdapter;
 import dk.bearware.data.MediaAdapter;
@@ -196,7 +198,8 @@ extends AppCompatActivity
     public final int REQUEST_EDITCHANNEL = 1,
                      REQUEST_NEWCHANNEL = 2,
                      REQUEST_EDITUSER = 3,
-                     REQUEST_SELECT_FILE = 4;
+                     REQUEST_SELECT_FILE = 4,
+                     REQUEST_PHONE_AUDIO = 5;
 
     CountDownTimer stats_timer = null;
     TeamTalkConnection mConnection;
@@ -408,6 +411,13 @@ extends AppCompatActivity
         menu.findItem(R.id.action_broadcast).setEnabled(broadcastRight).setVisible(broadcastRight);
         menu.findItem(R.id.action_stream).setEnabled(isMyChannel).setVisible(isMyChannel);
         menu.findItem(R.id.action_stream).setTitle(isStreaming ? R.string.action_stop : R.string.action_stream);
+        boolean isRecording = getService() != null && getService().getConversationRecorder().isRecording();
+        menu.findItem(R.id.action_record).setEnabled(isMyChannel || isRecording).setVisible(isMyChannel || isRecording);
+        menu.findItem(R.id.action_record).setTitle(isRecording ? R.string.action_stop_recording : R.string.action_record_conversation);
+        boolean phoneAudio = getService() != null && getService().isPhoneAudioActive();
+        boolean canPhoneAudio = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && (isMyChannel || phoneAudio);
+        menu.findItem(R.id.action_phone_audio).setEnabled(canPhoneAudio).setVisible(canPhoneAudio);
+        menu.findItem(R.id.action_phone_audio).setTitle(phoneAudio ? R.string.action_phone_audio_stop : R.string.action_phone_audio_start);
         return super.onPrepareOptionsMenu(menu);
     }
 
@@ -471,6 +481,10 @@ extends AppCompatActivity
             startActivity(intent);
         } else if (itemId == R.id.action_statusnick) {
             showChangeNicknameStatusDialog();
+        } else if (itemId == R.id.action_record) {
+            toggleRecording();
+        } else if (itemId == R.id.action_phone_audio) {
+            togglePhoneAudio();
         } else if (itemId == R.id.action_online_users) {
             Intent intent = new Intent(MainActivity.this, OnlineUsersActivity.class);
             startActivity(intent);
@@ -792,8 +806,71 @@ extends AppCompatActivity
         Log.d(TAG, "Activity destroyed " + this.hashCode());
     }
 
+    private void toggleRecording() {
+        ConversationRecorder recorder = getService().getConversationRecorder();
+        if (recorder.isRecording()) {
+            Toast.makeText(this, R.string.record_saving, Toast.LENGTH_SHORT).show();
+            recorder.stop(location -> Toast.makeText(this, location != null ?
+                    getString(R.string.record_saved, location) : getString(R.string.err_record_save),
+                    Toast.LENGTH_LONG).show());
+            invalidateOptionsMenu();
+            return;
+        }
+        Channel chan = getService().getChannels().get(getClient().getMyChannelID());
+        if (chan == null)
+            return;
+        List<Integer> formats = new ArrayList<>();
+        List<String> names = new ArrayList<>();
+        formats.add(ConversationRecorder.FORMAT_M4A);
+        names.add(getString(R.string.record_format_m4a));
+        if (ConversationRecorder.isFormatSupported(ConversationRecorder.FORMAT_OGG)) {
+            formats.add(ConversationRecorder.FORMAT_OGG);
+            names.add(getString(R.string.record_format_ogg));
+        }
+        formats.add(ConversationRecorder.FORMAT_WAV);
+        names.add(getString(R.string.record_format_wav));
+        new AlertDialog.Builder(this)
+            .setTitle(R.string.record_format_title)
+            .setItems(names.toArray(new String[0]), (dialog, which) -> {
+                if (getService().getConversationRecorder().start(getClient(), chan.nChannelID, chan.szName, formats.get(which)))
+                    Toast.makeText(this, R.string.record_started, Toast.LENGTH_SHORT).show();
+                else
+                    Toast.makeText(this, R.string.err_record_start, Toast.LENGTH_LONG).show();
+                invalidateOptionsMenu();
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+    }
+
+    private void togglePhoneAudio() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q)
+            return;
+        if (getService().isPhoneAudioActive()) {
+            getService().stopPhoneAudio();
+            Toast.makeText(this, R.string.phone_audio_stopped, Toast.LENGTH_SHORT).show();
+            invalidateOptionsMenu();
+            return;
+        }
+        new AlertDialog.Builder(this)
+            .setMessage(R.string.phone_audio_explain)
+            .setPositiveButton(android.R.string.ok, (dialog, which) -> {
+                MediaProjectionManager mpm = (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
+                startActivityForResult(mpm.createScreenCaptureIntent(), REQUEST_PHONE_AUDIO);
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQUEST_PHONE_AUDIO) {
+            if (resultCode == RESULT_OK && data != null && getService() != null && getService().startPhoneAudio(resultCode, data))
+                Toast.makeText(this, R.string.phone_audio_started, Toast.LENGTH_SHORT).show();
+            else if (resultCode == RESULT_OK)
+                Toast.makeText(this, R.string.err_phone_audio, Toast.LENGTH_LONG).show();
+            invalidateOptionsMenu();
+            return;
+        }
         if ((requestCode == REQUEST_SELECT_FILE) && (resultCode == RESULT_OK)) {
             Uri uri = data.getData();
             String path = AbsolutePathHelper.getRealPath(this.getBaseContext(), uri);
