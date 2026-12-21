@@ -116,6 +116,7 @@ public class ServerListActivity extends AppCompatActivity
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        DisplaySettings.apply(getApplicationContext());
         super.onCreate(savedInstanceState);
 
         mConnection = new TeamTalkConnection(this);
