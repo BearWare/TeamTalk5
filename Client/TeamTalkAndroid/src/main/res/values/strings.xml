@@ -595,4 +595,33 @@
     <string name="action_video_fit_screen">Fit screen</string>
     <string name="fullscreen_self_title">My camera</string>
     <string name="video_stream_ended">Video stream ended</string>
+    <string name="action_move_to_my_channel">Move to my channel</string>
+    <string name="action_move_to_root">Move to root channel</string>
+    <string name="action_move_all">Move everyone in this channel to…</string>
+    <string name="action_move_all_root">Move everyone in this channel to root</string>
+    <string name="move_all_title">Move everyone in %1$s to</string>
+    <string name="move_channel_empty">There is nobody in this channel</string>
+    <string name="action_kick_selected">Kick selected users from server</string>
+    <plurals name="kick_selected_confirmation">
+        <item quantity="one">Kick %1$d selected user from the server?</item>
+        <item quantity="other">Kick %1$d selected users from the server?</item>
+    </plurals>
+    <string name="action_channel_bans">Banned users in this channel</string>
+    <string name="channel_bans_title">Banned in %1$s</string>
+    <string name="channel_bans_none">Nobody is banned from this channel</string>
+    <string name="channel_bans_none_selected">No bans selected</string>
+    <string name="channel_ban_username">username %1$s</string>
+    <string name="channel_ban_ip">IP %1$s</string>
+    <string name="action_unban_selected">Unban selected</string>
+    <string name="err_list_channel_bans">Could not get the channel\'s banned users</string>
+    <plurals name="channel_bans_lifted">
+        <item quantity="one">%1$d ban lifted</item>
+        <item quantity="other">%1$d bans lifted</item>
+    </plurals>
+    <plurals name="channel_bans_failed">
+        <item quantity="one">%1$d ban could not be lifted</item>
+        <item quantity="other">%1$d bans could not be lifted</item>
+    </plurals>
+    <string name="action_copy_ip">Copy IP address</string>
+    <string name="ip_copied">IP address %1$s copied</string>
 </resources>
