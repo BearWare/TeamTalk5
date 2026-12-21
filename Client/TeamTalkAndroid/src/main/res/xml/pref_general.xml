@@ -21,6 +21,20 @@
 		android:entries="@array/gender_entries"
 		android:entryValues="@array/gender_values" />
 
+	<ListPreference
+		android:defaultValue="system"
+		android:key="theme_mode"
+		android:title="@string/pref_title_theme"
+		android:dialogTitle="@string/pref_title_theme"
+		android:entries="@array/theme_entries"
+		android:entryValues="@array/theme_values" />
+
+	<ListPreference
+		android:defaultValue=""
+		android:key="app_language"
+		android:title="@string/pref_title_language"
+		android:dialogTitle="@string/pref_title_language" />
+
 	<CheckBoxPreference
 		android:key="bearwareid_checkbox"
 		android:defaultValue="false"
