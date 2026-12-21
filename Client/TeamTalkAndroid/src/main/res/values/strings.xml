@@ -575,4 +575,21 @@
     <string name="action_video_fit_screen">Fit screen</string>
     <string name="fullscreen_self_title">My camera</string>
     <string name="video_stream_ended">Video stream ended</string>
+    <string name="action_record_conversation">Record conversation</string>
+    <string name="action_stop_recording">Stop recording</string>
+    <string name="record_format_title">Record in which format?</string>
+    <string name="record_format_wav">WAV (uncompressed)</string>
+    <string name="record_format_m4a">M4A (AAC)</string>
+    <string name="record_format_ogg">OGG (Opus)</string>
+    <string name="record_started">Recording started</string>
+    <string name="record_saving">Recording stopped, saving file</string>
+    <string name="record_saved">Recording saved to %1$s</string>
+    <string name="err_record_start">Unable to start recording</string>
+    <string name="err_record_save">Unable to save the recording</string>
+    <string name="action_phone_audio_start">Send phone audio instead of microphone</string>
+    <string name="action_phone_audio_stop">Stop sending phone audio</string>
+    <string name="phone_audio_explain">The sound your phone plays, such as music or videos, will be sent to the channel instead of your microphone. Android will now ask for your permission. Some apps do not allow their sound to be captured.</string>
+    <string name="phone_audio_started">Sending phone audio</string>
+    <string name="phone_audio_stopped">Stopped sending phone audio, the microphone works again</string>
+    <string name="err_phone_audio">Unable to send phone audio</string>
 </resources>
