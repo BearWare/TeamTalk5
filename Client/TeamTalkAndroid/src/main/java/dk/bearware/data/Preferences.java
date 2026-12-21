@@ -37,6 +37,9 @@ public class Preferences {
             PREF_GENERAL_BEARWARE_TOKEN = "bearware_token",
             PREF_GENERAL_GENDER = "gender_list",
             PREF_GENERAL_GENDER_LEGACY = "gender_checkbox";
+
+    public static final String PREF_GENERAL_AUTO_REPLY = "auto_reply_text";
+    public static final String PREF_GENERAL_AUTO_REPLY_AWAY_ONLY = "auto_reply_away_only_checkbox";
     public static final String
             PREF_SOUNDSYSTEM_MEDIAFILE_VOLUME = "mediafilevolume_seekbar",
             PREF_SOUNDSYSTEM_VOICEACTIVATION_LEVEL = "voice_activation_level",

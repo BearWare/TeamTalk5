@@ -575,4 +575,8 @@
     <string name="action_video_fit_screen">Fit screen</string>
     <string name="fullscreen_self_title">My camera</string>
     <string name="video_stream_ended">Video stream ended</string>
+    <string name="pref_title_auto_reply">Automatic reply</string>
+    <string name="pref_summary_auto_reply">Text sent back when someone writes you a private message. Leave empty to turn it off. Each user gets it at most once every five minutes.</string>
+    <string name="pref_title_auto_reply_away_only">Only when away</string>
+    <string name="pref_summary_auto_reply_away_only">Send the automatic reply only while your status is away</string>
 </resources>

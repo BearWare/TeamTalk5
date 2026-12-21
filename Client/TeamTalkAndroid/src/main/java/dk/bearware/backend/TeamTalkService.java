@@ -45,6 +45,7 @@ import android.os.Build;
 import android.os.CountDownTimer;
 import android.os.Handler;
 import android.os.IBinder;
+import android.os.SystemClock;
 import android.preference.PreferenceManager;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
@@ -1430,6 +1431,52 @@ public class TeamTalkService extends Service
             msgs.add(newmsg);
             MyTextMessage.merge(msgs);
         }
+
+        if (textmessage.nMsgType == TextMsgType.MSGTYPE_USER)
+            autoReply(textmessage);
+    }
+
+    // last time an automatic reply was sent to each user
+    private final Map<Integer, Long> autoReplyTimes = new HashMap<>();
+    private static final long AUTO_REPLY_INTERVAL_MS = 5 * 60 * 1000;
+
+    // Answer a private message with the user's automatic reply. Each user gets
+    // at most one reply every five minutes, so two clients with automatic
+    // replies cannot keep answering each other.
+    private void autoReply(TextMessage textmessage) {
+        int myuserid = ttclient.getMyUserID();
+        if (textmessage.bMore || textmessage.nFromUserID == myuserid)
+            return;
+
+        SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+        String reply = pref.getString(Preferences.PREF_GENERAL_AUTO_REPLY, "").trim();
+        if (reply.isEmpty())
+            return;
+
+        User myself = getUsers().get(myuserid);
+        if (pref.getBoolean(Preferences.PREF_GENERAL_AUTO_REPLY_AWAY_ONLY, true)) {
+            if (myself == null || (myself.nStatusMode & TeamTalkConstants.STATUSMODE_MODE) != TeamTalkConstants.STATUSMODE_AWAY)
+                return;
+        }
+
+        long now = SystemClock.elapsedRealtime();
+        Long last = autoReplyTimes.get(textmessage.nFromUserID);
+        if (last != null && now - last < AUTO_REPLY_INTERVAL_MS)
+            return;
+        autoReplyTimes.put(textmessage.nFromUserID, now);
+
+        MyTextMessage msg = new MyTextMessage(myself == null ? "" : Utils.getDisplayName(getBaseContext(), myself));
+        msg.nMsgType = TextMsgType.MSGTYPE_USER;
+        msg.nChannelID = 0;
+        msg.nFromUserID = myuserid;
+        msg.nToUserID = textmessage.nFromUserID;
+        msg.szMessage = reply;
+        Vector<MyTextMessage> msgs = getUserTextMsgs(textmessage.nFromUserID);
+        for (MyTextMessage m : msg.split()) {
+            if (ttclient.doTextMessage(m) > 0)
+                msgs.add(m);
+        }
+        MyTextMessage.merge(msgs);
     }
 
     @Override
