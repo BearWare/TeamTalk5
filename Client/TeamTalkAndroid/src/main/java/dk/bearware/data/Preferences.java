@@ -37,6 +37,13 @@ public class Preferences {
             PREF_GENERAL_BEARWARE_TOKEN = "bearware_token",
             PREF_GENERAL_GENDER = "gender_list",
             PREF_GENERAL_GENDER_LEGACY = "gender_checkbox";
+
+    public static final String PREF_CHATLOG_CONNECTION = "chat_log_connection_checkbox",
+            PREF_CHATLOG_LOGINS = "chat_log_logins_checkbox",
+            PREF_CHATLOG_CHANNEL_USERS = "chat_log_channel_users_checkbox",
+            PREF_CHATLOG_SUBSCRIPTIONS = "chat_log_subscriptions_checkbox",
+            PREF_CHATLOG_TRANSMIT = "chat_log_transmit_checkbox";
+    public static final String PREF_GENERAL_CONFIRM_DISCONNECT = "confirm_disconnect_checkbox";
     public static final String
             PREF_SOUNDSYSTEM_MEDIAFILE_VOLUME = "mediafilevolume_seekbar",
             PREF_SOUNDSYSTEM_VOICEACTIVATION_LEVEL = "voice_activation_level",
