@@ -575,4 +575,6 @@
     <string name="action_video_fit_screen">Fit screen</string>
     <string name="fullscreen_self_title">My camera</string>
     <string name="video_stream_ended">Video stream ended</string>
+    <string name="pref_title_all_on">Turn all on</string>
+    <string name="pref_title_all_off">Turn all off</string>
 </resources>
