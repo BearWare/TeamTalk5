@@ -12,6 +12,22 @@
         android:title="@string/action_move_users_here"/>
 
     <item
+        android:id="@+id/action_move_all"
+        android:title="@string/action_move_all"/>
+
+    <item
+        android:id="@+id/action_move_all_root"
+        android:title="@string/action_move_all_root"/>
+
+    <item
+        android:id="@+id/action_kick_selected"
+        android:title="@string/action_kick_selected"/>
+
+    <item
+        android:id="@+id/action_channel_bans"
+        android:title="@string/action_channel_bans"/>
+
+    <item
         android:id="@+id/action_remove"
         android:title="@string/button_remove"/>
 
