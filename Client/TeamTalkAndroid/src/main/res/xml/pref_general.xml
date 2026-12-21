@@ -13,6 +13,19 @@
 		android:selectAllOnFocus="true"
 		android:singleLine="true" />
 
+    <EditTextPreference
+		android:key="auto_reply_text"
+		android:title="@string/pref_title_auto_reply"
+		android:dialogMessage="@string/pref_summary_auto_reply"
+		android:selectAllOnFocus="true" />
+
+	<CheckBoxPreference
+		android:key="auto_reply_away_only_checkbox"
+		android:defaultValue="true"
+		android:dependency="auto_reply_text"
+		android:title="@string/pref_title_auto_reply_away_only"
+		android:summary="@string/pref_summary_auto_reply_away_only" />
+
 	<ListPreference
 		android:defaultValue="male"
 		android:key="gender_list"
