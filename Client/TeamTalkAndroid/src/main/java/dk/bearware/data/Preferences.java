@@ -37,6 +37,9 @@ public class Preferences {
             PREF_GENERAL_BEARWARE_TOKEN = "bearware_token",
             PREF_GENERAL_GENDER = "gender_list",
             PREF_GENERAL_GENDER_LEGACY = "gender_checkbox";
+
+    public static final String PREF_DISPLAY_THEME = "theme_mode";
+    public static final String PREF_DISPLAY_LANGUAGE = "app_language";
     public static final String
             PREF_SOUNDSYSTEM_MEDIAFILE_VOLUME = "mediafilevolume_seekbar",
             PREF_SOUNDSYSTEM_VOICEACTIVATION_LEVEL = "voice_activation_level",
