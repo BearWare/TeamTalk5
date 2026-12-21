@@ -506,7 +506,16 @@ extends AppCompatActivity
             alert.show();
         } 
         
-        // 4. Otherwise, exit
+        // 4. Ask first if the user wants to confirm leaving the server
+        else if (prefs.get(Preferences.PREF_GENERAL_CONFIRM_DISCONNECT, false)) {
+            AlertDialog.Builder alert = new AlertDialog.Builder(this);
+            alert.setMessage(R.string.confirm_disconnect_alert);
+            alert.setPositiveButton(android.R.string.ok, (dialog, whichButton) -> finish());
+            alert.setNegativeButton(android.R.string.cancel, null);
+            alert.show();
+        }
+
+        // 5. Otherwise, exit
         else {
             finish();
         }
