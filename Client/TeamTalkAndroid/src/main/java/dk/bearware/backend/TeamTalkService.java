@@ -39,12 +39,15 @@ import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
 import android.media.AudioManager;
+import android.media.projection.MediaProjection;
+import android.media.projection.MediaProjectionManager;
 import android.os.AsyncTask;
 import android.os.Binder;
 import android.os.Build;
 import android.os.CountDownTimer;
 import android.os.Handler;
 import android.os.IBinder;
+import android.os.Looper;
 import android.preference.PreferenceManager;
 import android.support.v4.media.session.MediaSessionCompat;
 import android.support.v4.media.session.PlaybackStateCompat;
@@ -387,6 +390,9 @@ public class TeamTalkService extends Service
 
     @Override
     public void onDestroy() {
+        stopPhoneAudio();
+        if (conversationRecorder.isRecording())
+            conversationRecorder.stop(location -> { });
         eventTimer.cancel();
 
         mEventHandler.unregisterListener(this);
@@ -456,11 +462,90 @@ public class TeamTalkService extends Service
         }
     }
 
+    // recording of the current channel and sending the phone's own audio
+    private final ConversationRecorder conversationRecorder = new ConversationRecorder(this);
+    private PhoneAudioSharer phoneAudioSharer;
+    private MediaProjection phoneAudioProjection;
+
+    public ConversationRecorder getConversationRecorder() {
+        return conversationRecorder;
+    }
+
+    public boolean isPhoneAudioActive() {
+        return phoneAudioSharer != null && phoneAudioSharer.isRunning();
+    }
+
+    /**
+     * Send the phone's audio instead of the microphone. resultCode and data
+     * come from the screen capture consent dialog the user accepted.
+     */
+    @SuppressLint("MissingPermission")
+    public boolean startPhoneAudio(int resultCode, Intent data) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q || isPhoneAudioActive())
+            return false;
+        if (!Permissions.RECORD_AUDIO.isGranted(this))
+            return false;
+        if (isVoiceActivationEnabled())
+            enableVoiceActivation(false);
+        if (isVoiceTransmissionEnabled())
+            enableVoiceTransmission(false);
+        // Android 14 needs the media projection service type before the projection is created
+        phoneAudioProjectionPending = true;
+        displayNotification(true);
+        MediaProjectionManager mpm = (MediaProjectionManager) getSystemService(MEDIA_PROJECTION_SERVICE);
+        try {
+            phoneAudioProjection = mpm.getMediaProjection(resultCode, data);
+        }
+        catch (RuntimeException e) {
+            Log.e(TAG, "Media projection refused", e);
+            phoneAudioProjection = null;
+        }
+        if (phoneAudioProjection == null) {
+            phoneAudioProjectionPending = false;
+            displayNotification(true);
+            return false;
+        }
+        phoneAudioProjection.registerCallback(new MediaProjection.Callback() {
+            @Override
+            public void onStop() {
+                stopPhoneAudio();
+            }
+        }, new Handler(Looper.getMainLooper()));
+        phoneAudioSharer = new PhoneAudioSharer();
+        if (!phoneAudioSharer.start(phoneAudioProjection, ttclient)) {
+            stopPhoneAudio();
+            return false;
+        }
+        return true;
+    }
+
+    public void stopPhoneAudio() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q)
+            return;
+        if (phoneAudioSharer != null) {
+            phoneAudioSharer.stop(ttclient);
+            phoneAudioSharer = null;
+        }
+        if (phoneAudioProjection != null) {
+            MediaProjection p = phoneAudioProjection;
+            phoneAudioProjection = null;
+            p.stop();
+        }
+        if (phoneAudioProjectionPending) {
+            phoneAudioProjectionPending = false;
+            displayNotification(true);
+        }
+    }
+
+    private boolean phoneAudioProjectionPending = false;
+
     private int getActiveForegroundServiceTypes() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             return ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST;
         }
         int types = ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+        if (phoneAudioProjectionPending)
+            types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION;
         if (videoTransmissionEnabled && Permissions.CAMERA.isGranted(this)) {
             types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
         }
