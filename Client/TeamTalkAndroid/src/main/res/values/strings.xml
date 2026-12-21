@@ -575,4 +575,12 @@
     <string name="action_video_fit_screen">Fit screen</string>
     <string name="fullscreen_self_title">My camera</string>
     <string name="video_stream_ended">Video stream ended</string>
+    <string name="pref_title_questionmode_icon">Question mode</string>
+    <string name="pref_summary_questionmode_icon">Play a sound when a user in your channel switches to question mode</string>
+    <string name="pref_title_new_session_icon">Video and desktop</string>
+    <string name="pref_summary_new_session_icon">Play a sound when a user in your channel starts sending video or a desktop</string>
+    <string name="pref_title_private_message_sent_icon">Private message sent</string>
+    <string name="pref_summary_private_message_sent_icon">Play a sound when your private message has been sent</string>
+    <string name="pref_title_file_transfer_complete_icon">File transfer complete</string>
+    <string name="pref_summary_file_transfer_complete_icon">Play a sound when a file has finished uploading or downloading</string>
 </resources>

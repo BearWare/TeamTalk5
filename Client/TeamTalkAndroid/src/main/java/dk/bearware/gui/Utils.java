@@ -92,6 +92,20 @@ public class Utils {
 
     public static final String TAG = "bearware";
 
+    /**
+     * Play a short sound event once if the sound event preference with the
+     * given key is enabled. Used where no SoundPool is at hand.
+     */
+    public static void playSoundEvent(Context context, String prefKey, int rawRes) {
+        if (!PreferenceManager.getDefaultSharedPreferences(context).getBoolean(prefKey, true))
+            return;
+        android.media.MediaPlayer player = android.media.MediaPlayer.create(context, rawRes);
+        if (player == null)
+            return;
+        player.setOnCompletionListener(android.media.MediaPlayer::release);
+        player.start();
+    }
+
     private static final Map<Integer, Integer> errorMessages = new HashMap<>();
 
     static {

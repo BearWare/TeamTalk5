@@ -98,4 +98,28 @@
         android:summary="@string/pref_summary_userloggedoff_icon"
         />
 
+    <CheckBoxPreference
+        android:defaultValue="true"
+        android:key="questionmode_icon"
+        android:title="@string/pref_title_questionmode_icon"
+        android:summary="@string/pref_summary_questionmode_icon"
+         />
+    <CheckBoxPreference
+        android:defaultValue="true"
+        android:key="new_session_icon"
+        android:title="@string/pref_title_new_session_icon"
+        android:summary="@string/pref_summary_new_session_icon"
+         />
+    <CheckBoxPreference
+        android:defaultValue="true"
+        android:key="private_message_sent_icon"
+        android:title="@string/pref_title_private_message_sent_icon"
+        android:summary="@string/pref_summary_private_message_sent_icon"
+         />
+    <CheckBoxPreference
+        android:defaultValue="true"
+        android:key="file_transfer_complete_icon"
+        android:title="@string/pref_title_file_transfer_complete_icon"
+        android:summary="@string/pref_summary_file_transfer_complete_icon"
+         />
 </PreferenceScreen>
