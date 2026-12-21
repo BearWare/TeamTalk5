@@ -50,6 +50,9 @@ import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.CountDownTimer;
+import android.os.SystemClock;
+import android.os.Looper;
+import android.os.Handler;
 import android.os.PowerManager;
 import android.os.PowerManager.WakeLock;
 import android.os.Vibrator;
@@ -214,6 +217,19 @@ extends AppCompatActivity
     final Map<Integer, Vector<MyTextMessage>> txtmsgMergeBuffer = new HashMap<>();
     MediaAdapter mediaAdapter;
     TTSWrapper ttsWrapper = null;
+
+    // automatic away status after a period without using the app
+    private final Handler autoAwayHandler = new Handler(Looper.getMainLooper());
+    private long lastInteraction = SystemClock.elapsedRealtime();
+    private boolean autoAwayActive = false;
+    private static final long AUTO_AWAY_CHECK_MS = 15000;
+    private final Runnable autoAwayCheck = new Runnable() {
+        @Override
+        public void run() {
+            checkAutoAway();
+            autoAwayHandler.postDelayed(this, AUTO_AWAY_CHECK_MS);
+        }
+    };
     AccessibilityAssistant accessibilityAssistant;
     AudioManager audioManager;
     boolean microphoneSelected;
@@ -284,6 +300,7 @@ extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        autoAwayHandler.postDelayed(autoAwayCheck, AUTO_AWAY_CHECK_MS);
         ctx = getApplicationContext();
         prefs = new PrefsHelper(ctx);
 
@@ -572,6 +589,7 @@ extends AppCompatActivity
     }
 
     private void applyNicknameStatusChange(String nickname, int mode, String statusMessage) {
+        autoAwayActive = false;
         User myself = getService().getUsers().get(getClient().getMyUserID());
         ServerEntry serverEntry = getService().getServerEntry();
         if (myself == null)
@@ -593,6 +611,55 @@ extends AppCompatActivity
 
         getClient().doChangeNickname(nickname);
         getClient().doChangeStatus(statusMode, statusMessage);
+    }
+
+    @Override
+    public void onUserInteraction() {
+        super.onUserInteraction();
+        lastInteraction = SystemClock.elapsedRealtime();
+        if (autoAwayActive)
+            leaveAutoAway();
+    }
+
+    private long getAutoAwayTimeout() {
+        try {
+            return Long.parseLong(prefs.get(Preferences.PREF_GENERAL_AUTO_AWAY, "0")) * 60 * 1000;
+        }
+        catch (NumberFormatException e) {
+            return 0;
+        }
+    }
+
+    // Set status to away when the app has not been used for the chosen time.
+    // A status the user picked themselves is never changed.
+    private void checkAutoAway() {
+        long timeout = getAutoAwayTimeout();
+        if (timeout <= 0 || autoAwayActive || getService() == null)
+            return;
+        if ((getClient().getFlags() & ClientFlag.CLIENT_AUTHORIZED) != ClientFlag.CLIENT_AUTHORIZED)
+            return;
+        if ((getClient().getFlags() & ClientFlag.CLIENT_TX_VOICE) == ClientFlag.CLIENT_TX_VOICE)
+            lastInteraction = SystemClock.elapsedRealtime();
+        if (SystemClock.elapsedRealtime() - lastInteraction < timeout)
+            return;
+        User myself = getService().getUsers().get(getClient().getMyUserID());
+        if (myself == null || (myself.nStatusMode & TeamTalkConstants.STATUSMODE_MODE) != TeamTalkConstants.STATUSMODE_AVAILABLE)
+            return;
+        int statusMode = (myself.nStatusMode & ~TeamTalkConstants.STATUSMODE_MODE) | TeamTalkConstants.STATUSMODE_AWAY;
+        if (getClient().doChangeStatus(statusMode, myself.szStatusMsg) > 0)
+            autoAwayActive = true;
+    }
+
+    // Back to available when the user returns, unless they changed status meanwhile
+    private void leaveAutoAway() {
+        autoAwayActive = false;
+        if (getService() == null)
+            return;
+        User myself = getService().getUsers().get(getClient().getMyUserID());
+        if (myself == null || (myself.nStatusMode & TeamTalkConstants.STATUSMODE_MODE) != TeamTalkConstants.STATUSMODE_AWAY)
+            return;
+        int statusMode = (myself.nStatusMode & ~TeamTalkConstants.STATUSMODE_MODE) | TeamTalkConstants.STATUSMODE_AVAILABLE;
+        getClient().doChangeStatus(statusMode, myself.szStatusMsg);
     }
 
     @Override
@@ -770,6 +837,7 @@ extends AppCompatActivity
 
     @Override
     protected void onDestroy() {
+        autoAwayHandler.removeCallbacks(autoAwayCheck);
         closeFullscreenVideo();
         super.onDestroy();
 
