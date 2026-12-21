@@ -399,6 +399,7 @@ implements Comparator<RemoteFile>, ClientEventListener.OnFileTransferListener {
                 case FileTransferStatus.FILETRANSFER_FINISHED:
                     if (downloads.containsKey(transfer.szRemoteFileName)) {
                         downloads.remove(transfer.szRemoteFileName);
+                        Utils.playSoundEvent(context, "file_transfer_complete_icon", R.raw.filetx_complete);
                         Toast.makeText(context,
                                        context.getString(R.string.download_succeeded,
                                                          transfer.szRemoteFileName,
@@ -457,6 +458,7 @@ implements Comparator<RemoteFile>, ClientEventListener.OnFileTransferListener {
                         .setContentIntent(PendingIntent.getActivity(context, 0, new Intent(), PendingIntent.FLAG_IMMUTABLE));
                     notificationManager.notify(PROGRESS_NOTIFICATION_TAG, transfer.nTransferID, progressNotification.build());
                     uploads.remove(transfer.nTransferID);
+                    Utils.playSoundEvent(context, "file_transfer_complete_icon", R.raw.filetx_complete);
                     Toast.makeText(context,
                                    context.getString(R.string.upload_succeeded,
                                                      transfer.szLocalFilePath),
