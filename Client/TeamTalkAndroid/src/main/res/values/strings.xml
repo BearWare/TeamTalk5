@@ -575,4 +575,17 @@
     <string name="action_video_fit_screen">Fit screen</string>
     <string name="fullscreen_self_title">My camera</string>
     <string name="video_stream_ended">Video stream ended</string>
+    <string name="pref_title_chat_log_connection">Log: connection and my channel</string>
+    <string name="pref_summary_chat_log_connection">Show connecting, connection lost, login and when you join or leave a channel</string>
+    <string name="pref_title_chat_log_logins">Log: users logging in and out</string>
+    <string name="pref_summary_chat_log_logins">Show when users log in to or out of the server</string>
+    <string name="pref_title_chat_log_channel_users">Log: users joining and leaving</string>
+    <string name="pref_summary_chat_log_channel_users">Show when users join or leave your channel</string>
+    <string name="pref_title_chat_log_subscriptions">Log: subscriptions</string>
+    <string name="pref_summary_chat_log_subscriptions">Show when users change what they subscribe to from you</string>
+    <string name="pref_title_chat_log_transmit">Log: transmit permissions</string>
+    <string name="pref_summary_chat_log_transmit">Show when users are allowed or denied to transmit in a classroom channel</string>
+    <string name="pref_title_confirm_disconnect">Confirm before leaving the server</string>
+    <string name="pref_summary_confirm_disconnect">Ask before disconnecting when you press back on the main screen</string>
+    <string name="confirm_disconnect_alert">Disconnect from the server?</string>
 </resources>

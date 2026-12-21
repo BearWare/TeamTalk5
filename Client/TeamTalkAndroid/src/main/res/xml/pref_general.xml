@@ -59,5 +59,46 @@
 		android:defaultValue="true"
 		android:title="@string/pref_show_log_messages" />
 
+    <CheckBoxPreference
+		android:key="chat_log_connection_checkbox"
+		android:defaultValue="true"
+		android:dependency="show_log_messages"
+		android:title="@string/pref_title_chat_log_connection"
+		android:summary="@string/pref_summary_chat_log_connection" />
+
+    <CheckBoxPreference
+		android:key="chat_log_logins_checkbox"
+		android:defaultValue="true"
+		android:dependency="show_log_messages"
+		android:title="@string/pref_title_chat_log_logins"
+		android:summary="@string/pref_summary_chat_log_logins" />
+
+    <CheckBoxPreference
+		android:key="chat_log_channel_users_checkbox"
+		android:defaultValue="true"
+		android:dependency="show_log_messages"
+		android:title="@string/pref_title_chat_log_channel_users"
+		android:summary="@string/pref_summary_chat_log_channel_users" />
+
+    <CheckBoxPreference
+		android:key="chat_log_subscriptions_checkbox"
+		android:defaultValue="true"
+		android:dependency="show_log_messages"
+		android:title="@string/pref_title_chat_log_subscriptions"
+		android:summary="@string/pref_summary_chat_log_subscriptions" />
+
+    <CheckBoxPreference
+		android:key="chat_log_transmit_checkbox"
+		android:defaultValue="true"
+		android:dependency="show_log_messages"
+		android:title="@string/pref_title_chat_log_transmit"
+		android:summary="@string/pref_summary_chat_log_transmit" />
+
+    <CheckBoxPreference
+		android:key="confirm_disconnect_checkbox"
+		android:defaultValue="false"
+		android:title="@string/pref_title_confirm_disconnect"
+		android:summary="@string/pref_summary_confirm_disconnect" />
+
 
 </PreferenceScreen>

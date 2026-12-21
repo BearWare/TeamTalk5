@@ -1070,7 +1070,7 @@ public class TeamTalkService extends Service
 
         MyTextMessage msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO,
                 getResources().getString(R.string.text_con_success));
-        getChatLogTextMsgs().add(msg);
+        addLogMsg(Preferences.PREF_CHATLOG_CONNECTION, msg);
     }
 
     private void loginComplete() {
@@ -1171,7 +1171,7 @@ public class TeamTalkService extends Service
         
         MyTextMessage msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_ERROR,
             getResources().getString(R.string.text_con_lost));
-        getChatLogTextMsgs().add(msg);
+        addLogMsg(Preferences.PREF_CHATLOG_CONNECTION, msg);
     }
 
     @Override
@@ -1227,7 +1227,7 @@ public class TeamTalkService extends Service
     public void onCmdMyselfLoggedIn(int my_userid, UserAccount useraccount) {
         MyTextMessage msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO,
             getResources().getString(R.string.text_cmd_loggedin));
-        getChatLogTextMsgs().add(msg);
+        addLogMsg(Preferences.PREF_CHATLOG_CONNECTION, msg);
 
         // check whether to switch to female icon and put status message per server
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
@@ -1285,7 +1285,7 @@ public class TeamTalkService extends Service
         String name = Utils.getDisplayName(getBaseContext(), user);
         MyTextMessage msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO,
             getResources().getString(R.string.text_cmd_userloggedin, name));
-        getChatLogTextMsgs().add(msg);
+        addLogMsg(Preferences.PREF_CHATLOG_LOGINS, msg);
 
         // sync weblogin user settings from cache
         syncFromUserCache(user);
@@ -1298,7 +1298,7 @@ public class TeamTalkService extends Service
         String name = Utils.getDisplayName(getBaseContext(), user);
         MyTextMessage msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO,
             getResources().getString(R.string.text_cmd_userloggedout, name));
-        getChatLogTextMsgs().add(msg);
+        addLogMsg(Preferences.PREF_CHATLOG_LOGINS, msg);
 
         // sync user settings to cache
         syncToUserCache(user);
@@ -1311,10 +1311,17 @@ public class TeamTalkService extends Service
 
         if (olduser != null) {
             Utils.subscriptionLogChanged(getBaseContext(), olduser, user)
-                .ifPresent(text -> getChatLogTextMsgs().add(MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO, text)));
+                .ifPresent(text -> addLogMsg(Preferences.PREF_CHATLOG_SUBSCRIPTIONS, MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO, text)));
         }
 
         users.put(user.nUserID, user);
+    }
+
+    // Add an event to the chat log unless the user turned off that kind of event
+    private void addLogMsg(String prefKey, MyTextMessage msg) {
+        SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+        if (pref.getBoolean(prefKey, true))
+            getChatLogTextMsgs().add(msg);
     }
 
     @Override
@@ -1339,7 +1346,7 @@ public class TeamTalkService extends Service
                 msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO,
                     getResources().getString(R.string.text_cmd_joinchan) + " " + mychannel.szName);
             }
-            getChatLogTextMsgs().add(msg);
+            addLogMsg(Preferences.PREF_CHATLOG_CONNECTION, msg);
         }
         else if (mychannel != null && mychannel.nChannelID == user.nChannelID) {
             //other user joined current channel
@@ -1347,7 +1354,7 @@ public class TeamTalkService extends Service
             String name = Utils.getDisplayName(getBaseContext(), user);
             MyTextMessage msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO,
                 getResources().getString(R.string.text_cmd_userjoinchan, name));
-            getChatLogTextMsgs().add(msg);
+            addLogMsg(Preferences.PREF_CHATLOG_CHANNEL_USERS, msg);
         }
         
         // set media file volume
@@ -1375,6 +1382,7 @@ public class TeamTalkService extends Service
             
             Channel chan = getChannels().get(channelid);
             MyTextMessage msg;
+            String logKey = (user.nUserID == ttclient.getMyUserID()) ? Preferences.PREF_CHATLOG_CONNECTION : Preferences.PREF_CHATLOG_CHANNEL_USERS;
             if(user.nUserID == ttclient.getMyUserID()) {
                 // myself left channel
                 if(chan.nParentID == 0) {
@@ -1392,7 +1400,7 @@ public class TeamTalkService extends Service
                 msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO,
                     getResources().getString(R.string.text_cmd_userleftchan, name));                
             }
-            getChatLogTextMsgs().add(msg);
+            addLogMsg(logKey, msg);
         }
         
         if(user.nUserID == ttclient.getMyUserID()) {
@@ -1444,7 +1452,7 @@ public class TeamTalkService extends Service
 
         if (oldchannel != null && mychannel != null && mychannel.nChannelID == channel.nChannelID) {
             Utils.transmitUsersLogChanged(getBaseContext(), oldchannel, channel, getUsers())
-                .ifPresent(text -> getChatLogTextMsgs().add(MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO, text)));
+                .ifPresent(text -> addLogMsg(Preferences.PREF_CHATLOG_TRANSMIT, MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO, text)));
         }
 
         channels.put(channel.nChannelID, channel);
