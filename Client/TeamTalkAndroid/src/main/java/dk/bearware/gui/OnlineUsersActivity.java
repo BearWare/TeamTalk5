@@ -160,6 +160,12 @@ public class OnlineUsersActivity extends AppCompatActivity implements
                     } else if (itemId == R.id.action_move_user) {
                         moveUsersHelper.chooseChannel(selectedUser);
                         return true;
+                    } else if (itemId == R.id.action_move_to_my_channel) {
+                        moveUsersHelper.moveUserTo(selectedUser, getService().getChannels().get(getClient().getMyChannelID()));
+                        return true;
+                    } else if (itemId == R.id.action_move_to_root) {
+                        moveUsersHelper.moveUserTo(selectedUser, moveUsersHelper.getRootChannel());
+                        return true;
                     } else {
                         return false;
                     }
@@ -172,6 +178,12 @@ public class OnlineUsersActivity extends AppCompatActivity implements
             onlineActions.getMenu().findItem(R.id.action_makeop).setTitle(getClient().isChannelOperator(selectedUser.nUserID , selectedUser.nChannelID) ? R.string.action_revoke_operator : R.string.action_make_operator);
             boolean moveRight = MoveUsersHelper.hasMoveRight(myuseraccount);
             onlineActions.getMenu().findItem(R.id.action_move_user).setEnabled(moveRight).setVisible(moveRight);
+            int mychanid = getClient().getMyChannelID();
+            boolean canMoveHere = moveRight && mychanid > 0 && selectedUser.nChannelID != mychanid;
+            onlineActions.getMenu().findItem(R.id.action_move_to_my_channel).setEnabled(canMoveHere).setVisible(canMoveHere);
+            Channel root = moveUsersHelper.getRootChannel();
+            boolean canMoveRoot = moveRight && root != null && selectedUser.nChannelID != root.nChannelID;
+            onlineActions.getMenu().findItem(R.id.action_move_to_root).setEnabled(canMoveRoot).setVisible(canMoveRoot);
 
                 onlineActions.show();
                 return true;

@@ -163,6 +163,68 @@ class MoveUsersHelper implements
         }
     }
 
+    /** Move one user straight to a channel, e.g. my own channel or the root channel. */
+    void moveUserTo(User user, Channel channel) {
+        if (service != null && channel != null)
+            moveUser(user, channel);
+    }
+
+    /** The root channel of the server. */
+    Channel getRootChannel() {
+        if (service == null)
+            return null;
+        for (Channel chan : service.getChannels().values()) {
+            if (chan.nParentID == 0)
+                return chan;
+        }
+        return null;
+    }
+
+    private List<User> getUsersIn(Channel channel) {
+        List<User> users = new ArrayList<>();
+        for (User user : service.getUsers().values()) {
+            if (user.nChannelID == channel.nChannelID)
+                users.add(user);
+        }
+        return users;
+    }
+
+    /** Ask for a channel and move everyone in a channel there. */
+    void chooseChannelForAll(Channel from) {
+        if (service == null)
+            return;
+        if (getUsersIn(from).isEmpty()) {
+            Toast.makeText(context, R.string.move_channel_empty, Toast.LENGTH_LONG).show();
+            return;
+        }
+        List<Channel> channels = getSortedChannels(from.nChannelID);
+        if (channels.isEmpty()) {
+            Toast.makeText(context, R.string.move_no_channels, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String[] names = new String[channels.size()];
+        for (int i = 0; i < names.length; i++)
+            names[i] = getChannelName(channels.get(i));
+        new AlertDialog.Builder(context)
+                .setTitle(context.getString(R.string.move_all_title, getChannelName(from)))
+                .setItems(names, (dialog, which) -> moveAll(from, channels.get(which)))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    /** Move everyone in one channel to another channel. */
+    void moveAll(Channel from, Channel to) {
+        if (service == null || to == null)
+            return;
+        List<User> users = getUsersIn(from);
+        if (users.isEmpty()) {
+            Toast.makeText(context, R.string.move_channel_empty, Toast.LENGTH_LONG).show();
+            return;
+        }
+        for (User user : users)
+            moveUser(user, to);
+    }
+
     private void moveUser(User user, Channel channel) {
         String channelName = getChannelName(channel);
         int cmdid = service.getTTInstance().doMoveUser(user.nUserID, channel.nChannelID);
