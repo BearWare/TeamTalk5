@@ -575,4 +575,11 @@
     <string name="action_video_fit_screen">Fit screen</string>
     <string name="fullscreen_self_title">My camera</string>
     <string name="video_stream_ended">Video stream ended</string>
+    <string name="pref_title_auto_away">Away when not in use</string>
+    <string name="auto_away_off">Off</string>
+    <string name="auto_away_5">After 5 minutes</string>
+    <string name="auto_away_10">After 10 minutes</string>
+    <string name="auto_away_15">After 15 minutes</string>
+    <string name="auto_away_30">After 30 minutes</string>
+    <string name="auto_away_60">After 1 hour</string>
 </resources>

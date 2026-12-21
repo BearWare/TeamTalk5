@@ -21,6 +21,15 @@
 		android:entries="@array/gender_entries"
 		android:entryValues="@array/gender_values" />
 
+	<ListPreference
+		android:defaultValue="0"
+		android:key="auto_away_minutes"
+		android:title="@string/pref_title_auto_away"
+		android:dialogTitle="@string/pref_title_auto_away"
+		android:summary="%s"
+		android:entries="@array/auto_away_entries"
+		android:entryValues="@array/auto_away_values" />
+
 	<CheckBoxPreference
 		android:key="bearwareid_checkbox"
 		android:defaultValue="false"

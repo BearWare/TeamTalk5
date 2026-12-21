@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
+    <string-array name="auto_away_entries">
+        <item>@string/auto_away_off</item>
+        <item>@string/auto_away_5</item>
+        <item>@string/auto_away_10</item>
+        <item>@string/auto_away_15</item>
+        <item>@string/auto_away_30</item>
+        <item>@string/auto_away_60</item>
+    </string-array>
+    <string-array name="auto_away_values" translatable="false">
+        <item>0</item>
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+        <item>30</item>
+        <item>60</item>
+    </string-array>
+
     <string-array name="gender_entries">
         <item>@string/user_state_male</item>
         <item>@string/user_state_female</item>
