@@ -28,4 +28,16 @@
         android:id="@+id/action_makeop"
         android:title="@string/action_make_operator"/>
 
+    <item
+        android:id="@+id/action_move_user"
+        android:title="@string/action_move_user"/>
+
+    <item
+        android:id="@+id/action_move_to_my_channel"
+        android:title="@string/action_move_to_my_channel"/>
+
+    <item
+        android:id="@+id/action_move_to_root"
+        android:title="@string/action_move_to_root"/>
+
 </menu>

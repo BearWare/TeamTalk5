@@ -23,6 +23,16 @@
 
 package dk.bearware.gui;
 
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat;
+
+import androidx.core.view.ViewCompat;
+
+import android.widget.Toast;
+
+import android.content.ClipboardManager;
+
+import android.content.ClipData;
+
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -168,6 +178,16 @@ public class UserPropActivity extends AppCompatActivity implements TeamTalkConne
         statusmsg.setText(getString(R.string.user_prop_title_statusmsg) + " " + user.szStatusMsg);
         clientname.setText(getString(R.string.user_prop_title_clientname) + " " + user.szClientName + " " + ((user.uVersion >> 16) & 0xFF) + "." + ((user.uVersion >> 8) & 0xFF) + "." + (user.uVersion & 0xFF));
         ipaddress.setText(getString(R.string.user_prop_title_ipaddress) + " " + user.szIPAddress);
+        if (user.szIPAddress != null && !user.szIPAddress.isEmpty()) {
+            final String ip = user.szIPAddress;
+            ipaddress.setOnClickListener(v -> {
+                ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+                clipboard.setPrimaryClip(ClipData.newPlainText(getString(R.string.user_prop_title_ipaddress), ip));
+                Toast.makeText(this, getString(R.string.ip_copied, ip), Toast.LENGTH_SHORT).show();
+            });
+            ViewCompat.replaceAccessibilityAction(ipaddress, AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
+                    getString(R.string.action_copy_ip), null);
+        }
         voiceVol.setMax(100);
         voiceVol.setProgress(Utils.refVolumeToPercent(user.nVolumeVoice));
         mediaVol.setMax(100);

@@ -1707,6 +1707,8 @@ private EditText newmsg;
     Channel selectedChannel;
     User selectedUser;
     List<Integer> userIDS = new ArrayList<>();
+    final MoveUsersHelper moveUsersHelper = new MoveUsersHelper(this);
+    final ChannelBansHelper channelBansHelper = new ChannelBansHelper(this);
 
     private boolean onChannelItemLongClick(Object item, View v) {
         UserAccount myuseraccount = new UserAccount();
@@ -1735,6 +1737,13 @@ private EditText newmsg;
             userActions.getMenu().findItem(R.id.action_makeop).setTitle(getClient().isChannelOperator(selectedUser.nUserID , selectedUser.nChannelID) ? R.string.action_revoke_operator : R.string.action_make_operator);
             userActions.getMenu().findItem(R.id.action_select).setTitle(userIDS.contains(selectedUser.nUserID) ? R.string.action_deselect : R.string.action_select);
             userActions.getMenu().findItem(R.id.action_select).setEnabled(moveRight).setVisible(moveRight);
+            userActions.getMenu().findItem(R.id.action_move_user).setEnabled(moveRight).setVisible(moveRight);
+            int mychanid = getClient().getMyChannelID();
+            boolean canMoveHere = moveRight && mychanid > 0 && selectedUser.nChannelID != mychanid;
+            userActions.getMenu().findItem(R.id.action_move_to_my_channel).setEnabled(canMoveHere).setVisible(canMoveHere);
+            Channel root = moveUsersHelper.getRootChannel();
+            boolean canMoveRoot = moveRight && root != null && selectedUser.nChannelID != root.nChannelID;
+            userActions.getMenu().findItem(R.id.action_move_to_root).setEnabled(canMoveRoot).setVisible(canMoveRoot);
             userActions.show();
             return true;
         }
@@ -1747,6 +1756,12 @@ private EditText newmsg;
             channelActions.inflate(R.menu.channel_actions);
             channelActions.getMenu().findItem(R.id.action_edit).setEnabled(modifyRight || operatorRight).setVisible(modifyRight || operatorRight);
             channelActions.getMenu().findItem(R.id.action_move).setEnabled(moveRight && !userIDS.isEmpty()).setVisible(moveRight && !userIDS.isEmpty());
+            channelActions.getMenu().findItem(R.id.action_move_users_here).setEnabled(moveRight).setVisible(moveRight);
+            channelActions.getMenu().findItem(R.id.action_move_all).setEnabled(moveRight).setVisible(moveRight);
+            boolean notRoot = selectedChannel.nParentID != 0;
+            channelActions.getMenu().findItem(R.id.action_move_all_root).setEnabled(moveRight && notRoot).setVisible(moveRight && notRoot);
+            channelActions.getMenu().findItem(R.id.action_channel_bans).setEnabled(banRight || operatorRight).setVisible(banRight || operatorRight);
+            channelActions.getMenu().findItem(R.id.action_kick_selected).setEnabled(kickRight && !userIDS.isEmpty()).setVisible(kickRight && !userIDS.isEmpty());
             channelActions.getMenu().findItem(R.id.action_remove).setEnabled(modifyRight).setVisible(modifyRight);
             channelActions.getMenu().findItem(R.id.action_allowvoice).setEnabled(isClassroom && (modifyRight || operatorRight)).setVisible(isClassroom && (modifyRight || operatorRight));
             channelActions.getMenu().findItem(R.id.action_allowvoice).setTitle(Utils.isTransmitAllowed(everyone, selectedChannel, StreamType.STREAMTYPE_VOICE) ? R.string.action_disallowvoice : R.string.action_allowvoice);
@@ -1824,10 +1839,36 @@ private EditText newmsg;
                 DialogHelper.showWithImeSubmit(alert, input);
             }
         } else if (itemId == R.id.action_move) {
-            for (Integer userID : userIDS) {
-                getClient().doMoveUser(userID, selectedChannel.nChannelID);
-            }
+            moveUsersHelper.moveUsers(userIDS, selectedChannel);
             userIDS.clear();
+        } else if (itemId == R.id.action_move_user) {
+            moveUsersHelper.chooseChannel(selectedUser);
+        } else if (itemId == R.id.action_move_users_here) {
+            moveUsersHelper.chooseUsers(selectedChannel);
+        } else if (itemId == R.id.action_move_to_my_channel) {
+            moveUsersHelper.moveUserTo(selectedUser, getService().getChannels().get(getClient().getMyChannelID()));
+        } else if (itemId == R.id.action_move_to_root) {
+            moveUsersHelper.moveUserTo(selectedUser, moveUsersHelper.getRootChannel());
+        } else if (itemId == R.id.action_move_all) {
+            moveUsersHelper.chooseChannelForAll(selectedChannel);
+        } else if (itemId == R.id.action_move_all_root) {
+            moveUsersHelper.moveAll(selectedChannel, moveUsersHelper.getRootChannel());
+        } else if (itemId == R.id.action_channel_bans) {
+            channelBansHelper.showBans(selectedChannel);
+        } else if (itemId == R.id.action_kick_selected) {
+            final List<Integer> kickIds = new ArrayList<>(userIDS);
+            AlertDialog.Builder kickAlert = new AlertDialog.Builder(this);
+            kickAlert.setMessage(getResources().getQuantityString(R.plurals.kick_selected_confirmation, kickIds.size(), kickIds.size()));
+            kickAlert.setPositiveButton(android.R.string.yes, (dialog, whichButton) -> {
+                for (Integer id : kickIds)
+                    getClient().doKickUser(id, 0);
+                userIDS.clear();
+                accessibilityAssistant.lockEvents();
+                channelsAdapter.notifyDataSetChanged();
+                accessibilityAssistant.unlockEvents();
+            });
+            kickAlert.setNegativeButton(android.R.string.no, null);
+            kickAlert.show();
         } else if (itemId == R.id.action_select) {
             if (userIDS.contains(selectedUser.nUserID)) {
                 userIDS.remove((Integer) selectedUser.nUserID);
@@ -2148,6 +2189,8 @@ private EditText newmsg;
         service.getEventHandler().registerOnCmdUserTextMessage(this, true);
         service.getEventHandler().registerOnCmdChannelNew(this, true);
         service.getEventHandler().registerOnCmdChannelUpdate(this, true);
+        moveUsersHelper.setTeamTalkService(service);
+        channelBansHelper.setTeamTalkService(service);
         service.getEventHandler().registerOnCmdChannelRemove(this, true);
         service.getEventHandler().registerOnCmdFileNew(this, true);
         service.getEventHandler().registerOnCmdFileRemove(this, true);
