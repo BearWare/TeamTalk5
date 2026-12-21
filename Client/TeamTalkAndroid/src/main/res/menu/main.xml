@@ -59,4 +59,14 @@
         app:showAsAction="ifRoom|withText"
         android:title="@string/action_broadcast"/>
 
+    <item
+        android:id="@+id/action_record"
+        app:showAsAction="never"
+        android:title="@string/action_record_conversation"/>
+
+    <item
+        android:id="@+id/action_phone_audio"
+        app:showAsAction="never"
+        android:title="@string/action_phone_audio_start"/>
+
 </menu>
