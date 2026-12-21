@@ -356,6 +356,7 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
             // guidelines.
             bindPreferenceSummaryToValue(findPreference(Preferences.PREF_GENERAL_NICKNAME));
             bindPreferenceSummaryToValue(findPreference(Preferences.PREF_GENERAL_STATUSMSG));
+            bindPreferenceSummaryToValue(findPreference(Preferences.PREF_GENERAL_AUTO_REPLY));
             bindPreferenceSummaryToValue(findPreference(Preferences.PREF_GENERAL_GENDER));
 
             Preference bearwareLogin = findPreference(Preferences.PREF_GENERAL_BEARWARE_CHECKED);
