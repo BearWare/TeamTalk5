@@ -358,6 +358,21 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
             bindPreferenceSummaryToValue(findPreference(Preferences.PREF_GENERAL_STATUSMSG));
             bindPreferenceSummaryToValue(findPreference(Preferences.PREF_GENERAL_GENDER));
 
+            ListPreference language = (ListPreference) findPreference(Preferences.PREF_DISPLAY_LANGUAGE);
+            DisplaySettings.setupLanguagePreference(language, getString(R.string.pref_language_system));
+            bindPreferenceSummaryToValue(language);
+            bindPreferenceSummaryToValue(findPreference(Preferences.PREF_DISPLAY_THEME));
+            findPreference(Preferences.PREF_DISPLAY_THEME).setOnPreferenceChangeListener((preference, value) -> {
+                updateListSummary(preference, value);
+                DisplaySettings.applyTheme(value.toString());
+                return true;
+            });
+            language.setOnPreferenceChangeListener((preference, value) -> {
+                updateListSummary(preference, value);
+                DisplaySettings.applyLanguage(value.toString());
+                return true;
+            });
+
             Preference bearwareLogin = findPreference(Preferences.PREF_GENERAL_BEARWARE_CHECKED);
             bearwareLogin.setOnPreferenceChangeListener((preference, o) -> {
                 Intent edit = new Intent(getActivity(), WebLoginActivity.class);
@@ -377,6 +392,12 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
             preference.setChecked(username.length() > 0);
         }
 
+    }
+
+    private static void updateListSummary(Preference preference, Object value) {
+        ListPreference list = (ListPreference) preference;
+        int index = list.findIndexOfValue(value.toString());
+        preference.setSummary(index >= 0 ? list.getEntries()[index] : null);
     }
 
     public static class ServerListPreferenceFragment extends PreferenceFragment {

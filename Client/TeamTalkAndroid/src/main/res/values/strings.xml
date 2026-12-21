@@ -575,4 +575,10 @@
     <string name="action_video_fit_screen">Fit screen</string>
     <string name="fullscreen_self_title">My camera</string>
     <string name="video_stream_ended">Video stream ended</string>
+    <string name="pref_title_theme">Theme</string>
+    <string name="pref_theme_system">Same as system</string>
+    <string name="pref_theme_light">Light</string>
+    <string name="pref_theme_dark">Dark</string>
+    <string name="pref_title_language">Language</string>
+    <string name="pref_language_system">Same as system</string>
 </resources>
