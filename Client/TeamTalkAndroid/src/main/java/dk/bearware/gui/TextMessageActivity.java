@@ -170,6 +170,7 @@ extends AppCompatActivity implements TeamTalkConnectionListener, ClientEventList
             }
             MyTextMessage.merge(service.getUserTextMsgs(userid));
             if (sent) {
+                Utils.playSoundEvent(getBaseContext(), "private_message_sent_icon", R.raw.user_msg_sent);
                 send_msg.setText("");
                 adapter.notifyDataSetChanged();
                 typingHandler.removeCallbacks(stopTypingRunnable);

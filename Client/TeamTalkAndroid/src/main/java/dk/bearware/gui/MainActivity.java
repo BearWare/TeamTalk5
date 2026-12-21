@@ -249,7 +249,10 @@ extends AppCompatActivity
               SOUND_INTERCEPTON = 18,
               SOUND_INTERCEPTOFF = 19,
               SOUND_TYPING = 20,
-              SOUND_CHANMSGSENT = 21;
+              SOUND_CHANMSGSENT = 21,
+              SOUND_QUESTIONMODE = 22,
+              SOUND_VIDEOSESSION = 23,
+              SOUND_DESKTOPSESSION = 24;
     
     SparseIntArray sounds = new SparseIntArray();
 
@@ -716,6 +719,13 @@ extends AppCompatActivity
         if (prefs.get("userloggedoff_icon", true)) {
             sounds.put(SOUND_USERLOGGEDOFF, audioIcons.load(ctx, R.raw.logged_off, 1));
         }
+        if (prefs.get("questionmode_icon", true)) {
+            sounds.put(SOUND_QUESTIONMODE, audioIcons.load(ctx, R.raw.questionmode, 1));
+        }
+        if (prefs.get("new_session_icon", true)) {
+            sounds.put(SOUND_VIDEOSESSION, audioIcons.load(ctx, R.raw.videosession, 1));
+            sounds.put(SOUND_DESKTOPSESSION, audioIcons.load(ctx, R.raw.desktopsession, 1));
+        }
 
         getTextMessagesAdapter().showLogMessages(prefs.get("show_log_messages", true));
 
@@ -1090,6 +1100,25 @@ extends AppCompatActivity
         mychannel = channel;
 
         adjustVoiceGain();
+    }
+
+    // Sounds like the desktop client's when a user in my channel switches to
+    // question mode or starts sending video or a desktop
+    private void statusSoundEvents(User user) {
+        User olduser = this.users.get(user.nUserID);
+        if (olduser == null || user.nUserID == getClient().getMyUserID() || getClient().getMyChannelID() != user.nChannelID)
+            return;
+        int oldmode = olduser.nStatusMode, newmode = user.nStatusMode;
+        if ((newmode & TeamTalkConstants.STATUSMODE_MODE) == TeamTalkConstants.STATUSMODE_QUESTION
+            && (oldmode & TeamTalkConstants.STATUSMODE_MODE) != TeamTalkConstants.STATUSMODE_QUESTION
+            && sounds.get(SOUND_QUESTIONMODE) != 0)
+            audioIcons.play(sounds.get(SOUND_QUESTIONMODE), 1.0f, 1.0f, 0, 0, 1.0f);
+        if ((newmode & TeamTalkConstants.STATUSMODE_VIDEOTX) != 0 && (oldmode & TeamTalkConstants.STATUSMODE_VIDEOTX) == 0
+            && sounds.get(SOUND_VIDEOSESSION) != 0)
+            audioIcons.play(sounds.get(SOUND_VIDEOSESSION), 1.0f, 1.0f, 0, 0, 1.0f);
+        if ((newmode & TeamTalkConstants.STATUSMODE_DESKTOP) != 0 && (oldmode & TeamTalkConstants.STATUSMODE_DESKTOP) == 0
+            && sounds.get(SOUND_DESKTOPSESSION) != 0)
+            audioIcons.play(sounds.get(SOUND_DESKTOPSESSION), 1.0f, 1.0f, 0, 0, 1.0f);
     }
 
     private void subscriptionChange(User user) {
@@ -2344,6 +2373,7 @@ private EditText newmsg;
         }
 
         subscriptionChange(user);
+        statusSoundEvents(user);
 
         users.put(user.nUserID, user);
         accessibilityAssistant.lockEvents();
