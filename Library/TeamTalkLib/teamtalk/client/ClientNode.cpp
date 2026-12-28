@@ -393,7 +393,19 @@ int ClientNode::TimerEvent(uint32_t timer_event_id, long userdata)
         if (duration >= m_keepalive.udp_connect_timeout)
         {
             if ((m_flags & CLIENT_CONNECTING) != CLIENT_CLOSED)
-                OnClosed();
+            {
+                // Close the TCP stream(s) instead of calling OnClosed()
+                // directly. This releases the underlying sockets (no leaked
+                // half-open TCP connections piling up on the server) and lets
+                // the stream close callback run the normal OnClosed() path,
+                // including fallback to the next resolved address.
+#if defined(ENABLE_ENCRYPTION)
+                if (m_crypt_stream != nullptr)
+                    m_crypt_stream->close();
+#endif
+                if (m_def_stream != nullptr)
+                    m_def_stream->close();
+            }
             ret = -1;
         }
         else
@@ -3955,7 +3967,19 @@ bool ClientNode::Connect(bool encrypted, const tstring& hostaddr,
         m_serverinfo.udpaddr.set_port_number(udpport);
 
         m_flags |= CLIENT_CONNECTING;
-        if (Connect(encrypted, m_serverinfo.hostaddrs[0], m_localTcpAddr != ACE_INET_Addr() ? &m_localTcpAddr : nullptr))
+        bool const connecting = Connect(encrypted, m_serverinfo.hostaddrs[0],
+                                        m_localTcpAddr != ACE_INET_Addr() ? &m_localTcpAddr : nullptr);
+        // A synchronous connect failure (e.g. an IPv6 address tried on a
+        // device without IPv6 connectivity returns ENETUNREACH immediately)
+        // closes the stream handler, which re-entrantly invokes OnClosed().
+        // If more resolved addresses remain (e.g. the IPv4 address of a
+        // dual-stack hostname), OnClosed() has already advanced to the next
+        // address and started a new connect attempt. Leave that attempt
+        // running instead of tearing it down with Disconnect() below.
+        // When no addresses remain, OnClosed() has already reported the
+        // failure and cleared CLIENT_CONNECTING, so we fall through and clean
+        // up as before.
+        if (connecting || ((m_flags & CLIENT_CONNECTING) != CLIENT_CLOSED))
         {
             StartTimer(TIMER_ONE_SECOND_ID, 0, ACE_Time_Value(1), ACE_Time_Value(1));
             return true;
