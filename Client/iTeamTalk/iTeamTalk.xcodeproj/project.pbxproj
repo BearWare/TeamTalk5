@@ -19,11 +19,13 @@
 		254B7A541B98BAA300BE0DEF /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 254B7A531B98BAA300BE0DEF /* Images.xcassets */; };
 		254B7A571B98BAA300BE0DEF /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 254B7A551B98BAA300BE0DEF /* LaunchScreen.xib */; };
 		254B7A631B98BAA400BE0DEF /* iTeamTalkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 254B7A621B98BAA400BE0DEF /* iTeamTalkTests.swift */; };
+		CC0007000000000000000001 /* ClientFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0006000000000000000001 /* ClientFeatureTests.swift */; };
+		CC0007000000000000000002 /* ServerConnectionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0006000000000000000002 /* ServerConnectionTests.swift */; };
 		254B7A6F1B98C89600BE0DEF /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = 254B7A6E1B98C89600BE0DEF /* AppInfo.swift */; };
 		254B7A721B99E67400BE0DEF /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 254B7A701B99E67400BE0DEF /* AudioToolbox.framework */; };
 		254B7A731B99E67400BE0DEF /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 254B7A711B99E67400BE0DEF /* AVFoundation.framework */; };
-		254B7A771B99E68800BE0DEF /* libstdc++.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 254B7A751B99E68800BE0DEF /* libstdc++.dylib */; };
-		254B7A791B99E69200BE0DEF /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = 254B7A781B99E69200BE0DEF /* libz.dylib */; };
+		254B7A771B99E68800BE0DEF /* libc++.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 254B7A751B99E68800BE0DEF /* libc++.tbd */; };
+		254B7A791B99E69200BE0DEF /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 254B7A781B99E69200BE0DEF /* libz.tbd */; };
 		254B7A7B1B99E77000BE0DEF /* libTeamTalk5.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 254B7A7A1B99E77000BE0DEF /* libTeamTalk5.a */; };
 		254B7A852F90210000CD0A01 /* TeamTalkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 254B7A862F90210000CD0A01 /* TeamTalkKit */; };
 		254C084B1C345E3700C98566 /* newuser.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 254C08491C345E3700C98566 /* newuser.mp3 */; };
@@ -45,6 +47,13 @@
 		CC0003000000000000000002 /* ChannelDetailModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000002 /* ChannelDetailModel.swift */; };
 		CC0003000000000000000003 /* ChannelListModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000003 /* ChannelListModel.swift */; };
 		CC0003000000000000000004 /* MainTabModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000004 /* MainTabModel.swift */; };
+		CC0003000000000000000016 /* InterceptionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000016 /* InterceptionModel.swift */; };
+		CC0003000000000000000017 /* ScreenCaptureModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000017 /* ScreenCaptureModel.swift */; };
+		CC0003000000000000000011 /* ChannelFilesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000011 /* ChannelFilesModel.swift */; };
+		CC0003000000000000000012 /* MediaStreamModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000012 /* MediaStreamModel.swift */; };
+		CC0003000000000000000013 /* ServerActionsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000013 /* ServerActionsModel.swift */; };
+		CC0003000000000000000014 /* ServerPropertiesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000014 /* ServerPropertiesModel.swift */; };
+		CC0003000000000000000015 /* UserAccountsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000015 /* UserAccountsModel.swift */; };
 		CC0003000000000000000005 /* PreferencesModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000005 /* PreferencesModel.swift */; };
 		CC0003000000000000000006 /* ServerDetailModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000006 /* ServerDetailModel.swift */; };
 		CC0003000000000000000007 /* ServerListModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0002000000000000000007 /* ServerListModel.swift */; };
@@ -56,6 +65,12 @@
 		CC0005000000000000000002 /* ChannelDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000002 /* ChannelDetailView.swift */; };
 		CC0005000000000000000003 /* ChannelListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000003 /* ChannelListView.swift */; };
 		CC0005000000000000000004 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000004 /* MainTabView.swift */; };
+		CC0005000000000000000016 /* InterceptionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000016 /* InterceptionView.swift */; };
+		CC0005000000000000000011 /* ChannelFilesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000011 /* ChannelFilesView.swift */; };
+		CC0005000000000000000012 /* MediaStreamView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000012 /* MediaStreamView.swift */; };
+		CC0005000000000000000013 /* ServerActionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000013 /* ServerActionsView.swift */; };
+		CC0005000000000000000014 /* ServerPropertiesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000014 /* ServerPropertiesView.swift */; };
+		CC0005000000000000000015 /* UserAccountsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000015 /* UserAccountsView.swift */; };
 		CC0005000000000000000005 /* PreferencesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000005 /* PreferencesView.swift */; };
 		CC0005000000000000000006 /* PublicServerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000006 /* PublicServerView.swift */; };
 		CC0005000000000000000007 /* ServerDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000007 /* ServerDetailView.swift */; };
@@ -67,6 +82,7 @@
 		CC000500000000000000000E /* TextToSpeechEventsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000400000000000000000E /* TextToSpeechEventsView.swift */; };
 		CC000500000000000000000F /* UserDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC000400000000000000000F /* UserDetailView.swift */; };
 		CC0005000000000000000010 /* WebLoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC0004000000000000000010 /* WebLoginView.swift */; };
+		CC0008000000000000000001 /* TeamTalkKit in Frameworks */ = {isa = PBXBuildFile; productRef = 254B7A862F90210000CD0A01 /* TeamTalkKit */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -107,11 +123,13 @@
 		254B7A5C1B98BAA400BE0DEF /* iTeamTalkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iTeamTalkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		254B7A611B98BAA400BE0DEF /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		254B7A621B98BAA400BE0DEF /* iTeamTalkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iTeamTalkTests.swift; sourceTree = "<group>"; };
+		CC0006000000000000000001 /* ClientFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientFeatureTests.swift; sourceTree = "<group>"; };
+		CC0006000000000000000002 /* ServerConnectionTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerConnectionTests.swift; sourceTree = "<group>"; };
 		254B7A6E1B98C89600BE0DEF /* AppInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
 		254B7A701B99E67400BE0DEF /* AudioToolbox.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioToolbox.framework; path = System/Library/Frameworks/AudioToolbox.framework; sourceTree = SDKROOT; };
 		254B7A711B99E67400BE0DEF /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
-		254B7A751B99E68800BE0DEF /* libstdc++.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = "libstdc++.dylib"; path = "usr/lib/libstdc++.dylib"; sourceTree = SDKROOT; };
-		254B7A781B99E69200BE0DEF /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = usr/lib/libz.dylib; sourceTree = SDKROOT; };
+		254B7A751B99E68800BE0DEF /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
+		254B7A781B99E69200BE0DEF /* libz.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libz.tbd; path = usr/lib/libz.tbd; sourceTree = SDKROOT; };
 		254B7A7A1B99E77000BE0DEF /* libTeamTalk5.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libTeamTalk5.a; path = ../../Library/TeamTalk_DLL/libTeamTalk5.a; sourceTree = "<group>"; };
 		254BE12324DED8F300244D0C /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/LaunchScreen.strings"; sourceTree = "<group>"; };
 		254BE12424DED8F500244D0C /* pt-BR */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-BR"; path = "pt-BR.lproj/Localizable.strings"; sourceTree = "<group>"; };
@@ -148,6 +166,13 @@
 		CC0002000000000000000002 /* ChannelDetailModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelDetailModel.swift; sourceTree = "<group>"; };
 		CC0002000000000000000003 /* ChannelListModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelListModel.swift; sourceTree = "<group>"; };
 		CC0002000000000000000004 /* MainTabModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabModel.swift; sourceTree = "<group>"; };
+		CC0002000000000000000016 /* InterceptionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterceptionModel.swift; sourceTree = "<group>"; };
+		CC0002000000000000000017 /* ScreenCaptureModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenCaptureModel.swift; sourceTree = "<group>"; };
+		CC0002000000000000000011 /* ChannelFilesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelFilesModel.swift; sourceTree = "<group>"; };
+		CC0002000000000000000012 /* MediaStreamModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaStreamModel.swift; sourceTree = "<group>"; };
+		CC0002000000000000000013 /* ServerActionsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerActionsModel.swift; sourceTree = "<group>"; };
+		CC0002000000000000000014 /* ServerPropertiesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerPropertiesModel.swift; sourceTree = "<group>"; };
+		CC0002000000000000000015 /* UserAccountsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserAccountsModel.swift; sourceTree = "<group>"; };
 		CC0002000000000000000005 /* PreferencesModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesModel.swift; sourceTree = "<group>"; };
 		CC0002000000000000000006 /* ServerDetailModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerDetailModel.swift; sourceTree = "<group>"; };
 		CC0002000000000000000007 /* ServerListModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerListModel.swift; sourceTree = "<group>"; };
@@ -159,6 +184,12 @@
 		CC0004000000000000000002 /* ChannelDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelDetailView.swift; sourceTree = "<group>"; };
 		CC0004000000000000000003 /* ChannelListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelListView.swift; sourceTree = "<group>"; };
 		CC0004000000000000000004 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		CC0004000000000000000016 /* InterceptionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterceptionView.swift; sourceTree = "<group>"; };
+		CC0004000000000000000011 /* ChannelFilesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelFilesView.swift; sourceTree = "<group>"; };
+		CC0004000000000000000012 /* MediaStreamView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaStreamView.swift; sourceTree = "<group>"; };
+		CC0004000000000000000013 /* ServerActionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerActionsView.swift; sourceTree = "<group>"; };
+		CC0004000000000000000014 /* ServerPropertiesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerPropertiesView.swift; sourceTree = "<group>"; };
+		CC0004000000000000000015 /* UserAccountsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserAccountsView.swift; sourceTree = "<group>"; };
 		CC0004000000000000000005 /* PreferencesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreferencesView.swift; sourceTree = "<group>"; };
 		CC0004000000000000000006 /* PublicServerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PublicServerView.swift; sourceTree = "<group>"; };
 		CC0004000000000000000007 /* ServerDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServerDetailView.swift; sourceTree = "<group>"; };
@@ -180,8 +211,8 @@
 				254B7A7B1B99E77000BE0DEF /* libTeamTalk5.a in Frameworks */,
 				254B7A721B99E67400BE0DEF /* AudioToolbox.framework in Frameworks */,
 				254B7A731B99E67400BE0DEF /* AVFoundation.framework in Frameworks */,
-				254B7A791B99E69200BE0DEF /* libz.dylib in Frameworks */,
-				254B7A771B99E68800BE0DEF /* libstdc++.dylib in Frameworks */,
+				254B7A791B99E69200BE0DEF /* libz.tbd in Frameworks */,
+				254B7A771B99E68800BE0DEF /* libc++.tbd in Frameworks */,
 				254B7A852F90210000CD0A01 /* TeamTalkKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -190,6 +221,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CC0008000000000000000001 /* TeamTalkKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -200,8 +232,8 @@
 			isa = PBXGroup;
 			children = (
 				254B7A7A1B99E77000BE0DEF /* libTeamTalk5.a */,
-				254B7A781B99E69200BE0DEF /* libz.dylib */,
-				254B7A751B99E68800BE0DEF /* libstdc++.dylib */,
+				254B7A781B99E69200BE0DEF /* libz.tbd */,
+				254B7A751B99E68800BE0DEF /* libc++.tbd */,
 				254B7A701B99E67400BE0DEF /* AudioToolbox.framework */,
 				254B7A711B99E67400BE0DEF /* AVFoundation.framework */,
 				254B7A491B98BAA300BE0DEF /* iTeamTalk */,
@@ -256,6 +288,8 @@
 			isa = PBXGroup;
 			children = (
 				254B7A621B98BAA400BE0DEF /* iTeamTalkTests.swift */,
+				CC0006000000000000000001 /* ClientFeatureTests.swift */,
+				CC0006000000000000000002 /* ServerConnectionTests.swift */,
 				254B7A601B98BAA400BE0DEF /* Supporting Files */,
 			);
 			path = iTeamTalkTests;
@@ -304,6 +338,13 @@
 				CC0002000000000000000002 /* ChannelDetailModel.swift */,
 				CC0002000000000000000003 /* ChannelListModel.swift */,
 				CC0002000000000000000004 /* MainTabModel.swift */,
+				CC0002000000000000000016 /* InterceptionModel.swift */,
+				CC0002000000000000000017 /* ScreenCaptureModel.swift */,
+				CC0002000000000000000011 /* ChannelFilesModel.swift */,
+				CC0002000000000000000012 /* MediaStreamModel.swift */,
+				CC0002000000000000000013 /* ServerActionsModel.swift */,
+				CC0002000000000000000014 /* ServerPropertiesModel.swift */,
+				CC0002000000000000000015 /* UserAccountsModel.swift */,
 				CC0002000000000000000005 /* PreferencesModel.swift */,
 				CC0002000000000000000006 /* ServerDetailModel.swift */,
 				CC0002000000000000000007 /* ServerListModel.swift */,
@@ -322,6 +363,12 @@
 				CC0004000000000000000002 /* ChannelDetailView.swift */,
 				CC0004000000000000000003 /* ChannelListView.swift */,
 				CC0004000000000000000004 /* MainTabView.swift */,
+				CC0004000000000000000016 /* InterceptionView.swift */,
+				CC0004000000000000000011 /* ChannelFilesView.swift */,
+				CC0004000000000000000012 /* MediaStreamView.swift */,
+				CC0004000000000000000013 /* ServerActionsView.swift */,
+				CC0004000000000000000014 /* ServerPropertiesView.swift */,
+				CC0004000000000000000015 /* UserAccountsView.swift */,
 				CC0004000000000000000005 /* PreferencesView.swift */,
 				CC0004000000000000000006 /* PublicServerView.swift */,
 				CC0004000000000000000007 /* ServerDetailView.swift */,
@@ -374,6 +421,9 @@
 				254B7A5E1B98BAA400BE0DEF /* PBXTargetDependency */,
 			);
 			name = iTeamTalkTests;
+			packageProductDependencies = (
+				254B7A862F90210000CD0A01 /* TeamTalkKit */,
+			);
 			productName = iTeamTalkTests;
 			productReference = 254B7A5C1B98BAA400BE0DEF /* iTeamTalkTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -499,6 +549,13 @@
 				CC0003000000000000000002 /* ChannelDetailModel.swift in Sources */,
 				CC0003000000000000000003 /* ChannelListModel.swift in Sources */,
 				CC0003000000000000000004 /* MainTabModel.swift in Sources */,
+				CC0003000000000000000016 /* InterceptionModel.swift in Sources */,
+				CC0003000000000000000017 /* ScreenCaptureModel.swift in Sources */,
+				CC0003000000000000000011 /* ChannelFilesModel.swift in Sources */,
+				CC0003000000000000000012 /* MediaStreamModel.swift in Sources */,
+				CC0003000000000000000013 /* ServerActionsModel.swift in Sources */,
+				CC0003000000000000000014 /* ServerPropertiesModel.swift in Sources */,
+				CC0003000000000000000015 /* UserAccountsModel.swift in Sources */,
 				CC0003000000000000000005 /* PreferencesModel.swift in Sources */,
 				CC0003000000000000000006 /* ServerDetailModel.swift in Sources */,
 				CC0003000000000000000007 /* ServerListModel.swift in Sources */,
@@ -510,6 +567,12 @@
 				CC0005000000000000000002 /* ChannelDetailView.swift in Sources */,
 				CC0005000000000000000003 /* ChannelListView.swift in Sources */,
 				CC0005000000000000000004 /* MainTabView.swift in Sources */,
+				CC0005000000000000000016 /* InterceptionView.swift in Sources */,
+				CC0005000000000000000011 /* ChannelFilesView.swift in Sources */,
+				CC0005000000000000000012 /* MediaStreamView.swift in Sources */,
+				CC0005000000000000000013 /* ServerActionsView.swift in Sources */,
+				CC0005000000000000000014 /* ServerPropertiesView.swift in Sources */,
+				CC0005000000000000000015 /* UserAccountsView.swift in Sources */,
 				CC0005000000000000000005 /* PreferencesView.swift in Sources */,
 				CC0005000000000000000006 /* PublicServerView.swift in Sources */,
 				CC0005000000000000000007 /* ServerDetailView.swift in Sources */,
@@ -529,6 +592,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				254B7A631B98BAA400BE0DEF /* iTeamTalkTests.swift in Sources */,
+				CC0007000000000000000001 /* ClientFeatureTests.swift in Sources */,
+				CC0007000000000000000002 /* ServerConnectionTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -774,6 +839,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				GCC_PREPROCESSOR_DEFINITIONS = (
@@ -797,6 +863,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = arm64;
 				ENABLE_BITCODE = NO;
 				FRAMEWORK_SEARCH_PATHS = "$(inherited)";
 				INFOPLIST_FILE = iTeamTalkTests/Info.plist;
