@@ -1598,6 +1598,28 @@ TEST_CASE("OPUSStreamer")
 
 #endif
 
+TEST_CASE("TextMessageProperties")
+{
+    using namespace teamtalk;
+    const tstring content = TTEXT("{\r\n\t\"title\": \"TeamTalk\", \"path\": \"C:\\\\notes\", ")
+                            TTEXT("\"lines\": \"one\\ntwo\", \"values\": [1, 2, 3]\r\n}");
+    tstring command = CLIENT_MESSAGE;
+    AppendProperty(TT_MSGTYPE, static_cast<int>(TTChannelMsg), command);
+    AppendProperty(TT_MSGCONTENT, content, command);
+    AppendProperty(TT_CHANNELID, 42, command);
+    AppendProperty(TT_TEXTMSG_MORE, 0, command);
+    command += EOL;
+
+    mstrings_t properties;
+    REQUIRE(ExtractProperties(command, properties) == 4);
+    tstring text;
+    REQUIRE(GetProperty(properties, TT_MSGCONTENT, text));
+    REQUIRE(text == content);
+    int channelid = 0;
+    REQUIRE(GetProperty(properties, TT_CHANNELID, channelid));
+    REQUIRE(channelid == 42);
+}
+
 TEST_CASE("TimeConvert")
 {
     auto const tv = std::chrono::system_clock::now();
