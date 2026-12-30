@@ -1,3 +1,9 @@
+"%@ deselected" = "%@ deselected";
+
+"%@ disabled interception (%@)." = "%@ disabled interception (%@).";
+
+"%@ enabled interception (%@)." = "%@ enabled interception (%@).";
+
 /* TTS EVENT */
 "%@ has joined the channel" = "%@ has joined the channel";
 
@@ -16,14 +22,20 @@
 /* log entry */
 "%@ left channel" = "%@ left channel";
 
+"%@ selected" = "%@ selected";
+
 /* Web Login Controller */
 "%@, your username \"%@\" has been validated" = "%@, your username \"%@\" has been validated";
 
 /* preferences */
 "%d %% - Default" = "%d %% - Default";
 
+"%d users selected to move here" = "%d users selected to move here";
+
 /* codec detail */
 "(Active)" = "(Active)";
+
+"1 user selected to move here" = "1 user selected to move here";
 
 /* codec detail */
 "12 KHz" = "12 KHz";
@@ -49,6 +61,8 @@
 /* serverlist */
 "Access preferences" = "Access preferences";
 
+"Account text fields must be shorter than 512 UTF-8 bytes and contain no null characters." = "Account text fields must be shorter than 512 UTF-8 bytes and contain no null characters.";
+
 /* server entry
    user detail */
 "Actions" = "Actions";
@@ -59,6 +73,14 @@
 
 /* serverlist */
 "Add new server entry" = "Add new server entry";
+
+"Administration" = "Administration";
+
+"Administrator" = "Administrator";
+
+"Allow everyone to transmit" = "Allow everyone to transmit";
+
+"Allow multiple logins" = "Allow multiple logins";
 
 /* preferences */
 "Announce content of text message" = "Announce content of text message";
@@ -81,14 +103,22 @@
 /* text to speech */
 "Announcements" = "Announcements";
 
+"Anonymous User" = "Anonymous User";
+
 /* preferences */
 "App Version" = "App Version";
 
 /* codec detail */
 "Application" = "Application";
 
+"Apply" = "Apply";
+
 /* preferences */
 "Ascending" = "Ascending";
+
+"Assign channel operators" = "Assign channel operators";
+
+"Audio bitrate (bps)" = "Audio bitrate (bps)";
 
 /* codec detail */
 "Audio Channels" = "Audio Channels";
@@ -103,8 +133,24 @@
    Web Login controller */
 "Authentication" = "Authentication";
 
+"Automatic Channel Operator" = "Automatic Channel Operator";
+
+"Automatically save changes" = "Automatically save changes";
+
+"Available" = "Available";
+
+"Away" = "Away";
+
+"Ban from Channel" = "Ban from Channel";
+
+"Ban from Server" = "Ban from Server";
+
 /* channel list */
 "Ban user" = "Ban user";
+
+"Ban users" = "Ban users";
+
+"Bandwidth limits (bytes/s)" = "Bandwidth limits (bytes/s)";
 
 /* server entry */
 "BearWare.dk Web Login" = "BearWare.dk Web Login";
@@ -137,9 +183,23 @@
 /* Dialog message */
 "Cancel" = "Cancel";
 
+"Change Operator Password" = "Change Operator Password";
+
+"Change Password" = "Change Password";
+
+"Changing classroom mode reverses individual transmission rules." = "Changing classroom mode reverses individual transmission rules.";
+
 /* channel list
    server entry */
 "Channel" = "Channel";
+
+"Channel audio" = "Channel audio";
+
+"Channel Bans" = "Channel Bans";
+
+"Channel Detail" = "Channel Detail";
+
+"Channel Files" = "Channel Files";
 
 /* text message type */
 "Channel message" = "Channel message";
@@ -151,8 +211,14 @@
    user detail */
 "Channel Messages" = "Channel Messages";
 
+"Channel name" = "Channel name";
+
+"Channel password" = "Channel password";
+
 /* create channel */
 "Channel Properties" = "Channel Properties";
+
+"Channel text fields must be shorter than 512 UTF-8 bytes and contain no null characters." = "Channel text fields must be shorter than 512 UTF-8 bytes and contain no null characters.";
 
 /* preferences */
 "Channel Text Message" = "Channel Text Message";
@@ -160,14 +226,40 @@
 /* channel list */
 "Channel. %d users" = "Channel. %d users";
 
+"Channels" = "Channels";
+
 /* server entry */
 "Check only if this server has enabled BearWare.dk Web Login" = "Check only if this server has enabled BearWare.dk Web Login";
+
+"Check the numeric fields. Set both command limits to zero to disable them." = "Check the numeric fields. Set both command limits to zero to disable them.";
+
+"Choose Channel" = "Choose Channel";
+
+"Choose events to playback" = "Choose events to playback";
+
+"Choose File" = "Choose File";
+
+"Choose input and output devices" = "Choose input and output devices";
+
+"Choose sounds events to play" = "Choose sounds events to play";
+
+"Classroom" = "Classroom";
+
+"Clear Messages" = "Clear Messages";
+
+"Client" = "Client";
 
 /* log entry */
 "Command failed: %@" = "Command failed: %@";
 
+"Command limit" = "Command limit";
+
 /* create channel */
 "Commands" = "Commands";
+
+"Communication" = "Communication";
+
+"Connect" = "Connect";
 
 /* connect to a server */
 "Connect to Server" = "Connect to Server";
@@ -183,8 +275,34 @@
    tts event */
 "Connection lost" = "Connection lost";
 
+"Continue" = "Continue";
+
+"Control shared desktops" = "Control shared desktops";
+
 /* server entry */
 "Copy" = "Copy";
+
+"Copy Join Code" = "Copy Join Code";
+
+"Copy Message" = "Copy Message";
+
+"Copy Nickname" = "Copy Nickname";
+
+"Could not convert the shared audio." = "Could not convert the shared audio.";
+
+"Could not send command." = "Could not send command.";
+
+"Could not send message." = "Could not send message.";
+
+"Could not send the account command." = "Could not send the account command.";
+
+"Could not send the channel command." = "Could not send the channel command.";
+
+"Could not send the server command." = "Could not send the server command.";
+
+"Could not transmit app audio." = "Could not transmit app audio.";
+
+"Could not transmit the screen." = "Could not transmit the screen.";
 
 /* server entry */
 "Country" = "Country";
@@ -195,21 +313,59 @@
 /* main-tab */
 "Create new channel" = "Create new channel";
 
+"Create temporary channels" = "Create temporary channels";
+
+"Create Web Login" = "Create Web Login";
+
+"Custom messages" = "Custom messages";
+
 /* Sound Devices */
 "Default" = "Default";
 
 /* preferences */
 "Default Subscriptions" = "Default Subscriptions";
 
+"Delete" = "Delete";
+
+"Delete \"%@\" from the channel?" = "Delete \"%@\" from the channel?";
+
+"Delete \"%@\" from the server list?" = "Delete \"%@\" from the server list?";
+
+"Delete Channel" = "Delete Channel";
+
+"Delete Channel?" = "Delete Channel?";
+
+"Delete File" = "Delete File";
+
+"Delete Server" = "Delete Server";
+
 /* serverlist */
 "Delete server from list" = "Delete server from list";
+
+"Delete User Account" = "Delete User Account";
+
+"Delete User Account?" = "Delete User Account?";
+
+"Deselect user" = "Deselect user";
 
 /* preferences
    user detail */
 "Desktop" = "Desktop";
 
+"Disabled" = "Disabled";
+
+"Discard" = "Discard";
+
+"Discard changes?" = "Discard changes?";
+
+"Disconnect" = "Disconnect";
+
+"Dismiss" = "Dismiss";
+
 /* preferences */
 "Display" = "Display";
+
+"Done" = "Done";
 
 /* channel list */
 "Double tap and hold to transmit. Triple tap fast to lock transmission." = "Double tap and hold to transmit. Triple tap fast to lock transmission.";
@@ -217,17 +373,35 @@
 /* preferences */
 "Double tap to lock TX button" = "Double tap to lock TX button";
 
+"Download" = "Download";
+
+"Download files" = "Download files";
+
+"Downloading" = "Downloading";
+
 /* codec detail */
 "DTX" = "DTX";
+
+"Duration" = "Duration";
+
+"Edit" = "Edit";
 
 /* channel list */
 "Edit properties" = "Edit properties";
 
+"Edit User Account" = "Edit User Account";
+
+"Elapsed" = "Elapsed";
+
 /* server entry */
 "Encrypted" = "Encrypted";
 
+"Enter a channel name without slashes." = "Enter a channel name without slashes.";
+
 /* serverlist */
 "Enter Join Code" = "Enter Join Code";
+
+"Enter nonnegative whole numbers for channel capacity and file quota." = "Enter nonnegative whole numbers for channel capacity and file quota.";
 
 /* Dialog message */
 "Enter Password" = "Enter Password";
@@ -241,11 +415,31 @@
 /* preferences */
 "Exclusive Mode Toggled" = "Exclusive Mode Toggled";
 
+"Failed to delete file" = "Failed to delete file";
+
 /* connect to a server */
 "Failed to setup encryption" = "Failed to setup encryption";
 
+"Failed to start file transfer" = "Failed to start file transfer";
+
+"Failed to stream media file." = "Failed to stream media file.";
+
+"Failed to update media stream." = "Failed to update media stream.";
+
 /* preferences */
 "Female" = "Female";
+
+"File" = "File";
+
+"File quota (bytes)" = "File quota (bytes)";
+
+"File transfer failed" = "File transfer failed";
+
+"File Transfers" = "File Transfers";
+
+"Files" = "Files";
+
+"Filter Server List" = "Filter Server List";
 
 /* codec detail */
 "Frame Size" = "Frame Size";
@@ -270,14 +464,32 @@
 /* channel list */
 "Inactive" = "Inactive";
 
+"Include app audio" = "Include app audio";
+
+"Initial Channel" = "Initial Channel";
+
+"Insert variable" = "Insert variable";
+
+"Interception of your activity" = "Interception of your activity";
+
+"Interval (ms)" = "Interval (ms)";
+
+"Invalid server address or port." = "Invalid server address or port.";
+
 /* Dialog message */
 "Join" = "Join";
+
+"Join a channel to access files." = "Join a channel to access files.";
+
+"Join a channel to share media." = "Join a channel to share media.";
 
 /* channel list */
 "Join channel" = "Join channel";
 
 /* server entry */
 "Join Channel" = "Join Channel";
+
+"Join Code" = "Join Code";
 
 /* server entry */
 "Join Code: %@" = "Join Code: %@";
@@ -288,17 +500,49 @@
 /* preferences */
 "Join root channel after login" = "Join root channel after login";
 
+"Join this channel" = "Join this channel";
+
 /* log entry */
 "Joined %@" = "Joined %@";
+
+"Kick and Ban from Channel" = "Kick and Ban from Channel";
+
+"Kick and Ban from Server" = "Kick and Ban from Server";
+
+"Kick from Channel" = "Kick from Channel";
+
+"Kick from Server" = "Kick from Server";
 
 /* channel list */
 "Kick user" = "Kick user";
 
+"Kick users" = "Kick users";
+
+"Last login" = "Last login";
+
+"Last modified" = "Last modified";
+
+"Leave Channel" = "Leave Channel";
+
+"Leaving a changed password empty removes it." = "Leaving a changed password empty removes it.";
+
 /* preferences */
 "Limit length of names in channel list to %d characters" = "Limit length of names in channel list to %d characters";
 
+"Limit types of servers to show" = "Limit types of servers to show";
+
+"Limits" = "Limits";
+
+"Limits must be nonnegative integers. The user timeout must be at least one second." = "Limits must be nonnegative integers. The user timeout must be at least one second.";
+
+"Loading accounts" = "Loading accounts";
+
 /* serverlist */
 "Local server" = "Local server";
+
+"Lock nickname" = "Lock nickname";
+
+"Lock status" = "Lock status";
 
 /* text message type */
 "Log message" = "Log message";
@@ -306,14 +550,28 @@
 /* log entry */
 "Logged on to server" = "Logged on to server";
 
+"Login delay (ms)" = "Login delay (ms)";
+
+"Login ID from BearWare.dk" = "Login ID from BearWare.dk";
+
+"Make Channel Operator" = "Make Channel Operator";
+
 /* preferences */
 "Male" = "Male";
 
 /* preferences */
 "Master Volume" = "Master Volume";
 
+"Maximum failed logins" = "Maximum failed logins";
+
+"Maximum logins per IP address" = "Maximum logins per IP address";
+
 /* preferences */
 "Maximum Text Length" = "Maximum Text Length";
+
+"Maximum users" = "Maximum users";
+
+"Media" = "Media";
 
 /* preferences
    user detail */
@@ -326,14 +584,26 @@
 /* preferences */
 "Media file vs. voice volume" = "Media file vs. voice volume";
 
+"Media files" = "Media files";
+
+"Media streaming is not allowed in this channel." = "Media streaming is not allowed in this channel.";
+
+"Media streams" = "Media streams";
+
 /* accessibility label */
 "Message" = "Message";
 
 /* server entry */
 "Message of the Day" = "Message of the Day";
 
+"Message this user" = "Message this user";
+
+"Messages" = "Messages";
+
 /* preferences */
 "Microphone Gain" = "Microphone Gain";
+
+"Modify channels" = "Modify channels";
 
 /* codec detail
    create channel */
@@ -341,6 +611,8 @@
 
 /* channel list */
 "Move user" = "Move user";
+
+"Move users" = "Move users";
 
 /* channel list */
 "Move users here" = "Move users here";
@@ -364,8 +636,12 @@
 /* preferences */
 "Name displayed in channel list" = "Name displayed in channel list";
 
+"Neutral" = "Neutral";
+
 /* Dialog message */
 "New Server" = "New Server";
+
+"New User Account" = "New User Account";
 
 /* preferences */
 "Nickname" = "Nickname";
@@ -373,8 +649,12 @@
 /* server entry */
 "Nickname (optional)" = "Nickname (optional)";
 
+"Nickname and Status" = "Nickname and Status";
+
 /* Dialog message */
 "No" = "No";
+
+"No active interceptions reported" = "No active interceptions reported";
 
 /* codec detail
    create channel */
@@ -382,6 +662,10 @@
 
 /* create channel */
 "No Audio Recording" = "No Audio Recording";
+
+"No bans" = "No bans";
+
+"No files in this channel" = "No files in this channel";
 
 /* create channel */
 "No Interruptions" = "No Interruptions";
@@ -392,14 +676,24 @@
 /* serverlist */
 "No server found" = "No server found";
 
+"No user accounts" = "No user accounts";
+
+"No users selected to move" = "No users selected to move";
+
 /* create channel */
 "No Voice Activation" = "No Voice Activation";
 
 /* default nickname */
 "Noname" = "Noname";
 
+"Not selected for moving" = "Not selected for moving";
+
+"Note" = "Note";
+
 /* serverlist */
 "Official server" = "Official server";
+
+"Official Servers" = "Official Servers";
 
 /* Dialog
    Dialog message
@@ -407,6 +701,14 @@
    user detail
    Web Login Controller */
 "OK" = "OK";
+
+"Online Users" = "Online Users";
+
+"Only operators receive all transmissions" = "Only operators receive all transmissions";
+
+"Only the audio track is streamed to your channel." = "Only the audio track is streamed to your channel.";
+
+"Operator Password" = "Operator Password";
 
 /* codec detail */
 "OPUS Codec" = "OPUS Codec";
@@ -425,6 +727,10 @@
 
 /* channel list */
 "Password protected" = "Password protected";
+
+"Pause" = "Pause";
+
+"Peak users" = "Peak users";
 
 /* create channel */
 "Permanent Channel" = "Permanent Channel";
@@ -462,6 +768,8 @@
 /* preferences */
 "Play sound when voice transmission is toggled" = "Play sound when voice transmission is toggled";
 
+"Playback position" = "Playback position";
+
 /* preferences */
 "Pop up text message when new messages are received" = "Pop up text message when new messages are received";
 
@@ -474,17 +782,23 @@
 /* Sound Devices */
 "Preferred" = "Preferred";
 
+"Preparing media file…" = "Preparing media file…";
+
 /* preferences */
 "Pressing Return-key sends text message" = "Pressing Return-key sends text message";
 
 /* text message type */
 "Private message" = "Private message";
 
+"Private messages" = "Private messages";
+
 /* preferences */
 "Private Text Message" = "Private Text Message";
 
 /* TTS EVENT */
 "Private text message from %@. %@" = "Private text message from %@. %@";
+
+"Protocol version" = "Protocol version";
 
 /* preferences */
 "Proximity Sensor" = "Proximity Sensor";
@@ -500,6 +814,8 @@
 
 /* codec detail */
 "Quality" = "Quality";
+
+"Question" = "Question";
 
 /* preferences */
 "Receive broadcast messages by default" = "Receive broadcast messages by default";
@@ -522,6 +838,24 @@
 /* preferences */
 "Receive webcam streams by default" = "Receive webcam streams by default";
 
+"Received / Sent" = "Received / Sent";
+
+"Record voice" = "Record voice";
+
+"Refresh" = "Refresh";
+
+"Refresh statistics" = "Refresh statistics";
+
+"Reload" = "Reload";
+
+"Remove Channel Operator" = "Remove Channel Operator";
+
+"Remove Download" = "Remove Download";
+
+"Reset Web Login" = "Reset Web Login";
+
+"Resume" = "Resume";
+
 /* preferences */
 "Return Sends Message" = "Return Sends Message";
 
@@ -534,11 +868,47 @@
 /* codec detail */
 "Sample Rate" = "Sample Rate";
 
+"Save" = "Save";
+
+"Save channel changes?" = "Save channel changes?";
+
+"Save downloads to Files before disconnecting." = "Save downloads to Files before disconnecting.";
+
+"Save or Share" = "Save or Share";
+
 /* Dialog message */
 "Save Server" = "Save Server";
 
+"Save server" = "Save server";
+
+"Save Server Configuration" = "Save Server Configuration";
+
 /* Dialog message */
 "Save server to server list?" = "Save server to server list?";
+
+"Save the current server configuration?" = "Save the current server configuration?";
+
+"Save User Account?" = "Save User Account?";
+
+"Screen capture is unavailable on this device." = "Screen capture is unavailable on this device.";
+
+"Screen Sharing" = "Screen Sharing";
+
+"Screen sharing is not allowed in this channel." = "Screen sharing is not allowed in this channel.";
+
+"Screen sharing requires a compatible device with iOS 27 or later." = "Screen sharing requires a compatible device with iOS 27 or later.";
+
+"Select the text-to-speech voice to use" = "Select the text-to-speech voice to use";
+
+"Selected" = "Selected";
+
+"Selected for moving" = "Selected for moving";
+
+"Send" = "Send";
+
+"Send broadcast messages" = "Send broadcast messages";
+
+"Send channel messages" = "Send channel messages";
 
 /* text message */
 "Send empty message to close keyboard" = "Send empty message to close keyboard";
@@ -546,14 +916,50 @@
 /* channel list */
 "Send private message" = "Send private message";
 
+"Send private messages" = "Send private messages";
+
+"Send to everyone on the server" = "Send to everyone on the server";
+
+"Server Bans" = "Server Bans";
+
+"Server configuration saved" = "Server configuration saved";
+
 /* preferences */
 "Server Connection Lost" = "Server Connection Lost";
+
+"Server Entry" = "Server Entry";
 
 /* server entry */
 "Server List Entry" = "Server List Entry";
 
+"Server Properties" = "Server Properties";
+
+"Server properties changed. Reload to discard your edits and view the current settings." = "Server properties changed. Reload to discard your edits and view the current settings.";
+
+"Server Statistics" = "Server Statistics";
+
 /* server entry */
 "Server Status" = "Server Status";
+
+"Server text fields must be shorter than 512 UTF-8 bytes and contain no null characters." = "Server text fields must be shorter than 512 UTF-8 bytes and contain no null characters.";
+
+"Server version" = "Server version";
+
+"Set by the channel's volume leveling" = "Set by the channel's volume leveling";
+
+"Setup Announcements" = "Setup Announcements";
+
+"Setup Sound Devices" = "Setup Sound Devices";
+
+"Setup Sound Events" = "Setup Sound Events";
+
+"Share desktop" = "Share desktop";
+
+"Share Screen" = "Share Screen";
+
+"Sharing app audio" = "Sharing app audio";
+
+"Sharing your screen" = "Sharing your screen";
 
 /* preferences */
 "Show in Server List" = "Show in Server List";
@@ -561,8 +967,16 @@
 /* preferences */
 "Show male or female icon" = "Show male or female icon";
 
+"Show male, female or neutral icon" = "Show male, female or neutral icon";
+
+"Show password" = "Show password";
+
+"Show server details" = "Show server details";
+
 /* preferences */
 "Show Text Messages Instantly" = "Show Text Messages Instantly";
+
+"Show user details" = "Show user details";
 
 /* preferences */
 "Show Usernames" = "Show Usernames";
@@ -586,6 +1000,8 @@
 /* preferences */
 "Speaker Output" = "Speaker Output";
 
+"Speech" = "Speech";
+
 /* preferences */
 "Speech Rate" = "Speech Rate";
 
@@ -598,16 +1014,36 @@
 /* codec detail */
 "Speex Variable Bitrate Codec" = "Speex Variable Bitrate Codec";
 
+"Start Streaming" = "Start Streaming";
+
+"Starting screen sharing…" = "Starting screen sharing…";
+
+"Status" = "Status";
+
 /* Text message view */
 "Status Event" = "Status Event";
+
+"Status message" = "Status message";
 
 /* codec detail
    create channel
    Sound Devices */
 "Stereo" = "Stereo";
 
+"Stop Sharing" = "Stop Sharing";
+
+"Stop Streaming" = "Stop Streaming";
+
+"Stream audio files" = "Stream audio files";
+
+"Stream Media File" = "Stream Media File";
+
+"Stream video files" = "Stream video files";
+
 /* user detail */
 "Subscriptions" = "Subscriptions";
+
+"Talk" = "Talk";
 
 /* channel list */
 "Talking" = "Talking";
@@ -615,17 +1051,49 @@
 /* server entry */
 "TCP Port" = "TCP Port";
 
+"TeamTalk Servers" = "TeamTalk Servers";
+
 /* accessibility label */
 "Text Messaging" = "Text Messaging";
 
 /* preferences */
 "Text To Speech Events" = "Text To Speech Events";
 
+"Text-to-Speech Voice" = "Text-to-Speech Voice";
+
+"The account list changed while loading. Refresh and try again." = "The account list changed while loading. Refresh and try again.";
+
+"The audio codec can only be changed in an empty channel." = "The audio codec can only be changed in an empty channel.";
+
+"The channel has changed. Reopen it before making changes." = "The channel has changed. Reopen it before making changes.";
+
+"The channel transmission list is full." = "The channel transmission list is full.";
+
+"The existing channel password is unavailable. Set a password before saving." = "The existing channel password is unavailable. Set a password before saving.";
+
+"The file has no supported audio track." = "The file has no supported audio track.";
+
 /* preferences */
 "The rate of the speaking voice is %.1f" = "The rate of the speaking voice is %.1f";
 
+"The server will send account passwords without encryption. Continue?" = "The server will send account passwords without encryption. Continue?";
+
 /* preferences */
 "The volume of the speaking voice is %.1f" = "The volume of the speaking voice is %.1f";
+
+"These rights apply to all BearWare.dk users without a separate account." = "These rights apply to all BearWare.dk users without a separate account.";
+
+"This account allows anonymous login." = "This account allows anonymous login.";
+
+"This account has changed. Reopen it before making changes." = "This account has changed. Reopen it before making changes.";
+
+"This account will have full administrator rights." = "This account will have full administrator rights.";
+
+"This account will have no password." = "This account will have no password.";
+
+"This account will lose administrator rights." = "This account will lose administrator rights.";
+
+"This username already exists." = "This username already exists.";
 
 /* channel list */
 "Toggle to enable/disable transmission" = "Toggle to enable/disable transmission";
@@ -636,6 +1104,8 @@
 /* create channel */
 "Topic" = "Topic";
 
+"Total" = "Total";
+
 /* preferences */
 "Translator" = "Translator";
 
@@ -644,6 +1114,10 @@
 
 /* codec detail */
 "Transmit Interval" = "Transmit Interval";
+
+"Transmit video" = "Transmit video";
+
+"Transmit voice" = "Transmit voice";
 
 /* channel list */
 "Transmitting" = "Transmitting";
@@ -661,8 +1135,28 @@
 /* server entry */
 "UDP Port" = "UDP Port";
 
+"Unable to log in." = "Unable to log in.";
+
+"Unable to save the Web Login token." = "Unable to save the Web Login token.";
+
+"Unban" = "Unban";
+
+"Unencrypted connection" = "Unencrypted connection";
+
 /* serverlist */
 "Unofficial server" = "Unofficial server";
+
+"Unofficial Servers" = "Unofficial Servers";
+
+"Update server properties" = "Update server properties";
+
+"Upload Files" = "Upload Files";
+
+"Upload files" = "Upload files";
+
+"Uploading" = "Uploading";
+
+"Uptime" = "Uptime";
 
 /* Sound Devices */
 "Use echo cancellation and automatic gain control" = "Use echo cancellation and automatic gain control";
@@ -670,8 +1164,26 @@
 /* preferences */
 "Use iPhone's speaker instead of earpiece" = "Use iPhone's speaker instead of earpiece";
 
+"Use No Audio" = "Use No Audio";
+
+"Use OPUS Codec" = "Use OPUS Codec";
+
+"Use Speex Codec" = "Use Speex Codec";
+
+"Use Speex VBR Codec" = "Use Speex VBR Codec";
+
+"Use zero for no limit. Set the command limit and interval together." = "Use zero for no limit. Set the command limit and interval together.";
+
+"Use zero for unlimited bandwidth." = "Use zero for unlimited bandwidth.";
+
 /* channel list */
 "User" = "User";
+
+"User Account" = "User Account";
+
+"User Accounts" = "User Accounts";
+
+"User Data" = "User Data";
 
 /* channel list */
 "User female" = "User female";
@@ -707,6 +1219,12 @@
    user detail */
 "User Messages" = "User Messages";
 
+"User Rights" = "User Rights";
+
+"User timeout (s)" = "User timeout (s)";
+
+"User Type" = "User Type";
+
 /* server entry
    user detail
    Web Login Controller */
@@ -718,6 +1236,10 @@
 /* server entry */
 "Users Online" = "Users Online";
 
+"Users served" = "Users served";
+
+"Users will be removed and all subchannels will be deleted." = "Users will be removed and all subchannels will be deleted.";
+
 /* serverlist */
 "Users: %d, Country: %@" = "Users: %d, Country: %@";
 
@@ -727,8 +1249,14 @@
 /* preferences */
 "Version Information" = "Version Information";
 
+"Video" = "Video";
+
 /* channel list */
 "View" = "View";
+
+"View all users" = "View all users";
+
+"View hidden channels" = "View hidden channels";
 
 /* channel list */
 "View properties" = "View properties";
@@ -788,3 +1316,5 @@
 
 /* speech */
 "You have selected %@" = "You have selected %@";
+
+"Your channel can see the screen you select, including visible notifications. App audio is sent separately from your microphone." = "Your channel can see the screen you select, including visible notifications. App audio is sent separately from your microphone.";
