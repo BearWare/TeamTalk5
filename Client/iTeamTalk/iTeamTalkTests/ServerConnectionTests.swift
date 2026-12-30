@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import XCTest
 @testable import iTeamTalk
@@ -106,6 +107,34 @@ final class ServerConnectionTests: XCTestCase {
         XCTAssertEqual(parts.compactMap { assembler.append($0) }, [text])
     }
 
+    func testStructuredTextRoundTripsAcrossFragments() {
+        let json = "{\r\n\t\"title\": \"Café\", \"path\": \"C:\\\\notes\", \"lines\": \"one\\ntwo\"\r\n}"
+        let content = Array(repeating: json, count: 15).joined(separator: "\n")
+        for type in [MSGTYPE_USER, MSGTYPE_CHANNEL, MSGTYPE_BROADCAST] {
+            var message = TextMessage()
+            message.nMsgType = type
+            message.nFromUserID = 17
+            let parts = TeamTalkTextMessageFactory.messages(from: message, content: content)
+            XCTAssertGreaterThan(parts.count, 1)
+            var assembler = TextMessageAssembler()
+            XCTAssertEqual(parts.compactMap { assembler.append($0) }, [content])
+        }
+    }
+
+    func testControlCharactersAreSentAsTextBeforeSplitting() {
+        let prefix = String(repeating: "A", count: Int(TT_STRLEN) - 3)
+        let content = prefix + "\0\u{08}\u{1B}\u{7F}" + "\t\r\n" + "\\n"
+        let expected = prefix + "\\u0000\\u0008\\u001b\\u007f" + "\t\r\n" + "\\n"
+        let broadcast = BroadcastMessageModel()
+        broadcast.text = content
+        XCTAssertTrue(broadcast.canSend)
+        let parts = TeamTalkTextMessageFactory.messages(from: TextMessage(), content: content)
+        XCTAssertGreaterThan(parts.count, 1)
+        XCTAssertTrue(parts.allSatisfy { TeamTalkString.textMessage($0).utf8.count < TT_STRLEN })
+        XCTAssertEqual(parts.map { TeamTalkString.textMessage($0) }.joined(), expected)
+        XCTAssertEqual(TeamTalkTextMessageFactory.messageText(expected), expected)
+    }
+
     func testInterleavedMessagesStaySeparate() {
         var first = TextMessage()
         first.nMsgType = MSGTYPE_CHANNEL
@@ -202,5 +231,51 @@ extension ServerConnectionTests {
         model.handleTTMessage(interceptionEvent(CLIENTEVENT_CON_LOST))
         XCTAssertNil(model.notice)
         XCTAssertNil(model.activeStreams(for: 8))
+    }
+}
+
+extension ServerConnectionTests {
+    private func routeChange(_ reason: AVAudioSession.RouteChangeReason) -> Notification {
+        Notification(name: AVAudioSession.routeChangeNotification,
+                     userInfo: [AVAudioSessionRouteChangeReasonKey: reason.rawValue])
+    }
+
+    func testHeadphoneChangesKeepTheExistingSoundDevices() {
+        var refresh = SoundDeviceRefresh.idle
+        refresh = refresh.updating(with: routeChange(.categoryChange))
+        XCTAssertEqual(refresh, .idle)
+        refresh = refresh.updating(with: routeChange(.oldDeviceUnavailable))
+        XCTAssertEqual(refresh, .activate)
+        refresh = refresh.updating(with: routeChange(.newDeviceAvailable))
+        XCTAssertEqual(refresh, .activate)
+        refresh = refresh.updating(with: Notification(name: AVAudioSession.mediaServicesWereResetNotification))
+        XCTAssertEqual(refresh, .restart)
+        XCTAssertEqual(refresh.updating(with: routeChange(.routeConfigurationChange)), .restart)
+    }
+
+    func testHeadphoneChangesDuringAnInterruptionWaitForResume() {
+        let began = Notification(name: AVAudioSession.interruptionNotification, userInfo: [
+            AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.began.rawValue
+        ])
+        let interrupted = SoundDeviceRefresh.activate.updating(with: began)
+        XCTAssertEqual(interrupted, .interrupted)
+        XCTAssertEqual(interrupted.updating(with: routeChange(.oldDeviceUnavailable)), .interrupted)
+
+        var ended = Notification(name: AVAudioSession.interruptionNotification, userInfo: [
+            AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.ended.rawValue
+        ])
+        XCTAssertEqual(interrupted.updating(with: ended), .idle)
+        ended.userInfo?[AVAudioSessionInterruptionOptionKey] = AVAudioSession.InterruptionOptions.shouldResume.rawValue
+        XCTAssertEqual(interrupted.updating(with: ended), .restart)
+    }
+
+    @available(iOS 17.0, *)
+    func testRouteDisconnectionDoesNotWaitForAnInterruptionEnd() {
+        let notification = Notification(name: AVAudioSession.interruptionNotification, userInfo: [
+            AVAudioSessionInterruptionTypeKey: AVAudioSession.InterruptionType.began.rawValue,
+            AVAudioSessionInterruptionReasonKey: AVAudioSession.InterruptionReason.routeDisconnected.rawValue
+        ])
+        XCTAssertEqual(SoundDeviceRefresh.idle.updating(with: notification), .restart)
+        XCTAssertEqual(SoundDeviceRefresh.interrupted.updating(with: notification), .interrupted)
     }
 }

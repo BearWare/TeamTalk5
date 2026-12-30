@@ -379,3 +379,93 @@ extension ClientFeatureTests {
         XCTAssertNil(model.editedChannel(from: channel, canModify: true))
     }
 }
+
+extension ClientFeatureTests {
+    func testScreenMuteChangesOnlyTheLocalDesktopSubscription() {
+        var user = User()
+        user.nUserID = 42
+        user.uLocalSubscriptions = SUBSCRIBE_DESKTOP.rawValue | SUBSCRIBE_VOICE.rawValue |
+            SUBSCRIBE_MEDIAFILE.rawValue | SUBSCRIBE_DESKTOPINPUT.rawValue | SUBSCRIBE_INTERCEPT_DESKTOP.rawValue
+        user.uUserState = USERSTATE_MUTE_MEDIAFILE.rawValue
+        var requests = [(userID: Int32, mask: UInt32, enabled: Bool)]()
+        let model = UserDetailModel(user: user) { userID, mask, enabled in
+            requests.append((userID, mask, enabled))
+            return Int32(requests.count)
+        }
+
+        XCTAssertFalse(model.isScreenSharingMuted)
+        model.muteScreenSharing(false)
+        XCTAssertTrue(requests.isEmpty)
+        model.muteScreenSharing(true)
+        model.setSubscription(SUBSCRIBE_DESKTOP, enabled: true)
+        XCTAssertEqual(requests.count, 1)
+        XCTAssertEqual(requests.first?.userID, user.nUserID)
+        XCTAssertEqual(requests.first?.mask, SUBSCRIBE_DESKTOP.rawValue)
+        XCTAssertEqual(requests.first?.enabled, false)
+        XCTAssertTrue(model.isPending(SUBSCRIBE_DESKTOP))
+        XCTAssertFalse(model.isSubscribed(to: SUBSCRIBE_DESKTOP))
+        XCTAssertTrue(model.isScreenSharingMuted)
+
+        var update = TTMessage()
+        update.nClientEvent = CLIENTEVENT_CMD_USER_UPDATE
+        update.ttType = __USER
+        user.uLocalSubscriptions &= ~SUBSCRIBE_DESKTOP.rawValue
+        update.user = user
+        model.handleTTMessage(update)
+        var result = TTMessage()
+        result.nClientEvent = CLIENTEVENT_CMD_SUCCESS
+        result.nSource = 1
+        model.handleTTMessage(result)
+        XCTAssertFalse(model.isPending(SUBSCRIBE_DESKTOP))
+        XCTAssertTrue(model.isScreenSharingMuted)
+        XCTAssertTrue(model.isSubscribed(to: SUBSCRIBE_VOICE))
+        XCTAssertTrue(model.isSubscribed(to: SUBSCRIBE_MEDIAFILE))
+        XCTAssertTrue(model.isSubscribed(to: SUBSCRIBE_DESKTOPINPUT))
+        XCTAssertTrue(model.isSubscribed(to: SUBSCRIBE_INTERCEPT_DESKTOP))
+        XCTAssertFalse(model.isVoiceMuted)
+        XCTAssertTrue(model.isMediaMuted)
+
+        model.muteScreenSharing(false)
+        XCTAssertEqual(requests.count, 2)
+        XCTAssertEqual(requests.last?.mask, SUBSCRIBE_DESKTOP.rawValue)
+        XCTAssertEqual(requests.last?.enabled, true)
+        result.nClientEvent = CLIENTEVENT_CMD_ERROR
+        result.ttType = __CLIENTERRORMSG
+        model.handleTTMessage(result)
+        XCTAssertTrue(model.isPending(SUBSCRIBE_DESKTOP))
+        XCTAssertNil(model.errorMessage)
+        result.nSource = 2
+        model.handleTTMessage(result)
+        XCTAssertFalse(model.isPending(SUBSCRIBE_DESKTOP))
+        XCTAssertTrue(model.isScreenSharingMuted)
+        XCTAssertNotNil(model.errorMessage)
+    }
+
+    func testScreenMuteFollowsLocalSubscriptionUpdatesForSelectedUser() {
+        var user = User()
+        user.nUserID = 42
+        user.uPeerSubscriptions = SUBSCRIBE_DESKTOP.rawValue
+        let model = UserDetailModel(user: user) { _, _, _ in -1 }
+        XCTAssertTrue(model.isScreenSharingMuted)
+        model.muteScreenSharing(true)
+        XCTAssertNil(model.errorMessage)
+        model.muteScreenSharing(false)
+        XCTAssertNotNil(model.errorMessage)
+        XCTAssertTrue(model.isScreenSharingMuted)
+
+        var update = TTMessage()
+        update.nClientEvent = CLIENTEVENT_CMD_USER_UPDATE
+        update.ttType = __USER
+        update.user.nUserID = 41
+        update.user.uLocalSubscriptions = SUBSCRIBE_DESKTOP.rawValue
+        model.handleTTMessage(update)
+        XCTAssertTrue(model.isScreenSharingMuted)
+        update.user.nUserID = user.nUserID
+        model.handleTTMessage(update)
+        XCTAssertFalse(model.isScreenSharingMuted)
+        update.nClientEvent = CLIENTEVENT_CMD_USER_JOINED
+        update.user.uLocalSubscriptions = 0
+        model.handleTTMessage(update)
+        XCTAssertTrue(model.isScreenSharingMuted)
+    }
+}
