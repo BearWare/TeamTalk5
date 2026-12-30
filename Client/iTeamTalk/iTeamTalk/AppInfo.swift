@@ -55,7 +55,7 @@ class AppInfo {
             if let info = dict?["CFBundleName"] {
                 return info as! String
             }
-            return "Unknown"
+            return "iTeamTalk"
         case .version_NO :
             if let info = dict?["CFBundleShortVersionString"] {
                 return info as! String
@@ -76,7 +76,7 @@ class AppInfo {
         return getBundleInfo(.version_NO)
     }
     static func getAppVersionLong() -> String {
-        return getAppVersion() + " Build " + getBundleInfo(.build_NO)
+        return String(format: String(localized: "%@ Build %@"), getAppVersion(), getBundleInfo(.build_NO))
     }
 
     static func getDefaultUrlArgs() -> String {
