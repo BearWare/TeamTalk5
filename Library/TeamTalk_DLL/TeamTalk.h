@@ -5502,12 +5502,51 @@ extern "C" {
                                                                 IN const VideoCodec* lpVideoCodec);
 
     /**
-     * @brief Stop streaming media file to channel.
+     * @brief Get the PCM16 input format for streaming live audio to
+     * the current channel.
+     *
+     * @param lpTTInstance Pointer to client instance created by
+     * #TT_InitTeamTalk.
+     * @param lpAudioFormat Receives the sample rate and number of
+     * channels required by TT_InsertMediaAudioBlock().
+     * @return FALSE if the client has not joined a channel with an
+     * audio codec. */
+    TEAMTALKDLL_API TTBOOL TT_GetMediaAudioInputFormat(IN TTInstance* lpTTInstance,
+                                                       OUT AudioFormat* lpAudioFormat);
+
+    /**
+     * @brief Stream live PCM16 audio to the current channel as
+     * #STREAMTYPE_MEDIAFILE_AUDIO.
+     *
+     * The first block starts the stream and sets #CLIENT_STREAM_AUDIO.
+     * This requires #USERRIGHT_TRANSMIT_MEDIAFILE_AUDIO. Voice
+     * transmission can continue independently. A media file and live
+     * media audio cannot be streamed at the same time.
+     *
+     * @param lpTTInstance Pointer to client instance created by
+     * #TT_InitTeamTalk.
+     * @param lpAudioBlock Set @c nSampleRate and @c nChannels to the
+     * format returned by TT_GetMediaAudioInputFormat(). Set @c nSamples
+     * to the number of samples per channel, up to one second. The
+     * interleaved PCM16 samples in @c lpRawAudio are copied before
+     * returning. Other members are ignored. Pass NULL to stop live audio
+     * and discard queued samples without stopping media file playback.
+     * @return TRUE if the block was queued or live audio was stopped.
+     * FALSE if the input is invalid, the queue is full or transmission
+     * is unavailable.
+     *
+     * @see TT_StopStreamingMediaFileToChannel() */
+    TEAMTALKDLL_API TTBOOL TT_InsertMediaAudioBlock(IN TTInstance* lpTTInstance,
+                                                    IN const AudioBlock* lpAudioBlock);
+
+    /**
+     * @brief Stop streaming a media file or live media audio to the channel.
      *
      * This will clear the flags #CLIENT_STREAM_AUDIO
      * and/or #CLIENT_STREAM_VIDEO.
      *
-     * @see TT_StartStreamingMediaFileToChannel() */
+     * @see TT_StartStreamingMediaFileToChannel()
+     * @see TT_InsertMediaAudioBlock() */
     TEAMTALKDLL_API TTBOOL TT_StopStreamingMediaFileToChannel(IN TTInstance* lpTTInstance);
 
     /**
