@@ -1,3 +1,5 @@
+"%@ Build %@" = "%@ (compilation %@)";
+
 "%@ deselected" = "%@ désélectionné";
 
 "%@ disabled interception (%@)." = "%@ a désactivé l'interception (%@).";
@@ -24,44 +26,50 @@
 
 "%@ selected" = "%@ sélectionné";
 
+"%@ v%@, Library v%@" = "%@ v%@, bibliothèque v%@";
+
 /* Web Login Controller */
-"%@, your username \"%@\" has been validated" = "%@, votre nom d'utilisateur \"%@\" a été validé";
+"%@, your username \"%@\" has been validated" = "%@, votre nom d'utilisateur « %@ » a été validé";
 
 /* preferences */
-"%d %% - Default" = "Défaut - %d %%";
+"%d %% - Default" = "%d %% par défaut";
 
-"%d users selected to move here" = "%d utilisateurs sélectionnés à déplacer ici";
+"%d users selected to move here" = "%d utilisateurs sélectionnés pour être déplacés ici";
+
+"%lld kbit/s" = "%lld kbit/s";
+
+"%lld ms" = "%lld ms";
 
 /* codec detail */
 "(Active)" = "(Actif)";
 
-"1 user selected to move here" = "1 utilisateur sélectionné à déplacer ici";
+"1 user selected to move here" = "Un utilisateur sélectionné pour être déplacé ici";
 
 /* codec detail */
-"12 KHz" = "12 KHz";
+"12 KHz" = "12 kHz";
 
 /* codec detail
    create channel */
-"16 KHz" = "16 KHz";
+"16 KHz" = "16 kHz";
 
 /* codec detail */
-"24 KHz" = "24 KHz";
+"24 KHz" = "24 kHz";
 
 /* codec detail
    create channel */
-"32 KHz" = "32 KHz";
+"32 KHz" = "32 kHz";
 
 /* codec detail */
-"48 KHz" = "48 KHz";
+"48 KHz" = "48 kHz";
 
 /* codec detail
    create channel */
-"8 KHz" = "8 KHz";
+"8 KHz" = "8 kHz";
 
 /* serverlist */
 "Access preferences" = "Accéder aux préférences";
 
-"Account text fields must be shorter than 512 UTF-8 bytes and contain no null characters." = "Chaque champ de texte du compte doit contenir moins de 512 octets en UTF-8 et ne doit comporter aucun caractère nul.";
+"Account text fields must be shorter than 512 UTF-8 bytes and contain no null characters." = "Chaque champ de texte du compte doit contenir moins de 512 octets en UTF-8 et ne comporter aucun caractère nul.";
 
 /* server entry
    user detail */
@@ -81,23 +89,27 @@
 
 "Allow multiple logins" = "Autoriser plusieurs connexions simultanées";
 
+"Already logged in" = "Vous êtes déjà connecté";
+
+"An audio effect could not be applied on the sound device" = "Impossible d'appliquer un effet audio sur ce périphérique";
+
 /* preferences */
-"Announce content of text message" = "Annoncer le contenu des messages textes";
+"Announce content of text message" = "Lire le contenu des messages texte";
 
 /* preferences */
 "Announce lost server connection" = "Annoncer la perte de connexion au serveur";
 
 /* preferences */
-"Announce user joining channel" = "Annoncer les utilisateurs joignant le canal";
+"Announce user joining channel" = "Annoncer les arrivées dans le canal";
 
 /* preferences */
-"Announce user leaving channel" = "Annoncer les utilisateurs quittant le canal";
+"Announce user leaving channel" = "Annoncer les départs du canal";
 
 /* preferences */
-"Announce user logged onto server" = "Annoncer les utilisateurs se connectant au serveur";
+"Announce user logged onto server" = "Annoncer les connexions au serveur";
 
 /* preferences */
-"Announce user logged out of server" = "Annoncer les utilisateurs se déconnectant du serveur";
+"Announce user logged out of server" = "Annoncer les déconnexions du serveur";
 
 /* text to speech */
 "Announcements" = "Annonces";
@@ -105,15 +117,15 @@
 "Anonymous User" = "Utilisateur anonyme";
 
 /* preferences */
-"App Version" = "Version de l'app";
+"App Version" = "Version de l'application";
 
 /* codec detail */
-"Application" = "Application";
+"Application" = "Usage";
 
 "Apply" = "Appliquer";
 
 /* preferences */
-"Ascending" = "Ascendant";
+"Ascending" = "Ordre croissant";
 
 "Assign channel operators" = "Nommer des opérateurs de canal";
 
@@ -125,6 +137,12 @@
 /* create channel */
 "Audio Codec" = "Codec audio";
 
+"Audio codec failed to initialize" = "Impossible d'initialiser le codec audio";
+
+"Audio codec is not supported by the server" = "Le serveur ne prend pas en charge ce codec audio";
+
+"Audio preprocessor failed to initialize" = "Impossible d'initialiser le prétraitement audio";
+
 /* Web Login Controller */
 "Authenticate" = "S'authentifier";
 
@@ -132,7 +150,7 @@
    Web Login controller */
 "Authentication" = "Authentification";
 
-"Automatic Channel Operator" = "Attribution automatique du rôle d'opérateur";
+"Automatic Channel Operator" = "Attribution automatique du rôle d'opérateur de canal";
 
 "Automatically save changes" = "Enregistrer automatiquement les modifications";
 
@@ -144,6 +162,8 @@
 
 "Ban from Server" = "Bannir du serveur";
 
+"Ban no found" = "Bannissement introuvable";
+
 /* channel list */
 "Ban user" = "Bannir l'utilisateur";
 
@@ -151,11 +171,15 @@
 
 "Bandwidth limits (bytes/s)" = "Limites de bande passante (octets/s)";
 
+"Banned from channel" = "Vous avez été banni de ce canal";
+
+"Banned from server" = "Vous avez été banni de ce serveur";
+
 /* server entry */
 "BearWare.dk Web Login" = "Connexion Web BearWare.dk";
 
 /* weblogin event */
-"BearWare.dk Web Login failed to authenticate. Check BearWare.dk Web Login in Preferences" = "Échec d'authentification pour la connexion Web BearWare.dk. Vérifiez la connexion Web BearWare.dk dans les préférences";
+"BearWare.dk Web Login failed to authenticate. Check BearWare.dk Web Login in Preferences" = "Échec de l'authentification auprès de BearWare.dk. Vérifiez vos identifiants de connexion Web BearWare.dk dans les préférences.";
 
 /* codec detail */
 "Bitrate" = "Débit";
@@ -167,7 +191,7 @@
 "Bluetooth A2DP Playback" = "Lecture Bluetooth A2DP";
 
 /* Sound Devices */
-"Bluetooth playback should use Advanced Audio Distribution Profile" = "La lecture audio Bluetooth doit utiliser le profil de distribution audio avancé";
+"Bluetooth playback should use Advanced Audio Distribution Profile" = "Utiliser le profil audio avancé A2DP pour la lecture Bluetooth";
 
 /* text message type */
 "Broadcast message" = "Message général";
@@ -182,15 +206,21 @@
 /* Dialog message */
 "Cancel" = "Annuler";
 
+"Cannot apply hidden property to channel" = "Impossible de masquer ce canal";
+
+"Cannot join the same channel twice" = "Vous ne pouvez pas rejoindre deux fois le même canal";
+
 "Change Operator Password" = "Changer le mot de passe des opérateurs";
 
 "Change Password" = "Changer le mot de passe";
 
-"Changing classroom mode reverses individual transmission rules." = "Changer le mode salle de classe inverse les règles de transmission individuelles.";
+"Changing classroom mode reverses individual transmission rules." = "Activer ou désactiver le mode salle de classe inverse les règles de transmission individuelles.";
 
 /* channel list
    server entry */
 "Channel" = "Canal";
+
+"Channel already exists" = "Ce canal existe déjà";
 
 "Channel audio" = "Audio du canal";
 
@@ -200,6 +230,8 @@
 
 "Channel Files" = "Fichiers du canal";
 
+"Channel has active users" = "Des utilisateurs sont encore présents dans ce canal";
+
 /* text message type */
 "Channel message" = "Message de canal";
 
@@ -208,9 +240,11 @@
 
 /* preferences
    user detail */
-"Channel Messages" = "Messages de canaux";
+"Channel Messages" = "Messages de canal";
 
 "Channel name" = "Nom du canal";
+
+"Channel not found" = "Canal introuvable";
 
 "Channel password" = "Mot de passe du canal";
 
@@ -223,12 +257,12 @@
 "Channel Text Message" = "Message de canal";
 
 /* channel list */
-"Channel. %d users" = "Canal : %d utilisateurs";
+"Channel. %d users" = "Canal. Nombre d'utilisateurs : %d";
 
 "Channels" = "Canaux";
 
 /* server entry */
-"Check only if this server has enabled BearWare.dk Web Login" = "À ne cocher que si ce serveur a activé la connexion Web BearWare.dk";
+"Check only if this server has enabled BearWare.dk Web Login" = "Cochez cette option uniquement si le serveur accepte la connexion Web BearWare.dk.";
 
 "Check the numeric fields. Set both command limits to zero to disable them." = "Vérifiez les valeurs numériques. Pour désactiver la limitation des commandes, mettez les deux valeurs à zéro.";
 
@@ -249,12 +283,20 @@
 "Client" = "Client";
 
 /* log entry */
-"Command failed: %@" = "Échec de la commande: %@";
+"Command failed: %@" = "Échec de la commande : %@";
+
+"Command is missing a parameter" = "Il manque un paramètre à la commande";
 
 "Command limit" = "Nombre maximal de commandes";
 
+"Command not authorized" = "Commande non autorisée";
+
+"Command not recognized" = "Commande inconnue";
+
 /* create channel */
 "Commands" = "Commandes";
+
+"Commands are issued too fast. Flood protection." = "Vous envoyez trop de commandes à la suite. Patientez avant de réessayer.";
 
 "Communication" = "Communication";
 
@@ -264,7 +306,7 @@
 "Connect to server" = "Se connecter au serveur";
 
 /* connect to a server */
-"Connect to Server" = "Se connecter au Serveur";
+"Connect to Server" = "Se connecter au serveur";
 
 /* preferences
    server entry */
@@ -276,10 +318,10 @@
 
 "Continue" = "Continuer";
 
-"Control shared desktops" = "Contrôler les bureaux partagés";
+"Control shared desktops" = "Contrôler les écrans partagés";
 
 /* server entry */
-"Copy" = "Copy";
+"Copy" = "Copier";
 
 "Copy Join Code" = "Copier le code de connexion";
 
@@ -295,13 +337,13 @@
 
 "Could not send the account command." = "Impossible d'envoyer la commande de gestion du compte.";
 
-"Could not send the channel command." = "Impossible d'envoyer la commande au serveur pour ce canal.";
+"Could not send the channel command." = "Impossible d'envoyer la commande de gestion du canal.";
 
 "Could not send the server command." = "Impossible d'envoyer la commande au serveur.";
 
 "Could not transmit app audio." = "Impossible de transmettre le son des applications.";
 
-"Could not transmit the screen." = "Impossible de transmettre l’écran.";
+"Could not transmit the screen." = "Impossible de transmettre l'écran.";
 
 /* server entry */
 "Country" = "Pays";
@@ -319,7 +361,7 @@
 "Custom messages" = "Messages personnalisés";
 
 /* Sound Input */
-"Default" = "Défaut";
+"Default" = "Par défaut";
 
 /* preferences */
 "Default Subscriptions" = "Abonnements par défaut";
@@ -349,7 +391,7 @@
 
 /* preferences
    user detail */
-"Desktop" = "Bureau";
+"Desktop" = "Partage d'écran";
 
 "Disabled" = "Désactivé";
 
@@ -367,10 +409,10 @@
 "Done" = "Terminé";
 
 /* channel list */
-"Double tap and hold to transmit. Triple tap fast to lock transmission." = "Appuyez 2 fois puis maintenez pour transmettre. Appuyez 3 fois rapidement pour arrêter de transmettre.";
+"Double tap and hold to transmit. Triple tap fast to lock transmission." = "Touchez deux fois et maintenez le doigt sur l'écran pour parler. Touchez trois fois rapidement pour verrouiller la transmission.";
 
 /* preferences */
-"Double tap to lock TX button" = "Appuyez 2 fois pour verrouiller le bouton de transmission";
+"Double tap to lock TX button" = "Touchez deux fois pour verrouiller le bouton de transmission";
 
 "Download" = "Télécharger";
 
@@ -386,7 +428,7 @@
 "Edit" = "Modifier";
 
 /* channel list */
-"Edit properties" = "Éditer les propriétés";
+"Edit properties" = "Modifier les propriétés";
 
 "Edit User Account" = "Modifier le compte utilisateur";
 
@@ -398,12 +440,12 @@
 "Enter a channel name without slashes." = "Saisissez un nom de canal sans barre oblique.";
 
 /* serverlist */
-"Enter Join Code" = "Entrer un code de connexion";
+"Enter Join Code" = "Saisir un code de connexion";
 
 "Enter nonnegative whole numbers for channel capacity and file quota." = "Saisissez des nombres entiers supérieurs ou égaux à zéro pour la capacité du canal et le quota de fichiers.";
 
 /* Dialog message */
-"Enter Password" = "Entrez le mot de passe";
+"Enter Password" = "Saisissez le mot de passe";
 
 /* Dialog
    Dialog message
@@ -412,12 +454,12 @@
 "Error" = "Erreur";
 
 /* preferences */
-"Exclusive Mode Toggled" = "Bascule du mode exclusif";
+"Exclusive Mode Toggled" = "Transmission disponible";
 
 "Failed to delete file" = "Impossible de supprimer le fichier";
 
 /* connect to a server */
-"Failed to setup encryption" = "Échec à la configuration du chiffrement";
+"Failed to setup encryption" = "Impossible de configurer le chiffrement";
 
 "Failed to start file transfer" = "Impossible de démarrer le transfert du fichier";
 
@@ -430,9 +472,17 @@
 
 "File" = "Fichier";
 
-"File quota (bytes)" = "Quota de fichiers (octets)";
+"File already exists" = "Ce fichier existe déjà";
+
+"File not found" = "Fichier introuvable";
+
+"File quota (bytes)" = "Quota de stockage des fichiers (octets)";
+
+"File sharing is disabled" = "Le partage de fichiers est désactivé";
 
 "File transfer failed" = "Échec du transfert du fichier";
+
+"File transfer not found" = "Transfert de fichier introuvable";
 
 "File Transfers" = "Transferts de fichiers";
 
@@ -441,7 +491,7 @@
 "Filter Server List" = "Filtrer la liste des serveurs";
 
 /* codec detail */
-"Frame Size" = "Taille du cadre";
+"Frame Size" = "Durée de la trame";
 
 /* preferences */
 "Gender" = "Genre";
@@ -451,7 +501,7 @@
 "General" = "Général";
 
 /* preferences */
-"Headset TX Toggle" = "Bascule de la transmission par le casque";
+"Headset TX Toggle" = "Transmission depuis le casque";
 
 /* hidden channel */
 "Hidden Channel" = "Canal masqué";
@@ -464,6 +514,12 @@
 
 "Include app audio" = "Inclure le son des applications";
 
+"Incompatible protocols" = "Les protocoles sont incompatibles";
+
+"Incorrect channel operator password" = "Mot de passe des opérateurs du canal incorrect";
+
+"Incorrect channel password" = "Mot de passe du canal incorrect";
+
 "Initial Channel" = "Canal initial";
 
 "Insert variable" = "Insérer une variable";
@@ -473,6 +529,10 @@
 "Interval (ms)" = "Intervalle (ms)";
 
 "Invalid server address or port." = "L'adresse ou le port du serveur est incorrect.";
+
+"Invalid user account" = "Compte utilisateur non valide";
+
+"Invalid username for user account" = "Le nom d'utilisateur de ce compte n'est pas valide";
 
 /* Dialog message */
 "Join" = "Rejoindre";
@@ -496,12 +556,12 @@
 "Join Root Channel" = "Rejoindre le canal principal";
 
 /* preferences */
-"Join root channel after login" = "Rejoindre le canal principal après connexion";
+"Join root channel after login" = "Rejoindre le canal principal après la connexion";
 
 "Join this channel" = "Rejoindre ce canal";
 
 /* log entry */
-"Joined %@" = "%@ rejoint";
+"Joined %@" = "Vous avez rejoint « %@ »";
 
 "Kick and Ban from Channel" = "Exclure et bannir du canal";
 
@@ -525,7 +585,7 @@
 "Leaving a changed password empty removes it." = "Si vous laissez le champ du nouveau mot de passe vide, le mot de passe actuel sera supprimé.";
 
 /* preferences */
-"Limit length of names in channel list to %d characters" = "Dans la liste de canaux, limiter la longueur des noms à %d caractères.";
+"Limit length of names in channel list to %d characters" = "Limiter les noms à %d caractères dans la liste des canaux";
 
 "Limit types of servers to show" = "Choisir les types de serveurs à afficher";
 
@@ -543,7 +603,7 @@
 "Lock status" = "Verrouiller le statut";
 
 /* text message type */
-"Log message" = "Historique des messages";
+"Log message" = "Message du journal";
 
 /* log entry */
 "Logged on to server" = "Connecté au serveur";
@@ -551,6 +611,8 @@
 "Login delay (ms)" = "Délai entre les connexions (ms)";
 
 "Login ID from BearWare.dk" = "Identifiant de connexion BearWare.dk";
+
+"Login service unavailable" = "Le service de connexion est indisponible";
 
 "Make Channel Operator" = "Nommer opérateur du canal";
 
@@ -560,9 +622,23 @@
 /* preferences */
 "Master Volume" = "Volume principal";
 
+"Maximum bitrate for audio codec exceeded" = "Le débit maximal du codec audio est dépassé";
+
+"Maximum disk usage exceeded" = "Le quota d'espace disque est dépassé";
+
 "Maximum failed logins" = "Nombre maximal d'échecs de connexion";
 
 "Maximum logins per IP address" = "Nombre maximal de connexions par adresse IP";
+
+"Maximum number of channels exceeded" = "Le nombre maximal de canaux est atteint";
+
+"Maximum number of file transfers exceeded" = "Le nombre maximal de transferts de fichiers est atteint";
+
+"Maximum number of logins per IP-address exceeded" = "Le nombre maximal de connexions par adresse IP est atteint";
+
+"Maximum number of users in channel exceeded" = "Le canal a atteint son nombre maximal d'utilisateurs";
+
+"Maximum number of users on server exceeded" = "Le serveur a atteint son nombre maximal d'utilisateurs";
 
 /* preferences */
 "Maximum Text Length" = "Longueur maximale du texte";
@@ -573,14 +649,14 @@
 
 /* preferences
    user detail */
-"Media File" = "Fichier média";
+"Media File" = "Fichier multimédia";
 
 /* preferences
    user detail */
-"Media File Volume" = "Volume des fichiers média";
+"Media File Volume" = "Volume des fichiers multimédias";
 
 /* preferences */
-"Media file vs. voice volume" = "Volume des fichiers média versus volume de la voix";
+"Media file vs. voice volume" = "Volume des fichiers multimédias par rapport à celui de la voix";
 
 "Media files" = "Fichiers multimédias";
 
@@ -592,14 +668,14 @@
 "Message" = "Message";
 
 /* server entry */
-"Message of the Day" = "Message du Jour";
+"Message of the Day" = "Message du jour";
 
 "Message this user" = "Envoyer un message à cet utilisateur";
 
 "Messages" = "Messages";
 
 /* preferences */
-"Microphone Gain" = "Volume du microphone";
+"Microphone Gain" = "Gain du microphone";
 
 "Modify channels" = "Modifier les canaux";
 
@@ -619,10 +695,16 @@
 "Music" = "Musique";
 
 /* channel list */
-"Mute" = "Muet";
+"Mute" = "Couper le son";
 
 /* user detail */
-"Mute Media File" = "Couper les fichiers média";
+"Mute Media and Screen Audio" = "Couper le son des médias et du partage d’écran";
+
+"Mute Media File" = "Couper le son des fichiers multimédias";
+
+"Mute Screen Sharing" = "Masquer l'écran partagé";
+
+"Mute Screen Sharing in Channel" = "Masquer l'écran partagé dans le canal";
 
 /* user detail */
 "Mute Voice" = "Couper la voix";
@@ -632,7 +714,7 @@
 "Name" = "Nom";
 
 /* preferences */
-"Name displayed in channel list" = "Nom affiché dans la liste de canaux";
+"Name displayed in channel list" = "Nom affiché dans la liste des canaux";
 
 "Neutral" = "Neutre";
 
@@ -645,21 +727,21 @@
 "Nickname" = "Pseudo";
 
 /* server entry */
-"Nickname (optional)" = "Pseudo (optionnel)";
+"Nickname (optional)" = "Pseudo (facultatif)";
 
 "Nickname and Status" = "Pseudo et statut";
 
 /* Dialog message */
 "No" = "Non";
 
-"No active interceptions reported" = "Aucune interception en cours signalée";
+"No active interceptions reported" = "Aucune interception active signalée";
 
 /* codec detail
    create channel */
-"No Audio" = "Pas d'audio";
+"No Audio" = "Sans audio";
 
 /* create channel */
-"No Audio Recording" = "Pas d'enregistrement audio";
+"No Audio Recording" = "Interdire l'enregistrement audio";
 
 "No bans" = "Aucun bannissement";
 
@@ -679,10 +761,14 @@
 "No users selected to move" = "Aucun utilisateur sélectionné pour le déplacement";
 
 /* create channel */
-"No Voice Activation" = "Pas d'activation vocale";
+"No Voice Activation" = "Interdire l'activation vocale";
 
 /* default nickname */
 "Noname" = "Sans nom";
+
+"Not in channel" = "Vous n'êtes pas dans ce canal";
+
+"Not logged in" = "Vous n'êtes pas connecté";
 
 "Not selected for moving" = "Non sélectionné pour le déplacement";
 
@@ -712,7 +798,7 @@
 "OPUS Codec" = "Codec OPUS";
 
 /* preferences */
-"Order of channels in Channel List" = "Ordre des canaux dans la liste de canaux";
+"Order of channels in Channel List" = "Ordre d'affichage des canaux";
 
 /* channel list */
 "Parent channel" = "Canal parent";
@@ -752,7 +838,7 @@
 "Play sound when private text message is received" = "Jouer un son lorsqu'un message privé est reçu";
 
 /* preferences */
-"Play sound when transmit ready in \"No Interruptions\" channel" = "Jouer un son lorsque la transmission est prête dans un canal \"Sans interruption\"";
+"Play sound when transmit ready in \"No Interruptions\" channel" = "Jouer un son quand vous pouvez parler dans un canal « Sans interruption »";
 
 /* preferences */
 "Play sound when user logs off to the server" = "Jouer un son lorsqu'un utilisateur se déconnecte du serveur";
@@ -764,12 +850,12 @@
 "Play sound when voice activation is triggered" = "Jouer un son lorsque l'activation vocale est déclenchée";
 
 /* preferences */
-"Play sound when voice transmission is toggled" = "Jouer un son lorsque la transmission vocale est basculée";
+"Play sound when voice transmission is toggled" = "Jouer un son à l'activation ou à la désactivation de la transmission vocale";
 
 "Playback position" = "Position de lecture";
 
 /* preferences */
-"Pop up text message when new messages are received" = "Boîte de dialogue de messages textes lorsque de nouveaux messages sont reçus";
+"Pop up text message when new messages are received" = "Ouvrir les nouveaux messages dès leur réception";
 
 /* preferences */
 "Popularity" = "Popularité";
@@ -783,7 +869,7 @@
 "Preparing media file…" = "Préparation du fichier multimédia…";
 
 /* preferences */
-"Pressing Return-key sends text message" = "Presser la touche retour envoi les messages";
+"Pressing Return-key sends text message" = "Appuyez sur la touche Retour pour envoyer le message";
 
 /* text message type */
 "Private message" = "Message privé";
@@ -808,7 +894,7 @@
 "Push to Talk" = "Appuyer pour parler";
 
 /* preferences */
-"Push To Talk Lock" = "Maintenir-pour-parler verrouillé";
+"Push To Talk Lock" = "Verrouillage du bouton « Appuyer pour parler »";
 
 /* codec detail */
 "Quality" = "Qualité";
@@ -819,22 +905,22 @@
 "Receive broadcast messages by default" = "Recevoir les messages généraux par défaut";
 
 /* preferences */
-"Receive channel messages by default" = "Recevoir les messages de canaux par défaut";
+"Receive channel messages by default" = "Recevoir les messages de canal par défaut";
 
 /* preferences */
-"Receive desktop sessions by default" = "Recevoir les sessions de bureau par défaut";
+"Receive desktop sessions by default" = "Recevoir les partages d'écran par défaut";
 
 /* preferences */
-"Receive media file streams by default" = "Recevoir les diffusions de fichiers média par défaut";
+"Receive media file streams by default" = "Recevoir les diffusions de fichiers multimédias par défaut";
 
 /* preferences */
-"Receive text messages by default" = "Recevoir les messages texte par défaut";
+"Receive text messages by default" = "Recevoir les messages privés par défaut";
 
 /* preferences */
-"Receive voice streams by default" = "Recevoir la diffusion vocale par défaut";
+"Receive voice streams by default" = "Recevoir les flux vocaux par défaut";
 
 /* preferences */
-"Receive webcam streams by default" = "Recevoir la diffusion de caméra par défaut";
+"Receive webcam streams by default" = "Recevoir les flux vidéo des caméras par défaut";
 
 "Received / Sent" = "Reçu / Envoyé";
 
@@ -855,7 +941,7 @@
 "Resume" = "Reprendre";
 
 /* preferences */
-"Return Sends Message" = "Retour envoi les messages";
+"Return Sends Message" = "Envoyer avec la touche Retour";
 
 /* channel list */
 "Return to previous channel" = "Retourner au canal précédent";
@@ -864,7 +950,7 @@
 "root channel" = "Canal principal";
 
 /* codec detail */
-"Sample Rate" = "Taux d'échantillonnage";
+"Sample Rate" = "Fréquence d'échantillonnage";
 
 "Save" = "Enregistrer";
 
@@ -882,19 +968,21 @@
 "Save Server Configuration" = "Enregistrer la configuration du serveur";
 
 /* Dialog message */
-"Save server to server list?" = "Enregistrer le serveur dans la liste de serveurs ?";
+"Save server to server list?" = "Ajouter ce serveur à la liste des serveurs ?";
 
 "Save the current server configuration?" = "Enregistrer la configuration actuelle du serveur ?";
 
 "Save User Account?" = "Enregistrer le compte utilisateur ?";
 
-"Screen capture is unavailable on this device." = "La capture d'écran est indisponible sur cet appareil.";
+"Screen capture is unavailable on this device." = "Le partage d'écran est indisponible sur cet appareil.";
 
-"Screen Sharing" = "Partage d’écran";
+"Screen interception stays active." = "L'interception du partage d'écran reste active.";
 
-"Screen sharing is not allowed in this channel." = "Le partage d’écran n’est pas autorisé dans ce canal.";
+"Screen Sharing" = "Partage d'écran";
 
-"Screen sharing requires a compatible device with iOS 27 or later." = "Le partage d’écran nécessite un appareil compatible sous iOS 27 ou version ultérieure.";
+"Screen sharing is not allowed in this channel." = "Le partage d'écran n'est pas autorisé dans ce canal.";
+
+"Screen sharing requires a compatible device with iOS 27 or later." = "Le partage d'écran nécessite un appareil compatible équipé d'iOS 27 ou d'une version ultérieure.";
 
 "Select the text-to-speech voice to use" = "Choisir la voix de la synthèse vocale";
 
@@ -909,7 +997,7 @@
 "Send channel messages" = "Envoyer des messages de canal";
 
 /* text message */
-"Send empty message to close keyboard" = "Envoyer un message vide pour fermer le clavier";
+"Send empty message to close keyboard" = "Envoyez un message vide pour masquer le clavier";
 
 /* channel list */
 "Send private message" = "Envoyer un message privé";
@@ -927,8 +1015,10 @@
 
 "Server Entry" = "Fiche du serveur";
 
+"Server failed to create file" = "Le serveur n'a pas pu créer le fichier";
+
 /* server entry */
-"Server List Entry" = "Entrée de la liste de serveurs";
+"Server List Entry" = "Entrée de la liste des serveurs";
 
 "Server Properties" = "Propriétés du serveur";
 
@@ -939,7 +1029,7 @@
 /* server entry */
 "Server Status" = "Statut du serveur";
 
-"Server text fields must be shorter than 512 UTF-8 bytes and contain no null characters." = "Chaque champ de texte du serveur doit contenir moins de 512 octets en UTF-8 et ne doit comporter aucun caractère nul.";
+"Server text fields must be shorter than 512 UTF-8 bytes and contain no null characters." = "Chaque champ de texte du serveur doit contenir moins de 512 octets en UTF-8 et ne comporter aucun caractère nul.";
 
 "Server version" = "Version du serveur";
 
@@ -951,19 +1041,19 @@
 
 "Setup Sound Events" = "Configurer les événements sonores";
 
-"Share desktop" = "Partager le bureau";
+"Share desktop" = "Partager son écran";
 
-"Share Screen" = "Partager l’écran";
+"Share Screen" = "Partager l'écran";
 
 "Sharing app audio" = "Partage du son des applications en cours";
 
 "Sharing your screen" = "Partage de votre écran en cours";
 
 /* preferences */
-"Show in Server List" = "Afficher dans la liste de serveurs";
+"Show in Server List" = "Afficher dans la liste des serveurs";
 
 /* preferences */
-"Show male or female icon" = "Afficher les icônes homme/femme";
+"Show male or female icon" = "Afficher une icône masculine ou féminine";
 
 "Show male, female or neutral icon" = "Afficher une icône masculine, féminine ou neutre";
 
@@ -972,15 +1062,15 @@
 "Show server details" = "Afficher les détails du serveur";
 
 /* preferences */
-"Show Text Messages Instantly" = "Afficher les messages textes instantanément";
+"Show Text Messages Instantly" = "Afficher immédiatement les messages texte";
 
 "Show user details" = "Afficher les détails de l'utilisateur";
 
 /* preferences */
-"Show Usernames" = "Afficher les noms d'utilisateurs";
+"Show Usernames" = "Afficher les noms d'utilisateur";
 
 /* preferences */
-"Show usernames instead of nicknames" = "Afficher les noms d'utilisateurs au lieu des pseudos";
+"Show usernames instead of nicknames" = "Afficher les noms d'utilisateur au lieu des pseudos";
 
 /* channel list */
 "Silent" = "Silencieux";
@@ -990,42 +1080,48 @@
 
 /* preferences
    text to speech */
-"Sound Events" = "Évènements sonnores";
+"Sound Events" = "Événements sonores";
+
+"Sound input device failure" = "Le périphérique d'entrée audio ne fonctionne pas";
+
+"Sound output device failure" = "Le périphérique de sortie audio ne fonctionne pas";
 
 /* preferences */
-"Sound System" = "Système audio";
+"Sound System" = "Réglages audio";
 
 /* preferences */
-"Speaker Output" = "Haut-parleur de sortie";
+"Speaker Output" = "Haut-parleur";
 
 "Speech" = "Synthèse vocale";
 
 /* preferences */
-"Speech Rate" = "Débit vocal";
+"Speech Rate" = "Débit de la synthèse vocale";
 
 /* preferences */
-"Speech Volume" = "Volume vocal";
+"Speech Volume" = "Volume de la synthèse vocale";
 
 /* codec detail */
 "Speex Codec" = "Codec Speex";
 
 /* codec detail */
-"Speex Variable Bitrate Codec" = "Codec Speex avec débit variable";
+"Speex Variable Bitrate Codec" = "Codec Speex à débit variable";
 
 "Start Streaming" = "Démarrer la diffusion";
 
-"Starting screen sharing…" = "Démarrage du partage d’écran…";
+"Starting screen sharing…" = "Démarrage du partage d'écran…";
 
 "Status" = "Statut";
 
 /* Text message view */
-"Status Event" = "Évènement de statut";
+"Status Event" = "Changement de statut";
 
 "Status message" = "Message de statut";
 
 /* codec detail
    create channel */
 "Stereo" = "Stéréo";
+
+"Stop receiving this user's shared screen. Voice and media audio are unaffected." = "Ne plus recevoir l'écran partagé de cet utilisateur. Ce réglage ne modifie ni la voix ni le son des médias.";
 
 "Stop Sharing" = "Arrêter le partage";
 
@@ -1039,6 +1135,8 @@
 
 /* user detail */
 "Subscriptions" = "Abonnements";
+
+"Syntax error in command" = "Erreur de syntaxe dans la commande";
 
 "Talk" = "Parler";
 
@@ -1054,7 +1152,7 @@
 "Text Messaging" = "Messagerie textuelle";
 
 /* preferences */
-"Text To Speech Events" = "Évènements de synthèse vocale";
+"Text To Speech Events" = "Annonces vocales";
 
 "Text-to-Speech Voice" = "Voix de synthèse";
 
@@ -1070,13 +1168,15 @@
 
 "The file has no supported audio track." = "Ce fichier ne contient aucune piste audio prise en charge.";
 
+"The internal message queue overflowed" = "La file d'attente interne des messages est saturée";
+
 /* preferences */
-"The rate of the speaking voice is %.1f" = "Le débit de la voix est %.1f";
+"The rate of the speaking voice is %.1f" = "Le débit de la synthèse vocale est de %.1f";
 
 "The server will send account passwords without encryption. Continue?" = "Le serveur enverra les mots de passe des comptes sans chiffrement. Continuer ?";
 
 /* preferences */
-"The volume of the speaking voice is %.1f" = "Le volume de la voix est %.1f";
+"The volume of the speaking voice is %.1f" = "Le volume de la synthèse vocale est de %.1f";
 
 "These rights apply to all BearWare.dk users without a separate account." = "Ces droits s'appliquent à tous les utilisateurs de BearWare.dk qui n'ont pas de compte distinct.";
 
@@ -1093,10 +1193,10 @@
 "This username already exists." = "Ce nom d'utilisateur existe déjà.";
 
 /* channel list */
-"Toggle to enable/disable transmission" = "Basculer pour activer/désactiver la transmission";
+"Toggle to enable/disable transmission" = "Touchez deux fois pour activer ou désactiver la transmission";
 
 /* preferences */
-"Toggle voice transmission using headset" = "Basculer la transmission en utilisant le casque";
+"Toggle voice transmission using headset" = "Activer ou désactiver la transmission vocale à l'aide du casque";
 
 /* create channel */
 "Topic" = "Sujet";
@@ -1120,14 +1220,14 @@
 "Transmitting" = "Transmission en cours";
 
 /* preferences */
-"Turn off screen when holding phone near ear" = "Éteindre l'écran lorsque vous tenez le téléphone à l'oreille";
+"Turn off screen when holding phone near ear" = "Éteindre l'écran lorsque vous approchez le téléphone de l'oreille";
 
 /* serverlist */
 "Type Join Code" = "Saisir le code de connexion";
 
 /* text field hint
    text message */
-"Type text here" = "Taper le texte ici";
+"Type text here" = "Saisissez votre texte ici";
 
 /* server entry */
 "UDP Port" = "Port UDP";
@@ -1140,8 +1240,12 @@
 
 "Unencrypted connection" = "Connexion non chiffrée";
 
+"Unknown" = "Inconnu";
+
+"Unknown error" = "Erreur inconnue";
+
 /* serverlist */
-"Unofficial server" = "Serveur non-officiel";
+"Unofficial server" = "Serveur non officiel";
 
 "Unofficial Servers" = "Serveurs non officiels";
 
@@ -1156,10 +1260,10 @@
 "Uptime" = "Durée de fonctionnement";
 
 /* preferences */
-"Use echo cancellation and automatic gain control" = "Utiliser l'annulation d'écho et le contrôle automatique du volume";
+"Use echo cancellation and automatic gain control" = "Utiliser l'annulation d'écho et le contrôle automatique du gain";
 
 /* preferences */
-"Use iPhone's speaker instead of earpiece" = "Utiliser le haut-parleur de l'iPhone au lieu des écouteurs";
+"Use iPhone's speaker instead of earpiece" = "Utiliser le haut-parleur de l'iPhone au lieu de l'écouteur interne";
 
 "Use No Audio" = "Désactiver l'audio";
 
@@ -1178,7 +1282,9 @@
 
 "User Account" = "Compte utilisateur";
 
-"User Accounts" = "Comptes utilisateurs";
+"User account not found" = "Compte utilisateur introuvable";
+
+"User Accounts" = "Comptes utilisateur";
 
 "User Data" = "Données utilisateur";
 
@@ -1214,7 +1320,9 @@
 
 /* preferences
    user detail */
-"User Messages" = "Messages utilisateur";
+"User Messages" = "Messages privés";
+
+"User not found" = "Utilisateur introuvable";
 
 "User Rights" = "Droits de l'utilisateur";
 
@@ -1238,13 +1346,13 @@
 "Users will be removed and all subchannels will be deleted." = "Les utilisateurs seront retirés du canal et tous les sous-canaux seront supprimés.";
 
 /* serverlist */
-"Users: %d, Country: %@" = "Utilisateurs: %1$d, Pays: %2$@";
+"Users: %d, Country: %@" = "Utilisateurs : %1$d, pays : %2$@";
 
 /* codec detail */
 "Variable Bitrate" = "Débit variable";
 
 /* preferences */
-"Version Information" = "Informations de version";
+"Version Information" = "Informations sur la version";
 
 "Video" = "Vidéo";
 
@@ -1278,7 +1386,7 @@
 "Voice Preprocessing" = "Prétraitement vocal";
 
 /* preferences */
-"Voice Transmission Toggled" = "Transmission vocale basculée";
+"Voice Transmission Toggled" = "Activation ou désactivation de la transmission vocale";
 
 /* user detail */
 "Voice Volume" = "Volume de la voix";
@@ -1287,7 +1395,7 @@
 "VoIP" = "VoIP";
 
 /* user detail */
-"Volume Controls" = "Contrôles de volume";
+"Volume Controls" = "Réglages du volume";
 
 /* Web Login controller */
 "Web Login ID" = "Identifiant de connexion Web";
@@ -1314,4 +1422,4 @@
 /* speech */
 "You have selected %@" = "Vous avez sélectionné %@";
 
-"Your channel can see the screen you select, including visible notifications. App audio is sent separately from your microphone." = "Les membres du canal verront l’écran sélectionné, y compris les notifications visibles. Le son des applications est transmis séparément du microphone.";
+"Your channel can see the screen you select, including visible notifications. App audio is sent separately from your microphone." = "Les membres du canal verront l'écran sélectionné, y compris les notifications visibles. Le son des applications et celui du microphone sont transmis séparément.";
