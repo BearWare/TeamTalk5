@@ -54,7 +54,7 @@ public enum TeamTalkSoundDeviceID {
 public final class TeamTalkClient {
     public static let shared = TeamTalkClient()
 
-    private var instance: UnsafeMutableRawPointer?
+    private(set) var instance: UnsafeMutableRawPointer?
     private var observers = [TeamTalkMessageHandler]()
 
     private init() {}
@@ -189,6 +189,22 @@ public final class TeamTalkClient {
     @discardableResult
     public func joinChannel(id channelID: Int32, password: String = "") -> Int32 {
         TT_DoJoinChannelByID(instance, channelID, password)
+    }
+
+    public func leaveChannel() -> Int32 {
+        TT_DoLeaveChannel(instance)
+    }
+
+    public func setChannelOperator(userID: Int32, channelID: Int32, enabled: Bool) -> Int32 {
+        TT_DoChannelOp(instance, userID, channelID, enabled ? 1 : 0)
+    }
+
+    public func listBans(channelID: Int32, index: Int32, count: Int32) -> Int32 {
+        TT_DoListBans(instance, channelID, index, count)
+    }
+
+    public func removeBan(_ ban: inout BannedUser) -> Int32 {
+        TT_DoUnBanUserEx(instance, &ban)
     }
 
     @discardableResult
