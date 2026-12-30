@@ -119,11 +119,7 @@ bool ServerUser::SendData(ACE_Message_Queue_Base& msg_queue)
                     GetUserID(), GetNickname().c_str());
             return false;
         }
-#if defined(UNICODE)
-        MYTRACE(TTEXT("SERVERUSER > #%d: %s"), GetUserID(), Utf8ToUnicode(m_sendbuf.c_str()).c_str());
-#else
-        MYTRACE(TTEXT("SERVERUSER > #%d: %s"), GetUserID(), m_sendbuf.c_str());
-#endif
+        MYTRACE(TTEXT("SERVERUSER > #%d: %zu bytes\n"), GetUserID(), m_sendbuf.size());
         m_sendbuf.clear();
     }
     return true;
@@ -232,24 +228,17 @@ bool ServerUser::ProcessCommandQueue(bool clearsuspended)
 
 ServerUser::CmdProcessing ServerUser::ProcessCommand(const std::string& cmdline, bool was_suspended)
 {
-    MYTRACE(TTEXT("SERVERUSER < #%d: %s"), GetUserID(),
-#if defined(UNICODE)
-        Utf8ToUnicode(cmdline.c_str()).c_str()
-#else
-        cmdline.c_str()
-#endif
-    );
+    MYTRACE(TTEXT("SERVERUSER < #%d: %zu bytes\n"), GetUserID(), cmdline.size());
+    if(!ValidUtf8(cmdline))
+    {
+        DoError(TT_CMDERR_SYNTAX_ERROR);
+        return CMD_DONE;
+    }
 
     std::string tmp_cmd;
     if(!GetCmd(cmdline, tmp_cmd))
     {
         DoError(TT_CMDERR_UNKNOWN_COMMAND);
-        return CMD_DONE;
-    }
-
-    if(!ValidUtf8(cmdline))
-    {
-        DoError(TT_CMDERR_SYNTAX_ERROR);
         return CMD_DONE;
     }
 
@@ -576,6 +565,8 @@ ErrorMsg ServerUser::HandleMessage(const mstrings_t& properties)
         break;
     case TTBroadcastMsg :
         break;
+    default :
+        return TT_CMDERR_SYNTAX_ERROR;
     }
     txtmsg.msgType = static_cast<MsgType>(m);
     txtmsg.from_userid = GetUserID();
