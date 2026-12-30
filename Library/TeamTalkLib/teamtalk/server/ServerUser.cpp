@@ -810,27 +810,19 @@ ErrorMsg ServerUser::HandleUpdateServer(const mstrings_t& properties)
     GetProperty(properties, TT_TOTALTXLIMIT, srvprop.totaltxlimit);
     GetProperty(properties, TT_LOGEVENTS, srvprop.logevents);
 
-    int tcpport = 0;
-    TTASSERT(!srvprop.tcpaddrs.empty());
-    if (!srvprop.tcpaddrs.empty())
-        srvprop.tcpaddrs[0].get_port_number();
-    
-    int udpport = 0;
-    TTASSERT(!srvprop.udpaddrs.empty());
-    if (!srvprop.udpaddrs.empty())
-        udpport = srvprop.udpaddrs[0].get_port_number();
-    
-    if (GetProperty(properties, TT_TCPPORT, tcpport))
+    auto updateport = [&](const tstring& name, std::vector<ACE_INET_Addr>& addrs)
     {
-        for(auto& a : srvprop.tcpaddrs)
-            a.set_port_number(tcpport);
-    }
-
-    if (GetProperty(properties, TT_UDPPORT, udpport))
-    {
-        for(auto& a : srvprop.udpaddrs)
-            a.set_port_number(udpport);
-    }
+        if (!properties.contains(name))
+            return true;
+        int64_t port = 0;
+        if (!GetProperty(properties, name, port) || port < 1 || port > UINT16_MAX)
+            return false;
+        for (auto& addr : addrs)
+            addr.set_port_number(static_cast<uint16_t>(port));
+        return true;
+    };
+    if (!updateport(TT_TCPPORT, srvprop.tcpaddrs) || !updateport(TT_UDPPORT, srvprop.udpaddrs))
+        return TT_CMDERR_SYNTAX_ERROR;
 
     GetProperty(properties, TT_USERTIMEOUT, srvprop.usertimeout);
 
