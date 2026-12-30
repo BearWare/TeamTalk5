@@ -249,10 +249,12 @@ public final class TeamTalkClient {
 
     @discardableResult
     public func sendTextMessage(_ message: TextMessage, content: String) -> Bool {
-        TeamTalkTextMessageFactory.messages(from: message, content: content).reduce(true) { sent, textMessage in
-            var textMessage = textMessage
-            return sent && sendTextMessage(&textMessage) > 0
+        let parts = TeamTalkTextMessageFactory.messages(from: message, content: content)
+        guard !parts.isEmpty else { return false }
+        for var part in parts {
+            guard sendTextMessage(&part) > 0 else { return false }
         }
+        return true
     }
 
     @discardableResult

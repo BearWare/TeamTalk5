@@ -206,12 +206,32 @@ public struct TeamTalkBan: Identifiable {
 }
 
 public enum TeamTalkTextMessageFactory {
+    public static func messageText(_ content: String) -> String {
+        func needsEscape(_ scalar: Unicode.Scalar) -> Bool {
+            switch scalar.value {
+            case 0...8, 11, 12, 14...31, 127: return true
+            default: return false
+            }
+        }
+
+        guard content.unicodeScalars.contains(where: needsEscape) else { return content }
+        var result = ""
+        for scalar in content.unicodeScalars {
+            if needsEscape(scalar) {
+                result += String(format: "\\u%04x", scalar.value)
+            } else {
+                result.unicodeScalars.append(scalar)
+            }
+        }
+        return result
+    }
+
     public static func messages(from message: TextMessage, content: String) -> [TextMessage] {
         var result = [TextMessage]()
         var newMessage = message
 
         var part = ""
-        for scalar in content.unicodeScalars {
+        for scalar in messageText(content).unicodeScalars {
             if part.utf8.count + scalar.utf8.count >= Int(TT_STRLEN) {
                 TeamTalkString.setTextMessage(&newMessage, to: part)
                 newMessage.bMore = 1
