@@ -39,10 +39,7 @@ final class UserDetailModel: ObservableObject {
     let displayName: String
     let subscriptionRows: [SubscriptionRow]
 
-    private var kick_cmdid: INT32 = 0
-    private var kickban_cmdid: INT32 = 0
-
-    @Published var errorMessage: String?
+    let clientName: String
     @Published var usernameText: String
     @Published var voiceVolume: Double
     @Published var mediaVolume: Double
@@ -53,6 +50,7 @@ final class UserDetailModel: ObservableObject {
     init(user: User) {
         userid = user.nUserID
         displayName = getDisplayName(user)
+        clientName = TeamTalkString.user(.clientName, from: user)
         usernameText = TeamTalkString.user(.username, from: user)
         voiceVolume = Double(refVolumeToPercent(Int(user.nVolumeVoice)))
         mediaVolume = Double(refVolumeToPercent(Int(user.nVolumeMediaFile)))
@@ -108,29 +106,13 @@ final class UserDetailModel: ObservableObject {
         }
     }
 
-    func kickUser() {
-        let channelID = TeamTalkClient.shared.withUser(id: userid) { $0.nChannelID }
-        kick_cmdid = TeamTalkClient.shared.kickUser(id: userid, fromChannelID: channelID)
-    }
-
-    func kickAndBanUser() {
-        kickban_cmdid = TeamTalkClient.shared.kickUser(id: userid, fromChannelID: 0)
-    }
 }
 
 extension UserDetailModel: TeamTalkEvent {
     func handleTTMessage(_ m: TTMessage) {
-        switch m.nClientEvent {
-        case CLIENTEVENT_CMD_SUCCESS:
-            if m.nSource == kickban_cmdid {
-                TeamTalkClient.shared.banUser(id: userid, fromChannelID: 0)
-            }
-        case CLIENTEVENT_CMD_ERROR:
-            if m.nSource == kick_cmdid || m.nSource == kickban_cmdid {
-                errorMessage = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: m))
-            }
-        default:
-            break
+        if m.nClientEvent == CLIENTEVENT_CMD_USER_UPDATE {
+            let user = TeamTalkMessagePayload.user(from: m)
+            if user.nUserID == userid { subscriptions = user.uLocalSubscriptions }
         }
     }
 }

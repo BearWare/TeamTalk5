@@ -32,8 +32,13 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
     let channelListModel: ChannelListModel
     let channelChatModel: TextMessageModel
     let preferencesModel: PreferencesModel
+    let channelFilesModel = ChannelFilesModel()
+    let mediaStreamModel = MediaStreamModel()
+    let interceptionModel: InterceptionModel
 
-    var server: Server
+    let server: Server
+    private var initialChannel: String
+    private var loginTask: Task<Void, Never>?
     var cmdid: INT32 = 0
 
     @Published var alertMessage: String?
@@ -47,20 +52,15 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
 
     init(server: Server) {
         self.server = server
+        initialChannel = server.channel
         channelListModel = ChannelListModel()
         channelChatModel = TextMessageModel(
             userid: 0,
             title: String(localized: "Messages", comment: "tab")
         )
         preferencesModel = PreferencesModel()
+        interceptionModel = InterceptionModel(chat: channelChatModel)
         channelListModel.openTextMessages(channelChatModel)
-    }
-
-    deinit {
-        TeamTalkClient.shared.disconnect()
-        closeSoundDevices()
-        runTeamTalkEventHandler()
-        print("Destroyed main view controller")
     }
 
     func setup() {
@@ -71,6 +71,9 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
         addToTTMessages(channelListModel)
         addToTTMessages(channelChatModel)
         addToTTMessages(preferencesModel)
+        addToTTMessages(channelFilesModel)
+        addToTTMessages(mediaStreamModel)
+        addToTTMessages(interceptionModel)
 
         setupSoundDevices()
 
@@ -117,9 +120,19 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
     }
 
     func teardown() {
+        guard didSetup else { return }
+        didSetup = false
+        loginTask?.cancel()
         polltimer?.invalidate()
         reconnecttimer?.invalidate()
+        NotificationCenter.default.removeObserver(self)
+        channelFilesModel.reset()
+        mediaStreamModel.stop()
+        interceptionModel.reset()
         removeAllTTMessageHandlers()
+        TeamTalkClient.shared.disconnect()
+        closeSoundDevices()
+        runTeamTalkEventHandler()
         unreadmessages.removeAll()
         UIDevice.current.isProximityMonitoringEnabled = false
         UIApplication.shared.endReceivingRemoteControlEvents()
@@ -150,14 +163,7 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
     }
 
     func disconnectTapped(dismiss: @escaping () -> Void) {
-        let servers = loadLocalServers()
-        let found = servers.filter {
-            $0.ipaddr == server.ipaddr &&
-            $0.tcpport == server.tcpport &&
-            $0.udpport == server.udpport &&
-            $0.username == server.username
-        }
-        if found.isEmpty && server.servertype == .LOCAL {
+        if server.servertype == .LOCAL && !loadLocalServers().contains(where: server.matchesConnection) {
             pendingDismiss = { dismiss() }
             showSaveAlert = true
         } else {
@@ -167,7 +173,6 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
 
     func saveAndDisconnect(name: String) {
         var servers = loadLocalServers()
-        servers = servers.filter { $0.name != name }
         server.name = name
         servers.append(server)
         saveLocalServers(servers)
@@ -181,6 +186,9 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
     }
 
     func startReconnectTimer() {
+        loginTask?.cancel()
+        reconnecttimer?.invalidate()
+        guard didSetup, fatalAlertMessage == nil else { return }
         reconnecttimer = Timer.scheduledTimer(
             timeInterval: 5.0,
             target: self,
@@ -191,6 +199,10 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
     }
 
     @objc func connectToServer() {
+        guard didSetup, server.hasValidAddress else {
+            fatalAlertMessage = String(localized: "Invalid server address or port.")
+            return
+        }
         if !setupEncryption(server: server) {
             fatalAlertMessage = String(localized: "Failed to setup encryption", comment: "connect to a server")
         } else if !TeamTalkClient.shared.connect(
@@ -236,29 +248,11 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
         case CLIENTEVENT_CON_SUCCESS:
             os_log("Connected to \(self.server.ipaddr)")
 
-            if AppInfo.isBearWareWebLogin(self.server.username) {
-                let settings = UserDefaults.standard
-                let username = settings.string(forKey: PREF_GENERAL_BEARWARE_ID) ?? ""
-                let token = settings.string(forKey: PREF_GENERAL_BEARWARE_TOKEN) ?? ""
-                let accesstoken = TeamTalkClient.shared.withServerProperties {
-                    TeamTalkString.serverProperties(.accessToken, from: $0)
-                }
-                let url = AppInfo.getBearWareServerTokenURL(
-                    username: username, token: token, accesstoken: accesstoken
-                )
-                let authParser = WebLoginParser()
-                if let tokenURL = URL(string: url), let parser = XMLParser(contentsOf: tokenURL) {
-                    parser.delegate = authParser
-                    if parser.parse() && authParser.username.count > 0 {
-                        self.server.username = authParser.username
-                        self.server.password = AppInfo.WEBLOGIN_BEARWARE_PASSWDPREFIX + authParser.token
-                    }
-                }
-                if self.server.username == AppInfo.WEBLOGIN_BEARWARE_USERNAME {
-                    alertMessage = String(localized: "BearWare.dk Web Login failed to authenticate. Check BearWare.dk Web Login in Preferences", comment: "weblogin event")
-                }
+            if AppInfo.isBearWareWebLogin(server.username) {
+                loginWithBearWare()
+            } else {
+                login(username: server.username, password: server.password)
             }
-            login()
 
         case CLIENTEVENT_CON_FAILED:
             TeamTalkClient.shared.disconnect()
@@ -268,6 +262,7 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
         case CLIENTEVENT_CON_LOST:
             os_log("Connection to \(self.server.ipaddr) lost")
             TeamTalkClient.shared.disconnect()
+            guard fatalAlertMessage == nil else { return }
             playSound(.srv_LOST)
             if UserDefaults.standard.object(forKey: PREF_TTSEVENT_CONLOST) == nil ||
                 UserDefaults.standard.bool(forKey: PREF_TTSEVENT_CONLOST) {
@@ -287,7 +282,7 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
             let account = TeamTalkMessagePayload.userAccount(from: m)
             let initchan = TeamTalkString.userAccount(.initialChannel, from: account)
             if !initchan.isEmpty {
-                server.channel = initchan
+                initialChannel = initchan
             }
 
         case CLIENTEVENT_CMD_MYSELF_KICKED:
@@ -302,11 +297,15 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
                     ? String(localized: "You have been kicked from server", comment: "Dialog")
                     : String(localized: "You have been kicked from channel", comment: "Dialog")
             }
-            if m.nSource == 0 { playSound(.srv_LOST) }
-            alertMessage = msg
+            if m.nSource == 0 {
+                playSound(.srv_LOST)
+                fatalAlertMessage = msg
+            } else {
+                alertMessage = msg
+            }
 
         case CLIENTEVENT_CMD_ERROR:
-            if m.nSource == cmdid {
+            if cmdid > 0 && m.nSource == cmdid {
                 fatalAlertMessage = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: m))
                 reconnecttimer?.invalidate()
                 TeamTalkClient.shared.disconnect()
@@ -315,8 +314,8 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
         case CLIENTEVENT_CMD_USER_LOGGEDIN:
             let subs = getDefaultSubscriptions()
             let user = TeamTalkMessagePayload.user(from: m)
-            if TeamTalkClient.shared.myUserID != user.nUserID && user.uLocalSubscriptions != subs {
-                TeamTalkClient.shared.unsubscribe(userID: user.nUserID, subscriptions: user.uLocalSubscriptions ^ subs)
+            if TeamTalkClient.shared.myUserID != user.nUserID, userCache[userCacheID(user: user)] == nil {
+                updateSubscriptions(user: user, subscriptions: subs)
             }
             syncFromUserCache(user: user)
 
@@ -343,7 +342,9 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
             }
 
         case CLIENTEVENT_CMD_USER_TEXTMSG:
-            switch TeamTalkMessagePayload.textMessage(from: m).nMsgType {
+            let message = TeamTalkMessagePayload.textMessage(from: m)
+            guard message.bMore == FALSE else { return }
+            switch message.nMsgType {
             case MSGTYPE_CHANNEL:   playSound(.chan_MSG)
             case MSGTYPE_USER:      playSound(.user_MSG)
             case MSGTYPE_BROADCAST: playSound(.broadcast_MSG)
@@ -361,9 +362,9 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
 
         switch cmd {
         case .loginCmd:
-            if !server.channel.isEmpty {
-                var tokens = server.channel.components(separatedBy: "/").filter { !$0.isEmpty }
-                let chanid = TeamTalkClient.shared.channelID(fromPath: server.channel)
+            if !initialChannel.isEmpty {
+                var tokens = initialChannel.components(separatedBy: "/").filter { !$0.isEmpty }
+                let chanid = TeamTalkClient.shared.channelID(fromPath: initialChannel)
                 if chanid > 0 {
                     channelListModel.rejoinchannel.nChannelID = chanid
                     TeamTalkString.setChannel(.password, on: &channelListModel.rejoinchannel, to: server.chanpasswd)
@@ -378,8 +379,7 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
                         channelListModel.rejoinchannel.audiocodec = newAudioCodec(DEFAULT_AUDIOCODEC)
                     }
                 }
-                server.channel.removeAll()
-                server.chanpasswd.removeAll()
+                initialChannel.removeAll()
             }
             let settings = UserDefaults.standard
             let gender = genderStatusMode(settings.integer(forKey: PREF_GENERAL_GENDER))
@@ -391,16 +391,47 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
         }
     }
 
-    private func login() {
+    private func loginWithBearWare() {
+        guard let username = UserDefaults.standard.string(forKey: PREF_GENERAL_BEARWARE_ID),
+              !username.isEmpty, let token = WebLogin.token(), !token.isEmpty else {
+            webLoginFailed()
+            return
+        }
+        let accessToken = TeamTalkClient.shared.withServerProperties {
+            TeamTalkString.serverProperties(.accessToken, from: $0)
+        }
+        let url = AppInfo.getBearWareServerTokenURL(username: username, token: token, accesstoken: accessToken)
+        loginTask?.cancel()
+        loginTask = Task { @MainActor [weak self] in
+            let result = await WebLogin.authenticate(url)
+            guard let self, !Task.isCancelled, self.didSetup, TeamTalkClient.shared.isConnected else { return }
+            guard let result else {
+                self.webLoginFailed()
+                return
+            }
+            self.login(username: result.username, password: AppInfo.WEBLOGIN_BEARWARE_PASSWDPREFIX + result.token)
+        }
+    }
+
+    private func webLoginFailed() {
+        TeamTalkClient.shared.disconnect()
+        fatalAlertMessage = String(localized: "BearWare.dk Web Login failed to authenticate. Check BearWare.dk Web Login in Preferences", comment: "weblogin event")
+    }
+
+    private func login(username: String, password: String) {
         let nickname = server.nickname.isEmpty
             ? (UserDefaults.standard.string(forKey: PREF_GENERAL_NICKNAME) ?? "")
             : server.nickname
         cmdid = TeamTalkClient.shared.login(
             nickname: nickname,
-            username: server.username,
-            password: server.password,
+            username: username,
+            password: password,
             clientName: AppInfo.getAppName()
         )
+        guard cmdid > 0 else {
+            fatalAlertMessage = String(localized: "Unable to log in.")
+            return
+        }
         channelListModel.activeCommands[cmdid] = .loginCmd
         reconnecttimer?.invalidate()
     }

@@ -64,6 +64,23 @@ class Server: NSObject, NSSecureCoding {
 
     }
 
+    static func validPort(_ port: Int) -> Bool {
+        (1...65535).contains(port)
+    }
+
+    var hasValidAddress: Bool {
+        !ipaddr.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+            Self.validPort(tcpport) && Self.validPort(udpport)
+    }
+
+    func matchesConnection(_ other: Server) -> Bool {
+        ipaddr.caseInsensitiveCompare(other.ipaddr) == .orderedSame &&
+            tcpport == other.tcpport && udpport == other.udpport &&
+            encrypted == other.encrypted &&
+            (username == other.username ||
+                (AppInfo.isBearWareWebLogin(username) && AppInfo.isBearWareWebLogin(other.username)))
+    }
+
     required init?(coder dec: NSCoder) {
         name = Server.decodeString(dec, forKey: "name")
         ipaddr = Server.decodeString(dec, forKey: "ipaddr")
@@ -86,8 +103,9 @@ class Server: NSObject, NSSecureCoding {
         enc.encode(ipaddr, forKey: "ipaddr")
         enc.encode(tcpport, forKey: "tcpport")
         enc.encode(udpport, forKey: "udpport")
-        enc.encode(username, forKey: "username")
-        enc.encode(password, forKey: "password")
+        let webLogin = AppInfo.isBearWareWebLogin(username)
+        enc.encode(webLogin ? AppInfo.WEBLOGIN_BEARWARE_USERNAME : username, forKey: "username")
+        enc.encode(webLogin ? "" : password, forKey: "password")
         enc.encode(nickname, forKey: "nickname")
         enc.encode(channel, forKey: "channel")
         enc.encode(chanpasswd, forKey: "chanpasswd")
@@ -110,8 +128,7 @@ func loadLocalServers() -> [Server] {
     var servers = [Server]()
     let defaults = UserDefaults.standard
     if let stored = defaults.array(forKey: "ServerList") {
-        for e in stored {
-            let data = e as! Data
+        for case let data as Data in stored {
             if let server = try? NSKeyedUnarchiver.unarchivedObject(ofClass: Server.self, from: data) {
                 servers.append(server)
             }
@@ -208,11 +225,17 @@ final class ServerListModel: ObservableObject {
     }
 
     func connect(to server: Server) {
+        guard activeMainTabModel == nil else { return }
+        guard server.hasValidAddress else {
+            errorMessage = String(localized: "Invalid server address or port.")
+            return
+        }
         navigationPath.removeAll()
         activeMainTabModel = MainTabModel(server: server)
     }
 
     func closeActiveServer() {
+        activeMainTabModel?.teardown()
         activeMainTabModel = nil
     }
 
@@ -222,10 +245,10 @@ final class ServerListModel: ObservableObject {
     }
 
     func upsertServer(_ server: Server) {
-        if let idx = servers.firstIndex(where: { $0.name == server.name }) {
-            servers[idx] = server
-        } else {
+        if !servers.contains(where: { $0 === server }) {
             servers.append(server)
+        } else {
+            objectWillChange.send()
         }
         saveServerList()
     }
@@ -249,13 +272,15 @@ final class ServerListModel: ObservableObject {
 
         if url.isFileURL {
             let serverparser = ServerParser()
-            if let parser = XMLParser(contentsOf: url) {
-                parser.delegate = serverparser
-                parser.parse()
+            let scoped = url.startAccessingSecurityScopedResource()
+            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+            guard let parser = XMLParser(contentsOf: url) else { return }
+            parser.delegate = serverparser
+            guard parser.parse(), let entry = serverparser.servers.last else {
+                errorMessage = String(localized: "No server found", comment: "serverlist")
+                return
             }
-            for s in serverparser.servers {
-                server = s
-            }
+            server = entry
         } else if url.absoluteString.starts(with: AppInfo.TTLINK_PREFIX) {
             server = parseTeamTalkURL(url)
         }
@@ -271,7 +296,7 @@ final class ServerListModel: ObservableObject {
         do {
             let url_str = url.absoluteString
             let ns_str = url_str as NSString
-            let url_range = NSMakeRange(0, url_str.count)
+            let url_range = NSRange(url_str.startIndex..., in: url_str)
 
             func extract(_ pattern: String) throws -> String? {
                 let regex = try NSRegularExpression(pattern: pattern, options: .caseInsensitive)
@@ -326,9 +351,10 @@ final class ServerListModel: ObservableObject {
             let parser = XMLParser(data: data)
             let updateparser = AppUpdateParser()
             parser.delegate = updateparser
-            parser.parse()
-            if !updateparser.registerUrl.isEmpty {
-                AppInfo.BEARWARE_REGISTRATION_WEBSITE = updateparser.registerUrl
+            if parser.parse(), let url = URL(string: updateparser.registerUrl), url.scheme == "https" {
+                DispatchQueue.main.async {
+                    AppInfo.BEARWARE_REGISTRATION_WEBSITE = url.absoluteString
+                }
             }
         }
         task.resume()
@@ -361,9 +387,13 @@ final class ServerListModel: ObservableObject {
         let parser = XMLParser(data: data)
         let serverparser = ServerParser()
         parser.delegate = serverparser
-        parser.parse()
-        for s in serverparser.servers {
-            servers.append(s)
+        guard parser.parse() else { return }
+        let settings = UserDefaults.standard
+        let showPublic = settings.object(forKey: PREF_DISPLAY_PUBLICSERVERS) == nil ||
+            settings.bool(forKey: PREF_DISPLAY_PUBLICSERVERS)
+        servers.removeAll { $0.servertype != .LOCAL }
+        servers += serverparser.servers.filter {
+            $0.servertype != .LOCAL && ($0.servertype != .PUBLIC || showPublic) && $0.hasValidAddress
         }
     }
 
@@ -375,17 +405,17 @@ final class ServerListModel: ObservableObject {
                   let httpResponse = response as? HTTPURLResponse,
                   (200...299).contains(httpResponse.statusCode),
                   let data = data else {
-                print("Failed to download server from joincode")
+                DispatchQueue.main.async {
+                    self?.errorMessage = String(localized: "No server found", comment: "serverlist")
+                }
                 return
             }
             DispatchQueue.main.async {
                 let parser = XMLParser(data: data)
                 let serverparser = ServerParser()
                 parser.delegate = serverparser
-                parser.parse()
-
-                if !serverparser.currentServer.ipaddr.isEmpty {
-                    self.connect(to: serverparser.currentServer)
+                if parser.parse(), let server = serverparser.servers.first, server.hasValidAddress {
+                    self.connect(to: server)
                 } else {
                     self.errorMessage = String(localized: "No server found", comment: "serverlist")
                 }
@@ -415,7 +445,7 @@ class AppUpdateParser: NSObject, XMLParserDelegate {
         case "/teamtalk/update/name":
             update = string
         case "/teamtalk/bearware/register-url":
-            registerUrl = string
+            registerUrl += string
         default:
             print("Unknown path " + path)
         }
@@ -432,35 +462,44 @@ class ServerParser: NSObject, XMLParserDelegate {
     var currentServer = Server()
     var elementStack = [String]()
     var servers = [Server]()
+    private var elementText = ""
 
     func parser(_ parser: XMLParser, didStartElement elementName: String,
         namespaceURI: String?, qualifiedName qName: String?,
         attributes attributeDict: [String: String]) {
         elementStack.append(elementName)
+        elementText.removeAll(keepingCapacity: true)
         if elementName == "host" {
             currentServer = Server()
         }
     }
 
     func parser(_ parser: XMLParser, foundCharacters string: String) {
-        guard let currentElement = elementStack.last else { return }
+        elementText += string
+    }
 
-        switch currentElement {
+    func parser(_ parser: XMLParser, foundCDATA CDATABlock: Data) {
+        elementText += String(decoding: CDATABlock, as: UTF8.self)
+    }
+
+    func parser(_ parser: XMLParser, didEndElement elementName: String,
+        namespaceURI: String?, qualifiedName qName: String?) {
+        let string = elementText
+        elementText = ""
+        elementStack.removeLast()
+        switch elementName {
         case "teamtalk": break
-        case "host": break
+        case "host":
+            servers.append(currentServer)
         case "id": break
         case "name":
             currentServer.name = string
         case "address":
             currentServer.ipaddr = string
         case "tcpport":
-            if let port = Int(string.trimmingCharacters(in: .whitespacesAndNewlines)) {
-                currentServer.tcpport = port
-            }
+            currentServer.tcpport = Int(string.trimmingCharacters(in: .whitespacesAndNewlines)) ?? 0
         case "udpport":
-            if let port = Int(string.trimmingCharacters(in: .whitespacesAndNewlines)) {
-                currentServer.udpport = port
-            }
+            currentServer.udpport = Int(string.trimmingCharacters(in: .whitespacesAndNewlines)) ?? 0
         case "encrypted":
             currentServer.encrypted = string == "true"
         case "joincode":
@@ -508,15 +547,7 @@ class ServerParser: NSObject, XMLParserDelegate {
         case "verify-peer":
             currentServer.certverifypeer = string == "true"
         default:
-            print("Unknown tag " + currentElement)
-        }
-    }
-
-    func parser(_ parser: XMLParser, didEndElement elementName: String,
-        namespaceURI: String?, qualifiedName qName: String?) {
-        self.elementStack.removeLast()
-        if elementName == "host" {
-            servers.append(currentServer)
+            break
         }
     }
 }
