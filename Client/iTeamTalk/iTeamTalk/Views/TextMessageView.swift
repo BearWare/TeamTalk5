@@ -22,10 +22,12 @@
  */
 
 import SwiftUI
+import UIKit
 
 struct TextMessageView: View {
     @ObservedObject var model: TextMessageModel
     @FocusState private var isComposing: Bool
+    @State private var confirmClear = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -36,6 +38,12 @@ struct TextMessageView: View {
                             ForEach(section.messages.indices, id: \.self) { index in
                                 let message = section.messages[index]
                                 MessageRow(message: message)
+                                    .contextMenu {
+                                        Button("Copy Message") { UIPasteboard.general.string = message.message }
+                                        if !message.nickname.isEmpty {
+                                            Button("Copy Nickname") { UIPasteboard.general.string = message.nickname }
+                                        }
+                                    }
                                     .listRowInsets(EdgeInsets(top: 4, leading: 8, bottom: 4, trailing: 8))
                                     .listRowBackground(message.backgroundColor)
                             }
@@ -87,6 +95,22 @@ struct TextMessageView: View {
             .background(.bar)
         }
         .navigationTitle(model.title)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                Button { confirmClear = true } label: {
+                    Label("Clear Messages", systemImage: "trash")
+                }
+                .disabled(model.sections.isEmpty)
+            }
+        }
+        .confirmationDialog("Clear Messages", isPresented: $confirmClear) {
+            Button("Clear Messages", role: .destructive, action: model.clearMessages)
+        }
+        .alert("Error", isPresented: $model.sendError) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Could not send message.")
+        }
         .onDisappear {
             model.clearUnreadMessages()
         }
@@ -95,8 +119,8 @@ struct TextMessageView: View {
     private func sendOnReturnIfNeeded(_ text: String) {
         let defaults = UserDefaults.standard
         let sendOnReturn = defaults.object(forKey: PREF_GENERAL_SENDONRETURN) == nil || defaults.bool(forKey: PREF_GENERAL_SENDONRETURN)
-        guard sendOnReturn, text.contains("\n") else { return }
-        model.composedText = text.replacingOccurrences(of: "\n", with: "")
+        guard sendOnReturn, text.hasSuffix("\n") else { return }
+        model.composedText = String(text.dropLast())
         model.sendMessage()
     }
 

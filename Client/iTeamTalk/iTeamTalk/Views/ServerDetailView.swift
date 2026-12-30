@@ -37,7 +37,7 @@ struct ServerDetailView: View {
     var body: some View {
         Form {
             Section("Server List Entry") {
-                formTextField("Name", text: $model.nameText, )
+                formTextField("Name", text: $model.nameText)
             }
 
             if !model.statusRows.isEmpty {
@@ -94,7 +94,7 @@ struct ServerDetailView: View {
                     Text("Connect")
                         .frame(maxWidth: .infinity, alignment: .center)
                 }
-                .disabled(model.hostText.isEmpty || model.tcpPortText.isEmpty || model.udpPortText.isEmpty)
+                .disabled(!model.canConnect)
                 Button(role: .destructive, action: delete) {
                     Text("Delete Server")
                         .frame(maxWidth: .infinity, alignment: .center)
@@ -114,7 +114,7 @@ struct ServerDetailView: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Save server", action: save)
-                    .disabled(model.hostText.isEmpty || model.tcpPortText.isEmpty || model.udpPortText.isEmpty)
+                    .disabled(!model.canConnect)
             }
         }
     }

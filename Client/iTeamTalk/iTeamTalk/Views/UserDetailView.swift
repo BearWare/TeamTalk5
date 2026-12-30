@@ -25,6 +25,7 @@ import SwiftUI
 
 struct UserDetailView: View {
     @ObservedObject var model: UserDetailModel
+    @ObservedObject var channels: ChannelListModel
 
     var body: some View {
         Form {
@@ -43,8 +44,8 @@ struct UserDetailView: View {
                 .accessibilityLabel("User ID")
                 .accessibilityValue(String(model.userid))
                 .accessibilityElement(children: .combine)
-                //todo: add TeamTalk client version
-                            }
+                LabeledContent("Client", value: model.clientName)
+            }
 
             Section("Volume Controls") {
                 VStack(alignment: .leading, spacing: 8) {
@@ -79,6 +80,8 @@ struct UserDetailView: View {
                 ))
             }
 
+            InterceptionView(userID: model.userid)
+
             Section("Subscriptions") {
                 ForEach(model.subscriptionRows) { row in
                     Toggle(row.title, isOn: Binding(
@@ -88,25 +91,18 @@ struct UserDetailView: View {
                 }
             }
 
-            Section("Actions") {
-                Button(action: model.kickUser) {
-                    Text("Kick User")
-                        .frame(maxWidth: .infinity, alignment: .center)
-                }
-                Button(role: .destructive, action: model.kickAndBanUser) {
-                    Text("Kick and Ban User")
-                        .frame(maxWidth: .infinity, alignment: .center)
+            let commands = channels.userCommands(model.userid)
+            if !commands.isEmpty {
+                Section("Actions") {
+                    ForEach(commands.indices, id: \.self) { index in
+                        let command = commands[index]
+                        Button(command.title, role: command.action == .makeOperator ? nil : .destructive) {
+                            channels.pendingUserCommand = command
+                        }
+                    }
                 }
             }
         }
         .navigationTitle(model.displayName)
-        .alert("Error", isPresented: Binding(
-            get: { model.errorMessage != nil },
-            set: { if !$0 { model.errorMessage = nil } }
-        )) {
-            Button("OK", role: .cancel) { }
-        } message: {
-            Text(model.errorMessage ?? "")
-        }
     }
 }
