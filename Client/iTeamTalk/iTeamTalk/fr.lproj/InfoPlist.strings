@@ -1,1 +1,3 @@
+"NSMicrophoneUsageDescription" = "TeamTalk a besoin d'accéder au microphone pour transmettre votre voix pendant les conversations.";
 
+"NSScreenCaptureUsageDescription" = "Partagez votre écran et, si vous le souhaitez, le son des apps avec votre canal TeamTalk.";
