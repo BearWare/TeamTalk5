@@ -75,16 +75,14 @@
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSAppTransportSecurity</key>
-	<dict>
-		<key>NSAllowsArbitraryLoads</key>
-		<true/>
-	</dict>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Microphone access is required to transmit your voice during conversations.</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Share your screen and optional app audio with your TeamTalk channel.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
+		<string>screen-capture</string>
 		<string>voip</string>
 	</array>
 	<key>UILaunchStoryboardName</key>

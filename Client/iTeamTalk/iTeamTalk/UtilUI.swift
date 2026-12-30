@@ -69,6 +69,7 @@ struct MyTextMessage {
 
 protocol MyTextMessageDelegate: AnyObject {
     func appendTextMessage(_ userid: INT32, txtmsg: MyTextMessage)
+    func clearTextMessages(_ userid: INT32)
 }
 
 class MyCustomAction : UIAccessibilityCustomAction {

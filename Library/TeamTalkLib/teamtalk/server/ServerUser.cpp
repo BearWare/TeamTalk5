@@ -119,11 +119,7 @@ bool ServerUser::SendData(ACE_Message_Queue_Base& msg_queue)
                     GetUserID(), GetNickname().c_str());
             return false;
         }
-#if defined(UNICODE)
-        MYTRACE(TTEXT("SERVERUSER > #%d: %s"), GetUserID(), Utf8ToUnicode(m_sendbuf.c_str()).c_str());
-#else
-        MYTRACE(TTEXT("SERVERUSER > #%d: %s"), GetUserID(), m_sendbuf.c_str());
-#endif
+        MYTRACE(TTEXT("SERVERUSER > #%d: %zu bytes\n"), GetUserID(), m_sendbuf.size());
         m_sendbuf.clear();
     }
     return true;
@@ -232,24 +228,17 @@ bool ServerUser::ProcessCommandQueue(bool clearsuspended)
 
 ServerUser::CmdProcessing ServerUser::ProcessCommand(const std::string& cmdline, bool was_suspended)
 {
-    MYTRACE(TTEXT("SERVERUSER < #%d: %s"), GetUserID(),
-#if defined(UNICODE)
-        Utf8ToUnicode(cmdline.c_str()).c_str()
-#else
-        cmdline.c_str()
-#endif
-    );
+    MYTRACE(TTEXT("SERVERUSER < #%d: %zu bytes\n"), GetUserID(), cmdline.size());
+    if(!ValidUtf8(cmdline))
+    {
+        DoError(TT_CMDERR_SYNTAX_ERROR);
+        return CMD_DONE;
+    }
 
     std::string tmp_cmd;
     if(!GetCmd(cmdline, tmp_cmd))
     {
         DoError(TT_CMDERR_UNKNOWN_COMMAND);
-        return CMD_DONE;
-    }
-
-    if(!ValidUtf8(cmdline))
-    {
-        DoError(TT_CMDERR_SYNTAX_ERROR);
         return CMD_DONE;
     }
 
@@ -576,6 +565,8 @@ ErrorMsg ServerUser::HandleMessage(const mstrings_t& properties)
         break;
     case TTBroadcastMsg :
         break;
+    default :
+        return TT_CMDERR_SYNTAX_ERROR;
     }
     txtmsg.msgType = static_cast<MsgType>(m);
     txtmsg.from_userid = GetUserID();
@@ -810,27 +801,19 @@ ErrorMsg ServerUser::HandleUpdateServer(const mstrings_t& properties)
     GetProperty(properties, TT_TOTALTXLIMIT, srvprop.totaltxlimit);
     GetProperty(properties, TT_LOGEVENTS, srvprop.logevents);
 
-    int tcpport = 0;
-    TTASSERT(!srvprop.tcpaddrs.empty());
-    if (!srvprop.tcpaddrs.empty())
-        srvprop.tcpaddrs[0].get_port_number();
-    
-    int udpport = 0;
-    TTASSERT(!srvprop.udpaddrs.empty());
-    if (!srvprop.udpaddrs.empty())
-        udpport = srvprop.udpaddrs[0].get_port_number();
-    
-    if (GetProperty(properties, TT_TCPPORT, tcpport))
+    auto updateport = [&](const tstring& name, std::vector<ACE_INET_Addr>& addrs)
     {
-        for(auto& a : srvprop.tcpaddrs)
-            a.set_port_number(tcpport);
-    }
-
-    if (GetProperty(properties, TT_UDPPORT, udpport))
-    {
-        for(auto& a : srvprop.udpaddrs)
-            a.set_port_number(udpport);
-    }
+        if (!properties.contains(name))
+            return true;
+        int64_t port = 0;
+        if (!GetProperty(properties, name, port) || port < 1 || port > UINT16_MAX)
+            return false;
+        for (auto& addr : addrs)
+            addr.set_port_number(static_cast<uint16_t>(port));
+        return true;
+    };
+    if (!updateport(TT_TCPPORT, srvprop.tcpaddrs) || !updateport(TT_UDPPORT, srvprop.udpaddrs))
+        return TT_CMDERR_SYNTAX_ERROR;
 
     GetProperty(properties, TT_USERTIMEOUT, srvprop.usertimeout);
 

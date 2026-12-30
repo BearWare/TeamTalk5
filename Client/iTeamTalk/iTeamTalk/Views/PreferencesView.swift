@@ -259,19 +259,19 @@ struct PreferencesView: View {
             }
             sliderWithSubtitle(
                 title: "Speech Rate",
-                subtitle: Text(verbatim: String(format: String(localized: "The rate of the speaking voice is %.1f", comment: "preferences"), Float(model.ttsRate))),
+                subtitle: Text(verbatim: String(format: String(localized: "The rate of the speaking voice is %.1f", comment: "preferences"), locale: .current, Float(model.ttsRate))),
                 value: Binding(get: { model.ttsRate }, set: { model.ttsrateChanged($0) }),
                 range: Double(AVSpeechUtteranceMinimumSpeechRate)...Double(AVSpeechUtteranceMaximumSpeechRate),
                 step: 0.1,
-                displayValue: { String(format: "%.1f", $0) }
+                displayValue: { String(format: "%.1f", locale: .current, $0) }
             )
             sliderWithSubtitle(
                 title: "Speech Volume",
-                subtitle: Text(verbatim: String(format: String(localized: "The volume of the speaking voice is %.1f", comment: "preferences"), Float(model.ttsVolume))),
+                subtitle: Text(verbatim: String(format: String(localized: "The volume of the speaking voice is %.1f", comment: "preferences"), locale: .current, Float(model.ttsVolume))),
                 value: Binding(get: { model.ttsVolume }, set: { model.ttsvolChanged($0) }),
                 range: 0...1,
                 step: 0.1,
-                displayValue: { String(format: "%.1f", $0) }
+                displayValue: { String(format: "%.1f", locale: .current, $0) }
             )
             NavigationLink {
                 TextToSpeechEventsView()

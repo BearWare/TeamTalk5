@@ -48,8 +48,8 @@ final class ServerDetailModel: ObservableObject {
         tcpPortText = String(server.tcpport)
         udpPortText = String(server.udpport)
         isEncrypted = server.encrypted
-        usernameText = server.username
-        passwordText = server.password
+        usernameText = AppInfo.isBearWareWebLogin(server.username) ? "" : server.username
+        passwordText = AppInfo.isBearWareWebLogin(server.username) ? "" : server.password
         nicknameText = server.nickname
         isWebLogin = AppInfo.isBearWareWebLogin(server.username)
         channelText = server.channel
@@ -66,9 +66,25 @@ final class ServerDetailModel: ObservableObject {
         }
     }
 
+    var canConnect: Bool {
+        !hostText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
+            Server.validPort(Int(tcpPortText) ?? 0) && Server.validPort(Int(udpPortText) ?? 0)
+    }
+
+    func connection() -> Server {
+        let connection = Server()
+        connection.cacertdata = server.cacertdata
+        connection.certdata = server.certdata
+        connection.certprivkeydata = server.certprivkeydata
+        connection.certverifypeer = server.certverifypeer
+        apply(to: connection)
+        connection.servertype = server.servertype
+        return connection
+    }
+
     func apply(to server: Server) {
         server.name = nameText
-        server.ipaddr = hostText
+        server.ipaddr = hostText.trimmingCharacters(in: .whitespacesAndNewlines)
         if let n = Int(tcpPortText) {
             server.tcpport = n
         }

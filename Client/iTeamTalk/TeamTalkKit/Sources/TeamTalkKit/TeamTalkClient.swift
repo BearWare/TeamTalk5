@@ -54,7 +54,7 @@ public enum TeamTalkSoundDeviceID {
 public final class TeamTalkClient {
     public static let shared = TeamTalkClient()
 
-    private var instance: UnsafeMutableRawPointer?
+    private(set) var instance: UnsafeMutableRawPointer?
     private var observers = [TeamTalkMessageHandler]()
 
     private init() {}
@@ -191,6 +191,22 @@ public final class TeamTalkClient {
         TT_DoJoinChannelByID(instance, channelID, password)
     }
 
+    public func leaveChannel() -> Int32 {
+        TT_DoLeaveChannel(instance)
+    }
+
+    public func setChannelOperator(userID: Int32, channelID: Int32, enabled: Bool) -> Int32 {
+        TT_DoChannelOp(instance, userID, channelID, enabled ? 1 : 0)
+    }
+
+    public func listBans(channelID: Int32, index: Int32, count: Int32) -> Int32 {
+        TT_DoListBans(instance, channelID, index, count)
+    }
+
+    public func removeBan(_ ban: inout BannedUser) -> Int32 {
+        TT_DoUnBanUserEx(instance, &ban)
+    }
+
     @discardableResult
     public func update(channel: inout Channel) -> Int32 {
         TT_DoUpdateChannel(instance, &channel)
@@ -233,10 +249,12 @@ public final class TeamTalkClient {
 
     @discardableResult
     public func sendTextMessage(_ message: TextMessage, content: String) -> Bool {
-        TeamTalkTextMessageFactory.messages(from: message, content: content).reduce(true) { sent, textMessage in
-            var textMessage = textMessage
-            return sent && sendTextMessage(&textMessage) > 0
+        let parts = TeamTalkTextMessageFactory.messages(from: message, content: content)
+        guard !parts.isEmpty else { return false }
+        for var part in parts {
+            guard sendTextMessage(&part) > 0 else { return false }
         }
+        return true
     }
 
     @discardableResult

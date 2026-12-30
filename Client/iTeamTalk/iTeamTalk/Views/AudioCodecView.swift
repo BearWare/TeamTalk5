@@ -93,7 +93,7 @@ struct AudioCodecView: View {
                 HStack(spacing: 12) {
                     Text("Bitrate")
                     Spacer(minLength: 16)
-                    Text("\(Int(model.opusBitrate.rounded())) KB/s")
+                    Text("\(Int(model.opusBitrate.rounded())) kbit/s")
                         .font(.body.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
@@ -184,7 +184,7 @@ struct AudioCodecView: View {
                 HStack(spacing: 12) {
                     Text("Bitrate")
                     Spacer(minLength: 16)
-                    Text("\(Int(model.speexVBRBitrate.rounded())) KB/s")
+                    Text("\(Int(model.speexVBRBitrate.rounded())) kbit/s")
                         .font(.body.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }

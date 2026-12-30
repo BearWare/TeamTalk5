@@ -13,6 +13,11 @@ protocol TeamTalkEvent : AnyObject {
     func handleTTMessage(_ m: TTMessage)
 }
 
+func localizedClientError(_ message: TTMessage) -> String {
+    let description = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: message))
+    return NSLocalizedString(description, comment: "TeamTalk error")
+}
+
 class TeamTalkEventHandler: TeamTalkMessageObserver {
     weak var value : TeamTalkEvent?
     init (value: TeamTalkEvent) {
@@ -27,6 +32,7 @@ class TeamTalkEventHandler: TeamTalkMessageObserver {
 var ttMessageHandlers = [TeamTalkEventHandler]()
 
 func addToTTMessages(_ p: TeamTalkEvent) {
+    ttMessageHandlers.removeAll { $0.value == nil }
     if ttMessageHandlers.contains(where: { $0.value === p }) {
         return
     }

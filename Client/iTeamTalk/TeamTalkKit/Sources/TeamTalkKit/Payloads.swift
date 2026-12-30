@@ -128,6 +128,21 @@ public enum TeamTalkMessagePayload {
 }
 
 public enum TeamTalkString {
+    static func decode<T>(_ value: T) -> String {
+        withUnsafeBytes(of: value) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+    }
+
+    @discardableResult
+    static func encode<T>(_ string: String, into value: inout T) -> Bool {
+        let bytes = string.utf8
+        guard bytes.count < MemoryLayout<T>.size, !bytes.contains(0) else { return false }
+        withUnsafeMutableBytes(of: &value) { buffer in
+            buffer.initializeMemory(as: UInt8.self, repeating: 0)
+            buffer.copyBytes(from: bytes)
+        }
+        return true
+    }
+
     public static func user(_ property: TeamTalkUserStringProperty, from user: User) -> String {
         var user = user
         return String(cString: TTKitGetUserString(property.cValue, &user))
@@ -171,41 +186,63 @@ public enum TeamTalkString {
     }
 }
 
+public struct TeamTalkBan: Identifiable {
+    public let id = UUID()
+    public let entry: BannedUser
+    public let username: String
+    public let nickname: String
+    public let address: String
+    public let owner: String
+    public let date: String
+
+    public init(_ ban: BannedUser) {
+        entry = ban
+        username = TeamTalkString.decode(ban.szUsername)
+        nickname = TeamTalkString.decode(ban.szNickname)
+        address = TeamTalkString.decode(ban.szIPAddress)
+        owner = TeamTalkString.decode(ban.szOwner)
+        date = TeamTalkString.decode(ban.szBanTime)
+    }
+}
+
 public enum TeamTalkTextMessageFactory {
+    public static func messageText(_ content: String) -> String {
+        func needsEscape(_ scalar: Unicode.Scalar) -> Bool {
+            switch scalar.value {
+            case 0...8, 11, 12, 14...31, 127: return true
+            default: return false
+            }
+        }
+
+        guard content.unicodeScalars.contains(where: needsEscape) else { return content }
+        var result = ""
+        for scalar in content.unicodeScalars {
+            if needsEscape(scalar) {
+                result += String(format: "\\u%04x", scalar.value)
+            } else {
+                result.unicodeScalars.append(scalar)
+            }
+        }
+        return result
+    }
+
     public static func messages(from message: TextMessage, content: String) -> [TextMessage] {
         var result = [TextMessage]()
         var newMessage = message
 
-        if content.lengthOfBytes(using: .utf8) <= TT_STRLEN - 1 {
-            TeamTalkString.setTextMessage(&newMessage, to: content)
-            newMessage.bMore = 0
-            result.append(newMessage)
-            return result
-        }
-
-        newMessage.bMore = 1
-        var currentLength = content.count
-        while content.prefix(currentLength).lengthOfBytes(using: .utf8) > TT_STRLEN - 1 {
-            currentLength /= 2
-        }
-
-        var half = Int(TT_STRLEN) / 2
-        while half > 0 {
-            let utf8Length = content.prefix(currentLength + half).lengthOfBytes(using: .utf8)
-            if utf8Length <= TT_STRLEN - 1 {
-                currentLength += half
+        var part = ""
+        for scalar in messageText(content).unicodeScalars {
+            if part.utf8.count + scalar.utf8.count >= Int(TT_STRLEN) {
+                TeamTalkString.setTextMessage(&newMessage, to: part)
+                newMessage.bMore = 1
+                result.append(newMessage)
+                part.removeAll(keepingCapacity: true)
             }
-            if utf8Length == TT_STRLEN - 1 {
-                break
-            }
-            half /= 2
+            part.unicodeScalars.append(scalar)
         }
-
-        TeamTalkString.setTextMessage(&newMessage, to: String(content.prefix(currentLength)))
+        TeamTalkString.setTextMessage(&newMessage, to: part)
+        newMessage.bMore = 0
         result.append(newMessage)
-
-        let remainingCount = content.count - currentLength
-        result.append(contentsOf: messages(from: newMessage, content: String(content.suffix(remainingCount))))
         return result
     }
 }

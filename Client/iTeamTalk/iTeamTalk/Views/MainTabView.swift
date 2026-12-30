@@ -22,6 +22,7 @@
  */
 
 import SwiftUI
+import TeamTalkKit
 import UIKit
 
 struct MainTabView: View {
@@ -32,37 +33,46 @@ struct MainTabView: View {
     var body: some View {
         TabView {
             ChannelsTabView(mainModel: model, model: model.channelListModel, close: close)
-                /*.accessibilityAction(.magicTap) {
-                    model.channelListModel.txBtnAccessibilityAction()
-                }*/
-            .tabItem {
-                Label("Channels", image: "channels")
-            }
-            .tag(0)
+                .tabItem {
+                    Label("Channels", image: "channels")
+                }
+                .tag(0)
 
-            // Messages tab
             NavigationStack {
                 TextMessageView(model: model.channelChatModel)
-                    /*.accessibilityAction(.magicTap) {
-                        model.channelListModel.txBtnAccessibilityAction()
-                    }*/
             }
             .tabItem {
                 Label("Messages", image: "messages")
             }
             .tag(1)
 
-            // Preferences tab
+            NavigationStack {
+                ChannelFilesView(model: model.channelFilesModel)
+            }
+            .tabItem {
+                Label("Files", systemImage: "folder")
+            }
+            .tag(2)
+
+            NavigationStack {
+                MediaStreamView(model: model.mediaStreamModel)
+            }
+            .tabItem {
+                Label("Media", systemImage: "play.circle")
+            }
+            .tag(3)
+
             NavigationStack {
                 PreferencesView(model: model.preferencesModel)
-                    /*.accessibilityAction(.magicTap) {
-                        model.channelListModel.txBtnAccessibilityAction()
-                    }*/
             }
             .tabItem {
                 Label("Preferences", image: "setup")
             }
-            .tag(2)
+            .tag(4)
+        }
+        .environmentObject(model.interceptionModel)
+        .safeAreaInset(edge: .top, spacing: 0) {
+            InterceptionBanner(model: model.interceptionModel)
         }
         .accessibilityAction(.magicTap) {
             model.channelListModel.txBtnAccessibilityAction()
@@ -70,9 +80,6 @@ struct MainTabView: View {
         .onAppear {
             model.setup()
             model.onVisibleAppear()
-        }
-        .onDisappear {
-            model.teardown()
         }
         .onReceive(NotificationCenter.default.publisher(for: .iTeamTalkRemoteControl)) { notification in
             model.remoteControl(notification.object as? UIEvent)
@@ -110,6 +117,7 @@ struct MainTabView: View {
             Button("Yes") {
                 model.saveAndDisconnect(name: saveAlertName)
             }
+            .disabled(saveAlertName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         } message: {
             Text("Save server to server list?")
         }
@@ -122,6 +130,14 @@ private struct ChannelsTabView: View {
     @ObservedObject var mainModel: MainTabModel
     @ObservedObject var model: ChannelListModel
     let close: () -> Void
+    @State private var action: ServerAction?
+    @State private var banChannelID: Int32 = 0
+
+    private enum ServerAction: String, Identifiable {
+        case accounts, broadcast, status, server, serverBans, channelBans
+
+        var id: String { rawValue }
+    }
 
     var body: some View {
         NavigationStack(path: $model.navigationPath) {
@@ -136,26 +152,106 @@ private struct ChannelsTabView: View {
                         }
                     }
                     ToolbarItem(placement: .navigationBarTrailing) {
+                        actions
+                    }
+                    ToolbarItem(placement: .navigationBarTrailing) {
                         Button {
                             model.showNewChannel()
                         } label: {
                             Image(systemName: "plus")
                                 .accessibilityLabel("Create new channel")
                         }
+                        .disabled(!model.authorized || !TeamTalkClient.shared.canCreateChannel(parentID: model.curchannel.nChannelID))
                     }
                 }
                 .sheet(item: $model.channelDetailModel) { detailModel in
                     ChannelDetailSheetView(model: detailModel)
                         .presentationDragIndicator(.visible)
                 }
+                .sheet(item: $action) { item in
+                    actionView(item)
+                }
+                .onChange(of: model.authorized) { authorized in
+                    if !authorized { action = nil }
+                }
+        }
+        .modifier(UserCommandAlerts(model: model))
+    }
+
+    private var actions: some View {
+        Menu {
+            Button { action = .status } label: {
+                Label("Nickname and Status", systemImage: "person.crop.circle")
+            }
+            Button { model.navigationPath.append(.onlineUsers) } label: {
+                Label("Online Users", systemImage: "person.2")
+            }
+            if model.hasRight(USERRIGHT_TEXTMESSAGE_BROADCAST) {
+                Button { action = .broadcast } label: {
+                    Label("Broadcast message", systemImage: "megaphone")
+                }
+            }
+            if model.mychannel.nChannelID > 0 {
+                Button { model.leaveChannel() } label: {
+                    Label("Leave Channel", systemImage: "rectangle.portrait.and.arrow.right")
+                }
+            }
+            Section {
+                Button { action = .server } label: {
+                    Label("Server Properties", systemImage: "server.rack")
+                }
+                if TeamTalkClient.shared.isAdministrator {
+                    Button { action = .accounts } label: {
+                        Label("User Accounts", systemImage: "person.text.rectangle")
+                    }
+                }
+                if model.hasRight(USERRIGHT_BAN_USERS) {
+                    Button { action = .serverBans } label: {
+                        Label("Server Bans", systemImage: "person.crop.circle.badge.xmark")
+                    }
+                }
+                if model.curchannel.nChannelID > 0 &&
+                    (model.hasRight(USERRIGHT_BAN_USERS) || TeamTalkClient.shared.isChannelOperator(channelID: model.curchannel.nChannelID)) {
+                    Button {
+                        banChannelID = model.curchannel.nChannelID
+                        action = .channelBans
+                    } label: {
+                        Label("Channel Bans", systemImage: "person.crop.circle.badge.minus")
+                    }
+                }
+            }
+        } label: {
+            Label("Actions", systemImage: "ellipsis.circle")
+        }
+        .disabled(!model.authorized)
+    }
+
+    @ViewBuilder
+    private func actionView(_ item: ServerAction) -> some View {
+        switch item {
+        case .accounts:
+            UserAccountsView(channels: model.channels, encrypted: mainModel.server.encrypted)
+        case .server:
+            ServerPropertiesView()
+        case .broadcast:
+            BroadcastMessageView()
+        case .status:
+            UserStatusView(model: model)
+        case .serverBans:
+            BannedUsersView(channelID: 0)
+        case .channelBans:
+            BannedUsersView(channelID: banChannelID)
         }
     }
 
     @ViewBuilder
     private func channelDestinationView(_ destination: ChannelListDestination) -> some View {
         switch destination {
+        case .onlineUsers:
+            OnlineUsersView(model: model)
+
         case .userDetail(let m):
-            UserDetailView(model: m)
+            UserDetailView(model: m, channels: model)
 
         case .textMessage(let m):
             TextMessageView(model: m)

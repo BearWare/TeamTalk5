@@ -31,6 +31,8 @@
 
 #if defined(ENABLE_FFMPEG)
 #include "FFmpegStreamer.h"
+#elif defined(ENABLE_AUDIOUNIT)
+#include "CoreAudioStreamer.h"
 #endif /* ENABLE_FFMPEG*/
 
 #if defined(WIN32) && defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)
@@ -65,6 +67,8 @@ bool GetMediaFileProp(const tstring& filename, MediaFileProp& fileprop)
     return GetMFMediaFileProp(filename, fileprop);
 #elif defined(ENABLE_FFMPEG)
     return GetAVMediaFileProp(filename, fileprop);
+#elif defined(ENABLE_AUDIOUNIT)
+    return GetCoreAudioMediaFileProp(filename, fileprop);
 #endif
     return false;
 }
@@ -87,6 +91,8 @@ mediafile_streamer_t MakeMediaFileStreamer(const tstring& filename, const MediaS
     return std::make_shared<MFStreamer>(filename, out_prop);
 #elif defined(ENABLE_FFMPEG)
     return std::make_shared<FFmpegStreamer>(filename, out_prop);
+#elif defined(ENABLE_AUDIOUNIT)
+    return std::make_shared<CoreAudioStreamer>(filename, out_prop);
 #else
     assert(false && "No media streamer available.");
 #endif

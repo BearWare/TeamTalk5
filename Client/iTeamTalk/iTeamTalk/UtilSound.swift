@@ -155,35 +155,6 @@ func getSoundFile(_ s: Sounds) -> String? {
     return nil
 }
 
-func getCategory(_ opt: AVAudioSession.CategoryOptions) -> String {
-    var str = ""
-    if opt.contains(.defaultToSpeaker) {
-        str += "defaultToSpeaker|"
-    }
-    if opt.contains(.mixWithOthers) {
-        str += "mixWithOthers|"
-    }
-    if opt.contains(.allowBluetoothHFP) {
-        str += "allowBluetoothHFP|"
-    }
-    if opt.contains(.duckOthers) {
-        str += "duckOthers|"
-    }
-    if opt.contains(.interruptSpokenAudioAndMixWithOthers) {
-        str += "interruptSpokenAudioAndMixWithOthers|"
-    }
-    if opt.contains(.overrideMutedMicrophoneInterruption) {
-        str += "overrideMutedMicrophoneInterruption|"
-    }
-    if opt.contains(.allowAirPlay) {
-        str += "allowAirPlay|"
-    }
-    if opt.contains(.allowBluetoothA2DP) {
-        str += "allowBluetoothA2DP|"
-    }
-    return str
-}
-
 func getAudioPortDataSource(descr: AVAudioSessionPortDescription) -> NSNumber? {
     let defaults = UserDefaults.standard
     let prefname = PREF_SNDINPUT_PORT + "_" + descr.uid
@@ -209,87 +180,120 @@ func closeSoundDevices() {
     TeamTalkClient.shared.closeSoundDevices()
 }
 
-func setupSoundDevices() {
-    
+enum SoundDeviceRefresh {
+    case idle, interrupted, activate, restart
+
+    func updating(with notification: Notification) -> Self {
+        let info = notification.userInfo
+        switch notification.name {
+        case AVAudioSession.routeChangeNotification:
+            guard self == .idle, let raw = info?[AVAudioSessionRouteChangeReasonKey] as? UInt,
+                  let reason = AVAudioSession.RouteChangeReason(rawValue: raw) else { return self }
+            switch reason {
+            case .oldDeviceUnavailable, .newDeviceAvailable, .routeConfigurationChange,
+                 .wakeFromSleep, .noSuitableRouteForCategory:
+                return .activate
+            default:
+                return self
+            }
+        case AVAudioSession.interruptionNotification:
+            guard let raw = info?[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  let type = AVAudioSession.InterruptionType(rawValue: raw) else { return self }
+            if type == .began {
+                if #available(iOS 17.0, *),
+                   let reason = info?[AVAudioSessionInterruptionReasonKey] as? UInt,
+                   reason == AVAudioSession.InterruptionReason.routeDisconnected.rawValue {
+                    return self == .interrupted ? self : .restart
+                }
+                return .interrupted
+            }
+            let options = AVAudioSession.InterruptionOptions(rawValue: info?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0)
+            return options.contains(.shouldResume) ? .restart : .idle
+        case AVAudioSession.mediaServicesWereResetNotification:
+            return self == .interrupted ? self : .restart
+        default:
+            return self
+        }
+    }
+}
+
+private var sharingAppAudio = false
+
+func setSharingAppAudio(_ enabled: Bool) throws {
+    guard enabled != sharingAppAudio else { return }
+    sharingAppAudio = enabled
+    let session = AVAudioSession.sharedInstance()
+    var options = session.categoryOptions
+    if enabled || !UserDefaults.standard.bool(forKey: PREF_HEADSET_TXTOGGLE) {
+        options.insert(.mixWithOthers)
+    } else {
+        options.remove(.mixWithOthers)
+    }
+    if session.categoryOptions != options {
+        try session.setCategory(.playAndRecord, mode: session.mode, options: options)
+    }
+}
+
+@discardableResult
+func setupSoundDevices(restart: Bool = true) -> Bool {
+    let session = AVAudioSession.sharedInstance()
+    let defaults = UserDefaults.standard
+    let preprocess = defaults.bool(forKey: PREF_VOICEPROCESSINGIO)
     do {
-        closeSoundDevices()
-        
-        let session = AVAudioSession.sharedInstance()
-
-        print("preset: " + session.mode.rawValue)
-        
-        let defaults = UserDefaults.standard
-        let speaker = defaults.object(forKey: PREF_SPEAKER_OUTPUT) != nil && defaults.bool(forKey: PREF_SPEAKER_OUTPUT)
-        let preprocess = defaults.object(forKey: PREF_VOICEPROCESSINGIO) != nil && defaults.bool(forKey: PREF_VOICEPROCESSINGIO)
-        let a2dp = defaults.object(forKey: PREF_BLUETOOTH_A2DP) != nil && defaults.bool(forKey: PREF_BLUETOOTH_A2DP)
-        let headsettoggle = defaults.object(forKey: PREF_HEADSET_TXTOGGLE) != nil && defaults.bool(forKey: PREF_HEADSET_TXTOGGLE)
-                
-        // In 'voiceChat' mode stereo cannot be enabled on input devices.
-        try session.setMode(preprocess ? .voiceChat : .default)
-
-        var catoptions : AVAudioSession.CategoryOptions
-        
-        // Toggling 'speaker' on iPad has no effect since it can only output to speaker.
-        // When Bluetooth headset is connected to iPad then toggling 'speaker' will have
-        // no effect. However, on iPhone toggling 'speaker' has the desired effect both
-        // when switching output from Receiver and Bluetooth to 'speaker'.
-        if speaker {
-            catoptions = [ .defaultToSpeaker ]
-        } else {
-            catoptions = [ .allowBluetoothHFP, .allowAirPlay, .allowBluetoothA2DP ]
-            if #available(iOS 26.0, *) {
-                catoptions.update(with: .bluetoothHighQualityRecording)
-            }
-            if a2dp {
-                catoptions.remove(.allowBluetoothHFP)
-            }
-        }
-        // headset notifications, UIApplication.shared.beginReceivingRemoteControlEvents(),
-        // will be ignored with .mixWithOthers
-        if headsettoggle == false {
-            catoptions.update(with: .mixWithOthers)
-        }
-        
-        try session.setCategory(.playAndRecord, options: catoptions)
-
-        // Note that Voice Preprocessing IO will disable ability to select
-        // stereo microphone sources
-        let sndid = preprocess ? TeamTalkSoundDeviceID.voiceProcessingIO : TeamTalkSoundDeviceID.remoteIO
-        if !TeamTalkClient.shared.initSoundInputDevice(id: sndid) {
-            print("Failed to initialize sound input device: \(sndid)")
-        }
-        else {
-            print("Using sound input device: \(sndid)")
-        }
-        if !TeamTalkClient.shared.initSoundOutputDevice(id: sndid) {
-            print("Failed to initialize sound output device: \(sndid)")
-        }
-        else {
-            print("Using sound output device: \(sndid)")
-        }
-        print("postset. Mode \(session.mode.rawValue), category \(session.category.rawValue), options \(getCategory(session.categoryOptions))")
-        
-        // enable stereo on all data sources that support it
-        for input in session.availableInputs ?? [] {
-            guard let dataSourceID = getAudioPortDataSource(descr: input) else { continue }
-            for datasrc in input.dataSources ?? [] {
-                if datasrc.dataSourceID == dataSourceID {
-                    if datasrc.supportedPolarPatterns?.contains(.stereo) == true {
-                        try datasrc.setPreferredPolarPattern(.stereo)
-                        print("Setting \(datasrc.dataSourceName) to stereo")
-                    } else {
-                        print("No stereo on \(datasrc.dataSourceName)")
+        if restart {
+            var options: AVAudioSession.CategoryOptions
+            if defaults.bool(forKey: PREF_SPEAKER_OUTPUT) {
+                options = [.defaultToSpeaker]
+            } else {
+                options = [.allowAirPlay, .allowBluetoothA2DP]
+                if !defaults.bool(forKey: PREF_BLUETOOTH_A2DP) {
+                    #if compiler(>=6.2)
+                    options.insert(.allowBluetoothHFP)
+                    if #available(iOS 26.0, *), !preprocess {
+                        options.insert(.bluetoothHighQualityRecording)
                     }
-                }
-                if session.inputDataSource?.dataSourceID != dataSourceID {
-                    try input.setPreferredDataSource(datasrc)
+                    #else
+                    options.insert(.allowBluetooth)
+                    #endif
                 }
             }
+            if !defaults.bool(forKey: PREF_HEADSET_TXTOGGLE) || sharingAppAudio {
+                options.insert(.mixWithOthers)
+            }
+            try session.setCategory(.playAndRecord, mode: preprocess ? .voiceChat : .default, options: options)
+            if #available(iOS 17.0, *) {
+                try? session.setPrefersInterruptionOnRouteDisconnect(false)
+            }
+        }
+        try session.setActive(true)
+    } catch {
+        print("Failed to activate audio session: \(error)")
+        return false
+    }
+
+    guard !session.currentRoute.outputs.isEmpty else { return false }
+    if restart {
+        closeSoundDevices()
+    }
+
+    let client = TeamTalkClient.shared
+    let sndid = preprocess ? TeamTalkSoundDeviceID.voiceProcessingIO : TeamTalkSoundDeviceID.remoteIO
+    let flags = client.flags
+    let inputReady = flags.contains(.soundInputReady) || client.initSoundInputDevice(id: sndid)
+    let outputReady = flags.rawValue & CLIENT_SNDOUTPUT_READY.rawValue != 0 || client.initSoundOutputDevice(id: sndid)
+
+    for input in session.availableInputs ?? [] {
+        guard let id = getAudioPortDataSource(descr: input),
+              let source = input.dataSources?.first(where: { $0.dataSourceID == id }) else { continue }
+        if !preprocess, source.supportedPolarPatterns?.contains(.stereo) == true,
+           source.preferredPolarPattern != .stereo {
+            try? source.setPreferredPolarPattern(.stereo)
+        }
+        if input.preferredDataSource?.dataSourceID != id {
+            try? input.setPreferredDataSource(source)
         }
     }
-    catch {
-        print("Failed to set mode")
-    }
+    return inputReady && outputReady
 }
 
 func playSound(_ s: Sounds) {

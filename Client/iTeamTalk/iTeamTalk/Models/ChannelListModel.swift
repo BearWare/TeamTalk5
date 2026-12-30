@@ -28,11 +28,13 @@ import TeamTalkKit
 // MARK: - Navigation destination
 
 enum ChannelListDestination: Hashable {
+    case onlineUsers
     case userDetail(UserDetailModel)
     case textMessage(TextMessageModel)
 
     static func == (lhs: Self, rhs: Self) -> Bool {
         switch (lhs, rhs) {
+        case (.onlineUsers, .onlineUsers): return true
         case (.userDetail(let a), .userDetail(let b)): return a === b
         case (.textMessage(let a), .textMessage(let b)): return a === b
         default: return false
@@ -41,6 +43,7 @@ enum ChannelListDestination: Hashable {
 
     func hash(into hasher: inout Hasher) {
         switch self {
+        case .onlineUsers: hasher.combine(2)
         case .userDetail(let m):  hasher.combine(0); hasher.combine(ObjectIdentifier(m))
         case .textMessage(let m): hasher.combine(1); hasher.combine(ObjectIdentifier(m))
         }
@@ -63,12 +66,25 @@ enum ChannelListRow: Identifiable {
     }
 }
 
+enum UserAction {
+    case kick, ban, kickAndBan, makeOperator, removeOperator
+}
+
+struct UserCommand {
+    let action: UserAction
+    let userID: Int32
+    let channelID: Int32
+    let title: LocalizedStringKey
+    let name: String
+}
+
 // MARK: - Channel List Model
 
 final class ChannelListModel: ObservableObject {
 
     // MARK: Published state for the channel list view
     @Published var rows: [ChannelListRow] = []
+    @Published private(set) var authorized = false
     @Published var isTransmitting: Bool = false
     @Published var pttHint: String = String(localized: "Toggle to enable/disable transmission", comment: "channel list")
     @Published var navigationTitle: String = ""
@@ -81,6 +97,8 @@ final class ChannelListModel: ObservableObject {
     @Published var showingJoinPasswordAlert = false
     @Published var joinPassword = ""
     @Published var errorMessage: String?
+    @Published var pendingUserCommand: UserCommand?
+    private var kickAfterBan = [Int32: UserCommand]()
 
     // MARK: Server / channel state
     var channels = [INT32: Channel]()
@@ -103,10 +121,11 @@ final class ChannelListModel: ObservableObject {
 
     // MARK: Private state
     private var joiningChannel: Channel?
-    private weak var currentTextMessageModel: TextMessageModel?
+    private var assembler = TextMessageAssembler()
 
     // MARK: Deinit
     deinit {
+        unreadTimer?.invalidate()
         for (_, user) in users {
             syncToUserCache(user: user)
         }
@@ -175,8 +194,9 @@ final class ChannelListModel: ObservableObject {
     // MARK: - User / channel detail providers
 
     func userDetails(_ user: User) -> ChannelUserDetails {
-        let female = (UInt(user.nStatusMode) & StatusMode.STATUSMODE_FEMALE.rawValue) != 0
-        let neutral = (UInt(user.nStatusMode) & StatusMode.STATUSMODE_NEUTRAL.rawValue) != 0
+        let mode = UInt(UInt32(bitPattern: user.nStatusMode))
+        let female = (mode & StatusMode.STATUSMODE_FEMALE.rawValue) != 0
+        let neutral = (mode & StatusMode.STATUSMODE_NEUTRAL.rawValue) != 0
         let isTalking = user.uUserState & USERSTATE_VOICE.rawValue != 0 ||
             (TeamTalkClient.shared.myUserID == user.nUserID && TeamTalkClient.shared.isVoiceTransmitting)
         let icon = female ? "woman" : neutral ? "neutral" : "man"
@@ -197,8 +217,7 @@ final class ChannelListModel: ObservableObject {
     }
 
     func channelDetails(_ channel: Channel) -> ChannelDisplayDetails {
-        let op = TeamTalkClient.shared.isChannelOperator(channelID: channel.nChannelID)
-        let canEdit = (myuseraccount.uUserRights & USERRIGHT_MODIFY_CHANNELS.rawValue) != 0 || op
+        let canEdit = TeamTalkClient.shared.canEditChannel(id: channel.nChannelID)
         let actionTitle = canEdit
             ? String(localized: "Edit", comment: "channel list")
             : String(localized: "View", comment: "channel list")
@@ -278,12 +297,45 @@ final class ChannelListModel: ObservableObject {
         joinNewChannel(curchannel)
     }
 
+    func hasRight(_ right: UserRight) -> Bool {
+        authorized && (myuseraccount.uUserRights & right.rawValue) != 0
+    }
+
+    func leaveChannel() {
+        guard TeamTalkClient.shared.myChannelID > 0 else { return }
+        trackCommand(TeamTalkClient.shared.leaveChannel(), command: .leaveCmd)
+    }
+
+    func updateStatus(nickname: String, mode: Int32, message: String) {
+        let client = TeamTalkClient.shared
+        client.withUser(id: client.myUserID) { user in
+            let rights = client.myUserRights
+            if rights & USERRIGHT_LOCKED_NICKNAME.rawValue == 0,
+               nickname != TeamTalkString.user(.nickname, from: user) {
+                trackCommand(client.changeNickname(nickname), command: .statusCmd)
+            }
+            let newMode = (user.nStatusMode & ~Int32(StatusMode.STATUSMODE_MODE.rawValue)) | mode
+            if rights & USERRIGHT_LOCKED_STATUS.rawValue == 0,
+               newMode != user.nStatusMode || message != TeamTalkString.user(.statusMessage, from: user) {
+                trackCommand(client.changeStatus(mode: newMode, message: message), command: .statusCmd)
+            }
+        }
+    }
+
+    private func trackCommand(_ id: Int32, command: Command) {
+        if id > 0 {
+            activeCommands[id] = command
+        } else {
+            errorMessage = String(localized: "Could not send command.")
+        }
+    }
+
     // MARK: - Channel joining
 
     func joinNewChannel(_ channel: Channel) {
         if channel.bPassword == TRUE {
             joiningChannel = channel
-            //joinPassword = TeamTalkString.channel(.password, from: channel)
+            joinPassword = chanpasswds[channel.nChannelID] ?? ""
             showingJoinPasswordAlert = true
         } else {
             cmdid = TeamTalkClient.shared.joinChannel(id: channel.nChannelID)
@@ -297,6 +349,7 @@ final class ChannelListModel: ObservableObject {
         cmdid = TeamTalkClient.shared.joinChannel(id: channel.nChannelID, password: joinPassword)
         activeCommands[cmdid] = .joinCmd
         joiningChannel = nil
+        joinPassword = ""
     }
 
     func joinChannelFromAccessibility(channelID: INT32) {
@@ -343,20 +396,58 @@ final class ChannelListModel: ObservableObject {
         )
     }
 
-    func kickUser(userid: INT32) {
-        let op = TeamTalkClient.shared.isChannelOperator(channelID: curchannel.nChannelID)
-        guard (myuseraccount.uUserRights & USERRIGHT_KICK_USERS.rawValue) != 0 || op else { return }
-        cmdid = TeamTalkClient.shared.kickUser(id: userid, fromChannelID: curchannel.nChannelID)
-        activeCommands[cmdid] = .kickCmd
+    func userCommands(_ userID: Int32) -> [UserCommand] {
+        let client = TeamTalkClient.shared
+        guard authorized, userID != client.myUserID, let user = users[userID] else { return [] }
+        let channelID = user.nChannelID
+        var commands = [UserCommand]()
+        func add(_ action: UserAction, _ channel: Int32, _ title: LocalizedStringKey) {
+            commands.append(UserCommand(action: action, userID: userID, channelID: channel,
+                                        title: title, name: getDisplayName(user)))
+        }
+        let kick = hasRight(USERRIGHT_KICK_USERS)
+        let ban = hasRight(USERRIGHT_BAN_USERS)
+        if channelID > 0 {
+            if hasRight(USERRIGHT_OPERATOR_ENABLE) {
+                if client.isChannelOperator(userID: userID, channelID: channelID) {
+                    add(.removeOperator, channelID, "Remove Channel Operator")
+                } else {
+                    add(.makeOperator, channelID, "Make Channel Operator")
+                }
+            }
+            let op = client.isChannelOperator(channelID: channelID)
+            if kick || op { add(.kick, channelID, "Kick from Channel") }
+            if ban || op {
+                if kick || op { add(.kickAndBan, channelID, "Kick and Ban from Channel") }
+                else { add(.ban, channelID, "Ban from Channel") }
+            }
+        }
+        if kick { add(.kick, 0, "Kick from Server") }
+        if ban {
+            if kick { add(.kickAndBan, 0, "Kick and Ban from Server") }
+            else { add(.ban, 0, "Ban from Server") }
+        }
+        return commands
     }
 
-    func banUser(userid: INT32) {
-        let op = TeamTalkClient.shared.isChannelOperator(channelID: curchannel.nChannelID)
-        guard (myuseraccount.uUserRights & USERRIGHT_BAN_USERS.rawValue) != 0 || op else { return }
-        cmdid = TeamTalkClient.shared.banUser(id: userid, fromChannelID: curchannel.nChannelID)
-        activeCommands[cmdid] = .banCmd
-        cmdid = TeamTalkClient.shared.kickUser(id: userid, fromChannelID: curchannel.nChannelID)
-        activeCommands[cmdid] = .kickCmd
+    func perform(_ command: UserCommand) {
+        let userID = command.userID
+        let channel = command.channelID
+        guard userCommands(userID).contains(where: {
+            $0.channelID == channel && $0.action == command.action && $0.name == command.name
+        }) else { return }
+        let client = TeamTalkClient.shared
+        switch command.action {
+        case .kick:
+            trackCommand(client.kickUser(id: userID, fromChannelID: channel), command: .kickCmd)
+        case .ban, .kickAndBan:
+            let id = client.banUser(id: userID, fromChannelID: channel)
+            trackCommand(id, command: .banCmd)
+            if id > 0 && command.action == .kickAndBan { kickAfterBan[id] = command }
+        case .makeOperator, .removeOperator:
+            let id = client.setChannelOperator(userID: userID, channelID: channel, enabled: command.action == .makeOperator)
+            trackCommand(id, command: .operatorCmd)
+        }
     }
 
     func moveIntoChannel(channelID: INT32) {
@@ -415,12 +506,7 @@ final class ChannelListModel: ObservableObject {
     }
 
     func showChannelDetail(channelID: INT32) {
-        guard var channel = channels[channelID] else { return }
-        if TeamTalkString.channel(.password, from: channel).isEmpty {
-            if let passwd = chanpasswds[channelID] {
-                TeamTalkString.setChannel(.password, on: &channel, to: passwd)
-            }
-        }
+        guard let channel = channels[channelID] else { return }
         let model = ChannelDetailModel(channel: channel)
         addToTTMessages(model)
         channelDetailModel = model
@@ -442,7 +528,6 @@ final class ChannelListModel: ObservableObject {
 
     func showTextMessages(userid: INT32) {
         let model = makeTextMessageModel(userid: userid)
-        currentTextMessageModel = model
         navigationPath.append(.textMessage(model))
     }
 
@@ -537,7 +622,7 @@ final class ChannelListModel: ObservableObject {
                         activeCommands[cmdid] = .joinCmd
                     }
                 }
-            case .kickCmd, .joinCmd, .banCmd, .moveCmd:
+            case .kickCmd, .joinCmd, .banCmd, .moveCmd, .leaveCmd, .statusCmd, .operatorCmd:
                 break
             }
             activeCommands.removeValue(forKey: active_cmdid)
@@ -564,6 +649,11 @@ final class ChannelListModel: ObservableObject {
 // MARK: - MyTextMessageDelegate
 
 extension ChannelListModel: MyTextMessageDelegate {
+    func clearTextMessages(_ userid: INT32) {
+        textmessages.removeValue(forKey: userid)
+        unreadmessages.remove(userid)
+    }
+
     func appendTextMessage(_ userid: INT32, txtmsg: MyTextMessage) {
         if textmessages[userid] == nil {
             textmessages[userid] = [MyTextMessage]()
@@ -581,7 +671,18 @@ extension ChannelListModel: TeamTalkEvent {
     func handleTTMessage(_ m: TTMessage) {
         switch m.nClientEvent {
 
-        case CLIENTEVENT_CON_LOST:
+        case CLIENTEVENT_CON_LOST, CLIENTEVENT_CMD_MYSELF_LOGGEDOUT, CLIENTEVENT_CMD_MYSELF_KICKED:
+            if m.nClientEvent == CLIENTEVENT_CMD_MYSELF_KICKED && m.nSource != 0 { return }
+            authorized = false
+            navigationPath.removeAll()
+            channelDetailModel = nil
+            unreadmessages.removeAll()
+            textmessages.removeAll()
+            assembler = TextMessageAssembler()
+            currentCmdId = 0
+            myuseraccount = UserAccount()
+            pendingUserCommand = nil
+            kickAfterBan.removeAll()
             channels.removeAll()
             users.removeAll()
             curchannel = Channel()
@@ -597,15 +698,25 @@ extension ChannelListModel: TeamTalkEvent {
                 commandComplete(m.nSource)
             }
 
+        case CLIENTEVENT_CMD_SUCCESS:
+            if let command = kickAfterBan.removeValue(forKey: m.nSource),
+               let user = users[command.userID], command.channelID == 0 || user.nChannelID == command.channelID {
+                trackCommand(TeamTalkClient.shared.kickUser(id: command.userID, fromChannelID: command.channelID),
+                             command: .kickCmd)
+            }
+
         case CLIENTEVENT_CMD_ERROR:
+            kickAfterBan.removeValue(forKey: m.nSource)
             if let cmd = activeCommands[m.nSource], cmd != .loginCmd {
-                errorMessage = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: m))
+                errorMessage = localizedClientError(m)
             }
 
         case CLIENTEVENT_CMD_SERVER_UPDATE:
             srvprop = TeamTalkMessagePayload.serverProperties(from: m)
+            updateTitle()
 
         case CLIENTEVENT_CMD_MYSELF_LOGGEDIN:
+            authorized = true
             myuseraccount = TeamTalkMessagePayload.userAccount(from: m)
             if (myuseraccount.uUserType & USERTYPE_ADMIN.rawValue) != 0 {
                 myuseraccount.uUserRights = 0xFFFFFFFF
@@ -620,6 +731,10 @@ extension ChannelListModel: TeamTalkEvent {
         case CLIENTEVENT_CMD_CHANNEL_UPDATE:
             let channel = TeamTalkMessagePayload.channel(from: m)
             channels[channel.nChannelID] = channel
+            if curchannel.nChannelID == channel.nChannelID {
+                curchannel = channel
+                updateTitle()
+            }
             if mychannel.nChannelID == channel.nChannelID {
                 let myuserid = TeamTalkClient.shared.myUserID
                 if channel.transmitUsersQueue.0 == myuserid && mychannel.transmitUsersQueue.0 != myuserid {
@@ -636,6 +751,11 @@ extension ChannelListModel: TeamTalkEvent {
         case CLIENTEVENT_CMD_CHANNEL_REMOVE:
             let channel = TeamTalkMessagePayload.channel(from: m)
             channels.removeValue(forKey: channel.nChannelID)
+            chanpasswds.removeValue(forKey: channel.nChannelID)
+            if curchannel.nChannelID == channel.nChannelID {
+                curchannel = channels[channel.nParentID] ?? Channel()
+                updateTitle()
+            }
             if currentCmdId == 0 { refreshChannelList() }
 
         case CLIENTEVENT_CMD_USER_LOGGEDIN:
@@ -643,7 +763,7 @@ extension ChannelListModel: TeamTalkEvent {
             let user = TeamTalkMessagePayload.user(from: m)
             users[user.nUserID] = user
             if currentCmdId == 0 {
-                if user.nChannelID == curchannel.nChannelID { refreshChannelList() }
+                refreshChannelList()
                 if TeamTalkClient.shared.myUserID != user.nUserID {
                     let defaults = UserDefaults.standard
                     if defaults.object(forKey: PREF_TTSEVENT_USERLOGIN) != nil && defaults.bool(forKey: PREF_TTSEVENT_USERLOGIN) {
@@ -656,8 +776,20 @@ extension ChannelListModel: TeamTalkEvent {
             playSound(.logged_OUT)
             let user = TeamTalkMessagePayload.user(from: m)
             users.removeValue(forKey: user.nUserID)
+            navigationPath.removeAll { destination in
+                switch destination {
+                case .userDetail(let model): return model.userid == user.nUserID
+                case .textMessage(let model): return model.userid == user.nUserID
+                case .onlineUsers: return false
+                }
+            }
+            kickAfterBan = kickAfterBan.filter { $0.value.userID != user.nUserID }
+            if pendingUserCommand?.userID == user.nUserID { pendingUserCommand = nil }
+            unreadmessages.remove(user.nUserID)
+            textmessages.removeValue(forKey: user.nUserID)
+            assembler.remove(userID: user.nUserID)
             if currentCmdId == 0 {
-                if user.nChannelID == curchannel.nChannelID { refreshChannelList() }
+                refreshChannelList()
                 if TeamTalkClient.shared.myUserID != user.nUserID {
                     let defaults = UserDefaults.standard
                     if defaults.object(forKey: PREF_TTSEVENT_USERLOGOUT) != nil && defaults.bool(forKey: PREF_TTSEVENT_USERLOGOUT) {
@@ -716,37 +848,29 @@ extension ChannelListModel: TeamTalkEvent {
 
         case CLIENTEVENT_CMD_USER_TEXTMSG:
             let txtmsg = TeamTalkMessagePayload.textMessage(from: m)
-            if txtmsg.nMsgType == MSGTYPE_USER {
-                let settings = UserDefaults.standard
-                if let user = users[txtmsg.nFromUserID] {
-                    let name = getDisplayName(user)
-                    let newmsg = MyTextMessage(
-                        m: txtmsg,
-                        nickname: name,
-                        msgtype: TeamTalkClient.shared.myUserID == txtmsg.nFromUserID ? .PRIV_IM_MYSELF : .PRIV_IM
-                    )
-                    appendTextMessage(txtmsg.nFromUserID, txtmsg: newmsg)
-                    if unreadmessages.isEmpty {
-                        unreadTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
-                            self?.timerUnreadBlinker()
-                        }
-                    }
-                    unreadmessages.insert(txtmsg.nFromUserID)
+            let sender = txtmsg.nFromUserID
+            guard txtmsg.nMsgType == MSGTYPE_USER, let content = assembler.append(txtmsg),
+                  let user = users[sender] else { return }
+            let type: MsgType = TeamTalkClient.shared.myUserID == sender ? .PRIV_IM_MYSELF : .PRIV_IM
+            let message = MyTextMessage(fromuserid: sender, nickname: getDisplayName(user), msgtype: type, content: content)
+            appendTextMessage(sender, txtmsg: message)
+            for case .textMessage(let model) in navigationPath where model.userid == sender {
+                model.appendEventMessage(message)
+            }
+            if case .textMessage(let model) = navigationPath.last, model.userid == sender {
+                speakTextMessage(txtmsg.nMsgType, mymsg: message)
+                return
+            }
+            if unreadTimer?.isValid != true {
+                unreadTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] _ in
+                    self?.timerUnreadBlinker()
                 }
-
-                // Don't auto-navigate if the private chat for this user is already visible
-                if currentTextMessageModel?.userid == txtmsg.nFromUserID {
-                    break
-                }
-
-                if settings.object(forKey: PREF_DISPLAY_POPUPTXTMSG) == nil || settings.bool(forKey: PREF_DISPLAY_POPUPTXTMSG) {
-                    let model = makeTextMessageModel(userid: txtmsg.nFromUserID)
-                    currentTextMessageModel = model
-                    navigationPath.append(.textMessage(model))
-                    if let msg = model.getLastEventMessage() {
-                        speakTextMessage(txtmsg.nMsgType, mymsg: msg)
-                    }
-                }
+            }
+            unreadmessages.insert(sender)
+            let settings = UserDefaults.standard
+            if settings.object(forKey: PREF_DISPLAY_POPUPTXTMSG) == nil || settings.bool(forKey: PREF_DISPLAY_POPUPTXTMSG) {
+                showTextMessages(userid: sender)
+                speakTextMessage(txtmsg.nMsgType, mymsg: message)
             }
 
         case CLIENTEVENT_USER_STATECHANGE:

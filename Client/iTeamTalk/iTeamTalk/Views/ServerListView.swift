@@ -233,8 +233,7 @@ private struct ServerDetailSheetView: View {
                 },
                 connect: {
                     dismiss()
-                    detailModel.apply(to: detailModel.server)
-                    listModel.connect(to: detailModel.server)
+                    listModel.connect(to: detailModel.connection())
                 },
                 delete: {
                     showDeleteAlert = true

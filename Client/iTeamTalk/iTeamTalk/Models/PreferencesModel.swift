@@ -207,7 +207,8 @@ final class PreferencesModel: ObservableObject {
             ),
             VersionRow(
                 title: String(localized: "App Version", comment: "preferences"),
-                value: "\(AppInfo.getAppName()) v\(AppInfo.getAppVersionLong()), Library v\(version)"
+                value: String(format: String(localized: "%@ v%@, Library v%@"),
+                              AppInfo.getAppName(), AppInfo.getAppVersionLong(), version)
             )
         ]
     }
@@ -222,7 +223,14 @@ final class PreferencesModel: ObservableObject {
         genderIndex = index
         UserDefaults.standard.set(index, forKey: PREF_GENERAL_GENDER)
 
-        TeamTalkClient.shared.changeStatus(mode: INT32(genderStatusMode(index).rawValue))
+        let client = TeamTalkClient.shared
+        if client.isAuthorized {
+            client.withUser(id: client.myUserID) { user in
+                let mask = Int32(StatusMode.STATUSMODE_FEMALE.rawValue | StatusMode.STATUSMODE_NEUTRAL.rawValue)
+                let mode = (user.nStatusMode & ~mask) | Int32(genderStatusMode(index).rawValue)
+                client.changeStatus(mode: mode, message: TeamTalkString.user(.statusMessage, from: user))
+            }
+        }
     }
 
     func pttlockChanged(_ enabled: Bool) {

@@ -39,20 +39,26 @@ final class UserDetailModel: ObservableObject {
     let displayName: String
     let subscriptionRows: [SubscriptionRow]
 
-    private var kick_cmdid: INT32 = 0
-    private var kickban_cmdid: INT32 = 0
-
-    @Published var errorMessage: String?
+    let clientName: String
     @Published var usernameText: String
     @Published var voiceVolume: Double
     @Published var mediaVolume: Double
     @Published var isVoiceMuted: Bool
     @Published var isMediaMuted: Bool
     @Published private var subscriptions: Subscriptions
+    @Published private var pending = [UInt32: (commandID: Int32, enabled: Bool)]()
+    @Published var errorMessage: String?
+    private let changeSubscription: (Int32, UInt32, Bool) -> Int32
 
-    init(user: User) {
+    init(user: User, changeSubscription: @escaping (Int32, UInt32, Bool) -> Int32 = { userID, mask, enabled in
+        let client = TeamTalkClient.shared
+        return enabled ? client.subscribe(userID: userID, subscriptions: mask)
+                       : client.unsubscribe(userID: userID, subscriptions: mask)
+    }) {
         userid = user.nUserID
+        self.changeSubscription = changeSubscription
         displayName = getDisplayName(user)
+        clientName = TeamTalkString.user(.clientName, from: user)
         usernameText = TeamTalkString.user(.username, from: user)
         voiceVolume = Double(refVolumeToPercent(Int(user.nVolumeVoice)))
         mediaVolume = Double(refVolumeToPercent(Int(user.nVolumeMediaFile)))
@@ -71,7 +77,19 @@ final class UserDetailModel: ObservableObject {
     }
 
     func isSubscribed(to subscription: Subscription) -> Bool {
-        (subscriptions & subscription.rawValue) != 0
+        pending[subscription.rawValue]?.enabled ?? (subscriptions & subscription.rawValue != 0)
+    }
+
+    func isPending(_ subscription: Subscription) -> Bool {
+        pending[subscription.rawValue] != nil
+    }
+
+    var isScreenSharingMuted: Bool {
+        !isSubscribed(to: SUBSCRIBE_DESKTOP)
+    }
+
+    func muteScreenSharing(_ muted: Bool) {
+        setSubscription(SUBSCRIBE_DESKTOP, enabled: !muted)
     }
 
     func voiceVolumeChanged(_ value: Double) {
@@ -99,35 +117,28 @@ final class UserDetailModel: ObservableObject {
     }
 
     func setSubscription(_ subscription: Subscription, enabled: Bool) {
-        if enabled {
-            subscriptions |= subscription.rawValue
-            TeamTalkClient.shared.subscribe(userID: userid, subscriptions: subscription.rawValue)
-        } else {
-            subscriptions &= ~subscription.rawValue
-            TeamTalkClient.shared.unsubscribe(userID: userid, subscriptions: subscription.rawValue)
+        guard !isPending(subscription), isSubscribed(to: subscription) != enabled else { return }
+        let commandID = changeSubscription(userid, subscription.rawValue, enabled)
+        guard commandID > 0 else {
+            errorMessage = String(localized: "Could not send command.")
+            return
         }
-    }
-
-    func kickUser() {
-        let channelID = TeamTalkClient.shared.withUser(id: userid) { $0.nChannelID }
-        kick_cmdid = TeamTalkClient.shared.kickUser(id: userid, fromChannelID: channelID)
-    }
-
-    func kickAndBanUser() {
-        kickban_cmdid = TeamTalkClient.shared.kickUser(id: userid, fromChannelID: 0)
+        pending[subscription.rawValue] = (commandID, enabled)
     }
 }
 
 extension UserDetailModel: TeamTalkEvent {
     func handleTTMessage(_ m: TTMessage) {
         switch m.nClientEvent {
-        case CLIENTEVENT_CMD_SUCCESS:
-            if m.nSource == kickban_cmdid {
-                TeamTalkClient.shared.banUser(id: userid, fromChannelID: 0)
-            }
-        case CLIENTEVENT_CMD_ERROR:
-            if m.nSource == kick_cmdid || m.nSource == kickban_cmdid {
-                errorMessage = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: m))
+        case CLIENTEVENT_CMD_USER_UPDATE, CLIENTEVENT_CMD_USER_JOINED:
+            let user = TeamTalkMessagePayload.user(from: m)
+            if user.nUserID == userid { subscriptions = user.uLocalSubscriptions }
+        case CLIENTEVENT_CMD_SUCCESS, CLIENTEVENT_CMD_ERROR:
+            guard let request = pending.first(where: { $0.value.commandID == m.nSource }) else { return }
+            pending.removeValue(forKey: request.key)
+            if m.nClientEvent == CLIENTEVENT_CMD_ERROR {
+                let message = localizedClientError(m)
+                errorMessage = message.isEmpty ? String(localized: "Could not send command.") : message
             }
         default:
             break

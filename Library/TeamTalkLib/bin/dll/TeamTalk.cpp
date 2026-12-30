@@ -2204,6 +2204,40 @@ TEAMTALKDLL_API TTBOOL TT_UpdateStreamingMediaFileToChannel(IN TTInstance* lpTTI
                                                 preprocessor, vid_codec));
 }
 
+TEAMTALKDLL_API TTBOOL TT_GetMediaAudioInputFormat(IN TTInstance* lpTTInstance,
+                                                   OUT AudioFormat* lpAudioFormat)
+{
+    clientnode_t clientnode;
+    GET_CLIENTNODE_RET(clientnode, lpTTInstance, FALSE);
+
+    media::AudioFormat const fmt = clientnode->GetMediaAudioInputFormat();
+    if (!lpAudioFormat || !fmt.IsValid())
+        return FALSE;
+
+    lpAudioFormat->nAudioFmt = AFF_WAVE_FORMAT;
+    lpAudioFormat->nSampleRate = fmt.samplerate;
+    lpAudioFormat->nChannels = fmt.channels;
+    return TRUE;
+}
+
+TEAMTALKDLL_API TTBOOL TT_InsertMediaAudioBlock(IN TTInstance* lpTTInstance,
+                                                IN const AudioBlock* lpAudioBlock)
+{
+    clientnode_t clientnode;
+    GET_CLIENTNODE_RET(clientnode, lpTTInstance, FALSE);
+
+    if (!lpAudioBlock)
+        return static_cast<TTBOOL>(clientnode->QueueMediaAudioInput(media::AudioFrame()));
+
+    if (!lpAudioBlock->lpRawAudio || lpAudioBlock->nSamples <= 0 ||
+        lpAudioBlock->nSamples > lpAudioBlock->nSampleRate)
+        return FALSE;
+
+    media::AudioFrame const frm(media::AudioFormat(lpAudioBlock->nSampleRate, lpAudioBlock->nChannels),
+                                static_cast<short*>(lpAudioBlock->lpRawAudio), lpAudioBlock->nSamples);
+    return static_cast<TTBOOL>(clientnode->QueueMediaAudioInput(frm));
+}
+
 TEAMTALKDLL_API TTBOOL TT_StopStreamingMediaFileToChannel(IN TTInstance* lpTTInstance)
 {
     clientnode_t clientnode;

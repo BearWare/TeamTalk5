@@ -1572,6 +1572,57 @@ TEST_CASE("InjectAudio")
     } while ((samples -= SAMPLERATE) > 0);
 }
 
+TEST_CASE("InjectMediaAudio")
+{
+    auto ttclient = InitTeamTalk();
+    REQUIRE(InitSound(ttclient, DEFAULT, TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL, TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL));
+    REQUIRE(Connect(ttclient));
+    REQUIRE(Login(ttclient, TTEXT("TxClient")));
+
+    AudioFormat fmt = {};
+    REQUIRE(!TT_GetMediaAudioInputFormat(ttclient, &fmt));
+    REQUIRE(JoinRoot(ttclient));
+    REQUIRE(TT_GetMediaAudioInputFormat(ttclient, &fmt));
+    REQUIRE(fmt.nAudioFmt == AFF_WAVE_FORMAT);
+    REQUIRE(fmt.nSampleRate > 0);
+    REQUIRE(fmt.nChannels > 0);
+
+    REQUIRE(TT_EnableVoiceTransmission(ttclient, TRUE));
+    REQUIRE(TT_EnableAudioBlockEvent(ttclient, TT_LOCAL_USERID, STREAMTYPE_MEDIAFILE_AUDIO, TRUE));
+
+    std::vector<short> samples(static_cast<size_t>(fmt.nSampleRate) * fmt.nChannels, 1234);
+    AudioBlock ab = {};
+    ab.nSampleRate = fmt.nSampleRate;
+    ab.nChannels = fmt.nChannels;
+    ab.lpRawAudio = samples.data();
+    ab.nSamples = fmt.nSampleRate + 1;
+    REQUIRE(!TT_InsertMediaAudioBlock(ttclient, &ab));
+    ab.nSamples = fmt.nSampleRate;
+    REQUIRE(TT_InsertMediaAudioBlock(ttclient, &ab));
+    std::fill(samples.begin(), samples.end(), 0);
+    REQUIRE((TT_GetFlags(ttclient) & CLIENT_STREAM_AUDIO) != 0u);
+
+    TTMessage msg = {};
+    REQUIRE(WaitForEvent(ttclient, CLIENTEVENT_USER_AUDIOBLOCK, msg));
+    REQUIRE(msg.nStreamType == STREAMTYPE_MEDIAFILE_AUDIO);
+    REQUIRE(msg.nSource == TT_LOCAL_USERID);
+    auto* block = TT_AcquireUserAudioBlock(ttclient, STREAMTYPE_MEDIAFILE_AUDIO, TT_LOCAL_USERID);
+    REQUIRE(block);
+    REQUIRE(block->nSampleRate == fmt.nSampleRate);
+    REQUIRE(block->nChannels == fmt.nChannels);
+    REQUIRE(block->nSamples > 0);
+    REQUIRE(static_cast<short*>(block->lpRawAudio)[0] == 1234);
+    REQUIRE(TT_ReleaseUserAudioBlock(ttclient, block));
+
+    REQUIRE(TT_InsertMediaAudioBlock(ttclient, nullptr));
+    REQUIRE((TT_GetFlags(ttclient) & CLIENT_STREAM_AUDIO) == 0u);
+    REQUIRE((TT_GetFlags(ttclient) & CLIENT_TX_VOICE) != 0u);
+    REQUIRE(TT_InsertMediaAudioBlock(ttclient, &ab));
+    REQUIRE(WaitForCmdSuccess(ttclient, TT_DoLeaveChannel(ttclient)));
+    REQUIRE((TT_GetFlags(ttclient) & CLIENT_STREAM_AUDIO) == 0u);
+    REQUIRE(!TT_InsertMediaAudioBlock(ttclient, &ab));
+}
+
 TEST_CASE("InjectAudioInputGain")
 {
     TTInstPtr ttclient = InitTeamTalk();
@@ -1992,6 +2043,9 @@ TEST_CASE("StreamMediaToAudioBlock")
     REQUIRE(msg.nSource == TT_LOCAL_USERID);
     auto *ab = TT_AcquireUserAudioBlock(txclient, STREAMTYPE_MEDIAFILE_AUDIO, TT_LOCAL_USERID);
     REQUIRE(ab);
+    REQUIRE(!TT_InsertMediaAudioBlock(txclient, ab));
+    REQUIRE(TT_InsertMediaAudioBlock(txclient, nullptr));
+    REQUIRE((TT_GetFlags(txclient) & CLIENT_STREAM_AUDIO) != 0u);
     REQUIRE(TT_ReleaseUserAudioBlock(txclient, ab));
 }
 

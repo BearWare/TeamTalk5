@@ -29,6 +29,7 @@ struct WebLoginView: View {
     @State private var passwordText = ""
     @State private var hasStoredUsername = false
     @State private var alertMessage: String?
+    @State private var loginTask: Task<Void, Never>?
 
     var body: some View {
         Form {
@@ -59,8 +60,16 @@ struct WebLoginView: View {
                 }
             }
         }
+        .disabled(loginTask != nil)
+        .overlay {
+            if loginTask != nil { ProgressView() }
+        }
         .navigationTitle("BearWare.dk Web Login")
         .onAppear(perform: loadWebLogin)
+        .onDisappear {
+            loginTask?.cancel()
+            loginTask = nil
+        }
         .alert("Authenticate",
                isPresented: Binding(get: { alertMessage != nil }, set: { isPresented in
                    if !isPresented {
@@ -80,7 +89,7 @@ struct WebLoginView: View {
         let username = settings.string(forKey: PREF_GENERAL_BEARWARE_ID)
         usernameText = username ?? ""
         passwordText = ""
-        hasStoredUsername = username != nil
+        hasStoredUsername = !usernameText.isEmpty && WebLogin.token()?.isEmpty == false
     }
 
     private func validateWebLogin() {
@@ -89,24 +98,24 @@ struct WebLoginView: View {
 
         let tokenURL = AppInfo.getBearWareTokenURL(username: username, passwd: passwordText)
 
-        guard let url = URL(string: tokenURL), let parser = XMLParser(contentsOf: url) else {
-            alertMessage = String(localized: "Username or password incorrect", comment: "Web Login Controller")
-            return
-        }
-
-        let authParser = WebLoginParser()
-        parser.delegate = authParser
-        if parser.parse() && authParser.username.count > 0 {
+        loginTask = Task { @MainActor in
+            let result = await WebLogin.authenticate(tokenURL)
+            guard !Task.isCancelled else { return }
+            loginTask = nil
+            guard let authParser = result else {
+                alertMessage = String(localized: "Username or password incorrect", comment: "Web Login Controller")
+                return
+            }
+            guard WebLogin.storeToken(authParser.token) else {
+                alertMessage = String(localized: "Unable to save the Web Login token.")
+                return
+            }
             let fmtmsg = String(localized: "%@, your username \"%@\" has been validated", comment: "Web Login Controller")
             alertMessage = String(format: fmtmsg, authParser.nickname, authParser.username)
 
             let settings = UserDefaults.standard
             settings.set(authParser.username, forKey: PREF_GENERAL_BEARWARE_ID)
-            settings.set(authParser.token, forKey: PREF_GENERAL_BEARWARE_TOKEN)
-
             loadWebLogin()
-        } else {
-            alertMessage = String(localized: "Username or password incorrect", comment: "Web Login Controller")
         }
     }
 
@@ -117,10 +126,7 @@ struct WebLoginView: View {
     }
 
     private func resetWebLogin() {
-        let settings = UserDefaults.standard
-        settings.set(nil, forKey: PREF_GENERAL_BEARWARE_ID)
-        settings.set(nil, forKey: PREF_GENERAL_BEARWARE_TOKEN)
-
+        WebLogin.reset()
         loadWebLogin()
     }
 }

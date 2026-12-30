@@ -261,7 +261,9 @@ namespace teamtalk {
         
         bool StartMTUQuery();
 
-        //stream media file (DirectShow wrapper)
+        //stream media to channel
+        media::AudioFormat GetMediaAudioInputFormat();
+        bool QueueMediaAudioInput(const media::AudioFrame& frm);
         bool StartStreamingMediaFile(const tstring& filename,
                                      uint32_t offset, bool paused,
                                      const AudioPreprocessor& preprocessor,
@@ -502,6 +504,7 @@ namespace teamtalk {
         void QueueAudioCapture(media::AudioFrame& audframe);
         void QueueVoiceFrame(media::AudioFrame& audframe,
                              msgblock_t mb_audio = nullptr);
+        bool StartMediaAudioEncoder();
 
         void SendVoicePacket(const VoicePacket& packet);
         void SendAudioFilePacket(const AudioFilePacket& packet);
@@ -594,6 +597,7 @@ namespace teamtalk {
 
         //media streamer to channels
         mediafile_streamer_t m_mediafile_streamer;
+        audioinput_streamer_t m_audioinput_media;
         uint8_t m_mediafile_stream_id = 0; //0 means not used
 
         //encode audio of media file

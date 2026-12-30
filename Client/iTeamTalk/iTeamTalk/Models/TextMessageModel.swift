@@ -36,7 +36,9 @@ final class TextMessageModel: ObservableObject {
 
     private var messages = [Int: [MyTextMessage]]()
     private var curMessageSection = 0
-    private var mergemessages = [Int: [TextMessage]]()
+    private var assembler = TextMessageAssembler()
+    @Published var sendError = false
+
 
     init(userid: INT32, title: String) {
         self.userid = userid
@@ -67,57 +69,39 @@ final class TextMessageModel: ObservableObject {
         unreadmessages.remove(userid)
     }
 
+    func clearMessages() {
+        messages.removeAll()
+        sections.removeAll()
+        curMessageSection = 0
+        delegate?.clearTextMessages(userid)
+    }
+
     func sendMessage() {
         let content = composedText
         guard !content.isEmpty else { return }
-
+        let client = TeamTalkClient.shared
         var msg = TextMessage()
-        msg.nFromUserID = TeamTalkClient.shared.myUserID
-
+        msg.nFromUserID = client.myUserID
         if userid == 0 {
             msg.nMsgType = MSGTYPE_CHANNEL
-            msg.nChannelID = TeamTalkClient.shared.myChannelID
+            msg.nChannelID = client.myChannelID
         } else {
             msg.nMsgType = MSGTYPE_USER
             msg.nToUserID = userid
-
-            let user = TeamTalkClient.shared.withUser(id: msg.nFromUserID) { $0 }
-            let name = getDisplayName(user)
-            let mymsg = MyTextMessage(fromuserid: msg.nFromUserID, nickname: name, msgtype: .PRIV_IM_MYSELF, content: content)
+        }
+        guard client.isAuthorized, userid > 0 || msg.nChannelID > 0,
+              client.sendTextMessage(msg, content: content) else {
+            sendError = true
+            return
+        }
+        if userid > 0 {
+            let name = client.withUser(id: msg.nFromUserID) { getDisplayName($0) }
+            let mymsg = MyTextMessage(fromuserid: msg.nFromUserID, nickname: name, msgtype: .PRIV_IM_MYSELF,
+                                      content: TeamTalkTextMessageFactory.messageText(content))
             appendEventMessage(mymsg)
             delegate?.appendTextMessage(userid, txtmsg: mymsg)
         }
-
-        if TeamTalkClient.shared.sendTextMessage(msg, content: content) {
-            composedText = ""
-        }
-    }
-
-    private func getTextMessageContent(_ msg: TextMessage) -> String? {
-        let key = generateKey(msg)
-        if msg.bMore == TRUE {
-            if mergemessages[key] == nil {
-                mergemessages[key] = [TextMessage]()
-            }
-            mergemessages[key]!.append(msg)
-            if mergemessages[key]!.count > 1000 {
-                mergemessages.removeValue(forKey: key)
-            }
-        } else if mergemessages[key] != nil {
-            var content = ""
-            for m in mergemessages[key]! {
-                content += TeamTalkString.textMessage(m)
-            }
-            mergemessages.removeValue(forKey: key)
-            return content + TeamTalkString.textMessage(msg)
-        } else {
-            return TeamTalkString.textMessage(msg)
-        }
-        return nil
-    }
-
-    private func generateKey(_ msg: TextMessage) -> Int {
-        (Int(msg.nMsgType.rawValue) << 16) | Int(msg.nFromUserID)
+        composedText = ""
     }
 
     private func updateMessages() {
@@ -157,29 +141,20 @@ extension TextMessageModel: TeamTalkEvent {
         case CLIENTEVENT_CMD_USER_TEXTMSG:
             let txtmsg = TeamTalkMessagePayload.textMessage(from: m)
 
-            if (txtmsg.nMsgType == MSGTYPE_USER && txtmsg.nFromUserID == userid) ||
-                (txtmsg.nMsgType == MSGTYPE_CHANNEL && userid == 0) ||
-                (txtmsg.nMsgType == MSGTYPE_BROADCAST && userid == 0) {
+            guard showLogMessages, txtmsg.nMsgType == MSGTYPE_CHANNEL || txtmsg.nMsgType == MSGTYPE_BROADCAST,
+                  let content = assembler.append(txtmsg) else { return }
+            let name = TeamTalkClient.shared.withUser(id: txtmsg.nFromUserID) { getDisplayName($0) }
+            let mine = TeamTalkClient.shared.myUserID == txtmsg.nFromUserID
+            let type: MsgType = txtmsg.nMsgType == MSGTYPE_BROADCAST ? .BCAST : (mine ? .CHAN_IM_MYSELF : .CHAN_IM)
+            let message = MyTextMessage(fromuserid: txtmsg.nFromUserID, nickname: name, msgtype: type, content: content)
+            appendEventMessage(message)
+            speakTextMessage(txtmsg.nMsgType, mymsg: message)
 
-                if let content = getTextMessageContent(txtmsg) {
-                    let user = TeamTalkClient.shared.withUser(id: txtmsg.nFromUserID) { $0 }
-                    var msgtype = MsgType.PRIV_IM
-                    switch txtmsg.nMsgType {
-                    case MSGTYPE_USER:
-                        msgtype = TeamTalkClient.shared.myUserID == txtmsg.nFromUserID ? .PRIV_IM_MYSELF : .PRIV_IM
-                    case MSGTYPE_CHANNEL:
-                        msgtype = TeamTalkClient.shared.myUserID == txtmsg.nFromUserID ? .CHAN_IM_MYSELF : .CHAN_IM
-                    case MSGTYPE_BROADCAST:
-                        msgtype = .BCAST
-                    default:
-                        break
-                    }
-                    let name = getDisplayName(user)
-                    let mymsg = MyTextMessage(fromuserid: txtmsg.nFromUserID, nickname: name, msgtype: msgtype, content: content)
-                    appendEventMessage(mymsg)
-                    speakTextMessage(txtmsg.nMsgType, mymsg: mymsg)
-                }
-            }
+        case CLIENTEVENT_CON_LOST, CLIENTEVENT_CMD_MYSELF_LOGGEDOUT:
+            assembler = TextMessageAssembler()
+
+        case CLIENTEVENT_CMD_USER_LOGGEDOUT:
+            assembler.remove(userID: TeamTalkMessagePayload.user(from: m).nUserID)
 
         case CLIENTEVENT_CMD_USER_LOGGEDIN:
             let user = TeamTalkMessagePayload.user(from: m)
@@ -217,7 +192,7 @@ extension TextMessageModel: TeamTalkEvent {
             }
 
         case CLIENTEVENT_CMD_ERROR:
-            let errmsg = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: m))
+            let errmsg = localizedClientError(m)
             let txt = String(format: String(localized: "Command failed: %@", comment: "log entry"), errmsg)
             appendEventMessage(MyTextMessage(logmsg: txt))
 
@@ -231,4 +206,31 @@ struct TextMessageSection: Identifiable {
     let id = UUID()
     let title: String
     let messages: [MyTextMessage]
+}
+
+struct TextMessageAssembler {
+    private struct Key: Hashable {
+        let sender: Int32
+        let type: TextMsgType.RawValue
+        let channel: Int32
+    }
+
+    private var parts = [Key: String]()
+
+    mutating func remove(userID: Int32) {
+        parts = parts.filter { $0.key.sender != userID }
+    }
+
+    mutating func append(_ message: TextMessage) -> String? {
+        let key = Key(sender: message.nFromUserID, type: message.nMsgType.rawValue, channel: message.nChannelID)
+        let text = TeamTalkString.textMessage(message)
+        if message.bMore == FALSE {
+            return (parts.removeValue(forKey: key) ?? "") + text
+        }
+        parts[key, default: ""] += text
+        if let content = parts[key], content.utf8.count > 1000 * Int(TT_STRLEN) {
+            parts.removeValue(forKey: key)
+        }
+        return nil
+    }
 }

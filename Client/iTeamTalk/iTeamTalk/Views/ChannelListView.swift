@@ -22,6 +22,7 @@
  */
 
 import SwiftUI
+import TeamTalkKit
 
 // MARK: - Container view
 
@@ -69,6 +70,24 @@ struct ChannelListContainerView: View {
             Button("Cancel", role: .cancel) { }
         } message: {
             Text("Password")
+        }
+    }
+}
+
+struct UserCommandAlerts: ViewModifier {
+    @ObservedObject var model: ChannelListModel
+
+    func body(content: Content) -> some View {
+        content.alert("Actions", isPresented: Binding(
+            get: { model.pendingUserCommand != nil },
+            set: { if !$0 { model.pendingUserCommand = nil } }
+        ), presenting: model.pendingUserCommand) { command in
+            Button(command.title, role: command.action == .makeOperator ? nil : .destructive) {
+                model.perform(command)
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: { command in
+            Text(command.name)
         }
         .alert("Error", isPresented: Binding(
             get: { model.errorMessage != nil },
@@ -147,14 +166,11 @@ struct ChannelListView: View {
                 .accessibilityAction(named: "Mute") {
                     model.muteUser(userid: user.nUserID)
                 }
-                .accessibilityAction(named: model.moveUserActionTitle(userid: user.nUserID)) {
-                    model.moveUser(userid: user.nUserID)
+                .contextMenu {
+                    userActions(user)
                 }
-                .accessibilityAction(named: "Kick user") {
-                    model.kickUser(userid: user.nUserID)
-                }
-                .accessibilityAction(named: "Ban user") {
-                    model.banUser(userid: user.nUserID)
+                .accessibilityActions {
+                    userActions(user)
                 }
 
             case .channel(let channel):
@@ -205,7 +221,27 @@ struct ChannelListView: View {
                 .accessibilityAction(named: "Join channel") {
                     model.joinChannelFromAccessibility(channelID: channel.nChannelID)
                 }
+                .contextMenu {
+                    if channel.nChannelID != model.mychannel.nChannelID {
+                        Button("Join channel") { model.joinNewChannel(channel) }
+                    }
+                    if !model.moveusers.isEmpty && model.hasRight(USERRIGHT_MOVE_USERS) {
+                        Button("Move users here") { model.moveIntoChannel(channelID: channel.nChannelID) }
+                    }
+                }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func userActions(_ user: User) -> some View {
+        if model.hasRight(USERRIGHT_MOVE_USERS) {
+            Button(model.moveUserActionTitle(userid: user.nUserID)) { model.moveUser(userid: user.nUserID) }
+        }
+        let commands = model.userCommands(user.nUserID)
+        ForEach(commands.indices, id: \.self) { index in
+            let command = commands[index]
+            Button(command.title) { model.pendingUserCommand = command }
         }
     }
 
@@ -215,6 +251,40 @@ struct ChannelListView: View {
             parts.append(subtitle)
         }
         return parts.joined(separator: ", ")
+    }
+}
+
+struct OnlineUsersView: View {
+    @ObservedObject var model: ChannelListModel
+    @State private var search = ""
+
+    private var users: [User] {
+        model.users.values.filter {
+            search.isEmpty || getDisplayName($0).localizedCaseInsensitiveContains(search) ||
+                TeamTalkString.user(.username, from: $0).localizedCaseInsensitiveContains(search)
+        }.sorted { getDisplayName($0).localizedStandardCompare(getDisplayName($1)) == .orderedAscending }
+    }
+
+    var body: some View {
+        List(users, id: \.nUserID) { user in
+            HStack {
+                Button { model.showUserDetail(userid: user.nUserID) } label: {
+                    VStack(alignment: .leading) {
+                        Text(getDisplayName(user))
+                        if let path = TeamTalkClient.shared.channelPath(id: user.nChannelID) {
+                            Text(path).font(.footnote).foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                Spacer()
+                Button { model.showTextMessages(userid: user.nUserID) } label: {
+                    Label("Message this user", systemImage: "message").labelStyle(.iconOnly)
+                }
+            }
+            .buttonStyle(.borderless)
+        }
+        .searchable(text: $search)
+        .navigationTitle("Online Users")
     }
 }
 

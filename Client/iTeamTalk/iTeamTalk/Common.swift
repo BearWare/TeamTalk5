@@ -127,7 +127,7 @@ var unreadmessages = Set<INT32>()
 
 // types of responses
 enum Command {
-    case loginCmd, joinCmd, moveCmd, kickCmd, banCmd
+    case loginCmd, joinCmd, moveCmd, kickCmd, banCmd, leaveCmd, statusCmd, operatorCmd
 }
 
 let MAX_TEXTMESSAGES = 100
@@ -174,11 +174,19 @@ class UserCached {
         TeamTalkClient.shared.setUserVolume(userID: user.nUserID, stream: STREAMTYPE_MEDIAFILE_AUDIO, volume: mediaVolume)
         TeamTalkClient.shared.setUserStereo(userID: user.nUserID, stream: STREAMTYPE_VOICE, leftSpeaker: voiceLeftSpeaker, rightSpeaker: voiceRightSpeaker)
         TeamTalkClient.shared.setUserStereo(userID: user.nUserID, stream: STREAMTYPE_MEDIAFILE_AUDIO, leftSpeaker: mediaLeftSpeaker, rightSpeaker: mediaRightSpeaker)
-        if subscriptions != user.uLocalSubscriptions {
-            TeamTalkClient.shared.unsubscribe(userID: user.nUserID, subscriptions: user.uLocalSubscriptions ^ subscriptions)
-            TeamTalkClient.shared.subscribe(userID: user.nUserID, subscriptions: subscriptions)
-        }
+        updateSubscriptions(user: user, subscriptions: subscriptions)
         TeamTalkClient.shared.pump(CLIENTEVENT_USER_STATECHANGE, source: user.nUserID)
+    }
+}
+
+func updateSubscriptions(user: User, subscriptions: Subscriptions) {
+    let removed = user.uLocalSubscriptions & ~subscriptions
+    let added = subscriptions & ~user.uLocalSubscriptions
+    if removed != 0 {
+        TeamTalkClient.shared.unsubscribe(userID: user.nUserID, subscriptions: removed)
+    }
+    if added != 0 {
+        TeamTalkClient.shared.subscribe(userID: user.nUserID, subscriptions: added)
     }
 }
 
