@@ -1,3 +1,5 @@
+"%@ Build %@" = "%@ Build %@";
+
 "%@ deselected" = "%@ deselected";
 
 "%@ disabled interception (%@)." = "%@ disabled interception (%@).";
@@ -24,6 +26,8 @@
 
 "%@ selected" = "%@ selected";
 
+"%@ v%@, Library v%@" = "%@ v%@, Library v%@";
+
 /* Web Login Controller */
 "%@, your username \"%@\" has been validated" = "%@, your username \"%@\" has been validated";
 
@@ -32,31 +36,35 @@
 
 "%d users selected to move here" = "%d users selected to move here";
 
+"%lld kbit/s" = "%lld kbit/s";
+
+"%lld ms" = "%lld ms";
+
 /* codec detail */
 "(Active)" = "(Active)";
 
 "1 user selected to move here" = "1 user selected to move here";
 
 /* codec detail */
-"12 KHz" = "12 KHz";
+"12 KHz" = "12 kHz";
 
 /* codec detail
    create channel */
-"16 KHz" = "16 KHz";
+"16 KHz" = "16 kHz";
 
 /* codec detail */
-"24 KHz" = "24 KHz";
+"24 KHz" = "24 kHz";
 
 /* codec detail
    create channel */
-"32 KHz" = "32 KHz";
+"32 KHz" = "32 kHz";
 
 /* codec detail */
-"48 KHz" = "48 KHz";
+"48 KHz" = "48 kHz";
 
 /* codec detail
    create channel */
-"8 KHz" = "8 KHz";
+"8 KHz" = "8 kHz";
 
 /* serverlist */
 "Access preferences" = "Access preferences";
@@ -81,6 +89,10 @@
 "Allow everyone to transmit" = "Allow everyone to transmit";
 
 "Allow multiple logins" = "Allow multiple logins";
+
+"Already logged in" = "Already logged in";
+
+"An audio effect could not be applied on the sound device" = "An audio effect could not be applied on the sound device";
 
 /* preferences */
 "Announce content of text message" = "Announce content of text message";
@@ -126,6 +138,12 @@
 /* create channel */
 "Audio Codec" = "Audio Codec";
 
+"Audio codec failed to initialize" = "Audio codec failed to initialize";
+
+"Audio codec is not supported by the server" = "Audio codec is not supported by the server";
+
+"Audio preprocessor failed to initialize" = "Audio preprocessor failed to initialize";
+
 /* Web Login Controller */
 "Authenticate" = "Authenticate";
 
@@ -145,12 +163,18 @@
 
 "Ban from Server" = "Ban from Server";
 
+"Ban no found" = "Ban not found";
+
 /* channel list */
 "Ban user" = "Ban user";
 
 "Ban users" = "Ban users";
 
 "Bandwidth limits (bytes/s)" = "Bandwidth limits (bytes/s)";
+
+"Banned from channel" = "Banned from channel";
+
+"Banned from server" = "Banned from server";
 
 /* server entry */
 "BearWare.dk Web Login" = "BearWare.dk Web Login";
@@ -183,6 +207,10 @@
 /* Dialog message */
 "Cancel" = "Cancel";
 
+"Cannot apply hidden property to channel" = "Cannot apply hidden property to channel";
+
+"Cannot join the same channel twice" = "Cannot join the same channel twice";
+
 "Change Operator Password" = "Change Operator Password";
 
 "Change Password" = "Change Password";
@@ -193,6 +221,8 @@
    server entry */
 "Channel" = "Channel";
 
+"Channel already exists" = "Channel already exists";
+
 "Channel audio" = "Channel audio";
 
 "Channel Bans" = "Channel Bans";
@@ -200,6 +230,8 @@
 "Channel Detail" = "Channel Detail";
 
 "Channel Files" = "Channel Files";
+
+"Channel has active users" = "Channel has active users";
 
 /* text message type */
 "Channel message" = "Channel message";
@@ -212,6 +244,8 @@
 "Channel Messages" = "Channel Messages";
 
 "Channel name" = "Channel name";
+
+"Channel not found" = "Channel not found";
 
 "Channel password" = "Channel password";
 
@@ -235,13 +269,13 @@
 
 "Choose Channel" = "Choose Channel";
 
-"Choose events to playback" = "Choose events to playback";
+"Choose events to playback" = "Choose which events to announce";
 
 "Choose File" = "Choose File";
 
 "Choose input and output devices" = "Choose input and output devices";
 
-"Choose sounds events to play" = "Choose sounds events to play";
+"Choose sounds events to play" = "Choose which sound events to play";
 
 "Classroom" = "Classroom";
 
@@ -252,10 +286,18 @@
 /* log entry */
 "Command failed: %@" = "Command failed: %@";
 
+"Command is missing a parameter" = "Command is missing a parameter";
+
 "Command limit" = "Command limit";
+
+"Command not authorized" = "Command not authorized";
+
+"Command not recognized" = "Command not recognized";
 
 /* create channel */
 "Commands" = "Commands";
+
+"Commands are issued too fast. Flood protection." = "Commands are issued too fast. Flood protection.";
 
 "Communication" = "Communication";
 
@@ -431,9 +473,17 @@
 
 "File" = "File";
 
+"File already exists" = "File already exists";
+
+"File not found" = "File not found";
+
 "File quota (bytes)" = "File quota (bytes)";
 
+"File sharing is disabled" = "File sharing is disabled";
+
 "File transfer failed" = "File transfer failed";
+
+"File transfer not found" = "File transfer not found";
 
 "File Transfers" = "File Transfers";
 
@@ -466,6 +516,12 @@
 
 "Include app audio" = "Include app audio";
 
+"Incompatible protocols" = "Incompatible protocols";
+
+"Incorrect channel operator password" = "Incorrect channel operator password";
+
+"Incorrect channel password" = "Incorrect channel password";
+
 "Initial Channel" = "Initial Channel";
 
 "Insert variable" = "Insert variable";
@@ -475,6 +531,10 @@
 "Interval (ms)" = "Interval (ms)";
 
 "Invalid server address or port." = "Invalid server address or port.";
+
+"Invalid user account" = "Invalid user account";
+
+"Invalid username for user account" = "Invalid username for user account";
 
 /* Dialog message */
 "Join" = "Join";
@@ -554,6 +614,8 @@
 
 "Login ID from BearWare.dk" = "Login ID from BearWare.dk";
 
+"Login service unavailable" = "Login service unavailable";
+
 "Make Channel Operator" = "Make Channel Operator";
 
 /* preferences */
@@ -562,9 +624,23 @@
 /* preferences */
 "Master Volume" = "Master Volume";
 
+"Maximum bitrate for audio codec exceeded" = "Maximum bitrate for audio codec exceeded";
+
+"Maximum disk usage exceeded" = "Maximum disk usage exceeded";
+
 "Maximum failed logins" = "Maximum failed logins";
 
 "Maximum logins per IP address" = "Maximum logins per IP address";
+
+"Maximum number of channels exceeded" = "Maximum number of channels exceeded";
+
+"Maximum number of file transfers exceeded" = "Maximum number of file transfers exceeded";
+
+"Maximum number of logins per IP-address exceeded" = "Maximum number of logins per IP-address exceeded";
+
+"Maximum number of users in channel exceeded" = "Maximum number of users in channel exceeded";
+
+"Maximum number of users on server exceeded" = "Maximum number of users on server exceeded";
 
 /* preferences */
 "Maximum Text Length" = "Maximum Text Length";
@@ -624,7 +700,13 @@
 "Mute" = "Mute";
 
 /* user detail */
+"Mute Media and Screen Audio" = "Mute Media and Screen Audio";
+
 "Mute Media File" = "Mute Media File";
+
+"Mute Screen Sharing" = "Mute Screen Sharing";
+
+"Mute Screen Sharing in Channel" = "Mute Screen Sharing in Channel";
 
 /* user detail */
 "Mute Voice" = "Mute Voice";
@@ -685,6 +767,10 @@
 
 /* default nickname */
 "Noname" = "Noname";
+
+"Not in channel" = "Not in channel";
+
+"Not logged in" = "Not logged in";
 
 "Not selected for moving" = "Not selected for moving";
 
@@ -757,7 +843,7 @@
 "Play sound when transmit ready in \"No Interruptions\" channel" = "Play sound when transmit ready in \"No Interruptions\" channel";
 
 /* preferences */
-"Play sound when user logs off to the server" = "Play sound when user logs off to the server";
+"Play sound when user logs off to the server" = "Play sound when a user logs off the server";
 
 /* preferences */
 "Play sound when user logs on to the server" = "Play sound when user logs on to the server";
@@ -892,6 +978,8 @@
 
 "Screen capture is unavailable on this device." = "Screen capture is unavailable on this device.";
 
+"Screen interception stays active." = "Screen interception stays active.";
+
 "Screen Sharing" = "Screen Sharing";
 
 "Screen sharing is not allowed in this channel." = "Screen sharing is not allowed in this channel.";
@@ -928,6 +1016,8 @@
 "Server Connection Lost" = "Server Connection Lost";
 
 "Server Entry" = "Server Entry";
+
+"Server failed to create file" = "Server failed to create file";
 
 /* server entry */
 "Server List Entry" = "Server List Entry";
@@ -994,6 +1084,10 @@
    text to speech */
 "Sound Events" = "Sound Events";
 
+"Sound input device failure" = "Sound input device failure";
+
+"Sound output device failure" = "Sound output device failure";
+
 /* preferences */
 "Sound System" = "Sound System";
 
@@ -1030,6 +1124,8 @@
    Sound Devices */
 "Stereo" = "Stereo";
 
+"Stop receiving this user's shared screen. Voice and media audio are unaffected." = "Stop receiving this user's shared screen. Voice and media audio are unaffected.";
+
 "Stop Sharing" = "Stop Sharing";
 
 "Stop Streaming" = "Stop Streaming";
@@ -1042,6 +1138,8 @@
 
 /* user detail */
 "Subscriptions" = "Subscriptions";
+
+"Syntax error in command" = "Syntax error in command";
 
 "Talk" = "Talk";
 
@@ -1072,6 +1170,8 @@
 "The existing channel password is unavailable. Set a password before saving." = "The existing channel password is unavailable. Set a password before saving.";
 
 "The file has no supported audio track." = "The file has no supported audio track.";
+
+"The internal message queue overflowed" = "The internal message queue overflowed";
 
 /* preferences */
 "The rate of the speaking voice is %.1f" = "The rate of the speaking voice is %.1f";
@@ -1143,6 +1243,10 @@
 
 "Unencrypted connection" = "Unencrypted connection";
 
+"Unknown" = "Unknown";
+
+"Unknown error" = "Unknown error";
+
 /* serverlist */
 "Unofficial server" = "Unofficial server";
 
@@ -1181,6 +1285,8 @@
 
 "User Account" = "User Account";
 
+"User account not found" = "User account not found";
+
 "User Accounts" = "User Accounts";
 
 "User Data" = "User Data";
@@ -1218,6 +1324,8 @@
 /* preferences
    user detail */
 "User Messages" = "User Messages";
+
+"User not found" = "User not found";
 
 "User Rights" = "User Rights";
 
