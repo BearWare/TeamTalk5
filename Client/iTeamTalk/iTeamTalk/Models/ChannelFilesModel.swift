@@ -251,7 +251,7 @@ extension ChannelFilesModel: TeamTalkEvent {
             } else if deleteCommands.remove(m.nSource) == nil {
                 return
             }
-            errorMessage = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: m))
+            errorMessage = localizedClientError(m)
         default:
             break
         }

@@ -90,13 +90,14 @@ final class TextMessageModel: ObservableObject {
             msg.nToUserID = userid
         }
         guard client.isAuthorized, userid > 0 || msg.nChannelID > 0,
-              !content.utf8.contains(0), client.sendTextMessage(msg, content: content) else {
+              client.sendTextMessage(msg, content: content) else {
             sendError = true
             return
         }
         if userid > 0 {
             let name = client.withUser(id: msg.nFromUserID) { getDisplayName($0) }
-            let mymsg = MyTextMessage(fromuserid: msg.nFromUserID, nickname: name, msgtype: .PRIV_IM_MYSELF, content: content)
+            let mymsg = MyTextMessage(fromuserid: msg.nFromUserID, nickname: name, msgtype: .PRIV_IM_MYSELF,
+                                      content: TeamTalkTextMessageFactory.messageText(content))
             appendEventMessage(mymsg)
             delegate?.appendTextMessage(userid, txtmsg: mymsg)
         }
@@ -191,7 +192,7 @@ extension TextMessageModel: TeamTalkEvent {
             }
 
         case CLIENTEVENT_CMD_ERROR:
-            let errmsg = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: m))
+            let errmsg = localizedClientError(m)
             let txt = String(format: String(localized: "Command failed: %@", comment: "log entry"), errmsg)
             appendEventMessage(MyTextMessage(logmsg: txt))
 

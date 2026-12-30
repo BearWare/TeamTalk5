@@ -48,6 +48,8 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
     private var pendingDismiss: (() -> Void)?
     private var polltimer: Timer?
     private var reconnecttimer: Timer?
+    private var soundRefresh: SoundDeviceRefresh = .idle
+    private var soundRefreshTask: Task<Void, Never>?
     private var didSetup = false
 
     init(server: Server) {
@@ -75,7 +77,9 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
         addToTTMessages(mediaStreamModel)
         addToTTMessages(interceptionModel)
 
-        setupSoundDevices()
+        if !setupSoundDevices() {
+            scheduleSoundRefresh(.restart)
+        }
 
         let defaults = UserDefaults.standard
         if defaults.object(forKey: PREF_MASTER_VOLUME) != nil {
@@ -105,16 +109,10 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
             name: UIDevice.proximityStateDidChangeNotification,
             object: UIDevice.current
         )
-        center.addObserver(
-            self, selector: #selector(audioRouteChange(_:)),
-            name: AVAudioSession.routeChangeNotification,
-            object: nil
-        )
-        center.addObserver(
-            self, selector: #selector(audioInterruption(_:)),
-            name: AVAudioSession.interruptionNotification,
-            object: nil
-        )
+        for name in [AVAudioSession.routeChangeNotification, AVAudioSession.interruptionNotification,
+                     AVAudioSession.mediaServicesWereResetNotification] {
+            center.addObserver(self, selector: #selector(audioSessionChanged(_:)), name: name, object: nil)
+        }
 
         connectToServer()
     }
@@ -123,6 +121,8 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
         guard didSetup else { return }
         didSetup = false
         loginTask?.cancel()
+        soundRefreshTask?.cancel()
+        soundRefresh = .idle
         polltimer?.invalidate()
         reconnecttimer?.invalidate()
         NotificationCenter.default.removeObserver(self)
@@ -222,23 +222,31 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
 
     @objc private func proximityChanged(_ notification: Notification) {}
 
-    @objc private func audioRouteChange(_ notification: Notification) {
-        guard let reasonValue = notification.userInfo?[AVAudioSessionRouteChangeReasonKey] as? UInt,
-              let reason = AVAudioSession.RouteChangeReason(rawValue: reasonValue) else { return }
-        switch reason {
-        case .oldDeviceUnavailable:
-            setupSoundDevices()
-        default:
-            break
+    @objc private func audioSessionChanged(_ notification: Notification) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.didSetup else { return }
+            self.scheduleSoundRefresh(self.soundRefresh.updating(with: notification))
         }
-        print(AVAudioSession.sharedInstance().currentRoute)
     }
 
-    @objc private func audioInterruption(_ notification: Notification) {
-        guard let optionValue = notification.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt else { return }
-        let options = AVAudioSession.InterruptionOptions(rawValue: optionValue)
-        if options.contains(.shouldResume) {
-            setupSoundDevices()
+    private func scheduleSoundRefresh(_ refresh: SoundDeviceRefresh) {
+        guard refresh != soundRefresh else { return }
+        soundRefresh = refresh
+        soundRefreshTask?.cancel()
+        guard refresh == .activate || refresh == .restart else { return }
+        soundRefreshTask = Task { @MainActor [weak self] in
+            for delay in [200, 500, 1000] {
+                do {
+                    try await Task.sleep(nanoseconds: UInt64(delay) * 1_000_000)
+                } catch {
+                    return
+                }
+                guard let self, self.didSetup, !Task.isCancelled else { return }
+                if setupSoundDevices(restart: refresh == .restart) {
+                    break
+                }
+            }
+            self?.soundRefresh = .idle
         }
     }
 
@@ -306,7 +314,7 @@ final class MainTabModel: ObservableObject, TeamTalkEvent {
 
         case CLIENTEVENT_CMD_ERROR:
             if cmdid > 0 && m.nSource == cmdid {
-                fatalAlertMessage = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: m))
+                fatalAlertMessage = localizedClientError(m)
                 reconnecttimer?.invalidate()
                 TeamTalkClient.shared.disconnect()
             }

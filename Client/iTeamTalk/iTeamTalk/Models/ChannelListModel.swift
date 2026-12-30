@@ -708,7 +708,7 @@ extension ChannelListModel: TeamTalkEvent {
         case CLIENTEVENT_CMD_ERROR:
             kickAfterBan.removeValue(forKey: m.nSource)
             if let cmd = activeCommands[m.nSource], cmd != .loginCmd {
-                errorMessage = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: m))
+                errorMessage = localizedClientError(m)
             }
 
         case CLIENTEVENT_CMD_SERVER_UPDATE:

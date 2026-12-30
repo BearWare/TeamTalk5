@@ -163,7 +163,7 @@ final class ServerPropertiesModel: ObservableObject, TeamTalkMessageObserver {
                 conflict = ServerPropertiesDraft(properties) != original
             }
             pending = nil
-            errorMessage = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: message))
+            errorMessage = localizedClientError(message)
         case CLIENTEVENT_CON_LOST, CLIENTEVENT_CMD_MYSELF_LOGGEDOUT, CLIENTEVENT_CMD_MYSELF_KICKED:
             if message.nClientEvent == CLIENTEVENT_CMD_MYSELF_KICKED && message.nSource != 0 { return }
             shouldDismiss = true

@@ -8,8 +8,7 @@ final class BroadcastMessageModel: ObservableObject, TeamTalkMessageObserver {
     @Published var errorMessage: String?
 
     var canSend: Bool {
-        pending.isEmpty && !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-            !text.utf8.contains(0)
+        pending.isEmpty && !text.isEmpty
     }
 
     func send() {
@@ -42,7 +41,7 @@ final class BroadcastMessageModel: ObservableObject, TeamTalkMessageObserver {
             sent = pending.isEmpty
         case CLIENTEVENT_CMD_ERROR:
             pending.removeAll()
-            errorMessage = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: message))
+            errorMessage = localizedClientError(message)
         default:
             break
         }
@@ -110,7 +109,7 @@ final class BannedUsersModel: ObservableObject, TeamTalkMessageObserver {
             }
         case CLIENTEVENT_CMD_ERROR:
             commandID = 0
-            errorMessage = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: message))
+            errorMessage = localizedClientError(message)
         default:
             break
         }

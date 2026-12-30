@@ -220,7 +220,7 @@ final class UserAccountsModel: ObservableObject, TeamTalkMessageObserver {
             commandSucceeded()
 
         case CLIENTEVENT_CMD_ERROR where busy && commandID == message.nSource:
-            fail(TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: message)))
+            fail(localizedClientError(message))
 
         case CLIENTEVENT_CON_LOST, CLIENTEVENT_CMD_MYSELF_LOGGEDOUT, CLIENTEVENT_CMD_MYSELF_KICKED:
             if message.nClientEvent == CLIENTEVENT_CMD_MYSELF_KICKED && message.nSource != 0 { return }

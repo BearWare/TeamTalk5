@@ -347,7 +347,7 @@ extension ChannelDetailModel: TeamTalkEvent {
             shouldDismiss = true
         case CLIENTEVENT_CMD_ERROR where busy && m.nSource == cmdid:
             cmdid = 0
-            errorMessage = TeamTalkString.clientError(TeamTalkMessagePayload.clientError(from: m))
+            errorMessage = localizedClientError(m)
         case CLIENTEVENT_CMD_CHANNEL_REMOVE:
             let id = TeamTalkMessagePayload.channel(from: m).nChannelID
             if id == (isExistingChannel ? channel.nChannelID : channel.nParentID) { shouldDismiss = true }

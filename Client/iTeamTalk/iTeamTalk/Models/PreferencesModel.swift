@@ -207,7 +207,8 @@ final class PreferencesModel: ObservableObject {
             ),
             VersionRow(
                 title: String(localized: "App Version", comment: "preferences"),
-                value: "\(AppInfo.getAppName()) v\(AppInfo.getAppVersionLong()), Library v\(version)"
+                value: String(format: String(localized: "%@ v%@, Library v%@"),
+                              AppInfo.getAppName(), AppInfo.getAppVersionLong(), version)
             )
         ]
     }
