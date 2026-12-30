@@ -2264,11 +2264,11 @@ void ClientNode::SendPackets()
 
             //only transmit if we're in a channel, transmitting,
             //allowed to transmit and there's active users
-            if (!m_mychannel || 
-               !m_mychannel->CanTransmit(m_myuserid, STREAMTYPE_MEDIAFILE))
+            if (!m_mychannel || (m_flags & CLIENT_STREAM_AUDIOFILE) == CLIENT_CLOSED ||
+                audpkt->GetStreamID() != m_mediafile_stream_id ||
+                !m_mychannel->CanTransmit(m_myuserid, STREAMTYPE_MEDIAFILE))
                 break;
 
-            TTASSERT(audpkt->GetStreamID() == m_mediafile_stream_id);
             audpkt->SetChannel(m_mychannel->GetChannelID());
 
             //if packet is too big we turn it into fragments (packet protocol 2)
@@ -3176,6 +3176,75 @@ bool ClientNode::StartMTUQuery()
                       CLIENT_QUERY_MTU_INTERVAL)>=0;
 }
 
+media::AudioFormat ClientNode::GetMediaAudioInputFormat()
+{
+    ASSERT_CLIENTNODE_LOCKED(this);
+
+    if (!m_mychannel)
+        return {};
+
+    AudioCodec const& codec = m_mychannel->GetAudioCodec();
+    return {GetAudioCodecSampleRate(codec), GetAudioCodecChannels(codec)};
+}
+
+bool ClientNode::StartMediaAudioEncoder()
+{
+    auto cbfunc = [this](auto&&... args) { EncodedAudioFileFrame(std::forward<decltype(args)>(args)...); };
+    if (!m_audiofile_thread.StartEncoder(cbfunc, m_mychannel->GetAudioCodec(), true))
+        return false;
+
+    m_flags |= CLIENT_STREAM_AUDIOFILE;
+    return true;
+}
+
+bool ClientNode::QueueMediaAudioInput(const media::AudioFrame& frm)
+{
+    ASSERT_CLIENTNODE_LOCKED(this);
+
+    if (frm.input_samples == 0)
+    {
+        if (m_audioinput_media)
+            StopStreamingMediaFile();
+        return true;
+    }
+
+    if (!m_mychannel || (m_myuseraccount.userrights & USERRIGHT_TRANSMIT_MEDIAFILE_AUDIO) == USERRIGHT_NONE ||
+        !m_mychannel->CanTransmit(m_myuserid, STREAMTYPE_MEDIAFILE))
+        return false;
+
+    if (!frm.inputfmt.IsValid() || frm.inputfmt != GetMediaAudioInputFormat())
+        return false;
+
+    if (m_audioinput_media)
+        return m_audioinput_media->InsertAudio(frm);
+
+    if (m_mediafile_streamer && m_mediafile_streamer->Completed())
+        StopStreamingMediaFile();
+
+    if (m_mediafile_streamer || (m_flags & (CLIENT_STREAM_AUDIOFILE | CLIENT_STREAM_VIDEOFILE)) != CLIENT_CLOSED)
+        return false;
+
+    GEN_NEXT_ID(m_mediafile_stream_id);
+    MediaStreamOutput const out(frm.inputfmt, GetAudioCodecCbSamples(m_mychannel->GetAudioCodec()));
+    auto input = std::make_shared<AudioInputStreamer>(m_mediafile_stream_id, out);
+    input->RegisterAudioCallback([this](media::AudioFrame& frame, msgblock_t mb) {
+        MediaStreamAudioCallback(frame, std::move(mb));
+    }, true);
+
+    if (!input->Open() || !input->InsertAudio(frm) || !StartMediaAudioEncoder())
+        return false;
+
+    m_audioinput_media = std::move(input);
+    m_audiofile_thread.m_gainlevel = GAIN_NORMAL;
+    if (!m_audiofile_thread.UpdatePreprocessor(AudioPreprocessor()) || !m_audioinput_media->StartStream())
+    {
+        StopStreamingMediaFile();
+        return false;
+    }
+
+    return true;
+}
+
 bool ClientNode::StartStreamingMediaFile(const tstring& filename,
                                          uint32_t offset, bool paused,
                                          const AudioPreprocessor& preprocessor,
@@ -3195,7 +3264,7 @@ bool ClientNode::StartStreamingMediaFile(const tstring& filename,
     if (((m_flags & CLIENT_STREAM_VIDEOFILE) != CLIENT_CLOSED) || ((m_flags & CLIENT_STREAM_AUDIOFILE) != CLIENT_CLOSED))
         return false;
 
-    MediaStreamOutput media_out(GetAudioCodecAudioFormat(m_mychannel->GetAudioCodec()),
+    MediaStreamOutput media_out(GetMediaAudioInputFormat(),
                                 GetAudioCodecCbSamples(m_mychannel->GetAudioCodec()));
     bool const videooutput = vid_codec.codec != CODEC_NO_CODEC;
     if (videooutput)
@@ -3222,15 +3291,10 @@ bool ClientNode::StartStreamingMediaFile(const tstring& filename,
     MediaFileProp const file_in = m_mediafile_streamer->GetMediaFile();
 
     //initiate audio part of media file
-    if(file_in.audio.IsValid() && media_out.audio.IsValid())
+    if (file_in.audio.IsValid() && media_out.audio.IsValid() && !StartMediaAudioEncoder())
     {
-        auto cbfunc = [this](auto && PH1, auto && PH2, auto && PH3, auto && PH4, auto && PH5) { EncodedAudioFileFrame(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2), std::forward<decltype(PH3)>(PH3), std::forward<decltype(PH4)>(PH4), std::forward<decltype(PH5)>(PH5)); };
-        if (!m_audiofile_thread.StartEncoder(cbfunc, m_mychannel->GetAudioCodec(), true))
-        {
-            StopStreamingMediaFile();
-            return false;
-        }
-        m_flags |= CLIENT_STREAM_AUDIOFILE;
+        StopStreamingMediaFile();
+        return false;
     }
 
     TTASSERT(!m_videofile_thread);
@@ -3311,6 +3375,13 @@ void ClientNode::StopStreamingMediaFile(bool killtimer/* = true*/)
 
     bool clear_video = false;
     bool clear_audio = false;
+
+    if (m_audioinput_media)
+    {
+        m_audioinput_media.reset();
+        AudioUserCallback(LOCAL_USERID, STREAMTYPE_MEDIAFILE_AUDIO, media::AudioFrame());
+        clear_audio = true;
+    }
 
     if (m_mediafile_streamer)
     {
@@ -4671,8 +4742,12 @@ int ClientNode::DoUpdateServer(const ServerInfo& serverprop)
     AppendProperty(TT_AUTOSAVE, static_cast<int64_t>(serverprop.autosave), command);
     if (!serverprop.hostaddrs.empty())
     {
-        AppendProperty(TT_TCPPORT, serverprop.hostaddrs[0].get_port_number(), command);
-        AppendProperty(TT_UDPPORT, serverprop.udpaddr.get_port_number(), command);
+        // The connection ports can differ from the server's listening ports behind NAT.
+        if (m_serverinfo.hostaddrs.empty() ||
+            serverprop.hostaddrs[0].get_port_number() != m_serverinfo.hostaddrs[0].get_port_number())
+            AppendProperty(TT_TCPPORT, serverprop.hostaddrs[0].get_port_number(), command);
+        if (serverprop.udpaddr.get_port_number() != m_serverinfo.udpaddr.get_port_number())
+            AppendProperty(TT_UDPPORT, serverprop.udpaddr.get_port_number(), command);
     }
     AppendProperty(TT_USERTIMEOUT, serverprop.usertimeout, command);
     AppendProperty(TT_VOICETXLIMIT, serverprop.voicetxlimit, command);
