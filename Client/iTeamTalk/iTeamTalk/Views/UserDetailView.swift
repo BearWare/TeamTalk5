@@ -22,6 +22,7 @@
  */
 
 import SwiftUI
+import TeamTalkKit
 
 struct UserDetailView: View {
     @ObservedObject var model: UserDetailModel
@@ -74,10 +75,11 @@ struct UserDetailView: View {
                     Slider(value: Binding(get: { model.mediaVolume }, set: { model.mediaVolumeChanged($0) }),
                            in: 0...100, step: 1)
                 }
-                Toggle("Mute Media File", isOn: Binding(
+                Toggle("Mute Media and Screen Audio", isOn: Binding(
                     get: { model.isMediaMuted },
                     set: { model.muteMediaStream($0) }
                 ))
+                screenSharingToggle
             }
 
             InterceptionView(userID: model.userid)
@@ -88,6 +90,7 @@ struct UserDetailView: View {
                         get: { model.isSubscribed(to: row.type) },
                         set: { model.setSubscription(row.type, enabled: $0) }
                     ))
+                    .disabled(model.isPending(row.type))
                 }
             }
 
@@ -104,5 +107,36 @@ struct UserDetailView: View {
             }
         }
         .navigationTitle(model.displayName)
+        .alert("Error", isPresented: Binding(
+            get: { model.errorMessage != nil },
+            set: { if !$0 { model.errorMessage = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(model.errorMessage ?? "")
+        }
+    }
+
+    private var screenSharingToggle: some View {
+        let intercepting = model.isSubscribed(to: SUBSCRIBE_INTERCEPT_DESKTOP)
+        let hint = intercepting || model.isScreenSharingMuted ? "" :
+            String(localized: "Stop receiving this user's shared screen. Voice and media audio are unaffected.")
+        return Toggle(isOn: Binding(
+            get: { model.isScreenSharingMuted },
+            set: { model.muteScreenSharing($0) }
+        )) {
+            if intercepting {
+                VStack(alignment: .leading) {
+                    Text("Mute Screen Sharing in Channel")
+                    Text("Screen interception stays active.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            } else {
+                Text("Mute Screen Sharing")
+            }
+        }
+        .disabled(model.isPending(SUBSCRIBE_DESKTOP))
+        .accessibilityHint(hint)
     }
 }
