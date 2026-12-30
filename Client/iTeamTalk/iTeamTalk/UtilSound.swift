@@ -209,6 +209,23 @@ func closeSoundDevices() {
     TeamTalkClient.shared.closeSoundDevices()
 }
 
+private var sharingAppAudio = false
+
+func setSharingAppAudio(_ enabled: Bool) throws {
+    guard enabled != sharingAppAudio else { return }
+    sharingAppAudio = enabled
+    let session = AVAudioSession.sharedInstance()
+    var options = session.categoryOptions
+    if enabled || !UserDefaults.standard.bool(forKey: PREF_HEADSET_TXTOGGLE) {
+        options.insert(.mixWithOthers)
+    } else {
+        options.remove(.mixWithOthers)
+    }
+    if session.categoryOptions != options {
+        try session.setCategory(.playAndRecord, mode: session.mode, options: options)
+    }
+}
+
 func setupSoundDevices() {
     
     do {
@@ -246,7 +263,7 @@ func setupSoundDevices() {
         }
         // headset notifications, UIApplication.shared.beginReceivingRemoteControlEvents(),
         // will be ignored with .mixWithOthers
-        if headsettoggle == false {
+        if !headsettoggle || sharingAppAudio {
             catoptions.update(with: .mixWithOthers)
         }
         

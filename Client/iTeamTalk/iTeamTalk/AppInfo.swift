@@ -86,19 +86,24 @@ class AppInfo {
     static func getServersURL(officialservers: Bool, unofficialservers: Bool) -> String {
         let officialstr = officialservers ? "1" : "0"
         let unofficialstr = unofficialservers ? "1" : "0"
-        return "http://www.bearware.dk/teamtalk/tt5servers.php?official=\(officialstr)&unofficial=\(unofficialstr)&" + getDefaultUrlArgs()
+        return "https://www.bearware.dk/teamtalk/tt5servers.php?official=\(officialstr)&unofficial=\(unofficialstr)&" + getDefaultUrlArgs()
     }
 
     static func getUpdateURL() -> String {
-        return "http://www.bearware.dk/teamtalk/tt5update.php?" + getDefaultUrlArgs()
+        return "https://www.bearware.dk/teamtalk/tt5update.php?" + getDefaultUrlArgs()
     }
 
-    static var BEARWARE_REGISTRATION_WEBSITE = "http://www.bearware.dk"
+    static var BEARWARE_REGISTRATION_WEBSITE = "https://www.bearware.dk"
+
+    private static func queryValue(_ value: String) -> String {
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "-._~"))
+        return value.addingPercentEncoding(withAllowedCharacters: allowed) ?? ""
+    }
 
     static func getBearWareTokenURL(username : String, passwd : String) -> String {
         
-        let escUsername = username.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? username
-        let escPasswd = passwd.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? passwd
+        let escUsername = queryValue(username)
+        let escPasswd = queryValue(passwd)
         
         return "https://www.bearware.dk/teamtalk/weblogin.php?" + getDefaultUrlArgs() +
             "&service=bearware" + "&action=auth&username=" + escUsername + "&password=" + escPasswd
@@ -106,9 +111,9 @@ class AppInfo {
     
     static func getBearWareServerTokenURL(username : String, token : String, accesstoken : String) -> String {
         
-        let escUsername = username.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? username
-        let escToken = token.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? token
-        let escAccessToken = accesstoken.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? accesstoken
+        let escUsername = queryValue(username)
+        let escToken = queryValue(token)
+        let escAccessToken = queryValue(accesstoken)
         
         return "https://www.bearware.dk/teamtalk/weblogin.php?" + getDefaultUrlArgs() +
             "&service=bearware" + "&action=clientauth&username=" + escUsername +
@@ -116,7 +121,7 @@ class AppInfo {
     }
     
     static func getBearWareJoinCode(joincode: String) -> String {
-        let escJoincode = joincode.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? joincode
+        let escJoincode = queryValue(joincode)
         return "https://www.bearware.dk/teamtalk/tt5servers.php?action=joincode&joincode=" + escJoincode +
         "&" + getDefaultUrlArgs()
     }

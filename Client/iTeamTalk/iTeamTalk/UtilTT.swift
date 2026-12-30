@@ -27,6 +27,7 @@ class TeamTalkEventHandler: TeamTalkMessageObserver {
 var ttMessageHandlers = [TeamTalkEventHandler]()
 
 func addToTTMessages(_ p: TeamTalkEvent) {
+    ttMessageHandlers.removeAll { $0.value == nil }
     if ttMessageHandlers.contains(where: { $0.value === p }) {
         return
     }
