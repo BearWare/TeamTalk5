@@ -31,6 +31,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using BearWare;
 using System.Drawing.Imaging;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 
 namespace TeamTalkTest.NET
 {
@@ -1674,12 +1675,8 @@ namespace TeamTalkTest.NET
             Assert.AreEqual(chan.nDiskQuota, chan2.nDiskQuota);
             Assert.AreEqual(chan.audiocodec.nCodec, chan2.audiocodec.nCodec);
 
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication, "application");
-                Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity, "complexity");
-            }
+            Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication, "application");
+            Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity, "complexity");
             Assert.AreEqual(chan.audiocodec.opus.nChannels, chan2.audiocodec.opus.nChannels, "channels");
             Assert.AreEqual(chan.audiocodec.opus.nBitRate, chan2.audiocodec.opus.nBitRate, "bitrate");
             Assert.AreEqual(chan.audiocodec.opus.nTxIntervalMSec, chan2.audiocodec.opus.nTxIntervalMSec, "txinterval");
@@ -1716,12 +1713,8 @@ namespace TeamTalkTest.NET
             Assert.AreNotEqual(chan.nMaxUsers, chan2.nMaxUsers);
             Assert.AreNotEqual(chan.nDiskQuota, chan2.nDiskQuota);
             Assert.AreEqual(chan.audiocodec.nCodec, chan2.audiocodec.nCodec);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication);
-                Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity);
-            }
+            Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication);
+            Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity);
             Assert.AreEqual(chan.audiocodec.opus.nChannels, chan2.audiocodec.opus.nChannels);
             Assert.AreEqual(chan.audiocodec.opus.nBitRate, chan2.audiocodec.opus.nBitRate);
             Assert.AreEqual(chan.audiocodec.opus.nTxIntervalMSec, chan2.audiocodec.opus.nTxIntervalMSec);
@@ -1754,12 +1747,8 @@ namespace TeamTalkTest.NET
             Assert.AreNotEqual(chan.nMaxUsers, chan2.nMaxUsers);
             Assert.AreNotEqual(chan.nDiskQuota, chan2.nDiskQuota);
             Assert.AreEqual(chan.audiocodec.nCodec, chan2.audiocodec.nCodec);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication);
-                Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity);
-            }
+            Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication);
+            Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity);
             Assert.AreEqual(chan.audiocodec.opus.nChannels, chan2.audiocodec.opus.nChannels);
             Assert.AreEqual(chan.audiocodec.opus.nBitRate, chan2.audiocodec.opus.nBitRate);
             Assert.AreEqual(chan.audiocodec.opus.nTxIntervalMSec, chan2.audiocodec.opus.nTxIntervalMSec);
@@ -1909,11 +1898,7 @@ namespace TeamTalkTest.NET
             Assert.AreEqual(prop.szServerName, prop2.szServerName);
             Assert.AreEqual(prop.szServerVersion, prop2.szServerVersion);
             Assert.AreEqual(prop.szServerProtocolVersion, prop2.szServerProtocolVersion);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
-            }
+            Assert.AreEqual(prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
 
             Assert.AreEqual(prop.bAutoSave, prop2.bAutoSave);
             Assert.AreEqual(prop.szMOTDRaw, prop2.szMOTDRaw);
@@ -1957,11 +1942,7 @@ namespace TeamTalkTest.NET
             Assert.AreEqual(prop.nMaxVoiceTxPerSecond, prop2.nMaxVoiceTxPerSecond);
             Assert.AreEqual(prop.nUserTimeout, prop2.nUserTimeout);
             Assert.AreEqual(prop.szServerName, prop2.szServerName);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
-            }
+            Assert.AreEqual(prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
 
             Assert.AreNotEqual(prop.szMOTD, prop2.szMOTD);
             Assert.AreNotEqual(prop.szServerProtocolVersion, prop2.szServerProtocolVersion);
@@ -1987,11 +1968,7 @@ namespace TeamTalkTest.NET
             Assert.AreEqual(org_prop.nMaxVoiceTxPerSecond, prop2.nMaxVoiceTxPerSecond);
             Assert.AreEqual(org_prop.nUserTimeout, prop2.nUserTimeout);
             Assert.AreEqual(org_prop.szServerName, prop2.szServerName);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(org_prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
-            }
+            Assert.AreEqual(org_prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
         }
 
         [TestMethod]
@@ -2622,12 +2599,8 @@ namespace TeamTalkTest.NET
             Assert.AreEqual(chan.audiocodec.speex_vbr.nBitRate, chan2.audiocodec.speex_vbr.nBitRate);
             Assert.AreEqual(chan.audiocodec.speex_vbr.nMaxBitRate, chan2.audiocodec.speex_vbr.nMaxBitRate);
             Assert.AreEqual(chan.audiocodec.speex_vbr.nQuality, chan2.audiocodec.speex_vbr.nQuality);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // Bug: for some reason these are not aligned correctly
-                Assert.AreEqual(chan.audiocodec.speex_vbr.nTxIntervalMSec, chan2.audiocodec.speex_vbr.nTxIntervalMSec);
-                Assert.AreEqual(chan.audiocodec.speex_vbr.bStereoPlayback, chan2.audiocodec.speex_vbr.bStereoPlayback);
-            }
+            Assert.AreEqual(chan.audiocodec.speex_vbr.nTxIntervalMSec, chan2.audiocodec.speex_vbr.nTxIntervalMSec);
+            Assert.AreEqual(chan.audiocodec.speex_vbr.bStereoPlayback, chan2.audiocodec.speex_vbr.bStereoPlayback);
         }
 
         [TestMethod]
@@ -3087,6 +3060,226 @@ namespace TeamTalkTest.NET
             }
 
             return false;
+        }
+
+        [TestMethod]
+        public void TestStructMarshalling()
+        {
+            GCHandle hCodec = GCHandle.Alloc(new AudioCodec(), GCHandleType.Pinned);
+            hCodec.Free();
+            GCHandle hPreproc = GCHandle.Alloc(new AudioPreprocessor(), GCHandleType.Pinned);
+            hPreproc.Free();
+
+            // AudioCodec round-trip: Speex
+            AudioCodec speexCodec = BuildSpeexCodec();
+            speexCodec.speex.bStereoPlayback = true;
+            IntPtr pCodec = Marshal.AllocHGlobal(Marshal.SizeOf(typeof(AudioCodec)));
+            try
+            {
+                Marshal.StructureToPtr(speexCodec, pCodec, false);
+                AudioCodec speexOut = (AudioCodec)Marshal.PtrToStructure(pCodec, typeof(AudioCodec));
+                Assert.AreEqual(speexCodec.nCodec, speexOut.nCodec);
+                Assert.AreEqual(speexCodec.speex.nBandmode, speexOut.speex.nBandmode);
+                Assert.AreEqual(speexCodec.speex.nQuality, speexOut.speex.nQuality);
+                Assert.AreEqual(speexCodec.speex.nTxIntervalMSec, speexOut.speex.nTxIntervalMSec);
+                Assert.AreEqual(speexCodec.speex.bStereoPlayback, speexOut.speex.bStereoPlayback);
+
+                // AudioCodec round-trip: Speex VBR
+                AudioCodec vbrCodec = new AudioCodec();
+                vbrCodec.nCodec = Codec.SPEEX_VBR_CODEC;
+                vbrCodec.speex_vbr.nBandmode = 2;
+                vbrCodec.speex_vbr.nQuality = 4;
+                vbrCodec.speex_vbr.nBitRate = 22300;
+                vbrCodec.speex_vbr.nMaxBitRate = 30000;
+                vbrCodec.speex_vbr.bDTX = true;
+                vbrCodec.speex_vbr.nTxIntervalMSec = 80;
+                vbrCodec.speex_vbr.bStereoPlayback = true;
+                Marshal.StructureToPtr(vbrCodec, pCodec, false);
+                AudioCodec vbrOut = (AudioCodec)Marshal.PtrToStructure(pCodec, typeof(AudioCodec));
+                Assert.AreEqual(vbrCodec.nCodec, vbrOut.nCodec);
+                Assert.AreEqual(vbrCodec.speex_vbr.nBandmode, vbrOut.speex_vbr.nBandmode);
+                Assert.AreEqual(vbrCodec.speex_vbr.nQuality, vbrOut.speex_vbr.nQuality);
+                Assert.AreEqual(vbrCodec.speex_vbr.nBitRate, vbrOut.speex_vbr.nBitRate);
+                Assert.AreEqual(vbrCodec.speex_vbr.nMaxBitRate, vbrOut.speex_vbr.nMaxBitRate);
+                Assert.AreEqual(vbrCodec.speex_vbr.bDTX, vbrOut.speex_vbr.bDTX);
+                Assert.AreEqual(vbrCodec.speex_vbr.nTxIntervalMSec, vbrOut.speex_vbr.nTxIntervalMSec);
+                Assert.AreEqual(vbrCodec.speex_vbr.bStereoPlayback, vbrOut.speex_vbr.bStereoPlayback);
+
+                // AudioCodec round-trip: Opus
+                AudioCodec opusCodec = new AudioCodec();
+                opusCodec.nCodec = Codec.OPUS_CODEC;
+                opusCodec.opus.nSampleRate = 48000;
+                opusCodec.opus.nChannels = 2;
+                opusCodec.opus.nApplication = OpusConstants.OPUS_APPLICATION_AUDIO;
+                opusCodec.opus.nComplexity = 5;
+                opusCodec.opus.bFEC = true;
+                opusCodec.opus.bDTX = true;
+                opusCodec.opus.nBitRate = 64000;
+                opusCodec.opus.bVBR = true;
+                opusCodec.opus.bVBRConstraint = true;
+                opusCodec.opus.nTxIntervalMSec = 20;
+                opusCodec.opus.nFrameSizeMSec = 40;
+                Marshal.StructureToPtr(opusCodec, pCodec, false);
+                AudioCodec opusOut = (AudioCodec)Marshal.PtrToStructure(pCodec, typeof(AudioCodec));
+                Assert.AreEqual(opusCodec.nCodec, opusOut.nCodec);
+                Assert.AreEqual(opusCodec.opus.nSampleRate, opusOut.opus.nSampleRate);
+                Assert.AreEqual(opusCodec.opus.nChannels, opusOut.opus.nChannels);
+                Assert.AreEqual(opusCodec.opus.nApplication, opusOut.opus.nApplication);
+                Assert.AreEqual(opusCodec.opus.nComplexity, opusOut.opus.nComplexity);
+                Assert.AreEqual(opusCodec.opus.bFEC, opusOut.opus.bFEC);
+                Assert.AreEqual(opusCodec.opus.bDTX, opusOut.opus.bDTX);
+                Assert.AreEqual(opusCodec.opus.nBitRate, opusOut.opus.nBitRate);
+                Assert.AreEqual(opusCodec.opus.bVBR, opusOut.opus.bVBR);
+                Assert.AreEqual(opusCodec.opus.bVBRConstraint, opusOut.opus.bVBRConstraint);
+                Assert.AreEqual(opusCodec.opus.nTxIntervalMSec, opusOut.opus.nTxIntervalMSec);
+                Assert.AreEqual(opusCodec.opus.nFrameSizeMSec, opusOut.opus.nFrameSizeMSec);
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(pCodec);
+            }
+
+            // AudioPreprocessor round-trip: SpeexDSP, TTAudioPreprocessor, WebRTC
+            IntPtr pPreproc = Marshal.AllocHGlobal(Marshal.SizeOf(typeof(AudioPreprocessor)));
+            try
+            {
+                AudioPreprocessor spx = new AudioPreprocessor();
+                spx.nPreprocessor = AudioPreprocessorType.SPEEXDSP_AUDIOPREPROCESSOR;
+                spx.speexdsp = new SpeexDSP(true);
+                Marshal.StructureToPtr(spx, pPreproc, false);
+                AudioPreprocessor spxOut = (AudioPreprocessor)Marshal.PtrToStructure(pPreproc, typeof(AudioPreprocessor));
+                Assert.AreEqual(spx.nPreprocessor, spxOut.nPreprocessor);
+                Assert.AreEqual(spx.speexdsp.bEnableAGC, spxOut.speexdsp.bEnableAGC);
+                Assert.AreEqual(spx.speexdsp.nGainLevel, spxOut.speexdsp.nGainLevel);
+                Assert.AreEqual(spx.speexdsp.nMaxIncDBSec, spxOut.speexdsp.nMaxIncDBSec);
+                Assert.AreEqual(spx.speexdsp.nMaxDecDBSec, spxOut.speexdsp.nMaxDecDBSec);
+                Assert.AreEqual(spx.speexdsp.nMaxGainDB, spxOut.speexdsp.nMaxGainDB);
+                Assert.AreEqual(spx.speexdsp.bEnableDenoise, spxOut.speexdsp.bEnableDenoise);
+                Assert.AreEqual(spx.speexdsp.nMaxNoiseSuppressDB, spxOut.speexdsp.nMaxNoiseSuppressDB);
+                Assert.AreEqual(spx.speexdsp.bEnableEchoCancellation, spxOut.speexdsp.bEnableEchoCancellation);
+                Assert.AreEqual(spx.speexdsp.nEchoSuppress, spxOut.speexdsp.nEchoSuppress);
+                Assert.AreEqual(spx.speexdsp.nEchoSuppressActive, spxOut.speexdsp.nEchoSuppressActive);
+
+                AudioPreprocessor tt = new AudioPreprocessor();
+                tt.nPreprocessor = AudioPreprocessorType.TEAMTALK_AUDIOPREPROCESSOR;
+                tt.ttpreprocessor.nGainLevel = 1234;
+                tt.ttpreprocessor.bMuteLeftSpeaker = true;
+                tt.ttpreprocessor.bMuteRightSpeaker = false;
+                Marshal.StructureToPtr(tt, pPreproc, false);
+                AudioPreprocessor ttOut = (AudioPreprocessor)Marshal.PtrToStructure(pPreproc, typeof(AudioPreprocessor));
+                Assert.AreEqual(tt.nPreprocessor, ttOut.nPreprocessor);
+                Assert.AreEqual(tt.ttpreprocessor.nGainLevel, ttOut.ttpreprocessor.nGainLevel);
+                Assert.AreEqual(tt.ttpreprocessor.bMuteLeftSpeaker, ttOut.ttpreprocessor.bMuteLeftSpeaker);
+                Assert.AreEqual(tt.ttpreprocessor.bMuteRightSpeaker, ttOut.ttpreprocessor.bMuteRightSpeaker);
+
+                AudioPreprocessor wr = new AudioPreprocessor();
+                wr.nPreprocessor = AudioPreprocessorType.WEBRTC_AUDIOPREPROCESSOR;
+                wr.webrtc = new WebRTCAudioPreprocessor(true);
+                wr.webrtc.preamplifier.bEnable = true;
+                wr.webrtc.preamplifier.fFixedGainFactor = 2.5f;
+                wr.webrtc.echocanceller.bEnable = true;
+                wr.webrtc.noisesuppression.bEnable = true;
+                wr.webrtc.noisesuppression.nLevel = 3;
+                wr.webrtc.gaincontroller2.bEnable = true;
+                wr.webrtc.gaincontroller2.fixeddigital.fGainDB = 12.5f;
+                wr.webrtc.gaincontroller2.adaptivedigital.bEnable = true;
+                Marshal.StructureToPtr(wr, pPreproc, false);
+                AudioPreprocessor wrOut = (AudioPreprocessor)Marshal.PtrToStructure(pPreproc, typeof(AudioPreprocessor));
+                Assert.AreEqual(wr.nPreprocessor, wrOut.nPreprocessor);
+                Assert.AreEqual(wr.webrtc.preamplifier.bEnable, wrOut.webrtc.preamplifier.bEnable);
+                Assert.AreEqual(wr.webrtc.preamplifier.fFixedGainFactor, wrOut.webrtc.preamplifier.fFixedGainFactor);
+                Assert.AreEqual(wr.webrtc.echocanceller.bEnable, wrOut.webrtc.echocanceller.bEnable);
+                Assert.AreEqual(wr.webrtc.noisesuppression.bEnable, wrOut.webrtc.noisesuppression.bEnable);
+                Assert.AreEqual(wr.webrtc.noisesuppression.nLevel, wrOut.webrtc.noisesuppression.nLevel);
+                Assert.AreEqual(wr.webrtc.gaincontroller2.bEnable, wrOut.webrtc.gaincontroller2.bEnable);
+                Assert.AreEqual(wr.webrtc.gaincontroller2.fixeddigital.fGainDB, wrOut.webrtc.gaincontroller2.fixeddigital.fGainDB);
+                Assert.AreEqual(wr.webrtc.gaincontroller2.adaptivedigital.bEnable, wrOut.webrtc.gaincontroller2.adaptivedigital.bEnable);
+                Assert.AreEqual(wr.webrtc.gaincontroller2.adaptivedigital.fHeadRoomDB, wrOut.webrtc.gaincontroller2.adaptivedigital.fHeadRoomDB);
+                Assert.AreEqual(wr.webrtc.gaincontroller2.adaptivedigital.fMaxGainDB, wrOut.webrtc.gaincontroller2.adaptivedigital.fMaxGainDB);
+                Assert.AreEqual(wr.webrtc.gaincontroller2.adaptivedigital.fInitialGainDB, wrOut.webrtc.gaincontroller2.adaptivedigital.fInitialGainDB);
+                Assert.AreEqual(wr.webrtc.gaincontroller2.adaptivedigital.fMaxGainChangeDBPerSecond, wrOut.webrtc.gaincontroller2.adaptivedigital.fMaxGainChangeDBPerSecond);
+                Assert.AreEqual(wr.webrtc.gaincontroller2.adaptivedigital.fMaxOutputNoiseLevelDBFS, wrOut.webrtc.gaincontroller2.adaptivedigital.fMaxOutputNoiseLevelDBFS);
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(pPreproc);
+            }
+
+            // TTMessage.DataToObject() round-trip: Channel (Opus & Speex VBR) and ServerProperties
+            TTMessage msg = new TTMessage();
+            msg.data = new byte[Marshal.SizeOf(typeof(TTMessage)) - Marshal.OffsetOf(typeof(TTMessage), "data").ToInt32()];
+
+            Channel chOpus = new Channel();
+            chOpus.szName = "OpusChan";
+            chOpus.audiocodec.nCodec = Codec.OPUS_CODEC;
+            chOpus.audiocodec.opus.nApplication = OpusConstants.OPUS_APPLICATION_AUDIO;
+            chOpus.audiocodec.opus.nComplexity = 5;
+            chOpus.audiocodec.opus.nSampleRate = 48000;
+            chOpus.audiocodec.opus.nChannels = 1;
+            chOpus.audiocodec.opus.nBitRate = 64000;
+            chOpus.audiocodec.opus.bDTX = true;
+            chOpus.audiocodec.opus.bFEC = true;
+            chOpus.audiocodec.opus.bVBR = true;
+            chOpus.audiocodec.opus.nTxIntervalMSec = 20;
+            chOpus.transmitUsers = new int[TeamTalkBase.TT_TRANSMITUSERS_MAX * 2];
+            chOpus.transmitUsersQueue = new int[TeamTalkBase.TT_TRANSMITQUEUE_MAX];
+
+            int chSize = Marshal.SizeOf(typeof(Channel));
+            IntPtr pCh = Marshal.AllocHGlobal(chSize);
+            try
+            {
+                Marshal.StructureToPtr(chOpus, pCh, false);
+                Marshal.Copy(pCh, msg.data, 0, chSize);
+                msg.ttType = TTType.__CHANNEL;
+                Channel chOut = (Channel)msg.DataToObject();
+                Assert.AreEqual(chOpus.szName, chOut.szName);
+                Assert.AreEqual(chOpus.audiocodec.opus.nApplication, chOut.audiocodec.opus.nApplication);
+                Assert.AreEqual(chOpus.audiocodec.opus.nComplexity, chOut.audiocodec.opus.nComplexity);
+                Assert.AreEqual(chOpus.audiocodec.opus.bDTX, chOut.audiocodec.opus.bDTX);
+
+                Channel chVbr = new Channel();
+                chVbr.szName = "VbrChan";
+                chVbr.audiocodec.nCodec = Codec.SPEEX_VBR_CODEC;
+                chVbr.audiocodec.speex_vbr.bDTX = true;
+                chVbr.audiocodec.speex_vbr.nTxIntervalMSec = 80;
+                chVbr.audiocodec.speex_vbr.bStereoPlayback = true;
+                chVbr.transmitUsers = new int[TeamTalkBase.TT_TRANSMITUSERS_MAX * 2];
+                chVbr.transmitUsersQueue = new int[TeamTalkBase.TT_TRANSMITQUEUE_MAX];
+                Marshal.StructureToPtr(chVbr, pCh, false);
+                Marshal.Copy(pCh, msg.data, 0, chSize);
+                Channel chVbrOut = (Channel)msg.DataToObject();
+                Assert.AreEqual(chVbr.audiocodec.speex_vbr.nTxIntervalMSec, chVbrOut.audiocodec.speex_vbr.nTxIntervalMSec);
+                Assert.AreEqual(chVbr.audiocodec.speex_vbr.bStereoPlayback, chVbrOut.audiocodec.speex_vbr.bStereoPlayback);
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(pCh);
+            }
+
+            ServerProperties sp = new ServerProperties();
+            sp.szServerName = "TestServer";
+            sp.nMaxUsers = 45;
+            sp.nLoginDelayMSec = 1234;
+            sp.szAccessToken = "tok123";
+            sp.uServerLogEvents = ServerLogEvent.SERVERLOGEVENT_USER_LOGGEDIN;
+            int spSize = Marshal.SizeOf(typeof(ServerProperties));
+            IntPtr pSp = Marshal.AllocHGlobal(spSize);
+            try
+            {
+                Marshal.StructureToPtr(sp, pSp, false);
+                Marshal.Copy(pSp, msg.data, 0, spSize);
+                msg.ttType = TTType.__SERVERPROPERTIES;
+                ServerProperties spOut = (ServerProperties)msg.DataToObject();
+                Assert.AreEqual(sp.szServerName, spOut.szServerName);
+                Assert.AreEqual(sp.nMaxUsers, spOut.nMaxUsers);
+                Assert.AreEqual(sp.nLoginDelayMSec, spOut.nLoginDelayMSec);
+                Assert.AreEqual(sp.szAccessToken, spOut.szAccessToken);
+                Assert.AreEqual(sp.uServerLogEvents, spOut.uServerLogEvents);
+            }
+            finally
+            {
+                Marshal.FreeHGlobal(pSp);
+            }
         }
 
         private static Channel BuildDefaultChannel(TeamTalkBase ttclient, string name)

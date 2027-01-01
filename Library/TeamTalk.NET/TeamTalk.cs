@@ -935,12 +935,17 @@ namespace BearWare
          * transmission interval unfeasible. */
         [FieldOffset(8)]
         public int nTxIntervalMSec;
+        [FieldOffset(12)]
+        private int _bStereoPlayback;
         /** @brief Playback should be done in stereo.
          *
          * @see TeamTalkBase.SetUserPosition
          * @see TeamTalkBase.SetUserStereo */
-        [FieldOffset(12)]
-        public bool bStereoPlayback;
+        public bool bStereoPlayback
+        {
+            get { return _bStereoPlayback != 0; }
+            set { _bStereoPlayback = value ? 1 : 0; }
+        }
     }
 
     /** @brief Speex audio codec settings for Variable Bitrate mode
@@ -968,10 +973,15 @@ namespace BearWare
          * allowed to output audio. Set to zero if it should be
          * ignored. */
         public int nMaxBitRate;
+        private int _bDTX;
         /** @brief Enable/disable discontinuous transmission. When
          * enabled Speex will ignore silence, so the bitrate will
          * become very low. */
-        public bool bDTX;
+        public bool bDTX
+        {
+            get { return _bDTX != 0; }
+            set { _bDTX = value ? 1 : 0; }
+        }
         /** @brief Milliseconds of audio data before each transmission.
          *
          * Speex uses 20 msec frame sizes. Recommended is 40 msec. Min
@@ -981,11 +991,16 @@ namespace BearWare
          * this interval. In most cases this makes less than 40 msec
          * transmission interval unfeasible. */        
         public int nTxIntervalMSec;
+        private int _bStereoPlayback;
         /** @brief Playback should be done in stereo.
          *
          * @see TeamTalkBase.SetUserPosition
          * @see TeamTalkBase.SetUserStereo */
-        public bool bStereoPlayback; 
+        public bool bStereoPlayback
+        {
+            get { return _bStereoPlayback != 0; }
+            set { _bStereoPlayback = value ? 1 : 0; }
+        }
     }
 
     /** @brief Speex constants for #BearWare.SpeexCodec and #BearWare.SpeexVBRCodec. */
@@ -1059,21 +1074,41 @@ namespace BearWare
         /** @brief Complexity of encoding (affects CPU usage).
          * Value from 0-10. */
         public int nComplexity;
+        private int _bFEC;
         /** @brief Forward error correction. 
          * Corrects errors if there's packetloss. */
-        public bool bFEC;
+        public bool bFEC
+        {
+            get { return _bFEC != 0; }
+            set { _bFEC = value ? 1 : 0; }
+        }
+        private int _bDTX;
         /** @brief Discontinuous transmission.
          * Enables "null" packets during silence. */
-        public bool bDTX;
+        public bool bDTX
+        {
+            get { return _bDTX != 0; }
+            set { _bDTX = value ? 1 : 0; }
+        }
         /** @brief Bitrate for encoded audio. Should be between
          * #BearWare.OpusConstants.OPUS_MIN_BITRATE and
          * #BearWare.OpusConstants.OPUS_MAX_BITRATE. */
         public int nBitRate;
+        private int _bVBR;
         /** @brief Enable variable bitrate. */
-        public bool bVBR;
+        public bool bVBR
+        {
+            get { return _bVBR != 0; }
+            set { _bVBR = value ? 1 : 0; }
+        }
+        private int _bVBRConstraint;
         /** @brief Enable constrained VBR.
          * @c bVBR must be enabled to enable this. */
-        public bool bVBRConstraint;
+        public bool bVBRConstraint
+        {
+            get { return _bVBRConstraint != 0; }
+            set { _bVBRConstraint = value ? 1 : 0; }
+        }
         /** @brief Duration of audio before each transmission. Minimum is 2 msec.
          * Recommended is 40 msec. Maximum is 500 msec.
          * 
@@ -1146,6 +1181,8 @@ namespace BearWare
     [StructLayout(LayoutKind.Explicit)]
     public struct SpeexDSP
     {
+        [FieldOffset(0)]
+        private int _bEnableAGC;
         /** @brief Whether clients who join a #BearWare.Channel should
          * enable AGC with the settings specified @a nGainLevel, @a
          * nMaxIncDBSec, @a nMaxDecDBSec and @a nMaxGainDB.
@@ -1153,8 +1190,11 @@ namespace BearWare
          * Note that AGC is not supported on ARM (iOS and Android),
          * since there's no fixed point implementation of AGC in
          * SpeexDSP. */
-        [FieldOffset(0)]
-        public bool bEnableAGC;
+        public bool bEnableAGC
+        {
+            get { return _bEnableAGC != 0; }
+            set { _bEnableAGC = value ? 1 : 0; }
+        }
         /** @brief A value from 0 to 32768. Default is 8000.
          * Value is ignored if @a bEnableAGC is FALSE. */
         [FieldOffset(4)]
@@ -1175,15 +1215,22 @@ namespace BearWare
          * Value is ignored if @a bEnableAGC is FALSE. */
         [FieldOffset(16)]
         public int nMaxGainDB;
+        [FieldOffset(20)]
+        private int _bEnableDenoise;
         /** @brief Whether clients who join the channel should automatically
          * enable denoising.  */
-        [FieldOffset(20)]
-        public bool bEnableDenoise;
+        public bool bEnableDenoise
+        {
+            get { return _bEnableDenoise != 0; }
+            set { _bEnableDenoise = value ? 1 : 0; }
+        }
         /** @brief Maximum attenuation of the noise in dB.
          * Negative value! Default value is -30. 
          * Value is ignored if @a bEnableDenoise is FALSE. */
         [FieldOffset(24)]
         public int nMaxNoiseSuppressDB;
+        [FieldOffset(28)]
+        private int _bEnableEchoCancellation;
         /** @brief Speex DSP is used for specifying how recorded audio
          * from a sound input device should be preprocessed before
          * transmission.
@@ -1202,8 +1249,11 @@ namespace BearWare
          * enable denoising and AGC for better echo cancellation.
          *
          * @see TeamTalkBase.SetSoundInputPreprocess() */
-        [FieldOffset(28)]
-        public bool bEnableEchoCancellation;
+        public bool bEnableEchoCancellation
+        {
+            get { return _bEnableEchoCancellation != 0; }
+            set { _bEnableEchoCancellation = value ? 1 : 0; }
+        }
         /** @brief Set maximum attenuation of the residual echo in dB 
          * (negative number). Default is -40.
          * Value is ignored if @a bEnableEchoCancellation is FALSE. */
@@ -1219,31 +1269,31 @@ namespace BearWare
         {
             if (set_defaults)
             {
-                bEnableAGC = SpeexDSPConstants.DEFAULT_AGC_ENABLE;
+                _bEnableAGC = SpeexDSPConstants.DEFAULT_AGC_ENABLE ? 1 : 0;
                 nGainLevel = SpeexDSPConstants.DEFAULT_AGC_GAINLEVEL;
                 nMaxIncDBSec = SpeexDSPConstants.DEFAULT_AGC_INC_MAXDB;
                 nMaxDecDBSec = SpeexDSPConstants.DEFAULT_AGC_DEC_MAXDB;
                 nMaxGainDB = SpeexDSPConstants.DEFAULT_AGC_GAINMAXDB;
 
-                bEnableDenoise = SpeexDSPConstants.DEFAULT_DENOISE_ENABLE;
+                _bEnableDenoise = SpeexDSPConstants.DEFAULT_DENOISE_ENABLE ? 1 : 0;
                 nMaxNoiseSuppressDB = SpeexDSPConstants.DEFAULT_DENOISE_SUPPRESS;
 
-                bEnableEchoCancellation = SpeexDSPConstants.DEFAULT_ECHO_ENABLE;
+                _bEnableEchoCancellation = SpeexDSPConstants.DEFAULT_ECHO_ENABLE ? 1 : 0;
                 nEchoSuppress = SpeexDSPConstants.DEFAULT_ECHO_SUPPRESS;
                 nEchoSuppressActive = SpeexDSPConstants.DEFAULT_ECHO_SUPPRESS_ACTIVE;
             }
             else
             {
-                bEnableAGC = false;
+                _bEnableAGC = 0;
                 nGainLevel = 0;
                 nMaxIncDBSec = 0;
                 nMaxDecDBSec = 0;
                 nMaxGainDB = 0;
 
-                bEnableDenoise = false;
+                _bEnableDenoise = 0;
                 nMaxNoiseSuppressDB = 0;
 
-                bEnableEchoCancellation = false;
+                _bEnableEchoCancellation = 0;
                 nEchoSuppress = 0;
                 nEchoSuppressActive = 0;
             }
@@ -1259,10 +1309,20 @@ namespace BearWare
          * #BearWare.SoundLevel.SOUND_GAIN_MAX. Default is #BearWare.SoundLevel.SOUND_GAIN_DEFAULT (no
          * gain). */
         public int nGainLevel;
+        private int _bMuteLeftSpeaker;
         /** @brief Whether to mute left speaker in stereo playback. */
-        public bool bMuteLeftSpeaker;
+        public bool bMuteLeftSpeaker
+        {
+            get { return _bMuteLeftSpeaker != 0; }
+            set { _bMuteLeftSpeaker = value ? 1 : 0; }
+        }
+        private int _bMuteRightSpeaker;
         /** @brief Whether to mute right speaker in stereo playback. */
-        public bool bMuteRightSpeaker;
+        public bool bMuteRightSpeaker
+        {
+            get { return _bMuteRightSpeaker != 0; }
+            set { _bMuteRightSpeaker = value ? 1 : 0; }
+        }
     }
 
     /** @brief WebRTC's audio preprocessor.
@@ -1281,9 +1341,14 @@ namespace BearWare
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         public struct Preamplifier
         {
+            private int _bEnable;
             /** @brief Enable pre-amplifier. Replacement for
              * TT_SetSoundInputGainLevel() */
-            public bool bEnable;
+            public bool bEnable
+            {
+                get { return _bEnable != 0; }
+                set { _bEnable = value ? 1 : 0; }
+            }
             /** @brief Gain factor. Default: 1. */
             public float fFixedGainFactor;
         }
@@ -1294,12 +1359,17 @@ namespace BearWare
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         public struct EchoCanceller
         {
+            private int _bEnable;
             /** @brief Enable WebRTC echo canceller. The WebRTC echo
              * canceller requires sound input and output devices are
              * initialized using TT_InitSoundDuplexDevices(). This is
              * because both input and output device must use the same
              * sample rate. */
-            public bool bEnable;
+            public bool bEnable
+            {
+                get { return _bEnable != 0; }
+                set { _bEnable = value ? 1 : 0; }
+            }
         }
         public EchoCanceller echocanceller;
 
@@ -1308,8 +1378,13 @@ namespace BearWare
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         public struct NoiseSuppression
         {
+            private int _bEnable;
             /** @brief Enable WebRTC noise suppression. */
-            public bool bEnable;
+            public bool bEnable
+            {
+                get { return _bEnable != 0; }
+                set { _bEnable = value ? 1 : 0; }
+            }
             /** @brief Noise suppression level. 0 = Low, 1 = Moderate,
              * 2 = High, 3 = VeryHigh. Default: 1. */
             public int nLevel;
@@ -1321,9 +1396,14 @@ namespace BearWare
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         public struct GainController2
         {
+            private int _bEnable;
             /** @brief Enable WebRTC's fixed digital gain. WebRTC's
              * automatic gain control (AGC) */
-            public bool bEnable;
+            public bool bEnable
+            {
+                get { return _bEnable != 0; }
+                set { _bEnable = value ? 1 : 0; }
+            }
             /** @brief Gain level for AGC. Only active when @c bEnable
              * is true. */
             [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
@@ -1339,9 +1419,14 @@ namespace BearWare
             [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
             public struct AdaptiveDigital
             {
+                private int _bEnable;
                 /* @brief Configuration for fine tuning gain level after echo
                  *  cancellation and noise suppression. */
-                public bool bEnable;
+                public bool bEnable
+                {
+                    get { return _bEnable != 0; }
+                    set { _bEnable = value ? 1 : 0; }
+                }
                 /** @brief Range: 0 <= x < infinite. Default: 5 dB */
                 public float fHeadRoomDB;
                 /** @brief Range: 0 < x < infinite. Default: 50 dB */
@@ -1359,6 +1444,7 @@ namespace BearWare
 
         public WebRTCAudioPreprocessor(bool set_defaults)
         {
+            this = new WebRTCAudioPreprocessor();
             if (set_defaults)
             {
                 preamplifier.bEnable = WebRTCConstants.DEFAULT_WEBRTC_PREAMPLIFIER_ENABLE;
@@ -3984,42 +4070,56 @@ namespace BearWare
         
         public object DataToObject()
         {
-            switch (ttType)
+            if (data == null)
+                return null;
+
+            GCHandle handle = GCHandle.Alloc(data, GCHandleType.Pinned);
+            try
             {
-                case TTType.__CHANNEL:
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(Channel));
-                case TTType.__CLIENTERRORMSG:
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(ClientErrorMsg));
-                case TTType.__DESKTOPINPUT:
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(DesktopInput));
-                case TTType.__FILETRANSFER:
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(FileTransfer));
-                case TTType.__MEDIAFILEINFO:
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(MediaFileInfo));
-                case TTType.__REMOTEFILE:
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(RemoteFile));
-                case TTType.__SERVERPROPERTIES:
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(ServerProperties));
-                case TTType.__SERVERSTATISTICS:
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(ServerStatistics));
-                case TTType.__TEXTMESSAGE:
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(TextMessage));
-                case TTType.__USER:
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(User));
-                case TTType.__USERACCOUNT:
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(UserAccount));
-                case TTType.__BANNEDUSER :
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(BannedUser));
-                case TTType.__TTBOOL:
-                    return Marshal.ReadInt32(TTDLL.TT_DBG_GETDATAPTR(ref this)) != 0;
-                case TTType.__INT32:
-                    return Marshal.ReadInt32(TTDLL.TT_DBG_GETDATAPTR(ref this));
-                case TTType.__STREAMTYPE :
-                    return (StreamType)Marshal.ReadInt32(TTDLL.TT_DBG_GETDATAPTR(ref this));
-                case TTType.__AUDIOINPUTPROGRESS :
-                    return Marshal.PtrToStructure(TTDLL.TT_DBG_GETDATAPTR(ref this), typeof(AudioInputProgress));
-                default:
-                    return null;
+                IntPtr ptr = handle.AddrOfPinnedObject();
+                switch (ttType)
+                {
+                    case TTType.__CHANNEL:
+                        return Marshal.PtrToStructure(ptr, typeof(Channel));
+                    case TTType.__CLIENTERRORMSG:
+                        return Marshal.PtrToStructure(ptr, typeof(ClientErrorMsg));
+                    case TTType.__DESKTOPINPUT:
+                        return Marshal.PtrToStructure(ptr, typeof(DesktopInput));
+                    case TTType.__FILETRANSFER:
+                        return Marshal.PtrToStructure(ptr, typeof(FileTransfer));
+                    case TTType.__MEDIAFILEINFO:
+                        return Marshal.PtrToStructure(ptr, typeof(MediaFileInfo));
+                    case TTType.__REMOTEFILE:
+                        return Marshal.PtrToStructure(ptr, typeof(RemoteFile));
+                    case TTType.__SERVERPROPERTIES:
+                        return Marshal.PtrToStructure(ptr, typeof(ServerProperties));
+                    case TTType.__SERVERSTATISTICS:
+                        return Marshal.PtrToStructure(ptr, typeof(ServerStatistics));
+                    case TTType.__TEXTMESSAGE:
+                        return Marshal.PtrToStructure(ptr, typeof(TextMessage));
+                    case TTType.__USER:
+                        return Marshal.PtrToStructure(ptr, typeof(User));
+                    case TTType.__USERACCOUNT:
+                        return Marshal.PtrToStructure(ptr, typeof(UserAccount));
+                    case TTType.__BANNEDUSER:
+                        return Marshal.PtrToStructure(ptr, typeof(BannedUser));
+                    case TTType.__TTBOOL:
+                        return Marshal.ReadInt32(ptr) != 0;
+                    case TTType.__INT32:
+                        return Marshal.ReadInt32(ptr);
+                    case TTType.__STREAMTYPE:
+                        return (StreamType)Marshal.ReadInt32(ptr);
+                    case TTType.__AUDIOINPUTPROGRESS:
+                        return Marshal.PtrToStructure(ptr, typeof(AudioInputProgress));
+                    case TTType.__SOUNDDEVICE:
+                        return Marshal.PtrToStructure(ptr, typeof(SoundDevice));
+                    default:
+                        return null;
+                }
+            }
+            finally
+            {
+                handle.Free();
             }
         }
     }
