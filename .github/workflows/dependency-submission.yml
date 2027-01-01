@@ -1,7 +1,6 @@
 name: Android Dependency Submission
 
 on:
-  workflow_dispatch:
   push:
     branches: [ "master" ]
 
@@ -21,10 +20,7 @@ jobs:
         distribution: 'temurin'
         java-version: '25'
 
-    # GitHub disables the dependency graph on forks by default. Keep the
-    # report as an artifact until the fork enables submission explicitly.
-    - name: Generate Android dependency graph
+    - name: Generate and submit dependency graph
       uses: gradle/actions/dependency-submission@v6
       with:
-        dependency-graph: ${{ github.event.repository.fork && vars.SUBMIT_DEPENDENCY_GRAPH != 'true' && 'generate-and-upload' || 'generate-submit-and-upload' }}
         build-root-directory: ${{github.workspace}}/Client/TeamTalkAndroid

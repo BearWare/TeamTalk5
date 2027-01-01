@@ -1,7 +1,6 @@
 name: macOS
 
 on:
-  workflow_dispatch:
   push:
     branches: [ "master" ]
   pull_request:
@@ -18,8 +17,7 @@ env:
 jobs:
   build:
     if: "!startsWith(github.head_ref, 'debug') || startsWith(github.head_ref, 'debug-macos')"
-    # Keep the universal build, but avoid the congested ARM64 pool on forks.
-    runs-on: ${{ vars.MACOS_RUNNER || (github.event.repository.fork && 'macos-26-intel') || 'macos-26' }}
+    runs-on: macos-26
 
     steps:
     - name: Checkout
@@ -58,13 +56,13 @@ jobs:
       shell: bash
       run: >-
         make CMAKE_EXTRA="-G Ninja
-        -DWEBRTC_FETCH_PATH=${{runner.temp}}/webrtc
-        -DTOOLCHAIN_INSTALL_PREFIX=${{runner.temp}}/toolchain-install
+        -DWEBRTC_FETCH_PATH=${{runner.workspace}}/webrtc
+        -DTOOLCHAIN_INSTALL_PREFIX=${{runner.workspace}}/toolchain-install
         -DFEATURE_PORTAUDIO=OFF
         -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2_PERF=OFF
         -DBUILD_TEAMTALK_CLIENT_QTTEAMTALK_PRODUCT=ON
         -DBUILD_TEAMTALK_DOCUMENTATION_TEAMTALKSDK=OFF
-        -DCMAKE_INSTALL_PREFIX=${{runner.temp}}/install"
+        -DCMAKE_INSTALL_PREFIX=${{runner.workspace}}/install"
         -C Build mac
 
     - name: Start TeamTalk Standard Server
@@ -96,10 +94,10 @@ jobs:
     - name: Build debug TeamTalk using prebuilt toolchain
       working-directory: ${{github.workspace}}
       shell: bash
-      run: make CONFIGTYPE=debug CMAKE_EXTRA="-DTOOLCHAIN_INSTALL_PREFIX=${{runner.temp}}/toolchain-install -DTOOLCHAIN_BUILD_EXTERNALPROJECTS=OFF -DFEATURE_PORTAUDIO=OFF -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2=ON -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2_PERF=OFF -DBUILD_TEAMTALK_DOCUMENTATION_TEAMTALKSDK=OFF -DCMAKE_INSTALL_PREFIX=${{runner.temp}}/install" -C Build mac
+      run: make CONFIGTYPE=debug CMAKE_EXTRA="-DTOOLCHAIN_INSTALL_PREFIX=${{runner.workspace}}/toolchain-install -DTOOLCHAIN_BUILD_EXTERNALPROJECTS=OFF -DFEATURE_PORTAUDIO=OFF -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2=ON -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2_PERF=OFF -DBUILD_TEAMTALK_DOCUMENTATION_TEAMTALKSDK=OFF -DCMAKE_INSTALL_PREFIX=${{runner.workspace}}/install" -C Build mac
 
     - name: Upload TeamTalk SDK artifact
       uses: actions/upload-artifact@v7
       with:
         name: teamtalksdk-macos
-        path: ${{runner.temp}}/install
+        path: ${{runner.workspace}}/install

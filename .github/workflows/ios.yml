@@ -1,7 +1,6 @@
 name: iOS
 
 on:
-  workflow_dispatch:
   push:
     branches: [ "master" ]
   pull_request:
@@ -11,7 +10,6 @@ jobs:
   build:
     if: "!startsWith(github.head_ref, 'debug') || startsWith(github.head_ref, 'debug-ios')"
     strategy:
-      max-parallel: 2
       matrix:
         include:
           - name: iOS arm64
@@ -27,9 +25,7 @@ jobs:
             cmakesysroot: iphonesimulator
             outputarch: x86_64-simulator
 
-    # Use the Intel pool on forks to avoid ARM64 queue starvation.
-    # The SDK targets are set by the matrix, independently of the host.
-    runs-on: ${{ vars.MACOS_RUNNER || (github.event.repository.fork && 'macos-26-intel') || 'macos-26' }}
+    runs-on: macos-26
 
     steps:
     - name: Checkout
@@ -43,12 +39,12 @@ jobs:
       working-directory: ${{github.workspace}}/Build
       run: >-
         make CMAKE_EXTRA="-G Ninja
-        -DWEBRTC_FETCH_PATH=${{runner.temp}}/webrtc
+        -DWEBRTC_FETCH_PATH=${{runner.workspace}}/webrtc
         -DCMAKE_OSX_ARCHITECTURES=${{ matrix.cmakearch }}
         -DCMAKE_OSX_SYSROOT=${{ matrix.cmakesysroot }}
         -DBUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2=OFF
-        -DTOOLCHAIN_INSTALL_PREFIX=${{runner.temp}}/toolchain-${{ matrix.outputarch }}
-        -DCMAKE_INSTALL_PREFIX=${{runner.temp}}/install-${{ matrix.outputarch }}"
+        -DTOOLCHAIN_INSTALL_PREFIX=${{runner.workspace}}/toolchain-${{ matrix.outputarch }}
+        -DCMAKE_INSTALL_PREFIX=${{runner.workspace}}/install-${{ matrix.outputarch }}"
         BUILDDIR=build-${{ matrix.outputarch }} ios-build
 
     - name: Install TeamTalk SDK
@@ -58,42 +54,45 @@ jobs:
     - name: Create architecture-specific library
       working-directory: ${{github.workspace}}
       run: >-
-        libtool -static -o ${{runner.temp}}/install-${{ matrix.outputarch }}/Library/TeamTalk_DLL/libTeamTalk5-${{ matrix.outputarch }}.a
+        libtool -static -o ${{runner.workspace}}/install-${{ matrix.outputarch }}/Library/TeamTalk_DLL/libTeamTalk5-${{ matrix.outputarch }}.a
         Library/TeamTalk_DLL/${{ matrix.outputarch }}/libTeamTalk5.a
-        ${{runner.temp}}/toolchain-${{ matrix.outputarch }}/speex/lib/libspeex.a
-        ${{runner.temp}}/toolchain-${{ matrix.outputarch }}/speexdsp/lib/libspeexdsp.a
-        ${{runner.temp}}/toolchain-${{ matrix.outputarch }}/opus/lib/libopus.a
-        ${{runner.temp}}/toolchain-${{ matrix.outputarch }}/libvpx/lib/libvpx.a
-        ${{runner.temp}}/toolchain-${{ matrix.outputarch }}/ace/lib/libACE.a
-        ${{runner.temp}}/toolchain-${{ matrix.outputarch }}/ace/lib/libACE_SSL.a
-        ${{runner.temp}}/toolchain-${{ matrix.outputarch }}/ace/lib/libACE_INet.a
-        ${{runner.temp}}/toolchain-${{ matrix.outputarch }}/ace/lib/libACE_INet_SSL.a
-        ${{runner.temp}}/toolchain-${{ matrix.outputarch }}/openssl/lib/libcrypto.a
-        ${{runner.temp}}/toolchain-${{ matrix.outputarch }}/openssl/lib/libssl.a
-        ${{runner.temp}}/toolchain-${{ matrix.outputarch }}/webrtc/obj/modules/audio_processing/libteamtalk.a
+        ${{runner.workspace}}/toolchain-${{ matrix.outputarch }}/speex/lib/libspeex.a
+        ${{runner.workspace}}/toolchain-${{ matrix.outputarch }}/speexdsp/lib/libspeexdsp.a
+        ${{runner.workspace}}/toolchain-${{ matrix.outputarch }}/opus/lib/libopus.a
+        ${{runner.workspace}}/toolchain-${{ matrix.outputarch }}/libvpx/lib/libvpx.a
+        ${{runner.workspace}}/toolchain-${{ matrix.outputarch }}/ace/lib/libACE.a
+        ${{runner.workspace}}/toolchain-${{ matrix.outputarch }}/ace/lib/libACE_SSL.a
+        ${{runner.workspace}}/toolchain-${{ matrix.outputarch }}/ace/lib/libACE_INet.a
+        ${{runner.workspace}}/toolchain-${{ matrix.outputarch }}/ace/lib/libACE_INet_SSL.a
+        ${{runner.workspace}}/toolchain-${{ matrix.outputarch }}/openssl/lib/libcrypto.a
+        ${{runner.workspace}}/toolchain-${{ matrix.outputarch }}/openssl/lib/libssl.a
+        ${{runner.workspace}}/toolchain-${{ matrix.outputarch }}/webrtc/obj/modules/audio_processing/libteamtalk.a
 
     - name: Upload architecture artifact
       uses: actions/upload-artifact@v7
       with:
         name: teamtalksdk-ios-${{ matrix.outputarch }}
-        path: ${{runner.temp}}/install-${{ matrix.outputarch }}
+        path: ${{runner.workspace}}/install-${{ matrix.outputarch }}
 
   lipo:
     needs: build
     permissions:
-      contents: read
-      pull-requests: read
       security-events: write
       packages: read
 
-    runs-on: ${{ vars.MACOS_RUNNER || (github.event.repository.fork && 'macos-26-intel') || 'macos-26' }}
+    runs-on: macos-latest
 
     steps:
     - name: Checkout
       uses: actions/checkout@v7
 
+    - name: Initialize CodeQL
+      uses: github/codeql-action/init@v4
+      with:
+        languages: swift
+        build-mode: manual
+
     - name: Check for source changes
-      if: github.event_name != 'workflow_dispatch'
       uses: dorny/paths-filter@v4
       id: changes
       with:
@@ -102,13 +101,6 @@ jobs:
             - 'Library/TeamTalk_DLL/**'
             - 'Client/iTeamTalk/**'
             - '.github/workflows/ios.yml'
-
-    - name: Initialize CodeQL
-      if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.src == 'true'
-      uses: github/codeql-action/init@v4
-      with:
-        languages: swift
-        build-mode: manual
 
     - name: Download ARM64 artifact
       uses: actions/download-artifact@v8
@@ -146,7 +138,7 @@ jobs:
         path: ${{github.workspace}}
 
     - name: Build iTeamTalk client
-      if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.src == 'true'
+      if: steps.changes.outputs.src == 'true'
       working-directory: ${{github.workspace}}
       run: >-
         xcodebuild -project Client/iTeamTalk/iTeamTalk.xcodeproj
@@ -158,7 +150,7 @@ jobs:
         COMPILER_INDEX_STORE_ENABLE=NO
 
     - name: Perform CodeQL Analysis
-      if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.src == 'true'
+      if: steps.changes.outputs.src == 'true'
       uses: github/codeql-action/analyze@v4
       with:
         category: "/language:swift"
