@@ -182,7 +182,7 @@
 "Connection lost" = "Соединение потеряно";
 
 /* server entry */
-"Copy" = "Copy";
+"Copy" = "Копировать";
 
 /* server entry */
 "Country" = "Страна";
@@ -225,7 +225,7 @@
 "Encrypted" = "С шифрованием";
 
 /* serverlist */
-"Enter Join Code" = "Enter Join Code";
+"Enter Join Code" = "Ввести Код Присоединения";
 
 /* Dialog message */
 "Enter Password" = "Введите Пароль";
@@ -277,7 +277,7 @@
 "Join channel" = "Присоединиться к каналу";
 
 /* server entry */
-"Join Code: %@" = "Join Code: %@";
+"Join Code: %@" = "Код Присоединения: %@";
 
 /* preferences */
 "Join Root Channel" = "Присоединиться К Главному Каналу";
@@ -324,7 +324,7 @@
 "Media file vs. voice volume" = "Громкость медиафайла относительно голоса";
 
 /* accessibility label */
-"Message" = "Message";
+"Message" = "Сообщение";
 
 /* server entry */
 "Message of the Day" = "Сообщение Дня";
@@ -387,13 +387,13 @@
 "No password" = "Нет пароля";
 
 /* serverlist */
-"No server found" = "No server found";
+"No server found" = "Сервер не найден";
 
 /* create channel */
 "No Voice Activation" = "Не Разрешена Голосовая Активация";
 
 /* default nickname */
-"Noname" = "Без Имени";
+"Noname" = "Нет Имени";
 
 /* serverlist */
 "Official server" = "Официальный сервер";
@@ -488,7 +488,7 @@
 "Public server" = "Публичный сервер";
 
 /* accessibility label */
-"Push to Talk" = "Push to Talk";
+"Push to Talk" = "Говорить";
 
 /* preferences */
 "Push To Talk Lock" = "Блокировать кнопку Говорить";
@@ -646,7 +646,7 @@
 "Turn off screen when holding phone near ear" = "Выключать экран при поднесении телефона к уху";
 
 /* serverlist */
-"Type Join Code" = "Type Join Code";
+"Type Join Code" = "Введите Код Присоединения";
 
 /* text field hint
    text message */
@@ -671,7 +671,7 @@
 "User female" = "Пользователь женщина";
 
 /* accessibility label */
-"User ID" = "User ID";
+"User ID" = "ID пользователя";
 
 /* preferences */
 "User Joins Channel" = "Пользователь Присоединяется К Каналу";
