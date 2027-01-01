@@ -64,7 +64,7 @@
     <item id="163">%s đã đăng nhập</item>
     <item id="164">%s đã đăng xuất</item>
     <item id="165">Sự kiện của người dùng</item>
-    <item id="166">Người dùng đăng nhập</item>
+    <item id="166">Người dùng đã đăng nhập</item>
     <item id="167">Người dùng đã đăng xuất</item>
     <item id="168">Người dùng đã tham gia kênh</item>
     <item id="169">Người dùng đã rời khỏi kênh</item>
@@ -104,7 +104,7 @@
     <item id="205">Thay đổi trạng thái</item>
     <item id="206">%s đã thay đổi &quot;Phát trực tiếp tệp phương tiện&quot; thành: %s</item>
     <item id="207">%s đã thay đổi &quot;Theo dõi tin nhắn của người dùng&quot; thành: %s</item>
-    <item id="209">Thông tin</item>
+    <item id="209">Giới thiệu</item>
     <item id="210">%s đã thay đổi &quot;Theo dõi tin nhắn từ kênh&quot; thành: %s</item>
     <item id="211">%s đã thay đổi &quot;Theo dõi giọng nói&quot; thành: %s</item>
     <item id="212">Hiển thị</item>
@@ -411,7 +411,7 @@
     <item id="539">Đã có trong kênh</item>
     <item id="540">Kênh đã tồn tại</item>
     <item id="541">Không tìm thấy kênh</item>
-    <item id="542">Không tìm thấy</item>
+    <item id="542">Không tìm thấy lệnh chặn</item>
     <item id="543">Không tìm thấy tệp được chia sẻ</item>
     <item id="544">Mở tệp không thành công</item>
     <item id="545">Tài khoản không được tìm thấy</item>
@@ -440,7 +440,7 @@
     <item id="568">Sử dụng đầu vào âm thanh: %s</item>
     <item id="569">Sử dụng đầu ra âm thanh: %s</item>
     <item id="570">Kênh</item>
-    <item id="571">Người dùng đăng nhập</item>
+    <item id="571">Người dùng đã đăng nhập</item>
     <item id="572">Người dùng đã đăng xuất</item>
     <item id="573">Đã gửi tin nhắn riêng tư</item>
     <item id="574">Đã gửi tin nhắn trên kênh</item>
@@ -746,7 +746,7 @@
     <item id="1513">Phát trực tiếp tệp phương tiện</item>
     <item id="1514">Tự động điều chỉnh độ khuếch đại của micro</item>
     <item id="1515">Làm mới lại thiết bị</item>
-    <item id="1516">Không được phép ghi âm thanh (không được phép lưu vào ổ đĩa)</item>
+    <item id="1516">Không cho phép ghi âm hoặc lưu âm thanh vào ổ đĩa</item>
     <item id="1519">Mất gói âm thanh của tệp phương tiện</item>
     <item id="1520">Cập nhật đồng hồ đo mức âm thanh</item>
     <item id="1523">Lưu trữ các cuộc trò chuyện bằng tin nhắn</item>
@@ -763,7 +763,7 @@
     <item id="1537">Âm lượng tệp phương tiện so với âm lượng giọng nói</item>
     <item id="1538">Nhập tệp .tt (&amp;I)</item>
     <item id="1539">Hiển thị tên người dùng thay vì biệt danh</item>
-    <item id="1540">Tên máy khách</item>
+    <item id="1540">Tên ứng dụng</item>
     <item id="1543">Bật / tắt các thông báo sự kiện chuyển văn bản thành giọng nói</item>
     <item id="1546">Thuộc tính tài khoản người dùng</item>
     <item id="1547">Chống gửi lệnh dồn dập</item>

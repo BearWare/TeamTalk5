@@ -494,7 +494,7 @@
     <string name="weblogin_prop_title_reset_web_login_id">Đặt lại ID đăng nhập BearWare.dk</string>
     <string name="text_bearwarelogin_success">%1$s, tên người dùng %2$s của bạn đã được xác nhận</string>
     <string name="text_bearwarelogin_failed">Không xác thực được tên người dùng %1$s (%2$s)</string>
-    <string name="text_weblogin_authfailure">Đăng nhập web BearWare.dk không thể xác thực được. Kiểm tra Đăng nhập web BearWare.dk trong tùy chọn</string>
+    <string name="text_weblogin_authfailure">Không thể xác thực đăng nhập web BearWare.dk. Hãy kiểm tra thông tin đăng nhập trong phần Tùy chọn.</string>
     <string name="editmsg">Tin nhắn:</string>
     <string name="filepathlab">Tệp:</string>
     <string name="channamelab">Tên kênh:</string>
@@ -502,7 +502,7 @@
     <string name="chantopiclab">Chủ đề kênh:</string>
     <string name="chanoppswlab">Mật khẩu quản trị viên kênh:</string>
     <string name="maxuserslab">Số lượng người dùng tối đa:</string>
-    <string name="diskquotalab">Hạn mức ổ cứng:</string>
+    <string name="diskquotalab">Hạn mức dung lượng:</string>
     <string name="bwidlab">Tên người dùng:</string>
     <string name="bwpswlab">Mật khẩu:</string>
     <string name="ttversion">TeamTalk v</string>
@@ -522,9 +522,9 @@
     <string name="user_state_operator">Quản trị viên kênh</string>
     <string name="user_state_admin">Quản trị viên</string>
     <string name="user_state_selected">Đã chọn để di chuyển </string>
-    <string name="pref_title_userloggedin_icon">Người dùng đăng nhập</string>
+    <string name="pref_title_userloggedin_icon">Người dùng đã đăng nhập</string>
     <string name="pref_summary_userloggedin_icon">Phát âm thanh khi người dùng đăng nhập</string>
-    <string name="pref_title_userloggedoff_icon">Người dùng đăng xuất</string>
+    <string name="pref_title_userloggedoff_icon">Người dùng đã đăng xuất</string>
     <string name="pref_summary_userloggedoff_icon">Phát âm thanh khi người dùng đăng xuất</string>
     <string name="pref_title_channel_message_sent_audio_icon">Đã gửi tin nhắn kênh</string>
     <string name="pref_summary_channel_message_sent_audio_icon">Phát âm thanh khi tin nhắn kênh được gửi</string>

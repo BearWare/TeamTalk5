@@ -104,7 +104,7 @@ namespace TeamTalkApp.NET
                 case "Channels": return "Kênh";
                 case "Clear": return "Xóa hết";
                 case "Client": return "Máy khách";
-                case "Client Name": return "Tên máy khách";
+                case "Client Name": return "Tên ứng dụng";
                 case "Close Desktop": return "Đóng màn hình chia sẻ";
                 case "Close Video": return "Đóng video";
                 case "Codec": return "Bộ mã hóa";
@@ -121,7 +121,7 @@ namespace TeamTalkApp.NET
                 case "Create Channel": return "Tạo kênh";
                 case "Create/Join New Channel": return "Tạo hoặc tham gia kênh mới";
                 case "Default": return "Mặc định";
-                case "Default User": return "Người dùng bình thường";
+                case "Default User": return "Người dùng mặc định";
                 case "Delete Account": return "Xóa tài khoản";
                 case "Delete Channel": return "Xóa kênh";
                 case "Delete channel: ": return "Xóa kênh: ";

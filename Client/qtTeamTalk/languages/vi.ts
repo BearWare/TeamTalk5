@@ -1278,7 +1278,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="250"/>
         <source>Channel Disk Quota</source>
-        <translation>Hạn mức lưu chữ của kênh</translation>
+        <translation>Hạn mức dung lượng của kênh</translation>
     </message>
 </context>
 <context>
@@ -1342,7 +1342,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattextlist.cpp" line="177"/>
         <source>Disk quota: %1</source>
-        <translation>Hạn mức ổ đĩa: %1</translation>
+        <translation>Hạn mức dung lượng: %1</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="212"/>
@@ -1501,7 +1501,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopaccess.ui" line="66"/>
         <source>Here it is possible to automatically give desktop access to a selected group of users on a server. This way it is not required to click &quot;Allow Desktop Access&quot; every time a user logs on.</source>
-        <translation>Tại đây, có thể tự động cấp quyền điều khiển màn hình cho một nhóm người dùng đã chọn trên máy chủ. Bằng cách này, không cần phải nhấp vào &quot;Cho phép truy cập&quot; mỗi khi người dùng đăng nhập.</translation>
+        <translation>Tại đây, có thể tự động cấp quyền điều khiển màn hình cho một nhóm người dùng đã chọn trên máy chủ. Bằng cách này, không cần phải nhấp vào “Cho phép điều khiển màn hình” mỗi khi người dùng đăng nhập.</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="78"/>
@@ -1531,7 +1531,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopaccess.ui" line="153"/>
         <source>Enable desktop access to users with username</source>
-        <translation>Cho phép điều khiển màn hình cho người dùng bằng tên người dùng</translation>
+        <translation>Cho phép điều khiển màn hình theo tên người dùng</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="179"/>
@@ -1862,7 +1862,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../filetransferdlg.cpp" line="103"/>
         <source>%1/second, last second %2</source>
-        <translation>%1/giây, giây cuối %2</translation>
+        <translation>%1/giây, giây vừa qua: %2</translation>
     </message>
     <message>
         <location filename="../filetransferdlg.cpp" line="130"/>
@@ -3477,7 +3477,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2153"/>
         <source>Banned Users in Channel %1</source>
-        <translation>Người dùng đã bị cấm trong Kênh %1</translation>
+        <translation>Người dùng bị chặn trong kênh %1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2129"/>
@@ -3606,7 +3606,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2430"/>
         <source>Command flooding prevented by server</source>
-        <translation>Ngăn chặn quá tải lệnh từ máy chủ</translation>
+        <translation>Máy chủ đã chặn việc gửi lệnh dồn dập</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2436"/>
@@ -4273,18 +4273,18 @@ Tin nhắn trong ngày: %2</translation>
     <message>
         <location filename="../mainwindow.cpp" line="3245"/>
         <source>%1 is requesting desktop access</source>
-        <translation>%1 đang yêu cầu quyền truy cập chia sẻ màn hình</translation>
+        <translation>%1 đang yêu cầu quyền điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3251"/>
         <location filename="../mainwindow.cpp" line="5092"/>
         <source>%1 granted desktop access</source>
-        <translation>%1 đã được cấp quyền chia sẻ màn hình</translation>
+        <translation>%1 đã được cấp quyền điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3257"/>
         <source>%1 retracted desktop access</source>
-        <translation>%1 đã rút lại quyền truy cập chia sẻ màn hình</translation>
+        <translation>%1 đã thu hồi quyền điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3295"/>
@@ -5189,7 +5189,7 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../onlineusers.ui" line="20"/>
         <location filename="../onlineusersdlg.cpp" line="111"/>
         <source>Users Currently on Server</source>
-        <translation>Người dùng hiện tại đang ở trên máy chủ</translation>
+        <translation>Người dùng đang ở trên máy chủ</translation>
     </message>
     <message>
         <location filename="../onlineusers.ui" line="26"/>
@@ -5704,7 +5704,7 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../preferences.ui" line="968"/>
         <location filename="../preferences.ui" line="2005"/>
         <source>Video Capture</source>
-        <translation>Video</translation>
+        <translation>Quay video</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="975"/>
@@ -5809,7 +5809,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="1331"/>
         <source>Enable echo cancellation (remove echo from speakers)</source>
-        <translation>Cho phép loại bỏ tiếng vang (loại bỏ tiếng vang từ loa)</translation>
+        <translation>Bật khử tiếng vọng từ loa</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1338"/>
@@ -7392,7 +7392,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="95"/>
         <source>User logged in</source>
-        <translation>Người dùng đăng nhập</translation>
+        <translation>Người dùng đã đăng nhập</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="97"/>
@@ -7437,7 +7437,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="113"/>
         <source>User left channel</source>
-        <translation>Người dùng đã rời kênh</translation>
+        <translation>Người dùng đã rời khỏi kênh</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="115"/>
@@ -7572,7 +7572,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverproperties.ui" line="263"/>
         <source>Video TX max</source>
-        <translation>Video TX tối đa</translation>
+        <translation>Tốc độ gửi video tối đa</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="256"/>
@@ -7581,27 +7581,27 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../serverproperties.ui" line="337"/>
         <location filename="../serverproperties.ui" line="364"/>
         <source>KBytes/sec (0 = disabled)</source>
-        <translation>KByte/giây (0 = bị vô hiệu hóa)</translation>
+        <translation>KB/giây (0 = tắt)</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="236"/>
         <source>Voice TX max</source>
-        <translation>Giọng nói TX tối đa</translation>
+        <translation>Tốc độ gửi giọng nói tối đa</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="344"/>
         <source>Total TX max</source>
-        <translation>Tổng TX tối đa</translation>
+        <translation>Tổng tốc độ gửi tối đa</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="317"/>
         <source>Desktop TX max</source>
-        <translation>Chia sẻ màn hình tối đa</translation>
+        <translation>Tốc độ gửi màn hình tối đa</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="290"/>
         <source>Media File TX max</source>
-        <translation>Tệp phương tiện TX tối đa</translation>
+        <translation>Tốc độ gửi tệp phương tiện tối đa</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="374"/>
@@ -7697,7 +7697,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="114"/>
         <source>KBytes received</source>
-        <translation>KB đã nhận</translation>
+        <translation>KB đã nhận</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="114"/>
@@ -7735,42 +7735,42 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverstatsdlg.cpp" line="54"/>
         <source>Total RX/TX</source>
-        <translation>Tổng RX/TX</translation>
+        <translation>Tổng nhận/gửi</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="57"/>
         <source>Voice RX/TX</source>
-        <translation>RX/TX Giọng nói</translation>
+        <translation>Giọng nói nhận/gửi</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="60"/>
         <source>Video RX/TX</source>
-        <translation>RX/TX Video</translation>
+        <translation>Video nhận/gửi</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="63"/>
         <source>Media File RX/TX</source>
-        <translation>Phương tiện Tệp RX/TX</translation>
+        <translation>Tệp phương tiện nhận/gửi</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="66"/>
         <source>Desktop RX/TX</source>
-        <translation>RX/TX màn hình</translation>
+        <translation>Dữ liệu chia sẻ màn hình nhận/gửi</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="78"/>
         <source>Throughput RX/TX</source>
-        <translation>Lưu lượng RX/TX</translation>
+        <translation>Tốc độ nhận/gửi</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="78"/>
         <source>KBytes/sec</source>
-        <translation>KB/sec</translation>
+        <translation>KB/giây</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="87"/>
         <source>Files RX/TX</source>
-        <translation>Tệp RX/TX</translation>
+        <translation>Tệp nhận/gửi</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="90"/>
@@ -7860,7 +7860,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../soundeventsmodel.cpp" line="105"/>
         <source>User logged in</source>
-        <translation>Người dùng đăng nhập</translation>
+        <translation>Người dùng đã đăng nhập</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="107"/>
@@ -7870,12 +7870,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../soundeventsmodel.cpp" line="109"/>
         <source>User joined channel</source>
-        <translation>Người dùng tham gia kênh</translation>
+        <translation>Người dùng đã tham gia kênh</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="111"/>
         <source>User left channel</source>
-        <translation>Người dùng rời khỏi kênh</translation>
+        <translation>Người dùng đã rời khỏi kênh</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="113"/>
@@ -7935,7 +7935,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../soundeventsmodel.cpp" line="135"/>
         <source>Desktop access request</source>
-        <translation>Yêu cầu truy cập màn hình</translation>
+        <translation>Yêu cầu quyền điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="137"/>
@@ -8157,7 +8157,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../statusbareventsmodel.cpp" line="109"/>
         <source>User logged in</source>
-        <translation>Người dùng đăng nhập</translation>
+        <translation>Người dùng đã đăng nhập</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="83"/>
@@ -8177,7 +8177,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../statusbareventsmodel.cpp" line="115"/>
         <source>User left channel</source>
-        <translation>Người dùng đã rời kênh</translation>
+        <translation>Người dùng đã rời khỏi kênh</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="119"/>
@@ -8602,7 +8602,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../ttseventsmodel.cpp" line="123"/>
         <source>User logged in</source>
-        <translation>Người dùng đăng nhập</translation>
+        <translation>Người dùng đã đăng nhập</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="97"/>
@@ -9219,7 +9219,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountsmodel.cpp" line="69"/>
         <source>Default User</source>
-        <translation>Người dùng bình thường</translation>
+        <translation>Người dùng mặc định</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="71"/>
@@ -9258,7 +9258,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../userdesktopwidget.cpp" line="251"/>
         <source>Retract &amp;Desktop Access</source>
-        <translation>Rút lại quyền truy cập Máy tính (&amp;D)</translation>
+        <translation>Thu hồi quyền điều khiển màn hình (&amp;D)</translation>
     </message>
     <message>
         <location filename="../userdesktopwidget.cpp" line="253"/>
@@ -10124,7 +10124,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../settings.h" line="513"/>
         <source>Disk quota: {quota}</source>
-        <translation>Hạn mức ổ đĩa: {quota}</translation>
+        <translation>Hạn mức dung lượng: {quota}</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="201"/>
@@ -10409,7 +10409,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utilui.cpp" line="243"/>
         <location filename="../utilui.cpp" line="244"/>
         <source>Disk Quota</source>
-        <translation>Hạn mức ổ đĩa</translation>
+        <translation>Hạn mức dung lượng</translation>
     </message>
 </context>
 <context>
