@@ -95,8 +95,21 @@ void TextMessageDlg::init(const User& user)
             this, &TextMessageDlg::slotSendMsg);
     slotUpdateUser(user);
     slotTextChanged();
+    loadPersistentHistory(user);
 
     m_local_typing_id = startTimer(LOCAL_TYPING_DELAY);
+}
+
+void TextMessageDlg::loadPersistentHistory(const User& user)
+{
+    if (!isPersistentUserLogEnabled(user))
+        return;
+
+    QString folder = ttSettings->value(SETTINGS_MEDIASTORAGE_USERLOGFOLDER).toString();
+    QString path = getPersistentUserLogPath(folder, user);
+    QStringList lines = readRecentLogLines(path);
+    if (!lines.isEmpty())
+        m_history->addHistoryLines(lines);
 }
 
 TextMessageDlg::~TextMessageDlg()
@@ -223,9 +236,15 @@ void TextMessageDlg::newMsg(const MyTextMessage& msg, bool store)
             if(TT_GetUser(ttInst, m_userid, &user))
             {
                 if(!m_logFile.isOpen())
-                    openLogFile(m_logFile, folder, getDisplayName(user) + ".ulog");
+                {
+                    if (isPersistentUserLogEnabled(user))
+                        openPersistentLogFile(m_logFile, getPersistentUserLogPath(folder, user));
+                    else
+                        openLogFile(m_logFile, folder, getDisplayName(user) + ".ulog");
+                }
             }
-            writeLogEntry(m_logFile, line);
+            if(m_logFile.isOpen())
+                writeLogEntry(m_logFile, line);
         }
     }
     break;

@@ -33,6 +33,7 @@ public:
 
     virtual QString addTextMessage(const MyTextMessage& msg) = 0;
     virtual void addLogMessage(const QString& msg) = 0;
+    virtual void addHistoryLines(const QStringList& lines) = 0;
 
     virtual bool hasFocus() const = 0;
     virtual void setFocus() = 0;
@@ -53,6 +54,7 @@ public:
 
     QString addTextMessage(const MyTextMessage& msg) override;
     void addLogMessage(const QString& msg) override;
+    void addHistoryLines(const QStringList& lines) override;
     bool hasFocus() const override { return QPlainTextEdit::hasFocus(); }
     void setFocus() override { QPlainTextEdit::setFocus(); }
     void updateTranslation() override;

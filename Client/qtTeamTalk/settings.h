@@ -519,6 +519,8 @@
 #define SETTINGS_MEDIASTORAGE_STREAMTYPES_DEFAULT   STREAMTYPE_VOICE
 #define SETTINGS_MEDIASTORAGE_CHANLOGFOLDER         "media-storage/channellog-folder"
 #define SETTINGS_MEDIASTORAGE_USERLOGFOLDER         "media-storage/userlog-folder"
+#define SETTINGS_MEDIASTORAGE_USERLOG_WEBLOGIN_PERSIST          "media-storage/userlog-weblogin-persist"
+#define SETTINGS_MEDIASTORAGE_USERLOG_WEBLOGIN_PERSIST_DEFAULT  false
 
 #define SETTINGS_STREAMMEDIA_FILENAME               "stream-media/%1_stream-media-filename"
 #define SETTINGS_STREAMMEDIA_LOOP                   "stream-media/stream-media-file-loop"

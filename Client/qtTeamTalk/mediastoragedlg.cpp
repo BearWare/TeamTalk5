@@ -53,6 +53,8 @@ MediaStorageDlg::MediaStorageDlg(QWidget * parent/* = 0*/)
             this, &MediaStorageDlg::slotSetChanLogFolder);
     connect(ui.usertextToolButton, &QAbstractButton::clicked,
             this, &MediaStorageDlg::slotSetUserLogFolder);
+    connect(ui.usertextEdit, &QLineEdit::textChanged,
+            this, &MediaStorageDlg::slotUpdateUI);
 
     ui.affComboBox->addItem("Wave-format", AFF_WAVE_FORMAT);
     ui.affComboBox->addItem("Ogg-format", AFF_CHANNELCODEC_FORMAT);
@@ -86,6 +88,8 @@ MediaStorageDlg::MediaStorageDlg(QWidget * parent/* = 0*/)
     ui.audiopathEdit->setText(ttSettings->value(SETTINGS_MEDIASTORAGE_AUDIOFOLDER).toString());
     ui.chanlogEdit->setText(ttSettings->value(SETTINGS_MEDIASTORAGE_CHANLOGFOLDER).toString());
     ui.usertextEdit->setText(ttSettings->value(SETTINGS_MEDIASTORAGE_USERLOGFOLDER).toString());
+    ui.webloginHistoryCheckBox->setChecked(ttSettings->value(SETTINGS_MEDIASTORAGE_USERLOG_WEBLOGIN_PERSIST,
+                                                             SETTINGS_MEDIASTORAGE_USERLOG_WEBLOGIN_PERSIST_DEFAULT).toBool());
 
     slotUpdateUI();
 }
@@ -176,6 +180,9 @@ void MediaStorageDlg::accept()
             return;
     }
     ttSettings->setValue(SETTINGS_MEDIASTORAGE_USERLOGFOLDER, folder);
+    ttSettings->setValueOrClear(SETTINGS_MEDIASTORAGE_USERLOG_WEBLOGIN_PERSIST,
+                                ui.webloginHistoryCheckBox->isChecked(),
+                                SETTINGS_MEDIASTORAGE_USERLOG_WEBLOGIN_PERSIST_DEFAULT);
 
     QDialog::accept();
 }
@@ -218,4 +225,5 @@ void MediaStorageDlg::slotUpdateUI()
 {
     ui.voicestreamCheckBox->setEnabled(ui.singleCheckBox->isChecked() || ui.multipleCheckBox->isChecked());
     ui.mediafileCheckBox->setEnabled(ui.singleCheckBox->isChecked() || ui.multipleCheckBox->isChecked());
+    ui.webloginHistoryCheckBox->setEnabled(!ui.usertextEdit->text().trimmed().isEmpty());
 }
