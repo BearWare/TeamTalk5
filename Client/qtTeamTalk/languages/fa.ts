@@ -2096,12 +2096,12 @@ p, li { white-space: pre-wrap; }
         <translation>کلیدهای تغییردهنده, (مانند Option, Control, Command و Shift) باید با سایر کلیدها ترکیب شوند.</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="314"/>
+        <location filename="../keycompdlg.cpp" line="321"/>
         <source>Invalid key combination</source>
         <translation>ترکیب کلید اشتباه است</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="315"/>
+        <location filename="../keycompdlg.cpp" line="322"/>
         <source>macOS does not support only modifier keys, i.e. Cmd, Option and Shift must be used in combination with other non-modifier keys.</source>
         <translation>سیستم‌عاملِ مک  فقط از کلیدهای چندگانه پشتیبانی نمی‌کند, یعنی Cmd, Option و Shift باید با سایرِ کلیدهای غیرچندگانه ترکیب شوند.</translation>
     </message>
@@ -2159,7 +2159,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="224"/>
         <location filename="../mainwindow.ui" line="249"/>
         <location filename="../mainwindow.ui" line="252"/>
-        <location filename="../mainwindow.cpp" line="3561"/>
+        <location filename="../mainwindow.cpp" line="3589"/>
         <source>Microphone gain</source>
         <translation>میکروفون</translation>
     </message>
@@ -2192,7 +2192,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="760"/>
         <location filename="../mainwindow.ui" line="1962"/>
-        <location filename="../mainwindow.cpp" line="7675"/>
+        <location filename="../mainwindow.cpp" line="7705"/>
         <source>&amp;Video</source>
         <translation>&amp;ویدیو</translation>
     </message>
@@ -2250,13 +2250,13 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1032"/>
-        <location filename="../mainwindow.cpp" line="7683"/>
+        <location filename="../mainwindow.cpp" line="7713"/>
         <source>&amp;Desktops</source>
         <translation>&amp;دسکتاپ</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="399"/>
-        <location filename="../mainwindow.cpp" line="3428"/>
+        <location filename="../mainwindow.cpp" line="3456"/>
         <source>&amp;Files</source>
         <translation>&amp;فایل</translation>
     </message>
@@ -2365,7 +2365,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1647"/>
-        <location filename="../mainwindow.cpp" line="2811"/>
+        <location filename="../mainwindow.cpp" line="2839"/>
         <source>&amp;Exit</source>
         <translation>&amp;خروج</translation>
     </message>
@@ -3291,7 +3291,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1104"/>
-        <location filename="../mainwindow.cpp" line="2923"/>
+        <location filename="../mainwindow.cpp" line="2951"/>
         <source>Firewall exception</source>
         <translation>استثنای فایروال</translation>
     </message>
@@ -3336,10 +3336,10 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="1376"/>
         <location filename="../mainwindow.cpp" line="1414"/>
         <location filename="../mainwindow.cpp" line="1415"/>
-        <location filename="../mainwindow.cpp" line="3300"/>
-        <location filename="../mainwindow.cpp" line="3354"/>
-        <location filename="../mainwindow.cpp" line="5235"/>
-        <location filename="../mainwindow.cpp" line="6243"/>
+        <location filename="../mainwindow.cpp" line="3328"/>
+        <location filename="../mainwindow.cpp" line="3382"/>
+        <location filename="../mainwindow.cpp" line="5263"/>
+        <location filename="../mainwindow.cpp" line="6273"/>
         <source>root</source>
         <translation>لابی</translation>
     </message>
@@ -3376,334 +3376,334 @@ p, li { white-space: pre-wrap; }
         <translation>یک کاربر ناشناس شما را از کانال بیرون کرد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1507"/>
-        <location filename="../mainwindow.cpp" line="5814"/>
+        <location filename="../mainwindow.cpp" line="1521"/>
+        <location filename="../mainwindow.cpp" line="5842"/>
         <source>Failed to download file %1</source>
         <translation>فایل %1 دانلود نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1511"/>
-        <location filename="../mainwindow.cpp" line="6781"/>
+        <location filename="../mainwindow.cpp" line="1525"/>
+        <location filename="../mainwindow.cpp" line="6811"/>
         <source>Failed to upload file %1</source>
         <translation>فایل %1 آپلود نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1524"/>
+        <location filename="../mainwindow.cpp" line="1538"/>
         <source>Failed to initialize sound input device</source>
         <translation>دستگاه ورودی صدا راه‌اندازی نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1526"/>
+        <location filename="../mainwindow.cpp" line="1540"/>
         <source>Failed to initialize sound output device</source>
         <translation>دستگاه خروجی صدا راه‌اندازی نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1528"/>
+        <location filename="../mainwindow.cpp" line="1542"/>
         <source>Failed to initialize audio codec</source>
         <translation>مبدل صوتی راه‌اندازی نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1535"/>
+        <location filename="../mainwindow.cpp" line="1549"/>
         <source>Internal message queue overloaded</source>
         <translation>صف پیام داخلی قادر به پردازش پیام‌های جدید نیست</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1541"/>
+        <location filename="../mainwindow.cpp" line="1555"/>
         <source>Internal Error</source>
         <translation>خطای داخلی</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1567"/>
+        <location filename="../mainwindow.cpp" line="1581"/>
         <source>Streaming from %1 started</source>
         <translation>%1 فایل استریم کرد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1591"/>
+        <location filename="../mainwindow.cpp" line="1605"/>
         <source>Error streaming media file to channel</source>
         <translation>خطای استریم</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1595"/>
+        <location filename="../mainwindow.cpp" line="1609"/>
         <source>Started streaming media file to channel</source>
         <translation>استریم فایل شروع شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1598"/>
+        <location filename="../mainwindow.cpp" line="1612"/>
         <source>Finished streaming media file to channel</source>
         <translation>استریم فایل به پایان رسید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1605"/>
+        <location filename="../mainwindow.cpp" line="1619"/>
         <source>Aborted streaming media file to channel</source>
         <translation>استریم فایل لغو شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1656"/>
-        <location filename="../mainwindow.cpp" line="1684"/>
+        <location filename="../mainwindow.cpp" line="1670"/>
+        <location filename="../mainwindow.cpp" line="1698"/>
         <source>New video session from %1</source>
         <translation>نشست ویدیویی جدید از %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1709"/>
+        <location filename="../mainwindow.cpp" line="1723"/>
         <source>New desktop session from %1</source>
         <translation>نشست دسکتاپ جدید از %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1736"/>
+        <location filename="../mainwindow.cpp" line="1750"/>
         <source>Your desktop session was cancelled</source>
         <translation>نشست دسکتاپ شما لغو شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1747"/>
+        <location filename="../mainwindow.cpp" line="1761"/>
         <source>Writing audio file %1 for %2</source>
         <translation>در حال نوشتن فایل صوتی %1 برای %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1752"/>
+        <location filename="../mainwindow.cpp" line="1766"/>
         <source>Failed to write audio file %1 for %2</source>
         <translation>فایل صوتی %1 برای %2 نوشته نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1757"/>
+        <location filename="../mainwindow.cpp" line="1771"/>
         <source>Finished writing to audio file %1</source>
         <translation>نوشتن فایل صوتی %1 به پایان رسید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1761"/>
+        <location filename="../mainwindow.cpp" line="1775"/>
         <source>Aborted audio file %1</source>
         <translation>فایل صوتی %1 لغو شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2153"/>
+        <location filename="../mainwindow.cpp" line="2181"/>
         <source>Banned Users in Channel %1</source>
         <translation>کاربران محروم‌شده از کانال %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2129"/>
+        <location filename="../mainwindow.cpp" line="2157"/>
         <source>Cannot join channel %1</source>
         <translation>خطای پیوستن به %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2214"/>
+        <location filename="../mainwindow.cpp" line="2242"/>
         <source>Using sound input: %1</source>
         <translation>دستگاه ورودی صدا: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2214"/>
+        <location filename="../mainwindow.cpp" line="2242"/>
         <source>Using sound output: %2</source>
         <translation>دستگاه خروجی صدا: %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2231"/>
+        <location filename="../mainwindow.cpp" line="2259"/>
         <source>Connecting to %1 TCP port %2 UDP port %3</source>
         <translation>در حال اتصال به %1 , TCP: %2 , UDP: %3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2039"/>
-        <location filename="../mainwindow.cpp" line="2040"/>
+        <location filename="../mainwindow.cpp" line="2067"/>
+        <location filename="../mainwindow.cpp" line="2068"/>
         <source>Connected to %1</source>
         <translation>وارد %1 شُدید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2352"/>
-        <location filename="../mainwindow.cpp" line="3484"/>
+        <location filename="../mainwindow.cpp" line="2380"/>
+        <location filename="../mainwindow.cpp" line="3512"/>
         <source>Error</source>
         <translation>خطا</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2358"/>
+        <location filename="../mainwindow.cpp" line="2386"/>
         <source>Syntax error</source>
         <translation>خطای ساختاری</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2360"/>
+        <location filename="../mainwindow.cpp" line="2388"/>
         <source>Unknown command</source>
         <translation>دستور ناشناخته است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2362"/>
+        <location filename="../mainwindow.cpp" line="2390"/>
         <source>The server uses a protocol which is incompatible with the client instance</source>
         <translation>نسخۀ کلاینت با پروتکل سِروِر سازگار نیست</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2364"/>
+        <location filename="../mainwindow.cpp" line="2392"/>
         <source>Unknown audio codec</source>
         <translation>مبدل صوتی ناشناخته است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2366"/>
+        <location filename="../mainwindow.cpp" line="2394"/>
         <source>This client is not compatible with the server, so the action cannot be performed.</source>
         <translation>این کلاینت با سِروِر سازگار نیست, بنابراین این عمل قابل انجام نیست.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2369"/>
+        <location filename="../mainwindow.cpp" line="2397"/>
         <source>The username is invalid</source>
         <translation>نام کاربری اشتباه است</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="4613"/>
-        <location filename="../mainwindow.cpp" line="6052"/>
-        <location filename="../mainwindow.cpp" line="6366"/>
+        <location filename="../mainwindow.cpp" line="4641"/>
+        <location filename="../mainwindow.cpp" line="6082"/>
+        <location filename="../mainwindow.cpp" line="6396"/>
         <source>&amp;OK</source>
         <translation>&amp;تأیید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1467"/>
-        <location filename="../mainwindow.cpp" line="1486"/>
-        <location filename="../mainwindow.cpp" line="7004"/>
+        <location filename="../mainwindow.cpp" line="1471"/>
+        <location filename="../mainwindow.cpp" line="1497"/>
+        <location filename="../mainwindow.cpp" line="7034"/>
         <source>You</source>
         <translation>شما</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2375"/>
-        <location filename="../mainwindow.cpp" line="2408"/>
-        <location filename="../mainwindow.cpp" line="2415"/>
+        <location filename="../mainwindow.cpp" line="2403"/>
+        <location filename="../mainwindow.cpp" line="2436"/>
+        <location filename="../mainwindow.cpp" line="2443"/>
         <source>Login error</source>
         <translation>خطای ورود</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2395"/>
+        <location filename="../mainwindow.cpp" line="2423"/>
         <source>Join channel error</source>
         <translation>خطای پیوستن به کانال</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2409"/>
+        <location filename="../mainwindow.cpp" line="2437"/>
         <source>Banned from server</source>
         <translation>از سِروِر محروم هستید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2413"/>
+        <location filename="../mainwindow.cpp" line="2441"/>
         <source>Command not authorized</source>
         <translation>دستور مجاز نیست</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2416"/>
+        <location filename="../mainwindow.cpp" line="2444"/>
         <source>Maximum number of users on server exceeded</source>
         <translation>سِروِر پر است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2418"/>
+        <location filename="../mainwindow.cpp" line="2446"/>
         <source>Maximum disk usage exceeded</source>
         <translation>فضای آپلود کافی نیست</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2420"/>
+        <location filename="../mainwindow.cpp" line="2448"/>
         <source>Maximum number of users in channel exceeded</source>
         <translation>کانال پر است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2422"/>
+        <location filename="../mainwindow.cpp" line="2450"/>
         <source>Incorrect channel operator password</source>
         <translation>رمز اپراتور اشتباه است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2428"/>
+        <location filename="../mainwindow.cpp" line="2456"/>
         <source>The maximum number of channels has been exceeded</source>
         <translation>تعداد کانال‌ها زیاد است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2430"/>
+        <location filename="../mainwindow.cpp" line="2458"/>
         <source>Command flooding prevented by server</source>
         <translation>ارسال دستورات پیاپی توسط سِروِر مسدود شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2436"/>
+        <location filename="../mainwindow.cpp" line="2464"/>
         <source>Already logged in</source>
         <translation>قبلا وارد شده‌اید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2438"/>
+        <location filename="../mainwindow.cpp" line="2466"/>
         <source>Cannot perform action because client is currently not logged in</source>
         <translation>باید ابتدا کلاینت شما وارد سِروِر شود تا بتوانید این کار را انجام دهید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2441"/>
+        <location filename="../mainwindow.cpp" line="2469"/>
         <source>Cannot join the same channel twice</source>
         <translation>نمی‌توانید دو‌بار وارد کانال شوید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2443"/>
+        <location filename="../mainwindow.cpp" line="2471"/>
         <source>Channel already exists</source>
         <translation>کانال تکراری است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2449"/>
+        <location filename="../mainwindow.cpp" line="2477"/>
         <source>User not found</source>
         <translation>کاربر پیدا نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2452"/>
+        <location filename="../mainwindow.cpp" line="2480"/>
         <source>Server failed to open file</source>
         <translation>فایل اجرا نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2454"/>
+        <location filename="../mainwindow.cpp" line="2482"/>
         <source>The login service is currently unavailable</source>
         <translation>سرویس ورود فعلا در دسترس نیست</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2456"/>
+        <location filename="../mainwindow.cpp" line="2484"/>
         <source>This channel cannot be hidden</source>
         <translation>این کانال را نمیتوان مخفی کرد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2458"/>
+        <location filename="../mainwindow.cpp" line="2486"/>
         <source>Channel not found</source>
         <translation>کانال پیدا نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2460"/>
+        <location filename="../mainwindow.cpp" line="2488"/>
         <source>Cannot leave channel because not in channel.</source>
         <translation>شما در این کانال نیستید, بنابراین نمیتوانید آن را ترک کنید.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2462"/>
+        <location filename="../mainwindow.cpp" line="2490"/>
         <source>Banned user not found</source>
         <translation>کاربرِ محروم‌شده پیدا نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2464"/>
+        <location filename="../mainwindow.cpp" line="2492"/>
         <source>File transfer not found</source>
         <translation>انتقال فایل پیدا نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2466"/>
+        <location filename="../mainwindow.cpp" line="2494"/>
         <source>User account not found</source>
         <translation>حساب کاربری پیدا نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2468"/>
+        <location filename="../mainwindow.cpp" line="2496"/>
         <source>File not found</source>
         <translation>فایل پیدا نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2470"/>
+        <location filename="../mainwindow.cpp" line="2498"/>
         <source>File already exists</source>
         <translation>فایل تکراری است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2472"/>
+        <location filename="../mainwindow.cpp" line="2500"/>
         <source>File sharing is disabled</source>
         <translation>اشتراکِ فایل غیرفعال است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2474"/>
+        <location filename="../mainwindow.cpp" line="2502"/>
         <source>Channel has active users</source>
         <translation>کانال خالی نیست</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2479"/>
+        <location filename="../mainwindow.cpp" line="2507"/>
         <source>Unknown error occured</source>
         <translation>خطایی ناشناخته رخ داده است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2486"/>
+        <location filename="../mainwindow.cpp" line="2514"/>
         <source>The server reported an error:</source>
         <translation>خطای سِروِر:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4489"/>
+        <location filename="../mainwindow.cpp" line="4517"/>
         <source>No Sound Device</source>
         <translation>عدم استفاده از دستگاه صوتی</translation>
     </message>
@@ -3716,17 +3716,17 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="794"/>
         <location filename="../mainwindow.cpp" line="969"/>
         <location filename="../mainwindow.cpp" line="1000"/>
-        <location filename="../mainwindow.cpp" line="2912"/>
-        <location filename="../mainwindow.cpp" line="4577"/>
-        <location filename="../mainwindow.cpp" line="5391"/>
-        <location filename="../mainwindow.cpp" line="5828"/>
-        <location filename="../mainwindow.cpp" line="6103"/>
-        <location filename="../mainwindow.cpp" line="6332"/>
-        <location filename="../mainwindow.cpp" line="6352"/>
-        <location filename="../mainwindow.cpp" line="6748"/>
-        <location filename="../mainwindow.cpp" line="7790"/>
-        <location filename="../mainwindow.cpp" line="7876"/>
-        <location filename="../mainwindow.cpp" line="7900"/>
+        <location filename="../mainwindow.cpp" line="2940"/>
+        <location filename="../mainwindow.cpp" line="4605"/>
+        <location filename="../mainwindow.cpp" line="5419"/>
+        <location filename="../mainwindow.cpp" line="5856"/>
+        <location filename="../mainwindow.cpp" line="6133"/>
+        <location filename="../mainwindow.cpp" line="6362"/>
+        <location filename="../mainwindow.cpp" line="6382"/>
+        <location filename="../mainwindow.cpp" line="6778"/>
+        <location filename="../mainwindow.cpp" line="7820"/>
+        <location filename="../mainwindow.cpp" line="7906"/>
+        <location filename="../mainwindow.cpp" line="7930"/>
         <source>&amp;Yes</source>
         <translation>&amp;بله</translation>
     </message>
@@ -3734,285 +3734,285 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="795"/>
         <location filename="../mainwindow.cpp" line="970"/>
         <location filename="../mainwindow.cpp" line="1001"/>
-        <location filename="../mainwindow.cpp" line="2913"/>
-        <location filename="../mainwindow.cpp" line="4578"/>
-        <location filename="../mainwindow.cpp" line="5392"/>
-        <location filename="../mainwindow.cpp" line="5829"/>
-        <location filename="../mainwindow.cpp" line="6104"/>
-        <location filename="../mainwindow.cpp" line="6333"/>
-        <location filename="../mainwindow.cpp" line="6353"/>
-        <location filename="../mainwindow.cpp" line="6749"/>
-        <location filename="../mainwindow.cpp" line="7791"/>
-        <location filename="../mainwindow.cpp" line="7877"/>
-        <location filename="../mainwindow.cpp" line="7901"/>
+        <location filename="../mainwindow.cpp" line="2941"/>
+        <location filename="../mainwindow.cpp" line="4606"/>
+        <location filename="../mainwindow.cpp" line="5420"/>
+        <location filename="../mainwindow.cpp" line="5857"/>
+        <location filename="../mainwindow.cpp" line="6134"/>
+        <location filename="../mainwindow.cpp" line="6363"/>
+        <location filename="../mainwindow.cpp" line="6383"/>
+        <location filename="../mainwindow.cpp" line="6779"/>
+        <location filename="../mainwindow.cpp" line="7821"/>
+        <location filename="../mainwindow.cpp" line="7907"/>
+        <location filename="../mainwindow.cpp" line="7931"/>
         <source>&amp;No</source>
         <translation>&amp;خیر</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3291"/>
-        <location filename="../mainwindow.cpp" line="3303"/>
+        <location filename="../mainwindow.cpp" line="3319"/>
+        <location filename="../mainwindow.cpp" line="3331"/>
         <source>Joined classroom channel %1</source>
         <translation>وارد کلاس درس %1 شُدید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3345"/>
-        <location filename="../mainwindow.cpp" line="3357"/>
+        <location filename="../mainwindow.cpp" line="3373"/>
+        <location filename="../mainwindow.cpp" line="3385"/>
         <source>Left classroom channel %1</source>
         <translation>کلاس درس %1 را ترک کردید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3349"/>
-        <location filename="../mainwindow.cpp" line="3361"/>
+        <location filename="../mainwindow.cpp" line="3377"/>
+        <location filename="../mainwindow.cpp" line="3389"/>
         <source>Left channel %1</source>
         <translation>%1 را ترک کردید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4972"/>
+        <location filename="../mainwindow.cpp" line="5000"/>
         <source>Voice for %1 disabled</source>
         <translation>صدای %1 قطع شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4974"/>
+        <location filename="../mainwindow.cpp" line="5002"/>
         <source>Voice for %1 enabled</source>
         <translation>صدای %1 وصل شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4991"/>
+        <location filename="../mainwindow.cpp" line="5019"/>
         <source>Media files for %1 disabled</source>
         <translation>استریم‌های %1 قطع شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4993"/>
+        <location filename="../mainwindow.cpp" line="5021"/>
         <source>Media files for %1 enabled</source>
         <translation>استریم‌های %1 وصل شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5009"/>
+        <location filename="../mainwindow.cpp" line="5037"/>
         <source>Master volume disabled</source>
         <translation>اسپیکر خاموش</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5014"/>
+        <location filename="../mainwindow.cpp" line="5042"/>
         <source>Master volume enabled</source>
         <translation>اسپیکر روشن</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5146"/>
+        <location filename="../mainwindow.cpp" line="5174"/>
         <source>Voice volume for %1 increased to %2%</source>
         <translation>صدای %1 %2% شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5159"/>
+        <location filename="../mainwindow.cpp" line="5187"/>
         <source>Voice volume for %1 decreased to %2%</source>
         <translation>صدای %1 %2% شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5172"/>
+        <location filename="../mainwindow.cpp" line="5200"/>
         <source>Media files volume for %1 increased to %2%</source>
         <translation>صدای استریم‌های %1 %2% شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5185"/>
+        <location filename="../mainwindow.cpp" line="5213"/>
         <source>Media files volume for %1 decreased to %2%</source>
         <translation>صدای استریم‌های %1 %2% شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5204"/>
+        <location filename="../mainwindow.cpp" line="5232"/>
         <source>%1 selected for move</source>
         <translation>%1 انتخاب شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5236"/>
-        <location filename="../mainwindow.cpp" line="5240"/>
+        <location filename="../mainwindow.cpp" line="5264"/>
+        <location filename="../mainwindow.cpp" line="5268"/>
         <source>Selected users has been moved to channel %1</source>
         <translation>کاربران به %1 منتقل شدند</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5832"/>
+        <location filename="../mainwindow.cpp" line="5860"/>
         <source>Delete %1 files</source>
         <translation>حذف %1 فایل</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2345"/>
-        <location filename="../mainwindow.cpp" line="2346"/>
+        <location filename="../mainwindow.cpp" line="2373"/>
+        <location filename="../mainwindow.cpp" line="2374"/>
         <source>Server configuration saved</source>
         <translation>تنظیمات سِروِر ذخیره شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5870"/>
+        <location filename="../mainwindow.cpp" line="5898"/>
         <source>Specify User Account</source>
         <translation>تعیین حساب کاربری</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5917"/>
+        <location filename="../mainwindow.cpp" line="5945"/>
         <source>Ascending</source>
         <translation>صعودی</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5917"/>
+        <location filename="../mainwindow.cpp" line="5945"/>
         <source>Descending</source>
         <translation>نزولی</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5919"/>
+        <location filename="../mainwindow.cpp" line="5947"/>
         <source>&amp;Name (%1)</source>
         <translation>&amp;نام (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5925"/>
+        <location filename="../mainwindow.cpp" line="5953"/>
         <source>&amp;Size (%1)</source>
         <translation>&amp;حجم (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5931"/>
+        <location filename="../mainwindow.cpp" line="5959"/>
         <source>&amp;Owner (%1)</source>
         <translation>&amp;آپلود‌کننده (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5937"/>
+        <location filename="../mainwindow.cpp" line="5965"/>
         <source>&amp;Upload Date (%1)</source>
         <translation>&amp;تاریخ آپلود (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6190"/>
+        <location filename="../mainwindow.cpp" line="6220"/>
         <source>Administrator</source>
         <comment>For female</comment>
         <translation>مدیر</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6190"/>
+        <location filename="../mainwindow.cpp" line="6220"/>
         <source>Administrator</source>
         <comment>For male and neutral</comment>
         <translation>مدیر</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6194"/>
+        <location filename="../mainwindow.cpp" line="6224"/>
         <source>User</source>
         <comment>For female</comment>
         <translation>کاربر</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6194"/>
+        <location filename="../mainwindow.cpp" line="6224"/>
         <source>User</source>
         <comment>For male and neutral</comment>
         <translation>کاربر</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6201"/>
+        <location filename="../mainwindow.cpp" line="6231"/>
         <source>Selected for move</source>
         <comment>For female</comment>
         <translation>انتخاب شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6201"/>
+        <location filename="../mainwindow.cpp" line="6231"/>
         <source>Selected for move</source>
         <comment>For male and neutral</comment>
         <translation>انتخاب شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6204"/>
+        <location filename="../mainwindow.cpp" line="6234"/>
         <source>Channel operator</source>
         <comment>For female</comment>
         <translation>اپراتور</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6204"/>
+        <location filename="../mainwindow.cpp" line="6234"/>
         <source>Channel operator</source>
         <comment>For male and neutral</comment>
         <translation>اپراتور</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6212"/>
+        <location filename="../mainwindow.cpp" line="6242"/>
         <source>Available</source>
         <comment>For female</comment>
         <translation>آنلاین</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6212"/>
+        <location filename="../mainwindow.cpp" line="6242"/>
         <source>Available</source>
         <comment>For male and neutral</comment>
         <translation>آنلاین</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6215"/>
+        <location filename="../mainwindow.cpp" line="6245"/>
         <source>Away</source>
         <comment>For female</comment>
         <translation>دور</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6215"/>
+        <location filename="../mainwindow.cpp" line="6245"/>
         <source>Away</source>
         <comment>For male and neutral</comment>
         <translation>دور</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6583"/>
+        <location filename="../mainwindow.cpp" line="6613"/>
         <source>Resume Stream</source>
         <translation>ادامۀ استریم</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6640"/>
-        <location filename="../mainwindow.cpp" line="6658"/>
+        <location filename="../mainwindow.cpp" line="6670"/>
+        <location filename="../mainwindow.cpp" line="6688"/>
         <source>&amp;Play</source>
         <translation>&amp;پخش</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6645"/>
+        <location filename="../mainwindow.cpp" line="6675"/>
         <source>&amp;Pause</source>
         <translation>&amp;مکث</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5769"/>
-        <location filename="../mainwindow.cpp" line="6660"/>
+        <location filename="../mainwindow.cpp" line="5797"/>
+        <location filename="../mainwindow.cpp" line="6690"/>
         <source>Duration: %1</source>
         <translation>مدت‌زمان: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6650"/>
-        <location filename="../mainwindow.cpp" line="6663"/>
+        <location filename="../mainwindow.cpp" line="6680"/>
+        <location filename="../mainwindow.cpp" line="6693"/>
         <source>Audio format: %1</source>
         <translation>فرمت صدا: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6651"/>
-        <location filename="../mainwindow.cpp" line="6664"/>
+        <location filename="../mainwindow.cpp" line="6681"/>
+        <location filename="../mainwindow.cpp" line="6694"/>
         <source>Video format: %1</source>
         <translation>فرمت ویدیو: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6668"/>
+        <location filename="../mainwindow.cpp" line="6698"/>
         <source>File name: %1</source>
         <translation>نام فایل: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6677"/>
-        <location filename="../mainwindow.cpp" line="6683"/>
-        <location filename="../mainwindow.cpp" line="6690"/>
+        <location filename="../mainwindow.cpp" line="6707"/>
+        <location filename="../mainwindow.cpp" line="6713"/>
+        <location filename="../mainwindow.cpp" line="6720"/>
         <source>%1 %</source>
         <translation>%1 درصد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7677"/>
+        <location filename="../mainwindow.cpp" line="7707"/>
         <source>&amp;Video (%1)</source>
         <translation>&amp;ویدیو (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7685"/>
+        <location filename="../mainwindow.cpp" line="7715"/>
         <source>&amp;Desktops (%1)</source>
         <translation>&amp;دسکتاپ (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7875"/>
+        <location filename="../mainwindow.cpp" line="7905"/>
         <source>A new version of %1 is available: %2. Do you wish to open the download page now?</source>
         <translation>نسخۀ جدیدِ %1 منتشر شد: %2. مایلید آن را دانلود کنید؟</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7880"/>
+        <location filename="../mainwindow.cpp" line="7910"/>
         <source>New version available</source>
         <translation>هشدارِ نسخۀ جدید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7887"/>
+        <location filename="../mainwindow.cpp" line="7917"/>
         <source>New version available: %1<byte value="xd"/>
 You can download it on the page below:<byte value="xd"/>
 %2</source>
@@ -4021,17 +4021,17 @@ You can download it on the page below:<byte value="xd"/>
 %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7899"/>
+        <location filename="../mainwindow.cpp" line="7929"/>
         <source>A new beta version of %1 is available: %2. Do you wish to open the download page now?</source>
         <translation>بتای جدیدِ %1 منتشر شد: %2. مایلید آن را دانلود کنید؟</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7904"/>
+        <location filename="../mainwindow.cpp" line="7934"/>
         <source>New beta version available</source>
         <translation>هشدارِ بتای جدید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7911"/>
+        <location filename="../mainwindow.cpp" line="7941"/>
         <source>New beta version available: %1<byte value="xd"/>
 You can download it on the page below:<byte value="xd"/>
 %2</source>
@@ -4040,12 +4040,12 @@ You can download it on the page below:<byte value="xd"/>
 %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8013"/>
+        <location filename="../mainwindow.cpp" line="8043"/>
         <source>No available voices found for Text-To-Speech</source>
         <translation>صدایی برای متن-به-گفتار پیدا نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2809"/>
+        <location filename="../mainwindow.cpp" line="2837"/>
         <source>&amp;Restore</source>
         <translation>&amp;بازیابی</translation>
     </message>
@@ -4071,9 +4071,9 @@ You can download it on the page below:<byte value="xd"/>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="817"/>
-        <location filename="../mainwindow.cpp" line="4614"/>
-        <location filename="../mainwindow.cpp" line="6053"/>
-        <location filename="../mainwindow.cpp" line="6367"/>
+        <location filename="../mainwindow.cpp" line="4642"/>
+        <location filename="../mainwindow.cpp" line="6083"/>
+        <location filename="../mainwindow.cpp" line="6397"/>
         <source>&amp;Cancel</source>
         <translation>&amp;لغو</translation>
     </message>
@@ -4121,692 +4121,697 @@ Message of the day: %2</source>
 پیام روز: %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1530"/>
+        <location filename="../mainwindow.cpp" line="1544"/>
         <source>Audio preprocessor failed to initialize</source>
         <translation>پیش‌پردازشگر صوتی راه‌اندازی نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1532"/>
+        <location filename="../mainwindow.cpp" line="1546"/>
         <source>An audio effect could not be applied on the sound device</source>
         <translation>اِعمالِ افکتِ صوتی روی دستگاهِ صدا ناموفق بود</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1789"/>
+        <location filename="../mainwindow.cpp" line="1803"/>
         <source>New sound device available: %1. Refresh sound devices to discover new device.</source>
         <translation>دستگاه صوتی جدیدی در دسترس است: %1. برای شناسایی دستگاه جدید, از دکمۀ تازه‌سازی دستگاه‌های صوتی استفاده کنید.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1794"/>
+        <location filename="../mainwindow.cpp" line="1816"/>
+        <source>Sound device unplugged: %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="1821"/>
         <source>Sound device removed: %1.</source>
         <translation>دستگاه صوتی %1 حذف شد.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2224"/>
+        <location filename="../mainwindow.cpp" line="2252"/>
         <source>Failed to setup encryption settings</source>
         <translation>تنظیمات رمزگذاری انجام نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2253"/>
-        <location filename="../mainwindow.cpp" line="2254"/>
+        <location filename="../mainwindow.cpp" line="2281"/>
+        <location filename="../mainwindow.cpp" line="2282"/>
         <source>Disconnected from %1</source>
         <translation>از %1 رفتید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2253"/>
-        <location filename="../mainwindow.cpp" line="2254"/>
+        <location filename="../mainwindow.cpp" line="2281"/>
+        <location filename="../mainwindow.cpp" line="2282"/>
         <source>Disconnected from server</source>
         <translation>از سِروِر رفتید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2299"/>
-        <location filename="../mainwindow.cpp" line="2300"/>
+        <location filename="../mainwindow.cpp" line="2327"/>
+        <location filename="../mainwindow.cpp" line="2328"/>
         <source>Files in channel</source>
         <translation> , </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2375"/>
+        <location filename="../mainwindow.cpp" line="2403"/>
         <source>Incorrect username or password. Try again.</source>
         <translation>نام کاربری یا رمز عبور اشتباه است. دوباره امتحان کنید.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2395"/>
+        <location filename="../mainwindow.cpp" line="2423"/>
         <source>Incorrect channel password. Try again.</source>
         <translation>رمز کانال اشتباه است. دوباره امتحان کنید.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2411"/>
+        <location filename="../mainwindow.cpp" line="2439"/>
         <source>Banned from channel</source>
         <translation>از کانال محرومید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2424"/>
+        <location filename="../mainwindow.cpp" line="2452"/>
         <source>Maximum number of logins per IP-address exceeded</source>
         <translation>تعداد زیادی اتصال از یک آدرس IP وجود دارد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2426"/>
+        <location filename="../mainwindow.cpp" line="2454"/>
         <source>Maximum bitrate for audio codec exceeded</source>
         <translation>نرخ بیت فشرده‌ساز صوتی از حد مجاز فراتر رفته است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2432"/>
+        <location filename="../mainwindow.cpp" line="2460"/>
         <source>Maximum number of file transfers exceeded</source>
         <translation>تعداد انتقال فایل‌ها به حداکثر رسیده‌است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2602"/>
+        <location filename="../mainwindow.cpp" line="2630"/>
         <source>Voice transmission failed</source>
         <translation>انتقال صدا انجام نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2706"/>
+        <location filename="../mainwindow.cpp" line="2734"/>
         <source>Trying to reconnect to %1 port %2</source>
         <translation>در حال تلاش مجدد برای اتصال به %1 %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2911"/>
+        <location filename="../mainwindow.cpp" line="2939"/>
         <source>Do you wish to add %1 to the Windows Firewall exception list?</source>
         <translation>مایلید %1 را به لیست استثناهای فایروال ویندوز اضافه کنید?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2924"/>
+        <location filename="../mainwindow.cpp" line="2952"/>
         <source>Failed to add %1 to Windows Firewall exceptions.</source>
         <translation>%1 به استثنائات فایروال ویندوز اضافه نشد.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3015"/>
+        <location filename="../mainwindow.cpp" line="3043"/>
         <source>Private messages</source>
         <translation>پیام شخصی</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3020"/>
-        <location filename="../mainwindow.cpp" line="7014"/>
+        <location filename="../mainwindow.cpp" line="3048"/>
+        <location filename="../mainwindow.cpp" line="7044"/>
         <source>Channel messages</source>
         <translation>پیام کانال</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3025"/>
+        <location filename="../mainwindow.cpp" line="3053"/>
         <source>Broadcast messages</source>
         <translation>پیام همگانی</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3030"/>
-        <location filename="../mainwindow.cpp" line="7027"/>
+        <location filename="../mainwindow.cpp" line="3058"/>
+        <location filename="../mainwindow.cpp" line="7057"/>
         <source>Voice</source>
         <translation>صدا</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3035"/>
-        <location filename="../mainwindow.cpp" line="7040"/>
+        <location filename="../mainwindow.cpp" line="3063"/>
+        <location filename="../mainwindow.cpp" line="7070"/>
         <source>Video</source>
         <translation>ویدیو</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3045"/>
+        <location filename="../mainwindow.cpp" line="3073"/>
         <source>Desktop input</source>
         <translation>ورودی دسکتاپ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3050"/>
-        <location filename="../mainwindow.cpp" line="7066"/>
+        <location filename="../mainwindow.cpp" line="3078"/>
+        <location filename="../mainwindow.cpp" line="7096"/>
         <source>Media files</source>
         <translation>استریم‌ها</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3055"/>
+        <location filename="../mainwindow.cpp" line="3083"/>
         <source>Intercept private messages</source>
         <translation>شنود پیام شخصی</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3060"/>
+        <location filename="../mainwindow.cpp" line="3088"/>
         <source>Intercept channel messages</source>
         <translation>شنود پیام کانال</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3065"/>
+        <location filename="../mainwindow.cpp" line="3093"/>
         <source>Intercept voice</source>
         <translation>شنود صدا</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3070"/>
+        <location filename="../mainwindow.cpp" line="3098"/>
         <source>Intercept video capture</source>
         <translation>شنود ویدیو</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3075"/>
+        <location filename="../mainwindow.cpp" line="3103"/>
         <source>Intercept desktop</source>
         <translation>شنود دسکتاپ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3080"/>
+        <location filename="../mainwindow.cpp" line="3108"/>
         <source>Intercept media files</source>
         <translation>شنود استریم</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3245"/>
+        <location filename="../mainwindow.cpp" line="3273"/>
         <source>%1 is requesting desktop access</source>
         <translation>%1 درخواست دسترسی به دسکتاپ را دارد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3251"/>
-        <location filename="../mainwindow.cpp" line="5092"/>
+        <location filename="../mainwindow.cpp" line="3279"/>
+        <location filename="../mainwindow.cpp" line="5120"/>
         <source>%1 granted desktop access</source>
         <translation>%1 اجازۀ دسترسی به دسکتاپ را صادر کرد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3257"/>
+        <location filename="../mainwindow.cpp" line="3285"/>
         <source>%1 retracted desktop access</source>
         <translation>%1 اجازۀ دسترسی به دسکتاپ را پس گرفت</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3295"/>
-        <location filename="../mainwindow.cpp" line="3307"/>
+        <location filename="../mainwindow.cpp" line="3323"/>
+        <location filename="../mainwindow.cpp" line="3335"/>
         <source>Joined channel %1</source>
         <translation>وارد %1 شُدید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3423"/>
-        <location filename="../mainwindow.cpp" line="3424"/>
+        <location filename="../mainwindow.cpp" line="3451"/>
+        <location filename="../mainwindow.cpp" line="3452"/>
         <source>Files in channel: %1</source>
         <translation> , </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3484"/>
+        <location filename="../mainwindow.cpp" line="3512"/>
         <source>Failed to start recording</source>
         <translation>خطای ضبط</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3488"/>
+        <location filename="../mainwindow.cpp" line="3516"/>
         <source>Recording to file: %1</source>
         <translation>ضبط در فایل: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3542"/>
+        <location filename="../mainwindow.cpp" line="3570"/>
         <source>Microphone gain is controlled by channel</source>
         <translation>بلندی میکروفون توسط کانال کنترل میشود</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5611"/>
+        <location filename="../mainwindow.cpp" line="5639"/>
         <source>Failed to stream media file %1</source>
         <translation>%1 استریم نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4576"/>
+        <location filename="../mainwindow.cpp" line="4604"/>
         <source>Are you sure you want to quit %1</source>
         <translation>آیا مطمئنید که میخواهید از %1 خارج شوید?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4581"/>
+        <location filename="../mainwindow.cpp" line="4609"/>
         <source>Exit %1</source>
         <translation>خروج از %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3993"/>
+        <location filename="../mainwindow.cpp" line="4021"/>
         <source>Enable HotKey</source>
         <translation>فعال‌کردن کلید میانبر</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3994"/>
+        <location filename="../mainwindow.cpp" line="4022"/>
         <source>Failed to register hotkey. Please try another key combination.</source>
         <translation>ثبت کلید میانبر امکان‌پذیر نیست. لطفا کلیدهای دیگری را امتحان کنید.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3999"/>
+        <location filename="../mainwindow.cpp" line="4027"/>
         <source>Push To Talk: </source>
         <translation>صحبت با دکمه: </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4174"/>
+        <location filename="../mainwindow.cpp" line="4202"/>
         <source>Text messages blocked by channel operator</source>
         <translation>ارسال پیام متنی توسط اپراتور مسدود شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4178"/>
+        <location filename="../mainwindow.cpp" line="4206"/>
         <source>Voice transmission blocked by channel operator</source>
         <translation>انتقال صدا توسط اپراتور مسدود شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4182"/>
+        <location filename="../mainwindow.cpp" line="4210"/>
         <source>Media file transmission blocked by channel operator</source>
         <translation>استریم‌ها توسط اپراتور مسدود شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4186"/>
+        <location filename="../mainwindow.cpp" line="4214"/>
         <source>Video transmission blocked by channel operator</source>
         <translation>اشتراک‌گذاری ویدیو توسط اپراتور مسدود شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4190"/>
+        <location filename="../mainwindow.cpp" line="4218"/>
         <source>Desktop transmission blocked by channel operator</source>
         <translation>اشتراک‌گذاری دسکتاپ توسط اپراتور مسدود شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4620"/>
+        <location filename="../mainwindow.cpp" line="4648"/>
         <source>Specify new nickname for current server</source>
         <translation>یک نام مستعار برای این سِروِر تعیین کنید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4622"/>
+        <location filename="../mainwindow.cpp" line="4650"/>
         <source>Specify new nickname</source>
         <translation>تعیین نام مستعار</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4729"/>
+        <location filename="../mainwindow.cpp" line="4757"/>
         <source>Push-To-Talk enabled</source>
         <translation>صحبت با دکمه روشن</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4735"/>
+        <location filename="../mainwindow.cpp" line="4763"/>
         <source>Push-To-Talk disabled</source>
         <translation>صحبت با دکمه خاموش</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4753"/>
+        <location filename="../mainwindow.cpp" line="4781"/>
         <source>Voice activation enabled</source>
         <translation>ارسال صدا روشن</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4753"/>
+        <location filename="../mainwindow.cpp" line="4781"/>
         <source>Voice activation disabled</source>
         <translation>ارسال صدا خاموش</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4760"/>
+        <location filename="../mainwindow.cpp" line="4788"/>
         <source>Failed to enable voice activation</source>
         <translation>ارسال صدا فعال نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4786"/>
-        <location filename="../mainwindow.cpp" line="7089"/>
+        <location filename="../mainwindow.cpp" line="4814"/>
+        <location filename="../mainwindow.cpp" line="7119"/>
         <source>Video device hasn&apos;t been configured properly. Check settings in &apos;Preferences&apos;</source>
         <translation>دستگاه ویدیویی به‌درستی تنظیم نشده است. &apos;تنظیمات&apos; مربوط به دستگاه ویدیویی را بررسی کنید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4811"/>
+        <location filename="../mainwindow.cpp" line="4839"/>
         <source>Video transmission enabled</source>
         <translation>اشتراک‌گذاری ویدیو روشن</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4832"/>
+        <location filename="../mainwindow.cpp" line="4860"/>
         <source>Video transmission disabled</source>
         <translation>اشتراک‌گذاری ویدیو خاموش</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4882"/>
+        <location filename="../mainwindow.cpp" line="4910"/>
         <source>Desktop sharing enabled</source>
         <translation>اشتراک دسکتاپ روشن</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4905"/>
+        <location filename="../mainwindow.cpp" line="4933"/>
         <source>Desktop sharing disabled</source>
         <translation>اشتراک دسکتاپ خاموش</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4929"/>
+        <location filename="../mainwindow.cpp" line="4957"/>
         <source>Sound events enabled</source>
         <translation>بازخورد صوتی روشن</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4934"/>
+        <location filename="../mainwindow.cpp" line="4962"/>
         <source>Sound events disabled</source>
         <translation>بازخورد صوتی خاموش</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5297"/>
+        <location filename="../mainwindow.cpp" line="5325"/>
         <source>To relay voice stream from other channel you must enable subscription &quot;Intercept Voice&quot;.
 Do you wish to do this now?</source>
         <translation>برای باز‌پخش استریم صدا از یک کانال دیگر, باید &quot;شنود صدا&quot; را فعال کنید.
 مایلید اکنون این کار را انجام دهید?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5317"/>
+        <location filename="../mainwindow.cpp" line="5345"/>
         <source>To relay media file stream from other channel you must enable subscription &quot;Intercept Media File&quot;.
 Do you wish to do this now?</source>
         <translation>برای باز‌پخش استریم فایل‌های رسانه‌ای از یک کانال دیگر, باید &quot;شنود استریم&quot; را فعال کنید.
 مایلید اکنون این کار را انجام دهید?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5746"/>
+        <location filename="../mainwindow.cpp" line="5774"/>
         <source>Failed to change volume of the stream</source>
         <translation>تغییرِ صدای استریم انجام نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5762"/>
+        <location filename="../mainwindow.cpp" line="5790"/>
         <source>Failed to change playback position</source>
         <translation>تغییرِ موقعیتِ پخش انجام نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6583"/>
+        <location filename="../mainwindow.cpp" line="6613"/>
         <source>&amp;Pause Stream</source>
         <translation>&amp;مکثِ استریم</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5677"/>
+        <location filename="../mainwindow.cpp" line="5705"/>
         <source>Failed to resume the stream</source>
         <translation>ادامۀ استریم امکان‌پذیر نیست</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5691"/>
+        <location filename="../mainwindow.cpp" line="5719"/>
         <source>Failed to pause the stream</source>
         <translation>مکثِ استریم امکان‌پذیر نیست</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5870"/>
-        <location filename="../mainwindow.cpp" line="5893"/>
+        <location filename="../mainwindow.cpp" line="5898"/>
+        <location filename="../mainwindow.cpp" line="5921"/>
         <source>Share channel</source>
         <translation>اشتراک کانال</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5893"/>
+        <location filename="../mainwindow.cpp" line="5921"/>
         <source>Type password of channel:</source>
         <translation>رمز کانال را بنویسید:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5908"/>
-        <location filename="../mainwindow.cpp" line="5909"/>
+        <location filename="../mainwindow.cpp" line="5936"/>
+        <location filename="../mainwindow.cpp" line="5937"/>
         <source>Link copied to clipboard</source>
         <translation>لینک کپی شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5916"/>
+        <location filename="../mainwindow.cpp" line="5944"/>
         <source>Sort By...</source>
         <translation>مرتب‌سازی بر اساسِ...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6266"/>
+        <location filename="../mainwindow.cpp" line="6296"/>
         <source>%1 users</source>
         <translation>%1 کاربر</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6331"/>
+        <location filename="../mainwindow.cpp" line="6361"/>
         <source>Are you sure you want to kick yourself?</source>
         <translation>مطمئنید که میخواهید خودتان را اخراج کنید?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6351"/>
+        <location filename="../mainwindow.cpp" line="6381"/>
         <source>Are you sure you want to kick and ban yourself?</source>
         <translation>مطمئنید که میخواهید خودتان را اخراج و محروم کنید?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6370"/>
+        <location filename="../mainwindow.cpp" line="6400"/>
         <source>Ban user #%1</source>
         <translation>ممنوعیت کاربر #%1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6374"/>
+        <location filename="../mainwindow.cpp" line="6404"/>
         <source>Ban User From Server</source>
         <translation>ممنوعیت از سِروِر</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6400"/>
+        <location filename="../mainwindow.cpp" line="6430"/>
         <source>Ban IP-address</source>
         <translation>محروم‌کردن آدرس آیپی</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6400"/>
+        <location filename="../mainwindow.cpp" line="6430"/>
         <source>IP-address (&apos;/&apos; for subnet, e.g. 192.168.0.0/16)</source>
         <translation>آدرس آیپی (&apos;/&apos; برای زیرشبکه, مثلاً: 192.168.0.0/16)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6747"/>
+        <location filename="../mainwindow.cpp" line="6777"/>
         <source>File %1 already exists on the server. Do you want to replace it?</source>
         <translation>فایلِ %1 در سِروِر تکراری است. جایگزین شود؟</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6752"/>
+        <location filename="../mainwindow.cpp" line="6782"/>
         <source>File exists</source>
         <translation>فایل تکراری است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6759"/>
+        <location filename="../mainwindow.cpp" line="6789"/>
         <source>Failed to delete existing file %1</source>
         <translation>فایل %1 حذف نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6771"/>
+        <location filename="../mainwindow.cpp" line="6801"/>
         <source>You do not have permission to replace the file %1</source>
         <translation>شما اجازۀ جایگزینی فایل %1 را ندارید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7002"/>
+        <location filename="../mainwindow.cpp" line="7032"/>
         <source>Everyone</source>
         <translation>همه</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7053"/>
+        <location filename="../mainwindow.cpp" line="7083"/>
         <source>Desktop windows</source>
         <translation>پنجره‌های دسکتاپ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7920"/>
+        <location filename="../mainwindow.cpp" line="7950"/>
         <source>Check for Update</source>
         <translation>بررسیِ به‌روزرسانی</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7920"/>
+        <location filename="../mainwindow.cpp" line="7950"/>
         <source>%1 is up to date.</source>
         <translation>%1 به‌روز است.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7995"/>
+        <location filename="../mainwindow.cpp" line="8025"/>
         <source>Language %1 not found for Text-To-Speech</source>
         <translation>زبان %1 برای متن-به-گفتار پیدا نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8008"/>
+        <location filename="../mainwindow.cpp" line="8038"/>
         <source>Voice %1 not found for Text-To-Speech. Switching to %2</source>
         <translation>صدای %1 برای متن-به-گفتار یافت نشد. از %2 استفاده خواهد شد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4797"/>
+        <location filename="../mainwindow.cpp" line="4825"/>
         <source>Failed to configure video codec. Check settings in &apos;Preferences&apos;</source>
         <translation>تنظیمِ فشرده‌سازیِ ویدیو انجام نشد. لطفاً &apos;تنظیماتِ&apos; مربوطه را از تنظیماتِ برنامه بررسی کنید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3105"/>
-        <location filename="../mainwindow.cpp" line="7016"/>
-        <location filename="../mainwindow.cpp" line="7029"/>
-        <location filename="../mainwindow.cpp" line="7042"/>
-        <location filename="../mainwindow.cpp" line="7055"/>
-        <location filename="../mainwindow.cpp" line="7068"/>
+        <location filename="../mainwindow.cpp" line="3133"/>
+        <location filename="../mainwindow.cpp" line="7046"/>
+        <location filename="../mainwindow.cpp" line="7059"/>
+        <location filename="../mainwindow.cpp" line="7072"/>
+        <location filename="../mainwindow.cpp" line="7085"/>
+        <location filename="../mainwindow.cpp" line="7098"/>
         <source>Enabled</source>
         <translation>روشن</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3114"/>
-        <location filename="../mainwindow.cpp" line="7018"/>
-        <location filename="../mainwindow.cpp" line="7031"/>
-        <location filename="../mainwindow.cpp" line="7044"/>
-        <location filename="../mainwindow.cpp" line="7057"/>
-        <location filename="../mainwindow.cpp" line="7070"/>
+        <location filename="../mainwindow.cpp" line="3142"/>
+        <location filename="../mainwindow.cpp" line="7048"/>
+        <location filename="../mainwindow.cpp" line="7061"/>
+        <location filename="../mainwindow.cpp" line="7074"/>
+        <location filename="../mainwindow.cpp" line="7087"/>
+        <location filename="../mainwindow.cpp" line="7100"/>
         <source>Disabled</source>
         <translation>خاموش</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4849"/>
+        <location filename="../mainwindow.cpp" line="4877"/>
         <source>Failed to open X11 display.</source>
         <translation>نمایشگر X11 باز نشد.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4868"/>
+        <location filename="../mainwindow.cpp" line="4896"/>
         <source>Failed to start desktop sharing</source>
         <translation>خطای اشتراک دسکتاپ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4914"/>
+        <location filename="../mainwindow.cpp" line="4942"/>
         <source>Text-To-Speech enabled</source>
         <translation>متن به گفتار روشن</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4919"/>
+        <location filename="../mainwindow.cpp" line="4947"/>
         <source>Text-To-Speech disabled</source>
         <translation>متن به گفتار خاموش</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5350"/>
-        <location filename="../mainwindow.cpp" line="5363"/>
+        <location filename="../mainwindow.cpp" line="5378"/>
+        <location filename="../mainwindow.cpp" line="5391"/>
         <source>Failed to issue command to create channel</source>
         <translation>کانال ساخته نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5377"/>
+        <location filename="../mainwindow.cpp" line="5405"/>
         <source>Failed to issue command to update channel</source>
         <translation>کانال به‌روز‌رسانی نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5390"/>
+        <location filename="../mainwindow.cpp" line="5418"/>
         <source>Are you sure you want to delete channel &quot;%1&quot;?</source>
         <translation>کانالِ &quot;%1&quot; را حذف می‌کنید؟</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5402"/>
+        <location filename="../mainwindow.cpp" line="5430"/>
         <source>Failed to issue command to delete channel</source>
         <translation>کانال پاک نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5424"/>
-        <location filename="../mainwindow.cpp" line="6316"/>
+        <location filename="../mainwindow.cpp" line="5452"/>
+        <location filename="../mainwindow.cpp" line="6346"/>
         <source>Specify password</source>
         <translation>رمز کانال را وارد کنید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5439"/>
+        <location filename="../mainwindow.cpp" line="5467"/>
         <source>Failed to issue command to join channel</source>
         <translation>نمیتوانید وارد کانال شوید</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5540"/>
+        <location filename="../mainwindow.cpp" line="5568"/>
         <source>Nobody is active in this channel</source>
         <translation>همه ساکتند</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="569"/>
-        <location filename="../mainwindow.cpp" line="5784"/>
+        <location filename="../mainwindow.cpp" line="5812"/>
         <source>Open File</source>
         <translation>باز کردن فایل</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5805"/>
+        <location filename="../mainwindow.cpp" line="5833"/>
         <source>Save File</source>
         <translation>ذخیرۀ فایل</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5835"/>
+        <location filename="../mainwindow.cpp" line="5863"/>
         <source>Are you sure you want to delete &quot;%1&quot;?</source>
         <translation>&quot;%1&quot; حذف شود؟</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5844"/>
+        <location filename="../mainwindow.cpp" line="5872"/>
         <source>Are you sure you want to delete %1 file(s)?</source>
         <translation>%1 فایل حذف شود؟</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6056"/>
+        <location filename="../mainwindow.cpp" line="6086"/>
         <source>Message to broadcast:</source>
         <translation>پیام:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6102"/>
+        <location filename="../mainwindow.cpp" line="6132"/>
         <source>Are you sure you want to delete your existing settings?</source>
         <translation>تنظیمات فعلی خود را حذف می‌کنید؟</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6117"/>
+        <location filename="../mainwindow.cpp" line="6147"/>
         <source>Cannot find %1</source>
         <translation>%1 پیدا نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6124"/>
+        <location filename="../mainwindow.cpp" line="6154"/>
         <source>Cannot remove %1</source>
         <translation>%1 حذف نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6131"/>
+        <location filename="../mainwindow.cpp" line="6161"/>
         <source>Failed to copy %1 to %2</source>
         <translation>%1 در %2 کپی نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5497"/>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="5525"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Talking</source>
         <translation>در حال صحبت</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Mute</source>
         <translation>قطع صدا</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5508"/>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="5536"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Streaming</source>
         <translation>در حال استریم</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Mute media file</source>
         <translation>قطع استریم</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5519"/>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="5547"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Webcam</source>
         <translation>وب‌کم</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3040"/>
-        <location filename="../mainwindow.cpp" line="5530"/>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="3068"/>
+        <location filename="../mainwindow.cpp" line="5558"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Desktop</source>
         <translation>دسکتاپ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6218"/>
+        <location filename="../mainwindow.cpp" line="6248"/>
         <source>Question</source>
         <translation>پرسش</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6243"/>
+        <location filename="../mainwindow.cpp" line="6273"/>
         <source>Channel</source>
         <translation>کانال</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6243"/>
+        <location filename="../mainwindow.cpp" line="6273"/>
         <source>Password protected</source>
         <translation>رمزدار</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6243"/>
+        <location filename="../mainwindow.cpp" line="6273"/>
         <source>Classroom</source>
         <translation>کلاس درس</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6243"/>
+        <location filename="../mainwindow.cpp" line="6273"/>
         <source>Hidden</source>
         <translation>مخفی</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6262"/>
+        <location filename="../mainwindow.cpp" line="6292"/>
         <source>Topic: %1</source>
         <translation>موضوع: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6269"/>
+        <location filename="../mainwindow.cpp" line="6299"/>
         <source>%1 files</source>
         <translation>%1 فایل</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6363"/>
+        <location filename="../mainwindow.cpp" line="6393"/>
         <source>IP-address</source>
         <translation>آدرس آیپی</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6363"/>
+        <location filename="../mainwindow.cpp" line="6393"/>
         <source>Username</source>
         <translation>نام کاربری</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6372"/>
+        <location filename="../mainwindow.cpp" line="6402"/>
         <source>Ban User From Channel</source>
         <translation>ممنوعیت از کانال</translation>
     </message>
@@ -4816,45 +4821,39 @@ Do you wish to do this now?</source>
         <translation>&amp;خروج از کانال</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6950"/>
+        <location filename="../mainwindow.cpp" line="6980"/>
         <source>The maximum number of users who can transmit is %1</source>
         <translation>بیشترین تعداد کاربرانی که میتوانند صحبت کنند %1 نفر است</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7088"/>
+        <location filename="../mainwindow.cpp" line="7118"/>
         <source>Start Webcam</source>
         <translation>روشن کردن وب‌کم</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7110"/>
-        <location filename="../mainwindow.cpp" line="7162"/>
+        <location filename="../mainwindow.cpp" line="7140"/>
+        <location filename="../mainwindow.cpp" line="7192"/>
         <source>Myself</source>
         <translation>خودم</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3434"/>
+        <location filename="../mainwindow.cpp" line="3462"/>
         <source>&amp;Files (%1)</source>
         <translation>&amp;فایل‌ها (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7508"/>
-        <location filename="../mainwindow.cpp" line="7513"/>
-        <location filename="../mainwindow.cpp" line="7519"/>
-        <location filename="../mainwindow.cpp" line="7524"/>
-        <location filename="../mainwindow.cpp" line="7530"/>
-        <location filename="../mainwindow.cpp" line="7535"/>
-        <location filename="../mainwindow.cpp" line="7541"/>
-        <location filename="../mainwindow.cpp" line="7546"/>
-        <location filename="../mainwindow.cpp" line="7552"/>
-        <location filename="../mainwindow.cpp" line="7557"/>
-        <location filename="../mainwindow.cpp" line="7563"/>
-        <location filename="../mainwindow.cpp" line="7568"/>
+        <location filename="../mainwindow.cpp" line="7538"/>
+        <location filename="../mainwindow.cpp" line="7543"/>
+        <location filename="../mainwindow.cpp" line="7549"/>
+        <location filename="../mainwindow.cpp" line="7554"/>
+        <location filename="../mainwindow.cpp" line="7560"/>
+        <location filename="../mainwindow.cpp" line="7565"/>
+        <location filename="../mainwindow.cpp" line="7571"/>
         <location filename="../mainwindow.cpp" line="7576"/>
-        <location filename="../mainwindow.cpp" line="7581"/>
-        <location filename="../mainwindow.cpp" line="7586"/>
-        <location filename="../mainwindow.cpp" line="7591"/>
-        <location filename="../mainwindow.cpp" line="7596"/>
-        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7582"/>
+        <location filename="../mainwindow.cpp" line="7587"/>
+        <location filename="../mainwindow.cpp" line="7593"/>
+        <location filename="../mainwindow.cpp" line="7598"/>
         <location filename="../mainwindow.cpp" line="7606"/>
         <location filename="../mainwindow.cpp" line="7611"/>
         <location filename="../mainwindow.cpp" line="7616"/>
@@ -4865,28 +4864,28 @@ Do you wish to do this now?</source>
         <location filename="../mainwindow.cpp" line="7641"/>
         <location filename="../mainwindow.cpp" line="7646"/>
         <location filename="../mainwindow.cpp" line="7651"/>
+        <location filename="../mainwindow.cpp" line="7656"/>
+        <location filename="../mainwindow.cpp" line="7661"/>
+        <location filename="../mainwindow.cpp" line="7666"/>
+        <location filename="../mainwindow.cpp" line="7671"/>
+        <location filename="../mainwindow.cpp" line="7676"/>
+        <location filename="../mainwindow.cpp" line="7681"/>
         <source>%1 changed subscription &quot;%2&quot; to: %3</source>
         <translation>%1 اشتراکِ &quot;%2&quot; را %3 کرد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7512"/>
-        <location filename="../mainwindow.cpp" line="7513"/>
-        <location filename="../mainwindow.cpp" line="7523"/>
-        <location filename="../mainwindow.cpp" line="7524"/>
-        <location filename="../mainwindow.cpp" line="7534"/>
-        <location filename="../mainwindow.cpp" line="7535"/>
-        <location filename="../mainwindow.cpp" line="7545"/>
-        <location filename="../mainwindow.cpp" line="7546"/>
-        <location filename="../mainwindow.cpp" line="7556"/>
-        <location filename="../mainwindow.cpp" line="7557"/>
-        <location filename="../mainwindow.cpp" line="7567"/>
-        <location filename="../mainwindow.cpp" line="7568"/>
-        <location filename="../mainwindow.cpp" line="7580"/>
-        <location filename="../mainwindow.cpp" line="7581"/>
-        <location filename="../mainwindow.cpp" line="7590"/>
-        <location filename="../mainwindow.cpp" line="7591"/>
-        <location filename="../mainwindow.cpp" line="7600"/>
-        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7542"/>
+        <location filename="../mainwindow.cpp" line="7543"/>
+        <location filename="../mainwindow.cpp" line="7553"/>
+        <location filename="../mainwindow.cpp" line="7554"/>
+        <location filename="../mainwindow.cpp" line="7564"/>
+        <location filename="../mainwindow.cpp" line="7565"/>
+        <location filename="../mainwindow.cpp" line="7575"/>
+        <location filename="../mainwindow.cpp" line="7576"/>
+        <location filename="../mainwindow.cpp" line="7586"/>
+        <location filename="../mainwindow.cpp" line="7587"/>
+        <location filename="../mainwindow.cpp" line="7597"/>
+        <location filename="../mainwindow.cpp" line="7598"/>
         <location filename="../mainwindow.cpp" line="7610"/>
         <location filename="../mainwindow.cpp" line="7611"/>
         <location filename="../mainwindow.cpp" line="7620"/>
@@ -4897,28 +4896,28 @@ Do you wish to do this now?</source>
         <location filename="../mainwindow.cpp" line="7641"/>
         <location filename="../mainwindow.cpp" line="7650"/>
         <location filename="../mainwindow.cpp" line="7651"/>
+        <location filename="../mainwindow.cpp" line="7660"/>
+        <location filename="../mainwindow.cpp" line="7661"/>
+        <location filename="../mainwindow.cpp" line="7670"/>
+        <location filename="../mainwindow.cpp" line="7671"/>
+        <location filename="../mainwindow.cpp" line="7680"/>
+        <location filename="../mainwindow.cpp" line="7681"/>
         <source>On</source>
         <translation>روشن</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7512"/>
-        <location filename="../mainwindow.cpp" line="7513"/>
-        <location filename="../mainwindow.cpp" line="7523"/>
-        <location filename="../mainwindow.cpp" line="7524"/>
-        <location filename="../mainwindow.cpp" line="7534"/>
-        <location filename="../mainwindow.cpp" line="7535"/>
-        <location filename="../mainwindow.cpp" line="7545"/>
-        <location filename="../mainwindow.cpp" line="7546"/>
-        <location filename="../mainwindow.cpp" line="7556"/>
-        <location filename="../mainwindow.cpp" line="7557"/>
-        <location filename="../mainwindow.cpp" line="7567"/>
-        <location filename="../mainwindow.cpp" line="7568"/>
-        <location filename="../mainwindow.cpp" line="7580"/>
-        <location filename="../mainwindow.cpp" line="7581"/>
-        <location filename="../mainwindow.cpp" line="7590"/>
-        <location filename="../mainwindow.cpp" line="7591"/>
-        <location filename="../mainwindow.cpp" line="7600"/>
-        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7542"/>
+        <location filename="../mainwindow.cpp" line="7543"/>
+        <location filename="../mainwindow.cpp" line="7553"/>
+        <location filename="../mainwindow.cpp" line="7554"/>
+        <location filename="../mainwindow.cpp" line="7564"/>
+        <location filename="../mainwindow.cpp" line="7565"/>
+        <location filename="../mainwindow.cpp" line="7575"/>
+        <location filename="../mainwindow.cpp" line="7576"/>
+        <location filename="../mainwindow.cpp" line="7586"/>
+        <location filename="../mainwindow.cpp" line="7587"/>
+        <location filename="../mainwindow.cpp" line="7597"/>
+        <location filename="../mainwindow.cpp" line="7598"/>
         <location filename="../mainwindow.cpp" line="7610"/>
         <location filename="../mainwindow.cpp" line="7611"/>
         <location filename="../mainwindow.cpp" line="7620"/>
@@ -4929,42 +4928,48 @@ Do you wish to do this now?</source>
         <location filename="../mainwindow.cpp" line="7641"/>
         <location filename="../mainwindow.cpp" line="7650"/>
         <location filename="../mainwindow.cpp" line="7651"/>
+        <location filename="../mainwindow.cpp" line="7660"/>
+        <location filename="../mainwindow.cpp" line="7661"/>
+        <location filename="../mainwindow.cpp" line="7670"/>
+        <location filename="../mainwindow.cpp" line="7671"/>
+        <location filename="../mainwindow.cpp" line="7680"/>
+        <location filename="../mainwindow.cpp" line="7681"/>
         <source>Off</source>
         <translation>خاموش</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7749"/>
-        <location filename="../mainwindow.cpp" line="7758"/>
-        <location filename="../mainwindow.cpp" line="7768"/>
         <location filename="../mainwindow.cpp" line="7779"/>
+        <location filename="../mainwindow.cpp" line="7788"/>
+        <location filename="../mainwindow.cpp" line="7798"/>
+        <location filename="../mainwindow.cpp" line="7809"/>
         <source>Load File</source>
         <translation>باز‌کردن فایل</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7750"/>
-        <location filename="../mainwindow.cpp" line="7759"/>
+        <location filename="../mainwindow.cpp" line="7780"/>
+        <location filename="../mainwindow.cpp" line="7789"/>
         <source>Failed to load file %1</source>
         <translation>فایل %1 باز نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7769"/>
+        <location filename="../mainwindow.cpp" line="7799"/>
         <source>The file &quot;%1&quot; is incompatible with %2</source>
         <translation>فایل &quot;%1&quot; با %2 سازگار نیست</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7780"/>
+        <location filename="../mainwindow.cpp" line="7810"/>
         <source>Failed to extract host-information from %1</source>
         <translation>اطلاعات سِروِر از %1 استخراج نشد</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7789"/>
+        <location filename="../mainwindow.cpp" line="7819"/>
         <source>The file %1 contains %2 setup information.<byte value="xd"/>
 Should these settings be applied?</source>
         <translation>فایل %1 حاوی اطلاعات نصب %2 است.<byte value="xd"/>
 مایلید این تنظیمات را اِعمال کنید؟</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7794"/>
+        <location filename="../mainwindow.cpp" line="7824"/>
         <source>Load %1 File</source>
         <translation>باز‌کردن فایل %1</translation>
     </message>
@@ -5403,12 +5408,12 @@ Should these settings be applied?</source>
         <translation>جنسیت</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="431"/>
+        <location filename="../preferencesdlg.cpp" line="432"/>
         <source>Male</source>
         <translation>مرد</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="432"/>
+        <location filename="../preferencesdlg.cpp" line="433"/>
         <source>Female</source>
         <translation>زن</translation>
     </message>
@@ -5428,7 +5433,7 @@ Should these settings be applied?</source>
         <translation>تغییر وضعیت به حالت &quot;دور&quot; بعد از</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="433"/>
+        <location filename="../preferencesdlg.cpp" line="434"/>
         <source>Neutral</source>
         <translation>خنثی</translation>
     </message>
@@ -5745,7 +5750,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../preferences.ui" line="1143"/>
         <location filename="../preferences.ui" line="1170"/>
-        <location filename="../preferencesdlg.cpp" line="973"/>
+        <location filename="../preferencesdlg.cpp" line="974"/>
         <source>Sound System</source>
         <translation>صدا</translation>
     </message>
@@ -5765,12 +5770,12 @@ Should these settings be applied?</source>
         <translation> کیلوبایت بر ثانیه</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="580"/>
+        <location filename="../preferencesdlg.cpp" line="581"/>
         <source>DirectSound</source>
         <translation>DirectSound</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="583"/>
+        <location filename="../preferencesdlg.cpp" line="584"/>
         <source>CoreAudio</source>
         <translation>CoreAudio</translation>
     </message>
@@ -5894,7 +5899,7 @@ Should these settings be applied?</source>
         <translation>سفارشی‌سازی رویداد‌ها</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="590"/>
+        <location filename="../preferencesdlg.cpp" line="591"/>
         <source>PulseAudio</source>
         <translation>PulseAudio</translation>
     </message>
@@ -6027,23 +6032,23 @@ Should these settings be applied?</source>
         <translation>فرمت عکس</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="687"/>
+        <location filename="../preferencesdlg.cpp" line="688"/>
         <source>RGB32</source>
         <translation>قالب رنگ RGB با عمق 32 بیت</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="688"/>
+        <location filename="../preferencesdlg.cpp" line="689"/>
         <source>I420</source>
         <translation>I420</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="689"/>
+        <location filename="../preferencesdlg.cpp" line="690"/>
         <source>YUY2</source>
         <translation>YUY2</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="2092"/>
-        <location filename="../preferencesdlg.cpp" line="1319"/>
+        <location filename="../preferencesdlg.cpp" line="1320"/>
         <source>Test Selected</source>
         <translation>بررسی عملکرد دوربین</translation>
     </message>
@@ -6064,388 +6069,388 @@ Should these settings be applied?</source>
         <translation>Bitrate</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="331"/>
+        <location filename="../preferencesdlg.cpp" line="328"/>
         <source>Default Input Device</source>
         <translation>دستگاه ورودی پیشفرض</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="364"/>
+        <location filename="../preferencesdlg.cpp" line="363"/>
         <source>Default Output Device</source>
         <translation>دستگاه خروجی پیشفرض</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="348"/>
-        <location filename="../preferencesdlg.cpp" line="377"/>
+        <location filename="../preferencesdlg.cpp" line="345"/>
+        <location filename="../preferencesdlg.cpp" line="376"/>
         <source>No Sound Device</source>
         <translation>عدم استفاده از دستگاه صوتی</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="418"/>
+        <location filename="../preferencesdlg.cpp" line="419"/>
         <source>Open Wave File</source>
         <translation>باز‌کردن فایل Wave</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="419"/>
+        <location filename="../preferencesdlg.cpp" line="420"/>
         <source>Wave files (*.wav)</source>
         <translation>فایل‌های صوتی با فرمت .wav</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="846"/>
-        <location filename="../preferencesdlg.cpp" line="853"/>
+        <location filename="../preferencesdlg.cpp" line="847"/>
+        <location filename="../preferencesdlg.cpp" line="854"/>
         <source>Windows Firewall</source>
         <translation>فایروال ویندوز</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="847"/>
+        <location filename="../preferencesdlg.cpp" line="848"/>
         <source>Failed to add %1 to Windows Firewall exception list</source>
         <translation>افزودن %1 به فهرست استثنائات فایروال ویندوز ناموفق بود</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="854"/>
+        <location filename="../preferencesdlg.cpp" line="855"/>
         <source>Failed to remove %1 from Windows Firewall exception list</source>
         <translation>حذف %1 از فهرست استثنائات فایروال ویندوز ناموفق بود</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1337"/>
+        <location filename="../preferencesdlg.cpp" line="1338"/>
         <source>Sound Initialization</source>
         <translation>راه‌اندازی صدا</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1071"/>
-        <location filename="../preferencesdlg.cpp" line="1112"/>
+        <location filename="../preferencesdlg.cpp" line="1072"/>
+        <location filename="../preferencesdlg.cpp" line="1113"/>
         <source>Video Device</source>
         <translation>دستگاه ویدیویی</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="80"/>
+        <location filename="../preferencesdlg.cpp" line="77"/>
         <source>&amp;OK</source>
         <translation>&amp;تأیید</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="81"/>
+        <location filename="../preferencesdlg.cpp" line="78"/>
         <source>&amp;Cancel</source>
         <translation>&amp;لغو</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="440"/>
+        <location filename="../preferencesdlg.cpp" line="441"/>
         <source>&amp;Reset</source>
         <translation>&amp;بازنشانی</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="504"/>
-        <location filename="../preferencesdlg.cpp" line="632"/>
+        <location filename="../preferencesdlg.cpp" line="505"/>
+        <location filename="../preferencesdlg.cpp" line="633"/>
         <source>None</source>
         <translation>هیچ‌کدام</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="605"/>
-        <location filename="../preferencesdlg.cpp" line="619"/>
-        <location filename="../preferencesdlg.cpp" line="634"/>
+        <location filename="../preferencesdlg.cpp" line="606"/>
+        <location filename="../preferencesdlg.cpp" line="620"/>
+        <location filename="../preferencesdlg.cpp" line="635"/>
         <source>Default</source>
         <translation>پیشفرض</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="82"/>
+        <location filename="../preferencesdlg.cpp" line="79"/>
         <source>Client settings</source>
         <translation>تنظیمات کلاینت</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="114"/>
+        <location filename="../preferencesdlg.cpp" line="111"/>
         <source>The day as a number without a leading zero (1 to 31)</source>
         <translation>درج روز بدون صفر در ابتدای عدد (0 تا 31)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="115"/>
+        <location filename="../preferencesdlg.cpp" line="112"/>
         <source>The day as a number with a leading zero (01 to 31)</source>
         <translation>درج روز با صفر در ابتدای عدد (01 تا 31)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="116"/>
+        <location filename="../preferencesdlg.cpp" line="113"/>
         <source>The abbreviated day name (&apos;Mon&apos; to &apos;Sun&apos;).</source>
         <translation>درج نام روز‌های هفته به‌صورت کوتاه‌شده. (&apos;Mon&apos;, Tue, Wed, Thu, Fri, Sat, &apos;Sun&apos;).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="117"/>
+        <location filename="../preferencesdlg.cpp" line="114"/>
         <source>The long day name (&apos;Monday&apos; to &apos;Sunday&apos;).</source>
         <translation>درج نام روز‌های هفته به‌صورت کامل. (&apos;Monday دوشنبه&apos; تا &apos;Sunday یکشنبه&apos;).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="118"/>
+        <location filename="../preferencesdlg.cpp" line="115"/>
         <source>The month as a number without a leading zero (1 to 12)</source>
         <translation>درج ماه بدون صفر در ابتدای عدد (1 تا 12) </translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="119"/>
+        <location filename="../preferencesdlg.cpp" line="116"/>
         <source>The month as a number with a leading zero (01 to 12)</source>
         <translation>درج ماه با صفر در ابتدای عدد (01 تا 12)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="120"/>
+        <location filename="../preferencesdlg.cpp" line="117"/>
         <source>The abbreviated month name (&apos;Jan&apos; to &apos;Dec&apos;).</source>
         <translation>درج نام ماه‌های سال به‌صورت کوتاه‌شده (&apos;Jan&apos;, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, &apos;Dec&apos;).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="121"/>
+        <location filename="../preferencesdlg.cpp" line="118"/>
         <source>The long month name (&apos;January&apos; to &apos;December&apos;).</source>
         <translation>درج نام ماه‌های سال به‌صورت کامل (&apos;January ژانویه&apos; تا &apos;December دسامبر&apos;).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="122"/>
+        <location filename="../preferencesdlg.cpp" line="119"/>
         <source>The year as a two digit number (00 to 99)</source>
         <translation>درج سال به‌صورت دو رقمی (از 00 تا 99)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="123"/>
+        <location filename="../preferencesdlg.cpp" line="120"/>
         <source>The year as a four digit number.</source>
         <translation>درج سال به صورت چهار رقمی</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="124"/>
+        <location filename="../preferencesdlg.cpp" line="121"/>
         <source>The hour without a leading zero (0 to 23)</source>
         <translation>درج ساعت بدون صفر در ابتدای عدد (0 تا 23)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="125"/>
+        <location filename="../preferencesdlg.cpp" line="122"/>
         <source>The hour with a leading zero (00 to 23)</source>
         <translation>درج ساعت با صفر در ابتدای عدد (00 تا 23)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="126"/>
+        <location filename="../preferencesdlg.cpp" line="123"/>
         <source>The minute without a leading zero (0 to 59)</source>
         <translation>درج دقیقه بدون صفر در ابتدای عدد (0 تا 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="127"/>
+        <location filename="../preferencesdlg.cpp" line="124"/>
         <source>The minute with a leading zero (00 to 59)</source>
         <translation>درج دقیقه با صفر در ابتدای عدد (00 تا 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="128"/>
+        <location filename="../preferencesdlg.cpp" line="125"/>
         <source>The whole second, without any leading zero (0 to 59)</source>
         <translation>درج ثانیه به‌صورت کامل، بدون صفر در ابتدای عدد (0 تا 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="129"/>
+        <location filename="../preferencesdlg.cpp" line="126"/>
         <source>The whole second, with a leading zero where applicable (00 to 59)</source>
         <translation>درج ثانیه به‌صورت کامل، با صفر در ابتدای عدد، در صورت لزوم (0 تا 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="579"/>
+        <location filename="../preferencesdlg.cpp" line="580"/>
         <source>Windows Audio Session API (WASAPI)</source>
         <translation>WASAPI</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="581"/>
+        <location filename="../preferencesdlg.cpp" line="582"/>
         <source>Windows legacy audio system</source>
         <translation>Legacy</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="585"/>
+        <location filename="../preferencesdlg.cpp" line="586"/>
         <source>Advanced Linux Sound Architecture (ALSA)</source>
         <translation>ALSA</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="530"/>
+        <location filename="../preferencesdlg.cpp" line="531"/>
         <source>Do nothing</source>
         <translation>هیچ اتفاقی نیفتد</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="505"/>
+        <location filename="../preferencesdlg.cpp" line="506"/>
         <source>Emojis</source>
         <translation>شکلک</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="506"/>
+        <location filename="../preferencesdlg.cpp" line="507"/>
         <source>Text</source>
         <translation>متن</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="531"/>
+        <location filename="../preferencesdlg.cpp" line="532"/>
         <source>Join only</source>
         <translation>فقط پیوستن به کانال</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="532"/>
+        <location filename="../preferencesdlg.cpp" line="533"/>
         <source>Leave only</source>
         <translation>فقط ترکِ کانال</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="533"/>
+        <location filename="../preferencesdlg.cpp" line="534"/>
         <source>Join or leave</source>
         <translation>هم پیوستن به کانال و هم ترکِ آن</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="537"/>
+        <location filename="../preferencesdlg.cpp" line="538"/>
         <source>Ascending</source>
         <translation>صعودی</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="538"/>
+        <location filename="../preferencesdlg.cpp" line="539"/>
         <source>Popularity</source>
         <translation>شلوغ‌ترین</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="620"/>
+        <location filename="../preferencesdlg.cpp" line="621"/>
         <source>One by One</source>
         <translation>یک به یک</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="621"/>
+        <location filename="../preferencesdlg.cpp" line="622"/>
         <source>Overlapping</source>
         <translation>همزمان</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="640"/>
+        <location filename="../preferencesdlg.cpp" line="641"/>
         <source>VoiceOver (via Apple Script)</source>
         <translation>VoiceOver (از طریق اسکریپت اپل)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="643"/>
+        <location filename="../preferencesdlg.cpp" line="644"/>
         <source>Qt Accessibility Announcement</source>
         <translation>اعلان‌های دسترس‌پذیری QT</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="821"/>
+        <location filename="../preferencesdlg.cpp" line="822"/>
         <source>Chat History</source>
         <translation>تاریخچۀ چت</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="822"/>
+        <location filename="../preferencesdlg.cpp" line="823"/>
         <source>Please restart application to change to chat history control</source>
         <translation>برای اِعمال تغییرات در کنترل تاریخچۀ چت‌ها, برنامه را دوباره اجرا کنید</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1072"/>
-        <location filename="../preferencesdlg.cpp" line="1113"/>
-        <location filename="../preferencesdlg.cpp" line="1739"/>
+        <location filename="../preferencesdlg.cpp" line="1073"/>
+        <location filename="../preferencesdlg.cpp" line="1114"/>
+        <location filename="../preferencesdlg.cpp" line="1740"/>
         <source>Failed to initialize video device</source>
         <translation>دستگاه ویدیویی راه‌اندازی نشد</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1168"/>
+        <location filename="../preferencesdlg.cpp" line="1169"/>
         <source>Key Combination: %1</source>
         <translation>ترکیب کلیدها: %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1223"/>
+        <location filename="../preferencesdlg.cpp" line="1224"/>
         <source>Max Input Channels %1</source>
         <translation>بیشترین تعداد کانال‌های ورودی %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1225"/>
-        <location filename="../preferencesdlg.cpp" line="1249"/>
+        <location filename="../preferencesdlg.cpp" line="1226"/>
+        <location filename="../preferencesdlg.cpp" line="1250"/>
         <source>Sample Rates:</source>
         <translation>نرخ سمپل:</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1247"/>
+        <location filename="../preferencesdlg.cpp" line="1248"/>
         <source>Max Output Channels %1</source>
         <translation>بیشترین تعداد کانال‌های خروجی %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1278"/>
+        <location filename="../preferencesdlg.cpp" line="1279"/>
         <source>Refresh Sound Devices</source>
         <translation>تازه‌کردن دستگاه‌های صوتی</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1279"/>
+        <location filename="../preferencesdlg.cpp" line="1280"/>
         <source>Failed to restart sound systems. Please restart application.</source>
         <translation>راه‌اندازی مجدد سیستم‌های صوتی ناموفق بود. لطفا برنامه را دوباره راه‌اندازی کنید.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1320"/>
+        <location filename="../preferencesdlg.cpp" line="1321"/>
         <source>This sound device configuration gives suboptimal echo cancellation. Check manual for details.</source>
         <translation>تنظیمات دستگاه صوتی برای حذف اکوی صدا بهینه نشده است. لطفا برای جزئیات بیشتر به راهنمای برنامه مراجعه کنید</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1338"/>
+        <location filename="../preferencesdlg.cpp" line="1339"/>
         <source>Failed to initialize new sound devices</source>
         <translation>دستگاه‌های صوتی جدید راه‌اندازی نشدند</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1545"/>
+        <location filename="../preferencesdlg.cpp" line="1546"/>
         <source>Speech and Braille</source>
         <translation>گفتار و بریل</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1547"/>
+        <location filename="../preferencesdlg.cpp" line="1548"/>
         <source>Braille only</source>
         <translation>فقط بریل</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1546"/>
+        <location filename="../preferencesdlg.cpp" line="1547"/>
         <source>Speech only</source>
         <translation>فقط گفتار</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="590"/>
+        <location filename="../preferencesdlg.cpp" line="591"/>
         <source>PulseAudio / PipeWire</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="637"/>
+        <location filename="../preferencesdlg.cpp" line="638"/>
         <source>Prism</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1510"/>
+        <location filename="../preferencesdlg.cpp" line="1511"/>
         <source>Backend</source>
         <translation>موتور گفتار</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1517"/>
+        <location filename="../preferencesdlg.cpp" line="1518"/>
         <source>Auto</source>
         <translation>خودکار</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1698"/>
+        <location filename="../preferencesdlg.cpp" line="1699"/>
         <source>Custom video format</source>
         <translation>فرمت ویدیویی دلخواه</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1786"/>
+        <location filename="../preferencesdlg.cpp" line="1787"/>
         <source>Default Video Capture</source>
         <translation>ضبط ویدئوی پیشفرض</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1787"/>
+        <location filename="../preferencesdlg.cpp" line="1788"/>
         <source>Unable to find preferred video capture settings</source>
         <translation>تنظیمات ضبط ویدئوی مورد نظر پیدا نشد</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1850"/>
+        <location filename="../preferencesdlg.cpp" line="1851"/>
         <source>Message for Event &quot;%1&quot;</source>
         <translation>پیام برای رویداد</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1920"/>
+        <location filename="../preferencesdlg.cpp" line="1921"/>
         <source>Are you sure you want to restore all TTS messages to default values?</source>
         <translation>مطمئنید که میخواهید همۀ پیام‌های متن به گفتار را به تنظیمات پیشفرض برگردانید?</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1921"/>
-        <location filename="../preferencesdlg.cpp" line="2035"/>
+        <location filename="../preferencesdlg.cpp" line="1922"/>
+        <location filename="../preferencesdlg.cpp" line="2036"/>
         <source>&amp;Yes</source>
         <translation>&amp;بله</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1922"/>
-        <location filename="../preferencesdlg.cpp" line="2036"/>
+        <location filename="../preferencesdlg.cpp" line="1923"/>
+        <location filename="../preferencesdlg.cpp" line="2037"/>
         <source>&amp;No</source>
         <translation>&amp;خیر</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1925"/>
+        <location filename="../preferencesdlg.cpp" line="1926"/>
         <source>Restore default values</source>
         <translation>باز‌نشانی</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="2034"/>
+        <location filename="../preferencesdlg.cpp" line="2035"/>
         <source>%1 language has been changed. Should the default values of Text-to-Speech events and Status Messages, Chat Templates and Date Time format be restored? This ensures all messages are retranslated, but your custom messages will be lost.</source>
         <translation>زبانِ %1 تغییر کرده است. میخواهید مقادیر پیشفرض هشدارهای متن به گفتار, پیامهای وضعیت, قالبهای چت و قالب تاریخ و زمان بازیابی شوند? این کار باعث میشود همه‌ی پیامها دوباره ترجمه شوند, اما پیامهای سفارشی شما از بین خواهند رفت</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="2039"/>
+        <location filename="../preferencesdlg.cpp" line="2040"/>
         <source>Language configuration changed</source>
         <translation>تنظیمات زبان تغییر کرد</translation>
     </message>
@@ -6506,7 +6511,7 @@ Should these settings be applied?</source>
     </message>
     <message>
         <location filename="../preferences.ui" line="1689"/>
-        <location filename="../preferencesdlg.cpp" line="1850"/>
+        <location filename="../preferencesdlg.cpp" line="1851"/>
         <source>Message</source>
         <translation>پیام</translation>
     </message>
@@ -6627,27 +6632,27 @@ Should these settings be applied?</source>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../utilsound.cpp" line="337"/>
+        <location filename="../utilsound.cpp" line="335"/>
         <source>Failed to initialize sound duplex mode: %1 - %2</source>
         <translation>حالت صدای دوطرفه راه‌اندازی نشد: %1 - %2</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="345"/>
+        <location filename="../utilsound.cpp" line="343"/>
         <source>Failed to initialize sound input device: %1</source>
         <translation>دستگاه ورودی صدا راه‌اندازی نشد: %1</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="349"/>
+        <location filename="../utilsound.cpp" line="347"/>
         <source>Failed to initialize sound output device: %1</source>
         <translation>دستگاه خروجی صدا راه‌اندازی نشد: %1</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="375"/>
+        <location filename="../utilsound.cpp" line="373"/>
         <source>Switching to default sound devices</source>
         <translation>در حال تغییر به دستگاه‌های صوتی پیشفرض</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="383"/>
+        <location filename="../utilsound.cpp" line="381"/>
         <source>Unable to get default sound devices</source>
         <translation>امکان دریافت دستگاه‌های صوتی پیش‌فرض وجود ندارد</translation>
     </message>
@@ -9753,124 +9758,122 @@ Delete the published user account to unregister your server.</source>
         <translation>{user} فایلِ {file} را پاک کرد</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="54"/>
+        <location filename="../utiltts.cpp" line="56"/>
         <source>User&apos;s nickname who logged in</source>
         <translation>نام مستعار کاربری که وارد سِروِر شده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="54"/>
-        <location filename="../utiltts.cpp" line="55"/>
-        <location filename="../utiltts.cpp" line="60"/>
-        <location filename="../utiltts.cpp" line="64"/>
-        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="56"/>
+        <location filename="../utiltts.cpp" line="57"/>
+        <location filename="../utiltts.cpp" line="62"/>
+        <location filename="../utiltts.cpp" line="66"/>
         <location filename="../utiltts.cpp" line="67"/>
+        <location filename="../utiltts.cpp" line="69"/>
         <source>Server&apos;s name from which event was emited</source>
         <translation>نام سِروِری که این اتفاق در آن افتاده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="54"/>
+        <location filename="../utiltts.cpp" line="56"/>
         <source>User&apos;s username who logged in</source>
         <translation>نامِ کاربریِ کاربری که واردِ سِروِر شده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="55"/>
+        <location filename="../utiltts.cpp" line="57"/>
         <source>User&apos;s nickname who logged out</source>
         <translation>نام مستعار کاربری که از سِروِر رفته است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="55"/>
+        <location filename="../utiltts.cpp" line="57"/>
         <source>User&apos;s username who logged out</source>
         <translation>نامِ کاربریِ کاربری که از سِروِر رفته است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"/>
         <location filename="../utiltts.cpp" line="58"/>
+        <location filename="../utiltts.cpp" line="60"/>
         <source>User&apos;s nickname who joined channel</source>
         <translation>نام مستعار کاربری که وارد کانال شده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"/>
+        <location filename="../utiltts.cpp" line="58"/>
         <source>Channel&apos;s name joined by user</source>
         <translation>نام کانالی که کاربر وارد آن شده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"/>
         <location filename="../utiltts.cpp" line="58"/>
+        <location filename="../utiltts.cpp" line="60"/>
         <source>User&apos;s username who joined channel</source>
         <translation>نامِ کاربریِ کاربری که واردِ کانال شده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="57"/>
         <location filename="../utiltts.cpp" line="59"/>
+        <location filename="../utiltts.cpp" line="61"/>
         <source>User&apos;s nickname who left channel</source>
         <translation>نام مستعار کاربری که کانال را ترک کرده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="57"/>
+        <location filename="../utiltts.cpp" line="59"/>
         <source>Channel&apos;s name left by user</source>
         <translation>نام کانالی که کاربر آن را ترک کرده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="57"/>
         <location filename="../utiltts.cpp" line="59"/>
+        <location filename="../utiltts.cpp" line="61"/>
         <source>User&apos;s username who left channel</source>
         <translation>نامِ کاربریِ کاربری که کانال را ترک کرده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="60"/>
-        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="62"/>
         <location filename="../utiltts.cpp" line="67"/>
+        <location filename="../utiltts.cpp" line="69"/>
         <source>User&apos;s nickname who sent message</source>
         <translation>نام مستعار کاربری که پیام فرستاده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="60"/>
-        <location filename="../utiltts.cpp" line="61"/>
-        <location filename="../utiltts.cpp" line="65"/>
-        <location filename="../utiltts.cpp" line="66"/>
+        <location filename="../utiltts.cpp" line="62"/>
+        <location filename="../utiltts.cpp" line="63"/>
         <location filename="../utiltts.cpp" line="67"/>
         <location filename="../utiltts.cpp" line="68"/>
+        <location filename="../utiltts.cpp" line="69"/>
+        <location filename="../utiltts.cpp" line="70"/>
         <source>Message content</source>
         <translation>محتوای پیام</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="60"/>
-        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="62"/>
         <location filename="../utiltts.cpp" line="67"/>
+        <location filename="../utiltts.cpp" line="69"/>
         <source>User&apos;s username who sent message</source>
         <translation>نامِ کاربریِ کاربری که پیام فرستاده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="62"/>
-        <location filename="../utiltts.cpp" line="63"/>
+        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="65"/>
         <source>User&apos;s nickname who is typing</source>
         <translation>نام مستعار کاربری که در حال نوشتن است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="62"/>
-        <location filename="../utiltts.cpp" line="63"/>
+        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="65"/>
         <source>User typing</source>
         <translation>کاربر در حال نوشتن</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="62"/>
-        <location filename="../utiltts.cpp" line="63"/>
+        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="65"/>
         <source>User&apos;s username who is typing</source>
         <translation>نامِ کاربریِ کاربری که در حالِ نوشتن است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="66"/>
         <source>User&apos;s nickname who set question mode</source>
         <translation>نام مستعار کاربری که حالت پرسش را فعال کرده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="66"/>
         <source>User&apos;s username who set question mode</source>
         <translation>نامِ کاربریِ کاربری که حالتِ پرسش را فعال کرده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="69"/>
-        <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
         <location filename="../utiltts.cpp" line="72"/>
         <location filename="../utiltts.cpp" line="73"/>
@@ -9888,12 +9891,12 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="85"/>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
+        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>User concerns by change</source>
         <translation>کاربری که این اتفاق برای او افتاده‌است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="69"/>
-        <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
         <location filename="../utiltts.cpp" line="72"/>
         <location filename="../utiltts.cpp" line="73"/>
@@ -9906,12 +9909,12 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="80"/>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
         <source>Subscription type</source>
         <translation>نوع اشتراک</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="69"/>
-        <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
         <location filename="../utiltts.cpp" line="72"/>
         <location filename="../utiltts.cpp" line="73"/>
@@ -9924,12 +9927,12 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="80"/>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
         <source>Subscription state</source>
         <translation>وضعیت اشتراک</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="69"/>
-        <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
         <location filename="../utiltts.cpp" line="72"/>
         <location filename="../utiltts.cpp" line="73"/>
@@ -9942,12 +9945,12 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="80"/>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
         <source>Subscription change</source>
         <translation>تغییر اشتراک</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="69"/>
-        <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
         <location filename="../utiltts.cpp" line="72"/>
         <location filename="../utiltts.cpp" line="73"/>
@@ -9960,64 +9963,66 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="80"/>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
         <source>User&apos;s username concerns by change</source>
         <translation>نامِ کاربریِ کاربری که این اتفاق برای او افتاده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="83"/>
-        <location filename="../utiltts.cpp" line="84"/>
         <location filename="../utiltts.cpp" line="85"/>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
+        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>Transmission type</source>
         <translation>نوع انتقال</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="83"/>
-        <location filename="../utiltts.cpp" line="84"/>
         <location filename="../utiltts.cpp" line="85"/>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
+        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>Transmission state</source>
         <translation>وضعیت انتقال</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="83"/>
-        <location filename="../utiltts.cpp" line="84"/>
         <location filename="../utiltts.cpp" line="85"/>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
+        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>Classroom transmission authorization change</source>
         <translation>تغییر دسترسی صحبت‌کردن در کانالهای کلاس درس</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="88"/>
-        <location filename="../utiltts.cpp" line="89"/>
+        <location filename="../utiltts.cpp" line="90"/>
+        <location filename="../utiltts.cpp" line="91"/>
         <source>File name</source>
         <translation>نام فایل</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="90"/>
         <source>User&apos;s nickname who added the file</source>
         <translation>نام مستعار کاربری که فایل آپلود کرده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="90"/>
         <source>File size</source>
         <translation>حجم</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="90"/>
         <source>User&apos;s username who added the file</source>
         <translation>نامِ کاربریِ کاربری که فایل آپلود کرده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="89"/>
+        <location filename="../utiltts.cpp" line="91"/>
         <source>User&apos;s nickname who removed the file</source>
         <translation>نام مستعار کاربری که فایل حذف کرده است</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="89"/>
+        <location filename="../utiltts.cpp" line="91"/>
         <source>User&apos;s username who removed the file</source>
         <translation>نامِ کاربریِ کاربری که فایل حذف کرده است</translation>
     </message>
