@@ -33,6 +33,12 @@ if (TOOLCHAIN_ACE)
   add_subdirectory(ace)
 endif()
 
+option (TOOLCHAIN_BOOST "Build and link Boost from TeamTalk toolchain" ON)
+add_feature_info (TOOLCHAIN_BOOST TOOLCHAIN_BOOST "Boost library is provided by TOOLCHAIN_INSTALL_PREFIX")
+if (TOOLCHAIN_BOOST)
+  add_subdirectory(boost)
+endif()
+
 option (TOOLCHAIN_MINIUPNPC "Build and link miniupnpc from TeamTalk toolchain" ON)
 add_feature_info (TOOLCHAIN_MINIUPNPC TOOLCHAIN_MINIUPNPC "miniupnpc is provided by TOOLCHAIN_INSTALL_PREFIX")
 if (TOOLCHAIN_MINIUPNPC)
