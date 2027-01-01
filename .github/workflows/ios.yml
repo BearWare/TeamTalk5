@@ -92,13 +92,8 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
 
-    - name: Initialize CodeQL
-      uses: github/codeql-action/init@v4
-      with:
-        languages: swift
-        build-mode: manual
-
     - name: Check for source changes
+      if: github.event_name != 'workflow_dispatch'
       uses: dorny/paths-filter@v4
       id: changes
       with:
@@ -107,6 +102,13 @@ jobs:
             - 'Library/TeamTalk_DLL/**'
             - 'Client/iTeamTalk/**'
             - '.github/workflows/ios.yml'
+
+    - name: Initialize CodeQL
+      if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.src == 'true'
+      uses: github/codeql-action/init@v4
+      with:
+        languages: swift
+        build-mode: manual
 
     - name: Download ARM64 artifact
       uses: actions/download-artifact@v8
@@ -144,7 +146,7 @@ jobs:
         path: ${{github.workspace}}
 
     - name: Build iTeamTalk client
-      if: steps.changes.outputs.src == 'true'
+      if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.src == 'true'
       working-directory: ${{github.workspace}}
       run: >-
         xcodebuild -project Client/iTeamTalk/iTeamTalk.xcodeproj
@@ -156,7 +158,7 @@ jobs:
         COMPILER_INDEX_STORE_ENABLE=NO
 
     - name: Perform CodeQL Analysis
-      if: steps.changes.outputs.src == 'true'
+      if: github.event_name == 'workflow_dispatch' || steps.changes.outputs.src == 'true'
       uses: github/codeql-action/analyze@v4
       with:
         category: "/language:swift"
