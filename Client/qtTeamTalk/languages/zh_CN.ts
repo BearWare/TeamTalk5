@@ -45,24 +45,24 @@ p, li { white-space: pre-wrap; }
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://www.webmproject.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;WebM&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://webrtc.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;WebRTC&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://zlib.net/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;Zlib&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//ZH&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;MS Shell Dlg 2&apos;; font-size:8.25pt; font-weight:400; font-style:normal;&quot;&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt; font-weight:600;&quot;&gt;致谢&lt;/span&gt;&lt;/p&gt;
 &lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;&quot;&gt;&lt;br /&gt;&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;贡献者&lt;/span&gt;&lt;/p&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Bjørn Damstedt Rasmussen, 开发者&lt;/p&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Corentin Bacqué-Cazenave, 开发者&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Bjørn Damstedt Rasmussen，开发者&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Corentin Bacqué-Cazenave，开发者&lt;/p&gt;
 &lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;翻译者&lt;/span&gt;&lt;/p&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;贺稼栋, 简体中文&lt;/p&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Corentin Bacqué-Cazenave, 法语&lt;/p&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Steffen Schultz, 德语&lt;/p&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Abolfazl Saeidifar, 波斯语&lt;/p&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Michał Ciołek, 波兰语&lt;/p&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;João Carlos Ramos and JNylson, 巴西葡萄牙语&lt;/p&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Ozancan Karataş, 土耳其语&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;贺稼栋，简体中文&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Corentin Bacqué-Cazenave，法语&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Steffen Schultz，德语&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Abolfazl Saeidifar，波斯语&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Michał Ciołek，波兰语&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;João Carlos Ramos 和 JNylson，巴西葡萄牙语&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Ozancan Karataş，土耳其语&lt;/p&gt;
 &lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;库&lt;/span&gt;&lt;/p&gt;
 &lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;TeamTalk 使用以下库：&lt;/p&gt;
@@ -112,7 +112,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="42"/>
         <source>Automatic Gain Control (AGC)</source>
-        <translation>自动增益控制(AGC)</translation>
+        <translation>自动增益控制 (AGC)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="50"/>
@@ -122,7 +122,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="70"/>
         <source>Default</source>
-        <translation>默认</translation>
+        <translation>恢复默认</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="81"/>
@@ -138,12 +138,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="111"/>
         <source>Max Gain Increase Per Sec (dB)</source>
-        <translation>每秒最大增益增加(dB)</translation>
+        <translation>增益每秒最大增幅 (dB)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="128"/>
         <source>Max Gain Decrease Per Sec (dB)</source>
-        <translation>每秒最大增益减少(dB)</translation>
+        <translation>增益每秒最大降幅 (dB)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="146"/>
@@ -158,12 +158,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="178"/>
         <source>Max Attenuation of noise (dB)</source>
-        <translation>最大噪声衰减(dB)</translation>
+        <translation>最大噪声衰减 (dB)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="219"/>
         <source>&amp;Default</source>
-        <translation>默认(&amp;D)</translation>
+        <translation>恢复默认(&amp;D)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="230"/>
@@ -247,27 +247,27 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusersdlg.cpp" line="331"/>
         <source>&amp;Username (%1)</source>
-        <translation>用户名(%1)(&amp;U)</translation>
+        <translation>用户名 (%1)(&amp;U)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="337"/>
         <source>&amp;Ban Type (%1)</source>
-        <translation>封禁类型(%1)(&amp;B)</translation>
+        <translation>封禁类型 (%1)(&amp;B)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="343"/>
         <source>&amp;Ban Time (%1)</source>
-        <translation>封禁时间(%1)(&amp;B)</translation>
+        <translation>封禁时间 (%1)(&amp;T)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="349"/>
         <source>&amp;IP-Adress (%1)</source>
-        <translation>IP地址(%1)(&amp;I)</translation>
+        <translation>IP 地址 (%1)(&amp;I)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="354"/>
         <source>&amp;Move Selected User to Unbanned List</source>
-        <translation>将所选用户移至解封列表(&amp;M)</translation>
+        <translation>将所选用户移至待解封列表(&amp;M)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="388"/>
@@ -317,22 +317,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusers.ui" line="143"/>
         <source>Remove banned user</source>
-        <translation>解除封禁</translation>
+        <translation>移出封禁列表</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="153"/>
         <source>Put back to banned users</source>
-        <translation>重新封禁</translation>
+        <translation>放回封禁列表</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="178"/>
         <source>Unbanned Users</source>
-        <translation>已解封用户</translation>
+        <translation>待解封用户</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="189"/>
         <source>Unbanned users</source>
-        <translation>已解封用户</translation>
+        <translation>待解封用户</translation>
     </message>
 </context>
 <context>
@@ -376,7 +376,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusersdlg.cpp" line="92"/>
         <source>User</source>
-        <translation>用户</translation>
+        <translation>用户名</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="94"/>
@@ -419,7 +419,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bearwarelogindlg.ui" line="76"/>
         <source>Authentication</source>
-        <translation>身份认证</translation>
+        <translation>身份验证</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.ui" line="84"/>
@@ -444,7 +444,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bearwarelogindlg.cpp" line="107"/>
         <source>Failed to authenticate</source>
-        <translation>身份认证失败</translation>
+        <translation>身份验证失败</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.cpp" line="117"/>
@@ -587,7 +587,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="200"/>
         <source>...</source>
-        <translation>浏览...</translation>
+        <translation>...</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="209"/>
@@ -682,7 +682,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../channel.ui" line="546"/>
         <location filename="../channel.ui" line="744"/>
         <source>Ignore silence (DTX)</source>
-        <translation>忽略静音(DTX)</translation>
+        <translation>忽略静音 (DTX)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="606"/>
@@ -805,7 +805,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="187"/>
         <source>Update Channel</source>
-        <translation>更新频道</translation>
+        <translation>修改频道</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="189"/>
@@ -845,7 +845,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="481"/>
         <source>Delay before switching to next user in queue (in msec)</source>
-        <translation>切换到队列中的下一个用户前的延迟（以毫秒为单位）</translation>
+        <translation>切换到队列中下一个用户前的延迟（毫秒）</translation>
     </message>
 </context>
 <context>
@@ -956,7 +956,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channelstree.cpp" line="846"/>
         <source>Text message transmission allowed for everyone: %1</source>
-        <translation>允许所有人发送文字消息：%1</translation>
+        <translation>允许所有人发送频道消息：%1</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="846"/>
@@ -1009,7 +1009,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channelstree.cpp" line="854"/>
         <source>Text message transmission</source>
-        <translation>文字消息发送</translation>
+        <translation>频道消息发送</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="855"/>
@@ -1034,7 +1034,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channelstree.cpp" line="977"/>
         <source>Text message transmission allowed: %1</source>
-        <translation>允许发送文字消息：%1</translation>
+        <translation>允许发送频道消息：%1</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="978"/>
@@ -1086,7 +1086,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channelstree.cpp" line="1264"/>
         <source>Speaking</source>
-        <translation>发言中</translation>
+        <translation>正在说话</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1266"/>
@@ -1096,7 +1096,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channelstree.cpp" line="1269"/>
         <source>Streaming mediafile (Paused)</source>
-        <translation>正在播放媒体文件（已暂停）</translation>
+        <translation>媒体文件播放已暂停</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1272"/>
@@ -1179,12 +1179,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.ui" line="72"/>
         <source>Reset to Default Value</source>
-        <translation>重置为默认值</translation>
+        <translation>恢复默认值</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.ui" line="79"/>
         <source>Reset All to Default Value</source>
-        <translation>全部重置为默认值</translation>
+        <translation>全部恢复默认值</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="33"/>
@@ -1204,7 +1204,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="135"/>
         <source>Are you sure you want to restore all chat templates to default values?</source>
-        <translation>您确定要将所有聊天模板还原为默认值吗？</translation>
+        <translation>您确定要将所有聊天模板恢复为默认值吗？</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="136"/>
@@ -1346,7 +1346,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattextlist.cpp" line="212"/>
         <source>You</source>
-        <translation>你</translation>
+        <translation>您</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="229"/>
@@ -1404,7 +1404,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../useraccountdlg.cpp" line="463"/>
         <source>sec</source>
-        <translation>秒</translation>
+        <translation> 秒</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="464"/>
@@ -1480,12 +1480,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopaccess.ui" line="14"/>
         <source>Safe List For Automatic Desktop Access</source>
-        <translation>自动桌面访问安全列表</translation>
+        <translation>自动桌面控制安全列表</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="22"/>
         <source>Safe List For Desktop Access</source>
-        <translation>桌面访问安全列表</translation>
+        <translation>桌面控制安全列表</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="33"/>
@@ -1495,12 +1495,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopaccess.ui" line="60"/>
         <source>Desktop Access Entry</source>
-        <translation>桌面访问条目</translation>
+        <translation>桌面控制条目</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="66"/>
         <source>Here it is possible to automatically give desktop access to a selected group of users on a server. This way it is not required to click &quot;Allow Desktop Access&quot; every time a user logs on.</source>
-        <translation>在这里可以自动为服务器上的指定用户授予桌面访问权限，这样就不必在用户每次登录时都点击“允许桌面访问”。</translation>
+        <translation>在这里可以自动为服务器上的指定用户授予桌面控制权限，这样就不必在用户每次登录时都点击“允许桌面控制”。</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="78"/>
@@ -1515,7 +1515,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopaccess.ui" line="115"/>
         <source>Enable desktop access to all users in channel</source>
-        <translation>为频道中的所有用户启用桌面访问</translation>
+        <translation>为频道中的所有用户启用桌面控制</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="135"/>
@@ -1530,12 +1530,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopaccess.ui" line="153"/>
         <source>Enable desktop access to users with username</source>
-        <translation>为以下用户名的用户启用桌面访问</translation>
+        <translation>为以下用户名的用户启用桌面控制</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="179"/>
         <source>A&amp;dd</source>
-        <translation>添加(&amp;D)</translation>
+        <translation>添加(&amp;U)</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="186"/>
@@ -1545,7 +1545,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopaccess.ui" line="197"/>
         <source>&amp;Clear</source>
-        <translation>清除(&amp;C)</translation>
+        <translation>清除(&amp;L)</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="217"/>
@@ -1689,7 +1689,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../encryptionsetupdlg.ui" line="156"/>
         <location filename="../encryptionsetupdlg.ui" line="171"/>
         <source>...</source>
-        <translation>浏览...</translation>
+        <translation>...</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.ui" line="56"/>
@@ -1757,7 +1757,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="107"/>
         <source>The file %1 does not contain a valid certificate authority</source>
-        <translation>文件 %1 不包含有效的证书颁发机构</translation>
+        <translation>文件 %1 不包含有效的 CA 证书</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="135"/>
@@ -1871,7 +1871,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../filetransferdlg.cpp" line="155"/>
         <source>Unable to open &quot;%1&quot;. File does not have a default file association</source>
-        <translation>无法打开“%1”，该文件没有关联的默认程序</translation>
+        <translation>文件“%1”没有关联的默认程序，无法打开</translation>
     </message>
 </context>
 <context>
@@ -1978,7 +1978,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="251"/>
         <source>&amp;Setup Keys</source>
-        <translation>设置热键(&amp;S)</translation>
+        <translation>设置热键(&amp;K)</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="258"/>
@@ -2083,7 +2083,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../keycomp.ui" line="69"/>
         <source>This dialog closes when you have released all keys</source>
-        <translation>当您释放所有键后，此对话框将关闭</translation>
+        <translation>松开所有按键后，此对话框将关闭</translation>
     </message>
     <message>
         <location filename="../keycompdlg.cpp" line="56"/>
@@ -2187,7 +2187,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="1016"/>
         <location filename="../mainwindow.ui" line="1299"/>
         <source>Sen&amp;d</source>
-        <translation>发送(&amp;E)</translation>
+        <translation>发送(&amp;N)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="760"/>
@@ -2241,7 +2241,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="1198"/>
         <location filename="../mainwindow.ui" line="1201"/>
         <source>Request desktop access</source>
-        <translation>请求桌面访问</translation>
+        <translation>请求桌面控制</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="331"/>
@@ -2326,7 +2326,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1489"/>
         <source>&amp;Channel Information</source>
-        <translation>频道信息(&amp;C)</translation>
+        <translation>频道信息(&amp;I)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1521"/>
@@ -2417,7 +2417,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1712"/>
         <source>&amp;Update Channel</source>
-        <translation>更新频道(&amp;U)</translation>
+        <translation>修改频道(&amp;U)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1715"/>
@@ -2457,7 +2457,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1759"/>
         <source>Change &amp;Nickname</source>
-        <translation>修改昵称(&amp;N)</translation>
+        <translation>更改昵称(&amp;N)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1762"/>
@@ -2487,7 +2487,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1798"/>
         <source>Mute &amp;All</source>
-        <translation>全部静音(&amp;A)</translation>
+        <translation>全部静音(&amp;L)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1801"/>
@@ -2497,7 +2497,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1806"/>
         <source>Up&amp;load File</source>
-        <translation>上传文件(&amp;L)</translation>
+        <translation>上传文件(&amp;P)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1809"/>
@@ -2507,7 +2507,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1814"/>
         <source>D&amp;ownload File</source>
-        <translation>下载文件(&amp;D)</translation>
+        <translation>下载文件(&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1817"/>
@@ -2622,7 +2622,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="614"/>
         <source>Duration:</source>
-        <translation>持续时间：</translation>
+        <translation>时长：</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="628"/>
@@ -2687,7 +2687,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1371"/>
         <source>&amp;Notifications</source>
-        <translation>通知(&amp;N)</translation>
+        <translation>通知(&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1449"/>
@@ -2897,7 +2897,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2070"/>
         <source>&amp;Broadcast Message</source>
-        <translation>广播消息(&amp;B)</translation>
+        <translation>广播消息(&amp;R)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2078"/>
@@ -2967,7 +2967,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2152"/>
         <source>Allow All V&amp;oice Transmission</source>
-        <translation>允许所有人传输语音(&amp;O)</translation>
+        <translation>允许所有人传输语音(&amp;A)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2155"/>
@@ -3137,12 +3137,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2335"/>
         <source>Desktop Acce&amp;ss</source>
-        <translation>桌面访问(&amp;S)</translation>
+        <translation>桌面控制(&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2347"/>
         <source>Allow Desktop Access</source>
-        <translation>允许桌面访问</translation>
+        <translation>允许桌面控制</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2350"/>
@@ -3192,7 +3192,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2410"/>
         <source>Mu&amp;te Voice</source>
-        <translation>语音静音(&amp;T)</translation>
+        <translation>静音语音(&amp;T)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2413"/>
@@ -3202,7 +3202,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2421"/>
         <source>Mute Media File</source>
-        <translation>媒体文件静音</translation>
+        <translation>静音媒体文件</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2429"/>
@@ -3252,7 +3252,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2474"/>
         <source>Banned Users From Channel</source>
-        <translation>频道封禁用户</translation>
+        <translation>频道已封禁用户</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2477"/>
@@ -3282,7 +3282,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2507"/>
         <source>&amp;Hear Myself</source>
-        <translation>收听自己(&amp;H)</translation>
+        <translation>收听自己的声音(&amp;H)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2510"/>
@@ -3405,7 +3405,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="1535"/>
         <source>Internal message queue overloaded</source>
-        <translation>内部消息队列超载</translation>
+        <translation>内部消息队列过载</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1541"/>
@@ -3425,12 +3425,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="1595"/>
         <source>Started streaming media file to channel</source>
-        <translation>开始向频道播放媒体文件</translation>
+        <translation>已开始向频道播放媒体文件</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1598"/>
         <source>Finished streaming media file to channel</source>
-        <translation>向频道播放媒体文件已完成</translation>
+        <translation>已完成向频道播放媒体文件</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1605"/>
@@ -3451,7 +3451,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="1736"/>
         <source>Your desktop session was cancelled</source>
-        <translation>您的桌面会话已取消</translation>
+        <translation>桌面会话已取消</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1747"/>
@@ -3471,7 +3471,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="1761"/>
         <source>Aborted audio file %1</source>
-        <translation>已中止音频文件 %1</translation>
+        <translation>已中止写入音频文件 %1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2153"/>
@@ -3533,7 +3533,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2366"/>
         <source>This client is not compatible with the server, so the action cannot be performed.</source>
-        <translation>此客户端与服务器不兼容，因此无法执行操作。</translation>
+        <translation>此客户端与服务器不兼容，无法执行该操作。</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2369"/>
@@ -3553,7 +3553,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="1486"/>
         <location filename="../mainwindow.cpp" line="7004"/>
         <source>You</source>
-        <translation>你</translation>
+        <translation>您</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2375"/>
@@ -3575,22 +3575,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2413"/>
         <source>Command not authorized</source>
-        <translation>命令未授权</translation>
+        <translation>无权执行此命令</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2416"/>
         <source>Maximum number of users on server exceeded</source>
-        <translation>已超出服务器最大用户数</translation>
+        <translation>服务器用户数已达上限</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2418"/>
         <source>Maximum disk usage exceeded</source>
-        <translation>已超出最大磁盘使用量</translation>
+        <translation>磁盘用量已达上限</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2420"/>
         <source>Maximum number of users in channel exceeded</source>
-        <translation>已超出频道最大用户数</translation>
+        <translation>频道用户数已达上限</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2422"/>
@@ -3600,12 +3600,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2428"/>
         <source>The maximum number of channels has been exceeded</source>
-        <translation>已超出最大频道数</translation>
+        <translation>频道数已达上限</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2430"/>
         <source>Command flooding prevented by server</source>
-        <translation>服务器阻止了命令泛滥</translation>
+        <translation>命令发送过于频繁，已被服务器阻止</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2436"/>
@@ -3615,12 +3615,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2438"/>
         <source>Cannot perform action because client is currently not logged in</source>
-        <translation>无法执行操作，因为客户端当前未登录</translation>
+        <translation>客户端未登录，无法执行操作</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2441"/>
         <source>Cannot join the same channel twice</source>
-        <translation>不能两次加入同一频道</translation>
+        <translation>不能重复加入同一频道</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2443"/>
@@ -3645,7 +3645,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2456"/>
         <source>This channel cannot be hidden</source>
-        <translation>此频道不能被隐藏</translation>
+        <translation>此频道无法隐藏</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2458"/>
@@ -3655,7 +3655,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2460"/>
         <source>Cannot leave channel because not in channel.</source>
-        <translation>无法离开频道，因为您不在该频道中。</translation>
+        <translation>您不在该频道中，无法离开。</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2462"/>
@@ -3665,12 +3665,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2464"/>
         <source>File transfer not found</source>
-        <translation>未找到文件传输</translation>
+        <translation>找不到文件传输</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2466"/>
         <source>User account not found</source>
-        <translation>未找到用户账户</translation>
+        <translation>找不到用户账户</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2468"/>
@@ -3690,7 +3690,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2474"/>
         <source>Channel has active users</source>
-        <translation>频道中有活动用户</translation>
+        <translation>频道中仍有用户</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2479"/>
@@ -3700,7 +3700,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2486"/>
         <source>The server reported an error:</source>
-        <translation>服务器报告了一个错误：</translation>
+        <translation>服务器报告错误：</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4489"/>
@@ -3769,22 +3769,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="4972"/>
         <source>Voice for %1 disabled</source>
-        <translation>%1 的语音已禁用</translation>
+        <translation>%1 的语音已静音</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4974"/>
         <source>Voice for %1 enabled</source>
-        <translation>%1 的语音已启用</translation>
+        <translation>%1 的语音已取消静音</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4991"/>
         <source>Media files for %1 disabled</source>
-        <translation>%1 的媒体文件已禁用</translation>
+        <translation>%1 的媒体文件已静音</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4993"/>
         <source>Media files for %1 enabled</source>
-        <translation>%1 的媒体文件已启用</translation>
+        <translation>%1 的媒体文件已取消静音</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5009"/>
@@ -3856,22 +3856,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="5919"/>
         <source>&amp;Name (%1)</source>
-        <translation>名称 (%1) (&amp;N)</translation>
+        <translation>名称 (%1)(&amp;N)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5925"/>
         <source>&amp;Size (%1)</source>
-        <translation>大小 (%1) (&amp;S)</translation>
+        <translation>大小 (%1)(&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5931"/>
         <source>&amp;Owner (%1)</source>
-        <translation>所有者 (%1) (&amp;O)</translation>
+        <translation>所有者 (%1)(&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5937"/>
         <source>&amp;Upload Date (%1)</source>
-        <translation>上传日期 (%1) (&amp;U)</translation>
+        <translation>上传日期 (%1)(&amp;U)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6190"/>
@@ -3965,7 +3965,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="5769"/>
         <location filename="../mainwindow.cpp" line="6660"/>
         <source>Duration: %1</source>
-        <translation>持续时间：%1</translation>
+        <translation>时长：%1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6650"/>
@@ -3994,12 +3994,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="7677"/>
         <source>&amp;Video (%1)</source>
-        <translation>视频 (%1) (&amp;V)</translation>
+        <translation>视频 (%1)(&amp;V)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="7685"/>
         <source>&amp;Desktops (%1)</source>
-        <translation>桌面 (%1) (&amp;D)</translation>
+        <translation>桌面 (%1)(&amp;D)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="7875"/>
@@ -4047,7 +4047,7 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../mainwindow.cpp" line="2809"/>
         <source>&amp;Restore</source>
-        <translation>恢复(&amp;R)</translation>
+        <translation>还原(&amp;R)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1216"/>
@@ -4106,7 +4106,7 @@ You can download it on the page below:<byte value="xd"/>
         <location filename="../mainwindow.cpp" line="1189"/>
         <location filename="../mainwindow.cpp" line="1190"/>
         <source>Secure connection failed due to error 0x%1: %2.</source>
-        <translation>由于错误 0x%1，安全连接失败：%2。</translation>
+        <translation>安全连接失败，错误 0x%1：%2。</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1259"/>
@@ -4134,6 +4134,11 @@ Message of the day: %2</source>
         <location filename="../mainwindow.cpp" line="1789"/>
         <source>New sound device available: %1. Refresh sound devices to discover new device.</source>
         <translation>发现新的声音设备：%1。请刷新声音设备列表以使用新设备。</translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="1816"/>
+        <source>Sound device unplugged: %1.</source>
+        <translation>已拔出声音设备：%1。</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1794"/>
@@ -4166,7 +4171,7 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="2375"/>
         <source>Incorrect username or password. Try again.</source>
-        <translation>用户名或密码不正确。请重试。</translation>
+        <translation>用户名或密码不正确，请重试。</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2395"/>
@@ -4181,17 +4186,17 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="2424"/>
         <source>Maximum number of logins per IP-address exceeded</source>
-        <translation>已超出每个 IP 地址的最大登录数</translation>
+        <translation>该 IP 地址的登录数已达上限</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2426"/>
         <source>Maximum bitrate for audio codec exceeded</source>
-        <translation>已超出音频编解码器的最大比特率</translation>
+        <translation>音频编解码器比特率已达上限</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2432"/>
         <source>Maximum number of file transfers exceeded</source>
-        <translation>已超出文件传输的最大数量</translation>
+        <translation>文件传输数已达上限</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2602"/>
@@ -4244,7 +4249,7 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="3045"/>
         <source>Desktop input</source>
-        <translation>桌面输入</translation>
+        <translation>桌面控制</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3050"/>
@@ -4270,7 +4275,7 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="3070"/>
         <source>Intercept video capture</source>
-        <translation>监听视频采集</translation>
+        <translation>监听视频</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3075"/>
@@ -4285,18 +4290,18 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="3245"/>
         <source>%1 is requesting desktop access</source>
-        <translation>%1 正在请求桌面访问</translation>
+        <translation>%1 正在请求桌面控制</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3251"/>
         <location filename="../mainwindow.cpp" line="5092"/>
         <source>%1 granted desktop access</source>
-        <translation>%1 已授予桌面访问权限</translation>
+        <translation>已授予 %1 桌面控制权限</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3257"/>
         <source>%1 retracted desktop access</source>
-        <translation>%1 已撤回桌面访问权限</translation>
+        <translation>%1 撤回桌面控制请求</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3295"/>
@@ -4308,12 +4313,12 @@ Message of the day: %2</source>
         <location filename="../mainwindow.cpp" line="3423"/>
         <location filename="../mainwindow.cpp" line="3424"/>
         <source>Files in channel: %1</source>
-        <translation>频道文件：%1</translation>
+        <translation>频道中的文件：%1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3484"/>
         <source>Failed to start recording</source>
-        <translation>无法开始录音</translation>
+        <translation>无法开始录制</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3488"/>
@@ -4358,27 +4363,27 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="4174"/>
         <source>Text messages blocked by channel operator</source>
-        <translation>频道管理员阻止发送消息</translation>
+        <translation>频道管理员已阻止发送频道消息</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4178"/>
         <source>Voice transmission blocked by channel operator</source>
-        <translation>频道管理员阻止语音传输</translation>
+        <translation>频道管理员已阻止语音传输</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4182"/>
         <source>Media file transmission blocked by channel operator</source>
-        <translation>频道管理员阻止媒体文件传输</translation>
+        <translation>频道管理员已阻止媒体文件传输</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4186"/>
         <source>Video transmission blocked by channel operator</source>
-        <translation>频道管理员阻止视频传输</translation>
+        <translation>频道管理员已阻止视频传输</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4190"/>
         <source>Desktop transmission blocked by channel operator</source>
-        <translation>频道管理员阻止桌面传输</translation>
+        <translation>频道管理员已阻止桌面传输</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4620"/>
@@ -4462,7 +4467,7 @@ Do you wish to do this now?</source>
         <location filename="../mainwindow.cpp" line="5317"/>
         <source>To relay media file stream from other channel you must enable subscription &quot;Intercept Media File&quot;.
 Do you wish to do this now?</source>
-        <translation>要转播其他频道的媒体文件流，必须启用“监听媒体文件”订阅。
+        <translation>要转播其他频道的媒体文件流，必须启用“监听媒体文件流”订阅。
 是否立即启用？</translation>
     </message>
     <message>
@@ -4590,12 +4595,12 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../mainwindow.cpp" line="7995"/>
         <source>Language %1 not found for Text-To-Speech</source>
-        <translation>未找到文字转语音的语言 %1</translation>
+        <translation>找不到文字转语音的语言 %1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="8008"/>
         <source>Voice %1 not found for Text-To-Speech. Switching to %2</source>
-        <translation>未找到文字转语音的语音 %1，已切换至 %2</translation>
+        <translation>找不到文字转语音的语音 %1，已切换至 %2</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4797"/>
@@ -4651,7 +4656,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../mainwindow.cpp" line="5377"/>
         <source>Failed to issue command to update channel</source>
-        <translation>无法发出更新频道命令</translation>
+        <translation>无法发出修改频道命令</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5390"/>
@@ -4740,7 +4745,7 @@ Do you wish to do this now?</source>
         <location filename="../mainwindow.cpp" line="5508"/>
         <location filename="../mainwindow.cpp" line="6186"/>
         <source>Streaming</source>
-        <translation>播放媒体文件</translation>
+        <translation>正在播放媒体文件</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6186"/>
@@ -4818,7 +4823,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../mainwindow.cpp" line="6950"/>
         <source>The maximum number of users who can transmit is %1</source>
-        <translation>可传输的最大用户数为 %1</translation>
+        <translation>最多允许 %1 个用户传输</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="7088"/>
@@ -4829,12 +4834,12 @@ Do you wish to do this now?</source>
         <location filename="../mainwindow.cpp" line="7110"/>
         <location filename="../mainwindow.cpp" line="7162"/>
         <source>Myself</source>
-        <translation>我自己</translation>
+        <translation>我</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3434"/>
         <source>&amp;Files (%1)</source>
-        <translation>文件 (%1) (&amp;F)</translation>
+        <translation>文件 (%1)(&amp;F)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="7508"/>
@@ -5030,7 +5035,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../mediastorage.ui" line="119"/>
         <source>Store text message conversations</source>
-        <translation>保存文字消息会话</translation>
+        <translation>存储文字消息会话</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="125"/>
@@ -5067,7 +5072,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../mediastoragedlg.cpp" line="111"/>
         <source>Folder for storing audio files does not exist. Do you want %1 to create it for you?</source>
-        <translation>用于存储音频文件的文件夹不存在。您想让 %1 为您创建它吗？</translation>
+        <translation>用于存储音频文件的文件夹不存在。是否让 %1 创建该文件夹？</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="112"/>
@@ -5096,7 +5101,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../mediastoragedlg.cpp" line="149"/>
         <source>Folder for storing channel messages does not exist. Do you want %1 to create it for you?</source>
-        <translation>用于存储频道消息的文件夹不存在。您想让 %1 为您创建它吗？</translation>
+        <translation>用于存储频道消息的文件夹不存在。是否让 %1 创建该文件夹？</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="154"/>
@@ -5106,7 +5111,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../mediastoragedlg.cpp" line="166"/>
         <source>Folder for storing private text messages does not exist. Do you want %1 to create it for you?</source>
-        <translation>用于存储私信的文件夹不存在。您想让 %1 为您创建吗？</translation>
+        <translation>用于存储私信的文件夹不存在。是否让 %1 创建该文件夹？</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="171"/>
@@ -5193,7 +5198,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../onlineusers.ui" line="48"/>
         <source>Keep disconnected users</source>
-        <translation>保留已断开连接用户</translation>
+        <translation>保留已断开连接的用户</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="165"/>
@@ -5525,7 +5530,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../preferences.ui" line="622"/>
         <source>Popup dialog when receiving text message</source>
-        <translation>收到文字消息时弹出对话框</translation>
+        <translation>收到私信时弹出对话框</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="629"/>
@@ -5708,7 +5713,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../preferences.ui" line="987"/>
         <source>Desktop Access</source>
-        <translation>桌面访问</translation>
+        <translation>桌面控制</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="997"/>
@@ -5824,7 +5829,7 @@ Should these settings be applied?</source>
         <location filename="../preferences.ui" line="1391"/>
         <location filename="../preferences.ui" line="2269"/>
         <source>&amp;Default</source>
-        <translation>默认(&amp;D)</translation>
+        <translation>恢复默认(&amp;D)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1417"/>
@@ -5933,7 +5938,7 @@ Should these settings be applied?</source>
         <location filename="../preferences.ui" line="1601"/>
         <location filename="../preferences.ui" line="1750"/>
         <source>C&amp;lear all</source>
-        <translation>全部取消(&amp;L)</translation>
+        <translation>全部禁用(&amp;L)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1621"/>
@@ -5944,7 +5949,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../preferences.ui" line="1718"/>
         <source>Reset All to Default Values</source>
-        <translation>全部重置为默认值</translation>
+        <translation>全部恢复默认值</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1782"/>
@@ -6312,7 +6317,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../preferencesdlg.cpp" line="822"/>
         <source>Please restart application to change to chat history control</source>
-        <translation>请重启程序以切换聊天记录控件</translation>
+        <translation>请重新启动应用程序以切换聊天记录控件</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="1072"/>
@@ -6442,7 +6447,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../preferencesdlg.cpp" line="2034"/>
         <source>%1 language has been changed. Should the default values of Text-to-Speech events and Status Messages, Chat Templates and Date Time format be restored? This ensures all messages are retranslated, but your custom messages will be lost.</source>
-        <translation>%1 的语言已更改。是否恢复文字转语音事件、状态消息、聊天模板和日期时间格式的默认值？这样可以确保所有消息都使用新语言，但您的自定义消息将会丢失。</translation>
+        <translation>%1 的语言已更改。是否恢复文字转语音事件、状态栏消息、聊天模板和日期时间格式的默认值？这样可以确保所有消息都使用新语言，但您的自定义消息将会丢失。</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="2039"/>
@@ -6497,7 +6502,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../preferences.ui" line="1569"/>
         <source>Reset to Default File</source>
-        <translation>重置为默认文件</translation>
+        <translation>恢复默认文件</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1681"/>
@@ -6519,7 +6524,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../preferences.ui" line="1711"/>
         <source>Reset to Default Value</source>
-        <translation>重置为默认值</translation>
+        <translation>恢复默认值</translation>
     </message>
 </context>
 <context>
@@ -6539,7 +6544,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../profiles.ui" line="77"/>
         <source>Use &amp;Current Profile</source>
-        <translation>使用当前配置(&amp;C)</translation>
+        <translation>用当前配置启动(&amp;C)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="126"/>
@@ -6550,7 +6555,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../profilesdlg.cpp" line="126"/>
         <source>Maximum number of profiles reached.</source>
-        <translation>已达到配置数量上限。</translation>
+        <translation>配置数量已达上限。</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="131"/>
@@ -6578,7 +6583,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../profilesdlg.cpp" line="185"/>
         <source>Edit Profile</source>
-        <translation>编辑配置</translation>
+        <translation>重命名配置</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="213"/>
@@ -6603,12 +6608,12 @@ Should these settings be applied?</source>
     <message>
         <location filename="../profilesdlg.cpp" line="255"/>
         <source>&amp;Open Profile</source>
-        <translation>打开配置(&amp;O)</translation>
+        <translation>用此配置启动(&amp;O)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="256"/>
         <source>&amp;Edit Profile</source>
-        <translation>编辑配置(&amp;E)</translation>
+        <translation>重命名配置(&amp;E)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="257"/>
@@ -6838,7 +6843,7 @@ Should these settings be applied?</source>
         <location filename="../serverdlg.ui" line="242"/>
         <location filename="../serverdlg.ui" line="245"/>
         <source>Join specific channel after authentication (optional)</source>
-        <translation>身份验证后加入特定频道（可选）</translation>
+        <translation>身份验证后加入指定频道（可选）</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="251"/>
@@ -6878,7 +6883,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../serverdlg.ui" line="351"/>
         <source>&amp;Connect to Server on exit</source>
-        <translation>保存后连接到服务器(&amp;C)</translation>
+        <translation>保存后连接到服务器(&amp;N)</translation>
     </message>
     <message>
         <location filename="../serverdlg.cpp" line="44"/>
@@ -6888,7 +6893,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../serverdlg.cpp" line="45"/>
         <source>&amp;Close without saving</source>
-        <translation>关闭但不保存(&amp;C)</translation>
+        <translation>不保存并关闭(&amp;C)</translation>
     </message>
     <message>
         <location filename="../serverdlg.cpp" line="75"/>
@@ -6978,7 +6983,7 @@ Should these settings be applied?</source>
     <message>
         <location filename="../serverlist.ui" line="46"/>
         <source>Users</source>
-        <translation>用户</translation>
+        <translation>用户数</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="90"/>
@@ -7186,12 +7191,12 @@ Should these settings be applied?</source>
     <message>
         <location filename="../serverlistdlg.cpp" line="963"/>
         <source>&amp;Name (%1)</source>
-        <translation>名称 (%1) (&amp;N)</translation>
+        <translation>名称 (%1)(&amp;N)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="969"/>
         <source>&amp;User Count (%1)</source>
-        <translation>用户数 (%1) (&amp;U)</translation>
+        <translation>用户数 (%1)(&amp;U)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="975"/>
@@ -7279,13 +7284,13 @@ the server has been verified.
 
 Delete the published user account to unregister your server.</source>
         <translation>请更新服务器属性，使服务器名称包含文本 #teamtalkpublish#。
-这将验证您是服务器的所有者。
-验证通过后，您的服务器将在几分钟内公开显示。
+以此验证您是服务器的所有者。
+验证通过后，服务器将在几分钟内公开显示。
 
 服务器验证通过后，
 即可移除 #teamtalkpublish# 标记。
 
-删除已发布的用户账户即可取消注册您的服务器。</translation>
+删除已发布的用户账户即可取消注册服务器。</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="954"/>
@@ -7300,7 +7305,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlistdlg.cpp" line="526"/>
         <source>Delete server named &quot;%1&quot;</source>
-        <translation>删除名为“%1”的服务器</translation>
+        <translation>是否删除名为“%1”的服务器？</translation>
     </message>
 </context>
 <context>
@@ -7376,12 +7381,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="91"/>
         <source>User connected</source>
-        <translation>用户已连接</translation>
+        <translation>用户连接</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="93"/>
         <source>User disconnected</source>
-        <translation>用户已断开连接</translation>
+        <translation>用户断开连接</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="95"/>
@@ -7441,67 +7446,67 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="117"/>
         <source>User sent private text message</source>
-        <translation>用户发送了私信</translation>
+        <translation>用户发送私信</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="119"/>
         <source>User sent custom text message</source>
-        <translation>用户发送了自定义消息</translation>
+        <translation>用户发送自定义消息</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="121"/>
         <source>User sent channel text message</source>
-        <translation>用户发送了频道消息</translation>
+        <translation>用户发送频道消息</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="123"/>
         <source>User sent broadcast text message</source>
-        <translation>用户发送了广播消息</translation>
+        <translation>用户发送广播消息</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="125"/>
         <source>User started new stream</source>
-        <translation>用户开始了新的流</translation>
+        <translation>用户开始新的流</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="127"/>
         <source>Channel created</source>
-        <translation>频道已创建</translation>
+        <translation>频道创建</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="129"/>
         <source>Channel updated</source>
-        <translation>频道已更新</translation>
+        <translation>频道更新</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="131"/>
         <source>Channel removed</source>
-        <translation>频道已删除</translation>
+        <translation>频道删除</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="133"/>
         <source>File uploaded</source>
-        <translation>文件已上传</translation>
+        <translation>文件上传</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="135"/>
         <source>File downloaded</source>
-        <translation>文件已下载</translation>
+        <translation>文件下载</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="137"/>
         <source>File deleted</source>
-        <translation>文件已删除</translation>
+        <translation>文件删除</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="139"/>
         <source>Server updated</source>
-        <translation>服务器已更新</translation>
+        <translation>服务器更新</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="141"/>
         <source>Server configuration saved</source>
-        <translation>服务器配置已保存</translation>
+        <translation>服务器配置保存</translation>
     </message>
 </context>
 <context>
@@ -7686,7 +7691,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="114"/>
         <source>Server&apos;s time online</source>
-        <translation>服务器在线时间</translation>
+        <translation>服务器运行时间</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="114"/>
@@ -7754,7 +7759,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverstatsdlg.cpp" line="78"/>
         <source>Throughput RX/TX</source>
-        <translation>吞吐量接收/发送</translation>
+        <translation>接收/发送吞吐量</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="78"/>
@@ -7797,7 +7802,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverstats.ui" line="142"/>
         <source>msec</source>
-        <translation>毫秒</translation>
+        <translation> 毫秒</translation>
     </message>
     <message>
         <location filename="../serverstats.ui" line="126"/>
@@ -7874,7 +7879,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="113"/>
         <source>Connection to server lost</source>
-        <translation>与服务器的连接已断开</translation>
+        <translation>服务器连接断开</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="115"/>
@@ -7889,7 +7894,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="119"/>
         <source>User is typing a private message in focused window</source>
-        <translation>用户正在焦点窗口中输入私信</translation>
+        <translation>用户正在当前窗口中输入私信</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="121"/>
@@ -7929,12 +7934,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="135"/>
         <source>Desktop access request</source>
-        <translation>桌面访问请求</translation>
+        <translation>桌面控制请求</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="137"/>
         <source>Files updated</source>
-        <translation>文件已更新</translation>
+        <translation>文件列表更新</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="139"/>
@@ -7949,12 +7954,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="143"/>
         <source>Voice activation enabled</source>
-        <translation>语音激活已启用</translation>
+        <translation>语音激活启用</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="145"/>
         <source>Voice activation disabled</source>
-        <translation>语音激活已禁用</translation>
+        <translation>语音激活禁用</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="147"/>
@@ -7969,12 +7974,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="151"/>
         <source>Voice activation triggered</source>
-        <translation>语音激活已触发</translation>
+        <translation>语音激活触发</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="153"/>
         <source>Voice activation stopped</source>
-        <translation>语音激活已停止</translation>
+        <translation>语音激活停止</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="155"/>
@@ -7989,12 +7994,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="159"/>
         <source>Transmit ready in &quot;No interruption&quot; channel</source>
-        <translation>“禁止插话”频道中轮到你发言</translation>
+        <translation>“禁止插话”频道中可以发言</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="161"/>
         <source>Transmit stopped in &quot;No interruption&quot; channel</source>
-        <translation>“禁止插话”频道中发言已停止</translation>
+        <translation>“禁止插话”频道中发言停止</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="163"/>
@@ -8009,12 +8014,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="191"/>
         <source>Enabled</source>
-        <translation>启用</translation>
+        <translation>已启用</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="191"/>
         <source>Disabled</source>
-        <translation>禁用</translation>
+        <translation>已禁用</translation>
     </message>
 </context>
 <context>
@@ -8032,7 +8037,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.ui" line="26"/>
         <source>Double click to check/uncheck</source>
-        <translation>双击选中/取消选中</translation>
+        <translation>双击勾选/取消勾选</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="45"/>
@@ -8053,12 +8058,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.ui" line="75"/>
         <source>Reset to Default Value</source>
-        <translation>重置为默认值</translation>
+        <translation>恢复默认值</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="82"/>
         <source>Reset All to Default Value</source>
-        <translation>全部重置为默认值</translation>
+        <translation>全部恢复默认值</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="94"/>
@@ -8068,7 +8073,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.ui" line="114"/>
         <source>C&amp;lear all</source>
-        <translation>全部取消(&amp;L)</translation>
+        <translation>全部禁用(&amp;L)</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="134"/>
@@ -8126,12 +8131,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="163"/>
         <source>Server configuration saved</source>
-        <translation>服务器配置已保存</translation>
+        <translation>服务器配置保存</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="165"/>
         <source>Recording started</source>
-        <translation>开始录制</translation>
+        <translation>录制开始</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="169"/>
@@ -8181,107 +8186,107 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="121"/>
         <source>Subscription private text message changed</source>
-        <translation>私信订阅已更改</translation>
+        <translation>私信订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="123"/>
         <source>Subscription channel text message changed</source>
-        <translation>频道消息订阅已更改</translation>
+        <translation>频道消息订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="125"/>
         <source>Subscription broadcast text message changed</source>
-        <translation>广播消息订阅已更改</translation>
+        <translation>广播消息订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="127"/>
         <source>Subscription voice stream changed</source>
-        <translation>语音订阅已更改</translation>
+        <translation>语音订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="129"/>
         <source>Subscription webcam stream changed</source>
-        <translation>视频订阅已更改</translation>
+        <translation>视频订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="131"/>
         <source>Subscription shared desktop stream changed</source>
-        <translation>桌面共享订阅已更改</translation>
+        <translation>桌面共享订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="133"/>
         <source>Subscription desktop access changed</source>
-        <translation>桌面访问订阅已更改</translation>
+        <translation>桌面控制订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="135"/>
         <source>Subscription media file stream changed</source>
-        <translation>媒体文件流订阅已更改</translation>
+        <translation>媒体文件订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="137"/>
         <source>Subscription intercept private text message changed</source>
-        <translation>监听私信订阅已更改</translation>
+        <translation>监听私信订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="139"/>
         <source>Subscription intercept channel text message changed</source>
-        <translation>监听频道消息订阅已更改</translation>
+        <translation>监听频道消息订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="141"/>
         <source>Subscription intercept voice stream changed</source>
-        <translation>监听语音订阅已更改</translation>
+        <translation>监听语音订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="143"/>
         <source>Subscription intercept webcam stream changed</source>
-        <translation>监听视频订阅已更改</translation>
+        <translation>监听视频订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="145"/>
         <source>Subscription intercept desktop stream changed</source>
-        <translation>监听桌面共享订阅已更改</translation>
+        <translation>监听桌面共享订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="147"/>
         <source>Subscription intercept media file stream changed</source>
-        <translation>监听媒体文件流订阅已更改</translation>
+        <translation>监听媒体文件订阅变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="149"/>
         <source>Classroom allow channel messages transmission changed</source>
-        <translation>课堂：频道消息发送权限已更改</translation>
+        <translation>课堂：频道消息发送权限变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="151"/>
         <source>Classroom allow voice transmission changed</source>
-        <translation>课堂：语音传输权限已更改</translation>
+        <translation>课堂：语音传输权限变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="153"/>
         <source>Classroom allow webcam transmission changed</source>
-        <translation>课堂：视频传输权限已更改</translation>
+        <translation>课堂：视频传输权限变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="155"/>
         <source>Classroom allow desktop transmission changed</source>
-        <translation>课堂：桌面传输权限已更改</translation>
+        <translation>课堂：桌面传输权限变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="157"/>
         <source>Classroom allow media file transmission changed</source>
-        <translation>课堂：媒体文件传输权限已更改</translation>
+        <translation>课堂：媒体文件传输权限变更</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="159"/>
         <source>File added</source>
-        <translation>文件已添加</translation>
+        <translation>文件添加</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="161"/>
         <source>File removed</source>
-        <translation>文件已移除</translation>
+        <translation>文件删除</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="167"/>
@@ -8364,12 +8369,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../streammediafile.ui" line="159"/>
         <source>Duration:</source>
-        <translation>持续时间：</translation>
+        <translation>时长：</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="178"/>
         <source>Co&amp;ntinuously play media file</source>
-        <translation>连续播放媒体文件(&amp;N)</translation>
+        <translation>循环播放媒体文件(&amp;N)</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="188"/>
@@ -8556,7 +8561,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="139"/>
         <source>User is typing a private message in focused window</source>
-        <translation>用户正在焦点窗口中输入私信</translation>
+        <translation>用户正在当前窗口中输入私信</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="141"/>
@@ -8631,107 +8636,107 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="153"/>
         <source>Subscription private text message changed</source>
-        <translation>私信订阅已更改</translation>
+        <translation>私信订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="155"/>
         <source>Subscription channel text message changed</source>
-        <translation>频道消息订阅已更改</translation>
+        <translation>频道消息订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="157"/>
         <source>Subscription broadcast text message changed</source>
-        <translation>广播消息订阅已更改</translation>
+        <translation>广播消息订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="159"/>
         <source>Subscription voice stream changed</source>
-        <translation>语音订阅已更改</translation>
+        <translation>语音订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="161"/>
         <source>Subscription webcam stream changed</source>
-        <translation>视频订阅已更改</translation>
+        <translation>视频订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="163"/>
         <source>Subscription shared desktop stream changed</source>
-        <translation>桌面共享订阅已更改</translation>
+        <translation>桌面共享订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="165"/>
         <source>Subscription desktop access changed</source>
-        <translation>桌面访问订阅已更改</translation>
+        <translation>桌面控制订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="167"/>
         <source>Subscription media file stream changed</source>
-        <translation>媒体文件流订阅已更改</translation>
+        <translation>媒体文件订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="169"/>
         <source>Subscription intercept private text message changed</source>
-        <translation>监听私信订阅已更改</translation>
+        <translation>监听私信订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="171"/>
         <source>Subscription intercept channel text message changed</source>
-        <translation>监听频道消息订阅已更改</translation>
+        <translation>监听频道消息订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="173"/>
         <source>Subscription intercept voice stream changed</source>
-        <translation>监听语音订阅已更改</translation>
+        <translation>监听语音订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="175"/>
         <source>Subscription intercept webcam stream changed</source>
-        <translation>监听视频订阅已更改</translation>
+        <translation>监听视频订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="177"/>
         <source>Subscription intercept desktop stream changed</source>
-        <translation>监听桌面共享订阅已更改</translation>
+        <translation>监听桌面共享订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="179"/>
         <source>Subscription intercept media file stream changed</source>
-        <translation>监听媒体文件流订阅已更改</translation>
+        <translation>监听媒体文件订阅变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="181"/>
         <source>Classroom allow channel messages transmission changed</source>
-        <translation>课堂：频道消息发送权限已更改</translation>
+        <translation>课堂：频道消息发送权限变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="183"/>
         <source>Classroom allow voice transmission changed</source>
-        <translation>课堂：语音传输权限已更改</translation>
+        <translation>课堂：语音传输权限变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="185"/>
         <source>Classroom allow webcam transmission changed</source>
-        <translation>课堂：视频传输权限已更改</translation>
+        <translation>课堂：视频传输权限变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="187"/>
         <source>Classroom allow desktop transmission changed</source>
-        <translation>课堂：桌面传输权限已更改</translation>
+        <translation>课堂：桌面传输权限变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="189"/>
         <source>Classroom allow media file transmission changed</source>
-        <translation>课堂：媒体文件传输权限已更改</translation>
+        <translation>课堂：媒体文件传输权限变更</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="191"/>
         <source>File added</source>
-        <translation>文件已添加</translation>
+        <translation>文件添加</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="193"/>
         <source>File removed</source>
-        <translation>文件已移除</translation>
+        <translation>文件删除</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="195"/>
@@ -8741,17 +8746,17 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="197"/>
         <source>Voice transmission mode toggled</source>
-        <translation>切换语音传输模式</translation>
+        <translation>语音传输模式切换</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="199"/>
         <source>Video transmission toggled</source>
-        <translation>切换视频传输</translation>
+        <translation>视频传输切换</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="201"/>
         <source>Desktop sharing toggled</source>
-        <translation>切换桌面共享</translation>
+        <translation>桌面共享切换</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="203"/>
@@ -8961,7 +8966,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.cpp" line="65"/>
         <source>Default User</source>
-        <translation>默认用户</translation>
+        <translation>普通用户</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="66"/>
@@ -8977,7 +8982,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.cpp" line="97"/>
         <source>10 commands in 10 sec.</source>
-        <translation>10 秒内 10 条命令。</translation>
+        <translation>10 秒内 10 条命令</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="98"/>
@@ -9120,27 +9125,27 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsdlg.cpp" line="174"/>
         <source>&amp;Username (%1)</source>
-        <translation>用户名 (%1) (&amp;U)</translation>
+        <translation>用户名 (%1)(&amp;U)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="180"/>
         <source>User &amp;Type (%1)</source>
-        <translation>用户类型 (%1) (&amp;T)</translation>
+        <translation>用户类型 (%1)(&amp;T)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="186"/>
         <source>&amp;Channel (%1)</source>
-        <translation>频道 (%1) (&amp;C)</translation>
+        <translation>频道 (%1)(&amp;C)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="192"/>
         <source>&amp;Modified (%1)</source>
-        <translation>修改 (%1) (&amp;M)</translation>
+        <translation>修改时间 (%1)(&amp;M)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="198"/>
         <source>&amp;Last Login Time (%1)</source>
-        <translation>上次登录时间(%1)(&amp;L)</translation>
+        <translation>上次登录时间 (%1)(&amp;L)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="203"/>
@@ -9213,7 +9218,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsmodel.cpp" line="69"/>
         <source>Default User</source>
-        <translation>默认用户</translation>
+        <translation>普通用户</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="71"/>
@@ -9252,12 +9257,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../userdesktopwidget.cpp" line="251"/>
         <source>Retract &amp;Desktop Access</source>
-        <translation>撤回桌面访问请求(&amp;D)</translation>
+        <translation>撤回桌面控制请求(&amp;D)</translation>
     </message>
     <message>
         <location filename="../userdesktopwidget.cpp" line="253"/>
         <source>Request &amp;Desktop Access</source>
-        <translation>请求桌面访问(&amp;D)</translation>
+        <translation>请求桌面控制(&amp;D)</translation>
     </message>
     <message>
         <location filename="../userdesktopwidget.cpp" line="259"/>
@@ -9431,7 +9436,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../userinfodlg.cpp" line="101"/>
         <source>Default</source>
-        <translation>默认</translation>
+        <translation>普通用户</translation>
     </message>
 </context>
 <context>
@@ -9479,7 +9484,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsmodel.cpp" line="251"/>
         <source>Ban users from server</source>
-        <translation>封禁用户</translation>
+        <translation>从服务器封禁用户</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="253"/>
@@ -9504,7 +9509,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsmodel.cpp" line="261"/>
         <source>Record voice in all channels</source>
-        <translation>在所有频道中录音</translation>
+        <translation>在任何频道录制语音</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="263"/>
@@ -9524,7 +9529,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsmodel.cpp" line="269"/>
         <source>Get remote access to desktop sessions</source>
-        <translation>远程访问桌面会话</translation>
+        <translation>远程控制桌面会话</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="271"/>
@@ -9565,13 +9570,13 @@ Delete the published user account to unregister your server.</source>
         <location filename="../useraccountsmodel.cpp" line="297"/>
         <location filename="../useraccountsmodel.cpp" line="299"/>
         <source>Enabled</source>
-        <translation>启用</translation>
+        <translation>已启用</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="297"/>
         <location filename="../useraccountsmodel.cpp" line="299"/>
         <source>Disabled</source>
-        <translation>禁用</translation>
+        <translation>已禁用</translation>
     </message>
 </context>
 <context>
@@ -9594,7 +9599,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../uservideowidget.cpp" line="48"/>
         <source>Waiting for local video</source>
-        <translation>等待本地视频</translation>
+        <translation>正在等待本地视频</translation>
     </message>
     <message>
         <location filename="../uservideowidget.cpp" line="50"/>
@@ -9648,7 +9653,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../uservolume.ui" line="147"/>
         <source>&amp;Default</source>
-        <translation>默认(&amp;D)</translation>
+        <translation>恢复默认(&amp;D)</translation>
     </message>
     <message>
         <location filename="../uservolumedlg.cpp" line="55"/>
@@ -9736,22 +9741,22 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../settings.h" line="467"/>
         <source>Subscription &quot;{type}&quot; {state} for {user}</source>
-        <translation>为 {user} {state}订阅“{type}”</translation>
+        <translation>已{state} {user} 的“{type}”订阅</translation>
     </message>
     <message>
         <location filename="../settings.h" line="469"/>
         <source>Transmission &quot;{type}&quot; {state} for {user}</source>
-        <translation>为 {user} {state}传输“{type}”</translation>
+        <translation>已{state} {user} 的“{type}”传输</translation>
     </message>
     <message>
         <location filename="../settings.h" line="471"/>
         <source>File {filename} added by {user}</source>
-        <translation>{user} 添加了文件 {filename}</translation>
+        <translation>{user} 添加文件 {filename}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="473"/>
         <source>File {file} removed by {user}</source>
-        <translation>{user} 删除了文件 {file}</translation>
+        <translation>{user} 删除文件 {file}</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="54"/>
@@ -9822,7 +9827,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="65"/>
         <location filename="../utiltts.cpp" line="67"/>
         <source>User&apos;s nickname who sent message</source>
-        <translation>发送消息的用户的昵称</translation>
+        <translation>发送消息的用户昵称</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="60"/>
@@ -9851,7 +9856,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="62"/>
         <location filename="../utiltts.cpp" line="63"/>
         <source>User typing</source>
-        <translation>正在输入的用户</translation>
+        <translation>用户正在输入</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="62"/>
@@ -9862,12 +9867,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../utiltts.cpp" line="64"/>
         <source>User&apos;s nickname who set question mode</source>
-        <translation>设置提问模式的用户昵称</translation>
+        <translation>进入提问模式的用户昵称</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="64"/>
         <source>User&apos;s username who set question mode</source>
-        <translation>设置提问模式的用户的用户名</translation>
+        <translation>进入提问模式的用户的用户名</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="69"/>
@@ -9944,7 +9949,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
         <source>Subscription change</source>
-        <translation>订阅更改</translation>
+        <translation>订阅变更</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="69"/>
@@ -10000,7 +10005,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../utiltts.cpp" line="88"/>
         <source>User&apos;s nickname who added the file</source>
-        <translation>添加文件的用户的昵称</translation>
+        <translation>添加文件的用户昵称</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="88"/>
@@ -10015,7 +10020,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../utiltts.cpp" line="89"/>
         <source>User&apos;s nickname who removed the file</source>
-        <translation>删除文件的用户的昵称</translation>
+        <translation>删除文件的用户昵称</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="89"/>
@@ -10058,22 +10063,22 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../settings.h" line="488"/>
         <source>Subscription &quot;{type}&quot; {state} for {user}</source>
-        <translation>为 {user} {state}订阅“{type}”</translation>
+        <translation>已{state} {user} 的“{type}”订阅</translation>
     </message>
     <message>
         <location filename="../settings.h" line="490"/>
         <source>Transmission &quot;{type}&quot; {state} for {user}</source>
-        <translation>为 {user} {state}传输“{type}”</translation>
+        <translation>已{state} {user} 的“{type}”传输</translation>
     </message>
     <message>
         <location filename="../settings.h" line="492"/>
         <source>File {filename} added by {user}</source>
-        <translation>{user} 添加了文件 {filename}</translation>
+        <translation>{user} 添加文件 {filename}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="494"/>
         <source>File {file} removed by {user}</source>
-        <translation>{user} 删除了文件 {file}</translation>
+        <translation>{user} 删除文件 {file}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="497"/>
@@ -10313,7 +10318,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../utilui.cpp" line="226"/>
         <source>User&apos;s nickname who added the file</source>
-        <translation>添加文件的用户的昵称</translation>
+        <translation>添加文件的用户昵称</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="226"/>
@@ -10328,7 +10333,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../utilui.cpp" line="227"/>
         <source>User&apos;s nickname who removed the file</source>
-        <translation>删除文件的用户的昵称</translation>
+        <translation>删除文件的用户昵称</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="227"/>
@@ -10424,7 +10429,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../videotext.ui" line="24"/>
         <source>Text to Show</source>
-        <translation>要显示的文字</translation>
+        <translation>要显示的文本</translation>
     </message>
     <message>
         <location filename="../videotext.ui" line="30"/>
@@ -10439,7 +10444,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../videotext.ui" line="47"/>
         <source>Show status text</source>
-        <translation>显示状态文本</translation>
+        <translation>显示状态消息</translation>
     </message>
     <message>
         <location filename="../videotext.ui" line="57"/>
@@ -10481,7 +10486,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../videotext.ui" line="121"/>
         <location filename="../videotext.ui" line="141"/>
         <source>...</source>
-        <translation>浏览...</translation>
+        <translation>...</translation>
     </message>
     <message>
         <location filename="../videotext.ui" line="131"/>

@@ -13,7 +13,7 @@ if (DOXYGEN_FOUND AND BUILD_TEAMTALK_DOCUMENTATION_TEAMTALK)
 
   if (MSVC)
     find_program(HHC_EXE_PATH hhc.exe PATHS "C:/Program Files (x86)/HTML Help Workshop")
-    if (HHC_EXE_PATH-NOTFOUND)
+    if (NOT HHC_EXE_PATH)
       message ("Cannot find HHC.exe for generating TeamTalk5.chm help file")
     else()
       file(TO_NATIVE_PATH ${HHC_EXE_PATH} HHC_EXE_PATH_NATIVE)

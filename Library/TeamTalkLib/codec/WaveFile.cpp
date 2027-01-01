@@ -23,6 +23,8 @@
 
 #include "WaveFile.h"
 
+#include "mystd/MyStd.h"
+
 #include <array>
 #include <cassert>
 #include <cstddef>
@@ -102,20 +104,18 @@ bool UpdateWaveFileHeader(MyFile& file)
         }
         else
         {
-            MYTRACE_COND(DEBUG_WAVEFILE, ACE_TEXT("Failed to update wave-file header\n"));
+            MYTRACE_COND(DEBUG_WAVEFILE, TTEXT("Failed to update wave-file header\n"));
         }
     }
 
     return file.Seek(origin, std::ios_base::beg) && success;
 }
 
-WaveFile::WaveFile()
-= default;
+WaveFile::WaveFile() = default;
 
-WaveFile::~WaveFile()
-= default;
+WaveFile::~WaveFile() = default;
 
-bool WaveFile::NewFile(const ACE_TString& filename, const WAVEFORMATEX* waveformat, int len)
+bool WaveFile::NewFile(const tstring& filename, const WAVEFORMATEX* waveformat, int len)
 {
     if (!m_wavfile.NewFile(filename))
         return false;
@@ -137,10 +137,10 @@ WavePCMFile::WavePCMFile() : m_channels(0)
 WavePCMFile::~WavePCMFile()
 {
     Close();
-    MYTRACE_COND(DEBUG_WAVEFILE, ACE_TEXT("Closing wave-file %s\n"), m_filepath.c_str());
+    MYTRACE_COND(DEBUG_WAVEFILE, TTEXT("Closing wave-file %s\n"), m_filepath.c_str());
 }
 
-bool WavePCMFile::OpenFile(const ACE_TString& filename, bool readonly)
+bool WavePCMFile::OpenFile(const tstring& filename, bool readonly)
 {
     if(m_wavfile.Open(filename, readonly) && Valid())
     {
@@ -153,7 +153,7 @@ bool WavePCMFile::OpenFile(const ACE_TString& filename, bool readonly)
     return false;
 }
 
-bool WavePCMFile::NewFile(const ACE_TString& filename, int samplerate, int channels)
+bool WavePCMFile::NewFile(const tstring& filename, int samplerate, int channels)
 {
     if (m_wavfile.NewFile(filename))
     {
@@ -164,7 +164,7 @@ bool WavePCMFile::NewFile(const ACE_TString& filename, int samplerate, int chann
     return false;
 }
 
-bool WavePCMFile::NewFile(const ACE_TString& filename, const media::AudioFormat& fmt)
+bool WavePCMFile::NewFile(const tstring& filename, const media::AudioFormat& fmt)
 {
     return NewFile(filename, fmt.samplerate, fmt.channels);
 }
@@ -176,10 +176,10 @@ void WavePCMFile::Close()
     m_channels = 0;
 }
 
-ACE_TString WavePCMFile::FileName() const
+tstring WavePCMFile::FileName() const
 {
     size_t const pos = m_filepath.rfind('\\');
-    if(pos != ACE_TString::npos)
+    if(pos != tstring::npos)
         return m_filepath.substr(pos+1, m_filepath.length()-pos);
             return m_filepath;
 }
@@ -204,10 +204,7 @@ int WavePCMFile::ReadSamples(short* buffer, int buffer_len)
 
     std::streamsize bytes = buffer_len * sizeof(short) * channels;
     bytes = m_wavfile.Read(reinterpret_cast<char*>(buffer), bytes);
-#ifdef _DEBUG
-    assert(bytes>=0);
-    bytes = ACE_OS::last_error();
-#endif
+    assert(bytes >= 0);
     auto pos2 = m_wavfile.Tell();
     assert(pos2-pos>=0);
     return static_cast<int>(pos2-pos)/2/channels;

@@ -22,8 +22,7 @@
  */
 
 #include "AudioResampler.h"
-
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 
 #if defined(ENABLE_SPEEXDSP)
 #include "avstream/SpeexResampler.h"
@@ -55,7 +54,7 @@ AudioResampler::AudioResampler(const media::AudioFormat& informat, const media::
     if (fixed_input_samples > 0)
         SetupFixedFrameSize(informat, outformat, fixed_input_samples);
 
-    MYTRACE(ACE_TEXT("Created resampler %d Hz, channels %d -> %d Hz, channels %d. Frame size: %d -> %d\n"),
+    MYTRACE(TTEXT("Created resampler %d Hz, channels %d -> %d Hz, channels %d. Frame size: %d -> %d\n"),
             informat.samplerate, informat.channels, outformat.samplerate, outformat.channels,
             fixed_input_samples,
             ((fixed_input_samples != 0) ? CalcSamples(informat.samplerate, fixed_input_samples, outformat.samplerate) : 0));
@@ -137,25 +136,23 @@ audio_resampler_t MakeAudioResampler(const media::AudioFormat& informat,
     audio_resampler_t resampler;
     bool ret = false;
 #if defined(ENABLE_DMORESAMPLER)
-    auto dmo = new DMOResampler(informat, outformat, input_samples_size);
-    resampler.reset(dmo);
+    auto dmo = std::make_shared<DMOResampler>(informat, outformat, input_samples_size);
     ret = dmo->Init(SAMPLEFORMAT_INT16, SAMPLEFORMAT_INT16);
-    MYTRACE(ACE_TEXT("Launched DMOResampler\n"));
+    resampler = dmo;
+    MYTRACE(TTEXT("Launched DMOResampler\n"));
 #elif defined(ENABLE_FFMPEG)
-    auto *ffmpeg = new FFMPEGResampler(informat, outformat, input_samples_size);
-    resampler.reset(ffmpeg);
+    auto ffmpeg = std::make_shared<FFMPEGResampler>(informat, outformat, input_samples_size);
     ret = ffmpeg->Init();
-    MYTRACE(ACE_TEXT("Launched FFMPEGResampler\n"));
+    resampler = ffmpeg;
+    MYTRACE(TTEXT("Launched FFMPEGResampler\n"));
 #elif defined(ENABLE_SPEEXDSP)
-    auto spx = new SpeexResampler(informat, outformat, input_samples_size);
-    resampler.reset(spx);
+    auto spx = std::make_shared<SpeexResampler>(informat, outformat, input_samples_size);
     ret = spx->Init(5);
-    MYTRACE(ACE_TEXT("Launched SpeexResampler\n"));
+    resampler = spx;
+    MYTRACE(TTEXT("Launched SpeexResampler\n"));
 #else
 #pragma message("No resampler available")
 #endif
-    if(!ret)
-        resampler.reset();
 
     return resampler;
 }

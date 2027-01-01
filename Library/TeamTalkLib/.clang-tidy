@@ -33,8 +33,10 @@ Checks: >
     -readability-inconsistent-ifelse-braces,
     -readability-isolate-declaration,
     -readability-magic-numbers,
+    -readability-redundant-nested-if,
+    -readability-trailing-comma,
     -readability-uppercase-literal-suffix,
-    -readability-use-concise-preprocessor-directives,
+    -readability-use-concise-preprocessor-directives
 
 WarningsAsErrors: true
 HeaderFilterRegex: ''

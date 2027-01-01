@@ -541,4 +541,33 @@
     <string name="status_mode_away">Zaraz wracam</string>
     <string name="status_mode_question">Tryb pytania</string>
     <string name="text_copy">Kopiuj</string>
+
+    <string name="pref_title_microphone">Mikrofon</string>
+    <string name="pref_microphone_automatic">Automatyczny wybór</string>
+    <string name="pref_microphone_builtin">Mikrofon telefonu</string>
+    <string name="pref_microphone_wired">Przewodowy zestaw słuchawkowy</string>
+    <string name="pref_microphone_unavailable">Niepodłączony</string>
+    <string name="pref_summary_microphone_unsupported">Wymaga Androida 12 lub nowszego</string>
+    <string name="title_save_server">Zapisz serwer</string>
+    <string name="text_save_server">Czy zapisać ten serwer na liście?</string>
+    <string name="notification_channel_messages">Wiadomości przychodzące</string>
+    <string name="notification_channel_connection">Połączenie</string>
+    <string name="notification_channel_file_transfers">Przesyłanie plików</string>
+    <string name="permission_camera">Nie będzie można przesyłać obrazu z kamery</string>
+    <string name="action_start_video">Włącz kamerę</string>
+    <string name="action_stop_video">Wyłącz kamerę</string>
+    <string name="action_switch_camera">Przełącz kamerę</string>
+    <string name="video_started_front">Przednia kamera włączona</string>
+    <string name="video_started_back">Tylna kamera włączona</string>
+    <string name="video_stopped">Kamera wyłączona</string>
+    <string name="err_start_video">Nie udało się uruchomić kamery</string>
+    <string name="err_video_not_in_channel">Aby przesyłać obraz z kamery, najpierw dołącz do kanału</string>
+    <string name="local_camera_preview_desc">Podgląd własnej kamery</string>
+    <string name="action_fullscreen_video">Pokaż na pełnym ekranie</string>
+    <string name="action_fullscreen_video_user">Pokaż wideo na pełnym ekranie: %1$s</string>
+    <string name="action_exit_fullscreen">Opuść tryb pełnoekranowy</string>
+    <string name="action_video_fill_screen">Wypełnij ekran</string>
+    <string name="action_video_fit_screen">Dopasuj obraz do ekranu</string>
+    <string name="fullscreen_self_title">Moja kamera</string>
+    <string name="video_stream_ended">Transmisja wideo się zakończyła</string>
 </resources>

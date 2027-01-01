@@ -28,7 +28,6 @@
 
 #include "SoundSystem.h"
 #include "codec/MediaUtil.h"
-#include "myace/MyACE.h"
 #include "mystd/MyStd.h"
 
 #include <portaudio.h>
@@ -37,6 +36,7 @@
 #include <cstdint>
 #include <memory>
 #if defined(WIN32)
+#include "mystd/MyQueue.h"
 #include <future>
 #endif /* WIN32 */
 
@@ -49,7 +49,7 @@ namespace soundsystem
         PaStreamer() = default;
         virtual ~PaStreamer()
         {
-            MYTRACE(ACE_TEXT("~PaStreamer()\n"));
+            MYTRACE(TTEXT("~PaStreamer()\n"));
         }
 
         uint32_t DurationMSec() const
@@ -104,15 +104,15 @@ namespace soundsystem
         std::shared_ptr<class CWMAudioAECCapture> winaec;
         void TickEcho(int echosamples)
         {
-            echosamples22050 += echosamples;
+            m_echosamples22050 += echosamples;
         }
-        uint32_t DurationEchoSamplesMSec(int samplerate)
+        uint32_t DurationEchoSamplesMSec(int samplerate) const
         {
             assert(samplerate == 22050);
-            return uint32_t(PCM16_SAMPLES_DURATION(echosamples22050, samplerate));
+            return static_cast<uint32_t>(PCM16_SAMPLES_DURATION(m_echosamples22050, samplerate));
         }
     private:
-        uint64_t echosamples22050 = 0;
+        uint64_t m_echosamples22050 = 0;
 #endif /* WIN32 */
     };
 
@@ -208,7 +208,7 @@ namespace soundsystem
         PaDuplexStreamer* m_streamer;
         std::shared_ptr<std::thread> m_callback_thread;
 
-        typedef std::map<ACE_TString, UINT> mapsndid_t;
+        using mapsndid_t = std::map<tstring, UINT>;
 
         bool FindDevs(LONG& indevindex, LONG& outdevindex);
         void Run();
@@ -223,7 +223,7 @@ namespace soundsystem
 
         size_t m_input_index = 0;
         std::vector<short> m_input_buffer; // audio from input device
-        msg_queue_t m_input_queue; // audio from input device that didn't fit in 'm_input_buffer'
+        MsgQueue m_input_queue; // audio from input device that didn't fit in 'm_input_buffer'
         audio_resampler_t m_resampler;
         short* m_resampled_input = nullptr;
         std::recursive_mutex m_mutex;

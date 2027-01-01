@@ -23,7 +23,16 @@
 
 package dk.bearware;
 
-public class WebMVP8Codec
-{
+public class WebMVP8Codec {
+    
     public int nRcTargetBitrate;
+    public int nEncodeDeadline;
+
+    public WebMVP8Codec() {}
+    public WebMVP8Codec(boolean set_defaults) {
+        if(!set_defaults)
+            return;
+        nRcTargetBitrate = WebMVP8Constants.DEFAULT_WEBMVP8_BITRATE;
+        nEncodeDeadline = WebMVP8Constants.DEFAULT_WEBMVP8_DEADLINE;
+    }
 }

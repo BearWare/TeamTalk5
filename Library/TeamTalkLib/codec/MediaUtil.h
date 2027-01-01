@@ -24,12 +24,12 @@
 #ifndef MEDIAUTIL_H
 #define MEDIAUTIL_H
 
+#include "mystd/MyQueue.h"
 #include "mystd/MyStd.h"
-
-#include <ace/Message_Block.h>
 
 #include <cstdint>
 #include <cstring>
+#include <memory>
 #include <span>
 #include <vector>
 
@@ -188,9 +188,9 @@ namespace media
             sample_no = sampleindex;
         }
 
-        AudioFrame(ACE_Message_Block* mb)
+        explicit AudioFrame(MsgBlock* mb)
         {
-            auto* frm = reinterpret_cast<AudioFrame*>(mb->base());
+            auto* frm = reinterpret_cast<AudioFrame*>(mb->Data());
             *this = *frm;
         }
 
@@ -207,7 +207,7 @@ namespace media
     struct VideoFrame
     {
         char* frame;
-        int frame_length;
+        std::size_t frame_length;
         int width;
         int height;
         FourCC fourcc;
@@ -216,7 +216,7 @@ namespace media
         int stream_id;
         uint32_t timestamp;
 
-        VideoFrame(char* frm_data, int frm_len,
+        VideoFrame(char* frm_data, std::size_t frm_len,
                    int w, int h, FourCC pic_type, bool top_down_bmp)
         : frame(frm_data), frame_length(frm_len)
         , width(w), height(h)
@@ -224,17 +224,16 @@ namespace media
         , top_down(top_down_bmp)
         , key_frame(true), stream_id(0), timestamp(GETTIMESTAMP())
         {
-            
         }
 
-        VideoFrame(const VideoFormat& fmt, char* buf, int len)
+        VideoFrame(const VideoFormat& fmt, char* buf, std::size_t len)
         : VideoFrame(buf, len, fmt.width, fmt.height, fmt.fourcc, false) {}
 
         VideoFrame() : VideoFrame(nullptr, 0, 0, 0, FOURCC_NONE, false) {}
 
-        VideoFrame(ACE_Message_Block* mb)
+        explicit VideoFrame(MsgBlock& mb)
         {
-            auto* frm = reinterpret_cast<media::VideoFrame*>(mb->rd_ptr());
+            auto* frm = reinterpret_cast<media::VideoFrame*>(mb.Data());
             frame = frm->frame;
             frame_length = frm->frame_length;
             width = frm->width;
@@ -252,20 +251,24 @@ namespace media
         {
             return {width, height, fourcc};
         }
+
+        std::size_t GetVideoFrameSize() const
+        {
+            return frame_length + sizeof(*this);
+        }
     };
 
 } // namespace media
 
-ACE_Message_Block* VideoFrameInMsgBlock(media::VideoFrame& frm,
-                                        ACE_Message_Block::ACE_Message_Type mb_type = ACE_Message_Block::MB_DATA);
-ACE_Message_Block* VideoFrameToMsgBlock(const media::VideoFrame& frm,
-                                        ACE_Message_Block::ACE_Message_Type mb_type = ACE_Message_Block::MB_DATA);
-media::VideoFrame* VideoFrameFromMsgBlock(ACE_Message_Block* mb);
+std::unique_ptr<MsgBlock> VideoFrameInMsgBlock(media::VideoFrame& frm);
+std::unique_ptr<MsgBlock> VideoFrameToMsgBlock(const media::VideoFrame& frm);
+// you can write to the internal part of MsgBlock, i.e. it's allocated data
+media::VideoFrame* VideoFrameFromMsgBlock(MsgBlock& mb);
 
-ACE_Message_Block* AudioFrameToMsgBlock(const media::AudioFrame& frame, bool skip_copy = false);
-media::AudioFrame* AudioFrameFromMsgBlock(ACE_Message_Block* mb);
-ACE_Message_Block* AudioFramesMerge(const std::vector<ACE_Message_Block*>& mbs);
-ACE_Message_Block* AudioFrameFromList(int samples_out, std::vector<ACE_Message_Block*>& mbs);
+std::unique_ptr<MsgBlock> AudioFrameToMsgBlock(const media::AudioFrame& frame, bool skip_copy = false);
+media::AudioFrame* AudioFrameFromMsgBlock(MsgBlock& mb);
+std::unique_ptr<MsgBlock> AudioFramesMerge(const std::vector<std::unique_ptr<MsgBlock>>& mbs);
+std::unique_ptr<MsgBlock> AudioFrameFromList(int samples_out, std::vector<std::unique_ptr<MsgBlock>>& mbs);
 
 void SplitStereo(const short* input_buffer, int input_samples,
                  std::vector<short>& left_chan, std::vector<short>& right_chan);
@@ -279,7 +282,7 @@ enum Stereo
     STEREO_NONE     = 0x0,
     STEREO_LEFT     = 0x1,
     STEREO_RIGHT    = 0x2,
-    STEREO_BOTH     = STEREO_LEFT | STEREO_RIGHT
+    STEREO_BOTH     = STEREO_LEFT | STEREO_RIGHT,
 };
 
 using StereoMask = unsigned char;

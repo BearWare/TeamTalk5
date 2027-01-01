@@ -611,6 +611,12 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Android")
   set_target_properties(ffmpeg-avdevice PROPERTIES
     INTERFACE_COMPILE_OPTIONS -D__STDC_CONSTANT_MACROS
     IMPORTED_LOCATION ${INSTALL_DIR}/lib/libavdevice.a)
+  find_library (ANDROID_LIBRARY android)
+  find_library (CAMERA2NDK_LIBRARY camera2ndk)
+  find_library (MEDIANDK_LIBRARY mediandk)
+  if (ANDROID_LIBRARY AND CAMERA2NDK_LIBRARY AND MEDIANDK_LIBRARY)
+    target_link_libraries (ffmpeg-avdevice INTERFACE ${ANDROID_LIBRARY} ${CAMERA2NDK_LIBRARY} ${MEDIANDK_LIBRARY})
+  endif()
 
   add_library(ffmpeg-avfilter STATIC IMPORTED GLOBAL)
   if (TOOLCHAIN_BUILD_EXTERNALPROJECTS)

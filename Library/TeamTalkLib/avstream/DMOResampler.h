@@ -27,11 +27,9 @@
 #include "AudioResampler.h"
 #include "codec/MediaUtil.h"
 
-#include <ace/OS.h>
+#include <wmcodecdsp.h> // NOLINT(misc-include-cleaner)
 
-#include <wmcodecdsp.h>
-#include <dmort.h>
-
+#include <dmort.h> // NOLINT(misc-include-cleaner)
 
 enum SampleFormat
 {
@@ -81,14 +79,13 @@ private:
     }
 
 public:
-    CMediaBuffer(DWORD cbMaxLength)
+    explicit CMediaBuffer(DWORD cbMaxLength)
         : m_cRef(0)
         , m_cbMaxLength(cbMaxLength)
         , m_cbLength(0)
-        , m_pbData(nullptr)
+        , m_pbData(new BYTE[cbMaxLength])
         , m_free_buf(true)
     {
-        m_pbData = new BYTE[cbMaxLength];
         if(m_pbData == nullptr) throw std::bad_alloc();
     }
 

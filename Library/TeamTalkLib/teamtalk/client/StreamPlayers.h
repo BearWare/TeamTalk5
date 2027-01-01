@@ -27,7 +27,7 @@
 #include "avstream/AudioResampler.h"
 #include "avstream/SoundSystem.h"
 #include "codec/MediaUtil.h"
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 #include "teamtalk/Common.h"
 #include "teamtalk/PacketHelper.h"
 #include "teamtalk/PacketLayout.h"
@@ -42,8 +42,6 @@
 #include "codec/VpxDecoder.h"
 #endif
 
-#include <ace/Message_Block.h>
-#include <ace/Recursive_Thread_Mutex.h>
 
 #include <cstddef>
 #include <cstdint>
@@ -157,7 +155,7 @@ namespace teamtalk {
         //packet no -> fragments
         using fragments_queue_t = std::map<uint16_t, audiofragments_t>;
         fragments_queue_t m_audfragments;
-        ACE_Recursive_Thread_Mutex m_mutex;
+        std::recursive_mutex m_mutex;
     };
 
     using audio_player_t = std::shared_ptr< AudioPlayer >;
@@ -209,7 +207,7 @@ namespace teamtalk {
         ~WebMPlayer();
 
         bool AddPacket(const VideoPacket& packet, size_t* n_packets = nullptr);
-        ACE_Message_Block* GetNextFrame(const uint32_t* timestamp = nullptr);
+        std::unique_ptr<MsgBlock> GetNextFrame(const uint32_t* timestamp = nullptr);
         bool GetNextFrameTime(uint32_t* tm);
 
         static VideoCodec GetVideoCodec() ;
@@ -259,7 +257,7 @@ namespace teamtalk {
         VpxDecoder m_decoder;
         bool m_decoder_ready = false;
 
-        ACE_Recursive_Thread_Mutex m_mutex;
+        std::recursive_mutex m_mutex;
     };
 
     using webm_player_t = std::shared_ptr< WebMPlayer >;

@@ -23,14 +23,13 @@
 
 #include "BmpFile.h"
 
-#include "myace/MyACE.h"
-
 #include <cassert>
 #include <cstdint>
 #include <vector>
 
-#if defined(ACE_WIN32)
-typedef BITMAPFILEHEADER BitmapFileHeader;
+#if defined(WIN32)
+#include <Windows.h> // NOLINT(misc-include-cleaner) BITMAPFILEHEADER
+using BitmapFileHeader = BITMAPFILEHEADER;
 #else
 struct BitmapFileHeader
 {
@@ -43,7 +42,7 @@ struct BitmapFileHeader
 #endif
 
 #if defined(WIN32)
-typedef BITMAPINFOHEADER BitmapInfoHeader;
+using BitmapInfoHeader = BITMAPINFOHEADER;
 #else
 struct BitmapInfoHeader
 {
@@ -64,14 +63,14 @@ struct BitmapInfoHeader
 constexpr int BMPHDR_SIZE = 14;
 constexpr int BMIHEADER_SIZE = 40;
 
-bool WriteBitmap(const ACE_TString& filename, const media::VideoFormat fmt,
+bool WriteBitmap(const tstring& filename, const media::VideoFormat fmt,
                  const char* data, int size)
 {
     BitmapFileHeader bmphdr = {};
 
     assert(BMPHDR_SIZE == sizeof(bmphdr));
-
-    bmphdr.bfType        = 0x4d42;   // 'BM' WINDOWS_BITMAP_SIGNATURE
+    constexpr auto WINDOWS_BITMAP_SIGNATURE = 0x4d42;
+    bmphdr.bfType        = WINDOWS_BITMAP_SIGNATURE;   // 'BM' WINDOWS_BITMAP_SIGNATURE
     bmphdr.bfSize        = ((((3 * fmt.width) + 3) & ~3) * fmt.height)
                            + BMPHDR_SIZE + BMIHEADER_SIZE;
     bmphdr.bfReserved1    = bmphdr.bfReserved2 = 0;
@@ -105,11 +104,11 @@ bool WriteBitmap(const ACE_TString& filename, const media::VideoFormat fmt,
     bmpfile.Write(reinterpret_cast<const char*>(&bmphdr), BMPHDR_SIZE);
     bmpfile.Write(reinterpret_cast<const char*>(&bmiHeader), BMIHEADER_SIZE);
 
-    ssize_t const written = bmpfile.Write(data, size);
+    auto const written = bmpfile.Write(data, size);
     return written == size;
 }
 
-std::vector<char> LoadRawBitmap(const ACE_TString& filename, media::VideoFormat& fmt)
+std::vector<char> LoadRawBitmap(const tstring& filename, media::VideoFormat& fmt)
 {
     std::vector<char> buff;
     BitmapFileHeader bmphdr = {};
@@ -147,13 +146,12 @@ std::vector<char> LoadRawBitmap(const ACE_TString& filename, media::VideoFormat&
         return buff;
 
     auto startpos = bmpfile.Tell();
-    if (bmiHeader.biSizeImage == 0)
+    if ((bmiHeader.biSizeImage == 0) && bmpfile.Seek(0, std::ios_base::end))
     {
-        if (bmpfile.Seek(0, std::ios_base::end)) {
-            bmiHeader.biSizeImage = static_cast<uint32_t>(bmpfile.Tell());
-            bmiHeader.biSizeImage -= static_cast<uint32_t>(startpos);
-        }
+        bmiHeader.biSizeImage = static_cast<uint32_t>(bmpfile.Tell());
+        bmiHeader.biSizeImage -= static_cast<uint32_t>(startpos);
     }
+
     bmpfile.Seek(startpos, std::ios_base::beg);
 
     buff.resize(bmiHeader.biSizeImage);

@@ -25,6 +25,7 @@ package dk.bearware.gui;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -33,6 +34,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.database.Cursor;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
@@ -65,6 +67,7 @@ import android.view.View;
 import android.view.View.OnClickListener;
 import android.view.View.OnTouchListener;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
@@ -100,6 +103,7 @@ import com.google.android.material.tabs.TabLayout;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -129,6 +133,7 @@ import dk.bearware.UserRight;
 import dk.bearware.UserState;
 import dk.bearware.UserType;
 import dk.bearware.VideoCodec;
+import dk.bearware.VideoFrame;
 import dk.bearware.MediaFileStatus;
 import dk.bearware.MediaFileInfo;
 import dk.bearware.MediaFilePlayback;
@@ -156,6 +161,8 @@ extends AppCompatActivity
         OnMenuItemClickListener,
         SensorEventListener,
         OnVoiceTransmissionToggleListener,
+        TeamTalkService.OnVideoCaptureStateListener,
+        ClientEventListener.OnUserVideoCaptureListener,
         ClientEventListener.OnConnectionLostListener,
         ClientEventListener.OnCmdProcessingListener,
         ClientEventListener.OnCmdMyselfLoggedInListener,
@@ -248,6 +255,15 @@ extends AppCompatActivity
 
     private Context ctx;
     private PrefsHelper prefs;
+    private Bitmap localPreviewBitmap;
+    private Dialog fullscreenDialog;
+    private boolean fullscreenSelfMode;
+    private boolean fullscreenFillScreen;
+    private ImageView fullscreenVideoImage;
+    private ImageView fullscreenPipPreviewView;
+    private Button fullscreenScaleBtn;
+    private Button fullscreenToggleVideoBtn;
+    private Button fullscreenSwitchCameraBtn;
 
     public ChannelListAdapter getChannelsAdapter() {
         return channelsAdapter;
@@ -314,6 +330,20 @@ extends AppCompatActivity
         filesAdapter = new FileListAdapter(this, this, accessibilityAssistant);
         textmsgAdapter = new TextMessageAdapter(this, accessibilityAssistant);
         mediaAdapter = new MediaAdapter(this.getBaseContext());
+        mediaAdapter.setOnMediaFullscreenListener(new MediaAdapter.OnMediaFullscreenListener() {
+            @Override
+            public void onRequestFullscreen(int sessionId, String displayName) {
+                openRemoteVideoFullscreen(sessionId, displayName);
+            }
+
+            @Override
+            public void onFullscreenSessionEnded() {
+                if (fullscreenDialog != null && fullscreenDialog.isShowing() && !fullscreenSelfMode) {
+                    announceVideoStatus(R.string.video_stream_ended);
+                    closeFullscreenVideo();
+                }
+            }
+        });
         
         // Create the adapter that will return a fragment for each of the five
         // primary sections of the app.
@@ -363,6 +393,12 @@ extends AppCompatActivity
         boolean isJoinable = curchannel != null && getClient().getMyChannelID() != curchannel.nChannelID && curchannel.nMaxUsers > 0;
         boolean isLeaveable = getClient().getMyChannelID() > 0;
         boolean isMyChannel = curchannel != null && getClient().getMyChannelID() == curchannel.nChannelID;
+        boolean isVideoTx = getService().isVideoTransmissionEnabled();
+        boolean canVideoTx = isLeaveable && ((myuseraccount.uUserRights & UserRight.USERRIGHT_TRANSMIT_VIDEOCAPTURE) != UserRight.USERRIGHT_NONE);
+        menu.findItem(R.id.action_toggle_video).setEnabled(canVideoTx || isVideoTx).setVisible(canVideoTx || isVideoTx);
+        menu.findItem(R.id.action_toggle_video).setTitle(isVideoTx ? R.string.action_stop_video : R.string.action_start_video);
+        boolean canSwitchCam = isVideoTx && getService().hasMultipleCameras();
+        menu.findItem(R.id.action_switch_camera).setEnabled(canSwitchCam).setVisible(canSwitchCam);
         menu.findItem(R.id.action_pause).setEnabled(isStreaming).setVisible(isStreaming);
         menu.findItem(R.id.action_pause).setTitle(isPaused ? R.string.action_resume : R.string.action_pause);
         menu.findItem(R.id.action_edit).setEnabled(isEditable).setVisible(isEditable);
@@ -417,6 +453,10 @@ extends AppCompatActivity
         } else if (itemId == R.id.action_edit) {
             if (curchannel != null)
                 editChannelProperties(curchannel);
+        } else if (itemId == R.id.action_toggle_video) {
+            toggleVideoTransmission();
+        } else if (itemId == R.id.action_switch_camera) {
+            switchCameraTransmission();
         } else if (itemId == R.id.action_newchannel) {
             Intent intent = new Intent(MainActivity.this, ChannelPropActivity.class);
 
@@ -730,6 +770,7 @@ extends AppCompatActivity
 
     @Override
     protected void onDestroy() {
+        closeFullscreenVideo();
         super.onDestroy();
 
         if (audioDeviceCallback != null)
@@ -1189,6 +1230,10 @@ private EditText newmsg;
 
     public static class MediaSectionFragment extends Fragment {
         MainActivity mainActivity;
+        private Button toggleVideoBtn;
+        private Button switchCameraBtn;
+        private View localCameraContainer;
+        private ImageView localCameraPreview;
 
         public MediaSectionFragment() {
         }
@@ -1203,11 +1248,62 @@ private EditText newmsg;
         public View onCreateView(LayoutInflater inflater, ViewGroup container,
                                  Bundle savedInstanceState) {
             View rootView = inflater.inflate(R.layout.fragment_main_media, container, false);
+            mainActivity.mediaFragment = this;
             mainActivity.accessibilityAssistant.registerPage(rootView, SectionsPagerAdapter.MEDIA_PAGE);
+
+            toggleVideoBtn = rootView.findViewById(R.id.toggle_video_btn);
+            switchCameraBtn = rootView.findViewById(R.id.switch_camera_btn);
+            localCameraContainer = rootView.findViewById(R.id.local_camera_container);
+            localCameraPreview = rootView.findViewById(R.id.local_camera_preview);
+            Button fullscreenBtn = rootView.findViewById(R.id.local_camera_fullscreen_btn);
+
+            toggleVideoBtn.setOnClickListener(v -> mainActivity.toggleVideoTransmission());
+            switchCameraBtn.setOnClickListener(v -> mainActivity.switchCameraTransmission());
+            localCameraPreview.setOnClickListener(v -> mainActivity.openSelfVideoFullscreen());
+            fullscreenBtn.setOnClickListener(v -> mainActivity.openSelfVideoFullscreen());
 
             ExpandableListView mediaview = rootView.findViewById(R.id.media_elist_view);
             mediaview.setAdapter(mainActivity.getMediaAdapter());
+
+            mainActivity.refreshVideoUi();
             return rootView;
+        }
+
+        @Override
+        public void onDestroyView() {
+            toggleVideoBtn = null;
+            switchCameraBtn = null;
+            localCameraContainer = null;
+            localCameraPreview = null;
+            super.onDestroyView();
+        }
+
+        void updateVideoControls(boolean active, boolean hasMultipleCameras) {
+            if (toggleVideoBtn != null) {
+                int labelRes = active ? R.string.action_stop_video : R.string.action_start_video;
+                toggleVideoBtn.setText(labelRes);
+                toggleVideoBtn.setContentDescription(getString(labelRes));
+            }
+            if (switchCameraBtn != null) {
+                switchCameraBtn.setVisibility((active && hasMultipleCameras) ? View.VISIBLE : View.GONE);
+            }
+            if (localCameraContainer != null) {
+                localCameraContainer.setVisibility(active ? View.VISIBLE : View.GONE);
+            }
+            if (localCameraPreview != null) {
+                if (active && mainActivity != null && mainActivity.localPreviewBitmap != null) {
+                    localCameraPreview.setImageBitmap(mainActivity.localPreviewBitmap);
+                } else if (!active) {
+                    localCameraPreview.setImageDrawable(null);
+                }
+            }
+        }
+
+        void setLocalPreviewBitmap(Bitmap bmp) {
+            if (localCameraPreview != null) {
+                localCameraPreview.setImageBitmap(bmp);
+                localCameraPreview.invalidate();
+            }
         }
     }
 
@@ -2056,9 +2152,12 @@ private EditText newmsg;
         service.getEventHandler().registerOnCmdFileNew(this, true);
         service.getEventHandler().registerOnCmdFileRemove(this, true);
         service.getEventHandler().registerOnUserStateChange(this, true);
+        service.getEventHandler().registerOnUserVideoCapture(this, true);
         service.getEventHandler().registerOnVoiceActivation(this, true);
 
         service.setOnVoiceTransmissionToggleListener(this);
+        service.setOnVideoCaptureStateListener(this);
+        refreshVideoUi();
 
         adjustSoundSystem();
 
@@ -2104,6 +2203,8 @@ private EditText newmsg;
         if (wakeLock.isHeld())
             wakeLock.release();
         service.setOnVoiceTransmissionToggleListener(null);
+        service.setOnVideoCaptureStateListener(null);
+        closeFullscreenVideo();
 
         service.getEventHandler().unregisterListener(this);
 
@@ -2159,6 +2260,10 @@ private EditText newmsg;
             case BLUETOOTH:
                 if ((mConnection != null) && mConnection.isBound())
                     getService().watchBluetoothHeadset();
+                break;
+            case CAMERA:
+                if ((mConnection != null) && mConnection.isBound())
+                    startVideoCaptureInternal(getService().isUsingFrontCamera());
                 break;
             default:
                 break;
@@ -2593,5 +2698,245 @@ private EditText newmsg;
         int sound = sounds.get(bVoiceActive ? SOUND_VOXON : SOUND_VOXOFF);
         if (sound != 0)
             audioIcons.play(sound, 1.0f, 1.0f, 0, 0, 1.0f);
+    }
+
+    private void announceVideoStatus(int stringResId) {
+        String msg = getString(stringResId);
+        Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+        if (ttsWrapper != null) {
+            ttsWrapper.speak(msg);
+        }
+    }
+
+    void openRemoteVideoFullscreen(int sessionId, String displayName) {
+        showFullscreenVideoDialog(false, sessionId, displayName);
+    }
+
+    void openSelfVideoFullscreen() {
+        if (mConnection == null || !mConnection.isBound() || !getService().isVideoTransmissionEnabled()) {
+            return;
+        }
+        showFullscreenVideoDialog(true, 0, getString(R.string.fullscreen_self_title));
+    }
+
+    private void showFullscreenVideoDialog(boolean selfMode, int sessionId, String title) {
+        closeFullscreenVideo();
+
+        Dialog dialog = new Dialog(this, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.dialog_fullscreen_video);
+        Window win = dialog.getWindow();
+        if (win != null) {
+            win.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+            win.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        }
+
+        fullscreenDialog = dialog;
+        fullscreenSelfMode = selfMode;
+        fullscreenFillScreen = false;
+        fullscreenVideoImage = dialog.findViewById(R.id.fullscreen_video_image);
+        fullscreenPipPreviewView = dialog.findViewById(R.id.fullscreen_pip_preview);
+        fullscreenScaleBtn = dialog.findViewById(R.id.fullscreen_scale_btn);
+        fullscreenToggleVideoBtn = dialog.findViewById(R.id.fullscreen_toggle_video_btn);
+        fullscreenSwitchCameraBtn = dialog.findViewById(R.id.fullscreen_switch_camera_btn);
+
+        TextView titleView = dialog.findViewById(R.id.fullscreen_video_title);
+        titleView.setText(title);
+
+        Button exitBtn = dialog.findViewById(R.id.fullscreen_exit_btn);
+        exitBtn.setOnClickListener(v -> closeFullscreenVideo());
+
+        fullscreenScaleBtn.setOnClickListener(v -> {
+            fullscreenFillScreen = !fullscreenFillScreen;
+            applyFullscreenScaleMode();
+        });
+        fullscreenToggleVideoBtn.setOnClickListener(v -> toggleVideoTransmission());
+        fullscreenSwitchCameraBtn.setOnClickListener(v -> switchCameraTransmission());
+
+        if (selfMode) {
+            if (localPreviewBitmap != null) {
+                fullscreenVideoImage.setImageBitmap(localPreviewBitmap);
+            }
+            fullscreenPipPreviewView.setVisibility(View.GONE);
+        } else {
+            mediaAdapter.attachFullscreenView(sessionId, fullscreenVideoImage);
+        }
+
+        applyFullscreenScaleMode();
+        updateFullscreenDialogControls();
+
+        dialog.setOnDismissListener(d -> {
+            mediaAdapter.detachFullscreenView();
+            fullscreenDialog = null;
+            fullscreenVideoImage = null;
+            fullscreenPipPreviewView = null;
+            fullscreenScaleBtn = null;
+            fullscreenToggleVideoBtn = null;
+            fullscreenSwitchCameraBtn = null;
+        });
+
+        dialog.show();
+    }
+
+    private void applyFullscreenScaleMode() {
+        if (fullscreenVideoImage != null) {
+            fullscreenVideoImage.setScaleType(fullscreenFillScreen
+                    ? ImageView.ScaleType.CENTER_CROP
+                    : ImageView.ScaleType.FIT_CENTER);
+        }
+        if (fullscreenScaleBtn != null) {
+            int labelRes = fullscreenFillScreen
+                    ? R.string.action_video_fit_screen
+                    : R.string.action_video_fill_screen;
+            fullscreenScaleBtn.setText(labelRes);
+            fullscreenScaleBtn.setContentDescription(getString(labelRes));
+        }
+    }
+
+    private void updateFullscreenDialogControls() {
+        if (fullscreenDialog == null || !fullscreenDialog.isShowing()) {
+            return;
+        }
+        boolean active = (mConnection != null) && mConnection.isBound() && getService().isVideoTransmissionEnabled();
+        boolean multi = (mConnection != null) && mConnection.isBound() && getService().hasMultipleCameras();
+        if (fullscreenSelfMode && !active) {
+            closeFullscreenVideo();
+            return;
+        }
+        if (fullscreenToggleVideoBtn != null) {
+            int res = active ? R.string.action_stop_video : R.string.action_start_video;
+            fullscreenToggleVideoBtn.setText(res);
+            fullscreenToggleVideoBtn.setContentDescription(getString(res));
+        }
+        if (fullscreenSwitchCameraBtn != null) {
+            fullscreenSwitchCameraBtn.setVisibility((active && multi) ? View.VISIBLE : View.GONE);
+        }
+        if (fullscreenPipPreviewView != null && !fullscreenSelfMode) {
+            fullscreenPipPreviewView.setVisibility(active ? View.VISIBLE : View.GONE);
+            if (active && localPreviewBitmap != null) {
+                fullscreenPipPreviewView.setImageBitmap(localPreviewBitmap);
+            } else if (!active) {
+                fullscreenPipPreviewView.setImageDrawable(null);
+            }
+        }
+    }
+
+    void closeFullscreenVideo() {
+        if (fullscreenDialog != null) {
+            Dialog d = fullscreenDialog;
+            fullscreenDialog = null;
+            if (d.isShowing()) {
+                d.dismiss();
+            }
+        }
+    }
+
+    void toggleVideoTransmission() {
+        if ((mConnection == null) || !mConnection.isBound()) {
+            return;
+        }
+        if (getService().isVideoTransmissionEnabled()) {
+            getService().stopVideoCapture();
+            localPreviewBitmap = null;
+            if (sounds.get(SOUND_VOICETXOFF) != 0) {
+                audioIcons.play(sounds.get(SOUND_VOICETXOFF), 1.0f, 1.0f, 0, 0, 1.0f);
+            }
+            announceVideoStatus(R.string.video_stopped);
+            refreshVideoUi();
+            return;
+        }
+        if (getClient().getMyChannelID() <= 0) {
+            announceVideoStatus(R.string.err_video_not_in_channel);
+            return;
+        }
+        if (Permissions.CAMERA.request(this)) {
+            startVideoCaptureInternal(getService().isUsingFrontCamera());
+        }
+    }
+
+    private void startVideoCaptureInternal(boolean frontCamera) {
+        if ((mConnection == null) || !mConnection.isBound()) {
+            return;
+        }
+        if (getService().startVideoCapture(frontCamera)) {
+            if (sounds.get(SOUND_VOICETXON) != 0) {
+                audioIcons.play(sounds.get(SOUND_VOICETXON), 1.0f, 1.0f, 0, 0, 1.0f);
+            }
+            announceVideoStatus(getService().isUsingFrontCamera()
+                    ? R.string.video_started_front
+                    : R.string.video_started_back);
+        } else {
+            announceVideoStatus(R.string.err_start_video);
+        }
+        refreshVideoUi();
+    }
+
+    void switchCameraTransmission() {
+        if ((mConnection == null) || !mConnection.isBound() || !getService().isVideoTransmissionEnabled()) {
+            return;
+        }
+        if (getService().switchCamera()) {
+            announceVideoStatus(getService().isUsingFrontCamera()
+                    ? R.string.video_started_front
+                    : R.string.video_started_back);
+        } else {
+            announceVideoStatus(R.string.err_start_video);
+        }
+        refreshVideoUi();
+    }
+
+    void refreshVideoUi() {
+        invalidateOptionsMenu();
+        boolean active = (mConnection != null) && mConnection.isBound() && getService().isVideoTransmissionEnabled();
+        if (!active) {
+            localPreviewBitmap = null;
+        }
+        if (mediaFragment != null && mediaFragment.isAdded()) {
+            boolean multi = (mConnection != null) && mConnection.isBound() && getService().hasMultipleCameras();
+            mediaFragment.updateVideoControls(active, multi);
+        }
+        updateFullscreenDialogControls();
+    }
+
+    @Override
+    public void onVideoCaptureStateChanged(boolean active, boolean frontCamera) {
+        refreshVideoUi();
+    }
+
+    @Override
+    public void onUserVideoCapture(int nUserID, int nStreamID) {
+        if (nUserID != 0 || mConnection == null || !mConnection.isBound()) {
+            return;
+        }
+        VideoFrame frame = null;
+        VideoFrame next;
+        while ((next = getClient().acquireUserVideoCaptureFrame(0)) != null) {
+            frame = next;
+        }
+        if (frame == null || frame.frameBuffer == null || frame.nWidth <= 0 || frame.nHeight <= 0
+                || frame.frameBuffer.length < frame.nWidth * frame.nHeight * 4) {
+            return;
+        }
+        MediaAdapter.convertBgraToRgba(frame.frameBuffer);
+        if (localPreviewBitmap == null
+                || localPreviewBitmap.getWidth() != frame.nWidth
+                || localPreviewBitmap.getHeight() != frame.nHeight) {
+            localPreviewBitmap = Bitmap.createBitmap(frame.nWidth, frame.nHeight, Bitmap.Config.ARGB_8888);
+        }
+        localPreviewBitmap.copyPixelsFromBuffer(ByteBuffer.wrap(frame.frameBuffer));
+
+        if (mediaFragment != null && mediaFragment.isAdded()) {
+            mediaFragment.setLocalPreviewBitmap(localPreviewBitmap);
+        }
+        if (fullscreenDialog != null && fullscreenDialog.isShowing()) {
+            if (fullscreenSelfMode && fullscreenVideoImage != null) {
+                fullscreenVideoImage.setImageBitmap(localPreviewBitmap);
+                fullscreenVideoImage.invalidate();
+            } else if (!fullscreenSelfMode && fullscreenPipPreviewView != null
+                    && fullscreenPipPreviewView.getVisibility() == View.VISIBLE) {
+                fullscreenPipPreviewView.setImageBitmap(localPreviewBitmap);
+                fullscreenPipPreviewView.invalidate();
+            }
+        }
     }
 }

@@ -28,7 +28,6 @@
 #include "teamtalk/Common.h"
 
 #include <cstdint>
-#include <ctime>
 #include <map>
 #include <string>
 #include <vector>
@@ -43,13 +42,11 @@ namespace teamtalk {
     statchannels_t GetSubChannels(int nChannelID, const statchannels_t& channels);
     std::string GetChannelPath(int nChannelID, const statchannels_t& channels);
 
-    std::string DateToString(time_t t);
-    time_t StringToDate(const std::string& date);
 
     class ServerXML : public teamtalk::XMLDocument
     {
     public:
-        ServerXML(const std::string& rootname);
+        explicit ServerXML(const std::string& rootname);
         bool SaveFile() override;
 
         tinyxml2::XMLElement* GetRootElement() override;

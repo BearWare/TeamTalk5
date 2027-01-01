@@ -21,27 +21,33 @@
  *
  */
 
-#include "AudioAnalyze.h"
+#if defined(WIN32)
+#include <winsock2.h> // NOLINT(misc-include-cleaner) prevent collision with Windows.h
+#endif
 
+#include "AudioAnalyze.h"
 #include "avstream/AudioResampler.h"
 #include "avstream/SoundSystem.h"
 #include "codec/WaveFile.h"
+#include "mystd/MyStd.h"
 #include "teamtalk/CodecCommon.h"
 #include "teamtalk/PacketLayout.h"
 #include "teamtalk/client/AudioThread.h"
 #include "teamtalk/client/StreamPlayers.h"
 
-#include <catch2/catch_test_macros.hpp>
 #include <catch2/catch_approx.hpp>
+#include <catch2/catch_test_macros.hpp>
 
 #include <future>
 #include <set>
 
+// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)
+
 static void PlayAudioPackets(const std::set<uint16_t>& drop_packets,
                              const teamtalk::AudioCodec& codec,
                              const uint32_t recordDurationMSec,
-                             const ACE_TString& recordedFilename,
-                             const ACE_TString& playedFilename,
+                             const tstring& recordedFilename,
+                             const tstring& playedFilename,
                              int toneFrequency)
 {
 
@@ -66,7 +72,7 @@ static void PlayAudioPackets(const std::set<uint16_t>& drop_packets,
     auto sig_done = done.get_future();
     REQUIRE(codec.codec == teamtalk::CODEC_OPUS);
     teamtalk::OpusPlayer player(USERID, teamtalk::STREAMTYPE_VOICE, sndsys,
-                                [&](int userid, teamtalk::StreamType stream_type, const media::AudioFrame& frm) {
+                                [&](int  /*userid*/, teamtalk::StreamType  /*stream_type*/, const media::AudioFrame& frm) {
                                     bool exceeded = PCM16_SAMPLES_DURATION(played.size() / teamtalk::GetAudioCodecChannels(codec),
                                                teamtalk::GetAudioCodecSampleRate(codec)) >= recordDurationMSec;
                                     played.insert(played.end(), frm.InputSamples().begin(), frm.InputSamples().end());
@@ -82,7 +88,7 @@ static void PlayAudioPackets(const std::set<uint16_t>& drop_packets,
     encoder.EnableTone(toneFrequency);
     std::vector<short> buf(teamtalk::GetAudioCodecCbTotalSamples(codec));
     uint16_t packetno = -1;
-    REQUIRE(encoder.StartEncoder([&](const teamtalk::AudioCodec& codec,
+    REQUIRE(encoder.StartEncoder([&](const teamtalk::AudioCodec&  /*codec*/,
                                      const char* enc_data, int enc_len,
                                      const std::vector<int>& enc_frame_sizes,
                                      const media::AudioFrame& org_frame) {
@@ -99,7 +105,7 @@ static void PlayAudioPackets(const std::set<uint16_t>& drop_packets,
     while (PCM16_SAMPLES_DURATION(samples_submitted, teamtalk::GetAudioCodecSampleRate(codec)) < recordDurationMSec)
     {
         encoder.QueueAudio(audfrm);
-        ACE_Time_Value zero;
+        std::chrono::milliseconds zero{0};
         encoder.ProcessQueue(&zero);
         samples_submitted += audfrm.input_samples;
     }
@@ -120,7 +126,6 @@ static void PlayAudioPackets(const std::set<uint16_t>& drop_packets,
     sndsys->RemoveSoundGroup(sndgrp);
 }
 
-// NOLINTBEGIN(cppcoreguidelines-avoid-magic-numbers)
 TEST_CASE("OpusPlayer packetloss")
 {
     constexpr std::size_t SAMPLERATE = 48000, CHANNELS = 1, FRAME_DURATION_MSEC = 40;
@@ -131,7 +136,7 @@ TEST_CASE("OpusPlayer packetloss")
         std::set<uint16_t>{},
         std::set<uint16_t>{ 10 },
         std::set<uint16_t>{ 10, 20},
-        std::set<uint16_t>{ 10, 11, 12 }
+        std::set<uint16_t>{ 10, 11, 12 },
     };
 
     teamtalk::AudioCodec codec;
@@ -150,20 +155,20 @@ TEST_CASE("OpusPlayer packetloss")
 
     for (const auto& drop_packets : test_input) {
         tostringstream os_recorded, os_played;
-        os_recorded << ACE_TEXT("PacketLossRecorded_loss_") << drop_packets.size() << ACE_TEXT(".wav");
-        os_played << ACE_TEXT("PacketLossPlayed_loss_") << drop_packets.size() << ACE_TEXT(".wav");
-        PlayAudioPackets(drop_packets, codec, RECORD_DURATION_MSEC, os_recorded.str().c_str(), os_played.str().c_str(), TONE_FREQUENCY);
+        os_recorded << TTEXT("PacketLossRecorded_loss_") << drop_packets.size() << TTEXT(".wav");
+        os_played << TTEXT("PacketLossPlayed_loss_") << drop_packets.size() << TTEXT(".wav");
+        PlayAudioPackets(drop_packets, codec, RECORD_DURATION_MSEC, os_recorded.str(), os_played.str(), TONE_FREQUENCY);
     }
 
     WavePCMFile originalFile;
     std::vector<std::vector<float>> packetlossSamples;
-    REQUIRE(originalFile.OpenFile(ACE_TEXT("PacketLossRecorded_loss_0.wav"), true));
+    REQUIRE(originalFile.OpenFile(TTEXT("PacketLossRecorded_loss_0.wav"), true));
     for (int i=0;i<test_input.size();++i)
     {
         tostringstream os_played;
-        os_played << ACE_TEXT("PacketLossPlayed_loss_") << i << ACE_TEXT(".wav");
+        os_played << TTEXT("PacketLossPlayed_loss_") << i << TTEXT(".wav");
         WavePCMFile packetlossFile;
-        REQUIRE(packetlossFile.OpenFile(os_played.str().c_str(), true));
+        REQUIRE(packetlossFile.OpenFile(os_played.str(), true));
         packetlossSamples.push_back(LoadAudioAsFloat(packetlossFile));
         NormalizeAudio(packetlossSamples.back(), CHANNELS);
     }
@@ -173,4 +178,5 @@ TEST_CASE("OpusPlayer packetloss")
     REQUIRE(CompareAudioRMSE(packetlossSamples[0], packetlossSamples[2], 0, CHANNELS) ==  Catch::Approx(0.03).margin(0.005));
     REQUIRE(CompareAudioRMSE(packetlossSamples[0], packetlossSamples[3], 0, CHANNELS) ==  Catch::Approx(0.1).margin(0.05));
 }
-// NOLINTEND(cppcoreguidelines-avoid-magic-numbers)
+
+// NOLINTEND(cppcoreguidelines-avoid-magic-numbers,non-pod-global-static,readability-function-cognitive-complexity)

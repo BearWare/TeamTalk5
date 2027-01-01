@@ -22,15 +22,18 @@
  */
 
 #include "Trial.h"
+#include "mystd/MyStd.h"
+
+#include <ace/OS.h>
 
 #include <array>
 
 #import <Foundation/Foundation.h>
 
-ACE_TString GetProcessName()
+tstring GetProcessName()
 {
-    std::array<ACE_TCHAR, 512> buff{};
-    ACE_OS::strncpy(buff.data(), ACE_TEXT("Unknown"), buff.size());
+    std::array<tchar, 512> buff{};
+    tstrncpy(buff.data(), TTEXT("Unknown"), buff.size());
 
     NSBundle *bundle = [NSBundle mainBundle];       
     NSDictionary *info = [bundle infoDictionary];
@@ -47,8 +50,8 @@ ACE_TString GetProcessName()
     {
         const char *c = [prodName UTF8String];
         if(c)
-            ACE_OS::strncpy(buff.data(), c, buff.size());
+            tstrncpy(buff.data(), c, buff.size());
     }
 
-    return ACE_TString(buff.data());
+    return tstring(buff.data());
 }

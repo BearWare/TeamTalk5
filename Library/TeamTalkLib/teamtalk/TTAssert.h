@@ -33,11 +33,11 @@ void tt_assert(const char* assertion, const char* file, int line);
 
 #if defined(NDEBUG)
 
-#define TTASSERT(_EX) ((_EX) ? (void)0 : tt_assert(#_EX, __FILE__, __LINE__))
+#define TTASSERT(_EX) ((_EX) ? static_cast<void>(0) : tt_assert(#_EX, __FILE__, __LINE__))
 
 #else  // !NDEBUG
 
-#define TTASSERT(_EX) do { (_EX)? (void)0 : tt_assert(#_EX, __FILE__, __LINE__);  assert(_EX); } while(0) /* NOLINT(cppcoreguidelines-avoid-do-while) */
+#define TTASSERT(_EX) do { (_EX)? static_cast<void>(0) : tt_assert(#_EX, __FILE__, __LINE__);  assert(_EX); } while(0) /* NOLINT(cppcoreguidelines-avoid-do-while) */
 
 #endif
 
@@ -61,18 +61,18 @@ static void ASSERT_NOT_REACTOR_THREAD(ACE_Reactor& reactor)
     TTASSERT(ACE_Thread::self() != tid);
 }
 
-#if defined(ACE_WIN32) /* Win32 cannot see who holds a lock */
+#if defined(WIN32) /* Win32 cannot see who holds a lock */
 #define ASSERT_MUTEX_LOCKED(lock)                                       \
     TTASSERT((lock).get_nesting_level()>0)
 #else
 #define ASSERT_MUTEX_LOCKED(lock)                                       \
     TTASSERT(ACE_Thread::self() == (lock).get_thread_id())
-#endif /* ACE_WIN32 */
+#endif /* WIN32 */
 
 #else
-#define ASSERT_REACTOR_THREAD(...)             (void)0
-#define ASSERT_NOT_REACTOR_THREAD(...)         (void)0
-#define ASSERT_MUTEX_LOCKED(...)               (void)0
+#define ASSERT_REACTOR_THREAD(...)             static_cast<void>(0)
+#define ASSERT_NOT_REACTOR_THREAD(...)         static_cast<void>(0)
+#define ASSERT_MUTEX_LOCKED(...)               static_cast<void>(0)
 #endif
 
 #endif // _TTASSERT_H

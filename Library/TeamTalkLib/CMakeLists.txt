@@ -29,7 +29,8 @@ if (MSVC)
     -D_CRT_SECURE_NO_WARNINGS
     -D_CRT_SECURE_NO_DEPRECATE
     -D_CRT_NONSTDC_NO_DEPRECATE
-    -D_WINSOCK_DEPRECATED_NO_WARNINGS)
+    -D_WINSOCK_DEPRECATED_NO_WARNINGS
+    -DNOMINMAX)
 
   # Use for building TeamTalk toolchain
   set (PLATFORMTOOLSET "/property:PlatformToolset=v145")
@@ -41,7 +42,7 @@ endif()
 if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
 
   if (NOT CMAKE_OSX_DEPLOYMENT_TARGET)
-    set (CMAKE_OSX_DEPLOYMENT_TARGET 10.13)
+    set (CMAKE_OSX_DEPLOYMENT_TARGET 13.3)
     message(WARNING "No deployment target specified. Defaulting to ${CMAKE_OSX_DEPLOYMENT_TARGET}")
   endif()
 
@@ -65,7 +66,7 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
   endif()
 
   if (NOT CMAKE_OSX_DEPLOYMENT_TARGET)
-    set (CMAKE_OSX_DEPLOYMENT_TARGET 8.0)
+    set (CMAKE_OSX_DEPLOYMENT_TARGET 13.0)
     message(WARNING "No deployment target specified. Defaulting to ${CMAKE_OSX_DEPLOYMENT_TARGET}")
   endif()
   list (APPEND COMPILE_FLAGS -fembed-bitcode)
@@ -114,10 +115,8 @@ add_feature_info (FEATURE_SPEEXDSP FEATURE_SPEEXDSP "SpeexDSP for audio processi
 add_feature_info (FEATURE_WEBRTC FEATURE_WEBRTC "WebRTC for audio processing (AGC, echo cancellation, voice detection, etc.)")
 
 if (MSVC)
-  option (FEATURE_DSHOW "Build TeamTalk DLL with Microsoft DirectShow Streaming support (obsolete)" OFF)
   option (FEATURE_MEDIAFOUNDATION "Build TeamTalk DLL with Media Foundation Streaming support" ON)
   option (FEATURE_MSDMO "Build TeamTalk DLL with Microsoft DirectX Media Objects (DMO) Resampler support" ON)
-  option (FEATURE_VIDCAP "Build TeamTalk DLL with DirectShow Video Capture support (obsolete)" OFF)
   option (FEATURE_FFMPEG "Build TeamTalk DLL with FFmpeg support" ON)
   add_feature_info (FEATURE_MEDIAFOUNDATION FEATURE_MEDIAFOUNDATION "Microsoft Media Foundation for A/V processing")
   add_feature_info (FEATURE_MSDMO FEATURE_MSDMO "Microsoft DirectX for audio resampling")
@@ -145,6 +144,8 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin" OR
 elseif (${CMAKE_SYSTEM_NAME} MATCHES "Android")
   option (FEATURE_OPENSLES "Build using OpenSL ES as sound system" ON)
   add_feature_info (FEATURE_OPENSLES FEATURE_OPENSLES "OpenSL ES as sound system")
+  option (FEATURE_ANDROID_VIDEO "Build TeamTalk DLL with Android NDK Camera2 support (video capture)" ON)
+  add_feature_info (FEATURE_ANDROID_VIDEO FEATURE_ANDROID_VIDEO "Android NDK Camera2 for video capture")
 elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
   option (FEATURE_AUDIOUNIT "Build using AudioUnit as sound system" ON)
   add_feature_info (FEATURE_AUDIOUNIT FEATURE_AUDIOUNIT "AudioUnit as sound system")

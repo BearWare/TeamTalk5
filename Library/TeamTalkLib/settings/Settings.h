@@ -24,9 +24,9 @@
 #if !defined(SETTINGS_H)
 #define SETTINGS_H
 
-#include <tinyxml2.h>
 #include <cstdint>
 #include <string>
+#include <tinyxml2.h>
 
 #if defined(CreateFile)
 #pragma push_macro("CreateFile")

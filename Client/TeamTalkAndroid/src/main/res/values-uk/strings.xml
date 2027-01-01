@@ -171,6 +171,12 @@
 		<string name="pref_summary_bluetooth_headset_checkbox">Використовуватиметься мікрофон Bluetooth-гарнітури, коли її підключено</string>
 		<string name="pref_title_voice_processing_checkbox">Увімкнути попередню обробку голосу</string>
 		<string name="pref_summary_voice_processing_checkbox">Використовуватиметься усунення відлуння та автоматичне регулювання підсилення</string>
+		<string name="pref_title_microphone">Мікрофон</string>
+		<string name="pref_microphone_automatic">Автоматично</string>
+		<string name="pref_microphone_builtin">Мікрофон телефона</string>
+		<string name="pref_microphone_wired">Дротова гарнітура</string>
+		<string name="pref_microphone_unavailable">Не підключено</string>
+		<string name="pref_summary_microphone_unsupported">Потрібен Android 12 або новіший</string>
 
 		<string name="text_tts_loggedin">%1$s входить на сервер</string>
 		<string name="text_tts_loggedout">%1$s виходить із сервера</string>
@@ -451,6 +457,9 @@
 
 		<string name="private_message_notification">Нове приватне повідомлення від %1$s</string>
 		<string name="private_message_notification_hint">Натисніть, щоб прочитати та відповісти</string>
+		<string name="notification_channel_messages">Вхідні повідомлення</string>
+		<string name="notification_channel_connection">Підключення</string>
+		<string name="notification_channel_file_transfers">Передавання файлів</string>
 		<string name="user_state_now_speaking">%1$s говорить</string>
 		<string name="text_waitstream">Очікування відеопотоку</string>
 		<string name="text_desktop_session">Сеанс робочого столу</string>
@@ -548,4 +557,21 @@
 		<string name="online_user_info_ip">IP-адреса</string>
 		<string name="online_user_info_client">Клієнт</string>
 		<string name="text_copy">Копіювати</string>
+		<string name="permission_camera">Передавання відео з камери буде недоступним</string>
+		<string name="action_start_video">Увімкнути камеру</string>
+		<string name="action_stop_video">Вимкнути камеру</string>
+		<string name="action_switch_camera">Перемкнути камеру</string>
+		<string name="video_started_front">Увімкнено передню камеру</string>
+		<string name="video_started_back">Увімкнено задню камеру</string>
+		<string name="video_stopped">Камеру вимкнено</string>
+		<string name="err_start_video">Не вдалося ввімкнути камеру</string>
+		<string name="err_video_not_in_channel">Щоб передавати відео з камери, спершу приєднайтеся до каналу</string>
+		<string name="local_camera_preview_desc">Відео з вашої камери</string>
+		<string name="action_fullscreen_video">На весь екран</string>
+		<string name="action_fullscreen_video_user">Показати відео на весь екран: %1$s</string>
+		<string name="action_exit_fullscreen">Вийти з повноекранного режиму</string>
+		<string name="action_video_fill_screen">Заповнити екран</string>
+		<string name="action_video_fit_screen">Вмістити зображення на екрані</string>
+		<string name="fullscreen_self_title">Моя камера</string>
+		<string name="video_stream_ended">Передавання відео завершено</string>
 </resources>
