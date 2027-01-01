@@ -1,3 +1,15 @@
+/* TTS EVENT */
+"%@ has joined the channel" = "%@ has joined the channel";
+
+/* TTS EVENT */
+"%@ has left the channel" = "%@ has left the channel";
+
+/* TTS EVENT */
+"%@ has logged on" = "%@ has logged on";
+
+/* TTS EVENT */
+"%@ has logged out" = "%@ has logged out";
+
 /* log entry */
 "%@ joined channel" = "%@ joined channel";
 
@@ -172,6 +184,9 @@
 "Connection lost" = "Connection lost";
 
 /* server entry */
+"Copy" = "Copy";
+
+/* server entry */
 "Country" = "Country";
 
 /* View Title */
@@ -211,6 +226,9 @@
 /* server entry */
 "Encrypted" = "Encrypted";
 
+/* serverlist */
+"Enter Join Code" = "Enter Join Code";
+
 /* Dialog message */
 "Enter Password" = "Enter Password";
 
@@ -240,18 +258,6 @@
    user detail */
 "General" = "General";
 
-/* TTS EVENT */
-"has joined the channel" = "has joined the channel";
-
-/* TTS EVENT */
-"has left the channel" = "has left the channel";
-
-/* TTS EVENT */
-"has logged on" = "has logged on";
-
-/* TTS EVENT */
-"has logged out" = "has logged out";
-
 /* preferences */
 "Headset TX Toggle" = "Headset TX Toggle";
 
@@ -272,6 +278,9 @@
 
 /* server entry */
 "Join Channel" = "Join Channel";
+
+/* server entry */
+"Join Code: %@" = "Join Code: %@";
 
 /* preferences */
 "Join Root Channel" = "Join Root Channel";
@@ -316,6 +325,9 @@
 
 /* preferences */
 "Media file vs. voice volume" = "Media file vs. voice volume";
+
+/* accessibility label */
+"Message" = "Message";
 
 /* server entry */
 "Message of the Day" = "Message of the Day";
@@ -376,6 +388,9 @@
 
 /* channel list */
 "No password" = "No password";
+
+/* serverlist */
+"No server found" = "No server found";
 
 /* create channel */
 "No Voice Activation" = "No Voice Activation";
@@ -476,6 +491,9 @@
 
 /* serverlist */
 "Public server" = "Public server";
+
+/* accessibility label */
+"Push to Talk" = "Push to Talk";
 
 /* preferences */
 "Push To Talk Lock" = "Push To Talk Lock";
@@ -597,6 +615,9 @@
 /* server entry */
 "TCP Port" = "TCP Port";
 
+/* accessibility label */
+"Text Messaging" = "Text Messaging";
+
 /* preferences */
 "Text To Speech Events" = "Text To Speech Events";
 
@@ -630,6 +651,9 @@
 /* preferences */
 "Turn off screen when holding phone near ear" = "Turn off screen when holding phone near ear";
 
+/* serverlist */
+"Type Join Code" = "Type Join Code";
+
 /* text field hint
    text message */
 "Type text here" = "Type text here";
@@ -651,6 +675,9 @@
 
 /* channel list */
 "User female" = "User female";
+
+/* accessibility label */
+"User ID" = "User ID";
 
 /* preferences */
 "User Joins Channel" = "User Joins Channel";

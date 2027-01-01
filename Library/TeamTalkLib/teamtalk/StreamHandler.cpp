@@ -22,21 +22,22 @@
  */
 
 #include "StreamHandler.h"
+#include "mystd/MyStd.h"
 
-#include <ace/Time_Value.h>
-
+#include <array>
+#include <memory>
 #include <mutex>
 
 int QueueStreamData(ACE_Message_Queue_Base& msg_q, 
                     const char* data, int len, ACE_Time_Value* tm/* = 0*/)
 {
-    ACE_Message_Block* mb = nullptr;
-    ACE_NEW_RETURN(mb, ACE_Message_Block(len), -1);
+    auto mb = std::make_unique<ACE_Message_Block>(len);
     int ret = mb->copy(data, len);
     TTASSERT(ret>=0);
-    ret = msg_q.enqueue_tail(mb, tm);
+    ret = msg_q.enqueue_tail(mb.get(), tm);
     if(ret<0)
-        mb->release();
+        return ret; //block is freed by unique_ptr (same as release() for a standalone block)
+    mb.release(); // NOLINT(bugprone-unused-return-value) queue owns the block now
     return ret;
 }
 
@@ -46,7 +47,7 @@ static std::mutex ctxmtx;
 
 ACE_SSL_Context* CryptStreamHandler::AddSSLContext(ACE_Reactor* r)
 {
-    std::lock_guard<std::mutex> const g(ctxmtx);
+    std::scoped_lock const g(ctxmtx);
 
     TTASSERT(m_contexts.find(r) == m_contexts.end());
     
@@ -56,14 +57,14 @@ ACE_SSL_Context* CryptStreamHandler::AddSSLContext(ACE_Reactor* r)
 
 void CryptStreamHandler::RemoveSSLContext(ACE_Reactor* r)
 {
-    std::lock_guard<std::mutex> const g(ctxmtx);
+    std::scoped_lock const g(ctxmtx);
 
     m_contexts.erase(r);
 }
 
 ACE_SSL_Context* CryptStreamHandler::SSLContext(ACE_Reactor* r)
 {
-    std::lock_guard<std::mutex> const g(ctxmtx);
+    std::scoped_lock const g(ctxmtx);
 
     ACE_SSL_Context* c = ACE_SSL_Context::instance();
     if (m_contexts.contains(r))
@@ -220,9 +221,9 @@ int CryptStreamHandler::ProcessSSL(SSL* ssl)
     {
         unsigned long const err = ::ERR_get_error ();
         ACE_OS::last_error (err);
-        char error_string[256] = "";
-        ::ERR_error_string_n (::ERR_get_error(), error_string, sizeof(error_string));
-        MYTRACE(ACE_TEXT("OpenSSL error: %s\n"), LocalToUnicode(error_string));
+        std::array<char, 256> error_string{};
+        ::ERR_error_string_n (::ERR_get_error(), error_string.data(), error_string.size());
+        MYTRACE(TTEXT("OpenSSL error: %s\n"), LocalToUnicode(error_string.data()));
         return -1;
     }
     }

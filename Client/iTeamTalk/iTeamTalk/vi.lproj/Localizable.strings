@@ -1,3 +1,15 @@
+/* TTS EVENT */
+"%@ has joined the channel" = "%@ đã tham gia kênh";
+
+/* TTS EVENT */
+"%@ has left the channel" = "%@ đã rời khỏi kênh";
+
+/* TTS EVENT */
+"%@ has logged on" = "%@ đã đăng nhập";
+
+/* TTS EVENT */
+"%@ has logged out" = "%@ đã đăng xuất";
+
 /* log entry */
 "%@ joined channel" = "%@ đã tham gia kênh";
 
@@ -172,6 +184,9 @@
 "Connection lost" = "Mất kết nối";
 
 /* server entry */
+"Copy" = "Copy";
+
+/* server entry */
 "Country" = "Quốc gia";
 
 /* View Title */
@@ -211,6 +226,9 @@
 /* server entry */
 "Encrypted" = "Mã hóa";
 
+/* serverlist */
+"Enter Join Code" = "Enter Join Code";
+
 /* Dialog message */
 "Enter Password" = "Nhập mật khẩu";
 
@@ -240,18 +258,6 @@
    user detail */
 "General" = "Chung";
 
-/* TTS EVENT */
-"has joined the channel" = "đã tham gia kênh";
-
-/* TTS EVENT */
-"has left the channel" = "đã rời khỏi kênh";
-
-/* TTS EVENT */
-"has logged on" = "đã đăng nhập";
-
-/* TTS EVENT */
-"has logged out" = "đã đăng xuất";
-
 /* preferences */
 "Headset TX Toggle" = "Chuyển đổi TX bằng tai nghe";
 
@@ -272,6 +278,9 @@
 
 /* server entry */
 "Join Channel" = "Tham gia kênh";
+
+/* server entry */
+"Join Code: %@" = "Join Code: %@";
 
 /* preferences */
 "Join Root Channel" = "Tham gia kênh gốc";
@@ -316,6 +325,9 @@
 
 /* preferences */
 "Media file vs. voice volume" = "Âm lượng tệp phương tiện vs âm lượng giọng nói";
+
+/* accessibility label */
+"Message" = "Message";
 
 /* server entry */
 "Message of the Day" = "Tin nhắn trong ngày";
@@ -376,6 +388,9 @@
 
 /* channel list */
 "No password" = "Không mật khẩu";
+
+/* serverlist */
+"No server found" = "No server found";
 
 /* create channel */
 "No Voice Activation" = "Không kích hoạt bằng giọng nói";
@@ -476,6 +491,9 @@
 
 /* serverlist */
 "Public server" = "Máy chủ công cộng";
+
+/* accessibility label */
+"Push to Talk" = "Push to Talk";
 
 /* preferences */
 "Push To Talk Lock" = "Khóa Nhấn Để Nói";
@@ -597,6 +615,9 @@
 /* server entry */
 "TCP Port" = "Cổng TCP";
 
+/* accessibility label */
+"Text Messaging" = "Nhắn Tin";
+
 /* preferences */
 "Text To Speech Events" = "Sự kiện thông báo bằng giọng nói";
 
@@ -630,6 +651,9 @@
 /* preferences */
 "Turn off screen when holding phone near ear" = "Tắt màn hình khi để điện thoại gần tai";
 
+/* serverlist */
+"Type Join Code" = "Type Join Code";
+
 /* text field hint
    text message */
 "Type text here" = "Nhập văn bản ở đây";
@@ -651,6 +675,9 @@
 
 /* channel list */
 "User female" = "người dùng nữ";
+
+/* accessibility label */
+"User ID" = "User ID";
 
 /* preferences */
 "User Joins Channel" = "Người dùng tham gia kênh";

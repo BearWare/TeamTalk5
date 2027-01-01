@@ -24,8 +24,6 @@
 #include "AudioInputStreamer.h"
 #include "mystd/MyStd.h"
 
-#include <ace/Time_Value.h>
-
 #include <cassert>
 #include <cstdint>
 #include <utility>
@@ -38,7 +36,7 @@ AudioInputStreamer::AudioInputStreamer(int streamid, const MediaStreamOutput& ou
 
 AudioInputStreamer::~AudioInputStreamer()
 {
-    m_resample_frames.close();
+    m_resample_frames.Close();
 
     Close();
 }
@@ -59,11 +57,13 @@ bool AudioInputStreamer::InsertAudio(const media::AudioFrame& frame)
             return false;
 
         m_inputfmt = frame.inputfmt;
-        m_resample_frames.low_water_mark(PCM16_BYTES(m_inputfmt.samplerate, m_inputfmt.channels) * BUF_SECS);
-        m_resample_frames.high_water_mark(PCM16_BYTES(m_inputfmt.samplerate, m_inputfmt.channels) * BUF_SECS);
+        m_resample_frames.SetCapacity(PCM16_BYTES(m_inputfmt.samplerate, m_inputfmt.channels) * BUFFER_DURATION_SECONDS);
     }
-    else if (frame.inputfmt != m_inputfmt) // don't allow input format to change
+    else if (frame.inputfmt != m_inputfmt)
+    {
+        // don't allow input format to change
         return false;
+    }
 
     if (frame.inputfmt != GetMediaOutput().audio)
     {
@@ -78,26 +78,12 @@ bool AudioInputStreamer::InsertAudio(const media::AudioFrame& frame)
         }
     }
 
-    ACE_Message_Block* mb = AudioFrameToMsgBlock(frame);
-    ACE_Time_Value zero;
-    if (m_resample_frames.enqueue(mb, &zero) < 0)
-    {
-        mb->release();
-        return false;
-    }
-    return true;
+    return m_resample_frames.Put(AudioFrameToMsgBlock(frame));
 }
 
 bool AudioInputStreamer::Flush()
 {
-    ACE_Message_Block* mb = AudioFrameToMsgBlock(media::AudioFrame());
-    ACE_Time_Value zero;
-    if (m_resample_frames.enqueue(mb, &zero) < 0)
-    {
-        mb->release();
-        return false;
-    }
-    return true;
+    return m_resample_frames.Put(AudioFrameToMsgBlock(media::AudioFrame()));
 }
 
 void AudioInputStreamer::AudioProgress(uint32_t queuedmsec, uint32_t elapsedmsec)
@@ -109,61 +95,74 @@ void AudioInputStreamer::AudioProgress(uint32_t queuedmsec, uint32_t elapsedmsec
 void AudioInputStreamer::Run()
 {
     bool const ready = GetMediaOutput().audio.IsValid();
-    m_open.set(ready);
+    m_open.set_value(ready);
+    MYTRACE_COND(DEBUG_MEDIASTREAMER && !ready, TTEXT("MediaStreamer %p cannot open\n"), this);
 
     if (!ready)
         return;
 
-    bool start = true;
-    m_run.get(start);
-
-    if (!start)
-        return;
-
     InitBuffers();
 
-    ACE_UINT32 const starttime = GETTIMESTAMP();
+    //wait for start signal
+    auto state = GetStreamControl();
+    bool stop = state == MEDIASTREAM_CTRL_STOP;
 
-    bool flush = false;
-    while (!m_stop)
+    uint32_t const starttime = GETTIMESTAMP();
+
+    bool flush = false, done = false;
+    while (!stop && !done)
     {
-        if (!ProcessAVQueues(starttime, GETTIMESTAMP(), flush))
+        switch (state)
         {
-            if (flush)
-                break;
-
-            // wait for more data
-            flush = ProcessResample();
+        case MEDIASTREAM_CTRL_PAUSE:
+            assert(false); // unsupported
+            break;
+        case MEDIASTREAM_CTRL_STOP:
+            stop = true;
+            break;
+        case MEDIASTREAM_CTRL_RESUME:
+        case MEDIASTREAM_CTRL_NONE:
+            if (!ProcessAVQueues(starttime, GETTIMESTAMP(), flush))
+            {
+                if (flush)
+                {
+                    done = true;
+                    break;
+                }
+                // wait for more data
+                flush = ProcessResample();
+            }
+            break;
         }
+        state = GetStreamControl(std::chrono::milliseconds(0));
     }
 
-    if (!m_stop && flush && m_statuscb)
+    SetCompleted();
+    if (!stop && flush && m_statuscb)
         m_statuscb(AudioInputStatus(0, 0, m_streamid));
 }
 
 bool AudioInputStreamer::ProcessResample()
 {
-    ACE_Message_Block* mb = nullptr;
-    int ret = m_resample_frames.dequeue(mb, nullptr);
-    if (mb == nullptr)
+    std::unique_ptr<MsgBlock> mb;
+    if (!m_resample_frames.Get(mb) || mb == nullptr)
         return false;
 
-    media::AudioFrame const frame(mb);
+    media::AudioFrame const frame(mb.get());
 
     if (frame.input_samples == 0)
     {
-        mb->release();
         return true;
     }
 
     if (frame.inputfmt != GetMediaOutput().audio)
     {
-        MBGuard const g(mb);
         assert(frame.inputfmt == m_inputfmt);
         assert(m_resampler);
+        int ret = 0;
         int const osamples = CalcSamples(frame.inputfmt.samplerate, frame.input_samples, GetMediaOutput().audio.samplerate);
-        if (m_resamplebuffer.size() != osamples * GetMediaOutput().audio.channels)
-            m_resamplebuffer.resize(osamples * GetMediaOutput().audio.channels);
+        if (m_resamplebuffer.size() != static_cast<size_t>(osamples) * GetMediaOutput().audio.channels)
+            m_resamplebuffer.resize(static_cast<size_t>(osamples) * GetMediaOutput().audio.channels);
         ret = m_resampler->Resample(frame.input_buffer, frame.input_samples, m_resamplebuffer.data(), osamples);
         assert(ret > 0);
         media::AudioFrame const resam_frame(GetMediaOutput().audio, m_resamplebuffer.data(), osamples);
@@ -171,8 +170,7 @@ bool AudioInputStreamer::ProcessResample()
     }
     else
     {
-        if (!Submit(mb))
-            mb->release();
+        Submit(std::move(mb)); // block dropped if queue is full
     }
 
     return false; // no flush
@@ -188,19 +186,19 @@ bool AudioInputStreamer::Submit(const media::AudioFrame& frame)
     return QueueAudio(copy);
 }
 
-bool AudioInputStreamer::Submit(ACE_Message_Block* mb)
+bool AudioInputStreamer::Submit(std::unique_ptr<MsgBlock> mb)
 {
     if(!GetMediaOutput().audio.IsValid())
         return false;
 
-    media::AudioFrame* frame = AudioFrameFromMsgBlock(mb);
+    media::AudioFrame* frame = AudioFrameFromMsgBlock(*mb);
     UpdateTimeStamp(*frame);
-    return QueueAudio(mb);
+    return QueueAudio(std::move(mb));
 }
 
 void AudioInputStreamer::UpdateTimeStamp(media::AudioFrame& frame)
 {
     assert(frame.inputfmt == GetMediaOutput().audio);
-    frame.timestamp = ACE_UINT32( (m_sampleindex * 1000) / GetMediaOutput().audio.samplerate );
+    frame.timestamp = static_cast<uint32_t>( (m_sampleindex * 1000) / GetMediaOutput().audio.samplerate );
     m_sampleindex += frame.input_samples;
 }

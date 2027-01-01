@@ -34,10 +34,12 @@ set (TTCLIENT_HEADERS
   ${TEAMTALKLIB_ROOT}/avstream/VideoCapture.h
   ${TEAMTALKLIB_ROOT}/codec/BmpFile.h
   ${TEAMTALKLIB_ROOT}/codec/WaveFile.h
+  ${TEAMTALKLIB_ROOT}/license/Trial.h
   ${TEAMTALKLIB_ROOT}/myace/MyACE.h
   ${TEAMTALKLIB_ROOT}/myace/MyINet.h
   ${TEAMTALKLIB_ROOT}/myace/TimerHandler.h
   ${TEAMTALKLIB_ROOT}/mystd/MyStd.h
+  ${TEAMTALKLIB_ROOT}/mystd/MyQueue.h
   ${TEAMTALKLIB_ROOT}/TeamTalkDefs.h
   ${TEAMTALKLIB_ROOT}/teamtalk/Channel.h
   ${TEAMTALKLIB_ROOT}/teamtalk/CodecCommon.h
@@ -71,10 +73,12 @@ set ( TTCLIENT_SOURCES
   ${TEAMTALKLIB_ROOT}/myace/MyINet.cpp
   ${TEAMTALKLIB_ROOT}/myace/TimerHandler.cpp
   ${TEAMTALKLIB_ROOT}/mystd/MyStd.cpp
+  ${TEAMTALKLIB_ROOT}/mystd/MyQueue.cpp
   ${TEAMTALKLIB_ROOT}/avstream/AudioResampler.cpp
   ${TEAMTALKLIB_ROOT}/avstream/VideoCapture.cpp
   ${TEAMTALKLIB_ROOT}/codec/BmpFile.cpp
   ${TEAMTALKLIB_ROOT}/codec/WaveFile.cpp
+  ${TEAMTALKLIB_ROOT}/license/Trial.cpp
   ${TEAMTALKLIB_ROOT}/teamtalk/Channel.cpp
   ${TEAMTALKLIB_ROOT}/teamtalk/CodecCommon.cpp
   ${TEAMTALKLIB_ROOT}/teamtalk/Commands.cpp
@@ -102,10 +106,13 @@ set ( TTCLIENT_SOURCES
 list (APPEND TTCLIENT_SOURCES ${AVSTREAM_SOURCES} ${CODEC_SOURCES} ${SOUNDSYS_SOURCES})
 list (APPEND TTCLIENT_HEADERS ${AVSTREAM_HEADERS} ${CODEC_HEADERS} ${SOUNDSYS_HEADERS})
 
-if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
+if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin" OR ${CMAKE_SYSTEM_NAME} MATCHES "iOS")
+  list (APPEND TTCLIENT_SOURCES ${TEAMTALKLIB_ROOT}/license/TrialObjC.mm )
 
-  find_library(COCOA_LIBRARY Cocoa)
-  list (APPEND TTCLIENT_LINK_FLAGS ${COCOA_LIBRARY} )
+  if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
+    find_library(COCOA_LIBRARY Cocoa)
+    list (APPEND TTCLIENT_LINK_FLAGS ${COCOA_LIBRARY} )
+  endif()
 
 endif()
 

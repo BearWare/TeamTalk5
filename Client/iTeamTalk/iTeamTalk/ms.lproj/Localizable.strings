@@ -1,3 +1,15 @@
+/* TTS EVENT */
+"%@ has joined the channel" = "%@ telah masuk ke saluran";
+
+/* TTS EVENT */
+"%@ has left the channel" = "%@ telah meninggalkan saluran";
+
+/* TTS EVENT */
+"%@ has logged on" = "%@ telah masuk ke server";
+
+/* TTS EVENT */
+"%@ has logged out" = "%@ Keluar dari server";
+
 /* log entry */
 "%@ joined channel" = "%@ masuk ke saluran";
 
@@ -171,6 +183,9 @@
 "Connection lost" = "Sambungan terputus";
 
 /* server entry */
+"Copy" = "Copy";
+
+/* server entry */
 "Country" = "Negara";
 
 /* View Title */
@@ -210,6 +225,9 @@
 /* server entry */
 "Encrypted" = "Encrypted";
 
+/* serverlist */
+"Enter Join Code" = "Enter Join Code";
+
 /* Dialog message */
 "Enter Password" = "Masukkan Kata Laluan";
 
@@ -238,18 +256,6 @@
    user detail */
 "General" = "Umum";
 
-/* TTS EVENT */
-"has joined the channel" = "telah masuk ke saluran";
-
-/* TTS EVENT */
-"has left the channel" = "telah meninggalkan saluran";
-
-/* TTS EVENT */
-"has logged on" = "telah masuk ke server";
-
-/* TTS EVENT */
-"has logged out" = "Keluar dari server";
-
 /* preferences */
 "Headset TX Toggle" = "Headset TX Toggle";
 
@@ -270,6 +276,9 @@
 
 /* channel list */
 "Join channel" = "Masuk saluran";
+
+/* server entry */
+"Join Code: %@" = "Join Code: %@";
 
 /* preferences */
 "Join Root Channel" = "Masuk ke Saluran Utama";
@@ -314,6 +323,9 @@
 
 /* preferences */
 "Media file vs. voice volume" = "File media  vs. volume suara";
+
+/* accessibility label */
+"Message" = "Message";
 
 /* server entry */
 "Message of the Day" = "Mesej Hari Ini";
@@ -374,6 +386,9 @@
 
 /* channel list */
 "No password" = "Tiada kata laluan";
+
+/* serverlist */
+"No server found" = "No server found";
 
 /* create channel */
 "No Voice Activation" = "Tiada Pengaktifan Suara";
@@ -474,6 +489,9 @@
 
 /* serverlist */
 "Public server" = "Server publik";
+
+/* accessibility label */
+"Push to Talk" = "Push to Talk";
 
 /* preferences */
 "Push To Talk Lock" = "Kunci Tekan Untuk Bercakap";
@@ -594,6 +612,9 @@
 /* server entry */
 "TCP Port" = "TCP Port";
 
+/* accessibility label */
+"Text Messaging" = "Mesej teks";
+
 /* preferences */
 "Text To Speech Events" = "Pemberitahuan Teks Ke Ucapan";
 
@@ -627,6 +648,9 @@
 /* preferences */
 "Turn off screen when holding phone near ear" = "Matikan skrin ketika melekap telefon menghampiri telinga";
 
+/* serverlist */
+"Type Join Code" = "Type Join Code";
+
 /* text field hint
    text message */
 "Type text here" = "Tulis teks di sini";
@@ -648,6 +672,9 @@
 
 /* channel list */
 "User female" = "Pengguna wanita";
+
+/* accessibility label */
+"User ID" = "User ID";
 
 /* preferences */
 "User Joins Channel" = "Pengguna Masuk ke Saluran";

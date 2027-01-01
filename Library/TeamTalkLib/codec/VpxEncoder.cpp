@@ -28,7 +28,6 @@
 #include <vpx/vp8cx.h>
 
 #include <cassert>
-#include <cstddef>
 #include <cstring>
 
 #define enc_interface vpx_codec_vp8_cx()
@@ -67,6 +66,20 @@ bool VpxEncoder::Open(int width, int height, int target_bitrate, int fps)
     m_cfg.g_h = height;
     m_cfg.g_error_resilient = VPX_ERROR_RESILIENT_DEFAULT;
     m_cfg.g_threads = 4;
+#if defined(__ANDROID__)
+    m_cfg.g_lag_in_frames = 0;
+    m_cfg.g_error_resilient |= VPX_ERROR_RESILIENT_PARTITIONS;
+    m_cfg.rc_end_usage = VPX_CBR;
+    m_cfg.rc_min_quantizer = 4;
+    m_cfg.rc_max_quantizer = 48;
+    m_cfg.rc_undershoot_pct = 100;
+    m_cfg.rc_overshoot_pct = 15;
+    m_cfg.rc_buf_sz = 1000;
+    m_cfg.rc_buf_initial_sz = 500;
+    m_cfg.rc_buf_optimal_sz = 600;
+    m_cfg.kf_mode = VPX_KF_AUTO;
+    m_cfg.kf_max_dist = static_cast<unsigned int>((fps > 0) ? (fps * 2) : 30);
+#endif
     if(target_bitrate != 0)
         m_cfg.rc_target_bitrate = target_bitrate;
     m_cfg.g_timebase.num = 1;
@@ -74,6 +87,15 @@ bool VpxEncoder::Open(int width, int height, int target_bitrate, int fps)
 
     ret = vpx_codec_enc_init(&m_codec, enc_interface, &m_cfg, 0);
     assert(ret == VPX_CODEC_OK);
+#if defined(__ANDROID__)
+    if(ret == VPX_CODEC_OK)
+    {
+        vpx_codec_control(&m_codec, VP8E_SET_CPUUSED, 6);
+        vpx_codec_control(&m_codec, VP8E_SET_STATIC_THRESHOLD, 1);
+        vpx_codec_control(&m_codec, VP8E_SET_NOISE_SENSITIVITY, 1);
+        vpx_codec_control(&m_codec, VP8E_SET_MAX_INTRA_BITRATE_PCT, 250);
+    }
+#endif
     return ret == VPX_CODEC_OK;
 }
 
@@ -155,7 +177,7 @@ const char* VpxEncoder::GetEncodedData(int& len)
         switch(pkt->kind)
         {
         case VPX_CODEC_CX_FRAME_PKT :
-            len = int(pkt->data.frame.sz);
+            len = static_cast<int>(pkt->data.frame.sz);
             return reinterpret_cast<const char*>(pkt->data.frame.buf);
         break;
         case VPX_CODEC_STATS_PKT :
@@ -176,12 +198,12 @@ const char* VpxEncoder::GetEncodedData(int& len)
 
 
 #define rgbtoy(b, g, r, y) \
-y=(unsigned char)(((int)(30*(r)) + (int)(59*(g)) + (int)(11*(b)))/100)
+y=static_cast<unsigned char>((30*(r) + 59*(g) + 11*(b))/100)
 
 #define rgbtoyuv(b, g, r, y, u, v) \
 rgbtoy(b, g, r, y); \
-u=(unsigned char)(((int)(-17*(r)) - (int)(33*(g)) + (int)(50*(b))+12800)/100); \
-v=(unsigned char)(((int)(50*(r)) - (int)(42*(g)) - (int)(8*(b))+12800)/100)
+u=static_cast<unsigned char>((-17*(r) - 33*(g) + 50*(b)+12800)/100); \
+v=static_cast<unsigned char>((50*(r) - 42*(g) - 8*(b)+12800)/100)
 
 
 void RGB32toYUV420P(const unsigned char * rgb,
@@ -198,8 +220,8 @@ void RGB32toYUV420P(const unsigned char * rgb,
     unsigned char * vplane = nullptr;
     const unsigned char * rgbIndex = nullptr;
 
-    int x;
-    int y;
+    int x = 0;
+    int y = 0;
     unsigned char * yline = nullptr;
     unsigned char * uline = nullptr;
     unsigned char * vline = nullptr;

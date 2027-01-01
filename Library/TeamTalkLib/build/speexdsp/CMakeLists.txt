@@ -25,13 +25,12 @@ if (MSVC)
         GIT_REPOSITORY    https://github.com/xiph/speexdsp.git
         GIT_TAG           SpeexDSP-1.2.1
         UPDATE_COMMAND    ""
-        PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0001-VS2015-proj.patch
-        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Upgrade-to-VS2019-and-Windows-10-SDK.patch
+        PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0001-Add-VS-2026-project.patch
         PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/speexdsp
         CONFIGURE_COMMAND ""
         BUILD_IN_SOURCE   TRUE
-        BUILD_COMMAND     msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 win32\\VS2015\\libspeexdsp\\libspeexdsp.vcxproj /property:Configuration=Debug
-        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 win32\\VS2015\\libspeexdsp\\libspeexdsp.vcxproj /property:Configuration=Release_Static_SSE
+        BUILD_COMMAND     msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 win32\\VS2026\\libspeexdsp\\libspeexdsp.vcxproj /property:Configuration=Debug
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 win32\\VS2026\\libspeexdsp\\libspeexdsp.vcxproj /property:Configuration=Release_Static_SSE
         INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_SPEEXDSP}
         INSTALL_COMMAND   cd <SOURCE_DIR>/include
         COMMAND           ${CMAKE_CURRENT_LIST_DIR}\\..\\install_headers.bat <INSTALL_DIR>
@@ -47,13 +46,12 @@ if (MSVC)
         GIT_REPOSITORY    https://github.com/xiph/speexdsp.git
         GIT_TAG           SpeexDSP-1.2.1
         UPDATE_COMMAND    ""
-        PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0001-VS2015-proj.patch
-        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Upgrade-to-VS2019-and-Windows-10-SDK.patch
+        PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0001-Add-VS-2026-project.patch
         PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/speexdsp
         CONFIGURE_COMMAND ""
         BUILD_IN_SOURCE   TRUE
-        BUILD_COMMAND     msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 win32\\VS2015\\libspeexdsp\\libspeexdsp.vcxproj /property:Configuration=Debug
-        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 win32\\VS2015\\libspeexdsp\\libspeexdsp.vcxproj /property:Configuration=Release_Static_SSE
+        BUILD_COMMAND     msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 win32\\VS2026\\libspeexdsp\\libspeexdsp.vcxproj /property:Configuration=Debug
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 win32\\VS2026\\libspeexdsp\\libspeexdsp.vcxproj /property:Configuration=Release_Static_SSE
         INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_SPEEXDSP}
         INSTALL_COMMAND   cd <SOURCE_DIR>/include
         COMMAND           ${CMAKE_CURRENT_LIST_DIR}\\..\\install_headers.bat <INSTALL_DIR>
@@ -111,7 +109,16 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
 
 elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
 
-  if ("armv7" STREQUAL "${CMAKE_OSX_ARCHITECTURES}")
+  if (TEAMTALK_IOS_SIMULATOR)
+    if ("arm64" STREQUAL "${CMAKE_OSX_ARCHITECTURES}")
+      set (SPEEXDSP_HOST aarch64-apple-darwin)
+    else()
+      set (SPEEXDSP_HOST ${CMAKE_OSX_ARCHITECTURES})
+    endif()
+    set (SPEEXDSP_GEN_FLAGS --host=${SPEEXDSP_HOST})
+    set (SPEEXDSP_CFG_FLAGS --host=${SPEEXDSP_HOST} --enable-shared=no --enable-static=yes)
+    set (SPEEXDSP_CFLAGS "-arch ${CMAKE_OSX_ARCHITECTURES} -isysroot ${CMAKE_OSX_SYSROOT} -mios-simulator-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET}")
+  elseif ("armv7" STREQUAL "${CMAKE_OSX_ARCHITECTURES}")
     set (SPEEXDSP_GEN_FLAGS --host=arm-apple-darwin)
     set (SPEEXDSP_CFG_FLAGS --host=arm-apple-darwin --enable-shared=no --enable-static=yes --enable-fixed-point --enable-neon --disable-examples)
     set (SPEEXDSP_CFLAGS "-arch ${CMAKE_OSX_ARCHITECTURES} -isysroot ${CMAKE_OSX_SYSROOT} -miphoneos-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET} -fembed-bitcode")
@@ -119,10 +126,6 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
     set (SPEEXDSP_GEN_FLAGS --host=arm-apple-darwin)
     set (SPEEXDSP_CFG_FLAGS --host=arm-apple-darwin --enable-shared=no --enable-static=yes --disable-neon --disable-examples)
     set (SPEEXDSP_CFLAGS "-arch ${CMAKE_OSX_ARCHITECTURES} -isysroot ${CMAKE_OSX_SYSROOT} -miphoneos-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET} -fembed-bitcode")
-  elseif ("i386" STREQUAL "${CMAKE_OSX_ARCHITECTURES}" OR "x86_64" STREQUAL "${CMAKE_OSX_ARCHITECTURES}")
-    set (SPEEXDSP_GEN_FLAGS --host=${CMAKE_OSX_ARCHITECTURES})
-    set (SPEEXDSP_CFG_FLAGS --host=${CMAKE_OSX_ARCHITECTURES} --enable-shared=no --enable-static=yes)
-    set (SPEEXDSP_CFLAGS "-arch ${CMAKE_OSX_ARCHITECTURES} -isysroot ${CMAKE_OSX_SYSROOT} -mios-simulator-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET}")
   endif()
 
   if (TOOLCHAIN_BUILD_EXTERNALPROJECTS)

@@ -27,15 +27,16 @@
 #include "SoundSystem.h"
 
 #include "codec/MediaUtil.h"
-#include "mystd/MyStd.h"
 #include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 
+#include <ace/Event_Handler.h>
 #include <ace/Reactor.h>
-#include <ace/Task.h>
 #include <ace/Time_Value.h>
 
 #include <cassert>
 #include <cstdint>
+#include <thread>
 #include <vector>
 
 namespace soundsystem {
@@ -47,8 +48,9 @@ namespace soundsystem {
 
     // audio input and output streamers for SOUND_DEVICEID_VIRTUAL
 
-    class StreamCaller : public ACE_Task_Base
+    class StreamCaller : public ACE_Event_Handler
     {
+        std::thread m_thread;
         std::vector<short> m_buffer;
         uint32_t m_start, m_interval;
         ACE_Reactor m_reactor;
@@ -62,16 +64,25 @@ namespace soundsystem {
             m_interval = 0;
             int ret = m_reactor.end_reactor_event_loop();
             assert(ret >= 0);
-            ret = wait();
-            assert(ret >= 0);
+            if (m_thread.joinable())
+                m_thread.join();
         }
     public:
         StreamCaller(const SoundStreamer& streamer, int channels) : m_interval(PCM16_SAMPLES_DURATION(streamer.framesize, streamer.samplerate)), m_start(GETTIMESTAMP())
         {
-            m_buffer.resize(channels * streamer.framesize, 0);            
+            m_buffer.resize(static_cast<size_t>(channels) * streamer.framesize, 0);
         }
 
         ~StreamCaller() override = default;
+
+        void Start()
+        {
+            // don't assign to a joinable std::thread (std::terminate), same as
+            // ACE_Task::activate() failing when the task is already active
+            if (m_thread.joinable())
+                return;
+            m_thread = std::thread([this] { Run(); });
+        }
 
         int handle_timeout(const ACE_Time_Value&  /*tv*/, const void*  /*arg*/) override
         {
@@ -83,16 +94,17 @@ namespace soundsystem {
 
             return 0;
         }
-        int svc() override
+
+        void Run()
         {
             m_reactor.owner (ACE_OS::thr_self ());
             ACE_Time_Value const zero;
             auto tv = ToTimeValue(m_interval);
             int const ret = m_reactor.schedule_timer(this, nullptr, zero, tv);
-            MYTRACE_COND(ret < 0, ACE_TEXT("Failed to schedule timer in StreamCaller\n"));
+            MYTRACE_COND(ret < 0, TTEXT("Failed to schedule timer in StreamCaller\n"));
             m_reactor.run_reactor_event_loop();
-            return 0;
         }
+
         virtual bool StreamCallback(short* buffer) = 0;
     };
 
@@ -101,7 +113,7 @@ namespace soundsystem {
         InputStreamer* m_streamer;
 
     public:
-        StreamCaptureCallback(InputStreamer* streamer)
+        explicit StreamCaptureCallback(InputStreamer* streamer)
             : StreamCaller(*streamer, streamer->channels)
             , m_streamer(streamer)
         {
@@ -126,7 +138,7 @@ namespace soundsystem {
         OutputStreamer* m_streamer;
 
     public:
-        StreamPlayerCallback(OutputStreamer* streamer)
+        explicit StreamPlayerCallback(OutputStreamer* streamer)
             : StreamCaller(*streamer, streamer->channels)
             , m_streamer(streamer)
         {
@@ -157,7 +169,7 @@ namespace soundsystem {
             , m_sndsys(sndsys)
             , m_streamer(streamer)
         {
-            m_inputbuffer.resize(streamer->input_channels * streamer->framesize, 0);
+            m_inputbuffer.resize(static_cast<size_t>(streamer->input_channels) * streamer->framesize, 0);
         }
 
         ~StreamDuplexCallback() override

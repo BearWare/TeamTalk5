@@ -1,3 +1,15 @@
+/* TTS EVENT */
+"%@ has joined the channel" = "%@ is het kanaal binnengekomen";
+
+/* TTS EVENT */
+"%@ has left the channel" = "%@ heeft het kanaal verlaten";
+
+/* TTS EVENT */
+"%@ has logged on" = "%@ has logged on";
+
+/* TTS EVENT */
+"%@ has logged out" = "%@ has logged out";
+
 /* log entry */
 "%@ joined channel" = "%@ is kanaal binnengekomen";
 
@@ -170,6 +182,9 @@
 "Connection lost" = "Verbinding verbroken";
 
 /* server entry */
+"Copy" = "Copy";
+
+/* server entry */
 "Country" = "Country";
 
 /* View Title */
@@ -209,6 +224,9 @@
 /* server entry */
 "Encrypted" = "Encrypted";
 
+/* serverlist */
+"Enter Join Code" = "Enter Join Code";
+
 /* Dialog message */
 "Enter Password" = "Wachtwoord Invoeren";
 
@@ -237,18 +255,6 @@
    user detail */
 "General" = "Algemeen";
 
-/* TTS EVENT */
-"has joined the channel" = "is het kanaal binnengekomen";
-
-/* TTS EVENT */
-"has left the channel" = "heeft het kanaal verlaten";
-
-/* TTS EVENT */
-"has logged on" = "has logged on";
-
-/* TTS EVENT */
-"has logged out" = "has logged out";
-
 /* preferences */
 "Headset TX Toggle" = "Headset TX Toggle";
 
@@ -269,6 +275,9 @@
 
 /* channel list */
 "Join channel" = "Kanaal binnengaan";
+
+/* server entry */
+"Join Code: %@" = "Join Code: %@";
 
 /* preferences */
 "Join Root Channel" = "Hoofdkanaal binnengaan";
@@ -313,6 +322,9 @@
 
 /* preferences */
 "Media file vs. voice volume" = "Mediabestand- vs. stemvolume";
+
+/* accessibility label */
+"Message" = "Message";
 
 /* server entry */
 "Message of the Day" = "Message of the Day";
@@ -373,6 +385,9 @@
 
 /* channel list */
 "No password" = "Geen wachtwoord";
+
+/* serverlist */
+"No server found" = "No server found";
 
 /* create channel */
 "No Voice Activation" = "Geen stemactivatie";
@@ -471,6 +486,9 @@
 
 /* serverlist */
 "Public server" = "Publieke server";
+
+/* accessibility label */
+"Push to Talk" = "Push to Talk";
 
 /* preferences */
 "Push To Talk Lock" = "Push-to-talk-blokkade";
@@ -591,6 +609,9 @@
 /* server entry */
 "TCP Port" = "TCP-poort";
 
+/* accessibility label */
+"Text Messaging" = "Tekstberichten";
+
 /* preferences */
 "Text To Speech Events" = "Tekst-naar-spraak-gebeurtenissen";
 
@@ -624,6 +645,9 @@
 /* preferences */
 "Turn off screen when holding phone near ear" = "Scherm uitschakelen wanneer telefoon dichtbij oor gehouden wordt";
 
+/* serverlist */
+"Type Join Code" = "Type Join Code";
+
 /* text field hint
    text message */
 "Type text here" = "Typ hier tekst";
@@ -645,6 +669,9 @@
 
 /* channel list */
 "User female" = "User female";
+
+/* accessibility label */
+"User ID" = "User ID";
 
 /* preferences */
 "User Joins Channel" = "Gebruiker komt kanaal binnen";

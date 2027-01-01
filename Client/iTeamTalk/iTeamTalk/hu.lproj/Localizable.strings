@@ -1,3 +1,15 @@
+/* TTS EVENT */
+"%@ has joined the channel" = "%@ kapcsolódott a csatornához";
+
+/* TTS EVENT */
+"%@ has left the channel" = "%@ elhagyta a csatornát";
+
+/* TTS EVENT */
+"%@ has logged on" = "%@ has logged on";
+
+/* TTS EVENT */
+"%@ has logged out" = "%@ has logged out";
+
 /* log entry */
 "%@ joined channel" = "%@ Csatlakozott a csatornához";
 
@@ -170,6 +182,9 @@
 "Connection lost" = "Kapcsolat Megszakadt";
 
 /* server entry */
+"Copy" = "Copy";
+
+/* server entry */
 "Country" = "Country";
 
 /* View Title */
@@ -209,6 +224,9 @@
 /* server entry */
 "Encrypted" = "Encrypted";
 
+/* serverlist */
+"Enter Join Code" = "Enter Join Code";
+
 /* Dialog message */
 "Enter Password" = "Jelszó Beírása";
 
@@ -237,18 +255,6 @@
    user detail */
 "General" = "Általános";
 
-/* TTS EVENT */
-"has joined the channel" = "kapcsolódott a csatornához";
-
-/* TTS EVENT */
-"has left the channel" = "elhagyta a csatornát";
-
-/* TTS EVENT */
-"has logged on" = "has logged on";
-
-/* TTS EVENT */
-"has logged out" = "has logged out";
-
 /* preferences */
 "Headset TX Toggle" = "Headset TX Toggle";
 
@@ -269,6 +275,9 @@
 
 /* channel list */
 "Join channel" = "Kapcsolódás a csatornához";
+
+/* server entry */
+"Join Code: %@" = "Join Code: %@";
 
 /* preferences */
 "Join Root Channel" = "Gyökércsatornai Belépés";
@@ -313,6 +322,9 @@
 
 /* preferences */
 "Media file vs. voice volume" = "a Médiafájl és hangerő közti különbség";
+
+/* accessibility label */
+"Message" = "Message";
 
 /* server entry */
 "Message of the Day" = "Message of the Day";
@@ -373,6 +385,9 @@
 
 /* channel list */
 "No password" = "jelszómentes";
+
+/* serverlist */
+"No server found" = "No server found";
 
 /* create channel */
 "No Voice Activation" = "Hang aktiválás tiltott";
@@ -471,6 +486,9 @@
 
 /* serverlist */
 "Public server" = "nyilvános szerver";
+
+/* accessibility label */
+"Push to Talk" = "Push to Talk";
 
 /* preferences */
 "Push To Talk Lock" = "PTT zárolás";
@@ -591,6 +609,9 @@
 /* server entry */
 "TCP Port" = "TCP Port";
 
+/* accessibility label */
+"Text Messaging" = "szöveg üzenet";
+
 /* preferences */
 "Text To Speech Events" = "Hangmotori Események";
 
@@ -624,6 +645,9 @@
 /* preferences */
 "Turn off screen when holding phone near ear" = "Kijelző kikapcsolása füli érintkezéskor";
 
+/* serverlist */
+"Type Join Code" = "Type Join Code";
+
 /* text field hint
    text message */
 "Type text here" = "írjon ide szöveget";
@@ -645,6 +669,9 @@
 
 /* channel list */
 "User female" = "User female";
+
+/* accessibility label */
+"User ID" = "User ID";
 
 /* preferences */
 "User Joins Channel" = "tag Kapcsolódott a Csatornához";

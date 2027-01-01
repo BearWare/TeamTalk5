@@ -22,39 +22,16 @@
  */
 
 #include "WebRTCPreprocess.h"
-
 #include "codec/MediaUtil.h"
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 
-#include <absl/strings/string_view.h>
 #include <api/audio/audio_processing.h>
 #include <api/audio/audio_processing_statistics.h>
-#include <ace/SString.h>
-#include <ace/ace_wchar.h>
 
 #include <cassert>
 #include <cstdint>
-#include <string>
 
 constexpr auto DEBUG_WEBRTC = 0;
-
-// webrtc::GainControlImpl queries this feature. Field trials is
-// excluded by passing rtc_exclude_field_trial_default=true to GN.
-namespace webrtc::field_trial {
-std::string FindFullName(absl::string_view trial_)
-{
-    std::string const trial(trial_);;
-#if defined(UNICODE)
-    ACE_TString str = LocalToUnicode(trial.c_str());
-#else
-    ACE_TString const str = trial.c_str();
-#endif
-    MYTRACE(ACE_TEXT("Querying feature: %s\n"), str.c_str());
-    return "Disabled";
-    //return "Enabled";
-}
-} // namespace field_trial
-  // namespace webrtc
 
 bool IsEnabled(const webrtc::AudioProcessing::Config& cfg)
 {
@@ -94,19 +71,17 @@ int WebRTCPreprocess(webrtc::AudioProcessing& apm, const media::AudioFrame& infr
         }
         int const ret = apm.set_stream_delay_ms(delayms);
         MYTRACE_COND(ret != webrtc::AudioProcessing::kNoError,
-                        ACE_TEXT("WebRTC failed to stream delay for echo cancellation. Result: %d, delay: %d\n"), ret, infrm.duplex_callback_delay);
+                        TTEXT("WebRTC failed to stream delay for echo cancellation. Result: %d, delay: %d\n"), ret, infrm.duplex_callback_delay);
         if (ret != webrtc::AudioProcessing::kNoError)
             return -1;
     }
 
-    // AudioProcessingStats
-    int const output_rms_dbfs = 0;
     bool voice_detected = false;
 
     int in_index = 0;
     int out_index = 0;
     int n = 0;
-    while (in_index + int(in_cfg.num_frames()) <= infrm.input_samples)
+    while (in_index + static_cast<int>(in_cfg.num_frames()) <= infrm.input_samples)
     {
         int ret = 0;
 
@@ -116,15 +91,15 @@ int WebRTCPreprocess(webrtc::AudioProcessing& apm, const media::AudioFrame& infr
                                            echo_cfg, echo_cfg,
                                            const_cast<int16_t*>(&infrm.output_buffer[in_index * echo_cfg.num_channels()]));
             MYTRACE_COND(ret != webrtc::AudioProcessing::kNoError,
-                         ACE_TEXT("WebRTC failed to process reverse audio frame. Result: %d\n"), ret);
+                         TTEXT("WebRTC failed to process reverse audio frame. Result: %d\n"), ret);
         }
 
         ret = apm.ProcessStream(&infrm.input_buffer[in_index * in_cfg.num_channels()],
                                 in_cfg, out_cfg, &outfrm.input_buffer[out_index * out_cfg.num_channels()]);
         MYTRACE_COND(ret != webrtc::AudioProcessing::kNoError,
-                     ACE_TEXT("WebRTC failed to process audio frame. Result: %d\n"), ret);
+                     TTEXT("WebRTC failed to process audio frame. Result: %d\n"), ret);
 
-        MYTRACE_COND(DEBUG_WEBRTC, ACE_TEXT("Gain1=%d, gain %d. Gain2=%d, gain: %g\n"),
+        MYTRACE_COND(DEBUG_WEBRTC, TTEXT("Gain1=%d, gain %d. Gain2=%d, gain: %g\n"),
                      int(apm.GetConfig().gain_controller1.enabled),
                      apm.GetConfig().gain_controller1.target_level_dbfs,
                      int(apm.GetConfig().gain_controller2.enabled),
@@ -136,7 +111,14 @@ int WebRTCPreprocess(webrtc::AudioProcessing& apm, const media::AudioFrame& infr
         if (stats != nullptr)
         {
             auto wstats = apm.GetStatistics();
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+#endif
             voice_detected |= wstats.voice_detected.value_or(false);
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
         }
 
         in_index += in_cfg.num_frames();
@@ -146,7 +128,14 @@ int WebRTCPreprocess(webrtc::AudioProcessing& apm, const media::AudioFrame& infr
 
     if ((stats != nullptr) && n > 0)
     {
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+#endif
         stats->voice_detected = voice_detected;
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
     }
 
     return infrm.input_samples;

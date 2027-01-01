@@ -31,14 +31,22 @@
 #include "utiltts.h"
 #include "utilui.h"
 #include "settings.h"
+#if defined(ENABLE_PRISM)
+#include <prism.h>
+#endif
 #include "soundeventsmodel.h"
 #include "shortcutsmodel.h"
 
 #include <QDebug>
 #include <QMessageBox>
+#include <QFile>
 #include <QFileDialog>
 #include <QFileInfo>
 #include <QDir>
+
+#if defined(Q_OS_LINUX)
+#include <unistd.h>
+#endif
 #include <QVariant>
 #include <QKeyEvent>
 #if defined(QT_TEXTTOSPEECH_LIB)
@@ -49,18 +57,18 @@
 
 extern TTInstance* ttInst;
 extern NonDefaultSettings* ttSettings;
-#if defined(QT_TEXTTOSPEECH_LIB)
-extern QTextToSpeech* ttSpeech;
-#endif
 
 #define CUSTOMVIDEOFORMAT_INDEX -2
 
-PreferencesDlg::PreferencesDlg(SoundDevice& devin, SoundDevice& devout, QWidget * parent/* = 0*/)
+PreferencesDlg::PreferencesDlg(SoundDevice& devin, SoundDevice& devout,
+                               const QList<QAction*>& actions,
+                               QWidget * parent/* = 0*/)
 : QDialog(parent, QT_DEFAULT_DIALOG_HINTS)
 , m_devin(devin)
 , m_devout(devout)
 , m_uservideo(nullptr)
 , m_sndloop(nullptr)
+, m_actions(actions)
 {
     ui.setupUi(this);
     setWindowIcon(QIcon(APPICON));
@@ -188,6 +196,17 @@ PreferencesDlg::PreferencesDlg(SoundDevice& devin, SoundDevice& devout, QWidget 
 
     //keyboard shortcuts
     m_shortcutsmodel = new ShortcutsModel(this);
+    m_shortcutsmodel->setActions(m_actions);
+    for (QAction* action : m_actions)
+    {
+        if (!action || action->objectName().isEmpty())
+            continue;
+
+        QKeySequence shortcut;
+        if (loadActionShortcut(action->objectName(), shortcut))
+            m_actionShortcuts.insert(action->objectName(), shortcut);
+    }
+    m_shortcutsmodel->setActionShortcuts(m_actionShortcuts);
     ui.shortcutsTableView->setModel(m_shortcutsmodel);
     connect(ui.shortcutsTableView, &QAbstractItemView::doubleClicked, this, &PreferencesDlg::shortcutSetup);
     auto shortcutshdrsize = ttSettings->value(SETTINGS_DISPLAY_SHORTCUTSHEADER).toByteArray();
@@ -249,7 +268,7 @@ void PreferencesDlg::initDevices()
                                              TT_SOUNDDEVICE_ID_TEAMTALK_VIRTUAL).toInt();
             QString uid = ttSettings->value(SETTINGS_SOUND_OUTPUTDEVICE_UID, "").toString();
             if(m_sounddevices[i].nDeviceID == deviceid &&
-               _Q(m_sounddevices[i].szDeviceID) == uid)
+               getSoundDeviceUID(m_sounddevices[i]) == uid)
             {
                 sndsys = m_sounddevices[i].nSoundSystem;
                 break;
@@ -331,6 +350,8 @@ void PreferencesDlg::showDevices(SoundSystem snd)
     uid = ttSettings->value(SETTINGS_SOUND_INPUTDEVICE_UID, "").toString();
     if (getSoundDevice(uid, true, m_sounddevices, dev) && dev.nDeviceID != devid)
         devid = dev.nDeviceID;
+    else
+        devid = getSelectedSndInputDevice();
 
     int index = ui.inputdevBox->findData(devid);
     if(index >= 0)
@@ -360,6 +381,8 @@ void PreferencesDlg::showDevices(SoundSystem snd)
     uid = ttSettings->value(SETTINGS_SOUND_OUTPUTDEVICE_UID, "").toString();
     if (getSoundDevice(uid, false, m_sounddevices, dev) && dev.nDeviceID != devid)
         devid = dev.nDeviceID;
+    else
+        devid = getSelectedSndOutputDevice();
 
     index = ui.outputdevBox->findData(devid);
     if(index >= 0)
@@ -561,7 +584,13 @@ void PreferencesDlg::initSoundSystemTab()
     ui.sndSysBox->addItem(tr("CoreAudio"), SOUNDSYSTEM_COREAUDIO);
 #else
     ui.sndSysBox->addItem(tr("Advanced Linux Sound Architecture (ALSA)"), SOUNDSYSTEM_ALSA);
-    ui.sndSysBox->addItem(tr("PulseAudio"), SOUNDSYSTEM_PULSEAUDIO);
+    {
+        // On a PipeWire system the PulseAudio backend is served by
+        // pipewire-pulse, so reflect that in the label when detected.
+        bool pipewire = QFile::exists(QString("/run/user/%1/pipewire-0").arg(getuid()));
+        QString label = pipewire ? tr("PulseAudio / PipeWire") : tr("PulseAudio");
+        ui.sndSysBox->addItem(label, SOUNDSYSTEM_PULSEAUDIO);
+    }
 #endif
     int comboIndex = ui.sndSysBox->findData(SoundSystem(ttSettings->value(SETTINGS_SOUND_SOUNDSYSTEM, SOUNDSYSTEM_NONE).toInt()));
     if(comboIndex>=0)
@@ -605,11 +634,10 @@ void PreferencesDlg::initTTSEventsTab()
 #if defined(QT_TEXTTOSPEECH_LIB)
     ui.ttsengineComboBox->addItem(tr("Default"), TTSENGINE_QT);
 #endif
-#if defined(Q_OS_WIN)
-    ui.ttsengineComboBox->addItem(tr("Tolk"), TTSENGINE_TOLK);
-#elif defined(Q_OS_LINUX)
-
-#elif defined(Q_OS_MAC)
+#if defined(ENABLE_PRISM)
+    ui.ttsengineComboBox->addItem(tr("Prism"), TTSENGINE_PRISM);
+#endif
+#if defined(Q_OS_MAC)
         ui.ttsengineComboBox->addItem(tr("VoiceOver (via Apple Script)"), TTSENGINE_APPLESCRIPT);
 #endif
 #if QT_VERSION >= QT_VERSION_CHECK(6,8,0)
@@ -631,6 +659,7 @@ void PreferencesDlg::initTTSEventsTab()
 void PreferencesDlg::initShortcutsTab()
 {
     m_shortcutsmodel->setShortcuts(m_hotkeys);
+    m_shortcutsmodel->setActionShortcuts(m_actionShortcuts);
 }
 
 void PreferencesDlg::initVideoCaptureTab()
@@ -908,16 +937,16 @@ void PreferencesDlg::slotSaveChanges()
         for(int i=0;i<m_sounddevices.size();i++)
         {
             if(inputid == m_sounddevices[i].nDeviceID)
-                ttSettings->setValue(SETTINGS_SOUND_INPUTDEVICE_UID, 
-                                     _Q(m_sounddevices[i].szDeviceID));
+                ttSettings->setValue(SETTINGS_SOUND_INPUTDEVICE_UID,
+                                     getSoundDeviceUID(m_sounddevices[i]));
         }
 
         ttSettings->setValue(SETTINGS_SOUND_OUTPUTDEVICE_UID, "");
         for(int i=0;i<m_sounddevices.size();i++)
         {
             if(outputid == m_sounddevices[i].nDeviceID)
-                ttSettings->setValue(SETTINGS_SOUND_OUTPUTDEVICE_UID, 
-                                     _Q(m_sounddevices[i].szDeviceID));
+                ttSettings->setValue(SETTINGS_SOUND_OUTPUTDEVICE_UID,
+                                     getSoundDeviceUID(m_sounddevices[i]));
         }
 
         // reinit sound device if anything has changed
@@ -985,6 +1014,14 @@ void PreferencesDlg::slotSaveChanges()
             activeHotkeys |= it.key();
         }
         ttSettings->setValueOrClear(SETTINGS_SHORTCUTS_ACTIVEHKS, activeHotkeys, SETTINGS_SHORTCUTS_ACTIVEHKS_DEFAULT);
+
+        m_actionShortcuts = m_shortcutsmodel->getActionShortcuts();
+        for (auto it = m_actionShortcuts.constBegin();
+             it != m_actionShortcuts.constEnd(); ++it)
+        {
+            saveActionShortcut(it.key(), it.value());
+        }
+
         ttSettings->setValue(SETTINGS_DISPLAY_SHORTCUTSHEADER, ui.shortcutsTableView->horizontalHeader()->saveState());
     }
     if(m_modtab.find(VIDCAP_TAB) != m_modtab.end())
@@ -1044,14 +1081,19 @@ void PreferencesDlg::slotSaveChanges()
         ttSettings->setValue(SETTINGS_TTS_VOICE, getCurrentItemData(ui.ttsVoiceComboBox, ""));
         ttSettings->setValueOrClear(SETTINGS_TTS_RATE, ui.ttsVoiceRateSpinBox->value(), SETTINGS_TTS_RATE_DEFAULT);
         ttSettings->setValueOrClear(SETTINGS_TTS_VOLUME, ui.ttsVoiceVolumeSpinBox->value(), SETTINGS_TTS_VOLUME_DEFAULT);
-#if defined(Q_OS_WIN)
-        ttSettings->setValueOrClear(SETTINGS_TTS_SAPI, ui.ttsForceSapiChkBox->isChecked(), SETTINGS_TTS_SAPI_DEFAULT);
-        ttSettings->setValueOrClear(SETTINGS_TTS_TRY_SAPI, ui.ttsTrySapiChkBox->isChecked(), SETTINGS_TTS_TRY_SAPI_DEFAULT);
-#if QT_VERSION >= QT_VERSION_CHECK(6,8,0)
-        ttSettings->setValueOrClear(SETTINGS_TTS_ASSERTIVE, ui.ttsAssertiveChkBox->isChecked(), SETTINGS_TTS_ASSERTIVE_DEFAULT);
+#if defined(ENABLE_PRISM)
+        if (getCurrentItemData(ui.ttsengineComboBox).toUInt() == TTSENGINE_PRISM)
+        {
+            ttSettings->setValueOrClear(SETTINGS_TTS_PRISM_BACKEND, getCurrentItemData(ui.ttsVoiceComboBox, quint64(0)).toULongLong(), quint64(SETTINGS_TTS_PRISM_BACKEND_DEFAULT));
+            ttSettings->setValueOrClear(SETTINGS_TTS_OUTPUT_MODE, getCurrentItemData(ui.ttsOutputModeComboBox, ""), SETTINGS_TTS_OUTPUT_MODE_DEFAULT);
+            ttSettings->setValueOrClear(SETTINGS_TTS_INTERRUPT, ui.ttsAssertiveChkBox->isChecked(), SETTINGS_TTS_INTERRUPT_DEFAULT);
+        }
 #endif
-        ttSettings->setValueOrClear(SETTINGS_TTS_OUTPUT_MODE, getCurrentItemData(ui.ttsOutputModeComboBox, ""), SETTINGS_TTS_OUTPUT_MODE_DEFAULT);
-#elif defined(Q_OS_DARWIN)
+#if QT_VERSION >= QT_VERSION_CHECK(6,8,0)
+        if (getCurrentItemData(ui.ttsengineComboBox).toUInt() == TTSENGINE_QTANNOUNCEMENT)
+            ttSettings->setValueOrClear(SETTINGS_TTS_ASSERTIVE, ui.ttsAssertiveChkBox->isChecked(), SETTINGS_TTS_ASSERTIVE_DEFAULT);
+#endif
+#if defined(Q_OS_DARWIN)
         ttSettings->setValueOrClear(SETTINGS_TTS_SPEAKLISTS, ui.ttsSpeakListsChkBox->isChecked(), SETTINGS_TTS_SPEAKLISTS_DEFAULT);
 #endif
         ttSettings->setValue(SETTINGS_DISPLAY_TTSHEADER, ui.ttsTableView->horizontalHeader()->saveState());
@@ -1065,7 +1107,7 @@ void PreferencesDlg::slotSaveChanges()
 void PreferencesDlg::slotCancelChanges()
 {
     //if user tested video settings, we need to revert to what it was before
-    if(m_video_ready && (TT_GetFlags(ttInst) & CLIENT_VIDEOCAPTURE_READY) == 0)
+    if(m_video_ready && (TT_GetFlags(ttInst) & CLIENT_VIDEOCAPTURE_READY) == CLIENT_CLOSED)
     {
         if(!initVideoCaptureFromSettings())
             QMessageBox::critical(this, tr("Video Device"), 
@@ -1345,6 +1387,7 @@ void PreferencesDlg::slotSoundEventToggled(const QModelIndex &index)
     {
         m_soundmodel->setSoundEvents(events | e);
         ui.soundeventsfile_groupbox->show();
+        playSoundEvent(e);
     }
 }
 
@@ -1416,8 +1459,6 @@ void PreferencesDlg::slotUpdateTTSTab()
     ui.label_ttsnotifTimestamp->hide();
     ui.ttsNotifTimestampSpinBox->hide();
 
-    ui.ttsForceSapiChkBox->hide();
-    ui.ttsTrySapiChkBox->hide();
     ui.ttsSpeakListsChkBox->hide();
     ui.ttsAssertiveChkBox->hide();
     ui.label_ttsoutputmode->hide();
@@ -1439,20 +1480,20 @@ void PreferencesDlg::slotUpdateTTSTab()
 #if defined(Q_OS_DARWIN)
         ui.ttsSpeakListsChkBox->show();
 #endif
-        delete ttSpeech;
-        ttSpeech = new QTextToSpeech(this);
+        delete m_ttSpeech;
+        m_ttSpeech = new QTextToSpeech(this);
 
         ui.ttsVoiceRateSpinBox->setValue(ttSettings->value(SETTINGS_TTS_RATE, SETTINGS_TTS_RATE_DEFAULT).toDouble());
         ui.ttsVoiceVolumeSpinBox->setValue(ttSettings->value(SETTINGS_TTS_VOLUME, SETTINGS_TTS_VOLUME_DEFAULT).toDouble());
         ui.ttsLocaleComboBox->clear();
-        foreach (const QLocale &locale, ttSpeech->availableLocales())
+        foreach (const QLocale &locale, m_ttSpeech->availableLocales())
         {
             ui.ttsLocaleComboBox->addItem(locale.nativeLanguageName(), locale.nativeLanguageName());
         }
         ui.ttsLocaleComboBox->model()->sort(0);
         setCurrentItemData(ui.ttsLocaleComboBox, ttSettings->value(SETTINGS_TTS_LOCALE));
         ui.ttsVoiceComboBox->clear();
-        foreach (const QVoice &voice, ttSpeech->availableVoices())
+        foreach (const QVoice &voice, m_ttSpeech->availableVoices())
         {
             ui.ttsVoiceComboBox->addItem(voice.name(), voice.name());
         }
@@ -1464,37 +1505,51 @@ void PreferencesDlg::slotUpdateTTSTab()
 #endif /* QT_TEXTTOSPEECH_LIB */
     }
     break;
-    case TTSENGINE_TOLK :
-#if defined(ENABLE_TOLK)
+    case TTSENGINE_PRISM :
+#if defined(ENABLE_PRISM)
     {
+        ui.label_ttsvoice->setText(tr("Backend"));
+        ui.label_ttsvoice->show();
+        ui.ttsVoiceComboBox->show();
         ui.label_ttsoutputmode->show();
         ui.ttsOutputModeComboBox->show();
-        ui.ttsForceSapiChkBox->show();
-        ui.ttsTrySapiChkBox->show();
 
-        bool tolkLoaded = Tolk_IsLoaded();
-        if (!tolkLoaded)
-            Tolk_Load();
-        QString currentSR = QString("%1").arg(Tolk_DetectScreenReader());
-        bool hasBraille = Tolk_HasBraille();
-        bool hasSpeech = Tolk_HasSpeech();
-        if (!tolkLoaded)
-            Tolk_Unload();
-        if(currentSR.size())
+        ui.ttsVoiceComboBox->clear();
+        ui.ttsVoiceComboBox->addItem(tr("Auto"), quint64(PRISM_BACKEND_INVALID));
         {
-            ui.ttsForceSapiChkBox->setText(tr("Use SAPI instead of %1 screenreader").arg(currentSR));
-            ui.ttsTrySapiChkBox->setText(tr("Switch to SAPI if %1 screenreader is not available").arg(currentSR));
+            PrismConfig cfg = prism_config_init();
+            PrismContext* ctx = prism_init(&cfg);
+            if (ctx)
+            {
+                size_t count = prism_registry_count(ctx);
+                for (size_t i = 0; i < count; i++)
+                {
+                    PrismBackendId id = prism_registry_id_at(ctx, i);
+                    const char* name = prism_registry_name(ctx, id);
+                    if (name)
+                        ui.ttsVoiceComboBox->addItem(QString::fromUtf8(name), quint64(id));
+                }
+                prism_shutdown(ctx);
+            }
         }
-        ui.ttsForceSapiChkBox->setChecked(ttSettings->value(SETTINGS_TTS_SAPI, SETTINGS_TTS_SAPI_DEFAULT).toBool());
-        ui.ttsTrySapiChkBox->setChecked(ttSettings->value(SETTINGS_TTS_TRY_SAPI, SETTINGS_TTS_TRY_SAPI_DEFAULT).toBool());
+        quint64 savedBackend = ttSettings->value(SETTINGS_TTS_PRISM_BACKEND, SETTINGS_TTS_PRISM_BACKEND_DEFAULT).toULongLong();
+        for (int i = 0; i < ui.ttsVoiceComboBox->count(); i++)
+        {
+            if (ui.ttsVoiceComboBox->itemData(i).toULongLong() == savedBackend)
+            {
+                ui.ttsVoiceComboBox->setCurrentIndex(i);
+                break;
+            }
+        }
+
         ui.ttsOutputModeComboBox->clear();
-        if (hasSpeech == true && hasBraille == true)
-            ui.ttsOutputModeComboBox->addItem(tr("Speech and Braille"), TTS_OUTPUTMODE_SPEECHBRAILLE);
-        if (hasBraille == true)
-            ui.ttsOutputModeComboBox->addItem(tr("Braille only"), TTS_OUTPUTMODE_BRAILLE);
-        if (hasSpeech == true)
-            ui.ttsOutputModeComboBox->addItem(tr("Speech only"), TTS_OUTPUTMODE_SPEECH);
+        ui.ttsOutputModeComboBox->addItem(tr("Speech and Braille"), TTS_OUTPUTMODE_SPEECHBRAILLE);
+        ui.ttsOutputModeComboBox->addItem(tr("Speech only"), TTS_OUTPUTMODE_SPEECH);
+        ui.ttsOutputModeComboBox->addItem(tr("Braille only"), TTS_OUTPUTMODE_BRAILLE);
         setCurrentItemData(ui.ttsOutputModeComboBox, ttSettings->value(SETTINGS_TTS_OUTPUT_MODE, SETTINGS_TTS_OUTPUT_MODE_DEFAULT).toInt());
+
+        ui.ttsAssertiveChkBox->show();
+        ui.ttsAssertiveChkBox->setChecked(ttSettings->value(SETTINGS_TTS_INTERRUPT, SETTINGS_TTS_INTERRUPT_DEFAULT).toBool());
     }
 #endif
     break;
@@ -1515,17 +1570,17 @@ void PreferencesDlg::slotUpdateTTSTab()
 void PreferencesDlg::slotTTSLocaleChanged(const QString& locale)
 {
 #if defined(QT_TEXTTOSPEECH_LIB)
-    QVector<QLocale> locales = ttSpeech->availableLocales();
+    QVector<QLocale> locales = m_ttSpeech->availableLocales();
     auto selLocale = std::find_if(locales.begin(), locales.end(), [locale](const QLocale& l) {
        return l.nativeLanguageName() == locale;
     });
 
     if (selLocale != locales.end())
     {
-        ttSpeech->setLocale(*selLocale);
+        m_ttSpeech->setLocale(*selLocale);
 
         ui.ttsVoiceComboBox->clear();
-        foreach (const QVoice &voice, ttSpeech->availableVoices())
+        foreach (const QVoice &voice, m_ttSpeech->availableVoices())
         {
             ui.ttsVoiceComboBox->addItem(voice.name(), voice.name());
         }
@@ -1537,8 +1592,31 @@ void PreferencesDlg::slotTTSLocaleChanged(const QString& locale)
 
 void PreferencesDlg::shortcutSetup(const QModelIndex &index)
 {
+    if (m_shortcutsmodel->isActionShortcut(index))
+    {
+        const QString actionName = m_shortcutsmodel->actionName(index);
+        const QKeySequence current = m_shortcutsmodel->actionShortcut(index);
+
+        if (!current.isEmpty())
+        {
+            m_shortcutsmodel->setActionShortcut(actionName, QKeySequence());
+        }
+        else
+        {
+            KeyCompDlg dlg(m_shortcutsmodel->actionDisplayName(index), this);
+            if (!dlg.exec() || dlg.m_keysequence.isEmpty())
+                return;
+
+            m_shortcutsmodel->setActionShortcut(actionName,
+                                                dlg.m_keysequence);
+        }
+
+        m_actionShortcuts = m_shortcutsmodel->getActionShortcuts();
+        return;
+    }
+
     auto hks = m_shortcutsmodel->getShortcuts();
-    HotKeyID hk = static_cast<HotKeyID>(index.internalId());
+    HotKeyID hk = m_shortcutsmodel->hotKeyId(index);
     if (hks.contains(hk))
     {
         m_hotkeys.remove(hk);

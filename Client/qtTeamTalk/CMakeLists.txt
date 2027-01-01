@@ -1,3 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+
 if (CMAKE_VERSION VERSION_LESS "3.7.0")
   set(CMAKE_INCLUDE_CURRENT_DIR ON)
 endif()
@@ -27,10 +29,14 @@ endif()
 find_package (Qt6 COMPONENTS Widgets Xml Network Multimedia TextToSpeech)
 
 if (WIN32)
-  include_directories(${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/WinToast)
-  set(WINTOAST_SOURCES
-    3rdparty/WinToast/wintoastlib.cpp 3rdparty/WinToast/wintoastlib.h
+  include(FetchContent)
+  FetchContent_Declare(
+    WinToast
+    GIT_REPOSITORY https://github.com/mohabouje/WinToast.git
+    GIT_TAG        v1.3.2
   )
+  set(WINTOASTLIB_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+  FetchContent_MakeAvailable(WinToast)
 endif()
 
 if (Qt5_FOUND OR Qt6_FOUND)
@@ -71,8 +77,9 @@ if (Qt5_FOUND OR Qt6_FOUND)
 
   set (QTTEAMTALK_SOURCES
     mainwindow.h preferencesdlg.h uservideowidget.h
-    channelstree.h channeldlg.h userinfodlg.h bannedusersdlg.h
+    channelstree.h channeldlg.h channeltypedlg.h userinfodlg.h bannedusersdlg.h
     useraccountsdlg.h videogridwidget.h uservideodlg.h
+    profilesdlg.h profilesmodel.h
     serverpropertiesdlg.h keycompdlg.h serverlistdlg.h common.h
     textmessagedlg.h chattextedit.h filesmodel.h filetransferdlg.h
     filesview.h uservolumedlg.h changestatusdlg.h aboutdlg.h
@@ -85,7 +92,7 @@ if (Qt5_FOUND OR Qt6_FOUND)
     customvideofmtdlg.h license.h bearwarelogindlg.h
     audiopreprocessordlg.h ttseventsmodel.h
     statusbardlg.h statusbareventsmodel.h mycombobox.h
-    utilsound.h utilvideo.h utiltts.h utilui.h utilhotkey.h
+    utilsound.h utilvideo.h utiltts.h prismworker.h utilui.h utilhotkey.h
     serverlogeventsmodel.h textmessagecontainer.h
     useraccountsmodel.h encryptionsetupdlg.h utiltt.h utilxml.h
     utilos.h serverdlg.h moveusersdlg.h useraccountdlg.h soundeventsmodel.h
@@ -93,8 +100,9 @@ if (Qt5_FOUND OR Qt6_FOUND)
     chattextlist.h chattemplatesdlg.h
 
     main.cpp mainwindow.cpp preferencesdlg.cpp uservideowidget.cpp
-    channelstree.cpp channeldlg.cpp userinfodlg.cpp
+    channelstree.cpp channeldlg.cpp channeltypedlg.cpp userinfodlg.cpp
     bannedusersdlg.cpp useraccountsdlg.cpp videogridwidget.cpp
+    profilesdlg.cpp profilesmodel.cpp
     uservideodlg.cpp serverpropertiesdlg.cpp keycompdlg.cpp
     serverlistdlg.cpp common.cpp textmessagedlg.cpp chattextedit.cpp
     filesmodel.cpp filetransferdlg.cpp filesview.cpp
@@ -107,7 +115,7 @@ if (Qt5_FOUND OR Qt6_FOUND)
     generatettfiledlg.cpp customvideofmtdlg.cpp
     bearwarelogindlg.cpp audiopreprocessordlg.cpp ttseventsmodel.cpp
     statusbardlg.cpp statusbareventsmodel.cpp mycombobox.cpp
-    utilsound.cpp utilvideo.cpp utiltts.cpp utilui.cpp utilhotkey.cpp
+    utilsound.cpp utilvideo.cpp utiltts.cpp prismworker.cpp utilui.cpp utilhotkey.cpp
     serverlogeventsmodel.cpp textmessagecontainer.cpp
     useraccountsmodel.cpp encryptionsetupdlg.cpp utiltt.cpp utilxml.cpp
     utilos.cpp serverdlg.cpp moveusersdlg.cpp useraccountdlg.cpp soundeventsmodel.cpp
@@ -115,6 +123,7 @@ if (Qt5_FOUND OR Qt6_FOUND)
     chattextlist.cpp chattemplatesdlg.cpp
     mainwindow.ui channel.ui preferences.ui
     serverlist.ui userinfo.ui bannedusers.ui useraccounts.ui
+    profiles.ui
     serverproperties.ui uservideo.ui keycomp.ui textmessage.ui
     filetransfer.ui uservolume.ui changestatus.ui about.ui
     serverstats.ui onlineusers.ui mediastorage.ui userdesktop.ui
@@ -125,9 +134,6 @@ if (Qt5_FOUND OR Qt6_FOUND)
     resources.qrc mainwindow.rc
     )
 
-if (WIN32)
-  list(APPEND QTTEAMTALK_SOURCES ${WINTOAST_SOURCES})
-endif()
 
   if (Qt6_FOUND)
     set (TEAMTALK_LINK_FLAGS Qt6::Widgets Qt6::Xml Qt6::Network Qt6::Multimedia Qt6::TextToSpeech)
@@ -163,9 +169,8 @@ endif()
 
   option (BUILD_TEAMTALK_CLIENT_QTTEAMTALK "Build Qt TeamTalk client example" ON)
 
-  if (BUILD_TEAMTALK_CLIENT_TOLK)
-    list (APPEND TEAMTALK_LINK_FLAGS Tolk)
-    install (FILES ${TOLK_DLL_FILES} DESTINATION Client/qtTeamTalk)
+  if (BUILD_TEAMTALK_CLIENT_PRISM)
+    list (APPEND TEAMTALK_LINK_FLAGS Prism)
   endif()
 
   if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
@@ -183,7 +188,7 @@ endif()
 
       if (BUILD_TEAMTALK_CLIENT_QT_DEPLOY)
 
-        if (WINDEPLOYQT_EXE_PATH-NOTFOUND)
+        if (NOT WINDEPLOYQT_EXE_PATH)
           message(WARNING "Cannot deploy Qt to TeamTalk 5 Installer due to missing windeployqt")
         else()
 
@@ -196,36 +201,13 @@ endif()
 
           add_custom_target (QtTeamTalk5-windeploy-release ALL
             COMMAND ${CMAKE_COMMAND} -E remove_directory "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt"
-            COMMAND ${WINDEPLOYQT_EXE_PATH} --no-quick-import --no-translations --no-system-d3d-compiler --no-virtualkeyboard ${QT_DEPLOY_ARGS} --no-opengl-sw --release --dir "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt" "$<TARGET_FILE_DIR:${TEAMTALK_TARGET}>/$<TARGET_FILE_NAME:${TEAMTALK_TARGET}>"
+            COMMAND ${WINDEPLOYQT_EXE_PATH} --no-quick-import --no-translations --no-system-d3d-compiler ${QT_DEPLOY_ARGS} --no-opengl-sw --release --dir "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt" "$<TARGET_FILE_DIR:${TEAMTALK_TARGET}>/$<TARGET_FILE_NAME:${TEAMTALK_TARGET}>"
             DEPENDS ${TEAMTALK_TARGET})
 
           add_custom_target (QtTeamTalk5-windeploy-debug
             COMMAND ${CMAKE_COMMAND} -E remove_directory "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt-debug"
-            COMMAND ${WINDEPLOYQT_EXE_PATH} --no-quick-import --no-translations --no-system-d3d-compiler --no-virtualkeyboard ${QT_DEPLOY_ARGS} --no-opengl-sw --debug --dir "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt-debug" "$<TARGET_FILE_DIR:${TEAMTALK_TARGET}>/$<TARGET_FILE_NAME:${TEAMTALK_TARGET}>"
+            COMMAND ${WINDEPLOYQT_EXE_PATH} --no-quick-import --no-translations --no-system-d3d-compiler ${QT_DEPLOY_ARGS} --no-opengl-sw --debug --dir "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt-debug" "$<TARGET_FILE_DIR:${TEAMTALK_TARGET}>/$<TARGET_FILE_NAME:${TEAMTALK_TARGET}>"
             DEPENDS ${TEAMTALK_TARGET})
-
-          # OpenSSL DLLs are not deployed by windeployqt.exe so we need to copy them manually.
-          # Qt Maintenance Tool is able to download and install Qt's OpenSSL binaries. These files
-          # will be located in <Qt install dir>/Tools/OpenSSL
-          if (${CMAKE_SIZEOF_VOID_P} EQUAL 8)
-            find_file (QT_OPENSSL_LIBCRYPTODLL_PATH NAMES libcrypto-3-x64.dll PATHS "C:/Program Files/OpenSSL/bin")
-            find_file (QT_OPENSSL_LIBSSLDLL_PATH NAMES libssl-3-x64.dll PATHS "C:/Program Files/OpenSSL/bin")
-          else()
-            find_file (QT_OPENSSL_LIBCRYPTODLL_PATH NAMES libcrypto-3.dll)
-            find_file (QT_OPENSSL_LIBSSLDLL_PATH NAMES libssl-3.dll)
-          endif()
-          if (QT_OPENSSL_LIBCRYPTODLL_PATH-NOTFOUND OR QT_OPENSSL_LIBSSLDLL_PATH-NOTFOUND)
-            message (WARNING "Cannot find OpenSSL 3.x DLLs for Qt deployed DLLs")
-          else()
-            message ("OpenSSL libcrypto.dll for Qt deployment found here: ${QT_OPENSSL_LIBCRYPTODLL_PATH}")
-            message ("OpenSSL libssl.dll for Qt deployment found here: ${QT_OPENSSL_LIBSSLDLL_PATH}")
-            add_custom_target (QtTeamTalk5-openssl-deploy-release ALL
-              COMMAND ${CMAKE_COMMAND} -E copy ${QT_OPENSSL_LIBCRYPTODLL_PATH} ${QT_OPENSSL_LIBSSLDLL_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt"
-              DEPENDS QtTeamTalk5-windeploy-release)
-            add_custom_target (QtTeamTalk5-openssl-deploy-debug ALL
-              COMMAND ${CMAKE_COMMAND} -E copy ${QT_OPENSSL_LIBCRYPTODLL_PATH} ${QT_OPENSSL_LIBSSLDLL_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/windeployqt-debug"
-              DEPENDS QtTeamTalk5-windeploy-debug)
-          endif()
 
           install (DIRECTORY windeployqt DESTINATION Client/qtTeamTalk/)
         endif()
@@ -238,6 +220,10 @@ endif()
       target_link_options(${TEAMTALK_TARGET} PRIVATE -sectcreate __TEXT __info_plist ${CMAKE_CURRENT_SOURCE_DIR}/Info.plist)
     else()
       add_executable (${TEAMTALK_TARGET} ${QTTEAMTALK_SOURCES})
+    endif()
+
+    if (WIN32)
+      target_link_libraries (${TEAMTALK_TARGET} WinToast)
     endif()
 
     if (BUILD_TEAMTALK_LIBRARY_DLL)
@@ -253,10 +239,12 @@ endif()
       endif()
     endif()
 
-    if (BUILD_TEAMTALK_CLIENT_TOLK)
-      target_compile_options(${TEAMTALK_TARGET} PUBLIC -DUNICODE -D_UNICODE -DENABLE_TOLK -D_CRT_SECURE_NO_WARNINGS)
-    elseif (MSVC)
+    if (MSVC)
       target_compile_options(${TEAMTALK_TARGET} PUBLIC -DUNICODE -D_UNICODE -D_CRT_SECURE_NO_WARNINGS)
+    endif()
+
+    if (BUILD_TEAMTALK_CLIENT_PRISM)
+      target_compile_definitions(${TEAMTALK_TARGET} PUBLIC ENABLE_PRISM)
     endif()
 
     # Build translations
@@ -294,7 +282,7 @@ endif()
 
       if (BUILD_TEAMTALK_CLIENT_QTTEAMTALK_PRODUCT)
 
-        if (MACDEPLOYQT_EXECUTABLE-NOTFOUND)
+        if (NOT MACDEPLOYQT_EXE_PATH)
           message(WARNING "Cannot deploy Qt to TeamTalk 5 Installer due to missing macdeployqt")
         else()
 

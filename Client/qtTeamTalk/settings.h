@@ -82,7 +82,7 @@
 #define SETTINGS_DISPLAY_VOICE_ACT_SLIDER           "display/voice-act-slider"
 #define SETTINGS_DISPLAY_VOICE_ACT_SLIDER_DEFAULT   true
 #define SETTINGS_DISPLAY_CHAT_HISTORY_LISTVIEW      "display/chat-history-as-listview"
-#define SETTINGS_DISPLAY_CHAT_HISTORY_LISTVIEW_DEFAULT isScreenReaderActive()
+#define SETTINGS_DISPLAY_CHAT_HISTORY_LISTVIEW_DEFAULT false
 #define SETTINGS_DISPLAY_USERSCOUNT                 "display/userscount"
 #define SETTINGS_DISPLAY_USERSCOUNT_DEFAULT         true
 #define SETTINGS_DISPLAY_SHOWUSERNAME               "display/showusername"
@@ -194,6 +194,8 @@
 #define SETTINGS_DISPLAY_SERVERLISTDLG_SIZE         "display/serverlist-dialog-size"
 #define SETTINGS_DISPLAY_USERACCOUNTS_HEADERSIZES     "display/useraccounts-header"
 #define SETTINGS_DISPLAY_USERACCOUNTSDLG_SIZE         "display/useraccounts-dialog-size"
+#define SETTINGS_DISPLAY_PROFILES_HEADERSIZES         "display/profiles-header"
+#define SETTINGS_DISPLAY_PROFILESDLG_SIZE             "display/profiles-dialog-size"
 #define SETTINGS_DISPLAY_USERACCOUNTDLG_USERRIGHTS_HEADERSIZES         "display/useraccount-userrights-header-sizes"
 #define SETTINGS_DISPLAY_SERVERLIST_SORT                            "display/server-list-sort"
 #define SETTINGS_DISPLAY_SERVERLIST_SORT_DEFAULT                            "default"
@@ -377,6 +379,7 @@
 #define SETTINGS_SHORTCUTS_VIDEOTX                  "shortcuts/video-tx"
 #define SETTINGS_SHORTCUTS_RESTARTSOUNDDEVICES      "shortcuts/reinit-sounddevs"
 #define SETTINGS_SHORTCUTS_SHOWHIDEWINDOW           "shortcuts/show-hide-window"
+#define SETTINGS_SHORTCUTS_ACTION                   "shortcuts/actions/%1"
 
 #define SETTINGS_VIDCAP_DEVICEID                    "videocapture/deviceid"
 #define SETTINGS_VIDCAP_RESOLUTION                  "videocapture/resolution"
@@ -413,14 +416,13 @@
 #define SETTINGS_TTS_RATE_DEFAULT                 0.0
 #define SETTINGS_TTS_VOLUME                         "texttospeech/tts-volume"
 #define SETTINGS_TTS_VOLUME_DEFAULT                 0.5
-#if defined(Q_OS_WIN)
-#define SETTINGS_TTS_SAPI                         "texttospeech/force-sapi"
-#define SETTINGS_TTS_SAPI_DEFAULT                 false
-#define SETTINGS_TTS_TRY_SAPI                         "texttospeech/try-sapi"
-#define SETTINGS_TTS_TRY_SAPI_DEFAULT                 true
-#define SETTINGS_TTS_OUTPUT_MODE                         "texttospeech/output-mode"
-#define SETTINGS_TTS_OUTPUT_MODE_DEFAULT                 TTS_OUTPUTMODE_SPEECHBRAILLE
-#elif defined(Q_OS_DARWIN)
+#define SETTINGS_TTS_PRISM_BACKEND                  "texttospeech/prism-backend"
+#define SETTINGS_TTS_PRISM_BACKEND_DEFAULT          0
+#define SETTINGS_TTS_OUTPUT_MODE                    "texttospeech/output-mode"
+#define SETTINGS_TTS_OUTPUT_MODE_DEFAULT            TTS_OUTPUTMODE_SPEECHBRAILLE
+#define SETTINGS_TTS_INTERRUPT                      "texttospeech/interrupt"
+#define SETTINGS_TTS_INTERRUPT_DEFAULT              false
+#if defined(Q_OS_DARWIN)
 #define SETTINGS_TTS_SPEAKLISTS                         "texttospeech/speak-lists"
 #define SETTINGS_TTS_SPEAKLISTS_DEFAULT                 isScreenReaderActive()
 #endif
@@ -569,6 +571,7 @@
 #define SETTINGS_LATESTHOST_STATUSMSG                "latesthosts/%1_status-message"
 #define SETTINGS_LATESTHOST_CHANNEL                 "latesthosts/%1_channel"
 #define SETTINGS_LATESTHOST_CHANNELPASSWD           "latesthosts/%1_chanpassword"
+#define SETTINGS_LATESTHOST_CHANNELTYPE             "latesthosts/%1_channel-type"
 
 #define SETTINGS_SERVERENTRIES_NAME                 "serverentries/%1_name"
 #define SETTINGS_SERVERENTRIES_HOSTADDR             "serverentries/%1_hostaddr"
@@ -586,6 +589,7 @@
 #define SETTINGS_SERVERENTRIES_LASTCHANNEL              "serverentries/%1_join-last-channel"
 #define SETTINGS_SERVERENTRIES_CHANNEL              "serverentries/%1_channel"
 #define SETTINGS_SERVERENTRIES_CHANNELPASSWD        "serverentries/%1_chanpassword"
+#define SETTINGS_SERVERENTRIES_CHANNELTYPE          "serverentries/%1_channel-type"
 
 #define SETTINGS_DESKTOPACCESS_HOSTADDR             "desktopaccess/%1_hostaddr"
 #define SETTINGS_DESKTOPACCESS_TCPPORT              "desktopaccess/%1_tcpport"

@@ -27,8 +27,11 @@
 #include "myace/MyACE.h"
 
 #include <algorithm>
+#include <atomic>
 #include <cassert>
+#include <cstring>
 #include <memory>
+#include <mutex>
 #include <vector>
 
 #import <AVFoundation/AVFoundation.h>
@@ -43,6 +46,14 @@ static OSStatus AudioInputCallback(void *userData, AudioUnitRenderActionFlags *a
 static OSStatus AudioOutputCallback(void *userData, AudioUnitRenderActionFlags *actionFlags,
                                     const AudioTimeStamp *audioTimeStamp, UInt32 busNumber,
                                     UInt32 numFrames, AudioBufferList *buffers);
+
+static OSStatus VPIOInputCallback(void *userData, AudioUnitRenderActionFlags *actionFlags,
+                                  const AudioTimeStamp *audioTimeStamp, UInt32 busNumber,
+                                  UInt32 numFrames, AudioBufferList *buffers);
+
+static OSStatus VPIOOutputCallback(void *userData, AudioUnitRenderActionFlags *actionFlags,
+                                   const AudioTimeStamp *audioTimeStamp, UInt32 busNumber,
+                                   UInt32 numFrames, AudioBufferList *buffers);
 
 namespace soundsystem {
 
@@ -109,9 +120,9 @@ namespace soundsystem {
                 if(ret < 0)
                     return buf_usage;
             
-                size_t min_bytes = std::min(buf.mDataByteSize - buf_usage, (UInt32)mb->length());
+                size_t min_bytes = std::min(buf.mDataByteSize - buf_usage, static_cast<UInt32>(mb->length()));
                 char* buf_ptr = reinterpret_cast<char*>(buf.mData);
-                ACE_OS::memcpy(&buf_ptr[buf_usage], mb->rd_ptr(), min_bytes);
+                std::memcpy(&buf_ptr[buf_usage], mb->rd_ptr(), min_bytes);
                 mb->rd_ptr(min_bytes);
                 if(mb->length() == 0)
                 {
@@ -140,6 +151,16 @@ namespace soundsystem {
             , recorder(nil), player(nil) {}
     };
 
+    // Echo cancellation requires recording and playback to go through
+    // the same Voice-Processing I/O unit (separate units stopped
+    // working in iOS 26), so the input and output streamer share it.
+    struct SharedVPIO
+    {
+        AudioUnit unit = nil;
+        std::atomic<AUInputStreamer*> input{nullptr};
+        std::atomic<AUOutputStreamer*> output{nullptr};
+    };
+
 #if TARGET_IPHONE_SIMULATOR
 #else
 bool EnableSpeakerOutput(bool enable)
@@ -154,7 +175,7 @@ bool EnableSpeakerOutput(bool enable)
         status = AudioSessionSetProperty(kAudioSessionProperty_OverrideAudioRoute,
                                          sizeof (flag), &flag);
         assert(status == noErr);
-        MYTRACE(ACE_TEXT("Enabling speaker output\n"));
+        MYTRACE(TTEXT("Enabling speaker output\n"));
     }
     else
     {
@@ -162,7 +183,7 @@ bool EnableSpeakerOutput(bool enable)
         status = AudioSessionSetProperty(kAudioSessionProperty_OverrideAudioRoute,
                                          sizeof (flag), &flag);
         assert(status == noErr);
-        MYTRACE(ACE_TEXT("Disabling speaker output\n"));
+        MYTRACE(TTEXT("Disabling speaker output\n"));
     }
 
     return status == noErr;
@@ -192,7 +213,7 @@ bool EnableSpeakerOutput(bool enable)
         virtual ~AudUnit()
         {
             Close();
-            MYTRACE(ACE_TEXT("~AudUnit()\n"));
+            MYTRACE(TTEXT("~AudUnit()\n"));
         }
         
         static std::shared_ptr<AudUnit> getInstance()
@@ -229,15 +250,15 @@ assert(status == noErr);
 
             [session setActive:YES error:nil];
 
-            MYTRACE(ACE_TEXT("Starting new AudioSession\n"));
+            MYTRACE(TTEXT("Starting new AudioSession\n"));
 
-            // MYTRACE_COND(status != noErr, ACE_TEXT("Failed to set property kAudioSessionProperty_AudioCategory"));
+            // MYTRACE_COND(status != noErr, TTEXT("Failed to set property kAudioSessionProperty_AudioCategory"));
 
             // Float32 bufferSizeInSec = 0.02f;
             // status = AudioSessionSetProperty(kAudioSessionProperty_PreferredHardwareIOBufferDuration,
             //                                  sizeof(Float32), &bufferSizeInSec);
             // assert(status == noErr);
-            // MYTRACE_COND(status != noErr, ACE_TEXT("Failed to set property kAudioSessionProperty_PreferredHardwareIOBufferDuration"));
+            // MYTRACE_COND(status != noErr, TTEXT("Failed to set property kAudioSessionProperty_PreferredHardwareIOBufferDuration"));
 
             RefreshDevices();
 
@@ -248,7 +269,7 @@ assert(status == noErr);
         {
             AVAudioSession *session = [AVAudioSession sharedInstance];
             [session setActive:NO error:nil];
-            MYTRACE(ACE_TEXT("Closing AudioSession\n"));
+            MYTRACE(TTEXT("Closing AudioSession\n"));
         }
 
         soundgroup_t NewSoundGroup()
@@ -282,21 +303,21 @@ assert(status == noErr);
 
             // Remote i/o device
 
-            dev.devicename = ACE_TEXT("Remote I/O Unit");
+            dev.devicename = TTEXT("Remote I/O Unit");
             dev.id = REMOTEIO_DEVICE_ID;
             sounddevs[dev.id] = dev;
 
 
             // voice processing i/o device
     
-            dev.devicename = ACE_TEXT("Voice-Processing I/O Unit");
+            dev.devicename = TTEXT("Voice-Processing I/O Unit");
             dev.id = VOICEPROCESSINGIO_DEVICE_ID;
             sounddevs[dev.id] = dev;
 
             // //TODO: detect if iPad, then don't include this device.
             // //if(UI_USER_INTERFACE_IDIOM() == UIUserInterfaceIdiomPad)
             // {
-            //     dev.devicename = ACE_TEXT("Speaker output");
+            //     dev.devicename = TTEXT("Speaker output");
             //     dev.id = SPEAKER_DEVICE_ID;
             //     dev.max_input_channels = 0;
             //     dev.input_channels.clear();
@@ -386,7 +407,7 @@ assert(status == noErr);
 
         fail:
             status = AudioUnitUninitialize(audioUnit);
-            MYTRACE_COND(status != noErr, ACE_TEXT("Failed to destroy audio input\n"));
+            MYTRACE_COND(status != noErr, TTEXT("Failed to destroy audio input\n"));
             status = AudioComponentInstanceDispose(audioUnit);
             assert(status == noErr);
             return nil;
@@ -472,10 +493,128 @@ assert(status == noErr);
         }
 
 
-        inputstreamer_t NewStream(StreamCapture* capture, int inputdeviceid, 
+        // Voice-Processing I/O unit with both recording and playback enabled
+        AudioUnit NewSharedVPIO(int samplerate, int channels)
+        {
+            AudioUnit audioUnit = NewInput(VOICEPROCESSINGIO_DEVICE_ID, samplerate, channels);
+            if(audioUnit == nil)
+                return nil;
+
+            // play back in the same format as recording
+            AudioStreamBasicDescription format = {};
+            UInt32 size = sizeof(format);
+            UInt32 flag = 1;
+            AURenderCallbackStruct inputCallback = { VPIOInputCallback, &m_vpio };
+            AURenderCallbackStruct outputCallback = { VPIOOutputCallback, &m_vpio };
+
+            OSStatus status;
+            status = AudioUnitGetProperty(audioUnit, kAudioUnitProperty_StreamFormat,
+                                          kAudioUnitScope_Output, kInputBus, &format, &size);
+            if(status != noErr)
+                goto fail;
+            status = AudioUnitSetProperty(audioUnit, kAudioOutputUnitProperty_EnableIO,
+                                          kAudioUnitScope_Output, kOutputBus, &flag, sizeof(flag));
+            if(status != noErr)
+                goto fail;
+            status = AudioUnitSetProperty(audioUnit, kAudioUnitProperty_StreamFormat,
+                                          kAudioUnitScope_Input, kOutputBus, &format, sizeof(format));
+            if(status != noErr)
+                goto fail;
+            status = AudioUnitSetProperty(audioUnit, kAudioOutputUnitProperty_SetInputCallback,
+                                          kAudioUnitScope_Output, kInputBus,
+                                          &inputCallback, sizeof(inputCallback));
+            if(status != noErr)
+                goto fail;
+            status = AudioUnitSetProperty(audioUnit, kAudioUnitProperty_SetRenderCallback,
+                                          kAudioUnitScope_Input, kOutputBus,
+                                          &outputCallback, sizeof(outputCallback));
+            if(status != noErr)
+                goto fail;
+            status = AudioUnitInitialize(audioUnit);
+            if(status != noErr)
+                goto fail;
+
+            return audioUnit;
+
+        fail:
+            MYTRACE(ACE_TEXT("Failed to create shared voice-processing unit, status %d\n"), static_cast<int>(status));
+            AudioComponentInstanceDispose(audioUnit);
+            return nil;
+        }
+
+        // Get the shared voice-processing unit. Returns nil if it uses a
+        // different format.
+        AudioUnit SharedVPIOUnit(int samplerate, int channels)
+        {
+            if(m_vpio.unit == nil)
+            {
+                m_vpio.unit = NewSharedVPIO(samplerate, channels);
+                m_vpio_samplerate = samplerate;
+                m_vpio_channels = channels;
+            }
+            else if(samplerate != m_vpio_samplerate || channels != m_vpio_channels)
+                return nil;
+            return m_vpio.unit;
+        }
+
+        bool IsSharedVPIO(AudioUnit audioUnit) const
+        {
+            return audioUnit != nil && audioUnit == m_vpio.unit;
+        }
+
+        // Run the shared voice-processing unit while recording or playing
+        bool UpdateSharedVPIO()
+        {
+            std::lock_guard<std::recursive_mutex> g(m_vpio_mutex);
+            AUInputStreamer* input = m_vpio.input;
+            AUOutputStreamer* output = m_vpio.output;
+            if((input && input->recording) || (output && output->playing))
+                return AudioOutputUnitStart(m_vpio.unit) == noErr;
+            return AudioOutputUnitStop(m_vpio.unit) == noErr;
+        }
+
+        void DetachSharedVPIO(SoundStreamer* streamer)
+        {
+            std::lock_guard<std::recursive_mutex> g(m_vpio_mutex);
+
+            // stopping waits for active callbacks to return
+            AudioOutputUnitStop(m_vpio.unit);
+            if(m_vpio.input == streamer)
+                m_vpio.input = nullptr;
+            if(m_vpio.output == streamer)
+                m_vpio.output = nullptr;
+
+            if(m_vpio.input || m_vpio.output)
+            {
+                UpdateSharedVPIO();
+                return;
+            }
+
+            AudioUnitUninitialize(m_vpio.unit);
+            AudioComponentInstanceDispose(m_vpio.unit);
+            m_vpio.unit = nil;
+        }
+
+        inputstreamer_t NewStream(StreamCapture* capture, int inputdeviceid,
                                   int sndgrpid, int samplerate, int channels,
                                   int framesize)
         {
+            if(inputdeviceid == VOICEPROCESSINGIO_DEVICE_ID)
+            {
+                std::lock_guard<std::recursive_mutex> g(m_vpio_mutex);
+                AudioUnit sharedUnit;
+                if(m_vpio.input == nullptr && (sharedUnit = SharedVPIOUnit(samplerate, channels)))
+                {
+                    inputstreamer_t streamer(new AUInputStreamer(capture, sndgrpid,
+                                                                 framesize, samplerate,
+                                                                 channels, SOUND_API_AUDIOUNIT,
+                                                                 inputdeviceid));
+                    streamer->audunit = sharedUnit;
+                    m_vpio.input = streamer.get();
+                    return streamer;
+                }
+            }
+
             AudioUnit audioUnit = NewInput(inputdeviceid, samplerate, channels);
             if(audioUnit == nil)
                 return inputstreamer_t();
@@ -505,7 +644,7 @@ assert(status == noErr);
 
             streamer->audunit = audioUnit;
     
-            MYTRACE(ACE_TEXT("Opened and started input device %d with samplerate %d and channels %d\n"),
+            MYTRACE(TTEXT("Opened and started input device %d with samplerate %d and channels %d\n"),
                     inputdeviceid, samplerate, channels);
 
             return streamer;
@@ -513,17 +652,25 @@ assert(status == noErr);
         fail:
 
             status = AudioUnitUninitialize(audioUnit);
-            MYTRACE_COND(status != noErr, ACE_TEXT("Failed to destroy audio input\n"));
+            MYTRACE_COND(status != noErr, TTEXT("Failed to destroy audio input\n"));
             status = AudioComponentInstanceDispose(audioUnit);
             assert(status == noErr);
 
-            MYTRACE(ACE_TEXT("Failed to start input device %d, status %d\n"), inputdeviceid, (int)status);
+            MYTRACE(TTEXT("Failed to start input device %d, status %d\n"), inputdeviceid, static_cast<int>(status));
 
             return inputstreamer_t();
         }
 
         bool StartStream(inputstreamer_t streamer)
         {
+            if(IsSharedVPIO(streamer->audunit))
+            {
+                // UpdateSharedVPIO() only starts the unit if recording is set
+                streamer->recording = true;
+                streamer->recording = UpdateSharedVPIO();
+                return streamer->recording;
+            }
+
             OSStatus status;
             assert(streamer->audunit);
             status = AudioOutputUnitStart(streamer->audunit);
@@ -534,13 +681,20 @@ assert(status == noErr);
 
         void CloseStream(inputstreamer_t streamer)
         {
+            if(IsSharedVPIO(streamer->audunit))
+            {
+                streamer->recording = false;
+                DetachSharedVPIO(streamer.get());
+                return;
+            }
+
             OSStatus status;
 
             assert(streamer->audunit);
             status = AudioOutputUnitStop(streamer->audunit);
-            MYTRACE_COND(status != noErr, ACE_TEXT("Failed to stop audio input\n"));
+            MYTRACE_COND(status != noErr, TTEXT("Failed to stop audio input\n"));
             status = AudioUnitUninitialize(streamer->audunit);
-            MYTRACE_COND(status != noErr, ACE_TEXT("Failed to close audio input\n"));
+            MYTRACE_COND(status != noErr, TTEXT("Failed to close audio input\n"));
             status = AudioComponentInstanceDispose(streamer->audunit);
             assert(status == noErr);
         }
@@ -560,6 +714,17 @@ assert(status == noErr);
                                                            channels, SOUND_API_AUDIOUNIT,
                                                            outputdeviceid));
             streamer->playing = false;
+
+            if(outputdeviceid == VOICEPROCESSINGIO_DEVICE_ID)
+            {
+                std::lock_guard<std::recursive_mutex> g(m_vpio_mutex);
+                if(m_vpio.output == nullptr &&
+                   (streamer->audunit = SharedVPIOUnit(samplerate, channels)))
+                {
+                    m_vpio.output = streamer.get();
+                    return streamer;
+                }
+            }
 
             if (!NewStreamer(outputdeviceid, streamer))
                 return outputstreamer_t();
@@ -591,7 +756,7 @@ assert(status == noErr);
             if(status != noErr)
                 goto fail;
 
-            MYTRACE(ACE_TEXT("Opened output device %d with samplerate %d and channels %d\n"),
+            MYTRACE(TTEXT("Opened output device %d with samplerate %d and channels %d\n"),
                     outputdeviceid, streamer->samplerate, streamer->channels);
             status = AudioUnitInitialize(audioUnit);
             assert(status == noErr);
@@ -610,6 +775,13 @@ assert(status == noErr);
 
         void CloseStream(outputstreamer_t streamer)
         {
+            if(IsSharedVPIO(streamer->audunit))
+            {
+                streamer->playing = false;
+                DetachSharedVPIO(streamer.get());
+                return;
+            }
+
             if (streamer->audunit)
             {
                 // close streamer's audio unit instance
@@ -626,14 +798,17 @@ assert(status == noErr);
         bool StartStream(outputstreamer_t streamer)
         {
             streamer->playing = true;
+            if(IsSharedVPIO(streamer->audunit))
+                return UpdateSharedVPIO();
+
             if (streamer->audunit)
             {
                 OSStatus status;
                 status = AudioOutputUnitStart(streamer->audunit);
 
-                MYTRACE_COND(status != noErr, ACE_TEXT("Failed to start output audio queue\n"));
+                MYTRACE_COND(status != noErr, TTEXT("Failed to start output audio queue\n"));
 
-                MYTRACE(ACE_TEXT("Start stream with samplerate %d and channels %d\n"),
+                MYTRACE(TTEXT("Start stream with samplerate %d and channels %d\n"),
                         streamer->samplerate, streamer->channels);
 
                 return status == noErr;
@@ -644,12 +819,14 @@ assert(status == noErr);
         bool StopStream(outputstreamer_t streamer)
         {
             streamer->playing = false;
+            if(IsSharedVPIO(streamer->audunit))
+                return UpdateSharedVPIO();
 
             if (streamer->audunit)
             {
                 OSStatus status;
                 status = AudioOutputUnitStop(streamer->audunit);
-                MYTRACE_COND(status != noErr, ACE_TEXT("Failed to stop output audio queue\n"));
+                MYTRACE_COND(status != noErr, TTEXT("Failed to stop output audio queue\n"));
                 return status == noErr;
             }
             return true;
@@ -681,6 +858,11 @@ assert(status == noErr);
         {
             return true;
         }
+
+    private:
+        SharedVPIO m_vpio;
+        int m_vpio_samplerate = 0, m_vpio_channels = 0;
+        std::recursive_mutex m_vpio_mutex;
     };
 
     soundsystem_t getAudUnit()
@@ -700,45 +882,44 @@ static OSStatus AudioInputCallback(void *userData, AudioUnitRenderActionFlags *a
 {
     AUInputStreamer* streamer = reinterpret_cast<AUInputStreamer*>(userData);
 
-    ACE_Message_Block* mb;
-    ACE_NEW_RETURN(mb, ACE_Message_Block(numFrames * streamer->channels * sizeof(short)), noErr);
-    
+    auto cap_mb = std::make_unique<ACE_Message_Block>(numFrames * streamer->channels * sizeof(short));
+
     AudioBufferList bufList = {};
     bufList.mNumberBuffers = 1;
     bufList.mBuffers[0].mNumberChannels = streamer->channels;
-    bufList.mBuffers[0].mDataByteSize = mb->size();
-    bufList.mBuffers[0].mData = mb->wr_ptr();
+    bufList.mBuffers[0].mDataByteSize = cap_mb->size();
+    bufList.mBuffers[0].mData = cap_mb->wr_ptr();
 
     OSStatus status;
     status = AudioUnitRender(streamer->audunit, actionFlags, audioTimeStamp, busNumber, numFrames, &bufList);
     assert(status == noErr);
     if(status != noErr || bufList.mBuffers[0].mDataByteSize == 0)
     {
-        mb->release();
-        return noErr;
+        return noErr; //cap_mb is freed by unique_ptr
     }
-    
-    mb->wr_ptr(bufList.mBuffers[0].mDataByteSize);
+
+    cap_mb->wr_ptr(bufList.mBuffers[0].mDataByteSize);
     ACE_Time_Value tv;
-    int ret = streamer->samples_queue.enqueue_tail(mb, &tv);
+    int ret = streamer->samples_queue.enqueue_tail(cap_mb.get(), &tv);
     if(ret < 0)
     {
-        mb->release();
-        return noErr;
+        return noErr; //cap_mb is freed by unique_ptr
     }
-    
+    cap_mb.release(); // NOLINT(bugprone-unused-return-value) queue owns the block now
+
     UInt32 framebytes = PCM16_BYTES(streamer->channels, streamer->framesize);
     UInt32 copied = 0;
     std::vector<char> buffer(framebytes);
     while(streamer->samples_queue.message_length() >= framebytes - copied)
     {
+        ACE_Message_Block* mb = nullptr;
         ret = streamer->samples_queue.dequeue(mb, &tv);
         assert(ret >= 0);
         if(ret < 0)
             return noErr;
         
-        UInt32 min_bytes = std::min((UInt32)mb->length(), framebytes - copied);
-        ACE_OS::memcpy(&buffer[copied], mb->rd_ptr(), min_bytes);
+        UInt32 min_bytes = std::min(static_cast<UInt32>(mb->length()), framebytes - copied);
+        std::memcpy(&buffer[copied], mb->rd_ptr(), min_bytes);
         mb->rd_ptr(min_bytes);
 
         copied += min_bytes;
@@ -806,8 +987,7 @@ static OSStatus AudioOutputCallback(void *userData, AudioUnitRenderActionFlags *
         assert(buf_usage < buffers->mBuffers[buf_index].mDataByteSize);
         
         int cbbytes = PCM16_BYTES(streamer->channels, streamer->framesize);
-        ACE_Message_Block* mb;
-        ACE_NEW_RETURN(mb, ACE_Message_Block(cbbytes), noErr);
+        auto mb = std::make_unique<ACE_Message_Block>(cbbytes);
         
         short* samples_buffer = reinterpret_cast<short*>(mb->wr_ptr());
         assert(streamer->player);
@@ -819,13 +999,38 @@ static OSStatus AudioOutputCallback(void *userData, AudioUnitRenderActionFlags *
         mb->wr_ptr(cbbytes);
         
         ACE_Time_Value tv;
-        ret = streamer->samples_queue.enqueue_tail(mb, &tv);
+        ret = streamer->samples_queue.enqueue_tail(mb.get(), &tv);
         assert(ret >= 0);
-        if(ret < 0)
-        {
-            mb->release();
-            return noErr;
-        }
+        if (ret >= 0)
+            mb.release(); // NOLINT(bugprone-unused-return-value) queue owns the block now
     }
+    return noErr;
+}
+
+static OSStatus VPIOInputCallback(void *userData, AudioUnitRenderActionFlags *actionFlags,
+                                  const AudioTimeStamp *audioTimeStamp, UInt32 busNumber,
+                                  UInt32 numFrames, AudioBufferList *buffers)
+{
+    auto vpio = reinterpret_cast<soundsystem::SharedVPIO*>(userData);
+    AUInputStreamer* streamer = vpio->input;
+    if(streamer == nullptr || !streamer->recording)
+        return noErr;
+
+    return AudioInputCallback(streamer, actionFlags, audioTimeStamp, busNumber, numFrames, buffers);
+}
+
+static OSStatus VPIOOutputCallback(void *userData, AudioUnitRenderActionFlags *actionFlags,
+                                   const AudioTimeStamp *audioTimeStamp, UInt32 busNumber,
+                                   UInt32 numFrames, AudioBufferList *buffers)
+{
+    auto vpio = reinterpret_cast<soundsystem::SharedVPIO*>(userData);
+    AUOutputStreamer* streamer = vpio->output;
+    if(streamer && streamer->playing)
+        return AudioOutputCallback(streamer, actionFlags, audioTimeStamp, busNumber, numFrames, buffers);
+
+    // unit is running for recording only
+    for(UInt32 i = 0; i < buffers->mNumberBuffers; ++i)
+        std::memset(buffers->mBuffers[i].mData, 0, buffers->mBuffers[i].mDataByteSize);
+    *actionFlags |= kAudioUnitRenderAction_OutputIsSilence;
     return noErr;
 }

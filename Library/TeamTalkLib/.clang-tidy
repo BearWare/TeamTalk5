@@ -5,22 +5,38 @@ Checks: >
     clang-analyzer-*,
     concurrency-*,
     cppcoreguidelines-*,
+    -cppcoreguidelines-avoid-do-while,
+    -cppcoreguidelines-pro-bounds-avoid-unchecked-container-access,
     -cppcoreguidelines-pro-type-member-init,
+    -cppcoreguidelines-pro-type-reinterpret-cast,
+    -cppcoreguidelines-pro-type-union-access,
+    -cppcoreguidelines-pro-type-vararg,
+    -cppcoreguidelines-special-member-functions,
+    -cppcoreguidelines-use-enum-class,
     llvm-*,
     -llvm-header-guard,
     misc-*,
+    -misc-const-correctness,
     -misc-header-guard,
     -misc-non-private-member-variables-in-classes,
+    -misc-static-assert,
     modernize-*,
-    -modernize-use-trailing-return-type,
+    -modernize-return-braced-init-list,
     -modernize-use-nodiscard,
+    -modernize-use-trailing-return-type,
     performance-*,
     -performance-avoid-endl,
     -performance-enum-size,
     readability-*,
     -readability-braces-around-statements,
     -readability-identifier-length,
-    -readability-use-concise-preprocessor-directives,
+    -readability-inconsistent-ifelse-braces,
+    -readability-isolate-declaration,
+    -readability-magic-numbers,
+    -readability-redundant-nested-if,
+    -readability-trailing-comma,
+    -readability-uppercase-literal-suffix,
+    -readability-use-concise-preprocessor-directives
 
 WarningsAsErrors: true
 HeaderFilterRegex: ''
@@ -41,3 +57,5 @@ CheckOptions:
     value:           UPPER_CASE
   - key:             readability-identifier-naming.PrivateMemberPrefix
     value:           m_
+  - key:             misc-include-cleaner.MissingIncludes
+    value:           false

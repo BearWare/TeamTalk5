@@ -22,27 +22,29 @@
  */
 
 #include "SoundLoopback.h"
-
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 
 #if defined(ENABLE_WEBRTC)
 #include "avstream/WebRTCPreprocess.h"
+#include <api/audio/builtin_audio_processing_builder.h>
+#include <api/environment/environment_factory.h>
 #endif
 
 #include <cassert>
 #include <cstring>
 #include <mutex>
+#include <utility>
 #include <vector>
 
 using namespace soundsystem;
 
-constexpr auto CALLBACK_FRAMESIZE(int samplerate) { return (int)((samplerate) * 0.04); }
+static constexpr auto CALLBACK_FRAMESIZE(int samplerate) { return static_cast<int>(samplerate * 0.04); }
 
 SoundLoopback::SoundLoopback()
     : m_active(false)
+    , m_soundsystem(soundsystem::GetInstance())
+    , m_soundgrpid(m_soundsystem->OpenSoundGroup())
 {
-    m_soundsystem = soundsystem::GetInstance();
-    m_soundgrpid = m_soundsystem->OpenSoundGroup();
 }
 
 SoundLoopback::~SoundLoopback()
@@ -127,7 +129,7 @@ bool SoundLoopback::StartTest(int inputdevid, int outputdevid,
 #if defined(ENABLE_WEBRTC)
     if (IsEnabled(apm_cfg))
     {
-        m_apm = webrtc::AudioProcessingBuilder().Create();
+        m_apm = webrtc::BuiltinAudioProcessingBuilder().Build(webrtc::CreateEnvironment());
         if (!m_apm)
         {
             StopTest();
@@ -222,7 +224,7 @@ bool SoundLoopback::StartDuplexTest(int inputdevid, int outputdevid,
 #if defined(ENABLE_WEBRTC)
     if (IsEnabled(apm_cfg))
     {
-        m_apm = webrtc::AudioProcessingBuilder().Create();
+        m_apm = webrtc::BuiltinAudioProcessingBuilder().Build(webrtc::CreateEnvironment());
         if (!m_apm)
         {
             StopTest();
@@ -262,7 +264,7 @@ bool SoundLoopback::StopTest()
 #endif
 
 #if defined(ENABLE_WEBRTC)
-    m_apm.release();
+    m_apm = nullptr;
 #endif
     m_preprocess_buffer_left.clear();
     m_preprocess_buffer_right.clear();
@@ -277,7 +279,7 @@ bool SoundLoopback::StopTest()
 void SoundLoopback::StreamCaptureCb(const soundsystem::InputStreamer& streamer,
                                     const short* buffer, int samples)
 {
-    int const output_samples = int(m_preprocess_buffer_left.size());
+    int const output_samples = static_cast<int>(m_preprocess_buffer_left.size());
     int const output_channels = (!m_preprocess_buffer_right.empty())? 2 : 1;
 
     const short* input_buffer = buffer;
@@ -294,7 +296,7 @@ void SoundLoopback::StreamCaptureCb(const soundsystem::InputStreamer& streamer,
 
         if (WebRTCPreprocess(*m_apm, infrm, outfrm) != samples)
         {
-            MYTRACE(ACE_TEXT("WebRTC failed to process audio\n"));
+            MYTRACE(TTEXT("WebRTC failed to process audio\n"));
         }
     }
 #endif
@@ -309,7 +311,7 @@ void SoundLoopback::StreamCaptureCb(const soundsystem::InputStreamer& streamer,
         const short* resampled = m_capture_resampler->Resample(input_buffer, &ret);
         assert(resampled);
         MYTRACE_COND(ret != output_samples,
-                     ACE_TEXT("Resampler output incorrect no. samples, expect %d, got %d\n"),
+                     TTEXT("Resampler output incorrect no. samples, expect %d, got %d\n"),
                      output_samples, ret);
 
         if (output_channels == 1)
@@ -331,7 +333,7 @@ void SoundLoopback::StreamCaptureCb(const soundsystem::InputStreamer& streamer,
         }
         else if(output_channels == 2)
         {
-            assert((int)m_preprocess_buffer_right.size() == samples);
+            assert(std::cmp_equal(m_preprocess_buffer_right.size(), samples));
             SplitStereo(input_buffer, samples,
                         m_preprocess_buffer_left,
                         m_preprocess_buffer_right);
@@ -348,10 +350,10 @@ void SoundLoopback::StreamCaptureCb(const soundsystem::InputStreamer& streamer,
     {
         // TTAudioPreprocessor
         if (m_gainlevel != GAIN_NORMAL)
-            SOFTGAIN(m_preprocess_buffer_left.data(), output_samples,
+            SoftGain(m_preprocess_buffer_left.data(), output_samples,
                      output_channels, m_gainlevel, GAIN_NORMAL);
 
-        std::lock_guard<std::mutex> const g(m_mutex);
+        std::scoped_lock const g(m_mutex);
         m_buf_queue.push(m_preprocess_buffer_left);
     }
     else if(output_channels == 2)
@@ -362,11 +364,11 @@ void SoundLoopback::StreamCaptureCb(const soundsystem::InputStreamer& streamer,
 
         // TTAudioPreprocessor
         if (m_gainlevel != GAIN_NORMAL)
-            SOFTGAIN(tmp_buf.data(), output_samples, output_channels,
+            SoftGain(tmp_buf.data(), output_samples, output_channels,
                      m_gainlevel, GAIN_NORMAL);
         SelectStereo(m_stereo, tmp_buf.data(), output_samples);
 
-        std::lock_guard<std::mutex> const g(m_mutex);
+        std::scoped_lock const g(m_mutex);
         m_buf_queue.push(tmp_buf);
     }
 }
@@ -374,11 +376,11 @@ void SoundLoopback::StreamCaptureCb(const soundsystem::InputStreamer& streamer,
 bool SoundLoopback::StreamPlayerCb(const soundsystem::OutputStreamer&  /*streamer*/,
                                    short* buffer, int samples)
 {
-    std::lock_guard<std::mutex> const g(m_mutex);
+    std::scoped_lock const g(m_mutex);
     int const output_channels = (!m_preprocess_buffer_right.empty())? 2 : 1;
     if(!m_buf_queue.empty())
     {
-        assert((int)m_buf_queue.front().size() / output_channels == samples);
+        assert(static_cast<int>(m_buf_queue.front().size()) / output_channels == samples);
         std::memcpy(buffer, m_buf_queue.front().data(), m_buf_queue.front().size()*sizeof(short));
         m_buf_queue.pop();
     }
@@ -400,7 +402,7 @@ void SoundLoopback::StreamDuplexCb(const soundsystem::DuplexStreamer& streamer,
                                    const short* input_buffer,
                                    short* output_buffer, int samples)
 {
-    int const output_samples = int(m_preprocess_buffer_left.size());
+    int const output_samples = static_cast<int>(m_preprocess_buffer_left.size());
     int const output_channels = (!m_preprocess_buffer_right.empty())? 2 : 1;
 
 #if defined(ENABLE_WEBRTC)
@@ -422,7 +424,7 @@ void SoundLoopback::StreamDuplexCb(const soundsystem::DuplexStreamer& streamer,
 
         if (WebRTCPreprocess(*m_apm, infrm, outfrm) != samples)
         {
-            MYTRACE(ACE_TEXT("WebRTC failed to process audio\n"));
+            MYTRACE(TTEXT("WebRTC failed to process audio\n"));
         }
         std::memcpy(m_prev_buffer.data(), output_buffer, PCM16_BYTES(samples, streamer.output_channels));
         return;
@@ -438,7 +440,7 @@ void SoundLoopback::StreamDuplexCb(const soundsystem::DuplexStreamer& streamer,
         assert(tmp_input_buffer);
         assert(ret <= output_samples);
         MYTRACE_COND(ret != output_samples,
-                     ACE_TEXT("Resampler output incorrect no. samples, expect %d, got %d\n"),
+                     TTEXT("Resampler output incorrect no. samples, expect %d, got %d\n"),
                      output_samples, ret);
     }
 
@@ -463,7 +465,7 @@ void SoundLoopback::StreamDuplexCb(const soundsystem::DuplexStreamer& streamer,
 #endif
         // TTAudioPreprocessor
         if (m_gainlevel != GAIN_NORMAL)
-            SOFTGAIN(m_preprocess_buffer_left.data(), output_samples,
+            SoftGain(m_preprocess_buffer_left.data(), output_samples,
                      output_channels, m_gainlevel, GAIN_NORMAL);
 
         std::memcpy(output_buffer, m_preprocess_buffer_left.data(),
@@ -514,7 +516,7 @@ void SoundLoopback::StreamDuplexCb(const soundsystem::DuplexStreamer& streamer,
 
         // TTAudioPreprocessor
         if (m_gainlevel != GAIN_NORMAL)
-            SOFTGAIN(output_buffer, output_samples, output_channels,
+            SoftGain(output_buffer, output_samples, output_channels,
                      m_gainlevel, GAIN_NORMAL);
         SelectStereo(m_stereo, output_buffer, output_samples);
     }

@@ -335,7 +335,7 @@ void setChannel(JNIEnv* env, Channel& chan, jobject lpChannel, JConvert conv) {
         chan.nMaxUsers = env->GetIntField(lpChannel, fid_maxusers);
         memset(chan.transmitUsers, 0, sizeof(chan.transmitUsers));
         auto outer = jobjectArray(env->GetObjectField(lpChannel, fid_txusers));
-        for (int i=0;i<TT_TRANSMITQUEUE_MAX;++i) {
+        for (int i=0;i<TT_TRANSMITUSERS_MAX;++i) {
             auto intArr = jintArray(env->GetObjectArrayElement(outer, i));
             jint tmp[TRANSMITUSER_ARRAY_SIZE];
             env->GetIntArrayRegion(intArr, 0, TRANSMITUSER_ARRAY_SIZE, tmp);
@@ -1999,11 +1999,18 @@ void setWebMVP8Codec(JNIEnv* env, WebMVP8Codec& webm_vp8, jobject lpWebMVP8Codec
     jclass cls = env->GetObjectClass(lpWebMVP8Codec);
     jfieldID fid_br = env->GetFieldID(cls, "nRcTargetBitrate", "I");
     assert(fid_br);
+    jfieldID fid_deadline = env->GetFieldID(cls, "nEncodeDeadline", "I");
+    assert(fid_deadline);
 
-    if(conv == N2J)
+    if(conv == N2J) {
         env->SetIntField(lpWebMVP8Codec, fid_br, webm_vp8.nRcTargetBitrate);
+        env->SetIntField(lpWebMVP8Codec, fid_deadline, webm_vp8.nEncodeDeadline);
+    }
     else
+    {
         webm_vp8.nRcTargetBitrate = env->GetIntField(lpWebMVP8Codec, fid_br);
+        webm_vp8.nEncodeDeadline = env->GetIntField(lpWebMVP8Codec, fid_deadline);
+    }
 }
 
 void setAbusePrevention(JNIEnv* env, AbusePrevention& abuse, jobject lpAbusePrevention, JConvert conv) {

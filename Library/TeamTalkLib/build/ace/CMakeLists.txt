@@ -23,22 +23,25 @@ if (MSVC)
         GIT_SUBMODULES_RECURSE TRUE
         GIT_SHALLOW       TRUE
         UPDATE_COMMAND    ""
-        PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
+        PATCH_COMMAND     git reset --hard
+        COMMAND           git clean -ffdx
+        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
         COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0003-Static-build-config-for-Windows.patch
+        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
         COMMAND           git submodule add https://github.com/DOCGroup/MPC.git ACE/MPC
         COMMAND           git -C ACE/MPC checkout ACE+TAO-8_0_5
         PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
         CONFIGURE_COMMAND ""
         BUILD_IN_SOURCE   TRUE
         BUILD_COMMAND     ${CMAKE_CURRENT_BINARY_DIR}/build_win.bat
-        COMMAND           msbuild -maxCpuCount /p:Platform=x64 ace\\ace.sln -target:ACE /property:Configuration=Debug
-        COMMAND           msbuild -maxCpuCount /p:Platform=x64 ace\\ace.sln -target:ACE /property:Configuration=Release
-        COMMAND           msbuild -maxCpuCount /p:Platform=x64 ace\\ace.sln -target:SSL /property:Configuration=Debug
-        COMMAND           msbuild -maxCpuCount /p:Platform=x64 ace\\ace.sln -target:SSL /property:Configuration=Release
-        COMMAND           msbuild -maxCpuCount /p:Platform=x64 protocols\\protocols.sln -target:INet /property:Configuration=Debug
-        COMMAND           msbuild -maxCpuCount /p:Platform=x64 protocols\\protocols.sln -target:INet /property:Configuration=Release
-        COMMAND           msbuild -maxCpuCount /p:Platform=x64 protocols\\protocols.sln -target:INet_SSL /property:Configuration=Debug
-        COMMAND           msbuild -maxCpuCount /p:Platform=x64 protocols\\protocols.sln -target:INet_SSL /property:Configuration=Release
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 ace\\ace.sln -target:ACE /property:Configuration=Debug
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 ace\\ace.sln -target:ACE /property:Configuration=Release
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 ace\\ace.sln -target:SSL /property:Configuration=Debug
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 ace\\ace.sln -target:SSL /property:Configuration=Release
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 protocols\\protocols.sln -target:INet /property:Configuration=Debug
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 protocols\\protocols.sln -target:INet /property:Configuration=Release
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 protocols\\protocols.sln -target:INet_SSL /property:Configuration=Debug
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=x64 protocols\\protocols.sln -target:INet_SSL /property:Configuration=Release
         INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
         INSTALL_COMMAND   cd <SOURCE_DIR>
         COMMAND           ${CMAKE_CURRENT_LIST_DIR}\\install.bat <INSTALL_DIR>
@@ -60,22 +63,25 @@ if (MSVC)
         GIT_SUBMODULES_RECURSE TRUE
         GIT_SHALLOW       TRUE
         UPDATE_COMMAND    ""
-        PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
+        PATCH_COMMAND     git reset --hard
+        COMMAND           git clean -ffdx
+        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
         COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0003-Static-build-config-for-Windows.patch
+        COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
         COMMAND           git submodule add https://github.com/DOCGroup/MPC.git ACE/MPC
         COMMAND           git -C ACE/MPC checkout ACE+TAO-8_0_5
         PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
         CONFIGURE_COMMAND ""
         BUILD_IN_SOURCE   TRUE
         BUILD_COMMAND     ${CMAKE_CURRENT_BINARY_DIR}/build_win.bat
-        COMMAND           msbuild -maxCpuCount /p:Platform=win32 ace\\ace.sln -target:ACE /property:Configuration=Debug
-        COMMAND           msbuild -maxCpuCount /p:Platform=win32 ace\\ace.sln -target:ACE /property:Configuration=Release
-        COMMAND           msbuild -maxCpuCount /p:Platform=win32 ace\\ace.sln -target:SSL /property:Configuration=Debug
-        COMMAND           msbuild -maxCpuCount /p:Platform=win32 ace\\ace.sln -target:SSL /property:Configuration=Release
-        COMMAND           msbuild -maxCpuCount /p:Platform=win32 protocols\\protocols.sln -target:INet /property:Configuration=Debug
-        COMMAND           msbuild -maxCpuCount /p:Platform=win32 protocols\\protocols.sln -target:INet /property:Configuration=Release
-        COMMAND           msbuild -maxCpuCount /p:Platform=win32 protocols\\protocols.sln -target:INet_SSL /property:Configuration=Debug
-        COMMAND           msbuild -maxCpuCount /p:Platform=win32 protocols\\protocols.sln -target:INet_SSL /property:Configuration=Release
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 ace\\ace.sln -target:ACE /property:Configuration=Debug
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 ace\\ace.sln -target:ACE /property:Configuration=Release
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 ace\\ace.sln -target:SSL /property:Configuration=Debug
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 ace\\ace.sln -target:SSL /property:Configuration=Release
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 protocols\\protocols.sln -target:INet /property:Configuration=Debug
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 protocols\\protocols.sln -target:INet /property:Configuration=Release
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 protocols\\protocols.sln -target:INet_SSL /property:Configuration=Debug
+        COMMAND           msbuild -maxCpuCount ${PLATFORMTOOLSET} /p:Platform=win32 protocols\\protocols.sln -target:INet_SSL /property:Configuration=Release
         INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
         INSTALL_COMMAND   cd <SOURCE_DIR>
         COMMAND           ${CMAKE_CURRENT_LIST_DIR}\\install.bat <INSTALL_DIR>
@@ -150,7 +156,9 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
       GIT_SHALLOW       TRUE
       INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
       UPDATE_COMMAND    ""
-      PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
+      PATCH_COMMAND     git reset --hard
+      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
+      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
       # Create 'platform_macros.GNU'
       CONFIGURE_COMMAND echo "shared_libs=0" > <SOURCE_DIR>/ACE/include/makeinclude/platform_macros.GNU
@@ -218,13 +226,13 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
 
 elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
 
-  if ("armv7" STREQUAL "${CMAKE_OSX_ARCHITECTURES}" OR "arm64" STREQUAL "${CMAKE_OSX_ARCHITECTURES}")
-    set (ACE_CPPFLAGS -fembed-bitcode -miphoneos-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET})
-    set (ACE_TARGET HARDWARE)
-    set (ACE_EXPORT export ACE_ROOT=<SOURCE_DIR>/ACE)
-  else()
+  if (TEAMTALK_IOS_SIMULATOR)
     set (ACE_CPPFLAGS -mios-simulator-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET})
     set (ACE_TARGET SIMULATOR)
+    set (ACE_EXPORT export ACE_ROOT=<SOURCE_DIR>/ACE)
+  else()
+    set (ACE_CPPFLAGS -fembed-bitcode -miphoneos-version-min=${CMAKE_OSX_DEPLOYMENT_TARGET})
+    set (ACE_TARGET HARDWARE)
     set (ACE_EXPORT export ACE_ROOT=<SOURCE_DIR>/ACE)
   endif()
 
@@ -248,7 +256,9 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
       GIT_TAG           ACE+TAO-8_0_5
       GIT_SUBMODULES_RECURSE TRUE
       GIT_SHALLOW       TRUE
-      PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
+      PATCH_COMMAND     git reset --hard
+      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
+      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
       INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
       UPDATE_COMMAND    ""
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
@@ -338,7 +348,9 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
       GIT_TAG           ACE+TAO-8_0_5
       INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
       UPDATE_COMMAND    ""
-      PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
+      PATCH_COMMAND     git reset --hard
+      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
+      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
       # Create 'platform_macros.GNU'
       CONFIGURE_COMMAND echo "shared_libs=0" > <SOURCE_DIR>/ACE/include/makeinclude/platform_macros.GNU
@@ -435,8 +447,10 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Android")
       GIT_TAG           ACE+TAO-8_0_5
       INSTALL_DIR       ${TOOLCHAIN_INSTALL_PREFIX_ACE}
       UPDATE_COMMAND    ""
-      PATCH_COMMAND     git apply ${CMAKE_CURRENT_LIST_DIR}/0001-Make-CROSS_COMPILE-configurable-for-Android.patch
+      PATCH_COMMAND     git reset --hard
+      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0001-Make-CROSS_COMPILE-configurable-for-Android.patch
       COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0002-Enable-SNI-for-TLS.patch
+      COMMAND           git apply ${CMAKE_CURRENT_LIST_DIR}/0004-Fix-memory-leak-in-ACE-HTTPS-Session_T.patch
       PREFIX            ${TOOLCHAIN_BUILD_PREFIX}/ace
       # Create 'platform_macros.GNU'
       CONFIGURE_COMMAND echo "shared_libs=0" > <SOURCE_DIR>/ACE/include/makeinclude/platform_macros.GNU

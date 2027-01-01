@@ -1,3 +1,15 @@
+/* TTS EVENT */
+"%@ has joined the channel" = "%@ присоединился к каналу";
+
+/* TTS EVENT */
+"%@ has left the channel" = "%@ покинул канал";
+
+/* TTS EVENT */
+"%@ has logged on" = "%@ вошёл";
+
+/* TTS EVENT */
+"%@ has logged out" = "%@ ушёл";
+
 /* log entry */
 "%@ joined channel" = "%@ присоединился к каналу";
 
@@ -170,6 +182,9 @@
 "Connection lost" = "Соединение потеряно";
 
 /* server entry */
+"Copy" = "Copy";
+
+/* server entry */
 "Country" = "Страна";
 
 /* View Title */
@@ -209,6 +224,9 @@
 /* server entry */
 "Encrypted" = "С шифрованием";
 
+/* serverlist */
+"Enter Join Code" = "Enter Join Code";
+
 /* Dialog message */
 "Enter Password" = "Введите Пароль";
 
@@ -237,18 +255,6 @@
    user detail */
 "General" = "Общее";
 
-/* TTS EVENT */
-"has joined the channel" = "присоединился к каналу";
-
-/* TTS EVENT */
-"has left the channel" = "покинул канал";
-
-/* TTS EVENT */
-"has logged on" = "вошёл";
-
-/* TTS EVENT */
-"has logged out" = "ушёл";
-
 /* preferences */
 "Headset TX Toggle" = "Управление Кнопкой Говорить На Гарнитуре";
 
@@ -269,6 +275,9 @@
 
 /* channel list */
 "Join channel" = "Присоединиться к каналу";
+
+/* server entry */
+"Join Code: %@" = "Join Code: %@";
 
 /* preferences */
 "Join Root Channel" = "Присоединиться К Главному Каналу";
@@ -313,6 +322,9 @@
 
 /* preferences */
 "Media file vs. voice volume" = "Громкость медиафайла относительно голоса";
+
+/* accessibility label */
+"Message" = "Message";
 
 /* server entry */
 "Message of the Day" = "Сообщение Дня";
@@ -374,6 +386,9 @@
 /* channel list */
 "No password" = "Нет пароля";
 
+/* serverlist */
+"No server found" = "No server found";
+
 /* create channel */
 "No Voice Activation" = "Не Разрешена Голосовая Активация";
 
@@ -428,7 +443,7 @@
 "Play sound when private text message is received" = "Воспроизводить звук, когда получено приватное текстовое сообщение";
 
 /* preferences */
-"Play sound when transmit ready in \"No Interruptions\" channel" = "Воспроизводить звук, когда в канале \"Без Прерываний\" можно говорить"";
+"Play sound when transmit ready in \"No Interruptions\" channel" = "Воспроизводить звук, когда в канале \"Без Прерываний\" можно говорить";
 
 /* preferences */
 "Play sound when user logs off to the server" = "Воспроизводить звук, когда пользователь покидает сервер";
@@ -471,6 +486,9 @@
 
 /* serverlist */
 "Public server" = "Публичный сервер";
+
+/* accessibility label */
+"Push to Talk" = "Push to Talk";
 
 /* preferences */
 "Push To Talk Lock" = "Блокировать кнопку Говорить";
@@ -591,6 +609,9 @@
 /* server entry */
 "TCP Port" = "TCP Порт";
 
+/* accessibility label */
+"Text Messaging" = "Текстовое Сообщение";
+
 /* preferences */
 "Text To Speech Events" = "Речевые События";
 
@@ -624,6 +645,9 @@
 /* preferences */
 "Turn off screen when holding phone near ear" = "Выключать экран при поднесении телефона к уху";
 
+/* serverlist */
+"Type Join Code" = "Type Join Code";
+
 /* text field hint
    text message */
 "Type text here" = "Введите текст";
@@ -645,6 +669,9 @@
 
 /* channel list */
 "User female" = "Пользователь женщина";
+
+/* accessibility label */
+"User ID" = "User ID";
 
 /* preferences */
 "User Joins Channel" = "Пользователь Присоединяется К Каналу";

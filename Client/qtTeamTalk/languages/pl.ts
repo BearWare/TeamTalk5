@@ -4,65 +4,66 @@
 <context>
     <name>AboutDlg</name>
     <message>
-        <location filename="../about.ui" line="14"></location>
+        <location filename="../about.ui" line="14"/>
         <source>About</source>
         <translation>O programie</translation>
     </message>
     <message>
-        <location filename="../about.ui" line="73"></location>
-        <source>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
-&lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
+        <location filename="../about.ui" line="73"/>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
-&lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'MS Shell Dlg 2'; font-size:8.25pt; font-weight:400; font-style:normal;"&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12pt; font-weight:600;"&gt;Credits&lt;/span&gt;&lt;/p&gt;
-&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;br /&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Contributors&lt;/span&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Bjørn Damstedt Rasmussen, developer&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Corentin Bacqué-Cazenave, developer&lt;/p&gt;
-&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Translators&lt;/span&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;贺稼栋, Chinese Simplified&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Corentin Bacqué-Cazenave, French&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Steffen Schultz, German&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Abolfazl Saeidifar, Persian&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Michał Ciołek, Polish&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;João Carlos Ramos and JNylson, Portuguese from Brazil&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Ozancan Karataş, Turkish&lt;/p&gt;
-&lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Libraries&lt;/span&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;TeamTalk uses the following libraries:&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="https://www.dre.vanderbilt.edu/~schmidt/ACE.html"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;ACE&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="http://ffmpeg.org/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;FFmpeg&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="https://xiph.org/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;OGG&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="http://www.openssl.org"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;OpenSSL&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="https://xiph.org/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;OPUS&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="https://xiph.org/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;OPUS-tools&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="http://portaudio.com/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;PortAudio&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="http://qt.io"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;Qt&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="https://xiph.org/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;Speex&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="https://xiph.org/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;SpeexDSP&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="http://www.grinninglizard.com/tinyxml/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;TinyXML&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="https://www.webmproject.org/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;WebM&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="https://webrtc.org/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;WebRTC&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="https://zlib.net/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;Zlib&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;MS Shell Dlg 2&apos;; font-size:8.25pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:12pt; font-weight:600;&quot;&gt;Credits&lt;/span&gt;&lt;/p&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;&quot;&gt;&lt;br /&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Contributors&lt;/span&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Bjørn Damstedt Rasmussen, developer&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Corentin Bacqué-Cazenave, developer&lt;/p&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Translators&lt;/span&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;贺稼栋, Chinese Simplified&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Corentin Bacqué-Cazenave, French&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Steffen Schultz, German&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Abolfazl Saeidifar, Persian&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Michał Ciołek, Polish&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;João Carlos Ramos and JNylson, Portuguese from Brazil&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Ozancan Karataş, Turkish&lt;/p&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;br /&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-weight:600;&quot;&gt;Libraries&lt;/span&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;TeamTalk uses the following libraries:&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://www.dre.vanderbilt.edu/~schmidt/ACE.html&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;ACE&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;http://ffmpeg.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;FFmpeg&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://xiph.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;OGG&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;http://www.openssl.org&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;OpenSSL&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://xiph.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;OPUS&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://xiph.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;OPUS-tools&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;http://portaudio.com/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;PortAudio&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;http://qt.io&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;Qt&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://xiph.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;Speex&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://xiph.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;SpeexDSP&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;http://www.grinninglizard.com/tinyxml/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;TinyXML&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://www.webmproject.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;WebM&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://webrtc.org/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;WebRTC&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://zlib.net/&quot;&gt;&lt;span style=&quot; font-size:8pt; text-decoration: underline; color:#0000ff;&quot;&gt;Zlib&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd"&gt;
 &lt;html&gt;&lt;head&gt;&lt;meta name="qrichtext" content="1" /&gt;&lt;style type="text/css"&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body style=" font-family:'MS Shell Dlg 2'; font-size:8.25pt; font-weight:400; font-style:normal;"&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-size:12pt; font-weight:600;"&gt;Podziękowania&lt;/span&gt;&lt;/p&gt;
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-weight:600;"&gt;&lt;br /&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;współtwórcy&lt;/span&gt;&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Współtwórcy&lt;/span&gt;&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Bjørn Damstedt Rasmussen, programista&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Corentin Bacqué-Cazenave, programista&lt;/p&gt;
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Tłumacze&lt;/span&gt;&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;贺稼栋, Chiński uproszczony&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Corentin Bacqué-Cazenave, francuzki&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Steffen Schultz, Niemiecki&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Abolfazl Saeidifar, Perski&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Zvonimir Stanecic, Polski&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;João Carlos Ramos and JNylson, Portugalski brazylijski&lt;/p&gt;
-&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Ozancan Karataş, Turecki&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;贺稼栋, chiński uproszczony&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Corentin Bacqué-Cazenave, francuski&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Steffen Schultz, niemiecki&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Abolfazl Saeidifar, perski&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Zvonimir Stanecic, polski&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;DJ Graco, polski&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;João Carlos Ramos i JNylson, portugalski brazylijski&lt;/p&gt;
+&lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;Ozancan Karataş, turecki&lt;/p&gt;
 &lt;p style="-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;br /&gt;&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;span style=" font-weight:600;"&gt;Biblioteki&lt;/span&gt;&lt;/p&gt;
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;TeamTalk używa następujących bibliotek:&lt;/p&gt;
@@ -82,255 +83,255 @@ p, li { white-space: pre-wrap; }
 &lt;p style=" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;"&gt;&lt;a href="https://zlib.net/"&gt;&lt;span style=" font-size:8pt; text-decoration: underline; color:#0000ff;"&gt;Zlib&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location filename="../aboutdlg.cpp" line="31"></location>
+        <location filename="../aboutdlg.cpp" line="31"/>
         <source>Compiled on %1 using Qt %2 (Qt %3 used by this instance).</source>
-        <translation>Skompilowane na %1 używając Qt %2 (Qt %3 użyte przez tę instancję).</translation>
+        <translation>Skompilowano %1 z użyciem Qt %2 (ta instancja używa Qt %3).</translation>
     </message>
     <message>
-        <location filename="../aboutdlg.cpp" line="32"></location>
+        <location filename="../aboutdlg.cpp" line="32"/>
         <source>Version </source>
         <translation>Wersja </translation>
     </message>
     <message>
-        <location filename="../aboutdlg.cpp" line="34"></location>
+        <location filename="../aboutdlg.cpp" line="34"/>
         <source>TeamTalk 64-bit DLL version %1.</source>
-        <translation>Wersja 64-bitowej biblioteki dll TeamTalk %1.</translation>
+        <translation>Wersja 64-bitowej biblioteki DLL TeamTalk: %1.</translation>
     </message>
     <message>
-        <location filename="../aboutdlg.cpp" line="36"></location>
+        <location filename="../aboutdlg.cpp" line="36"/>
         <source>TeamTalk 32-bit DLL version %1.</source>
-        <translation>Wersja 32-bitowej biblioteki dll TeamTalk %1.</translation>
+        <translation>Wersja 32-bitowej biblioteki DLL TeamTalk: %1.</translation>
     </message>
 </context>
 <context>
     <name>AudioPreprocessorDlg</name>
     <message>
-        <location filename="../audiopreprocessor.ui" line="14"></location>
+        <location filename="../audiopreprocessor.ui" line="14"/>
         <source>Audio Preprocessor Setup</source>
-        <translation>Konfiguracja preprocesora audio</translation>
+        <translation>Konfiguracja przetwarzania dźwięku</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="42"></location>
+        <location filename="../audiopreprocessor.ui" line="42"/>
         <source>Automatic Gain Control (AGC)</source>
-        <translation>Automatyczna kontrola wzmocnienia (AGC)</translation>
+        <translation>Automatyczna kontrola głośności (AGC)</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="50"></location>
+        <location filename="../audiopreprocessor.ui" line="50"/>
         <source>Enable AGC</source>
         <translation>Włącz AGC</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="70"></location>
+        <location filename="../audiopreprocessor.ui" line="70"/>
         <source>Default</source>
-        <translation>Domyślny</translation>
+        <translation>Domyślne</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="81"></location>
-        <location filename="../audiopreprocessor.ui" line="202"></location>
+        <location filename="../audiopreprocessor.ui" line="81"/>
+        <location filename="../audiopreprocessor.ui" line="202"/>
         <source>Gain Level</source>
         <translation>Poziom wzmocnienia</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="94"></location>
+        <location filename="../audiopreprocessor.ui" line="94"/>
         <source>Max Gain dB</source>
         <translation>Maksymalne wzmocnienie dB</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="111"></location>
+        <location filename="../audiopreprocessor.ui" line="111"/>
         <source>Max Gain Increase Per Sec (dB)</source>
-        <translation>Maksymalne zwiększenie wzmocnienia w sekundę (dB)</translation>
+        <translation>Maksymalne zwiększenie wzmocnienia na sekundę (dB)</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="128"></location>
+        <location filename="../audiopreprocessor.ui" line="128"/>
         <source>Max Gain Decrease Per Sec (dB)</source>
         <translation>Maksymalne zmniejszenie wzmocnienia na sekundę (dB)</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="146"></location>
+        <location filename="../audiopreprocessor.ui" line="146"/>
         <source>Denoising</source>
-        <translation>Odszumiacz</translation>
+        <translation>Odszumianie</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="154"></location>
+        <location filename="../audiopreprocessor.ui" line="154"/>
         <source>Enable Denoising</source>
         <translation>Włącz odszumiacz</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="178"></location>
+        <location filename="../audiopreprocessor.ui" line="178"/>
         <source>Max Attenuation of noise (dB)</source>
-        <translation>Maksymalne tłumienie hałasu (dB)</translation>
+        <translation>Maksymalne tłumienie szumu (dB)</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="219"></location>
+        <location filename="../audiopreprocessor.ui" line="219"/>
         <source>&amp;Default</source>
-        <translation>&amp;Domyślny</translation>
+        <translation>&amp;Domyślne</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="230"></location>
+        <location filename="../audiopreprocessor.ui" line="230"/>
         <source>Mute left channel</source>
         <translation>Wycisz lewy kanał</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessor.ui" line="237"></location>
+        <location filename="../audiopreprocessor.ui" line="237"/>
         <source>Mute right channel</source>
         <translation>Wycisz prawy kanał</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessordlg.cpp" line="26"></location>
+        <location filename="../audiopreprocessordlg.cpp" line="26"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessordlg.cpp" line="27"></location>
+        <location filename="../audiopreprocessordlg.cpp" line="27"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessordlg.cpp" line="51"></location>
+        <location filename="../audiopreprocessordlg.cpp" line="51"/>
         <source>No Audio Preprocessor</source>
-        <translation>Brak preprocesora dźwięku</translation>
+        <translation>Bez przetwarzania dźwięku</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessordlg.cpp" line="69"></location>
+        <location filename="../audiopreprocessordlg.cpp" line="69"/>
         <source>TeamTalk Audio Preprocessor</source>
-        <translation>Preprocesor dźwięku TeamTalk</translation>
+        <translation>Przetwarzanie TeamTalk</translation>
     </message>
     <message>
-        <location filename="../audiopreprocessordlg.cpp" line="62"></location>
+        <location filename="../audiopreprocessordlg.cpp" line="62"/>
         <source>Speex DSP Audio Preprocessor</source>
-        <translation>Preprocesor dźwięku Speex DSP</translation>
+        <translation>Przetwarzanie Speex DSP</translation>
     </message>
 </context>
 <context>
     <name>BannedUsersDlg</name>
     <message>
-        <location filename="../bannedusers.ui" line="14"></location>
-        <location filename="../bannedusers.ui" line="58"></location>
+        <location filename="../bannedusers.ui" line="14"/>
+        <location filename="../bannedusers.ui" line="58"/>
         <source>Banned Users</source>
-        <translation>Użytkownicy zbanowani</translation>
+        <translation>Zbanowani użytkownicy</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="219"></location>
+        <location filename="../bannedusersdlg.cpp" line="219"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="220"></location>
+        <location filename="../bannedusersdlg.cpp" line="220"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="269"></location>
+        <location filename="../bannedusersdlg.cpp" line="269"/>
         <source>Ban IP-address</source>
         <translation>Zbanuj adres IP</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="270"></location>
+        <location filename="../bannedusersdlg.cpp" line="270"/>
         <source>Ban Username</source>
-        <translation>Zbanuj użytkownika</translation>
+        <translation>Zbanuj nazwę użytkownika</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="328"></location>
+        <location filename="../bannedusersdlg.cpp" line="328"/>
         <source>Sort By...</source>
         <translation>Sortuj według...</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="329"></location>
+        <location filename="../bannedusersdlg.cpp" line="329"/>
         <source>Ascending</source>
         <translation>Rosnąco</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="329"></location>
+        <location filename="../bannedusersdlg.cpp" line="329"/>
         <source>Descending</source>
         <translation>Malejąco</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="331"></location>
+        <location filename="../bannedusersdlg.cpp" line="331"/>
         <source>&amp;Username (%1)</source>
         <translation>&amp;Nazwa użytkownika (%1)</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="337"></location>
+        <location filename="../bannedusersdlg.cpp" line="337"/>
         <source>&amp;Ban Type (%1)</source>
         <translation>&amp;Typ bana (%1)</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="343"></location>
+        <location filename="../bannedusersdlg.cpp" line="343"/>
         <source>&amp;Ban Time (%1)</source>
-        <translation>&amp;Czas bana (%1)</translation>
+        <translation>&amp;Czas zbanowania (%1)</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="349"></location>
+        <location filename="../bannedusersdlg.cpp" line="349"/>
         <source>&amp;IP-Adress (%1)</source>
-        <translation>&amp;Adres-IP (%1)</translation>
+        <translation>&amp;Adres IP (%1)</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="354"></location>
+        <location filename="../bannedusersdlg.cpp" line="354"/>
         <source>&amp;Move Selected User to Unbanned List</source>
-        <translation>&amp;Przenieś wybranego użytkownika do listy odbanowanych</translation>
+        <translation>&amp;Przenieś zaznaczonego użytkownika do listy odbanowanych</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="388"></location>
+        <location filename="../bannedusersdlg.cpp" line="388"/>
         <source>&amp;Move Selected User to Banned List</source>
-        <translation>&amp;Przenieś wybranego użytkownika do listy zbanowanych</translation>
+        <translation>&amp;Przenieś zaznaczonego użytkownika do listy zbanowanych</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="25"></location>
+        <location filename="../bannedusers.ui" line="25"/>
         <source>Filter Banned Users</source>
         <translation>Filtruj zbanowanych użytkowników</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="31"></location>
+        <location filename="../bannedusers.ui" line="31"/>
         <source>Search an Username or IP-Address</source>
-        <translation>Wyszukiwanie nazwy użytkownika lub adresu IP</translation>
+        <translation>Wyszukaj nazwę użytkownika lub adres IP</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="44"></location>
+        <location filename="../bannedusers.ui" line="44"/>
         <source>Search</source>
         <translation>Szukaj</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="69"></location>
+        <location filename="../bannedusers.ui" line="69"/>
         <source>Banned users</source>
         <translation>Zbanowani użytkownicy</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="99"></location>
+        <location filename="../bannedusers.ui" line="99"/>
         <source>Ban type</source>
         <translation>Rodzaj bana</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="106"></location>
+        <location filename="../bannedusers.ui" line="106"/>
         <source>Enter an IP or an username to ban</source>
         <translation>Wprowadź adres IP lub nazwę użytkownika do zbanowania</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="113"></location>
+        <location filename="../bannedusers.ui" line="113"/>
         <source>Add to list of banned users</source>
         <translation>Dodaj do listy zbanowanych użytkowników</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="116"></location>
+        <location filename="../bannedusers.ui" line="116"/>
         <source>Add</source>
         <translation>Dodaj</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="143"></location>
+        <location filename="../bannedusers.ui" line="143"/>
         <source>Remove banned user</source>
         <translation>Usuń zbanowanego użytkownika</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="153"></location>
+        <location filename="../bannedusers.ui" line="153"/>
         <source>Put back to banned users</source>
         <translation>Przywróć do zbanowanych użytkowników</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="178"></location>
+        <location filename="../bannedusers.ui" line="178"/>
         <source>Unbanned Users</source>
-        <translation>Użytkownicy niezbanowani</translation>
+        <translation>Odbanowani użytkownicy</translation>
     </message>
     <message>
-        <location filename="../bannedusers.ui" line="189"></location>
+        <location filename="../bannedusers.ui" line="189"/>
         <source>Unbanned users</source>
         <translation>Odbanowani użytkownicy</translation>
     </message>
@@ -338,718 +339,811 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>BannedUsersModel</name>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="58"></location>
+        <location filename="../bannedusersdlg.cpp" line="58"/>
         <source>Nickname</source>
         <translation>Nick</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="59"></location>
+        <location filename="../bannedusersdlg.cpp" line="59"/>
         <source>Username</source>
         <translation>Nazwa użytkownika</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="60"></location>
+        <location filename="../bannedusersdlg.cpp" line="60"/>
         <source>Ban type</source>
         <translation>Rodzaj bana</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="61"></location>
+        <location filename="../bannedusersdlg.cpp" line="61"/>
         <source>Ban Time</source>
         <translation>Czas zbanowania</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="62"></location>
+        <location filename="../bannedusersdlg.cpp" line="62"/>
         <source>Creator</source>
-        <translation>Twórca</translation>
+        <translation>Zbanowany przez</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="63"></location>
-        <location filename="../bannedusersdlg.cpp" line="96"></location>
+        <location filename="../bannedusersdlg.cpp" line="63"/>
+        <location filename="../bannedusersdlg.cpp" line="96"/>
         <source>Channel</source>
         <translation>Kanał</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="64"></location>
+        <location filename="../bannedusersdlg.cpp" line="64"/>
         <source>IP-address</source>
         <translation>Adres IP</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="92"></location>
+        <location filename="../bannedusersdlg.cpp" line="92"/>
         <source>User</source>
         <translation>Użytkownik</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="94"></location>
+        <location filename="../bannedusersdlg.cpp" line="94"/>
         <source>,IP</source>
-        <translation>Adres IP</translation>
+        <translation>,IP</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="94"></location>
+        <location filename="../bannedusersdlg.cpp" line="94"/>
         <source>IP</source>
-        <translation>Adres IP</translation>
+        <translation>IP</translation>
     </message>
     <message>
-        <location filename="../bannedusersdlg.cpp" line="96"></location>
+        <location filename="../bannedusersdlg.cpp" line="96"/>
         <source>,Channel</source>
-        <translation>Kanał</translation>
+        <translation>,Kanał</translation>
     </message>
 </context>
 <context>
     <name>BearWareLoginDlg</name>
     <message>
-        <location filename="../bearwarelogindlg.ui" line="14"></location>
+        <location filename="../bearwarelogindlg.ui" line="14"/>
         <source>Activate BearWare.dk Web Login</source>
-        <translation>Aktywuj logowanie za pomocą BearWare.dk Web login</translation>
+        <translation>Aktywuj BearWare.dk Web Login</translation>
     </message>
     <message>
-        <location filename="../bearwarelogindlg.ui" line="20"></location>
+        <location filename="../bearwarelogindlg.ui" line="20"/>
         <source>BearWare.dk Web Login</source>
         <translation>BearWare.dk Web Login</translation>
     </message>
     <message>
-        <location filename="../bearwarelogindlg.ui" line="26"></location>
+        <location filename="../bearwarelogindlg.ui" line="26"/>
         <source>A BearWare.dk Web Login is used to identify a TeamTalk user. A login ID can be created on the BearWare.dk web site.</source>
-        <translation>Login BearWare.dk Web Login służy do identyfikacji użytkownika TeamTalk. Identyfikator logowania można utworzyć na BearWare.dk stronie internetowej.</translation>
+        <translation>BearWare.dk Web Login służy do identyfikacji użytkownika programu TeamTalk. Identyfikator logowania można utworzyć na stronie BearWare.dk.</translation>
     </message>
     <message>
-        <location filename="../bearwarelogindlg.ui" line="51"></location>
+        <location filename="../bearwarelogindlg.ui" line="51"/>
         <source>C&amp;reate</source>
         <translation>U&amp;twórz</translation>
     </message>
     <message>
-        <location filename="../bearwarelogindlg.ui" line="76"></location>
+        <location filename="../bearwarelogindlg.ui" line="76"/>
         <source>Authentication</source>
-        <translation>Uwierzytelnianie</translation>
+        <translation>Autoryzacja</translation>
     </message>
     <message>
-        <location filename="../bearwarelogindlg.ui" line="84"></location>
+        <location filename="../bearwarelogindlg.ui" line="84"/>
         <source>Username</source>
         <translation>Nazwa użytkownika</translation>
     </message>
     <message>
-        <location filename="../bearwarelogindlg.ui" line="97"></location>
+        <location filename="../bearwarelogindlg.ui" line="97"/>
         <source>Password</source>
         <translation>Hasło</translation>
     </message>
     <message>
-        <location filename="../bearwarelogindlg.cpp" line="42"></location>
+        <location filename="../bearwarelogindlg.cpp" line="42"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../bearwarelogindlg.cpp" line="43"></location>
+        <location filename="../bearwarelogindlg.cpp" line="43"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../bearwarelogindlg.cpp" line="107"></location>
+        <location filename="../bearwarelogindlg.cpp" line="107"/>
         <source>Failed to authenticate</source>
-        <translation>Nieudane uwierzytelnienie</translation>
+        <translation>Uwierzytelnianie nieudane</translation>
     </message>
     <message>
-        <location filename="../bearwarelogindlg.cpp" line="117"></location>
-        <source>%1, your username "%2" has been validated.</source>
-        <translation>%1, Twoja nazwa użytkownika "%2" została zweryfikowana.</translation>
+        <location filename="../bearwarelogindlg.cpp" line="117"/>
+        <source>%1, your username &quot;%2&quot; has been validated.</source>
+        <translation>%1, twoja nazwa użytkownika „%2” została uwierzytelniona.</translation>
     </message>
 </context>
 <context>
     <name>ChangeStatusDlg</name>
     <message>
-        <location filename="../changestatus.ui" line="14"></location>
+        <location filename="../changestatus.ui" line="14"/>
         <source>Change Status</source>
         <translation>Zmień status</translation>
     </message>
     <message>
-        <location filename="../changestatus.ui" line="31"></location>
+        <location filename="../changestatus.ui" line="31"/>
         <source>Status mode</source>
+        <translation>Tryb statusu</translation>
+    </message>
+    <message>
+        <location filename="../changestatus.ui" line="48"/>
+        <source>Message</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../changestatus.ui" line="48"></location>
-        <source>Message</source>
-        <translation>Wiadomość</translation>
-    </message>
-    <message>
-        <location filename="../changestatus.ui" line="63"></location>
+        <location filename="../changestatus.ui" line="63"/>
         <source>Display file name in status message when streaming</source>
-        <translation>Wyświetlaj nazwę pliku w wiadomości statusu podczas przesyłania strumieniowego</translation>
+        <translation>Wyświetlaj nazwę pliku w statusie podczas strumieniowania</translation>
     </message>
     <message>
-        <location filename="../changestatusdlg.cpp" line="31"></location>
+        <location filename="../changestatusdlg.cpp" line="31"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../changestatusdlg.cpp" line="32"></location>
+        <location filename="../changestatusdlg.cpp" line="32"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../changestatusdlg.cpp" line="33"></location>
+        <location filename="../changestatusdlg.cpp" line="33"/>
         <source>Available</source>
-        <translation>Dostępne</translation>
+        <translation>Dostępny</translation>
     </message>
     <message>
-        <location filename="../changestatusdlg.cpp" line="34"></location>
+        <location filename="../changestatusdlg.cpp" line="34"/>
         <source>Away</source>
-        <translation>Na wyjeździe</translation>
+        <translation>Zaraz wracam</translation>
     </message>
     <message>
-        <location filename="../changestatusdlg.cpp" line="35"></location>
+        <location filename="../changestatusdlg.cpp" line="35"/>
         <source>Question</source>
         <translation>Pytanie</translation>
     </message>
     <message>
-        <location filename="../changestatusdlg.cpp" line="43"></location>
+        <location filename="../changestatusdlg.cpp" line="43"/>
         <source>Available</source>
         <comment>For female</comment>
-        <translation>Dostępne</translation>
+        <translation>Dostępna</translation>
     </message>
     <message>
-        <location filename="../changestatusdlg.cpp" line="44"></location>
+        <location filename="../changestatusdlg.cpp" line="44"/>
         <source>Away</source>
         <comment>For female</comment>
-        <translation>Na wyjeździe</translation>
+        <translation>Zaraz wracam</translation>
     </message>
 </context>
 <context>
     <name>ChannelDlg</name>
     <message>
-        <location filename="../channel.ui" line="14"></location>
+        <location filename="../channel.ui" line="14"/>
         <source>Channel</source>
         <translation>Kanał</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="27"></location>
+        <location filename="../channel.ui" line="27"/>
         <source>Channel Information</source>
         <translation>Ustawienia kanału</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="33"></location>
+        <location filename="../channel.ui" line="33"/>
         <source>Channel path</source>
         <translation>Ścieżka kanału</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="50"></location>
+        <location filename="../channel.ui" line="50"/>
         <source>Channel name</source>
         <translation>Nazwa kanału</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="63"></location>
+        <location filename="../channel.ui" line="63"/>
         <source>Topic</source>
         <translation>Temat</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="80"></location>
+        <location filename="../channel.ui" line="80"/>
         <source>Password</source>
         <translation>Hasło</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="100"></location>
+        <location filename="../channel.ui" line="100"/>
         <source>Operator password</source>
         <translation>Hasło operatora</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="120"></location>
+        <location filename="../channel.ui" line="120"/>
         <source>Max users</source>
-        <translation>Maksymalna ilość użytkowników</translation>
+        <translation>Maksymalna liczba użytkowników</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="175"></location>
+        <location filename="../channel.ui" line="175"/>
         <source>Channel type</source>
-        <translation>Rodzaj kanału</translation>
+        <translation>Typ kanału</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="181"></location>
+        <location filename="../channel.ui" line="181"/>
         <source>Permanent channel (stored on server)</source>
-        <translation>Kanał trwały (przechowywany na serwerze)</translation>
+        <translation>Kanał statyczny (zapisany na serwerze)</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="190"></location>
+        <location filename="../channel.ui" line="190"/>
         <source>No interruptions (no simultaneous voice transmission)</source>
-        <translation>Bez przerywania (bez równoczesnej transmisji audio)</translation>
+        <translation>Bez przerywania (bez równoczesnej transmisji mowy)</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="197"></location>
+        <location filename="../channel.ui" line="197"/>
         <source>Setup</source>
-        <translation>Konfiguracja</translation>
+        <translation>Ustaw</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="200"></location>
+        <location filename="../channel.ui" line="200"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="237"></location>
+        <location filename="../channel.ui" line="237"/>
         <source>Hidden channel (invisible and only known by name)</source>
-        <translation>Ukryty kanał (niewidoczny i znany tylko z nazwy)</translation>
+        <translation>Kanał ukryty (niewidoczny i dostępny tylko dla użytkowników, którzy znają jego nazwę)</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="289"></location>
-        <location filename="../channel.ui" line="426"></location>
-        <location filename="../channel.ui" line="636"></location>
+        <location filename="../channel.ui" line="289"/>
+        <location filename="../channel.ui" line="426"/>
+        <location filename="../channel.ui" line="636"/>
         <source>Sample rate</source>
         <translation>Częstotliwość próbkowania</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="304"></location>
-        <location filename="../channel.ui" line="441"></location>
-        <location filename="../channel.ui" line="651"></location>
+        <location filename="../channel.ui" line="304"/>
+        <location filename="../channel.ui" line="441"/>
+        <location filename="../channel.ui" line="651"/>
         <source>Hz</source>
         <translation>Hz</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="606"></location>
+        <location filename="../channel.ui" line="606"/>
         <source>Application</source>
-        <translation>Aplikacja</translation>
+        <translation>Zastosowanie</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="735"></location>
+        <location filename="../channel.ui" line="735"/>
         <source>Variable bitrate</source>
-        <translation>Zmienny bitrate</translation>
+        <translation>VBR</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="786"></location>
+        <location filename="../channel.ui" line="786"/>
         <source>Frame size</source>
         <translation>Wielkość ramki</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="871"></location>
+        <location filename="../channel.ui" line="871"/>
         <source>Stream Timeout Timer</source>
-        <translation>Licznik czasu nieaktywności strumienia</translation>
+        <translation>Limity czasu transmisji</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="877"></location>
+        <location filename="../channel.ui" line="877"/>
         <source>Voice stream max duration</source>
-        <translation>Maksymalny czas trwania strumienia głosowego</translation>
+        <translation>Maksymalny czas transmisji mowy</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="887"></location>
+        <location filename="../channel.ui" line="887"/>
         <source>Media file stream max duration</source>
-        <translation>Maksymalny czas trwania strumienia plików multimedialnych</translation>
+        <translation>Maksymalny czas transmisji pliku multimedialnego</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="897"></location>
-        <location filename="../channel.ui" line="907"></location>
+        <location filename="../channel.ui" line="897"/>
+        <location filename="../channel.ui" line="907"/>
         <source> seconds</source>
         <translation> sekund</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="952"></location>
+        <location filename="../channel.ui" line="952"/>
         <source>&amp;Join channel on exit</source>
-        <translation>&amp;Dołącz do kanału wybranym po ostatnim wyjściu</translation>
+        <translation>&amp;Dołącz do kanału po zamknięciu tego okna</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="209"></location>
+        <location filename="../channel.ui" line="209"/>
         <source>Classroom (operator-controlled transmissions)</source>
-        <translation>Klasa/Szkolenie (operator kontroluje transmisję)</translation>
+        <translation>Kanał kontrolowany przez operatora (klasa, wykład)</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="146"></location>
+        <location filename="../channel.ui" line="146"/>
         <source>Disk quota</source>
         <translation>Przydział miejsca na dysku</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="162"></location>
+        <location filename="../channel.ui" line="162"/>
         <source> KBytes</source>
-        <translation> KBajtów</translation>
+        <translation> KB</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="216"></location>
+        <location filename="../channel.ui" line="216"/>
         <source>Operator receive only (only operator see and hear users)</source>
-        <translation>Odbiór tylko u operatora (tylko operator widzi i słyszy użytkowników)</translation>
+        <translation>Tylko operatorzy słyszą i widzą wysyłane dane</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="223"></location>
+        <location filename="../channel.ui" line="223"/>
         <source>No voice activation (only Push-to-Talk allowed)</source>
-        <translation>Brak aktywacji głosem (dozwolony tylko przycisk "naciśnij aby mówić")</translation>
+        <translation>Zezwalaj na używanie tylko Push-To-Talk</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="230"></location>
+        <location filename="../channel.ui" line="230"/>
         <source>No audio recording allowed (save to disk not allowed)</source>
-        <translation>Niedozwolone nagrywanie dźwięku</translation>
+        <translation>Nie zezwalaj na nagrywanie konwersacji</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="251"></location>
+        <location filename="../channel.ui" line="251"/>
         <source>Audio Codec</source>
         <translation>Kodek audio</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="259"></location>
+        <location filename="../channel.ui" line="259"/>
         <source>Codec type</source>
         <translation>Typ kodeka</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="326"></location>
-        <location filename="../channel.ui" line="463"></location>
+        <location filename="../channel.ui" line="326"/>
+        <location filename="../channel.ui" line="463"/>
         <source>Quality</source>
         <translation>Jakość</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="376"></location>
-        <location filename="../channel.ui" line="556"></location>
-        <location filename="../channel.ui" line="754"></location>
+        <location filename="../channel.ui" line="376"/>
+        <location filename="../channel.ui" line="556"/>
+        <location filename="../channel.ui" line="754"/>
         <source>Transmit interval</source>
-        <translation>Interwał transmisji</translation>
+        <translation>Opóźnienie transmisji</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="388"></location>
-        <location filename="../channel.ui" line="568"></location>
-        <location filename="../channel.ui" line="766"></location>
+        <location filename="../channel.ui" line="388"/>
+        <location filename="../channel.ui" line="568"/>
+        <location filename="../channel.ui" line="766"/>
         <source> msec</source>
-        <translation> msek</translation>
+        <translation> ms</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="512"></location>
+        <location filename="../channel.ui" line="512"/>
         <source> bps</source>
-        <translation> bps</translation>
+        <translation> bitów/s</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="715"></location>
+        <location filename="../channel.ui" line="715"/>
         <source> Kbps</source>
         <translation> Kbps</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="799"></location>
+        <location filename="../channel.ui" line="799"/>
         <source>msec</source>
         <translation>ms</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="500"></location>
+        <location filename="../channel.ui" line="500"/>
         <source>Max bitrate</source>
-        <translation>Maksymalna przepływność</translation>
+        <translation>Maksymalny bitrate</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="546"></location>
-        <location filename="../channel.ui" line="744"></location>
+        <location filename="../channel.ui" line="546"/>
+        <location filename="../channel.ui" line="744"/>
         <source>Ignore silence (DTX)</source>
         <translation>Ignoruj ciszę (DTX)</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="673"></location>
+        <location filename="../channel.ui" line="673"/>
         <source>Audio channels</source>
         <translation>Kanały audio</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="703"></location>
+        <location filename="../channel.ui" line="703"/>
         <source>Bitrate</source>
-        <translation>Przepływność</translation>
+        <translation>Bitrate</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="815"></location>
+        <location filename="../channel.ui" line="815"/>
         <source>Audio Configuration</source>
-        <translation>Konfiguracja dźwięku</translation>
+        <translation>Dodatkowe ustawienia audio</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="821"></location>
+        <location filename="../channel.ui" line="821"/>
         <source>Ensure all users in the channel have the same audio volume</source>
-        <translation>Ustawia tą samą głośność dla uczestników kanału</translation>
+        <translation>Zapewnia jednakową głośność wszystkich użytkowników kanału</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="824"></location>
+        <location filename="../channel.ui" line="824"/>
         <source>Enable fixed audio volume for all users</source>
-        <translation>Włącz ustawienie tej samej głośności dla wszystkich na kanale</translation>
+        <translation>Ustal określony poziom głośności dla wszystkich użytkowników (niezalecane)</translation>
     </message>
     <message>
-        <location filename="../channel.ui" line="833"></location>
+        <location filename="../channel.ui" line="833"/>
         <source>Volume level</source>
         <translation>Poziom głośności</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="38"></location>
-        <location filename="../channeldlg.cpp" line="476"></location>
+        <location filename="../channeldlg.cpp" line="38"/>
+        <location filename="../channeldlg.cpp" line="476"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="39"></location>
-        <location filename="../channeldlg.cpp" line="477"></location>
+        <location filename="../channeldlg.cpp" line="39"/>
+        <location filename="../channeldlg.cpp" line="477"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="94"></location>
+        <location filename="../channeldlg.cpp" line="94"/>
         <source>No Audio</source>
         <translation>Bez dźwięku</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="114"></location>
+        <location filename="../channeldlg.cpp" line="114"/>
         <source>Mono</source>
         <translation>Mono</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="115"></location>
+        <location filename="../channeldlg.cpp" line="115"/>
         <source>Stereo</source>
         <translation>Stereo</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="116"></location>
+        <location filename="../channeldlg.cpp" line="116"/>
         <source>VoIP</source>
         <translation>VoIP</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="117"></location>
+        <location filename="../channeldlg.cpp" line="117"/>
         <source>Music</source>
-        <translation>Muzyka</translation>
+        <translation>Dostosowane do muzyki</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="171"></location>
+        <location filename="../channeldlg.cpp" line="171"/>
         <source>Create Channel</source>
         <translation>Utwórz kanał</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="172"></location>
+        <location filename="../channeldlg.cpp" line="172"/>
         <source>Add channel on %1</source>
         <translation>Dodaj kanał do %1</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="187"></location>
+        <location filename="../channeldlg.cpp" line="187"/>
         <source>Update Channel</source>
         <translation>Uaktualnij kanał</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="189"></location>
+        <location filename="../channeldlg.cpp" line="189"/>
         <source>Modify root channel</source>
         <translation>Zmodyfikuj kanał główny</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="191"></location>
+        <location filename="../channeldlg.cpp" line="191"/>
         <source>Modify channel %1</source>
         <translation>Zmodyfikuj kanał %1</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="202"></location>
+        <location filename="../channeldlg.cpp" line="202"/>
         <source>View Channel Information</source>
         <translation>Pokaż informacje o kanale</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="204"></location>
+        <location filename="../channeldlg.cpp" line="204"/>
         <source>View root channel information</source>
-        <translation>Wyświetlanie informacji o kanale głównym</translation>
+        <translation>Pokaż informacje o kanale głównym</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="206"></location>
+        <location filename="../channeldlg.cpp" line="206"/>
         <source>View %1 information</source>
-        <translation>Wyświetlanie informacji %1</translation>
+        <translation>Pokaż informacje o kanale %1</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="231"></location>
+        <location filename="../channeldlg.cpp" line="231"/>
         <source>&amp;Close</source>
         <translation>&amp;Zamknij</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="480"></location>
+        <location filename="../channeldlg.cpp" line="480"/>
         <source>Transmission Queue Delay</source>
         <translation>Opóźnienie kolejki transmisji</translation>
     </message>
     <message>
-        <location filename="../channeldlg.cpp" line="481"></location>
+        <location filename="../channeldlg.cpp" line="481"/>
         <source>Delay before switching to next user in queue (in msec)</source>
         <translation>Opóźnienie przed przełączeniem do następnego użytkownika w kolejce (w ms)</translation>
     </message>
 </context>
 <context>
-    <name>ChannelsTree</name>
+    <name>ChannelTypeDlg</name>
     <message>
-        <location filename="../channelstree.cpp" line="1172"></location>
-        <source>Expanded</source>
-        <translation>Rozwinięte</translation>
+        <location filename="../channeltypedlg.cpp" line="27"/>
+        <source>Permanent channel (stored on server)</source>
+        <translation>Kanał statyczny (zapisany na serwerze)</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1172"></location>
-        <source>Collapsed</source>
-        <translation>Zwinięte</translation>
+        <location filename="../channeltypedlg.cpp" line="28"/>
+        <source>No interruptions (no simultaneous voice transmission)</source>
+        <translation>Bez przerywania (bez równoczesnej transmisji mowy)</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="829"></location>
-        <source>Text message transmission allowed for everyone: %1</source>
-        <translation>Transmisja wiadomości tekstowych dozwolona dla wszystkich: %1</translation>
+        <location filename="../channeltypedlg.cpp" line="29"/>
+        <source>Classroom (operator-controlled transmissions)</source>
+        <translation>Kanał kontrolowany przez operatora (klasa, wykład)</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="829"></location>
-        <location filename="../channelstree.cpp" line="830"></location>
-        <location filename="../channelstree.cpp" line="831"></location>
-        <location filename="../channelstree.cpp" line="832"></location>
-        <location filename="../channelstree.cpp" line="833"></location>
-        <location filename="../channelstree.cpp" line="960"></location>
-        <location filename="../channelstree.cpp" line="961"></location>
-        <location filename="../channelstree.cpp" line="962"></location>
-        <location filename="../channelstree.cpp" line="963"></location>
-        <location filename="../channelstree.cpp" line="964"></location>
-        <source>Yes</source>
-        <translation>Tak</translation>
+        <location filename="../channeltypedlg.cpp" line="30"/>
+        <source>Operator receive only (only operators see and hear users)</source>
+        <translation>Tylko operatorzy słyszą i widzą wysyłane dane</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="829"></location>
-        <location filename="../channelstree.cpp" line="830"></location>
-        <location filename="../channelstree.cpp" line="831"></location>
-        <location filename="../channelstree.cpp" line="832"></location>
-        <location filename="../channelstree.cpp" line="833"></location>
-        <location filename="../channelstree.cpp" line="960"></location>
-        <location filename="../channelstree.cpp" line="961"></location>
-        <location filename="../channelstree.cpp" line="962"></location>
-        <location filename="../channelstree.cpp" line="963"></location>
-        <location filename="../channelstree.cpp" line="964"></location>
-        <source>No</source>
-        <translation>Nie</translation>
+        <location filename="../channeltypedlg.cpp" line="31"/>
+        <source>No voice activation (only Push-to-Talk allowed)</source>
+        <translation>Zezwalaj na używanie tylko Push-To-Talk</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="830"></location>
-        <source>Voice transmission allowed for everyone: %1</source>
-        <translation>Transmisja głosu dozwolona dla wszystkich: %1</translation>
+        <location filename="../channeltypedlg.cpp" line="32"/>
+        <source>No audio recording allowed</source>
+        <translation>Nie zezwalaj na nagrywanie konwersacji</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="831"></location>
-        <source>Video transmission allowed for everyone: %1</source>
-        <translation>Transmisja wideo dozwolona dla wszystkich: %1</translation>
+        <location filename="../channeltypedlg.cpp" line="33"/>
+        <source>Hidden channel (invisible and only known by name)</source>
+        <translation>Kanał ukryty (niewidoczny i dostępny tylko dla użytkowników, którzy znają jego nazwę)</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="832"></location>
-        <source>Desktop transmission allowed for everyone: %1</source>
-        <translation>Transmisja pulpitu dozwolona dla wszystkich: %1</translation>
+        <location filename="../channeltypedlg.cpp" line="35"/>
+        <source>Channel Type</source>
+        <translation>Typ kanału</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="833"></location>
-        <source>Media files transmission allowed for everyone: %1</source>
-        <translation>Transmisja plików multimedialnych dozwolona dla wszystkich: %1</translation>
+        <location filename="../channeltypedlg.cpp" line="36"/>
+        <source>Select the channel types used when creating a missing channel</source>
+        <translation>Wybierz typy kanału używane przy tworzeniu brakującego kanału</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="837"></location>
-        <source>Text message transmission</source>
-        <translation>Transmisja wiadomości tekstowych</translation>
+        <location filename="../channeltypedlg.cpp" line="39"/>
+        <source>Select one or more channel types. Clear all options for a default channel.</source>
+        <translation>Wybierz co najmniej jeden typ kanału. Aby utworzyć kanał domyślny, odznacz wszystkie opcje.</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="838"></location>
-        <source>Voice transmission</source>
-        <translation>Transmisja głosu</translation>
+        <location filename="../channeltypedlg.cpp" line="87"/>
+        <source>Permanent</source>
+        <translation>Statyczny</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="839"></location>
-        <source>Video transmission</source>
-        <translation>Transmisja wideo</translation>
+        <location filename="../channeltypedlg.cpp" line="89"/>
+        <source>No interruptions</source>
+        <translation>Bez przerywania</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="840"></location>
-        <source>Desktop transmission</source>
-        <translation>Transmisja pulpitu</translation>
+        <location filename="../channeltypedlg.cpp" line="91"/>
+        <source>Classroom</source>
+        <translation>Kanał kontrolowany</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="841"></location>
-        <source>Media files transmission</source>
-        <translation>Transmisja plików multimedialnych</translation>
+        <location filename="../channeltypedlg.cpp" line="93"/>
+        <source>Operator receive only</source>
+        <translation>Odbiór tylko przez operatorów</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="960"></location>
-        <source>Text message transmission allowed: %1</source>
-        <translation>Dozwolona transmisja wiadomości tekstowych: %1</translation>
+        <location filename="../channeltypedlg.cpp" line="95"/>
+        <source>No voice activation</source>
+        <translation>Bez aktywacji głosem</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="961"></location>
-        <source>Voice transmission allowed: %1</source>
-        <translation>Dozwolona transmisja głosowa: %1</translation>
+        <location filename="../channeltypedlg.cpp" line="97"/>
+        <source>No recording</source>
+        <translation>Bez nagrywania</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="962"></location>
-        <source>Video transmission allowed: %1</source>
-        <translation>Dozwolona transmisja wideo: %1</translation>
-    </message>
-    <message>
-        <location filename="../channelstree.cpp" line="963"></location>
-        <source>Desktop transmission allowed: %1</source>
-        <translation>Dozwolona transmisja pulpitu: %1</translation>
-    </message>
-    <message>
-        <location filename="../channelstree.cpp" line="964"></location>
-        <source>Media files transmission allowed: %1</source>
-        <translation>Dozwolona transmisja plików multimedialnych: %1</translation>
-    </message>
-    <message>
-        <location filename="../channelstree.cpp" line="1144"></location>
-        <location filename="../channelstree.cpp" line="1145"></location>
+        <location filename="../channeltypedlg.cpp" line="99"/>
         <source>Hidden</source>
         <translation>Ukryty</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1157"></location>
-        <location filename="../channelstree.cpp" line="1158"></location>
-        <source>Password protected</source>
-        <translation>Zabezpieczony hasłem</translation>
+        <location filename="../channeltypedlg.cpp" line="100"/>
+        <source>Default</source>
+        <translation>Domyślny</translation>
+    </message>
+</context>
+<context>
+    <name>ChannelsTree</name>
+    <message>
+        <location filename="../channelstree.cpp" line="1189"/>
+        <source>Expanded</source>
+        <translation>Rozwinięte</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1236"></location>
+        <location filename="../channelstree.cpp" line="1189"/>
+        <source>Collapsed</source>
+        <translation>Zwinięte</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="846"/>
+        <source>Text message transmission allowed for everyone: %1</source>
+        <translation>Wysyłanie wiadomości tekstowych dozwolone dla wszystkich: %1</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="846"/>
+        <location filename="../channelstree.cpp" line="847"/>
+        <location filename="../channelstree.cpp" line="848"/>
+        <location filename="../channelstree.cpp" line="849"/>
+        <location filename="../channelstree.cpp" line="850"/>
+        <location filename="../channelstree.cpp" line="977"/>
+        <location filename="../channelstree.cpp" line="978"/>
+        <location filename="../channelstree.cpp" line="979"/>
+        <location filename="../channelstree.cpp" line="980"/>
+        <location filename="../channelstree.cpp" line="981"/>
+        <source>Yes</source>
+        <translation>Tak</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="846"/>
+        <location filename="../channelstree.cpp" line="847"/>
+        <location filename="../channelstree.cpp" line="848"/>
+        <location filename="../channelstree.cpp" line="849"/>
+        <location filename="../channelstree.cpp" line="850"/>
+        <location filename="../channelstree.cpp" line="977"/>
+        <location filename="../channelstree.cpp" line="978"/>
+        <location filename="../channelstree.cpp" line="979"/>
+        <location filename="../channelstree.cpp" line="980"/>
+        <location filename="../channelstree.cpp" line="981"/>
+        <source>No</source>
+        <translation>Nie</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="847"/>
+        <source>Voice transmission allowed for everyone: %1</source>
+        <translation>Transmisja mowy dozwolona dla wszystkich: %1</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="848"/>
+        <source>Video transmission allowed for everyone: %1</source>
+        <translation>Transmisja wideo dozwolona dla wszystkich: %1</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="849"/>
+        <source>Desktop transmission allowed for everyone: %1</source>
+        <translation>Transmisja pulpitu dozwolona dla wszystkich: %1</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="850"/>
+        <source>Media files transmission allowed for everyone: %1</source>
+        <translation>Transmisja plików multimedialnych dozwolona dla wszystkich: %1</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="854"/>
+        <source>Text message transmission</source>
+        <translation>Wysyłanie wiadomości tekstowych</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="855"/>
+        <source>Voice transmission</source>
+        <translation>Transmisja mowy</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="856"/>
+        <source>Video transmission</source>
+        <translation>Transmisja wideo</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="857"/>
+        <source>Desktop transmission</source>
+        <translation>Transmisja pulpitu</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="858"/>
+        <source>Media files transmission</source>
+        <translation>Transmisja plików multimedialnych</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="977"/>
+        <source>Text message transmission allowed: %1</source>
+        <translation>Wysyłanie wiadomości tekstowych dozwolone: %1</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="978"/>
+        <source>Voice transmission allowed: %1</source>
+        <translation>Transmisja mowy dozwolona: %1</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="979"/>
+        <source>Video transmission allowed: %1</source>
+        <translation>Transmisja wideo dozwolona: %1</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="980"/>
+        <source>Desktop transmission allowed: %1</source>
+        <translation>Transmisja pulpitu dozwolona: %1</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="981"/>
+        <source>Media files transmission allowed: %1</source>
+        <translation>Transmisja plików multimedialnych dozwolona: %1</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="1161"/>
+        <location filename="../channelstree.cpp" line="1162"/>
+        <source>Hidden</source>
+        <translation>Ukryty</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="1174"/>
+        <location filename="../channelstree.cpp" line="1175"/>
+        <source>Password protected</source>
+        <translation>Chroniony hasłem</translation>
+    </message>
+    <message>
+        <location filename="../channelstree.cpp" line="1253"/>
         <source>Unread message</source>
         <translation>Nieprzeczytana wiadomość</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1240"></location>
+        <location filename="../channelstree.cpp" line="1257"/>
         <source>Away</source>
-        <translation>Na wyjeździe</translation>
+        <translation>Zaraz wracam</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1243"></location>
+        <location filename="../channelstree.cpp" line="1260"/>
         <source>Question</source>
         <translation>Pytanie</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1247"></location>
+        <location filename="../channelstree.cpp" line="1264"/>
         <source>Speaking</source>
         <translation>Mówi</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1249"></location>
+        <location filename="../channelstree.cpp" line="1266"/>
         <source>Streaming mediafile</source>
-        <translation>Strumieniuje plik multimedialny</translation>
+        <translation>Strumieniowanie pliku multimedialnego</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1252"></location>
+        <location filename="../channelstree.cpp" line="1269"/>
         <source>Streaming mediafile (Paused)</source>
         <translation>Strumieniowanie pliku multimedialnego (wstrzymane)</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1255"></location>
+        <location filename="../channelstree.cpp" line="1272"/>
         <source>Video</source>
         <translation>Wideo</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1257"></location>
+        <location filename="../channelstree.cpp" line="1274"/>
         <source>Desktop sharing</source>
         <translation>Udostępnianie pulpitu</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1315"></location>
+        <location filename="../channelstree.cpp" line="1332"/>
         <source>Female</source>
         <translation>Kobieta</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1318"></location>
+        <location filename="../channelstree.cpp" line="1335"/>
         <source>Male</source>
         <translation>Mężczyzna</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1321"></location>
+        <location filename="../channelstree.cpp" line="1338"/>
         <source>Neutral</source>
-        <translation>Neutralny</translation>
+        <translation>Nieokreślony</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1330"></location>
+        <location filename="../channelstree.cpp" line="1347"/>
         <source>Administrator</source>
         <comment>For female</comment>
-        <translation>Administrator</translation>
+        <translation>Administratorka</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1334"></location>
+        <location filename="../channelstree.cpp" line="1351"/>
         <source>Administrator</source>
         <comment>For male and neutral</comment>
         <translation>Administrator</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1344"></location>
+        <location filename="../channelstree.cpp" line="1361"/>
         <source>Channel operator</source>
         <comment>For female</comment>
         <translation>Operatorka kanału</translation>
     </message>
     <message>
-        <location filename="../channelstree.cpp" line="1348"></location>
+        <location filename="../channelstree.cpp" line="1365"/>
         <source>Channel operator</source>
         <comment>For male and neutral</comment>
         <translation>Operator kanału</translation>
@@ -1058,73 +1152,73 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>ChatTemplatesDlg</name>
     <message>
-        <location filename="../chattemplatesdlg.ui" line="14"></location>
+        <location filename="../chattemplatesdlg.ui" line="14"/>
         <source>Edit chat templates</source>
-        <translation>Edytowanie szablonów czatów</translation>
+        <translation>Edytuj szablony czatu</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.ui" line="20"></location>
+        <location filename="../chattemplatesdlg.ui" line="20"/>
         <source>Chat Templates</source>
         <translation>Szablony czatu</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.ui" line="42"></location>
+        <location filename="../chattemplatesdlg.ui" line="42"/>
         <source>Chat Template</source>
         <translation>Szablon czatu</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.ui" line="50"></location>
-        <location filename="../chattemplatesdlg.cpp" line="72"></location>
+        <location filename="../chattemplatesdlg.ui" line="50"/>
+        <location filename="../chattemplatesdlg.cpp" line="72"/>
         <source>Template</source>
         <translation>Szablon</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.ui" line="65"></location>
+        <location filename="../chattemplatesdlg.ui" line="65"/>
         <source>&amp;Variables...</source>
         <translation>&amp;Zmienne...</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.ui" line="72"></location>
+        <location filename="../chattemplatesdlg.ui" line="72"/>
         <source>Reset to Default Value</source>
-        <translation>Zresetuj do wartości domyślnej</translation>
+        <translation>Przywróć wartość domyślną</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.ui" line="79"></location>
+        <location filename="../chattemplatesdlg.ui" line="79"/>
         <source>Reset All to Default Value</source>
-        <translation>Zresetuj wszystko do wartości domyślnej</translation>
+        <translation>Przywróć wszystkie wartości domyślne</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="33"></location>
+        <location filename="../chattemplatesdlg.cpp" line="33"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="34"></location>
+        <location filename="../chattemplatesdlg.cpp" line="34"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="72"></location>
-        <source>Template for "%1"</source>
-        <translation>Szablon dla "%1"</translation>
+        <location filename="../chattemplatesdlg.cpp" line="72"/>
+        <source>Template for &quot;%1&quot;</source>
+        <translation>Szablon dla &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="135"></location>
+        <location filename="../chattemplatesdlg.cpp" line="135"/>
         <source>Are you sure you want to restore all chat templates to default values?</source>
-        <translation>Czy na pewno chcesz przywrócić wszystkie szablony czatów do wartości domyślnych?</translation>
+        <translation>Czy na pewno chcesz przywrócić wszystkie szablony czatu do wartości domyślnych?</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="136"></location>
+        <location filename="../chattemplatesdlg.cpp" line="136"/>
         <source>&amp;Yes</source>
         <translation>&amp;Tak</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="137"></location>
+        <location filename="../chattemplatesdlg.cpp" line="137"/>
         <source>&amp;No</source>
         <translation>&amp;Nie</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="140"></location>
+        <location filename="../chattemplatesdlg.cpp" line="140"/>
         <source>Restore default values</source>
         <translation>Przywróć wartości domyślne</translation>
     </message>
@@ -1132,70 +1226,75 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>ChatTemplatesModel</name>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="207"></location>
+        <location filename="../chattemplatesdlg.cpp" line="207"/>
         <source>Type</source>
         <translation>Typ</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="208"></location>
+        <location filename="../chattemplatesdlg.cpp" line="208"/>
         <source>Template</source>
         <translation>Szablon</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="234"></location>
+        <location filename="../chattemplatesdlg.cpp" line="234"/>
         <source>Channel Message</source>
         <translation>Wiadomość na kanale</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="236"></location>
+        <location filename="../chattemplatesdlg.cpp" line="236"/>
         <source>Broadcast Message</source>
-        <translation>Wiadomość publiczna</translation>
+        <translation>Wiadomość administracyjna</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="238"></location>
+        <location filename="../chattemplatesdlg.cpp" line="238"/>
         <source>Private Message</source>
         <translation>Wiadomość prywatna</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="240"></location>
+        <location filename="../chattemplatesdlg.cpp" line="240"/>
         <source>Log Message</source>
-        <translation>Log - komunikat</translation>
+        <translation>Komunikat dziennika</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="242"></location>
+        <location filename="../chattemplatesdlg.cpp" line="242"/>
         <source>Server Name</source>
         <translation>Nazwa serwera</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="244"></location>
+        <location filename="../chattemplatesdlg.cpp" line="244"/>
         <source>Server Message of the day</source>
-        <translation>Wiadomość dnia na serwerze</translation>
+        <translation>Wiadomość powitalna serwera</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="246"></location>
+        <location filename="../chattemplatesdlg.cpp" line="246"/>
         <source>Joined Channel</source>
-        <translation>Dołączył do kanału</translation>
+        <translation>Dołączenie do kanału</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="248"></location>
+        <location filename="../chattemplatesdlg.cpp" line="248"/>
         <source>Channel topic</source>
         <translation>Temat kanału</translation>
     </message>
     <message>
-        <location filename="../chattemplatesdlg.cpp" line="250"></location>
+        <location filename="../chattemplatesdlg.cpp" line="250"/>
         <source>Channel Disk Quota</source>
-        <translation>Limit przydziału dysku kanału</translation>
+        <translation>Przydział miejsca na dysku dla kanału</translation>
     </message>
 </context>
 <context>
     <name>ChatTextEdit</name>
     <message>
-        <location filename="../chattextedit.cpp" line="294"></location>
+        <location filename="../chattextedit.cpp" line="332"/>
         <source>History</source>
         <translation>Historia</translation>
     </message>
     <message>
-        <location filename="../chattextedit.cpp" line="395"></location>
+        <location filename="../chattextedit.cpp" line="438"/>
+        <source>&amp;Reply</source>
+        <translation>&amp;Odpowiedz</translation>
+    </message>
+    <message>
+        <location filename="../chattextedit.cpp" line="442"/>
         <source>&amp;Clear</source>
         <translation>Wy&amp;czyść</translation>
     </message>
@@ -1203,123 +1302,128 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>ChatTextList</name>
     <message>
-        <location filename="../chattextlist.cpp" line="236"></location>
+        <location filename="../chattextlist.cpp" line="246"/>
         <source>History</source>
         <translation>Historia</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="122"></location>
+        <location filename="../chattextlist.cpp" line="130"/>
         <source>Server Name: %1</source>
         <translation>Nazwa serwera: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="121"></location>
-        <location filename="../chattextlist.cpp" line="132"></location>
+        <location filename="../chattextlist.cpp" line="129"/>
+        <location filename="../chattextlist.cpp" line="140"/>
         <source>Server</source>
         <translation>Serwer</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="133"></location>
+        <location filename="../chattextlist.cpp" line="141"/>
         <source>Message of the Day: %1</source>
-        <translation>Wiadomość dnia: %1</translation>
+        <translation>Wiadomość powitalna: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="153"></location>
+        <location filename="../chattextlist.cpp" line="161"/>
         <source>Joined channel %1</source>
         <translation>Dołączono do kanału %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="152"></location>
-        <location filename="../chattextlist.cpp" line="161"></location>
-        <location filename="../chattextlist.cpp" line="168"></location>
+        <location filename="../chattextlist.cpp" line="160"/>
+        <location filename="../chattextlist.cpp" line="169"/>
+        <location filename="../chattextlist.cpp" line="176"/>
         <source>Channel</source>
         <translation>Kanał</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="162"></location>
+        <location filename="../chattextlist.cpp" line="170"/>
         <source>Topic: %1</source>
         <translation>Temat: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="169"></location>
+        <location filename="../chattextlist.cpp" line="177"/>
         <source>Disk quota: %1</source>
-        <translation>Przydział dysku: %1</translation>
+        <translation>Miejsce na dysku: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="204"></location>
+        <location filename="../chattextlist.cpp" line="212"/>
         <source>You</source>
         <translation>Ty</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="219"></location>
+        <location filename="../chattextlist.cpp" line="229"/>
         <source>System</source>
         <translation>System</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="391"></location>
+        <location filename="../chattextlist.cpp" line="403"/>
+        <source>&amp;Reply</source>
+        <translation>&amp;Odpowiedz</translation>
+    </message>
+    <message>
+        <location filename="../chattextlist.cpp" line="404"/>
         <source>&amp;Copy</source>
         <translation>&amp;Kopiuj</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="392"></location>
+        <location filename="../chattextlist.cpp" line="405"/>
         <source>C&amp;opy Content Only</source>
         <translation>&amp;Kopiuj tylko treść</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="393"></location>
+        <location filename="../chattextlist.cpp" line="406"/>
         <source>View &amp;Details...</source>
         <translation>Zobacz &amp;szczegóły...</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="397"></location>
+        <location filename="../chattextlist.cpp" line="410"/>
         <source>Copy &amp;All</source>
         <translation>Skopiuj &amp;wszystko</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="398"></location>
+        <location filename="../chattextlist.cpp" line="411"/>
         <source>C&amp;lear</source>
-        <translation>&amp;wyczyść</translation>
+        <translation>&amp;Wyczyść</translation>
     </message>
 </context>
 <context>
     <name>CustomCmdLimitDialog</name>
     <message>
-        <location filename="../useraccountdlg.cpp" line="455"></location>
+        <location filename="../useraccountdlg.cpp" line="455"/>
         <source>Command Limit: </source>
         <translation>Limit poleceń: </translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="456"></location>
+        <location filename="../useraccountdlg.cpp" line="456"/>
         <source>Command Limit</source>
         <translation>Limit poleceń</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="462"></location>
+        <location filename="../useraccountdlg.cpp" line="462"/>
         <source>Interval: </source>
-        <translation>Interwał: </translation>
+        <translation>Odstęp: </translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="463"></location>
+        <location filename="../useraccountdlg.cpp" line="463"/>
         <source>sec</source>
         <translation>sek</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="464"></location>
+        <location filename="../useraccountdlg.cpp" line="464"/>
         <source>Interval</source>
         <translation>Okres</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="468"></location>
+        <location filename="../useraccountdlg.cpp" line="468"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="469"></location>
+        <location filename="../useraccountdlg.cpp" line="469"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="475"></location>
+        <location filename="../useraccountdlg.cpp" line="475"/>
         <source>Set Command Limits</source>
         <translation>Konfiguracja limitów poleceń</translation>
     </message>
@@ -1327,47 +1431,47 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>CustomVideoFmtDlg</name>
     <message>
-        <location filename="../customvideofmt.ui" line="14"></location>
+        <location filename="../customvideofmt.ui" line="14"/>
         <source>Custom Video Format</source>
         <translation>Niestandardowy format wideo</translation>
     </message>
     <message>
-        <location filename="../customvideofmt.ui" line="20"></location>
+        <location filename="../customvideofmt.ui" line="20"/>
         <source>Video Format</source>
         <translation>Format wideo</translation>
     </message>
     <message>
-        <location filename="../customvideofmt.ui" line="28"></location>
+        <location filename="../customvideofmt.ui" line="28"/>
         <source>Video Resolution</source>
         <translation>Rozdzielczość wideo</translation>
     </message>
     <message>
-        <location filename="../customvideofmt.ui" line="51"></location>
+        <location filename="../customvideofmt.ui" line="51"/>
         <source>640</source>
         <translation>640</translation>
     </message>
     <message>
-        <location filename="../customvideofmt.ui" line="68"></location>
+        <location filename="../customvideofmt.ui" line="68"/>
         <source>480</source>
         <translation>480</translation>
     </message>
     <message>
-        <location filename="../customvideofmt.ui" line="75"></location>
+        <location filename="../customvideofmt.ui" line="75"/>
         <source>FPS</source>
         <translation>FPS</translation>
     </message>
     <message>
-        <location filename="../customvideofmt.ui" line="85"></location>
+        <location filename="../customvideofmt.ui" line="85"/>
         <source>10</source>
         <translation>10</translation>
     </message>
     <message>
-        <location filename="../customvideofmtdlg.cpp" line="28"></location>
+        <location filename="../customvideofmtdlg.cpp" line="28"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../customvideofmtdlg.cpp" line="29"></location>
+        <location filename="../customvideofmtdlg.cpp" line="29"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
@@ -1375,105 +1479,105 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>DesktopAccessDlg</name>
     <message>
-        <location filename="../desktopaccess.ui" line="14"></location>
+        <location filename="../desktopaccess.ui" line="14"/>
         <source>Safe List For Automatic Desktop Access</source>
-        <translation>Lista kontrolna dla automatycznego udostępniania pulpitu</translation>
+        <translation>Lista zaufanych dla automatycznego dostępu do pulpitu</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="22"></location>
+        <location filename="../desktopaccess.ui" line="22"/>
         <source>Safe List For Desktop Access</source>
-        <translation>Lista kontrolna dla udostępniania pulpitu</translation>
+        <translation>Lista zaufanych dla dostępu do pulpitu</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="33"></location>
+        <location filename="../desktopaccess.ui" line="33"/>
         <source>&amp;Delete</source>
         <translation>&amp;Usuń</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="60"></location>
+        <location filename="../desktopaccess.ui" line="60"/>
         <source>Desktop Access Entry</source>
         <translation>Konfiguracja dostępu do pulpitu</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="66"></location>
-        <source>Here it is possible to automatically give desktop access to a selected group of users on a server. This way it is not required to click "Allow Desktop Access" every time a user logs on.</source>
-        <translation>Tutaj jest możliwe automatyczne nadanie dostępu do pulpitu wybranym grupom użytkowników na serwerze. To spowoduje, że nie będzie wymagane klikanie "Zezwól na dostęp do pulpitu" za każdym razem gdy użytkownik się zaloguje.</translation>
+        <location filename="../desktopaccess.ui" line="66"/>
+        <source>Here it is possible to automatically give desktop access to a selected group of users on a server. This way it is not required to click &quot;Allow Desktop Access&quot; every time a user logs on.</source>
+        <translation>Możesz automatycznie zezwalać wybranym użytkownikom serwera na dostęp do pulpitu. Dzięki temu nie trzeba wybierać opcji „Zezwól na dostęp do pulpitu” za każdym razem, gdy użytkownik się zaloguje.</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="78"></location>
+        <location filename="../desktopaccess.ui" line="78"/>
         <source>Host IP-address</source>
-        <translation>Adres ip serwera</translation>
+        <translation>Adres IP serwera</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="91"></location>
+        <location filename="../desktopaccess.ui" line="91"/>
         <source>TCP port</source>
-        <translation>port TCP</translation>
+        <translation>Port TCP</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="115"></location>
+        <location filename="../desktopaccess.ui" line="115"/>
         <source>Enable desktop access to all users in channel</source>
-        <translation>Włącz dostęp do pulpitu dla wszystkich użytkowników na kanale</translation>
+        <translation>Zezwalaj na dostęp do pulpitu wszystkim użytkownikom kanału</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="135"></location>
+        <location filename="../desktopaccess.ui" line="135"/>
         <source>&amp;Add</source>
         <translation>&amp;Dodaj</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="142"></location>
+        <location filename="../desktopaccess.ui" line="142"/>
         <source>&amp;Remove</source>
         <translation>U&amp;suń</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="153"></location>
+        <location filename="../desktopaccess.ui" line="153"/>
         <source>Enable desktop access to users with username</source>
-        <translation>Włącz dostęp do pulpitu dla użytkownika o nazwie</translation>
+        <translation>Zezwalaj na dostęp do pulpitu użytkownikom o podanych nazwach</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="179"></location>
+        <location filename="../desktopaccess.ui" line="179"/>
         <source>A&amp;dd</source>
         <translation>D&amp;odaj</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="186"></location>
+        <location filename="../desktopaccess.ui" line="186"/>
         <source>R&amp;emove</source>
         <translation>Usu&amp;ń</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="197"></location>
+        <location filename="../desktopaccess.ui" line="197"/>
         <source>&amp;Clear</source>
         <translation>&amp;Wyczyść</translation>
     </message>
     <message>
-        <location filename="../desktopaccess.ui" line="217"></location>
+        <location filename="../desktopaccess.ui" line="217"/>
         <source>Add to &amp;Safe List</source>
         <translation>Dod&amp;aj do listy zaufanych</translation>
     </message>
     <message>
-        <location filename="../desktopaccessdlg.cpp" line="28"></location>
+        <location filename="../desktopaccessdlg.cpp" line="28"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../desktopaccessdlg.cpp" line="29"></location>
+        <location filename="../desktopaccessdlg.cpp" line="29"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../desktopaccessdlg.cpp" line="113"></location>
+        <location filename="../desktopaccessdlg.cpp" line="113"/>
         <source>Missing fields</source>
         <translation>Brakujące pola</translation>
     </message>
     <message>
-        <location filename="../desktopaccessdlg.cpp" line="114"></location>
-        <source>Please fill the field 'Host IP-address'</source>
-        <translation>Proszę wypełnić pole 'Adres IP serwera'</translation>
+        <location filename="../desktopaccessdlg.cpp" line="114"/>
+        <source>Please fill the field &apos;Host IP-address&apos;</source>
+        <translation>Wypełnij pole „Adres IP serwera”</translation>
     </message>
 </context>
 <context>
     <name>DesktopGridWidget</name>
     <message>
-        <location filename="../desktopgridwidget.cpp" line="28"></location>
+        <location filename="../desktopgridwidget.cpp" line="28"/>
         <source>No active desktop sessions</source>
         <translation>Brak aktywnych sesji pulpitu</translation>
     </message>
@@ -1481,223 +1585,223 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>DesktopShareDlg</name>
     <message>
-        <location filename="../desktopshare.ui" line="14"></location>
+        <location filename="../desktopshare.ui" line="14"/>
         <source>Desktop Sharing</source>
-        <translation>Udostępnienie puplitu</translation>
+        <translation>Udostępnianie pulpitu</translation>
     </message>
     <message>
-        <location filename="../desktopshare.ui" line="20"></location>
+        <location filename="../desktopshare.ui" line="20"/>
         <source>Window to Share</source>
-        <translation>Udostępnienie okna</translation>
+        <translation>Okno, które ma być udostępnione</translation>
     </message>
     <message>
-        <location filename="../desktopshare.ui" line="26"></location>
+        <location filename="../desktopshare.ui" line="26"/>
         <source>Share entire desktop</source>
-        <translation>Cały pulpit</translation>
+        <translation>Udostępnij cały pulpit</translation>
     </message>
     <message>
-        <location filename="../desktopshare.ui" line="36"></location>
+        <location filename="../desktopshare.ui" line="36"/>
         <source>Share active window</source>
-        <translation>Aktywne okno</translation>
+        <translation>Udostępnij aktywne okno</translation>
     </message>
     <message>
-        <location filename="../desktopshare.ui" line="45"></location>
+        <location filename="../desktopshare.ui" line="45"/>
         <source>Share specific window</source>
-        <translation>Wybrane okno</translation>
+        <translation>Udostępnij konkretne okno</translation>
     </message>
     <message>
-        <location filename="../desktopshare.ui" line="70"></location>
+        <location filename="../desktopshare.ui" line="70"/>
         <source>Shared Window Look</source>
         <translation>Wygląd udostępnionego okna</translation>
     </message>
     <message>
-        <location filename="../desktopshare.ui" line="78"></location>
+        <location filename="../desktopshare.ui" line="78"/>
         <source>Color mode</source>
-        <translation>Głębia koloru</translation>
+        <translation>Tryb koloru</translation>
     </message>
     <message>
-        <location filename="../desktopshare.ui" line="108"></location>
+        <location filename="../desktopshare.ui" line="108"/>
         <source>Update interval</source>
-        <translation>Czas odświeżania</translation>
+        <translation>Automatycznie odświeżaj udostępniany obraz</translation>
     </message>
     <message>
-        <location filename="../desktopshare.ui" line="140"></location>
+        <location filename="../desktopshare.ui" line="140"/>
         <source>msec</source>
         <translation>ms</translation>
     </message>
     <message>
-        <location filename="../desktopshare.ui" line="162"></location>
+        <location filename="../desktopshare.ui" line="162"/>
         <source>Share desktop cursor</source>
         <translation>Udostępnij kursor myszy</translation>
     </message>
     <message>
-        <location filename="../desktopsharedlg.cpp" line="48"></location>
+        <location filename="../desktopsharedlg.cpp" line="48"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../desktopsharedlg.cpp" line="49"></location>
+        <location filename="../desktopsharedlg.cpp" line="49"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../desktopsharedlg.cpp" line="156"></location>
+        <location filename="../desktopsharedlg.cpp" line="156"/>
         <source>Low (8-bit colors)</source>
-        <translation>Niska (8 bit)</translation>
+        <translation>Niska (8-bitowe kolory)</translation>
     </message>
     <message>
-        <location filename="../desktopsharedlg.cpp" line="157"></location>
+        <location filename="../desktopsharedlg.cpp" line="157"/>
         <source>Medium (16-bit colors)</source>
-        <translation>Średnia (16 bit)</translation>
+        <translation>Średnia (16-bitowe kolory)</translation>
     </message>
     <message>
-        <location filename="../desktopsharedlg.cpp" line="158"></location>
+        <location filename="../desktopsharedlg.cpp" line="158"/>
         <source>High (24-bit colors)</source>
-        <translation>Wysoka (24 bit)</translation>
+        <translation>Wysoka (24-bitowe kolory)</translation>
     </message>
     <message>
-        <location filename="../desktopsharedlg.cpp" line="159"></location>
+        <location filename="../desktopsharedlg.cpp" line="159"/>
         <source>Maximum (32-bit colors)</source>
-        <translation>Maksymalna (32 bit)</translation>
+        <translation>Maksymalna (32-bitowe kolory)</translation>
     </message>
 </context>
 <context>
     <name>EncryptionSetupDlg</name>
     <message>
-        <location filename="../encryptionsetupdlg.ui" line="14"></location>
+        <location filename="../encryptionsetupdlg.ui" line="14"/>
         <source>Setup Encryption</source>
         <translation>Konfiguracja szyfrowania</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.ui" line="20"></location>
+        <location filename="../encryptionsetupdlg.ui" line="20"/>
         <source>Client Encryption Settings</source>
         <translation>Ustawienia szyfrowania klienta</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.ui" line="26"></location>
+        <location filename="../encryptionsetupdlg.ui" line="26"/>
         <source>Certificate Authority (CA)</source>
         <translation>Urząd certyfikacji (CA)</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.ui" line="48"></location>
-        <location filename="../encryptionsetupdlg.ui" line="63"></location>
-        <location filename="../encryptionsetupdlg.ui" line="102"></location>
-        <location filename="../encryptionsetupdlg.ui" line="117"></location>
-        <location filename="../encryptionsetupdlg.ui" line="156"></location>
-        <location filename="../encryptionsetupdlg.ui" line="171"></location>
+        <location filename="../encryptionsetupdlg.ui" line="48"/>
+        <location filename="../encryptionsetupdlg.ui" line="63"/>
+        <location filename="../encryptionsetupdlg.ui" line="102"/>
+        <location filename="../encryptionsetupdlg.ui" line="117"/>
+        <location filename="../encryptionsetupdlg.ui" line="156"/>
+        <location filename="../encryptionsetupdlg.ui" line="171"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.ui" line="56"></location>
-        <location filename="../encryptionsetupdlg.ui" line="110"></location>
-        <location filename="../encryptionsetupdlg.ui" line="164"></location>
+        <location filename="../encryptionsetupdlg.ui" line="56"/>
+        <location filename="../encryptionsetupdlg.ui" line="110"/>
+        <location filename="../encryptionsetupdlg.ui" line="164"/>
         <source>Browse</source>
         <translation>Przeglądaj</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.ui" line="71"></location>
-        <location filename="../encryptionsetupdlg.ui" line="125"></location>
-        <location filename="../encryptionsetupdlg.ui" line="179"></location>
+        <location filename="../encryptionsetupdlg.ui" line="71"/>
+        <location filename="../encryptionsetupdlg.ui" line="125"/>
+        <location filename="../encryptionsetupdlg.ui" line="179"/>
         <source>Reset</source>
-        <translation>Resetuj</translation>
+        <translation>Zresetuj</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.ui" line="80"></location>
+        <location filename="../encryptionsetupdlg.ui" line="80"/>
         <source>Client certificate</source>
         <translation>Certyfikat klienta</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.ui" line="134"></location>
+        <location filename="../encryptionsetupdlg.ui" line="134"/>
         <source>Client private key</source>
         <translation>Klucz prywatny klienta</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.ui" line="188"></location>
+        <location filename="../encryptionsetupdlg.ui" line="188"/>
         <source>Verify server certificate</source>
-        <translation>Weryfikuj certyfikatu serwera</translation>
+        <translation>Weryfikuj certyfikat serwera</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="77"></location>
-        <location filename="../encryptionsetupdlg.cpp" line="120"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="77"/>
+        <location filename="../encryptionsetupdlg.cpp" line="120"/>
         <source>Issuer: %1</source>
         <translation>Wystawca: %1</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="78"></location>
-        <location filename="../encryptionsetupdlg.cpp" line="121"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="78"/>
+        <location filename="../encryptionsetupdlg.cpp" line="121"/>
         <source>Subject: %1</source>
         <translation>Podmiot: %1</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="79"></location>
-        <location filename="../encryptionsetupdlg.cpp" line="122"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="79"/>
+        <location filename="../encryptionsetupdlg.cpp" line="122"/>
         <source>Effective date: %1</source>
-        <translation>Data wejścia w życie: %1</translation>
+        <translation>Początek ważności: %1</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="80"></location>
-        <location filename="../encryptionsetupdlg.cpp" line="123"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="80"/>
+        <location filename="../encryptionsetupdlg.cpp" line="123"/>
         <source>Expiration date: %1</source>
-        <translation>Data ważności: %1</translation>
+        <translation>Koniec ważności: %1</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="92"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="92"/>
         <source>Certificate Authority (*.cer)</source>
-        <translation>Urząd certyfikacji (*.cer)</translation>
+        <translation>Certyfikat urzędu certyfikacji (*.cer)</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="106"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="106"/>
         <source>Setup Certificate Authority</source>
-        <translation>Konfiguracja urzędu certyfikacji</translation>
+        <translation>Wybierz certyfikat urzędu certyfikacji</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="107"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="107"/>
         <source>The file %1 does not contain a valid certificate authority</source>
-        <translation>Plik %1 nie zawiera ważnego urzędu certyfikacji</translation>
+        <translation>Plik %1 nie zawiera prawidłowego certyfikatu urzędu certyfikacji</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="135"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="135"/>
         <source>Client Certificate (*.pem)</source>
         <translation>Certyfikat klienta (*.pem)</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="149"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="149"/>
         <source>Setup Client Certificate</source>
         <translation>Konfiguracja certyfikatu klienta</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="150"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="150"/>
         <source>The file %1 does not contain a valid client certificate</source>
         <translation>Plik %1 nie zawiera ważnego certyfikatu klienta</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="163"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="163"/>
         <source>RSA encryption</source>
         <translation>Szyfrowanie RSA</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="165"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="165"/>
         <source>Private key: %1 bits</source>
-        <translation>Klucz prywatny: %1 bits</translation>
+        <translation>Klucz prywatny: %1 bitów</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="177"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="177"/>
         <source>Client Private Key (*.pem)</source>
         <translation>Klucz prywatny klienta (*.pem)</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="191"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="191"/>
         <source>Setup Client Private Key</source>
         <translation>Konfiguracja klucza prywatnego klienta</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="192"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="192"/>
         <source>The file %1 does not contain a valid client private key</source>
-        <translation>Plik %1 d nie zawiera prawidłowego klucza prywatnego klienta</translation>
+        <translation>Plik %1 nie zawiera prawidłowego klucza prywatnego klienta</translation>
     </message>
     <message>
-        <location filename="../encryptionsetupdlg.cpp" line="201"></location>
+        <location filename="../encryptionsetupdlg.cpp" line="201"/>
         <source>Open File</source>
         <translation>Otwórz plik</translation>
     </message>
@@ -1705,91 +1809,91 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>FileTransferDlg</name>
     <message>
-        <location filename="../filetransfer.ui" line="14"></location>
-        <location filename="../filetransferdlg.cpp" line="67"></location>
+        <location filename="../filetransfer.ui" line="14"/>
+        <location filename="../filetransferdlg.cpp" line="67"/>
         <source>File Transfer</source>
         <translation>Transfer pliku</translation>
     </message>
     <message>
-        <location filename="../filetransfer.ui" line="25"></location>
+        <location filename="../filetransfer.ui" line="25"/>
         <source>Filename:</source>
         <translation>Nazwa pliku:</translation>
     </message>
     <message>
-        <location filename="../filetransfer.ui" line="45"></location>
+        <location filename="../filetransfer.ui" line="45"/>
         <source>File size:</source>
         <translation>Rozmiar pliku:</translation>
     </message>
     <message>
-        <location filename="../filetransfer.ui" line="62"></location>
+        <location filename="../filetransfer.ui" line="62"/>
         <source>Throughput:</source>
-        <translation>Szybkość transferu:</translation>
+        <translation>Przepływność:</translation>
     </message>
     <message>
-        <location filename="../filetransfer.ui" line="79"></location>
+        <location filename="../filetransfer.ui" line="79"/>
         <source>Destination:</source>
         <translation>Cel:</translation>
     </message>
     <message>
-        <location filename="../filetransfer.ui" line="109"></location>
+        <location filename="../filetransfer.ui" line="109"/>
         <source>Transfer progress</source>
         <translation>Postęp transferu</translation>
     </message>
     <message>
-        <location filename="../filetransfer.ui" line="136"></location>
+        <location filename="../filetransfer.ui" line="136"/>
         <source>C&amp;lose when completed</source>
-        <translation>&amp;Zamknij po zakończeniu</translation>
+        <translation>&amp;Zamknij to okno po ukończeniu</translation>
     </message>
     <message>
-        <location filename="../filetransfer.ui" line="156"></location>
+        <location filename="../filetransfer.ui" line="156"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../filetransfer.ui" line="163"></location>
+        <location filename="../filetransfer.ui" line="163"/>
         <source>&amp;Open</source>
         <translation>&amp;Otwórz</translation>
     </message>
     <message>
-        <location filename="../filetransferdlg.cpp" line="68"></location>
+        <location filename="../filetransferdlg.cpp" line="68"/>
         <source>File transfer failed.</source>
         <translation>Transfer pliku nie powiódł się.</translation>
     </message>
     <message>
-        <location filename="../filetransferdlg.cpp" line="103"></location>
+        <location filename="../filetransferdlg.cpp" line="103"/>
         <source>%1/second, last second %2</source>
-        <translation>%1/sekunda, ostatnia sekunda %2</translation>
+        <translation>%1/s, w ostatniej sekundzie: %2</translation>
     </message>
     <message>
-        <location filename="../filetransferdlg.cpp" line="130"></location>
+        <location filename="../filetransferdlg.cpp" line="130"/>
         <source>&amp;Close</source>
         <translation>&amp;Zamknij</translation>
     </message>
     <message>
-        <location filename="../filetransferdlg.cpp" line="155"></location>
-        <source>Unable to open "%1". File does not have a default file association</source>
-        <translation>Nie można otworzyć "%1". Plik nie posiada przypisanego domyślnego programu do obsługi</translation>
+        <location filename="../filetransferdlg.cpp" line="155"/>
+        <source>Unable to open &quot;%1&quot;. File does not have a default file association</source>
+        <translation>Nie można otworzyć pliku „%1”. Nie przypisano domyślnego programu do obsługi tego typu plików.</translation>
     </message>
 </context>
 <context>
     <name>FilesModel</name>
     <message>
-        <location filename="../filesmodel.cpp" line="37"></location>
+        <location filename="../filesmodel.cpp" line="37"/>
         <source>Name</source>
         <translation>Nazwa</translation>
     </message>
     <message>
-        <location filename="../filesmodel.cpp" line="38"></location>
+        <location filename="../filesmodel.cpp" line="38"/>
         <source>Size</source>
         <translation>Rozmiar</translation>
     </message>
     <message>
-        <location filename="../filesmodel.cpp" line="39"></location>
+        <location filename="../filesmodel.cpp" line="39"/>
         <source>Owner</source>
         <translation>Właściciel</translation>
     </message>
     <message>
-        <location filename="../filesmodel.cpp" line="40"></location>
+        <location filename="../filesmodel.cpp" line="40"/>
         <source>Date</source>
         <translation>Data</translation>
     </message>
@@ -1797,128 +1901,128 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>GenTTFileDlg</name>
     <message>
-        <location filename="../generatettfile.ui" line="14"></location>
+        <location filename="../generatettfile.ui" line="14"/>
         <source>Generate .tt File</source>
-        <translation>Generuj plik .tt</translation>
+        <translation>Utwórz plik ustawień .tt</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="22"></location>
-        <location filename="../generatettfile.ui" line="25"></location>
+        <location filename="../generatettfile.ui" line="22"/>
+        <location filename="../generatettfile.ui" line="25"/>
         <source>Authentication (optional)</source>
         <translation>Uwierzytelnianie (opcjonalne)</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="31"></location>
+        <location filename="../generatettfile.ui" line="31"/>
         <source>Username</source>
         <translation>Nazwa użytkownika</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="44"></location>
+        <location filename="../generatettfile.ui" line="44"/>
         <source>Password</source>
         <translation>Hasło</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="79"></location>
+        <location filename="../generatettfile.ui" line="79"/>
         <source>Client settings</source>
         <translation>Ustawienia klienta</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="85"></location>
-        <source>Override client's predefined settings</source>
-        <translation>Nadpisz predefiniowane ustawienia klienta</translation>
+        <location filename="../generatettfile.ui" line="85"/>
+        <source>Override client&apos;s predefined settings</source>
+        <translation>Zastąp ustawienia klienta ustawieniami z tego pliku</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="94"></location>
+        <location filename="../generatettfile.ui" line="94"/>
         <source>User Settings</source>
         <translation>Ustawienia użytkownika</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="102"></location>
+        <location filename="../generatettfile.ui" line="102"/>
         <source>Nickname</source>
         <translation>Nick</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="119"></location>
+        <location filename="../generatettfile.ui" line="119"/>
         <source>Status Message</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="143"></location>
+        <location filename="../generatettfile.ui" line="143"/>
         <source>Gender</source>
         <translation>Płeć</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="178"></location>
+        <location filename="../generatettfile.ui" line="178"/>
         <source>Male</source>
-        <translation>M</translation>
+        <translation>Mężczyzna</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="191"></location>
+        <location filename="../generatettfile.ui" line="191"/>
         <source>Female</source>
-        <translation>K</translation>
+        <translation>Kobieta</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="201"></location>
+        <location filename="../generatettfile.ui" line="201"/>
         <source>Neutral</source>
-        <translation>Neutralny</translation>
+        <translation>Nieokreślony</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="226"></location>
+        <location filename="../generatettfile.ui" line="226"/>
         <source>Voice Transmission Mode</source>
-        <translation>Tryb transmisji głosu</translation>
+        <translation>Tryb transmisji mowy</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="241"></location>
+        <location filename="../generatettfile.ui" line="241"/>
         <source>Push To Talk</source>
-        <translation>Naciśnij aby mówić</translation>
+        <translation>Klawisz naciśnij i mów</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="251"></location>
+        <location filename="../generatettfile.ui" line="251"/>
         <source>&amp;Setup Keys</source>
         <translation>&amp;Ustaw klawisze</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="258"></location>
+        <location filename="../generatettfile.ui" line="258"/>
         <source>Key Combination</source>
-        <translation>Kombinacja klawiszy</translation>
+        <translation>Skrót klawiszowy</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="281"></location>
+        <location filename="../generatettfile.ui" line="281"/>
         <source>Voice activated</source>
         <translation>Aktywacja głosem</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="301"></location>
+        <location filename="../generatettfile.ui" line="301"/>
         <source>Video Codec Settings</source>
         <translation>Ustawienia kodeka wideo</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="304"></location>
+        <location filename="../generatettfile.ui" line="304"/>
         <source>Video Capture Settings</source>
         <translation>Ustawienia przechwytywania wideo</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="313"></location>
+        <location filename="../generatettfile.ui" line="313"/>
         <source>Video Resolution</source>
         <translation>Rozdzielczość wideo</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="330"></location>
+        <location filename="../generatettfile.ui" line="330"/>
         <source>Codec</source>
         <translation>Kodek</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="353"></location>
+        <location filename="../generatettfile.ui" line="353"/>
         <source>Bitrate</source>
-        <translation>Przepływność</translation>
+        <translation>Bitrate</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="445"></location>
+        <location filename="../generatettfile.ui" line="445"/>
         <source>&amp;Save .tt File</source>
         <translation>Zapi&amp;sz plik .tt</translation>
     </message>
     <message>
-        <location filename="../generatettfile.ui" line="452"></location>
+        <location filename="../generatettfile.ui" line="452"/>
         <source>&amp;Close</source>
         <translation>&amp;Zamknij</translation>
     </message>
@@ -1926,30 +2030,30 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>GenerateTTFileDlg</name>
     <message>
-        <location filename="../generatettfiledlg.cpp" line="66"></location>
-        <location filename="../generatettfiledlg.cpp" line="77"></location>
+        <location filename="../generatettfiledlg.cpp" line="66"/>
+        <location filename="../generatettfiledlg.cpp" line="77"/>
         <source>Any</source>
         <translation>Dowolny</translation>
     </message>
     <message>
-        <location filename="../generatettfiledlg.cpp" line="154"></location>
-        <location filename="../generatettfiledlg.cpp" line="201"></location>
-        <location filename="../generatettfiledlg.cpp" line="209"></location>
+        <location filename="../generatettfiledlg.cpp" line="154"/>
+        <location filename="../generatettfiledlg.cpp" line="201"/>
+        <location filename="../generatettfiledlg.cpp" line="209"/>
         <source>Save File</source>
-        <translation>Zapisz do pliku</translation>
+        <translation>Zapisz plik</translation>
     </message>
     <message>
-        <location filename="../generatettfiledlg.cpp" line="154"></location>
+        <location filename="../generatettfiledlg.cpp" line="154"/>
         <source>Unable to save file %1</source>
         <translation>Nie można zapisać pliku %1</translation>
     </message>
     <message>
-        <location filename="../generatettfiledlg.cpp" line="202"></location>
+        <location filename="../generatettfiledlg.cpp" line="202"/>
         <source>%1 File (*%1)</source>
-        <translation>%1 plik (*%1)</translation>
+        <translation>Plik %1 (*%1)</translation>
     </message>
     <message>
-        <location filename="../generatettfiledlg.cpp" line="209"></location>
+        <location filename="../generatettfiledlg.cpp" line="209"/>
         <source>Unable to save file</source>
         <translation>Nie można zapisać pliku</translation>
     </message>
@@ -1957,76 +2061,76 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>KeyCompDlg</name>
     <message>
-        <location filename="../keycomp.ui" line="20"></location>
-        <location filename="../keycompdlg.cpp" line="54"></location>
+        <location filename="../keycomp.ui" line="20"/>
+        <location filename="../keycompdlg.cpp" line="66"/>
         <source>Key Combination</source>
-        <translation>Kombinacja klawiszy</translation>
+        <translation>Skrót klawiszowy</translation>
     </message>
     <message>
-        <location filename="../keycomp.ui" line="29"></location>
+        <location filename="../keycomp.ui" line="29"/>
         <source>Setup Hotkey</source>
         <translation>Ustawienia skrótu klawiszowego</translation>
     </message>
     <message>
-        <location filename="../keycomp.ui" line="35"></location>
+        <location filename="../keycomp.ui" line="35"/>
         <source>Hold down the keys which should be used as a hot key. Modifier keys like Shift, Ctrl and Alt can be used in combination with other keys</source>
-        <translation>Przytrzymaj klawisze do skrótu. Shift Ctrl Alt mogą zostać użyte w kombinacjach</translation>
+        <translation>Przytrzymaj klawisze, których chcesz używać jako skrótu. Klawisze Shift, Ctrl i Alt można łączyć z innymi klawiszami.</translation>
     </message>
     <message>
-        <location filename="../keycomp.ui" line="47"></location>
+        <location filename="../keycomp.ui" line="47"/>
         <source>Current key combination</source>
-        <translation>Aktualna kombinacja klawiszy</translation>
+        <translation>Obecna kombinacja klawiszy</translation>
     </message>
     <message>
-        <location filename="../keycomp.ui" line="69"></location>
+        <location filename="../keycomp.ui" line="69"/>
         <source>This dialog closes when you have released all keys</source>
-        <translation>To okno zniknie gdy puścisz wszystkie klawisze</translation>
+        <translation>To okno zamknie się po zwolnieniu wszystkich klawiszy</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="40"></location>
+        <location filename="../keycompdlg.cpp" line="56"/>
         <source>Setup Hotkey: %1</source>
         <translation>Ustaw skrót klawiszowy: %1</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="55"></location>
+        <location filename="../keycompdlg.cpp" line="67"/>
         <source>Modifiers (Option, Control, Command and Shift) must be used in combination with other keys.</source>
-        <translation>Klawisze typu Ctrl Shift Alt itp muszą zostać użyte z innymi klawiszami.</translation>
+        <translation>Klawisze Option, Control, Command i Shift muszą być używane razem z innymi klawiszami.</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="237"></location>
+        <location filename="../keycompdlg.cpp" line="314"/>
         <source>Invalid key combination</source>
         <translation>Zła kombinacja klawiszy</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="238"></location>
+        <location filename="../keycompdlg.cpp" line="315"/>
         <source>macOS does not support only modifier keys, i.e. Cmd, Option and Shift must be used in combination with other non-modifier keys.</source>
-        <translation>macOS nie wspiera używania pojedynczego klawisza specjalnego np. Cmd, Option lub Shift jako kombinacji skrótu. Należy użyć połączenia klawisza specjalnego ze zwykłym np. Cmd+G.</translation>
+        <translation>macOS nie obsługuje skrótów złożonych wyłącznie z klawiszy modyfikujących. Cmd, Option i Shift muszą być używane razem z innymi klawiszami.</translation>
     </message>
 </context>
 <context>
     <name>LoginInfoDialog</name>
     <message>
-        <location filename="../utilui.cpp" line="679"></location>
+        <location filename="../utilui.cpp" line="717"/>
         <source>Username:</source>
         <translation>Nazwa użytkownika:</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="684"></location>
+        <location filename="../utilui.cpp" line="722"/>
         <source>Password:</source>
         <translation>Hasło:</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="690"></location>
+        <location filename="../utilui.cpp" line="728"/>
         <source>Show password</source>
         <translation>Pokaż hasło</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="695"></location>
+        <location filename="../utilui.cpp" line="733"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="696"></location>
+        <location filename="../utilui.cpp" line="734"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
@@ -2034,2914 +2138,2839 @@ p, li { white-space: pre-wrap; }
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../mainwindow.cpp" line="1062"></location>
-        <location filename="../mainwindow.cpp" line="2109"></location>
+        <location filename="../mainwindow.cpp" line="1183"/>
         <source>Failed to connect to %1 TCP port %2 UDP port %3</source>
-        <translation>Błąd połączenia z %1 port TCP %2 port UDP %3</translation>
+        <translation>Nie można połączyć się z %1 port TCP %2 port UDP %3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1078"></location>
-        <location filename="../mainwindow.cpp" line="1082"></location>
+        <location filename="../mainwindow.cpp" line="1199"/>
+        <location filename="../mainwindow.cpp" line="1203"/>
         <source>Connection lost to %1 TCP port %2 UDP port %3</source>
         <translation>Utracono połączenie z %1 port TCP %2 port UDP %3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3144"></location>
-        <location filename="../mainwindow.cpp" line="3156"></location>
+        <location filename="../mainwindow.cpp" line="3295"/>
+        <location filename="../mainwindow.cpp" line="3307"/>
         <source>Joined channel %1</source>
-        <translation>%1 dołączył do kanału</translation>
+        <translation>Dołączono do kanału %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1383"></location>
-        <location filename="../mainwindow.cpp" line="5729"></location>
+        <location filename="../mainwindow.cpp" line="1507"/>
+        <location filename="../mainwindow.cpp" line="5814"/>
         <source>Failed to download file %1</source>
-        <translation>Niepowodzenie przy ściąganiu pliku %1</translation>
+        <translation>Nie udało się pobrać pliku %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1387"></location>
-        <location filename="../mainwindow.cpp" line="6691"></location>
+        <location filename="../mainwindow.cpp" line="999"/>
+        <source>Would you like to enable accessibility options with recommended settings for screen reader usage?</source>
+        <translation>Czy chcesz włączyć opcje dostępności z ustawieniami zalecanymi dla użytkowników czytników ekranu?</translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="1511"/>
+        <location filename="../mainwindow.cpp" line="6781"/>
         <source>Failed to upload file %1</source>
-        <translation>Niepowodzenie przy wysyłaniu pliku %1</translation>
+        <translation>Nie udało się wysłać pliku %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1400"></location>
+        <location filename="../mainwindow.cpp" line="1524"/>
         <source>Failed to initialize sound input device</source>
         <translation>Nie można uruchomić urządzenia do nagrywania audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1402"></location>
+        <location filename="../mainwindow.cpp" line="1526"/>
         <source>Failed to initialize sound output device</source>
         <translation>Nie można uruchomić urządzenia do odtwarzania audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1417"></location>
+        <location filename="../mainwindow.cpp" line="1541"/>
         <source>Internal Error</source>
         <translation>Błąd wewnętrzny</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1465"></location>
+        <location filename="../mainwindow.cpp" line="1591"/>
         <source>Error streaming media file to channel</source>
-        <translation>Błąd przy przesyłania pliku z mediami do kanału</translation>
+        <translation>Błąd strumieniowania pliku multimedialnego na kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1469"></location>
+        <location filename="../mainwindow.cpp" line="1595"/>
         <source>Started streaming media file to channel</source>
-        <translation>Rozpoczęto przesyłanie pliku z mediami do kanału</translation>
+        <translation>Rozpoczęto strumieniowanie pliku multimedialnego na kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1472"></location>
+        <location filename="../mainwindow.cpp" line="1598"/>
         <source>Finished streaming media file to channel</source>
-        <translation>Zakończono przesyłanie pliku z mediami do kanału</translation>
+        <translation>Zakończono strumieniowanie pliku multimedialnego na kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1479"></location>
+        <location filename="../mainwindow.cpp" line="1605"/>
         <source>Aborted streaming media file to channel</source>
-        <translation>Przerwano przesyłanie pliku z mediami do kanału</translation>
+        <translation>Anulowano strumieniowanie pliku na kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1527"></location>
-        <location filename="../mainwindow.cpp" line="1555"></location>
+        <location filename="../mainwindow.cpp" line="1656"/>
+        <location filename="../mainwindow.cpp" line="1684"/>
         <source>New video session from %1</source>
         <translation>Nowa sesja wideo od %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1580"></location>
+        <location filename="../mainwindow.cpp" line="1709"/>
         <source>New desktop session from %1</source>
         <translation>Nowa sesja pulpitu od %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1607"></location>
+        <location filename="../mainwindow.cpp" line="1736"/>
         <source>Your desktop session was cancelled</source>
         <translation>Twoja sesja pulpitu została anulowana</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1660"></location>
+        <location filename="../mainwindow.cpp" line="1789"/>
         <source>New sound device available: %1. Refresh sound devices to discover new device.</source>
         <translation>Dostępne jest nowe urządzenie dźwiękowe: %1. Odśwież urządzenia dźwiękowe, aby zostało wykryte.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1665"></location>
+        <location filename="../mainwindow.cpp" line="1794"/>
         <source>Sound device removed: %1.</source>
         <translation>Usunięto urządzenie dźwiękowe: %1.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2101"></location>
+        <location filename="../mainwindow.cpp" line="2231"/>
         <source>Connecting to %1 TCP port %2 UDP port %3</source>
-        <translation>Łączenie do %1 port TCP %2 port UDP %3</translation>
+        <translation>Łączenie z %1 port TCP %2 port UDP %3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2214"></location>
-        <location filename="../mainwindow.cpp" line="3333"></location>
+        <location filename="../mainwindow.cpp" line="2352"/>
+        <location filename="../mainwindow.cpp" line="3484"/>
         <source>Error</source>
         <translation>Błąd</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2237"></location>
-        <location filename="../mainwindow.cpp" line="2270"></location>
-        <location filename="../mainwindow.cpp" line="2277"></location>
+        <location filename="../mainwindow.cpp" line="2375"/>
+        <location filename="../mainwindow.cpp" line="2408"/>
+        <location filename="../mainwindow.cpp" line="2415"/>
         <source>Login error</source>
         <translation>Błąd logowania</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2257"></location>
+        <location filename="../mainwindow.cpp" line="2395"/>
         <source>Join channel error</source>
         <translation>Błąd dołączania do kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2271"></location>
+        <location filename="../mainwindow.cpp" line="2409"/>
         <source>Banned from server</source>
-        <translation>Zbanowany przez serwer</translation>
+        <translation>Zbanowano na serwerze</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2275"></location>
+        <location filename="../mainwindow.cpp" line="2413"/>
         <source>Command not authorized</source>
-        <translation>Komenda nieautoryzowana</translation>
+        <translation>Brak uprawnień do wykonania polecenia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2278"></location>
+        <location filename="../mainwindow.cpp" line="2416"/>
         <source>Maximum number of users on server exceeded</source>
         <translation>Przekroczona maksymalna liczba użytkowników na tym serwerze</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2280"></location>
+        <location filename="../mainwindow.cpp" line="2418"/>
         <source>Maximum disk usage exceeded</source>
-        <translation>Przekroczono maksymalne użycie dysku</translation>
+        <translation>Osiągnięto limit przestrzeni dyskowej</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2282"></location>
+        <location filename="../mainwindow.cpp" line="2420"/>
         <source>Maximum number of users in channel exceeded</source>
-        <translation>Przekroczona maksymalna ilośc użytkowników na kanale</translation>
+        <translation>Przekroczono maksymalną liczbę użytkowników kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2284"></location>
+        <location filename="../mainwindow.cpp" line="2422"/>
         <source>Incorrect channel operator password</source>
         <translation>Nieprawidłowe hasło operatora kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2298"></location>
+        <location filename="../mainwindow.cpp" line="2436"/>
         <source>Already logged in</source>
-        <translation>Obecnie zalogowany</translation>
+        <translation>Użytkownik jest już zalogowany</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2300"></location>
+        <location filename="../mainwindow.cpp" line="2438"/>
         <source>Cannot perform action because client is currently not logged in</source>
-        <translation>Nie można wykonać akcji ponieważ klient nie jest obenie zalogowany</translation>
+        <translation>Nie można wykonać tej czynności, ponieważ klient nie jest obecnie zalogowany</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2303"></location>
+        <location filename="../mainwindow.cpp" line="2441"/>
         <source>Cannot join the same channel twice</source>
         <translation>Nie można dołączyć dwa razy do tego samego kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2305"></location>
+        <location filename="../mainwindow.cpp" line="2443"/>
         <source>Channel already exists</source>
-        <translation>Kanał obecnie istnieje</translation>
+        <translation>Kanał już istnieje</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2311"></location>
+        <location filename="../mainwindow.cpp" line="2449"/>
         <source>User not found</source>
         <translation>Nie znaleziono użytkownika</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2320"></location>
+        <location filename="../mainwindow.cpp" line="2458"/>
         <source>Channel not found</source>
         <translation>Nie znaleziono kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2324"></location>
+        <location filename="../mainwindow.cpp" line="2462"/>
         <source>Banned user not found</source>
         <translation>Nie znaleziono zbanowanego użytkownika</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2326"></location>
+        <location filename="../mainwindow.cpp" line="2464"/>
         <source>File transfer not found</source>
         <translation>Nie znaleziono transferu pliku</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2328"></location>
+        <location filename="../mainwindow.cpp" line="2466"/>
         <source>User account not found</source>
         <translation>Nie znaleziono konta użytkownika</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2330"></location>
+        <location filename="../mainwindow.cpp" line="2468"/>
         <source>File not found</source>
         <translation>Nie znaleziono pliku</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2332"></location>
+        <location filename="../mainwindow.cpp" line="2470"/>
         <source>File already exists</source>
         <translation>Plik już istnieje</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2334"></location>
+        <location filename="../mainwindow.cpp" line="2472"/>
         <source>File sharing is disabled</source>
-        <translation>Współdzielenie plików wyłączone</translation>
+        <translation>Udostępnianie plików jest wyłączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2336"></location>
+        <location filename="../mainwindow.cpp" line="2474"/>
         <source>Channel has active users</source>
-        <translation>Kanał ma aktywnych użytkowników</translation>
+        <translation>Na kanale są aktywni użytkownicy</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2341"></location>
+        <location filename="../mainwindow.cpp" line="2479"/>
         <source>Unknown error occured</source>
         <translation>Wystąpił nieznany błąd</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2348"></location>
+        <location filename="../mainwindow.cpp" line="2486"/>
         <source>The server reported an error:</source>
         <translation>Serwer zgłosił błąd:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="674"></location>
-        <location filename="../mainwindow.cpp" line="843"></location>
-        <location filename="../mainwindow.cpp" line="878"></location>
-        <location filename="../mainwindow.cpp" line="2779"></location>
-        <location filename="../mainwindow.cpp" line="5317"></location>
-        <location filename="../mainwindow.cpp" line="5743"></location>
-        <location filename="../mainwindow.cpp" line="6018"></location>
-        <location filename="../mainwindow.cpp" line="6247"></location>
-        <location filename="../mainwindow.cpp" line="6267"></location>
-        <location filename="../mainwindow.cpp" line="6658"></location>
-        <location filename="../mainwindow.cpp" line="7700"></location>
-        <location filename="../mainwindow.cpp" line="7786"></location>
-        <location filename="../mainwindow.cpp" line="7810"></location>
-        <location filename="../mainwindow.cpp" line="8014"></location>
+        <location filename="../mainwindow.cpp" line="794"/>
+        <location filename="../mainwindow.cpp" line="969"/>
+        <location filename="../mainwindow.cpp" line="1000"/>
+        <location filename="../mainwindow.cpp" line="2912"/>
+        <location filename="../mainwindow.cpp" line="4577"/>
+        <location filename="../mainwindow.cpp" line="5391"/>
+        <location filename="../mainwindow.cpp" line="5828"/>
+        <location filename="../mainwindow.cpp" line="6103"/>
+        <location filename="../mainwindow.cpp" line="6332"/>
+        <location filename="../mainwindow.cpp" line="6352"/>
+        <location filename="../mainwindow.cpp" line="6748"/>
+        <location filename="../mainwindow.cpp" line="7790"/>
+        <location filename="../mainwindow.cpp" line="7876"/>
+        <location filename="../mainwindow.cpp" line="7900"/>
         <source>&amp;Yes</source>
         <translation>&amp;Tak</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="675"></location>
-        <location filename="../mainwindow.cpp" line="844"></location>
-        <location filename="../mainwindow.cpp" line="879"></location>
-        <location filename="../mainwindow.cpp" line="2780"></location>
-        <location filename="../mainwindow.cpp" line="5318"></location>
-        <location filename="../mainwindow.cpp" line="5744"></location>
-        <location filename="../mainwindow.cpp" line="6019"></location>
-        <location filename="../mainwindow.cpp" line="6248"></location>
-        <location filename="../mainwindow.cpp" line="6268"></location>
-        <location filename="../mainwindow.cpp" line="6659"></location>
-        <location filename="../mainwindow.cpp" line="7701"></location>
-        <location filename="../mainwindow.cpp" line="7787"></location>
-        <location filename="../mainwindow.cpp" line="7811"></location>
-        <location filename="../mainwindow.cpp" line="8015"></location>
+        <location filename="../mainwindow.cpp" line="795"/>
+        <location filename="../mainwindow.cpp" line="970"/>
+        <location filename="../mainwindow.cpp" line="1001"/>
+        <location filename="../mainwindow.cpp" line="2913"/>
+        <location filename="../mainwindow.cpp" line="4578"/>
+        <location filename="../mainwindow.cpp" line="5392"/>
+        <location filename="../mainwindow.cpp" line="5829"/>
+        <location filename="../mainwindow.cpp" line="6104"/>
+        <location filename="../mainwindow.cpp" line="6333"/>
+        <location filename="../mainwindow.cpp" line="6353"/>
+        <location filename="../mainwindow.cpp" line="6749"/>
+        <location filename="../mainwindow.cpp" line="7791"/>
+        <location filename="../mainwindow.cpp" line="7877"/>
+        <location filename="../mainwindow.cpp" line="7901"/>
         <source>&amp;No</source>
         <translation>&amp;Nie</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3094"></location>
+        <location filename="../mainwindow.cpp" line="3245"/>
         <source>%1 is requesting desktop access</source>
-        <translation>%1 wysyła żądanie dostępu do pulpitu</translation>
+        <translation>%1 prosi o dostęp do pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3100"></location>
-        <location filename="../mainwindow.cpp" line="5018"></location>
+        <location filename="../mainwindow.cpp" line="3251"/>
+        <location filename="../mainwindow.cpp" line="5092"/>
         <source>%1 granted desktop access</source>
-        <translation>%1 przyznano dostęp do pulpitu</translation>
+        <translation>Użytkownik %1 otrzymuje dostęp do pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3106"></location>
+        <location filename="../mainwindow.cpp" line="3257"/>
         <source>%1 retracted desktop access</source>
-        <translation>%1 wycofano dostęp do pulpitu</translation>
+        <translation>%1 rezygnuje z dostępu do pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3283"></location>
+        <location filename="../mainwindow.cpp" line="3434"/>
         <source>&amp;Files (%1)</source>
         <translation>&amp;Pliki (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5537"></location>
+        <location filename="../mainwindow.cpp" line="5611"/>
         <source>Failed to stream media file %1</source>
-        <translation>Nie można przesyłać pliku z mediami %1</translation>
+        <translation>Nie udało się rozpocząć strumieniowania pliku multimedialnego %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4794"></location>
+        <location filename="../mainwindow.cpp" line="4868"/>
         <source>Failed to start desktop sharing</source>
         <translation>Nie można uruchomić udostępniania pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5750"></location>
-        <source>Are you sure you want to delete "%1"?</source>
-        <translation>Jesteś pewny, że chcesz skasować %1 ?</translation>
+        <location filename="../mainwindow.cpp" line="5835"/>
+        <source>Are you sure you want to delete &quot;%1&quot;?</source>
+        <translation>Czy na pewno chcesz usunąć „%1”?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5759"></location>
+        <location filename="../mainwindow.cpp" line="5844"/>
         <source>Are you sure you want to delete %1 file(s)?</source>
-        <translation>Jesteś pewny, że chcesz skasować %1 plik(i) ?</translation>
+        <translation>Czy na pewno chcesz usunąć pliki w liczbie: %1?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1999"></location>
+        <location filename="../mainwindow.cpp" line="2129"/>
         <source>Cannot join channel %1</source>
         <translation>Nie można dołączyć do kanału %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="696"></location>
-        <location filename="../mainwindow.cpp" line="4125"></location>
-        <location filename="../mainwindow.cpp" line="4143"></location>
-        <location filename="../mainwindow.cpp" line="4158"></location>
-        <location filename="../mainwindow.cpp" line="4539"></location>
-        <location filename="../mainwindow.cpp" line="5967"></location>
-        <location filename="../mainwindow.cpp" line="6281"></location>
+        <location filename="../mainwindow.cpp" line="816"/>
+        <location filename="../mainwindow.cpp" line="4613"/>
+        <location filename="../mainwindow.cpp" line="6052"/>
+        <location filename="../mainwindow.cpp" line="6366"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="697"></location>
-        <location filename="../mainwindow.cpp" line="4126"></location>
-        <location filename="../mainwindow.cpp" line="4144"></location>
-        <location filename="../mainwindow.cpp" line="4159"></location>
-        <location filename="../mainwindow.cpp" line="4540"></location>
-        <location filename="../mainwindow.cpp" line="5968"></location>
-        <location filename="../mainwindow.cpp" line="6282"></location>
+        <location filename="../mainwindow.cpp" line="817"/>
+        <location filename="../mainwindow.cpp" line="4614"/>
+        <location filename="../mainwindow.cpp" line="6053"/>
+        <location filename="../mainwindow.cpp" line="6367"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2676"></location>
+        <location filename="../mainwindow.cpp" line="2809"/>
         <source>&amp;Restore</source>
-        <translation>&amp;Przywróc</translation>
+        <translation>&amp;Przywróć</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6657"></location>
+        <location filename="../mainwindow.cpp" line="6747"/>
         <source>File %1 already exists on the server. Do you want to replace it?</source>
         <translation>Plik %1 już istnieje na serwerze. Chcesz go podmienić?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6662"></location>
+        <location filename="../mainwindow.cpp" line="6752"/>
         <source>File exists</source>
         <translation>Plik istnieje</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6669"></location>
+        <location filename="../mainwindow.cpp" line="6759"/>
         <source>Failed to delete existing file %1</source>
         <translation>Nie udało się usunąć istniejącego pliku %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6681"></location>
+        <location filename="../mainwindow.cpp" line="6771"/>
         <source>You do not have permission to replace the file %1</source>
         <translation>Nie masz uprawnień do podmiany pliku %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6912"></location>
+        <location filename="../mainwindow.cpp" line="7002"/>
         <source>Everyone</source>
         <translation>Wszyscy</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6963"></location>
+        <location filename="../mainwindow.cpp" line="7053"/>
         <source>Desktop windows</source>
         <translation>Okna pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7418"></location>
-        <location filename="../mainwindow.cpp" line="7423"></location>
-        <location filename="../mainwindow.cpp" line="7429"></location>
-        <location filename="../mainwindow.cpp" line="7434"></location>
-        <location filename="../mainwindow.cpp" line="7440"></location>
-        <location filename="../mainwindow.cpp" line="7445"></location>
-        <location filename="../mainwindow.cpp" line="7451"></location>
-        <location filename="../mainwindow.cpp" line="7456"></location>
-        <location filename="../mainwindow.cpp" line="7462"></location>
-        <location filename="../mainwindow.cpp" line="7467"></location>
-        <location filename="../mainwindow.cpp" line="7473"></location>
-        <location filename="../mainwindow.cpp" line="7478"></location>
-        <location filename="../mainwindow.cpp" line="7486"></location>
-        <location filename="../mainwindow.cpp" line="7491"></location>
-        <location filename="../mainwindow.cpp" line="7496"></location>
-        <location filename="../mainwindow.cpp" line="7501"></location>
-        <location filename="../mainwindow.cpp" line="7506"></location>
-        <location filename="../mainwindow.cpp" line="7511"></location>
-        <location filename="../mainwindow.cpp" line="7516"></location>
-        <location filename="../mainwindow.cpp" line="7521"></location>
-        <location filename="../mainwindow.cpp" line="7526"></location>
-        <location filename="../mainwindow.cpp" line="7531"></location>
-        <location filename="../mainwindow.cpp" line="7536"></location>
-        <location filename="../mainwindow.cpp" line="7541"></location>
-        <location filename="../mainwindow.cpp" line="7546"></location>
-        <location filename="../mainwindow.cpp" line="7551"></location>
-        <location filename="../mainwindow.cpp" line="7556"></location>
-        <location filename="../mainwindow.cpp" line="7561"></location>
-        <source>%1 changed subscription "%2" to: %3</source>
-        <translation>%1 zmienił subskrybcję z %2 na %3</translation>
+        <location filename="../mainwindow.cpp" line="7508"/>
+        <location filename="../mainwindow.cpp" line="7513"/>
+        <location filename="../mainwindow.cpp" line="7519"/>
+        <location filename="../mainwindow.cpp" line="7524"/>
+        <location filename="../mainwindow.cpp" line="7530"/>
+        <location filename="../mainwindow.cpp" line="7535"/>
+        <location filename="../mainwindow.cpp" line="7541"/>
+        <location filename="../mainwindow.cpp" line="7546"/>
+        <location filename="../mainwindow.cpp" line="7552"/>
+        <location filename="../mainwindow.cpp" line="7557"/>
+        <location filename="../mainwindow.cpp" line="7563"/>
+        <location filename="../mainwindow.cpp" line="7568"/>
+        <location filename="../mainwindow.cpp" line="7576"/>
+        <location filename="../mainwindow.cpp" line="7581"/>
+        <location filename="../mainwindow.cpp" line="7586"/>
+        <location filename="../mainwindow.cpp" line="7591"/>
+        <location filename="../mainwindow.cpp" line="7596"/>
+        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7606"/>
+        <location filename="../mainwindow.cpp" line="7611"/>
+        <location filename="../mainwindow.cpp" line="7616"/>
+        <location filename="../mainwindow.cpp" line="7621"/>
+        <location filename="../mainwindow.cpp" line="7626"/>
+        <location filename="../mainwindow.cpp" line="7631"/>
+        <location filename="../mainwindow.cpp" line="7636"/>
+        <location filename="../mainwindow.cpp" line="7641"/>
+        <location filename="../mainwindow.cpp" line="7646"/>
+        <location filename="../mainwindow.cpp" line="7651"/>
+        <source>%1 changed subscription &quot;%2&quot; to: %3</source>
+        <translation>%1 ustawia usługę „%2” na: %3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7422"></location>
-        <location filename="../mainwindow.cpp" line="7423"></location>
-        <location filename="../mainwindow.cpp" line="7433"></location>
-        <location filename="../mainwindow.cpp" line="7434"></location>
-        <location filename="../mainwindow.cpp" line="7444"></location>
-        <location filename="../mainwindow.cpp" line="7445"></location>
-        <location filename="../mainwindow.cpp" line="7455"></location>
-        <location filename="../mainwindow.cpp" line="7456"></location>
-        <location filename="../mainwindow.cpp" line="7466"></location>
-        <location filename="../mainwindow.cpp" line="7467"></location>
-        <location filename="../mainwindow.cpp" line="7477"></location>
-        <location filename="../mainwindow.cpp" line="7478"></location>
-        <location filename="../mainwindow.cpp" line="7490"></location>
-        <location filename="../mainwindow.cpp" line="7491"></location>
-        <location filename="../mainwindow.cpp" line="7500"></location>
-        <location filename="../mainwindow.cpp" line="7501"></location>
-        <location filename="../mainwindow.cpp" line="7510"></location>
-        <location filename="../mainwindow.cpp" line="7511"></location>
-        <location filename="../mainwindow.cpp" line="7520"></location>
-        <location filename="../mainwindow.cpp" line="7521"></location>
-        <location filename="../mainwindow.cpp" line="7530"></location>
-        <location filename="../mainwindow.cpp" line="7531"></location>
-        <location filename="../mainwindow.cpp" line="7540"></location>
-        <location filename="../mainwindow.cpp" line="7541"></location>
-        <location filename="../mainwindow.cpp" line="7550"></location>
-        <location filename="../mainwindow.cpp" line="7551"></location>
-        <location filename="../mainwindow.cpp" line="7560"></location>
-        <location filename="../mainwindow.cpp" line="7561"></location>
+        <location filename="../mainwindow.cpp" line="7512"/>
+        <location filename="../mainwindow.cpp" line="7513"/>
+        <location filename="../mainwindow.cpp" line="7523"/>
+        <location filename="../mainwindow.cpp" line="7524"/>
+        <location filename="../mainwindow.cpp" line="7534"/>
+        <location filename="../mainwindow.cpp" line="7535"/>
+        <location filename="../mainwindow.cpp" line="7545"/>
+        <location filename="../mainwindow.cpp" line="7546"/>
+        <location filename="../mainwindow.cpp" line="7556"/>
+        <location filename="../mainwindow.cpp" line="7557"/>
+        <location filename="../mainwindow.cpp" line="7567"/>
+        <location filename="../mainwindow.cpp" line="7568"/>
+        <location filename="../mainwindow.cpp" line="7580"/>
+        <location filename="../mainwindow.cpp" line="7581"/>
+        <location filename="../mainwindow.cpp" line="7590"/>
+        <location filename="../mainwindow.cpp" line="7591"/>
+        <location filename="../mainwindow.cpp" line="7600"/>
+        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7610"/>
+        <location filename="../mainwindow.cpp" line="7611"/>
+        <location filename="../mainwindow.cpp" line="7620"/>
+        <location filename="../mainwindow.cpp" line="7621"/>
+        <location filename="../mainwindow.cpp" line="7630"/>
+        <location filename="../mainwindow.cpp" line="7631"/>
+        <location filename="../mainwindow.cpp" line="7640"/>
+        <location filename="../mainwindow.cpp" line="7641"/>
+        <location filename="../mainwindow.cpp" line="7650"/>
+        <location filename="../mainwindow.cpp" line="7651"/>
         <source>On</source>
         <translation>Włączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7422"></location>
-        <location filename="../mainwindow.cpp" line="7423"></location>
-        <location filename="../mainwindow.cpp" line="7433"></location>
-        <location filename="../mainwindow.cpp" line="7434"></location>
-        <location filename="../mainwindow.cpp" line="7444"></location>
-        <location filename="../mainwindow.cpp" line="7445"></location>
-        <location filename="../mainwindow.cpp" line="7455"></location>
-        <location filename="../mainwindow.cpp" line="7456"></location>
-        <location filename="../mainwindow.cpp" line="7466"></location>
-        <location filename="../mainwindow.cpp" line="7467"></location>
-        <location filename="../mainwindow.cpp" line="7477"></location>
-        <location filename="../mainwindow.cpp" line="7478"></location>
-        <location filename="../mainwindow.cpp" line="7490"></location>
-        <location filename="../mainwindow.cpp" line="7491"></location>
-        <location filename="../mainwindow.cpp" line="7500"></location>
-        <location filename="../mainwindow.cpp" line="7501"></location>
-        <location filename="../mainwindow.cpp" line="7510"></location>
-        <location filename="../mainwindow.cpp" line="7511"></location>
-        <location filename="../mainwindow.cpp" line="7520"></location>
-        <location filename="../mainwindow.cpp" line="7521"></location>
-        <location filename="../mainwindow.cpp" line="7530"></location>
-        <location filename="../mainwindow.cpp" line="7531"></location>
-        <location filename="../mainwindow.cpp" line="7540"></location>
-        <location filename="../mainwindow.cpp" line="7541"></location>
-        <location filename="../mainwindow.cpp" line="7550"></location>
-        <location filename="../mainwindow.cpp" line="7551"></location>
-        <location filename="../mainwindow.cpp" line="7560"></location>
-        <location filename="../mainwindow.cpp" line="7561"></location>
+        <location filename="../mainwindow.cpp" line="7512"/>
+        <location filename="../mainwindow.cpp" line="7513"/>
+        <location filename="../mainwindow.cpp" line="7523"/>
+        <location filename="../mainwindow.cpp" line="7524"/>
+        <location filename="../mainwindow.cpp" line="7534"/>
+        <location filename="../mainwindow.cpp" line="7535"/>
+        <location filename="../mainwindow.cpp" line="7545"/>
+        <location filename="../mainwindow.cpp" line="7546"/>
+        <location filename="../mainwindow.cpp" line="7556"/>
+        <location filename="../mainwindow.cpp" line="7557"/>
+        <location filename="../mainwindow.cpp" line="7567"/>
+        <location filename="../mainwindow.cpp" line="7568"/>
+        <location filename="../mainwindow.cpp" line="7580"/>
+        <location filename="../mainwindow.cpp" line="7581"/>
+        <location filename="../mainwindow.cpp" line="7590"/>
+        <location filename="../mainwindow.cpp" line="7591"/>
+        <location filename="../mainwindow.cpp" line="7600"/>
+        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7610"/>
+        <location filename="../mainwindow.cpp" line="7611"/>
+        <location filename="../mainwindow.cpp" line="7620"/>
+        <location filename="../mainwindow.cpp" line="7621"/>
+        <location filename="../mainwindow.cpp" line="7630"/>
+        <location filename="../mainwindow.cpp" line="7631"/>
+        <location filename="../mainwindow.cpp" line="7640"/>
+        <location filename="../mainwindow.cpp" line="7641"/>
+        <location filename="../mainwindow.cpp" line="7650"/>
+        <location filename="../mainwindow.cpp" line="7651"/>
         <source>Off</source>
         <translation>Wyłączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1649"></location>
-        <location filename="../mainwindow.cpp" line="2678"></location>
+        <location filename="../mainwindow.ui" line="1647"/>
+        <location filename="../mainwindow.cpp" line="2811"/>
         <source>&amp;Exit</source>
-        <translation>&amp;Wyjdź</translation>
+        <translation>Za&amp;kończ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3272"></location>
-        <location filename="../mainwindow.cpp" line="3273"></location>
+        <location filename="../mainwindow.cpp" line="3423"/>
+        <location filename="../mainwindow.cpp" line="3424"/>
         <source>Files in channel: %1</source>
         <translation>Plików w kanale: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3842"></location>
+        <location filename="../mainwindow.cpp" line="3993"/>
         <source>Enable HotKey</source>
         <translation>Włącz skróty klawiszowe</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3843"></location>
+        <location filename="../mainwindow.cpp" line="3994"/>
         <source>Failed to register hotkey. Please try another key combination.</source>
-        <translation>Nie można zarejestrować skrótu, spróbuj inny.</translation>
+        <translation>Nie można zarejestrować skrótu klawiszowego. Spróbuj innej kombinacji klawiszy.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4548"></location>
+        <location filename="../mainwindow.cpp" line="4622"/>
         <source>Specify new nickname</source>
         <translation>Podaj nowy nick</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4712"></location>
-        <location filename="../mainwindow.cpp" line="6999"></location>
-        <source>Video device hasn't been configured properly. Check settings in 'Preferences'</source>
-        <translation>Urządzenie wideo nie zostało skonfigurowane prawidłowo, sprawdź ustawienia w "Opcjach"</translation>
+        <location filename="../mainwindow.cpp" line="4786"/>
+        <location filename="../mainwindow.cpp" line="7089"/>
+        <source>Video device hasn&apos;t been configured properly. Check settings in &apos;Preferences&apos;</source>
+        <translation>Urządzenie wideo nie zostało prawidłowo skonfigurowane. Sprawdź je w „Ustawieniach”.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5350"></location>
-        <location filename="../mainwindow.cpp" line="6231"></location>
+        <location filename="../mainwindow.cpp" line="5424"/>
+        <location filename="../mainwindow.cpp" line="6316"/>
         <source>Specify password</source>
         <translation>Podaj hasło</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5276"></location>
-        <location filename="../mainwindow.cpp" line="5289"></location>
+        <location filename="../mainwindow.cpp" line="5350"/>
+        <location filename="../mainwindow.cpp" line="5363"/>
         <source>Failed to issue command to create channel</source>
-        <translation>Nie można zrealizować tworzenia kanału</translation>
+        <translation>Nie udało się wysłać polecenia utworzenia kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2778"></location>
+        <location filename="../mainwindow.cpp" line="2911"/>
         <source>Do you wish to add %1 to the Windows Firewall exception list?</source>
         <translation>Czy chcesz dodać %1 do wyjątków w zaporze Windows?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="983"></location>
-        <location filename="../mainwindow.cpp" line="2790"></location>
+        <location filename="../mainwindow.cpp" line="1104"/>
+        <location filename="../mainwindow.cpp" line="2923"/>
         <source>Firewall exception</source>
         <translation>Wyjątek zapory</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2791"></location>
+        <location filename="../mainwindow.cpp" line="2924"/>
         <source>Failed to add %1 to Windows Firewall exceptions.</source>
-        <translation>Błąd dodawnia %1 do wyjątków zapory Windows.</translation>
+        <translation>Błąd dodawania %1 do wyjątków zapory Windows.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="984"></location>
+        <location filename="../mainwindow.cpp" line="1105"/>
         <source>Failed to remove %1 from Windows Firewall exceptions.</source>
         <translation>Błąd usuwania %1 z wyjątków zapory Windows.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="727"></location>
+        <location filename="../mainwindow.cpp" line="851"/>
         <source>Translate</source>
         <translation>Tłumacz</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="877"></location>
-        <source>%1 has detected usage of a screenreader on your computer. Do you wish to enable accessibility options offered by %1 with recommended settings?</source>
-        <translation>%1 wykrył użycie czytnika ekranu na komputerze. Czy chcesz włączyć opcje ułatwień dostępu oferowane przez %1 z zalecanymi ustawieniami?</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="842"></location>
+        <location filename="../mainwindow.cpp" line="968"/>
         <source>The sound pack %1 does not exist. Would you like to use the default sound pack?</source>
-        <translation>Pakiet dźwiękowy %1 d nie istnieje. Czy chcesz użyć domyślnego pakietu dźwięków?</translation>
+        <translation>Schemat dźwięków %1 nie istnieje. Czy chcesz użyć domyślnego schematu dźwięków?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1000"></location>
+        <location filename="../mainwindow.cpp" line="1121"/>
         <source>Startup arguments</source>
         <translation>Argumenty startowe</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1001"></location>
-        <source>Program argument "%1" is unrecognized.</source>
-        <translation>Argument %1 nie rozpoznany.</translation>
+        <location filename="../mainwindow.cpp" line="1122"/>
+        <source>Program argument &quot;%1&quot; is unrecognized.</source>
+        <translation>Nie rozpoznano argumentu programu „%1”.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1095"></location>
+        <location filename="../mainwindow.cpp" line="1216"/>
         <source>Kicked from server by %1</source>
-        <translation>Wykopany z serwera przez %1</translation>
+        <translation>Wyrzucono z serwera przez %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1098"></location>
+        <location filename="../mainwindow.cpp" line="1219"/>
         <source>Kicked from server by unknown user</source>
-        <translation>Wykopany z serwera przez nieznanego użytkownika</translation>
+        <translation>Wyrzucono z serwera przez nieznanego użytkownika</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1115"></location>
+        <location filename="../mainwindow.cpp" line="1236"/>
         <source>Kicked from channel by %1</source>
-        <translation>Wykopany z kanału przez %1</translation>
+        <translation>Wyrzucono z kanału przez %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1118"></location>
+        <location filename="../mainwindow.cpp" line="1239"/>
         <source>Kicked from channel by unknown user</source>
-        <translation>Wykopany z kanału przez nieznanego użytkownika</translation>
+        <translation>Wyrzucono z kanału przez nieznanego użytkownika</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1251"></location>
-        <location filename="../mainwindow.cpp" line="1252"></location>
-        <location filename="../mainwindow.cpp" line="1290"></location>
-        <location filename="../mainwindow.cpp" line="1291"></location>
-        <location filename="../mainwindow.cpp" line="3149"></location>
-        <location filename="../mainwindow.cpp" line="3203"></location>
-        <location filename="../mainwindow.cpp" line="5161"></location>
-        <location filename="../mainwindow.cpp" line="6158"></location>
+        <location filename="../mainwindow.cpp" line="1375"/>
+        <location filename="../mainwindow.cpp" line="1376"/>
+        <location filename="../mainwindow.cpp" line="1414"/>
+        <location filename="../mainwindow.cpp" line="1415"/>
+        <location filename="../mainwindow.cpp" line="3300"/>
+        <location filename="../mainwindow.cpp" line="3354"/>
+        <location filename="../mainwindow.cpp" line="5235"/>
+        <location filename="../mainwindow.cpp" line="6243"/>
         <source>root</source>
         <translation>główny</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1404"></location>
+        <location filename="../mainwindow.cpp" line="1528"/>
         <source>Failed to initialize audio codec</source>
         <translation>Niemożliwa inicjalizacja kodeka audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1411"></location>
+        <location filename="../mainwindow.cpp" line="1535"/>
         <source>Internal message queue overloaded</source>
         <translation>Przeciążona wewnętrzna kolejka komunikatów</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1443"></location>
+        <location filename="../mainwindow.cpp" line="1567"/>
         <source>Streaming from %1 started</source>
-        <translation>Rozpoczęto strumieniowanie z %1</translation>
+        <translation>%1 rozpoczyna strumieniowanie</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1618"></location>
+        <location filename="../mainwindow.cpp" line="1747"/>
         <source>Writing audio file %1 for %2</source>
         <translation>Zapisywanie pliku audio %1 dla %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1623"></location>
+        <location filename="../mainwindow.cpp" line="1752"/>
         <source>Failed to write audio file %1 for %2</source>
-        <translation>Niemożliwe zapisanie pliku audio %1 dla %2</translation>
+        <translation>Nie udało się zapisać pliku audio %1 dla %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1628"></location>
+        <location filename="../mainwindow.cpp" line="1757"/>
         <source>Finished writing to audio file %1</source>
         <translation>Zakończono zapis audio do pliku %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1632"></location>
+        <location filename="../mainwindow.cpp" line="1761"/>
         <source>Aborted audio file %1</source>
         <translation>Przerwano zapis audio do pliku %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2023"></location>
+        <location filename="../mainwindow.cpp" line="2153"/>
         <source>Banned Users in Channel %1</source>
-        <translation>Zbanowani użytkownicy w kanale%1</translation>
+        <translation>Zbanowani użytkownicy w kanale %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2084"></location>
+        <location filename="../mainwindow.cpp" line="2214"/>
         <source>Using sound input: %1</source>
-        <translation>Używam urządzenia wejściowego: %1</translation>
+        <translation>Używane urządzenie nagrywania: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2084"></location>
+        <location filename="../mainwindow.cpp" line="2214"/>
         <source>Using sound output: %2</source>
-        <translation>Używam urządzenia wyjściowego: %2</translation>
+        <translation>Używane urządzenie do odtwarzania: %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1910"></location>
-        <location filename="../mainwindow.cpp" line="1911"></location>
+        <location filename="../mainwindow.cpp" line="2039"/>
+        <location filename="../mainwindow.cpp" line="2040"/>
         <source>Connected to %1</source>
-        <translation>Podłączony do %1</translation>
+        <translation>Połączono z %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2228"></location>
+        <location filename="../mainwindow.cpp" line="2366"/>
         <source>This client is not compatible with the server, so the action cannot be performed.</source>
         <translation>Ten klient nie jest zgodny z serwerem, nie można wykonać akcji.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2231"></location>
+        <location filename="../mainwindow.cpp" line="2369"/>
         <source>The username is invalid</source>
         <translation>Nazwa użytkownika jest nieprawidłowa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5466"></location>
+        <location filename="../mainwindow.cpp" line="5540"/>
         <source>Nobody is active in this channel</source>
         <translation>Brak aktywności w tym kanale</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3333"></location>
+        <location filename="../mainwindow.cpp" line="3484"/>
         <source>Failed to start recording</source>
         <translation>Nie można rozpocząć nagrywania</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2573"></location>
+        <location filename="../mainwindow.cpp" line="2706"/>
         <source>Trying to reconnect to %1 port %2</source>
-        <translation>Próba połączenia do %1 port %2</translation>
+        <translation>Próba ponownego połączenia z %1 port %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2864"></location>
+        <location filename="../mainwindow.cpp" line="3015"/>
         <source>Private messages</source>
         <translation>Wiadomości prywatne</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2869"></location>
-        <location filename="../mainwindow.cpp" line="6924"></location>
+        <location filename="../mainwindow.cpp" line="3020"/>
+        <location filename="../mainwindow.cpp" line="7014"/>
         <source>Channel messages</source>
-        <translation>Wiadomości kanału</translation>
+        <translation>Wiadomości czatu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2874"></location>
+        <location filename="../mainwindow.cpp" line="3025"/>
         <source>Broadcast messages</source>
-        <translation>Wiadomości publiczne</translation>
+        <translation>Wiadomości administracyjne</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2879"></location>
-        <location filename="../mainwindow.cpp" line="6937"></location>
+        <location filename="../mainwindow.cpp" line="3030"/>
+        <location filename="../mainwindow.cpp" line="7027"/>
         <source>Voice</source>
-        <translation>Głos</translation>
+        <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2884"></location>
-        <location filename="../mainwindow.cpp" line="6950"></location>
+        <location filename="../mainwindow.cpp" line="3035"/>
+        <location filename="../mainwindow.cpp" line="7040"/>
         <source>Video</source>
         <translation>Wideo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2894"></location>
+        <location filename="../mainwindow.cpp" line="3045"/>
         <source>Desktop input</source>
-        <translation>Wejście pulpitu</translation>
+        <translation>Dostęp do pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2899"></location>
-        <location filename="../mainwindow.cpp" line="6976"></location>
+        <location filename="../mainwindow.cpp" line="3050"/>
+        <location filename="../mainwindow.cpp" line="7066"/>
         <source>Media files</source>
         <translation>Pliki multimedialne</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2904"></location>
+        <location filename="../mainwindow.cpp" line="3055"/>
         <source>Intercept private messages</source>
-        <translation>Podsłuchuj wiadomości prywatne</translation>
+        <translation>Przechwyć wiadomości prywatne</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2909"></location>
+        <location filename="../mainwindow.cpp" line="3060"/>
         <source>Intercept channel messages</source>
-        <translation>Podsłuchuj wiadomości kanału</translation>
+        <translation>Przechwyć wiadomości czatu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2914"></location>
+        <location filename="../mainwindow.cpp" line="3065"/>
         <source>Intercept voice</source>
-        <translation>Podsłuchuj głos</translation>
+        <translation>Przechwyć audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2919"></location>
+        <location filename="../mainwindow.cpp" line="3070"/>
         <source>Intercept video capture</source>
-        <translation>Podsłuchuj wideo</translation>
+        <translation>Przechwyć wideo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2924"></location>
+        <location filename="../mainwindow.cpp" line="3075"/>
         <source>Intercept desktop</source>
-        <translation>Podsłuchuj pulpit</translation>
+        <translation>Przechwyć obrazy pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2929"></location>
+        <location filename="../mainwindow.cpp" line="3080"/>
         <source>Intercept media files</source>
-        <translation>Podsłuchuj pliki multimedialne</translation>
+        <translation>Przechwyć pliki multimedialne</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3337"></location>
+        <location filename="../mainwindow.cpp" line="3488"/>
         <source>Recording to file: %1</source>
         <translation>Nagrywanie do pliku %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3391"></location>
+        <location filename="../mainwindow.cpp" line="3542"/>
         <source>Microphone gain is controlled by channel</source>
         <translation>Wzmocnienie mikrofonu jest kontrolowane przez kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3848"></location>
+        <location filename="../mainwindow.cpp" line="3999"/>
         <source>Push To Talk: </source>
-        <translation>Naciśnij aby mówić: </translation>
+        <translation>Klawisz naciśnij i mów: </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4023"></location>
+        <location filename="../mainwindow.cpp" line="4174"/>
         <source>Text messages blocked by channel operator</source>
         <translation>Wiadomości tekstowe zablokowane przez operatora kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4027"></location>
+        <location filename="../mainwindow.cpp" line="4178"/>
         <source>Voice transmission blocked by channel operator</source>
-        <translation>Transmisja głosu zablokowana przez operatora kanału</translation>
+        <translation>Transmisja mowy zablokowana przez operatora kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4031"></location>
+        <location filename="../mainwindow.cpp" line="4182"/>
         <source>Media file transmission blocked by channel operator</source>
-        <translation>Pliki multimedialne zablokowane przez operatora kanału</translation>
+        <translation>Transmisja plików multimedialnych zablokowana przez operatora kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4035"></location>
+        <location filename="../mainwindow.cpp" line="4186"/>
         <source>Video transmission blocked by channel operator</source>
         <translation>Transmisja wideo zablokowana przez operatora kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4039"></location>
+        <location filename="../mainwindow.cpp" line="4190"/>
         <source>Desktop transmission blocked by channel operator</source>
         <translation>Transmisja pulpitu zablokowana przez operatora kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4116"></location>
-        <location filename="../mainwindow.cpp" line="4162"></location>
-        <source>New Profile</source>
-        <translation>Nowy profil</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4116"></location>
-        <source>Delete Profile</source>
-        <translation>Usuń profil</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4116"></location>
-        <source>Current Profile</source>
-        <translation>Aktualny profil</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4129"></location>
-        <location filename="../mainwindow.cpp" line="4147"></location>
-        <source>New Client Instance</source>
-        <translation>Nowa instancja klienta</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4130"></location>
-        <source>Select profile</source>
-        <translation>Wybierz profil</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4148"></location>
-        <source>Delete profile</source>
-        <translation>Usuń profil</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4163"></location>
-        <source>Profile name</source>
-        <translation>Nazwa profilu</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="4439"></location>
+        <location filename="../mainwindow.cpp" line="4489"/>
         <source>No Sound Device</source>
-        <translation>Brak urządzenia dźwiękowego</translation>
+        <translation>Bez urządzenia dźwiękowego</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2583"></location>
+        <location filename="../mainwindow.ui" line="2549"/>
         <source>&amp;Refresh Sound Devices</source>
         <translation>&amp;Odśwież urządzenia dźwiękowe</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4546"></location>
+        <location filename="../mainwindow.cpp" line="4620"/>
         <source>Specify new nickname for current server</source>
-        <translation>Określ nową ksywę do aktualnego serwera</translation>
+        <translation>Podaj nowy nick dla bieżącego serwera</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4655"></location>
+        <location filename="../mainwindow.cpp" line="4729"/>
         <source>Push-To-Talk enabled</source>
         <translation>Naciśnij i mów włączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4661"></location>
+        <location filename="../mainwindow.cpp" line="4735"/>
         <source>Push-To-Talk disabled</source>
         <translation>Naciśnij i mów wyłączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4679"></location>
+        <location filename="../mainwindow.cpp" line="4753"/>
         <source>Voice activation enabled</source>
         <translation>Aktywacja głosem włączona</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4679"></location>
+        <location filename="../mainwindow.cpp" line="4753"/>
         <source>Voice activation disabled</source>
         <translation>Aktywacja głosem wyłączona</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4686"></location>
+        <location filename="../mainwindow.cpp" line="4760"/>
         <source>Failed to enable voice activation</source>
-        <translation>Niepowodzenie włączenia aktywacji głosem</translation>
+        <translation>Nie udało się włączyć aktywacji głosem</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4723"></location>
-        <source>Failed to configure video codec. Check settings in 'Preferences'</source>
-        <translation>Niemożliwe skonfigurowanie kodeka wideo. Sprawdź ustawienia w sekcji 'Ustawienia'</translation>
+        <location filename="../mainwindow.cpp" line="4797"/>
+        <source>Failed to configure video codec. Check settings in &apos;Preferences&apos;</source>
+        <translation>Nie udało się skonfigurować kodeka wideo. Sprawdź go w „Ustawieniach”.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4775"></location>
+        <location filename="../mainwindow.cpp" line="4849"/>
         <source>Failed to open X11 display.</source>
         <translation>Nie można otworzyć X11.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4840"></location>
+        <location filename="../mainwindow.cpp" line="4914"/>
         <source>Text-To-Speech enabled</source>
-        <translation>Tts włączono</translation>
+        <translation>Synteza mowy włączona</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4845"></location>
+        <location filename="../mainwindow.cpp" line="4919"/>
         <source>Text-To-Speech disabled</source>
-        <translation>Tts wyłączono</translation>
+        <translation>Synteza mowy wyłączona</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4855"></location>
+        <location filename="../mainwindow.cpp" line="4929"/>
         <source>Sound events enabled</source>
-        <translation>Zdarzenia dźwiękowe właczone</translation>
+        <translation>Dźwięki zdarzeń włączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4860"></location>
+        <location filename="../mainwindow.cpp" line="4934"/>
         <source>Sound events disabled</source>
-        <translation>Zdarzenia dźwiękowe wyłączone</translation>
+        <translation>Dźwięki zdarzeń wyłączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4898"></location>
+        <location filename="../mainwindow.cpp" line="4972"/>
         <source>Voice for %1 disabled</source>
-        <translation>Wyłączono głos dla %1</translation>
+        <translation>Głos dla %1 wyłączony</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4900"></location>
+        <location filename="../mainwindow.cpp" line="4974"/>
         <source>Voice for %1 enabled</source>
-        <translation>Włączono głos dla %1</translation>
+        <translation>Głos dla %1 włączony</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4917"></location>
+        <location filename="../mainwindow.cpp" line="4991"/>
         <source>Media files for %1 disabled</source>
-        <translation>Wyłączono pliki multimedialne dla %1</translation>
+        <translation>Pliki multimedialne dla %1 wyłączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4919"></location>
+        <location filename="../mainwindow.cpp" line="4993"/>
         <source>Media files for %1 enabled</source>
-        <translation>Włączono pliki multimedialne dla %1</translation>
+        <translation>Pliki multimedialne dla %1 włączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4935"></location>
+        <location filename="../mainwindow.cpp" line="5009"/>
         <source>Master volume disabled</source>
         <translation>Głośność główna wyłączona</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4940"></location>
+        <location filename="../mainwindow.cpp" line="5014"/>
         <source>Master volume enabled</source>
         <translation>Głośność główna włączona</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5072"></location>
+        <location filename="../mainwindow.cpp" line="5146"/>
         <source>Voice volume for %1 increased to %2%</source>
-        <translation>Głośność głosu dla %1 zwiększono na %2%</translation>
+        <translation>Głośność głosu dla %1 zwiększono do %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5085"></location>
+        <location filename="../mainwindow.cpp" line="5159"/>
         <source>Voice volume for %1 decreased to %2%</source>
-        <translation>Głośność głosu dla %1 zmniejszono na %2%</translation>
+        <translation>Głośność głosu dla %1 zmniejszono do %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5098"></location>
+        <location filename="../mainwindow.cpp" line="5172"/>
         <source>Media files volume for %1 increased to %2%</source>
-        <translation>Głośność plików multimedialnych dla %1 zwiększona do %2%</translation>
+        <translation>Głośność plików multimedialnych dla %1 zwiększono do %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5111"></location>
+        <location filename="../mainwindow.cpp" line="5185"/>
         <source>Media files volume for %1 decreased to %2%</source>
-        <translation>Głośność plików multimedialnych dla %1 zmnięjszona do %2%</translation>
+        <translation>Głośność plików multimedialnych dla %1 zmniejszono do %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5130"></location>
+        <location filename="../mainwindow.cpp" line="5204"/>
         <source>%1 selected for move</source>
-        <translation>%1 zaznaczony do przenoszenia</translation>
+        <translation>%1 zaznaczony do przeniesienia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5162"></location>
-        <location filename="../mainwindow.cpp" line="5166"></location>
+        <location filename="../mainwindow.cpp" line="5236"/>
+        <location filename="../mainwindow.cpp" line="5240"/>
         <source>Selected users has been moved to channel %1</source>
-        <translation>Zaznaczeni użytkownicy zostali przenieszeni do kanału %1</translation>
+        <translation>Wybrani użytkownicy zostali przeniesieni do kanału %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5223"></location>
-        <source>To relay voice stream from other channel you must enable subscription "Intercept Voice".
+        <location filename="../mainwindow.cpp" line="5297"/>
+        <source>To relay voice stream from other channel you must enable subscription &quot;Intercept Voice&quot;.
 Do you wish to do this now?</source>
-        <translation>Aby przekazywać strumień głosu z innego kanału, należy włączyć subskrypcję "podsłuchiwanie głosu".
+        <translation>Aby przekazywać strumień mowy z innego kanału, musisz włączyć usługę „Przechwyć audio”.
 Czy chcesz to zrobić teraz?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5243"></location>
-        <source>To relay media file stream from other channel you must enable subscription "Intercept Media File".
+        <location filename="../mainwindow.cpp" line="5317"/>
+        <source>To relay media file stream from other channel you must enable subscription &quot;Intercept Media File&quot;.
 Do you wish to do this now?</source>
-        <translation>Aby przekazać strumień plików multimedialnych z innego kanału, należy włączyć subskrypcję "podsłuchuj plik multimedialny".
+        <translation>Aby przekazywać strumień pliku multimedialnego z innego kanału, musisz włączyć usługę „Przechwyć pliki multimedialne”.
 Czy chcesz to zrobić teraz?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5303"></location>
+        <location filename="../mainwindow.cpp" line="5377"/>
         <source>Failed to issue command to update channel</source>
         <translation>Nie można zaktualizować kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5316"></location>
-        <source>Are you sure you want to delete channel "%1"?</source>
-        <translation>Czy napewno chcesz usunąć kanał "%1"?</translation>
+        <location filename="../mainwindow.cpp" line="5390"/>
+        <source>Are you sure you want to delete channel &quot;%1&quot;?</source>
+        <translation>Czy na pewno chcesz usunąć kanał „%1”?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5328"></location>
+        <location filename="../mainwindow.cpp" line="5402"/>
         <source>Failed to issue command to delete channel</source>
-        <translation>Nie można skasować kanału</translation>
+        <translation>Nie można usunąć kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5365"></location>
+        <location filename="../mainwindow.cpp" line="5439"/>
         <source>Failed to issue command to join channel</source>
         <translation>Nie można dołączyć do kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="563"></location>
-        <location filename="../mainwindow.cpp" line="5699"></location>
+        <location filename="../mainwindow.ui" line="569"/>
+        <location filename="../mainwindow.cpp" line="5784"/>
         <source>Open File</source>
         <translation>Otwórz plik</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5720"></location>
+        <location filename="../mainwindow.cpp" line="5805"/>
         <source>Save File</source>
         <translation>Zapisz plik</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5747"></location>
+        <location filename="../mainwindow.cpp" line="5832"/>
         <source>Delete %1 files</source>
         <translation>Usuwanie %1 plików</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5785"></location>
-        <location filename="../mainwindow.cpp" line="5808"></location>
+        <location filename="../mainwindow.cpp" line="5870"/>
+        <location filename="../mainwindow.cpp" line="5893"/>
         <source>Share channel</source>
         <translation>Udostępnij kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5808"></location>
+        <location filename="../mainwindow.cpp" line="5893"/>
         <source>Type password of channel:</source>
         <translation>Wpisz hasło kanału:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5823"></location>
-        <location filename="../mainwindow.cpp" line="5824"></location>
+        <location filename="../mainwindow.cpp" line="5908"/>
+        <location filename="../mainwindow.cpp" line="5909"/>
         <source>Link copied to clipboard</source>
         <translation>Link został skopiowany do schowka</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5831"></location>
+        <location filename="../mainwindow.cpp" line="5916"/>
         <source>Sort By...</source>
         <translation>Sortuj według...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5971"></location>
+        <location filename="../mainwindow.cpp" line="6056"/>
         <source>Message to broadcast:</source>
-        <translation>Wiadomość dla wszystkich:</translation>
+        <translation>Wiadomość administratora:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7905"></location>
+        <location filename="../mainwindow.cpp" line="7995"/>
         <source>Language %1 not found for Text-To-Speech</source>
-        <translation>Nie znaleziono języka %1 do funkcji tts</translation>
+        <translation>Nie znaleziono języka %1 dla syntezy mowy</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7918"></location>
+        <location filename="../mainwindow.cpp" line="8008"/>
         <source>Voice %1 not found for Text-To-Speech. Switching to %2</source>
-        <translation>Nie znaleziono głosu %1 do funkcji Tts. Przełączanie na %2</translation>
+        <translation>Nie znaleziono głosu %1 dla syntezy mowy. Przełączanie na %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2207"></location>
-        <location filename="../mainwindow.cpp" line="2208"></location>
+        <location filename="../mainwindow.cpp" line="2345"/>
+        <location filename="../mainwindow.cpp" line="2346"/>
         <source>Server configuration saved</source>
-        <translation>Zapisano konfigurację serwera</translation>
+        <translation>Zachowano konfigurację serwera</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6017"></location>
+        <location filename="../mainwindow.cpp" line="6102"/>
         <source>Are you sure you want to delete your existing settings?</source>
         <translation>Czy na pewno chcesz usunąć istniejące ustawienia?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6032"></location>
+        <location filename="../mainwindow.cpp" line="6117"/>
         <source>Cannot find %1</source>
         <translation>Nie można znaleźć %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6039"></location>
+        <location filename="../mainwindow.cpp" line="6124"/>
         <source>Cannot remove %1</source>
         <translation>Nie można usunąć %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6046"></location>
+        <location filename="../mainwindow.cpp" line="6131"/>
         <source>Failed to copy %1 to %2</source>
         <translation>Nie można skopiować %1 do %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5423"></location>
-        <location filename="../mainwindow.cpp" line="6101"></location>
+        <location filename="../mainwindow.cpp" line="5497"/>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Talking</source>
         <translation>Mówi</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6101"></location>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Mute</source>
         <translation>Wycisz</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5434"></location>
-        <location filename="../mainwindow.cpp" line="6101"></location>
+        <location filename="../mainwindow.cpp" line="5508"/>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Streaming</source>
-        <translation>Strumieniuje</translation>
+        <translation>Strumieniowanie</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6101"></location>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Mute media file</source>
-        <translation>Wycisz plik multimedialny</translation>
+        <translation>Wycisz multimedia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5445"></location>
-        <location filename="../mainwindow.cpp" line="6101"></location>
+        <location filename="../mainwindow.cpp" line="5519"/>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Webcam</source>
         <translation>Kamera internetowa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="673"></location>
+        <location filename="../mainwindow.cpp" line="793"/>
         <source>%1 has detected your system language to be %2. Continue in %2?</source>
         <translation>%1 wykrył, że język systemu to %2. Kontynuować w %2?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="677"></location>
+        <location filename="../mainwindow.cpp" line="797"/>
         <source>Language configuration</source>
         <translation>Konfiguracja językowa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1068"></location>
-        <location filename="../mainwindow.cpp" line="1069"></location>
+        <location filename="../mainwindow.cpp" line="1189"/>
+        <location filename="../mainwindow.cpp" line="1190"/>
         <source>Secure connection failed due to error 0x%1: %2.</source>
         <translation>Bezpieczne połączenie nie powiodło się z powodu błędu 0x%1: %2.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1343"></location>
-        <location filename="../mainwindow.cpp" line="1362"></location>
-        <location filename="../mainwindow.cpp" line="6914"></location>
+        <location filename="../mainwindow.cpp" line="1467"/>
+        <location filename="../mainwindow.cpp" line="1486"/>
+        <location filename="../mainwindow.cpp" line="7004"/>
         <source>You</source>
         <translation>Ty</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2094"></location>
+        <location filename="../mainwindow.cpp" line="2224"/>
         <source>Failed to setup encryption settings</source>
         <translation>Nie udało się skonfigurować ustawień szyfrowania</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2117"></location>
-        <location filename="../mainwindow.cpp" line="2118"></location>
+        <location filename="../mainwindow.cpp" line="2253"/>
+        <location filename="../mainwindow.cpp" line="2254"/>
         <source>Disconnected from %1</source>
         <translation>Odłączono od %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2161"></location>
-        <location filename="../mainwindow.cpp" line="2162"></location>
+        <location filename="../mainwindow.cpp" line="2299"/>
+        <location filename="../mainwindow.cpp" line="2300"/>
         <source>Files in channel</source>
         <translation>Pliki w kanale</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2220"></location>
+        <location filename="../mainwindow.cpp" line="2358"/>
         <source>Syntax error</source>
         <translation>Błąd składni</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2222"></location>
+        <location filename="../mainwindow.cpp" line="2360"/>
         <source>Unknown command</source>
-        <translation>Nieznane polecenie</translation>
+        <translation>Polecenie nieznane</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2224"></location>
+        <location filename="../mainwindow.cpp" line="2362"/>
         <source>The server uses a protocol which is incompatible with the client instance</source>
         <translation>Serwer używa protokołu, który jest niezgodny z instancją klienta</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2226"></location>
+        <location filename="../mainwindow.cpp" line="2364"/>
         <source>Unknown audio codec</source>
         <translation>Nieznany kodek audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2237"></location>
+        <location filename="../mainwindow.cpp" line="2375"/>
         <source>Incorrect username or password. Try again.</source>
         <translation>Nieprawidłowa nazwa użytkownika lub hasło. Spróbuj ponownie.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2257"></location>
+        <location filename="../mainwindow.cpp" line="2395"/>
         <source>Incorrect channel password. Try again.</source>
         <translation>Nieprawidłowe hasło kanału. Spróbuj ponownie.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2290"></location>
+        <location filename="../mainwindow.cpp" line="2428"/>
         <source>The maximum number of channels has been exceeded</source>
         <translation>Przekroczono maksymalną liczbę kanałów</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2292"></location>
+        <location filename="../mainwindow.cpp" line="2430"/>
         <source>Command flooding prevented by server</source>
-        <translation>Zalewanie poleceń uniemożliwione przez serwer</translation>
+        <translation>Serwer zablokował nadmierną liczbę poleceń</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2314"></location>
+        <location filename="../mainwindow.cpp" line="2452"/>
         <source>Server failed to open file</source>
         <translation>Serwer nie może otworzyć pliku</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2316"></location>
+        <location filename="../mainwindow.cpp" line="2454"/>
         <source>The login service is currently unavailable</source>
         <translation>Usługa logowania jest obecnie niedostępna</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2318"></location>
+        <location filename="../mainwindow.cpp" line="2456"/>
         <source>This channel cannot be hidden</source>
         <translation>Tego kanału nie można ukryć</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2322"></location>
+        <location filename="../mainwindow.cpp" line="2460"/>
         <source>Cannot leave channel because not in channel.</source>
-        <translation>Nie można opuścić kanału, ponieważ nie znajdujesz  się w kanale.</translation>
+        <translation>Nie można opuścić kanału, ponieważ nie znajdujesz się w żadnym kanale.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2889"></location>
-        <location filename="../mainwindow.cpp" line="5456"></location>
-        <location filename="../mainwindow.cpp" line="6101"></location>
+        <location filename="../mainwindow.cpp" line="3040"/>
+        <location filename="../mainwindow.cpp" line="5530"/>
+        <location filename="../mainwindow.cpp" line="6186"/>
         <source>Desktop</source>
-        <translation>Monitor</translation>
+        <translation>Sesje pulpitu zdalnego</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2954"></location>
-        <location filename="../mainwindow.cpp" line="6926"></location>
-        <location filename="../mainwindow.cpp" line="6939"></location>
-        <location filename="../mainwindow.cpp" line="6952"></location>
-        <location filename="../mainwindow.cpp" line="6965"></location>
-        <location filename="../mainwindow.cpp" line="6978"></location>
+        <location filename="../mainwindow.cpp" line="3105"/>
+        <location filename="../mainwindow.cpp" line="7016"/>
+        <location filename="../mainwindow.cpp" line="7029"/>
+        <location filename="../mainwindow.cpp" line="7042"/>
+        <location filename="../mainwindow.cpp" line="7055"/>
+        <location filename="../mainwindow.cpp" line="7068"/>
         <source>Enabled</source>
         <translation>Włączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2963"></location>
-        <location filename="../mainwindow.cpp" line="6928"></location>
-        <location filename="../mainwindow.cpp" line="6941"></location>
-        <location filename="../mainwindow.cpp" line="6954"></location>
-        <location filename="../mainwindow.cpp" line="6967"></location>
-        <location filename="../mainwindow.cpp" line="6980"></location>
+        <location filename="../mainwindow.cpp" line="3114"/>
+        <location filename="../mainwindow.cpp" line="7018"/>
+        <location filename="../mainwindow.cpp" line="7031"/>
+        <location filename="../mainwindow.cpp" line="7044"/>
+        <location filename="../mainwindow.cpp" line="7057"/>
+        <location filename="../mainwindow.cpp" line="7070"/>
         <source>Disabled</source>
         <translation>Wyłączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4737"></location>
+        <location filename="../mainwindow.cpp" line="4811"/>
         <source>Video transmission enabled</source>
         <translation>Włączona transmisja wideo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4758"></location>
+        <location filename="../mainwindow.cpp" line="4832"/>
         <source>Video transmission disabled</source>
         <translation>Transmisja wideo wyłączona</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4808"></location>
+        <location filename="../mainwindow.cpp" line="4882"/>
         <source>Desktop sharing enabled</source>
         <translation>Udostępnianie pulpitu włączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4831"></location>
+        <location filename="../mainwindow.cpp" line="4905"/>
         <source>Desktop sharing disabled</source>
         <translation>Udostępnianie pulpitu wyłączone</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6494"></location>
+        <location filename="../mainwindow.cpp" line="6583"/>
         <source>&amp;Pause Stream</source>
         <translation>&amp;Wstrzymaj strumieniowanie</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5603"></location>
+        <location filename="../mainwindow.cpp" line="5677"/>
         <source>Failed to resume the stream</source>
         <translation>Nie można wznowić strumienia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1138"></location>
+        <location filename="../mainwindow.cpp" line="1259"/>
         <source>Welcome</source>
         <translation>Witaj</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1138"></location>
-        <source>Welcome to %1.<byte value="xd"></byte>
+        <location filename="../mainwindow.cpp" line="1259"/>
+        <source>Welcome to %1.<byte value="xd"/>
 Message of the day: %2</source>
         <translation>Witamy w %1.
-Wiadomość dnia: %2</translation>
+Wiadomość powitalna: %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5617"></location>
+        <location filename="../mainwindow.cpp" line="5691"/>
         <source>Failed to pause the stream</source>
         <translation>Nie udało się wstrzymać transmisji</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5785"></location>
+        <location filename="../mainwindow.cpp" line="5870"/>
         <source>Specify User Account</source>
         <translation>Określ konto użytkownika</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5832"></location>
+        <location filename="../mainwindow.cpp" line="5917"/>
         <source>Ascending</source>
         <translation>Rosnąco</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5832"></location>
+        <location filename="../mainwindow.cpp" line="5917"/>
         <source>Descending</source>
         <translation>Malejąco</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5834"></location>
+        <location filename="../mainwindow.cpp" line="5919"/>
         <source>&amp;Name (%1)</source>
         <translation>&amp;Nazwa (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5840"></location>
+        <location filename="../mainwindow.cpp" line="5925"/>
         <source>&amp;Size (%1)</source>
         <translation>&amp;Rozmiar (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5846"></location>
+        <location filename="../mainwindow.cpp" line="5931"/>
         <source>&amp;Owner (%1)</source>
         <translation>&amp;Właściciel (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5852"></location>
+        <location filename="../mainwindow.cpp" line="5937"/>
         <source>&amp;Upload Date (%1)</source>
         <translation>&amp;Data przesłania (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6133"></location>
+        <location filename="../mainwindow.cpp" line="6218"/>
         <source>Question</source>
         <translation>Pytanie</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6158"></location>
+        <location filename="../mainwindow.cpp" line="6243"/>
         <source>Channel</source>
         <translation>Kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6158"></location>
+        <location filename="../mainwindow.cpp" line="6243"/>
         <source>Password protected</source>
-        <translation>Zabezpieczony hasłem</translation>
+        <translation>Chroniony hasłem</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6158"></location>
+        <location filename="../mainwindow.cpp" line="6243"/>
         <source>Classroom</source>
-        <translation>Pokój klasowy</translation>
+        <translation>Kanał kontrolowany</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6158"></location>
+        <location filename="../mainwindow.cpp" line="6243"/>
         <source>Hidden</source>
         <translation>Ukryty</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6177"></location>
+        <location filename="../mainwindow.cpp" line="6262"/>
         <source>Topic: %1</source>
         <translation>Temat: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6181"></location>
+        <location filename="../mainwindow.cpp" line="6266"/>
         <source>%1 users</source>
-        <translation>%1 u serów</translation>
+        <translation>Użytkowników: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6184"></location>
+        <location filename="../mainwindow.cpp" line="6269"/>
         <source>%1 files</source>
         <translation>%1 plików</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6246"></location>
+        <location filename="../mainwindow.cpp" line="6331"/>
         <source>Are you sure you want to kick yourself?</source>
-        <translation>Czy na pewno chcesz się kopnąć?</translation>
+        <translation>Czy na pewno chcesz wyrzucić siebie?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6266"></location>
+        <location filename="../mainwindow.cpp" line="6351"/>
         <source>Are you sure you want to kick and ban yourself?</source>
-        <translation>Czy na pewno chcesz się kopnąć i zbanować?</translation>
+        <translation>Czy na pewno chcesz wyrzucić i zbanować siebie?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6278"></location>
+        <location filename="../mainwindow.cpp" line="6363"/>
         <source>IP-address</source>
         <translation>Adres IP</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6278"></location>
+        <location filename="../mainwindow.cpp" line="6363"/>
         <source>Username</source>
         <translation>Nazwa użytkownika</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6285"></location>
+        <location filename="../mainwindow.cpp" line="6370"/>
         <source>Ban user #%1</source>
         <translation>Zbanuj użytkownika #%1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6287"></location>
+        <location filename="../mainwindow.cpp" line="6372"/>
         <source>Ban User From Channel</source>
-        <translation>Zbanuj użytkownika z kanału</translation>
+        <translation>Zbanuj użytkownika na kanale</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6289"></location>
+        <location filename="../mainwindow.cpp" line="6374"/>
         <source>Ban User From Server</source>
         <translation>Zbanuj użytkownika na serwerze</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6494"></location>
+        <location filename="../mainwindow.cpp" line="6583"/>
         <source>Resume Stream</source>
         <translation>Wznów strumieniowanie</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6551"></location>
-        <location filename="../mainwindow.cpp" line="6574"></location>
+        <location filename="../mainwindow.cpp" line="6640"/>
+        <location filename="../mainwindow.cpp" line="6658"/>
         <source>&amp;Play</source>
         <translation>&amp;Odtwórz</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6556"></location>
+        <location filename="../mainwindow.cpp" line="6645"/>
         <source>&amp;Pause</source>
         <translation>&amp;Wstrzymaj</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6560"></location>
-        <location filename="../mainwindow.cpp" line="6576"></location>
+        <location filename="../mainwindow.cpp" line="5769"/>
+        <location filename="../mainwindow.cpp" line="6660"/>
         <source>Duration: %1</source>
         <translation>Czas trwania: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6566"></location>
-        <location filename="../mainwindow.cpp" line="6579"></location>
+        <location filename="../mainwindow.cpp" line="6650"/>
+        <location filename="../mainwindow.cpp" line="6663"/>
         <source>Audio format: %1</source>
         <translation>Format dźwięku: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6567"></location>
-        <location filename="../mainwindow.cpp" line="6580"></location>
+        <location filename="../mainwindow.cpp" line="6651"/>
+        <location filename="../mainwindow.cpp" line="6664"/>
         <source>Video format: %1</source>
         <translation>Format wideo: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6584"></location>
+        <location filename="../mainwindow.cpp" line="6668"/>
         <source>File name: %1</source>
         <translation>Nazwa pliku: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6593"></location>
-        <location filename="../mainwindow.cpp" line="6599"></location>
-        <location filename="../mainwindow.cpp" line="6606"></location>
+        <location filename="../mainwindow.cpp" line="6677"/>
+        <location filename="../mainwindow.cpp" line="6683"/>
+        <location filename="../mainwindow.cpp" line="6690"/>
         <source>%1 %</source>
         <translation>%1 %</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7699"></location>
-        <source>The file %1 contains %2 setup information.<byte value="xd"></byte>
+        <location filename="../mainwindow.cpp" line="7789"/>
+        <source>The file %1 contains %2 setup information.<byte value="xd"/>
 Should these settings be applied?</source>
-        <translation>Plik %1 zawiera informacje o %2 setup.
-Czy te ustawienia powinny zostać zastosowane?</translation>
+        <translation>Plik %1 zawiera informacje o ustawieniu klienta %2.
+Czy chcesz zastosować te ustawienia?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7785"></location>
+        <location filename="../mainwindow.cpp" line="7875"/>
         <source>A new version of %1 is available: %2. Do you wish to open the download page now?</source>
         <translation>Dostępna jest nowa wersja %1: %2. Czy chcesz teraz otworzyć stronę pobierania?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7790"></location>
+        <location filename="../mainwindow.cpp" line="7880"/>
         <source>New version available</source>
         <translation>Dostępna nowa wersja</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7797"></location>
-        <source>New version available: %1<byte value="xd"></byte>
-You can download it on the page below:<byte value="xd"></byte>
+        <location filename="../mainwindow.cpp" line="7887"/>
+        <source>New version available: %1<byte value="xd"/>
+You can download it on the page below:<byte value="xd"/>
 %2</source>
         <translation>Dostępna nowa wersja: %1
-Możesz go pobrać na poniższej stronie:
+Możesz ją pobrać na poniższej stronie:
 %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7809"></location>
+        <location filename="../mainwindow.cpp" line="7899"/>
         <source>A new beta version of %1 is available: %2. Do you wish to open the download page now?</source>
         <translation>Dostępna jest nowa wersja beta programu %1: %2. Czy chcesz teraz otworzyć stronę pobierania?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7814"></location>
+        <location filename="../mainwindow.cpp" line="7904"/>
         <source>New beta version available</source>
         <translation>Dostępna nowa wersja beta</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7821"></location>
-        <source>New beta version available: %1<byte value="xd"></byte>
-You can download it on the page below:<byte value="xd"></byte>
+        <location filename="../mainwindow.cpp" line="7911"/>
+        <source>New beta version available: %1<byte value="xd"/>
+You can download it on the page below:<byte value="xd"/>
 %2</source>
         <translation>Dostępna jest nowa wersja beta: %1
-Możesz go pobrać na poniższej stronie:
+Możesz ją pobrać na poniższej stronie:
 %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7830"></location>
+        <location filename="../mainwindow.cpp" line="7920"/>
         <source>Check for Update</source>
         <translation>Sprawdź aktualizacje</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7830"></location>
+        <location filename="../mainwindow.cpp" line="7920"/>
         <source>%1 is up to date.</source>
         <translation>%1 jest aktualny.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7923"></location>
+        <location filename="../mainwindow.cpp" line="8013"/>
         <source>No available voices found for Text-To-Speech</source>
-        <translation>Nie znaleziono dostępnych głosów do funkcji Tts</translation>
+        <translation>Nie znaleziono dostępnych głosów dla syntezy mowy</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8013"></location>
+        <location filename="../mainwindow.cpp" line="4576"/>
         <source>Are you sure you want to quit %1</source>
-        <translation>Czy na pewno chcesz wyjść z %1</translation>
+        <translation>Czy na pewno chcesz zakończyć %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8018"></location>
+        <location filename="../mainwindow.cpp" line="4581"/>
         <source>Exit %1</source>
-        <translation>Wyjście %1</translation>
+        <translation>Zakończ %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="700"></location>
+        <location filename="../mainwindow.cpp" line="820"/>
         <source>Choose language</source>
         <translation>Wybierz język</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="701"></location>
+        <location filename="../mainwindow.cpp" line="821"/>
         <source>Select the language will be use by %1</source>
         <translation>Wybierz język, który będzie używany przez %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1103"></location>
-        <location filename="../mainwindow.cpp" line="1106"></location>
+        <location filename="../mainwindow.cpp" line="1224"/>
+        <location filename="../mainwindow.cpp" line="1227"/>
         <source>Kicked from server</source>
-        <translation>Kopnięty z serwera</translation>
+        <translation>Wyrzucono z serwera</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1104"></location>
+        <location filename="../mainwindow.cpp" line="1225"/>
         <source>You have been kicked from server by %1</source>
-        <translation>Zostałeś kopnięty z serwera przez %1</translation>
+        <translation>Zostałeś wyrzucony z serwera przez %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1107"></location>
+        <location filename="../mainwindow.cpp" line="1228"/>
         <source>You have been kicked from server by unknown user</source>
-        <translation>Zostałeś kopnięty z serwera przez nieznanego użytkownika</translation>
+        <translation>Zostałeś wyrzucony z serwera przez nieznanego użytkownika</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1123"></location>
-        <location filename="../mainwindow.cpp" line="1126"></location>
+        <location filename="../mainwindow.cpp" line="1244"/>
+        <location filename="../mainwindow.cpp" line="1247"/>
         <source>Kicked from channel</source>
-        <translation>Kopnięty z kanału</translation>
+        <translation>Wyrzucono z kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1124"></location>
+        <location filename="../mainwindow.cpp" line="1245"/>
         <source>You have been kicked from channel by %1</source>
-        <translation>Zostałeś kopnięty z kanału przez %1</translation>
+        <translation>Zostałeś wyrzucony z kanału przez %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1127"></location>
+        <location filename="../mainwindow.cpp" line="1248"/>
         <source>You have been kicked from channel by unknown user</source>
-        <translation>Zostałeś kopnięty z kanału przez nieznanego użytkownika</translation>
+        <translation>Zostałeś wyrzucony z kanału przez nieznanego użytkownika</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1406"></location>
+        <location filename="../mainwindow.cpp" line="1530"/>
         <source>Audio preprocessor failed to initialize</source>
-        <translation>Nie udało się zainicjować preprocesora audio</translation>
+        <translation>Nie udało się zainicjować przetwarzania dźwięku</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1408"></location>
+        <location filename="../mainwindow.cpp" line="1532"/>
         <source>An audio effect could not be applied on the sound device</source>
-        <translation>Nie można zastosować efektu dźwiękowego na urządzeniu dźwiękowym</translation>
+        <translation>Nie można zastosować efektu dźwiękowego na urządzeniu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2117"></location>
-        <location filename="../mainwindow.cpp" line="2118"></location>
+        <location filename="../mainwindow.cpp" line="2253"/>
+        <location filename="../mainwindow.cpp" line="2254"/>
         <source>Disconnected from server</source>
         <translation>Rozłączono z serwerem</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2273"></location>
+        <location filename="../mainwindow.cpp" line="2411"/>
         <source>Banned from channel</source>
-        <translation>Zablokowany dostęp do kanału</translation>
+        <translation>Zbanowano na kanale</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2286"></location>
+        <location filename="../mainwindow.cpp" line="2424"/>
         <source>Maximum number of logins per IP-address exceeded</source>
         <translation>Przekroczono maksymalną liczbę logowań na adres IP</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2288"></location>
+        <location filename="../mainwindow.cpp" line="2426"/>
         <source>Maximum bitrate for audio codec exceeded</source>
-        <translation>Przekroczono maksymalną szybkość transmisji bitów dla kodeka audio</translation>
+        <translation>Przekroczono maksymalny bitrate kodeka audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2294"></location>
+        <location filename="../mainwindow.cpp" line="2432"/>
         <source>Maximum number of file transfers exceeded</source>
         <translation>Przekroczono maksymalną liczbę przesyłanych plików</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2464"></location>
+        <location filename="../mainwindow.cpp" line="2602"/>
         <source>Voice transmission failed</source>
-        <translation>Transmisja głosu nie powiodła się</translation>
+        <translation>Transmisja mowy nie powiodła się</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3140"></location>
-        <location filename="../mainwindow.cpp" line="3152"></location>
+        <location filename="../mainwindow.cpp" line="3291"/>
+        <location filename="../mainwindow.cpp" line="3303"/>
         <source>Joined classroom channel %1</source>
-        <translation>Dołączono do kanału klasowego channel %1</translation>
+        <translation>Dołączono do kontrolowanego kanału %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3194"></location>
-        <location filename="../mainwindow.cpp" line="3206"></location>
+        <location filename="../mainwindow.cpp" line="3345"/>
+        <location filename="../mainwindow.cpp" line="3357"/>
         <source>Left classroom channel %1</source>
-        <translation>Opuszczono kanał klasowy %1</translation>
+        <translation>Opuszczono kontrolowany kanał %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3198"></location>
-        <location filename="../mainwindow.cpp" line="3210"></location>
+        <location filename="../mainwindow.cpp" line="3349"/>
+        <location filename="../mainwindow.cpp" line="3361"/>
         <source>Left channel %1</source>
-        <translation>Opuszczono kanał  %1</translation>
+        <translation>Opuszczono kanał %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5672"></location>
+        <location filename="../mainwindow.cpp" line="5746"/>
         <source>Failed to change volume of the stream</source>
         <translation>Nie udało się zmienić głośności strumienia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5688"></location>
+        <location filename="../mainwindow.cpp" line="5762"/>
         <source>Failed to change playback position</source>
         <translation>Nie udało się zmienić pozycji odtwarzania</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6105"></location>
+        <location filename="../mainwindow.cpp" line="6190"/>
         <source>Administrator</source>
         <comment>For female</comment>
+        <translation>Administratorka</translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="6190"/>
+        <source>Administrator</source>
+        <comment>For male and neutral</comment>
         <translation>Administrator</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6105"></location>
-        <source>Administrator</source>
-        <comment>For male and neutral</comment>
-        <translation>Administrator</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.cpp" line="6109"></location>
+        <location filename="../mainwindow.cpp" line="6194"/>
         <source>User</source>
         <comment>For female</comment>
-        <translation>Użytkownik</translation>
+        <translation>Użytkowniczka</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6109"></location>
+        <location filename="../mainwindow.cpp" line="6194"/>
         <source>User</source>
         <comment>For male and neutral</comment>
         <translation>Użytkownik</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6116"></location>
+        <location filename="../mainwindow.cpp" line="6201"/>
         <source>Selected for move</source>
         <comment>For female</comment>
-        <translation>Wybrana do przeniesienia</translation>
+        <translation>Zaznaczona do przeniesienia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6116"></location>
+        <location filename="../mainwindow.cpp" line="6201"/>
         <source>Selected for move</source>
         <comment>For male and neutral</comment>
-        <translation>Wybrany do przeniesienia</translation>
+        <translation>Zaznaczony do przeniesienia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6119"></location>
+        <location filename="../mainwindow.cpp" line="6204"/>
         <source>Channel operator</source>
         <comment>For female</comment>
         <translation>Operatorka kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6119"></location>
+        <location filename="../mainwindow.cpp" line="6204"/>
         <source>Channel operator</source>
         <comment>For male and neutral</comment>
         <translation>Operator kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6127"></location>
+        <location filename="../mainwindow.cpp" line="6212"/>
         <source>Available</source>
         <comment>For female</comment>
-        <translation>Dostępne</translation>
+        <translation>Dostępna</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6127"></location>
+        <location filename="../mainwindow.cpp" line="6212"/>
         <source>Available</source>
         <comment>For male and neutral</comment>
-        <translation>Dostępne</translation>
+        <translation>Dostępny</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6130"></location>
+        <location filename="../mainwindow.cpp" line="6215"/>
         <source>Away</source>
         <comment>For female</comment>
-        <translation>Na wyjeździe</translation>
+        <translation>Zaraz wracam</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6130"></location>
+        <location filename="../mainwindow.cpp" line="6215"/>
         <source>Away</source>
         <comment>For male and neutral</comment>
-        <translation>Na wyjeździe</translation>
+        <translation>Zaraz wracam</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6315"></location>
+        <location filename="../mainwindow.cpp" line="6400"/>
         <source>Ban IP-address</source>
-        <translation>Zablokuj adres IP</translation>
+        <translation>Zbanuj adres IP</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6315"></location>
-        <source>IP-address ('/' for subnet, e.g. 192.168.0.0/16)</source>
-        <translation>Adres IP ('/' dla podsieci, np. 192.168.0.0/16)</translation>
+        <location filename="../mainwindow.cpp" line="6400"/>
+        <source>IP-address (&apos;/&apos; for subnet, e.g. 192.168.0.0/16)</source>
+        <translation>Adres IP (&apos;/&apos; dla podsieci, np. 192.168.0.0/16)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1738"></location>
+        <location filename="../mainwindow.ui" line="1736"/>
         <source>&amp;Leave Channel</source>
         <translation>&amp;Opuść kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6860"></location>
+        <location filename="../mainwindow.cpp" line="6950"/>
         <source>The maximum number of users who can transmit is %1</source>
-        <translation>Maksymalna ilość użytkowników, którzy mogą nadawać to %1</translation>
+        <translation>Maksymalna liczba użytkowników, którzy mogą nadawać: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6998"></location>
+        <location filename="../mainwindow.cpp" line="7088"/>
         <source>Start Webcam</source>
         <translation>Uruchom kamerę</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7020"></location>
-        <location filename="../mainwindow.cpp" line="7072"></location>
+        <location filename="../mainwindow.cpp" line="7110"/>
+        <location filename="../mainwindow.cpp" line="7162"/>
         <source>Myself</source>
         <translation>Ja</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7587"></location>
+        <location filename="../mainwindow.cpp" line="7677"/>
         <source>&amp;Video (%1)</source>
         <translation>&amp;Wideo (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7595"></location>
+        <location filename="../mainwindow.cpp" line="7685"/>
         <source>&amp;Desktops (%1)</source>
-        <translation>&amp;pulpity (%1)</translation>
+        <translation>&amp;Pulpity (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7659"></location>
-        <location filename="../mainwindow.cpp" line="7668"></location>
-        <location filename="../mainwindow.cpp" line="7678"></location>
-        <location filename="../mainwindow.cpp" line="7689"></location>
+        <location filename="../mainwindow.cpp" line="7749"/>
+        <location filename="../mainwindow.cpp" line="7758"/>
+        <location filename="../mainwindow.cpp" line="7768"/>
+        <location filename="../mainwindow.cpp" line="7779"/>
         <source>Load File</source>
-        <translation>Załaduj plik</translation>
+        <translation>Wczytaj plik</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7660"></location>
-        <location filename="../mainwindow.cpp" line="7669"></location>
+        <location filename="../mainwindow.cpp" line="7750"/>
+        <location filename="../mainwindow.cpp" line="7759"/>
         <source>Failed to load file %1</source>
-        <translation>Nie można załadować pliku %1</translation>
+        <translation>Nie można wczytać pliku %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7679"></location>
-        <source>The file "%1" is incompatible with %2</source>
-        <translation>Plik "%1" jest niekompatybilny z %2</translation>
+        <location filename="../mainwindow.cpp" line="7769"/>
+        <source>The file &quot;%1&quot; is incompatible with %2</source>
+        <translation>Plik „%1” jest niezgodny z %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7690"></location>
+        <location filename="../mainwindow.cpp" line="7780"/>
         <source>Failed to extract host-information from %1</source>
-        <translation>Niemożliwe uzyskanie informacji o hoście z %1</translation>
+        <translation>Nie udało się odczytać informacji o serwerze z %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7704"></location>
+        <location filename="../mainwindow.cpp" line="7794"/>
         <source>Load %1 File</source>
-        <translation>Ładowanie pliku %1</translation>
+        <translation>Wczytaj plik %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="136"></location>
-        <location filename="../mainwindow.ui" line="158"></location>
-        <location filename="../mainwindow.ui" line="161"></location>
+        <location filename="../mainwindow.ui" line="136"/>
+        <location filename="../mainwindow.ui" line="158"/>
+        <location filename="../mainwindow.ui" line="161"/>
         <source>Master volume</source>
-        <translation>Głośność</translation>
+        <translation>Głośność główna</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="174"></location>
-        <location filename="../mainwindow.ui" line="199"></location>
-        <location filename="../mainwindow.ui" line="202"></location>
+        <location filename="../mainwindow.ui" line="177"/>
+        <location filename="../mainwindow.ui" line="202"/>
+        <location filename="../mainwindow.ui" line="205"/>
         <source>Voice level</source>
         <translation>Poziom głosu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="221"></location>
-        <location filename="../mainwindow.ui" line="246"></location>
-        <location filename="../mainwindow.ui" line="249"></location>
-        <location filename="../mainwindow.cpp" line="3410"></location>
+        <location filename="../mainwindow.ui" line="224"/>
+        <location filename="../mainwindow.ui" line="249"/>
+        <location filename="../mainwindow.ui" line="252"/>
+        <location filename="../mainwindow.cpp" line="3561"/>
         <source>Microphone gain</source>
-        <translation>Wzmocnienie mikrofonu</translation>
+        <translation>Głośność mikrofonu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="262"></location>
-        <location filename="../mainwindow.ui" line="287"></location>
-        <location filename="../mainwindow.ui" line="290"></location>
+        <location filename="../mainwindow.ui" line="268"/>
+        <location filename="../mainwindow.ui" line="293"/>
+        <location filename="../mainwindow.ui" line="296"/>
         <source>Voice activation level</source>
-        <translation>Poziom aktywacji głosem</translation>
+        <translation>Próg zadziałania aktywacji głosem</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="380"></location>
+        <location filename="../mainwindow.ui" line="386"/>
         <source>Send text message</source>
         <translation>Wyślij wiadomość</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="383"></location>
-        <location filename="../mainwindow.ui" line="1010"></location>
-        <location filename="../mainwindow.ui" line="1293"></location>
+        <location filename="../mainwindow.ui" line="389"/>
+        <location filename="../mainwindow.ui" line="1016"/>
+        <location filename="../mainwindow.ui" line="1299"/>
         <source>Sen&amp;d</source>
-        <translation>Wyśli&amp;j</translation>
+        <translation>Wyś&amp;lij</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="754"></location>
-        <location filename="../mainwindow.ui" line="1964"></location>
-        <location filename="../mainwindow.cpp" line="7585"></location>
+        <location filename="../mainwindow.ui" line="760"/>
+        <location filename="../mainwindow.ui" line="1962"/>
+        <location filename="../mainwindow.cpp" line="7675"/>
         <source>&amp;Video</source>
         <translation>&amp;Wideo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="842"></location>
-        <location filename="../mainwindow.ui" line="845"></location>
+        <location filename="../mainwindow.ui" line="848"/>
+        <location filename="../mainwindow.ui" line="851"/>
         <source>Add User to Video Grid</source>
         <translation>Dodaj użytkownika do siatki wideo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="878"></location>
-        <location filename="../mainwindow.ui" line="881"></location>
+        <location filename="../mainwindow.ui" line="884"/>
+        <location filename="../mainwindow.ui" line="887"/>
         <source>Remove User From Video Grid</source>
         <translation>Usuń użytkownika z siatki wideo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="809"></location>
-        <location filename="../mainwindow.ui" line="812"></location>
+        <location filename="../mainwindow.ui" line="815"/>
+        <location filename="../mainwindow.ui" line="818"/>
         <source>Detach User Video</source>
         <translation>Odłącz wideo użytkownika</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="49"></location>
+        <location filename="../mainwindow.ui" line="49"/>
         <source>Channel list</source>
-        <translation>Lista kanałów</translation>
+        <translation>Kanały</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="911"></location>
-        <location filename="../mainwindow.ui" line="914"></location>
+        <location filename="../mainwindow.ui" line="917"/>
+        <location filename="../mainwindow.ui" line="920"/>
         <source>Start/Stop Webcam</source>
         <translation>Uruchom/zatrzymaj kamerę</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1081"></location>
-        <location filename="../mainwindow.ui" line="1084"></location>
+        <location filename="../mainwindow.ui" line="1087"/>
+        <location filename="../mainwindow.ui" line="1090"/>
         <source>Detach selected window</source>
         <translation>Odłącz wybrane okno</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1117"></location>
+        <location filename="../mainwindow.ui" line="1123"/>
         <source>Put back removed window</source>
         <translation>Przywróć usunięte okno</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1153"></location>
-        <location filename="../mainwindow.ui" line="1156"></location>
+        <location filename="../mainwindow.ui" line="1159"/>
+        <location filename="../mainwindow.ui" line="1162"/>
         <source>Remove selected window</source>
         <translation>Usuń wybrane okno</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1192"></location>
-        <location filename="../mainwindow.ui" line="1195"></location>
+        <location filename="../mainwindow.ui" line="1198"/>
+        <location filename="../mainwindow.ui" line="1201"/>
         <source>Request desktop access</source>
         <translation>Poproś o dostęp do pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="497"></location>
-        <location filename="../mainwindow.ui" line="500"></location>
+        <location filename="../mainwindow.ui" line="503"/>
+        <location filename="../mainwindow.ui" line="506"/>
         <source>Upload</source>
-        <translation>Wysyłanie</translation>
+        <translation>Wyślij</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="451"></location>
-        <location filename="../mainwindow.ui" line="454"></location>
+        <location filename="../mainwindow.ui" line="457"/>
+        <location filename="../mainwindow.ui" line="460"/>
         <source>Download</source>
-        <translation>Pobieranie</translation>
+        <translation>Pobierz</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="474"></location>
-        <location filename="../mainwindow.ui" line="477"></location>
+        <location filename="../mainwindow.ui" line="480"/>
+        <location filename="../mainwindow.ui" line="483"/>
         <source>Delete</source>
         <translation>Usuń</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="520"></location>
+        <location filename="../mainwindow.ui" line="526"/>
         <source>M&amp;edia</source>
         <translation>Multi&amp;media</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="528"></location>
+        <location filename="../mainwindow.ui" line="534"/>
         <source>Playback</source>
         <translation>Odtwarzanie</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="538"></location>
+        <location filename="../mainwindow.ui" line="544"/>
         <source>Play/Pause</source>
         <translation>Odtwarzaj/wstrzymaj</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="549"></location>
+        <location filename="../mainwindow.ui" line="555"/>
         <source>Stop</source>
         <translation>Zatrzymaj</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="560"></location>
+        <location filename="../mainwindow.ui" line="566"/>
         <source>Browse</source>
         <translation>Przeglądaj</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="594"></location>
+        <location filename="../mainwindow.ui" line="600"/>
         <source>Filename:</source>
         <translation>Nazwa pliku:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="608"></location>
+        <location filename="../mainwindow.ui" line="614"/>
         <source>Duration:</source>
-        <translation>Czas trwania:</translation>
+        <translation>Długość:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="622"></location>
+        <location filename="../mainwindow.ui" line="628"/>
         <source>Audio format:</source>
         <translation>Format audio:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="636"></location>
+        <location filename="../mainwindow.ui" line="642"/>
         <source>Video format:</source>
         <translation>Format wideo:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="650"></location>
+        <location filename="../mainwindow.ui" line="656"/>
         <source>Elapsed</source>
         <translation>Upłynęło</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="660"></location>
+        <location filename="../mainwindow.ui" line="666"/>
         <source>Elapsed time</source>
-        <translation>Upłynęło czasu</translation>
+        <translation>Czas, który upłynął</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="663"></location>
+        <location filename="../mainwindow.ui" line="669"/>
         <source>Start position</source>
-        <translation>Pozycja początkowa</translation>
+        <translation>Pozycja startowa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="699"></location>
+        <location filename="../mainwindow.ui" line="705"/>
         <source>Volume</source>
         <translation>Głośność</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="709"></location>
+        <location filename="../mainwindow.ui" line="715"/>
         <source>Volume level</source>
         <translation>Poziom głośności</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="722"></location>
+        <location filename="../mainwindow.ui" line="728"/>
         <source>TextLabel</source>
         <translation>Etykieta tekstowa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1323"></location>
+        <location filename="../mainwindow.ui" line="1329"/>
         <source>C&amp;lient</source>
         <translation>K&amp;lient</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1361"></location>
+        <location filename="../mainwindow.ui" line="1367"/>
         <source>&amp;Me</source>
         <translation>&amp;Ja</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1385"></location>
+        <location filename="../mainwindow.ui" line="1391"/>
         <source>&amp;Users</source>
         <translation>&amp;Użytkownicy</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1389"></location>
+        <location filename="../mainwindow.ui" line="1395"/>
         <source>&amp;Subscriptions</source>
-        <translation>&amp;Subskrypcje</translation>
+        <translation>&amp;Usługi</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1409"></location>
+        <location filename="../mainwindow.ui" line="1415"/>
         <source>&amp;Advanced</source>
         <translation>&amp;Zaawansowane</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1443"></location>
+        <location filename="../mainwindow.ui" line="1449"/>
         <source>&amp;User Information</source>
         <translation>&amp;Informacje o użytkowniku</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1450"></location>
+        <location filename="../mainwindow.ui" line="1456"/>
         <source>&amp;Transmit Control</source>
         <translation>&amp;Kontrola nadawania</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1479"></location>
+        <location filename="../mainwindow.ui" line="1485"/>
         <source>&amp;Channels</source>
         <translation>&amp;Kanały</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1491"></location>
+        <location filename="../mainwindow.ui" line="1497"/>
         <source>Streaming to Channel</source>
         <translation>Przesyłanie strumieniowe do kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1515"></location>
+        <location filename="../mainwindow.ui" line="1521"/>
         <source>&amp;Server</source>
         <translation>&amp;Serwer</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1530"></location>
+        <location filename="../mainwindow.ui" line="1536"/>
         <source>&amp;Help</source>
         <translation>&amp;Pomoc</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1594"></location>
-        <source>&amp;Server List</source>
-        <translation>&amp;Lista serwerów</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="1597"></location>
-        <location filename="../mainwindow.ui" line="1859"></location>
+        <location filename="../mainwindow.ui" line="1857"/>
         <source>F3</source>
         <translation>F3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1609"></location>
+        <location filename="../mainwindow.ui" line="1607"/>
         <source>&amp;Connect</source>
         <translation>&amp;Połącz</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1612"></location>
+        <location filename="../mainwindow.ui" line="1610"/>
         <source>F2</source>
         <translation>F2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1641"></location>
+        <location filename="../mainwindow.ui" line="1639"/>
         <source>&amp;Preferences</source>
-        <translation>&amp;Opcje</translation>
+        <translation>&amp;Ustawienia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1644"></location>
+        <location filename="../mainwindow.ui" line="1642"/>
         <source>F4</source>
         <translation>F4</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1669"></location>
+        <location filename="../mainwindow.ui" line="1667"/>
         <source>Enable &amp;Push To Talk</source>
-        <translation>Włącz "&amp;przyciśnij aby mówić"</translation>
+        <translation>Włącz klawisz naciśnij i &amp;mów</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1672"></location>
+        <location filename="../mainwindow.ui" line="1670"/>
         <source>Ctrl+Shift+T</source>
         <translation>Ctrl+Shift+T</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1677"></location>
+        <location filename="../mainwindow.ui" line="1675"/>
         <source>&amp;Check for Update</source>
-        <translation>&amp;Sprawdź dostępność aktualizacji</translation>
+        <translation>Sprawdź &amp;aktualizacje</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1682"></location>
+        <location filename="../mainwindow.ui" line="1680"/>
         <source>&amp;About</source>
         <translation>&amp;O programie</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1690"></location>
+        <location filename="../mainwindow.ui" line="1688"/>
         <source>&amp;Manual</source>
-        <translation>&amp;Instrukcja</translation>
+        <translation>&amp;Podręcznik użytkownika</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1693"></location>
+        <location filename="../mainwindow.ui" line="1691"/>
         <source>F1</source>
         <translation>F1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1698"></location>
+        <location filename="../mainwindow.ui" line="1696"/>
         <source>Server &amp;Properties</source>
-        <translation>Serwer i &amp;opcje</translation>
+        <translation>Właściwości &amp;serwera</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1701"></location>
+        <location filename="../mainwindow.ui" line="1699"/>
         <source>F9</source>
         <translation>F9</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1706"></location>
+        <location filename="../mainwindow.ui" line="1704"/>
         <source>&amp;Create Channel</source>
         <translation>&amp;Utwórz kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1709"></location>
+        <location filename="../mainwindow.ui" line="1707"/>
         <source>F7</source>
         <translation>F7</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1714"></location>
+        <location filename="../mainwindow.ui" line="1712"/>
         <source>&amp;Update Channel</source>
-        <translation>&amp;Zaktualizuj kanał</translation>
+        <translation>U&amp;aktualnij kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1717"></location>
+        <location filename="../mainwindow.ui" line="1715"/>
         <source>Shift+F7</source>
         <translation>Shift+F7</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1722"></location>
+        <location filename="../mainwindow.ui" line="1720"/>
         <source>&amp;Delete Channel</source>
-        <translation>&amp;Skasuj kanał</translation>
+        <translation>U&amp;suń kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1725"></location>
+        <location filename="../mainwindow.ui" line="1723"/>
         <source>F8</source>
         <translation>F8</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1730"></location>
+        <location filename="../mainwindow.ui" line="1728"/>
         <source>&amp;Join Channel</source>
         <translation>&amp;Dołącz do kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1733"></location>
+        <location filename="../mainwindow.ui" line="1731"/>
         <source>Ctrl+J</source>
         <translation>Ctrl+J</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1741"></location>
+        <location filename="../mainwindow.ui" line="1739"/>
         <source>Ctrl+L</source>
         <translation>Ctrl+L</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1753"></location>
+        <location filename="../mainwindow.ui" line="1751"/>
         <source>Enable Voice &amp;Activation</source>
         <translation>Włącz &amp;aktywację głosem</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1756"></location>
+        <location filename="../mainwindow.ui" line="1754"/>
         <source>Ctrl+Shift+A</source>
         <translation>Ctrl+Shift+A</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1761"></location>
+        <location filename="../mainwindow.ui" line="1759"/>
         <source>Change &amp;Nickname</source>
         <translation>Zmień &amp;nick</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1764"></location>
+        <location filename="../mainwindow.ui" line="1762"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1769"></location>
+        <location filename="../mainwindow.ui" line="1767"/>
         <source>Change &amp;Status</source>
         <translation>Zmień &amp;status</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1772"></location>
+        <location filename="../mainwindow.ui" line="1770"/>
         <source>F6</source>
         <translation>F6</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1777"></location>
+        <location filename="../mainwindow.ui" line="1775"/>
         <source>&amp;View User Information</source>
-        <translation>Pokaż &amp;informację o użytkowniku</translation>
+        <translation>Pokaż &amp;informacje o użytkowniku</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1780"></location>
+        <location filename="../mainwindow.ui" line="1778"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1785"></location>
+        <location filename="../mainwindow.ui" line="1783"/>
         <source>&amp;Speak User Information</source>
         <translation>&amp;Przeczytaj informacje o użytkowniku</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1788"></location>
+        <location filename="../mainwindow.ui" line="1786"/>
         <source>Ctrl+G</source>
         <translation>Ctrl+G</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1800"></location>
+        <location filename="../mainwindow.ui" line="1798"/>
         <source>Mute &amp;All</source>
-        <translation>Wycisz &amp;wszystko</translation>
+        <translation>Wycisz w&amp;szystkich</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1803"></location>
+        <location filename="../mainwindow.ui" line="1801"/>
         <source>Ctrl+M</source>
         <translation>Ctrl+M</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1808"></location>
+        <location filename="../mainwindow.ui" line="1806"/>
         <source>Up&amp;load File</source>
         <translation>Wyślij p&amp;lik</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1811"></location>
+        <location filename="../mainwindow.ui" line="1809"/>
         <source>Shift+F5</source>
         <translation>Shift+F5</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1816"></location>
+        <location filename="../mainwindow.ui" line="1814"/>
         <source>D&amp;ownload File</source>
-        <translation>P&amp;obierz plik</translation>
+        <translation>Pobie&amp;rz plik</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1819"></location>
+        <location filename="../mainwindow.ui" line="1817"/>
         <source>Shift+F6</source>
         <translation>Shift+F6</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1824"></location>
+        <location filename="../mainwindow.ui" line="1822"/>
         <source>Dele&amp;te File</source>
-        <translation>&amp;Skasuj plik</translation>
+        <translation>Usuń &amp;plik</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1827"></location>
+        <location filename="../mainwindow.ui" line="1825"/>
         <source>Shift+Del</source>
         <translation>Shift+Del</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1832"></location>
+        <location filename="../mainwindow.ui" line="1830"/>
         <source>&amp;Banned Users</source>
         <translation>&amp;Zbanowani użytkownicy</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1840"></location>
+        <location filename="../mainwindow.ui" line="1838"/>
         <source>&amp;User Accounts</source>
         <translation>&amp;Konta użytkowników</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1864"></location>
+        <location filename="../mainwindow.ui" line="1862"/>
         <source>&amp;Speak Channel Info</source>
-        <translation>&amp;Przeczytaj informacje o kanale</translation>
+        <translation>&amp;Powiedz informacje o kanale</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1867"></location>
+        <location filename="../mainwindow.ui" line="1865"/>
         <source>Ctrl+Alt+G</source>
         <translation>Ctrl+Alt+G</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1872"></location>
+        <location filename="../mainwindow.ui" line="1870"/>
         <source>S&amp;peak Channel State</source>
-        <translation>Prze&amp;czytaj stan kanału</translation>
+        <translation>Ogłoś status &amp;kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1875"></location>
+        <location filename="../mainwindow.ui" line="1873"/>
         <source>Ctrl+Shift+G</source>
         <translation>Ctrl+Shift+G</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1888"></location>
+        <location filename="../mainwindow.ui" line="1886"/>
         <source>Kick and &amp;Ban From Server</source>
-        <translation>Wyrzuć z tego serwera i z&amp;banuj</translation>
+        <translation>Wyrzuć i z&amp;banuj z serwera</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1923"></location>
+        <location filename="../mainwindow.ui" line="1921"/>
         <source>V&amp;oice</source>
-        <translation>&amp;Głos</translation>
+        <translation>A&amp;udio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1926"></location>
+        <location filename="../mainwindow.ui" line="1924"/>
         <source>Ctrl+4</source>
         <translation>Ctrl+4</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1941"></location>
+        <location filename="../mainwindow.ui" line="1939"/>
         <source>Ctrl+1</source>
         <translation>Ctrl+1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1952"></location>
+        <location filename="../mainwindow.ui" line="1950"/>
         <source>Ctrl+2</source>
         <translation>Ctrl+2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1967"></location>
+        <location filename="../mainwindow.ui" line="1965"/>
         <source>Ctrl+5</source>
         <translation>Ctrl+5</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1978"></location>
+        <location filename="../mainwindow.ui" line="1976"/>
         <source>Ctrl+3</source>
         <translation>Ctrl+3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2024"></location>
+        <location filename="../mainwindow.ui" line="2003"/>
         <source>Record Conversations to &amp;Disk</source>
-        <translation>Zapisz rozmowę na &amp;dysku</translation>
+        <translation>Nagra&amp;j rozmowę na dysk</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2045"></location>
+        <location filename="../mainwindow.ui" line="2024"/>
         <source>Ctrl+Shift+1</source>
         <translation>Ctrl+Shift+1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2056"></location>
+        <location filename="../mainwindow.ui" line="2035"/>
         <source>Ctrl+Shift+2</source>
         <translation>Ctrl+Shift+2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2071"></location>
+        <location filename="../mainwindow.ui" line="2050"/>
         <source>Ctrl+Shift+4</source>
         <translation>Ctrl+Shift+4</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2086"></location>
+        <location filename="../mainwindow.ui" line="2065"/>
         <source>Ctrl+Shift+5</source>
         <translation>Ctrl+Shift+5</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2131"></location>
+        <location filename="../mainwindow.ui" line="2110"/>
         <source>Move Users &amp;Dialog</source>
-        <translation>Przenoszenie &amp;użytkowników</translation>
+        <translation>Przenieś użytkowników do &amp;kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2134"></location>
+        <location filename="../mainwindow.ui" line="2113"/>
         <source>Ctrl+Alt+M</source>
         <translation>Ctrl+Alt+M</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2143"></location>
+        <location filename="../mainwindow.ui" line="2122"/>
         <source>&amp;BearWare.dk Website</source>
-        <translation>&amp;BearWare.dk Strona internetowa</translation>
+        <translation>&amp;Strona www BearWare.dk</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2173"></location>
+        <location filename="../mainwindow.ui" line="2152"/>
         <source>Allow All V&amp;oice Transmission</source>
-        <translation>Zezwalaj na szystkie &amp;transmisje głosowe</translation>
+        <translation>Zezwól wszystkim na transmisję &amp;audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2176"></location>
+        <location filename="../mainwindow.ui" line="2155"/>
         <source>Ctrl+Alt+Shift+Q</source>
         <translation>Ctrl+Alt+Shift+Q</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2184"></location>
+        <location filename="../mainwindow.ui" line="2163"/>
         <source>Allow All Video Transmission</source>
-        <translation>Zezwalaj na wszystkie transmisje wideo</translation>
+        <translation>Zezwól wszystkim na transmisję wideo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2187"></location>
+        <location filename="../mainwindow.ui" line="2166"/>
         <source>Ctrl+Alt+Shift+W</source>
         <translation>Ctrl+Alt+Shift+W</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2237"></location>
+        <location filename="../mainwindow.ui" line="2216"/>
         <source>Enable Text-To-Speech Events</source>
-        <translation>Włącz funkcję Tts</translation>
+        <translation>Włącz syntezę mowy</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2240"></location>
+        <location filename="../mainwindow.ui" line="2219"/>
         <source>Ctrl+Alt+S</source>
         <translation>Ctrl+Alt+S</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2248"></location>
+        <location filename="../mainwindow.ui" line="2227"/>
         <source>Enable Sound Events</source>
-        <translation>Włącz dźwięki</translation>
+        <translation>Włącz dźwięki zdarzeń</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2251"></location>
+        <location filename="../mainwindow.ui" line="2230"/>
         <source>Ctrl+Alt+Z</source>
         <translation>Ctrl+Alt+Z</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2270"></location>
+        <location filename="../mainwindow.ui" line="2249"/>
         <source>Allow All Desktop Transmission</source>
-        <translation>Zezwalaj wszystkie transmisje pulpitu</translation>
+        <translation>Zezwól wszystkim na transmisję pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2273"></location>
+        <location filename="../mainwindow.ui" line="2252"/>
         <source>Ctrl+Alt+Shift+E</source>
         <translation>Ctrl+Alt+Shift+E</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2330"></location>
+        <location filename="../mainwindow.ui" line="2309"/>
         <source>Pause/Resume Stream</source>
-        <translation>Wstrzymaj/wznów strumienie</translation>
+        <translation>Wstrzymaj/wznów strumieniowanie</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2333"></location>
+        <location filename="../mainwindow.ui" line="2312"/>
         <source>Ctrl+P</source>
         <translation>Ctrl+P</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2341"></location>
+        <location filename="../mainwindow.ui" line="2320"/>
         <source>&amp;Generate tt:// URL to Clipboard</source>
         <translation>&amp;Wygeneruj adres tt:// do schowka</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2428"></location>
+        <location filename="../mainwindow.ui" line="2399"/>
         <source>Allow All Media File Transmission</source>
-        <translation>Zezwalaj na transmisję wszystkich plików multimedialnych</translation>
+        <translation>Zezwól wszystkim na transmisję mediów</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2431"></location>
+        <location filename="../mainwindow.ui" line="2402"/>
         <source>Ctrl+Alt+Shift+R</source>
         <translation>Ctrl+Alt+Shift+R</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2453"></location>
+        <location filename="../mainwindow.ui" line="2424"/>
         <source>Ctrl+Alt+Shift+M</source>
         <translation>Ctrl+Alt+Shift+M</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2474"></location>
+        <location filename="../mainwindow.ui" line="2445"/>
         <source>Increase Media File Volume</source>
-        <translation>Zwiększ głośność pliku z multimediami</translation>
+        <translation>Zwiększ głośność multimediów</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2482"></location>
+        <location filename="../mainwindow.ui" line="2453"/>
         <source>Lower Media File Volume</source>
-        <translation>Zmniejsz głośność pliku z multimediami</translation>
+        <translation>Zmniejsz głośność multimediów</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2490"></location>
+        <location filename="../mainwindow.ui" line="2461"/>
         <source>R&amp;eset Preferences to Default</source>
         <translation>P&amp;rzywróć ustawienia domyślne</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2495"></location>
+        <location filename="../mainwindow.ui" line="2466"/>
         <source>Kick and Ban From &amp;Channel</source>
-        <translation>Wyrzuć z tego kanału i z&amp;banuj</translation>
+        <translation>Wyrzuć i zbanuj z &amp;kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2498"></location>
+        <location filename="../mainwindow.ui" line="2469"/>
         <source>Ctrl+B</source>
         <translation>Ctrl+B</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2503"></location>
+        <location filename="../mainwindow.ui" line="2474"/>
         <source>Banned Users From Channel</source>
-        <translation>Zbanowani użytkownicy kanału</translation>
+        <translation>Zbanowani użytkownicy z kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2506"></location>
+        <location filename="../mainwindow.ui" line="2477"/>
         <source>Ctrl+Alt+Shift+B</source>
         <translation>Ctrl+Alt+Shift+B</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2514"></location>
+        <location filename="../mainwindow.ui" line="2485"/>
         <source>Allow Channel Text Messages</source>
-        <translation>Zezwalaj na wiadomości tekstowe na kanale</translation>
+        <translation>Zezwól na wysyłanie wiadomości w kanale</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2517"></location>
+        <location filename="../mainwindow.ui" line="2488"/>
         <source>Ctrl+Alt+T</source>
         <translation>Ctrl+Alt+T</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2525"></location>
+        <location filename="../mainwindow.ui" line="2496"/>
         <source>Allow All Channel Text Messages</source>
-        <translation>Zezwalaj na wszystkie wiadomości tekstowe na kanale</translation>
+        <translation>Zezwól wszystkim na wysyłanie wiadomości w kanale</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2528"></location>
+        <location filename="../mainwindow.ui" line="2499"/>
         <source>Ctrl+Alt+Shift+T</source>
         <translation>Ctrl+Alt+Shift+T</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2536"></location>
+        <location filename="../mainwindow.ui" line="2507"/>
         <source>&amp;Hear Myself</source>
-        <translation>&amp;Usłysz siebie</translation>
+        <translation>Słuchaj si&amp;ebie</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2539"></location>
+        <location filename="../mainwindow.ui" line="2510"/>
         <source>Ctrl+Shift+3</source>
         <translation>Ctrl+Shift+3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2551"></location>
+        <location filename="../mainwindow.ui" line="2522"/>
         <source>Toggle &amp;Question Mode</source>
         <translation>Włącz lub wyłącz &amp;tryb pytania</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2557"></location>
+        <location filename="../mainwindow.ui" line="2528"/>
         <source>Ctrl+F6</source>
         <translation>Ctrl+F6</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2570"></location>
+        <location filename="../mainwindow.ui" line="2536"/>
         <source>&amp;Relay Voice Stream</source>
-        <translation>&amp;Przekaż strumień głosu</translation>
+        <translation>Przekaż &amp;strumień mowy</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2578"></location>
+        <location filename="../mainwindow.ui" line="2544"/>
         <source>Relay Media &amp;File Stream</source>
-        <translation>Przekazywanie strumienia multimediów i plików</translation>
+        <translation>Przekaż strumień p&amp;liku multimedialnego</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2200"></location>
+        <location filename="../mainwindow.ui" line="2179"/>
         <source>&amp;New Client Instance</source>
-        <translation>&amp;Nowa instancja klienta</translation>
+        <translation>&amp;Nowa instancja…</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2203"></location>
+        <location filename="../mainwindow.ui" line="2182"/>
         <source>Ctrl+N</source>
         <translation>Ctrl+N</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2211"></location>
+        <location filename="../mainwindow.ui" line="2190"/>
         <source>&amp;Online Users</source>
-        <translation>&amp;Użytkownicy Online</translation>
+        <translation>Zal&amp;ogowani użytkownicy</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2214"></location>
+        <location filename="../mainwindow.ui" line="2193"/>
         <source>Ctrl+Shift+U</source>
         <translation>Ctrl+Shift+U</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2466"></location>
+        <location filename="../mainwindow.ui" line="2437"/>
         <source>Kick From Server</source>
         <translation>Wyrzuć z serwera</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2469"></location>
+        <location filename="../mainwindow.ui" line="2440"/>
         <source>Ctrl+Alt+K</source>
         <translation>Ctrl+Alt+K</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2554"></location>
+        <location filename="../mainwindow.ui" line="2525"/>
         <source>Show blinking icon</source>
         <translation>Pokaż migającą ikonę</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2226"></location>
+        <location filename="../mainwindow.ui" line="2205"/>
         <source>Enable Desktop Sharing</source>
         <translation>Włącz udostępnianie pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2229"></location>
+        <location filename="../mainwindow.ui" line="2208"/>
         <source>Ctrl+Shift+D</source>
         <translation>Ctrl+Shift+D</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2259"></location>
+        <location filename="../mainwindow.ui" line="2238"/>
         <source>Allow Desktop Transmission</source>
-        <translation>Pozwól na transmisję pulpitu</translation>
+        <translation>Zezwól na transmisję obrazów pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2262"></location>
+        <location filename="../mainwindow.ui" line="2241"/>
         <source>Ctrl+Alt+E</source>
         <translation>Ctrl+Alt+E</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2285"></location>
+        <location filename="../mainwindow.ui" line="2264"/>
         <source>&amp;Desktop</source>
-        <translation>&amp;Puplit</translation>
+        <translation>&amp;Obrazy pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2288"></location>
+        <location filename="../mainwindow.ui" line="2267"/>
         <source>Ctrl+6</source>
         <translation>Ctrl+6</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2300"></location>
+        <location filename="../mainwindow.ui" line="2279"/>
         <source>Intercept Desktop</source>
-        <translation>Przechwytywanie pulpitu</translation>
+        <translation>Przechwyć obrazy pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2303"></location>
+        <location filename="../mainwindow.ui" line="2282"/>
         <source>Ctrl+Shift+6</source>
         <translation>Ctrl+Shift+6</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2315"></location>
+        <location filename="../mainwindow.ui" line="2294"/>
         <source>Stream &amp;Media File to Channel</source>
-        <translation>Przesyłanie pliku z &amp;mediami na kanał</translation>
+        <translation>Odtwórz plik &amp;multimedialny na kanał</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2318"></location>
+        <location filename="../mainwindow.ui" line="2297"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2356"></location>
+        <location filename="../mainwindow.ui" line="2335"/>
         <source>Desktop Acce&amp;ss</source>
-        <translation>Dostęp do &amp;pulpitu</translation>
+        <translation>&amp;Dostęp do pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2368"></location>
+        <location filename="../mainwindow.ui" line="2347"/>
         <source>Allow Desktop Access</source>
         <translation>Zezwól na dostęp do pulpitu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2371"></location>
+        <location filename="../mainwindow.ui" line="2350"/>
         <source>Ctrl+7</source>
         <translation>Ctrl+7</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2379"></location>
-        <source>&amp;Deny</source>
-        <translation>&amp;Zabroń</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="1835"></location>
+        <location filename="../mainwindow.ui" line="1833"/>
         <source>Ctrl+Shift+B</source>
         <translation>Ctrl+Shift+B</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1843"></location>
+        <location filename="../mainwindow.ui" line="1841"/>
         <source>Ctrl+Shift+L</source>
         <translation>Ctrl+Shift+L</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1848"></location>
+        <location filename="../mainwindow.ui" line="1846"/>
         <source>&amp;Save Configuration</source>
-        <translation>&amp;Zapisz konfigurację</translation>
+        <translation>Zapisz us&amp;tawienia serwera</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1851"></location>
+        <location filename="../mainwindow.ui" line="1849"/>
         <source>Ctrl+Shift+S</source>
         <translation>Ctrl+Shift+S</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1856"></location>
+        <location filename="../mainwindow.ui" line="1854"/>
         <source>&amp;View Channel Info</source>
-        <translation>Pokaż &amp;informacje o kanale</translation>
+        <translation>&amp;Wyświetl</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1880"></location>
+        <location filename="../mainwindow.ui" line="1878"/>
         <source>M&amp;essages</source>
         <translation>&amp;Wiadomości</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1883"></location>
+        <location filename="../mainwindow.ui" line="1881"/>
         <source>Ctrl+E</source>
         <translation>Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1426"></location>
+        <location filename="../mainwindow.ui" line="1432"/>
         <source>&amp;Mute</source>
         <translation>Wy&amp;cisz</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="325"></location>
+        <location filename="../mainwindow.ui" line="331"/>
         <source>Ch&amp;at</source>
-        <translation>Czat</translation>
+        <translation>Cz&amp;at</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="364"></location>
-        <location filename="../mainwindow.ui" line="1000"></location>
-        <location filename="../mainwindow.ui" line="1283"></location>
+        <location filename="../mainwindow.ui" line="370"/>
+        <location filename="../mainwindow.ui" line="1006"/>
+        <location filename="../mainwindow.ui" line="1289"/>
         <source>Message</source>
         <translation>Wiadomość</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1026"></location>
-        <location filename="../mainwindow.cpp" line="7593"></location>
+        <location filename="../mainwindow.ui" line="1032"/>
+        <location filename="../mainwindow.cpp" line="7683"/>
         <source>&amp;Desktops</source>
         <translation>&amp;Pulpity</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1120"></location>
+        <location filename="../mainwindow.ui" line="1126"/>
         <source>Add window</source>
         <translation>Dodaj okno</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="393"></location>
-        <location filename="../mainwindow.cpp" line="3277"></location>
+        <location filename="../mainwindow.ui" line="399"/>
+        <location filename="../mainwindow.cpp" line="3428"/>
         <source>&amp;Files</source>
         <translation>&amp;Pliki</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="421"></location>
+        <location filename="../mainwindow.ui" line="427"/>
         <source>Files list</source>
         <translation>Lista plików</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1327"></location>
+        <location filename="../mainwindow.ui" line="1333"/>
         <source>S&amp;ound Configuration</source>
-        <translation>Konfiguracja &amp;Dźwięku</translation>
+        <translation>Konfiguracja &amp;dźwięku</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1331"></location>
+        <location filename="../mainwindow.ui" line="1337"/>
         <source>&amp;Input Devices</source>
-        <translation>&amp;Urządzenia wejściowe</translation>
+        <translation>Urządzenia w&amp;ejściowe</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1336"></location>
+        <location filename="../mainwindow.ui" line="1342"/>
         <source>&amp;Output Devices</source>
-        <translation>&amp;Urządzenia wyjściowe</translation>
+        <translation>Urządzenia w&amp;yjściowe</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1365"></location>
+        <location filename="../mainwindow.ui" line="1371"/>
         <source>&amp;Notifications</source>
         <translation>&amp;Powiadomienia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1483"></location>
+        <location filename="../mainwindow.ui" line="1489"/>
         <source>&amp;Channel Information</source>
         <translation>&amp;Informacje o kanale</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1620"></location>
+        <location filename="../mainwindow.ui" line="1618"/>
         <source>&amp;Enable Echo Cancellation</source>
         <translation>&amp;Włącz antyzwrotkę</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1628"></location>
+        <location filename="../mainwindow.ui" line="1626"/>
         <source>Enable &amp;Automatic Gain Control</source>
-        <translation>Włącz &amp;automatyczną kontrolę wzmocnienia</translation>
+        <translation>Włącz &amp;automatyczną kontrolę głośności</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1636"></location>
+        <location filename="../mainwindow.ui" line="1634"/>
         <source>Enable &amp;Denoising</source>
-        <translation>Włącz odszumiacz</translation>
+        <translation>Włącz od&amp;szumiacz</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1654"></location>
+        <location filename="../mainwindow.ui" line="1652"/>
         <source>&amp;Speak Client Statistics</source>
-        <translation>&amp;odczytaj statystyki klienta</translation>
+        <translation>&amp;Odczytaj statystyki klienta</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1657"></location>
+        <location filename="../mainwindow.ui" line="1655"/>
         <source>Ctrl+T</source>
         <translation>Ctrl+T</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2099"></location>
+        <location filename="../mainwindow.ui" line="2078"/>
         <source>&amp;Increase Voice Volume</source>
-        <translation>Zw&amp;iększ głośność głosu</translation>
+        <translation>&amp;Zwiększ głośność audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2107"></location>
+        <location filename="../mainwindow.ui" line="2086"/>
         <source>&amp;Lower Voice Volume</source>
-        <translation>Zmniejsz głośność g&amp;łosu</translation>
+        <translation>Z&amp;mniejsz głośność audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2344"></location>
+        <location filename="../mainwindow.ui" line="2323"/>
         <source>Ctrl+Shift+R</source>
         <translation>Ctrl+Shift+R</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2391"></location>
+        <location filename="../mainwindow.ui" line="2362"/>
         <source>Media File Stream</source>
-        <translation>Transmisja pliku multimedialnego</translation>
+        <translation>Pliki multimedialne</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2394"></location>
+        <location filename="../mainwindow.ui" line="2365"/>
         <source>Ctrl+8</source>
         <translation>Ctrl+8</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2406"></location>
+        <location filename="../mainwindow.ui" line="2377"/>
         <source>Intercept Media File Stream</source>
-        <translation>Przechwyć transmisję pliku multimedialnego</translation>
+        <translation>Przechwyć pliki multimedialne</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2409"></location>
+        <location filename="../mainwindow.ui" line="2380"/>
         <source>Ctrl+Shift+8</source>
         <translation>Ctrl+Shift+8</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2417"></location>
+        <location filename="../mainwindow.ui" line="2388"/>
         <source>Allow Media File Transmission</source>
-        <translation>Pozwól na transmisję plików multimedialnych</translation>
+        <translation>Zezwól na transmisję multimediów</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2420"></location>
+        <location filename="../mainwindow.ui" line="2391"/>
         <source>Ctrl+Alt+R</source>
         <translation>Ctrl+Alt+R</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2439"></location>
+        <location filename="../mainwindow.ui" line="2410"/>
         <source>Mu&amp;te Voice</source>
-        <translation>W&amp;ycisz głos</translation>
+        <translation>W&amp;ycisz audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2442"></location>
+        <location filename="../mainwindow.ui" line="2413"/>
         <source>Ctrl+Shift+M</source>
         <translation>Ctrl+Shift+M</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1433"></location>
+        <location filename="../mainwindow.ui" line="1439"/>
         <source>&amp;Kick</source>
-        <translation>&amp;Wyrzuć</translation>
+        <translation>Wy&amp;rzuć</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2450"></location>
+        <location filename="../mainwindow.ui" line="2421"/>
         <source>Mute Media File</source>
-        <translation>Wycisz plik multimedialny</translation>
+        <translation>Wycisz multimedia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2458"></location>
+        <location filename="../mainwindow.ui" line="2429"/>
         <source>Kick From Channel</source>
         <translation>Wyrzuć z kanału</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2461"></location>
+        <location filename="../mainwindow.ui" line="2432"/>
         <source>Ctrl+K</source>
         <translation>Ctrl+K</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1900"></location>
+        <location filename="../mainwindow.ui" line="1898"/>
         <source>&amp;Op</source>
-        <translation>&amp;Operator</translation>
+        <translation>&amp;Nadaj uprawnienia operatora</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1903"></location>
+        <location filename="../mainwindow.ui" line="1901"/>
         <source>Ctrl+O</source>
         <translation>Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1908"></location>
+        <location filename="../mainwindow.ui" line="1906"/>
         <source>&amp;Volume</source>
         <translation>&amp;Głośność</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1911"></location>
+        <location filename="../mainwindow.ui" line="1909"/>
         <source>Ctrl+U</source>
         <translation>Ctrl+U</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1938"></location>
+        <location filename="../mainwindow.ui" line="1936"/>
         <source>&amp;User Messages</source>
-        <translation>&amp;Wiadomości użytkowników</translation>
+        <translation>&amp;Prywatne wiadomości</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1949"></location>
+        <location filename="../mainwindow.ui" line="1947"/>
         <source>&amp;Channel Messages</source>
-        <translation>Wiadomości &amp;kanału</translation>
+        <translation>Wiadomości kanału (&amp;czat)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1975"></location>
+        <location filename="../mainwindow.ui" line="1973"/>
         <source>&amp;Broadcast Messages</source>
-        <translation>Wiadomości do &amp;wszystkich</translation>
+        <translation>Wiadomości &amp;administracyjne</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1990"></location>
+        <location filename="../mainwindow.ui" line="1988"/>
         <source>Enable &amp;Video Transmission</source>
         <translation>Włącz transmisję &amp;wideo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="1993"></location>
+        <location filename="../mainwindow.ui" line="1991"/>
         <source>Ctrl+Shift+V</source>
         <translation>Ctrl+Shift+V</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2001"></location>
-        <source>&amp;Stream Audio File to Channel</source>
-        <translation>Wysyłaj plik &amp;audio na kanał</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2004"></location>
-        <source>Ctrl+W</source>
-        <translation>Ctrl+W</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2009"></location>
-        <source>Stream Audio &amp;File to User</source>
-        <translation>Wyślij plik audio do &amp;użytkownika</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2012"></location>
-        <source>Ctrl+Shift+W</source>
-        <translation>Ctrl+Shift+W</translation>
-    </message>
-    <message>
-        <location filename="../mainwindow.ui" line="2027"></location>
+        <location filename="../mainwindow.ui" line="2006"/>
         <source>Specify a folder where audio from users will be stored</source>
-        <translation>Określ folder gdzie będą przechowywane pliki audio od użytkowników</translation>
+        <translation>Wybierz folder, w którym będzie zapisywany dźwięk od użytkowników</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2030"></location>
+        <location filename="../mainwindow.ui" line="2009"/>
         <source>Ctrl+Alt+A</source>
         <translation>Ctrl+Alt+A</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2042"></location>
+        <location filename="../mainwindow.ui" line="2021"/>
         <source>Intercept User Messages</source>
-        <translation>Przechwyć wiadomości użytkownika</translation>
+        <translation>Przechwyć wiadomości prywatne</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2053"></location>
+        <location filename="../mainwindow.ui" line="2032"/>
         <source>Intercept Channel Messages</source>
-        <translation>Przechwyć wiadomości kanału</translation>
+        <translation>Przechwyć wiadomości czatu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2068"></location>
+        <location filename="../mainwindow.ui" line="2047"/>
         <source>Intercept Voice</source>
         <translation>Przechwyć audio</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2083"></location>
+        <location filename="../mainwindow.ui" line="2062"/>
         <source>Intercept Video</source>
         <translation>Przechwyć wideo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2091"></location>
+        <location filename="../mainwindow.ui" line="2070"/>
         <source>&amp;Broadcast Message</source>
-        <translation>&amp;Wiadomość do wszystkich</translation>
+        <translation>&amp;Wiadomość administracyjna</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2115"></location>
+        <location filename="../mainwindow.ui" line="2094"/>
         <source>&amp;Store User(s) for Move</source>
-        <translation>&amp;Zapisz użytkowników do przeniesienia</translation>
+        <translation>Zaz&amp;nacz użytkowników do przeniesienia</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2118"></location>
+        <location filename="../mainwindow.ui" line="2097"/>
         <source>Ctrl+Alt+X</source>
         <translation>Ctrl+Alt+X</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2123"></location>
+        <location filename="../mainwindow.ui" line="2102"/>
         <source>&amp;Move User(s)</source>
-        <translation>&amp;Przenieś użytkownika(ów)</translation>
+        <translation>&amp;Przenieś użytkowników</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2126"></location>
+        <location filename="../mainwindow.ui" line="2105"/>
         <source>Ctrl+Alt+V</source>
         <translation>Ctrl+Alt+V</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2151"></location>
+        <location filename="../mainwindow.ui" line="2130"/>
         <source>Allow V&amp;oice Transmission</source>
-        <translation>Pozwól na transmisję &amp;audio</translation>
+        <translation>&amp;Dopuść do głosu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2154"></location>
+        <location filename="../mainwindow.ui" line="2133"/>
         <source>Ctrl+Alt+Q</source>
         <translation>Ctrl+Alt+Q</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2162"></location>
+        <location filename="../mainwindow.ui" line="2141"/>
         <source>Allow Video Transmission</source>
-        <translation>Pozwól na transmisję wideo</translation>
+        <translation>Zezwól na transmisję wideo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2165"></location>
+        <location filename="../mainwindow.ui" line="2144"/>
         <source>Ctrl+Alt+W</source>
         <translation>Ctrl+Alt+W</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2192"></location>
+        <location filename="../mainwindow.ui" line="2171"/>
         <source>Server S&amp;tatistics</source>
-        <translation>Statystyki &amp;serwera</translation>
+        <translation>Statystyki se&amp;rwera</translation>
     </message>
     <message>
-        <location filename="../mainwindow.ui" line="2195"></location>
+        <location filename="../mainwindow.ui" line="2174"/>
         <source>Shift+F9</source>
         <translation>Shift+F9</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="337"></location>
+        <location filename="../settings.h" line="38"/>
         <source>NoName</source>
         <translation>Anonim</translation>
     </message>
@@ -4949,139 +4978,139 @@ Możesz go pobrać na poniższej stronie:
 <context>
     <name>MediaStorageDlg</name>
     <message>
-        <location filename="../mediastorage.ui" line="14"></location>
+        <location filename="../mediastorage.ui" line="14"/>
         <source>Record Conversations to Disk</source>
-        <translation>Zapisz konwersjację na dysk</translation>
+        <translation>Nagraj rozmowę na dysk</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="20"></location>
+        <location filename="../mediastorage.ui" line="20"/>
         <source>Store audio conversations</source>
-        <translation>Zapisz konwersjację audio</translation>
+        <translation>Nagrywaj rozmowy audio</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="28"></location>
+        <location filename="../mediastorage.ui" line="28"/>
         <source>Storage mode</source>
-        <translation>Tryb zapisu</translation>
+        <translation>Tryb nagrywania</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="35"></location>
+        <location filename="../mediastorage.ui" line="35"/>
         <source>Single audio file for all users</source>
-        <translation>Jeden plik dla wszystkich użytkowników</translation>
+        <translation>Pojedynczy plik dla wszystkich użytkowników</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="42"></location>
+        <location filename="../mediastorage.ui" line="42"/>
         <source>Separate audio file for each user</source>
-        <translation>Oddzielny plik dla każdego użytkownika</translation>
+        <translation>Osobny plik dla każdego użytkownika</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="53"></location>
+        <location filename="../mediastorage.ui" line="53"/>
         <source>Stream types</source>
         <translation>Typy strumieni</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="60"></location>
+        <location filename="../mediastorage.ui" line="60"/>
         <source>Voice</source>
-        <translation>Głos</translation>
+        <translation>Mowa</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="67"></location>
+        <location filename="../mediastorage.ui" line="67"/>
         <source>Media files</source>
         <translation>Pliki multimedialne</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="78"></location>
+        <location filename="../mediastorage.ui" line="78"/>
         <source>Audio file format</source>
-        <translation>Format audio</translation>
+        <translation>Format pliku wyjściowego</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="91"></location>
-        <location filename="../mediastoragedlg.cpp" line="116"></location>
+        <location filename="../mediastorage.ui" line="91"/>
+        <location filename="../mediastoragedlg.cpp" line="116"/>
         <source>Folder for audio files</source>
-        <translation>Folder do zapisu plików audio</translation>
+        <translation>Folder dla plików audio</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="119"></location>
+        <location filename="../mediastorage.ui" line="119"/>
         <source>Store text message conversations</source>
-        <translation>Zapisz wiadomości tekstowe z konwersacji</translation>
+        <translation>Zapisuj konwersacje tekstowe</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="125"></location>
+        <location filename="../mediastorage.ui" line="125"/>
         <source>Folder for channel log files</source>
-        <translation>Folder na pliki logu kanału</translation>
+        <translation>Folder plików konwersacji kanału</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="148"></location>
+        <location filename="../mediastorage.ui" line="148"/>
         <source>Folder for user-to-user log files</source>
-        <translation>Folder na pliki logu użytkownik do użytkownika</translation>
+        <translation>Folder plików konwersacji pomiędzy użytkownikami</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="196"></location>
+        <location filename="../mediastorage.ui" line="196"/>
         <source>S&amp;top</source>
         <translation>&amp;Zatrzymaj</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="189"></location>
+        <location filename="../mediastorage.ui" line="189"/>
         <source>&amp;Start</source>
         <translation>&amp;Rozpocznij</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="107"></location>
-        <location filename="../mediastorage.ui" line="141"></location>
-        <location filename="../mediastorage.ui" line="164"></location>
+        <location filename="../mediastorage.ui" line="107"/>
+        <location filename="../mediastorage.ui" line="141"/>
+        <location filename="../mediastorage.ui" line="164"/>
         <source>Browse</source>
         <translation>Przeglądaj</translation>
     </message>
     <message>
-        <location filename="../mediastorage.ui" line="203"></location>
+        <location filename="../mediastorage.ui" line="203"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../mediastoragedlg.cpp" line="111"></location>
+        <location filename="../mediastoragedlg.cpp" line="111"/>
         <source>Folder for storing audio files does not exist. Do you want %1 to create it for you?</source>
-        <translation>Folder do przechowywania plików audio nie istnieje. Czy chcesz, aby %1 utworzył go za Ciebie?</translation>
+        <translation>Folder dla plików audio nie istnieje. Czy chcesz, aby %1 go utworzył?</translation>
     </message>
     <message>
-        <location filename="../mediastoragedlg.cpp" line="112"></location>
-        <location filename="../mediastoragedlg.cpp" line="150"></location>
-        <location filename="../mediastoragedlg.cpp" line="167"></location>
+        <location filename="../mediastoragedlg.cpp" line="112"/>
+        <location filename="../mediastoragedlg.cpp" line="150"/>
+        <location filename="../mediastoragedlg.cpp" line="167"/>
         <source>&amp;Yes</source>
         <translation>&amp;Tak</translation>
     </message>
     <message>
-        <location filename="../mediastoragedlg.cpp" line="113"></location>
-        <location filename="../mediastoragedlg.cpp" line="151"></location>
-        <location filename="../mediastoragedlg.cpp" line="168"></location>
+        <location filename="../mediastoragedlg.cpp" line="113"/>
+        <location filename="../mediastoragedlg.cpp" line="151"/>
+        <location filename="../mediastoragedlg.cpp" line="168"/>
         <source>&amp;No</source>
         <translation>&amp;Nie</translation>
     </message>
     <message>
-        <location filename="../mediastoragedlg.cpp" line="132"></location>
+        <location filename="../mediastoragedlg.cpp" line="132"/>
         <source>Stream type to store</source>
         <translation>Typ strumienia do zapisania</translation>
     </message>
     <message>
-        <location filename="../mediastoragedlg.cpp" line="133"></location>
+        <location filename="../mediastoragedlg.cpp" line="133"/>
         <source>No stream type has been selected as audio input for recording</source>
-        <translation>Żaden typ strumienia nie został wybrany jako wejście audio do nagrywania</translation>
+        <translation>Nie wybrano typu strumienia do nagrywania</translation>
     </message>
     <message>
-        <location filename="../mediastoragedlg.cpp" line="149"></location>
+        <location filename="../mediastoragedlg.cpp" line="149"/>
         <source>Folder for storing channel messages does not exist. Do you want %1 to create it for you?</source>
-        <translation>Folder do przechowywania wiadomości kanału nie istnieje. Czy chcesz, aby %1 utworzył go za Ciebie?</translation>
+        <translation>Folder dla wiadomości kanału nie istnieje. Czy chcesz, aby %1 go utworzył?</translation>
     </message>
     <message>
-        <location filename="../mediastoragedlg.cpp" line="154"></location>
+        <location filename="../mediastoragedlg.cpp" line="154"/>
         <source>Folder for channel messages</source>
         <translation>Folder na wiadomości z kanału</translation>
     </message>
     <message>
-        <location filename="../mediastoragedlg.cpp" line="166"></location>
+        <location filename="../mediastoragedlg.cpp" line="166"/>
         <source>Folder for storing private text messages does not exist. Do you want %1 to create it for you?</source>
-        <translation>Folder do przechowywania prywatnych wiadomości tekstowych nie istnieje. Czy chcesz, aby %1 utworzył go za Ciebie?</translation>
+        <translation>Folder dla wiadomości prywatnych nie istnieje. Czy chcesz, aby %1 go utworzył?</translation>
     </message>
     <message>
-        <location filename="../mediastoragedlg.cpp" line="171"></location>
+        <location filename="../mediastoragedlg.cpp" line="171"/>
         <source>Folder for private text messages</source>
         <translation>Folder na prywatne wiadomości tekstowe</translation>
     </message>
@@ -5089,28 +5118,28 @@ Możesz go pobrać na poniższej stronie:
 <context>
     <name>MessageDetailsDlg</name>
     <message>
-        <location filename="../chattextlist.cpp" line="450"></location>
-        <location filename="../chattextlist.cpp" line="451"></location>
+        <location filename="../chattextlist.cpp" line="469"/>
+        <location filename="../chattextlist.cpp" line="470"/>
         <source>Message Details</source>
         <translation>Szczegóły wiadomości</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="455"></location>
+        <location filename="../chattextlist.cpp" line="474"/>
         <source>Sent: %1</source>
-        <translation>Wysłane: %1</translation>
+        <translation>Wysłano: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="457"></location>
+        <location filename="../chattextlist.cpp" line="476"/>
         <source>By: %1</source>
-        <translation>Przez: %1</translation>
+        <translation>Nadawca: %1</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="461"></location>
+        <location filename="../chattextlist.cpp" line="480"/>
         <source>Content:</source>
         <translation>Treść:</translation>
     </message>
     <message>
-        <location filename="../chattextlist.cpp" line="470"></location>
+        <location filename="../chattextlist.cpp" line="489"/>
         <source>&amp;Close</source>
         <translation>&amp;Zamknij</translation>
     </message>
@@ -5118,28 +5147,28 @@ Możesz go pobrać na poniższej stronie:
 <context>
     <name>MoveUsersDlg</name>
     <message>
-        <location filename="../moveusersdlg.cpp" line="34"></location>
-        <location filename="../moveusersdlg.cpp" line="56"></location>
+        <location filename="../moveusersdlg.cpp" line="34"/>
+        <location filename="../moveusersdlg.cpp" line="56"/>
         <source>Move Users</source>
         <translation>Przenoszenie użytkowników</translation>
     </message>
     <message>
-        <location filename="../moveusersdlg.cpp" line="39"></location>
+        <location filename="../moveusersdlg.cpp" line="39"/>
         <source>Users</source>
         <translation>Użytkownicy</translation>
     </message>
     <message>
-        <location filename="../moveusersdlg.cpp" line="49"></location>
+        <location filename="../moveusersdlg.cpp" line="49"/>
         <source>&amp;Channel</source>
         <translation>&amp;Kanał</translation>
     </message>
     <message>
-        <location filename="../moveusersdlg.cpp" line="57"></location>
+        <location filename="../moveusersdlg.cpp" line="57"/>
         <source>Cancel</source>
         <translation>Anuluj</translation>
     </message>
     <message>
-        <location filename="../moveusersdlg.cpp" line="82"></location>
+        <location filename="../moveusersdlg.cpp" line="82"/>
         <source>Root Channel</source>
         <translation>Kanał główny</translation>
     </message>
@@ -5147,179 +5176,179 @@ Możesz go pobrać na poniższej stronie:
 <context>
     <name>OnlineUsersDlg</name>
     <message>
-        <location filename="../onlineusers.ui" line="14"></location>
+        <location filename="../onlineusers.ui" line="14"/>
         <source>Online Users</source>
-        <translation>Użytkownicy Online</translation>
+        <translation>Zalogowani użytkownicy</translation>
     </message>
     <message>
-        <location filename="../onlineusers.ui" line="20"></location>
-        <location filename="../onlineusersdlg.cpp" line="111"></location>
+        <location filename="../onlineusers.ui" line="20"/>
+        <location filename="../onlineusersdlg.cpp" line="111"/>
         <source>Users Currently on Server</source>
-        <translation>Użytkownicy na serwerze</translation>
+        <translation>Obecnie zalogowani użytkownicy</translation>
     </message>
     <message>
-        <location filename="../onlineusers.ui" line="26"></location>
+        <location filename="../onlineusers.ui" line="26"/>
         <source>Online users</source>
-        <translation>Użytkownicy online</translation>
+        <translation>Obecni użytkownicy</translation>
     </message>
     <message>
-        <location filename="../onlineusers.ui" line="48"></location>
+        <location filename="../onlineusers.ui" line="48"/>
         <source>Keep disconnected users</source>
-        <translation>Utrzymywanie rozłączonych użytkowników</translation>
+        <translation>Pozostawiaj rozłączonych użytkowników na liście</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="165"></location>
+        <location filename="../onlineusersdlg.cpp" line="165"/>
         <source>&amp;View User Information</source>
-        <translation>Pokaż &amp;informację o użytkowniku</translation>
+        <translation>Pokaż &amp;informacje o użytkowniku</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="58"></location>
-        <location filename="../onlineusersdlg.cpp" line="165"></location>
+        <location filename="../onlineusersdlg.cpp" line="58"/>
+        <location filename="../onlineusersdlg.cpp" line="165"/>
         <source>Ctrl+I</source>
         <translation>Ctrl+I</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="166"></location>
+        <location filename="../onlineusersdlg.cpp" line="166"/>
         <source>M&amp;essages</source>
         <translation>&amp;Wiadomości</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="63"></location>
-        <location filename="../onlineusersdlg.cpp" line="166"></location>
+        <location filename="../onlineusersdlg.cpp" line="63"/>
+        <location filename="../onlineusersdlg.cpp" line="166"/>
         <source>Ctrl+E</source>
         <translation>Ctrl+E</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="167"></location>
+        <location filename="../onlineusersdlg.cpp" line="167"/>
         <source>&amp;Op</source>
-        <translation>&amp;Operator</translation>
+        <translation>&amp;Nadaj uprawnienia operatora</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="68"></location>
-        <location filename="../onlineusersdlg.cpp" line="167"></location>
+        <location filename="../onlineusersdlg.cpp" line="68"/>
+        <location filename="../onlineusersdlg.cpp" line="167"/>
         <source>Ctrl+O</source>
         <translation>Ctrl+O</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="73"></location>
-        <location filename="../onlineusersdlg.cpp" line="168"></location>
+        <location filename="../onlineusersdlg.cpp" line="73"/>
+        <location filename="../onlineusersdlg.cpp" line="168"/>
         <source>Ctrl+K</source>
         <translation>Ctrl+K</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="169"></location>
+        <location filename="../onlineusersdlg.cpp" line="169"/>
         <source>K&amp;ick from Server</source>
-        <translation>&amp;Kopnij z serwera</translation>
+        <translation>Wyrzuć z &amp;serwera</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="171"></location>
+        <location filename="../onlineusersdlg.cpp" line="171"/>
         <source>Kick and B&amp;an from Server</source>
-        <translation>Kopnij and i zb&amp;anuj z serwera</translation>
+        <translation>Wyrzuć i zb&amp;anuj z serwera</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="172"></location>
+        <location filename="../onlineusersdlg.cpp" line="172"/>
         <source>&amp;Select User(s) for Move</source>
-        <translation>&amp;Wybierz użytkowników do przeniesienia</translation>
+        <translation>&amp;Zaznacz użytkowników do przeniesienia</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="168"></location>
+        <location filename="../onlineusersdlg.cpp" line="168"/>
         <source>&amp;Kick from Channel</source>
-        <translation>&amp;Kopnij z kanału</translation>
+        <translation>&amp;Wyrzuć z kanału</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="78"></location>
-        <location filename="../onlineusersdlg.cpp" line="169"></location>
+        <location filename="../onlineusersdlg.cpp" line="78"/>
+        <location filename="../onlineusersdlg.cpp" line="169"/>
         <source>Ctrl+Alt+K</source>
         <translation>Ctrl+Alt+K</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="83"></location>
-        <location filename="../onlineusersdlg.cpp" line="170"></location>
+        <location filename="../onlineusersdlg.cpp" line="83"/>
+        <location filename="../onlineusersdlg.cpp" line="170"/>
         <source>Ctrl+B</source>
         <translation>Ctrl+B</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="170"></location>
+        <location filename="../onlineusersdlg.cpp" line="170"/>
         <source>Kick and &amp;Ban from Channel</source>
-        <translation>Kopnij i zbanuj z kanału</translation>
+        <translation>Wyrzuć i &amp;zbanuj z kanału</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="88"></location>
-        <location filename="../onlineusersdlg.cpp" line="171"></location>
+        <location filename="../onlineusersdlg.cpp" line="88"/>
+        <location filename="../onlineusersdlg.cpp" line="171"/>
         <source>Ctrl+Alt+B</source>
         <translation>Ctrl+Alt+B</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="93"></location>
-        <location filename="../onlineusersdlg.cpp" line="172"></location>
+        <location filename="../onlineusersdlg.cpp" line="93"/>
+        <location filename="../onlineusersdlg.cpp" line="172"/>
         <source>Ctrl+Alt+X</source>
         <translation>Ctrl+Alt+X</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="173"></location>
+        <location filename="../onlineusersdlg.cpp" line="173"/>
         <source>Sort By...</source>
         <translation>Sortuj według...</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="174"></location>
+        <location filename="../onlineusersdlg.cpp" line="174"/>
         <source>Ascending</source>
         <translation>Rosnąco</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="174"></location>
+        <location filename="../onlineusersdlg.cpp" line="174"/>
         <source>Descending</source>
         <translation>Malejąco</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="176"></location>
+        <location filename="../onlineusersdlg.cpp" line="176"/>
         <source>&amp;Id (%1)</source>
-        <translation>&amp;Id (%1)</translation>
+        <translation>&amp;ID (%1)</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="182"></location>
+        <location filename="../onlineusersdlg.cpp" line="182"/>
         <source>&amp;Nickname (%1)</source>
-        <translation>&amp;Ksywa (%1)</translation>
+        <translation>&amp;Nick (%1)</translation>
     </message>
     <message>
-        <location filename="../onlineusersdlg.cpp" line="288"></location>
+        <location filename="../onlineusersdlg.cpp" line="288"/>
         <source>Nickname: %2, Status message: %3, Username: %4, Channel: %5, IP address: %6, Version: %7, ID: %1</source>
-        <translation>Ksywa: %2, Stan: %3, Nazwa użytkownika: %4, Kanał: %5, Adres IP: %6, Wersja: %7, ID: %1</translation>
+        <translation>Nick: %2, Status: %3, Nazwa użytkownika: %4, Kanał: %5, Adres IP: %6, Wersja: %7, ID: %1</translation>
     </message>
 </context>
 <context>
     <name>OnlineUsersModel</name>
     <message>
-        <location filename="../onlineusersmodel.cpp" line="144"></location>
+        <location filename="../onlineusersmodel.cpp" line="144"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="../onlineusersmodel.cpp" line="132"></location>
+        <location filename="../onlineusersmodel.cpp" line="132"/>
         <source>Nickname</source>
         <translation>Nick</translation>
     </message>
     <message>
-        <location filename="../onlineusersmodel.cpp" line="134"></location>
+        <location filename="../onlineusersmodel.cpp" line="134"/>
         <source>Status message</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../onlineusersmodel.cpp" line="136"></location>
+        <location filename="../onlineusersmodel.cpp" line="136"/>
         <source>Username</source>
         <translation>Nazwa użytkownika</translation>
     </message>
     <message>
-        <location filename="../onlineusersmodel.cpp" line="138"></location>
+        <location filename="../onlineusersmodel.cpp" line="138"/>
         <source>Channel</source>
         <translation>Kanał</translation>
     </message>
     <message>
-        <location filename="../onlineusersmodel.cpp" line="140"></location>
+        <location filename="../onlineusersmodel.cpp" line="140"/>
         <source>IP-address</source>
         <translation>Adres IP</translation>
     </message>
     <message>
-        <location filename="../onlineusersmodel.cpp" line="142"></location>
+        <location filename="../onlineusersmodel.cpp" line="142"/>
         <source>Version</source>
         <translation>Wersja</translation>
     </message>
@@ -5327,22 +5356,22 @@ Możesz go pobrać na poniższej stronie:
 <context>
     <name>PasswordDialog</name>
     <message>
-        <location filename="../utilui.cpp" line="735"></location>
+        <location filename="../utilui.cpp" line="773"/>
         <source>Password</source>
         <translation>Hasło</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="741"></location>
+        <location filename="../utilui.cpp" line="779"/>
         <source>Show password</source>
         <translation>Pokaż hasło</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="746"></location>
+        <location filename="../utilui.cpp" line="784"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="747"></location>
+        <location filename="../utilui.cpp" line="785"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
@@ -5350,1265 +5379,1367 @@ Możesz go pobrać na poniższej stronie:
 <context>
     <name>PreferencesDlg</name>
     <message>
-        <location filename="../preferences.ui" line="14"></location>
+        <location filename="../preferences.ui" line="14"/>
         <source>Preferences</source>
-        <translation>Opcje</translation>
+        <translation>Ustawienia</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="73"></location>
+        <location filename="../preferences.ui" line="73"/>
         <source>General</source>
-        <translation>Podstawowe</translation>
+        <translation>Ogólne</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="79"></location>
+        <location filename="../preferences.ui" line="79"/>
         <source>User Settings</source>
         <translation>Ustawienia użytkownika</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="87"></location>
+        <location filename="../preferences.ui" line="87"/>
         <source>Nickname</source>
         <translation>Nick</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="120"></location>
+        <location filename="../preferences.ui" line="120"/>
         <source>Gender</source>
         <translation>Płeć</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="409"></location>
+        <location filename="../preferencesdlg.cpp" line="431"/>
         <source>Male</source>
         <translation>Mężczyzna</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="410"></location>
+        <location filename="../preferencesdlg.cpp" line="432"/>
         <source>Female</source>
         <translation>Kobieta</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="267"></location>
+        <location filename="../preferences.ui" line="267"/>
         <source>BearWare.dk Web Login ID</source>
-        <translation>BearWare.dk Web Login identyfikator</translation>
+        <translation>ID BearWare.dk Web Login</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="284"></location>
+        <location filename="../preferences.ui" line="284"/>
         <source>&amp;Activate</source>
         <translation>&amp;Aktywuj</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="150"></location>
+        <location filename="../preferences.ui" line="150"/>
         <source>Set away status after</source>
-        <translation>Ustaw status niedostępny po</translation>
+        <translation>Ustaw „zaraz wracam” po</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="411"></location>
+        <location filename="../preferencesdlg.cpp" line="433"/>
         <source>Neutral</source>
-        <translation>Neutralny</translation>
+        <translation>Nieokreślony</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="167"></location>
+        <location filename="../preferences.ui" line="167"/>
         <source>seconds of inactivity (0 means disabled)</source>
         <translation>sekundach nieaktywności (0 - wyłączone)</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="259"></location>
+        <location filename="../preferences.ui" line="259"/>
         <source>BearWare.dk Web Login</source>
         <translation>BearWare.dk Web Login</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="306"></location>
+        <location filename="../preferences.ui" line="306"/>
         <source>Restore volume settings and subscriptions on login for Web Login users</source>
-        <translation>Zresetuj ustawienia głośności i subskrybcje po logowaniu dla użytkowników Web Login users</translation>
+        <translation>Przywracaj ustawienia głośności i subskrypcje użytkowników Web Login po ich zalogowaniu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="316"></location>
+        <location filename="../preferences.ui" line="316"/>
         <source>Voice Transmission Mode</source>
-        <translation>Tryb transmisji głosu</translation>
+        <translation>Tryb transmisji mowy</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="324"></location>
+        <location filename="../preferences.ui" line="324"/>
         <source>Push To Talk</source>
-        <translation>Naciśnij aby mówić</translation>
+        <translation>Klawisz naciśnij i mów</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="331"></location>
+        <location filename="../preferences.ui" line="331"/>
         <source>&amp;Setup Keys</source>
         <translation>&amp;Ustaw klawisze</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="373"></location>
+        <location filename="../preferences.ui" line="373"/>
         <source>Voice activated</source>
         <translation>Aktywacja głosem</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="397"></location>
+        <location filename="../preferences.ui" line="397"/>
         <source>Display</source>
-        <translation>Wygląd</translation>
+        <translation>Wyświetlanie</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="405"></location>
+        <location filename="../preferences.ui" line="405"/>
         <source>User Interface Settings</source>
         <translation>Ustawienia interfejsu użytkownika</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="413"></location>
+        <location filename="../preferences.ui" line="413"/>
         <source>User interface language</source>
-        <translation>Ustawienia języka interfejsu</translation>
+        <translation>Język interfejsu użytkownika</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="428"></location>
+        <location filename="../preferences.ui" line="428"/>
         <source>Start minimized</source>
-        <translation>Uruchom zminimalizowany</translation>
+        <translation>Uruchamiaj jako zminimalizowany</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="435"></location>
+        <location filename="../preferences.ui" line="435"/>
         <source>Minimize to tray icon</source>
-        <translation>Zminimalizuj do zasobnika systemowego</translation>
+        <translation>Minimalizuj do zasobnika systemowego</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="449"></location>
+        <location filename="../preferences.ui" line="449"/>
         <source>&amp;Always on top</source>
         <translation>Z&amp;awsze na wierzchu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="456"></location>
+        <location filename="../preferences.ui" line="456"/>
         <source>Enable VU-meter updates</source>
-        <translation>Aktywuj aktualizacji VU-meter</translation>
+        <translation>Włącz miernik VU</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="697"></location>
+        <location filename="../preferences.ui" line="697"/>
         <source>Show number of users in channel</source>
-        <translation>Pokaż liczbę użytkowników na kanale</translation>
+        <translation>Pokazuj liczbę użytkowników na kanale</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="704"></location>
+        <location filename="../preferences.ui" line="704"/>
         <source>Show username instead of nickname</source>
-        <translation>Pokaż nazwę użytkownika zamiast nicku</translation>
+        <translation>Pokazuj nazwy użytkowników zamiast nicków</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="711"></location>
+        <location filename="../preferences.ui" line="711"/>
         <source>Show last to talk in yellow</source>
-        <translation>Pokaż ostatnie wiadomości na żółto</translation>
+        <translation>Pokazuj na żółto ostatnio mówiącego użytkownika</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="477"></location>
+        <location filename="../preferences.ui" line="477"/>
         <source>Show both server and channel name in window title</source>
-        <translation>Pokaż zarówno nazwę serwera, jak i kanału w tytule okna</translation>
+        <translation>Pokazuj nazwę serwera i kanału w pasku tytułu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="622"></location>
+        <location filename="../preferences.ui" line="622"/>
         <source>Popup dialog when receiving text message</source>
-        <translation>Pokaż wyskakujące okienko gdy nadchodzi wiadomość</translation>
+        <translation>Otwórz okno po otrzymaniu wiadomości tekstowej</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="544"></location>
+        <location filename="../preferences.ui" line="544"/>
         <source>Show statusbar events in chat-window</source>
-        <translation>Pokaż pasek stanu w oknie czatu</translation>
+        <translation>Pokazuj zdarzenia paska stanu w oknie czatu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="856"></location>
+        <location filename="../preferences.ui" line="856"/>
         <source>Show new version available in dialog box</source>
-        <translation>Pokaż nową wersję dostępną w oknie dialogowym</translation>
+        <translation>Informuj o dostępności nowej wersji w oknie dialogowym</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="551"></location>
+        <location filename="../preferences.ui" line="551"/>
         <source>Configure events</source>
-        <translation>Konfigurowanie zdarzeń</translation>
+        <translation>Konfiguruj zdarzenia</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="664"></location>
+        <location filename="../preferences.ui" line="664"/>
         <source>Show dialog box with server list on startup</source>
         <translation>Pokaż okno dialogowe z listą serwerów podczas uruchamiania</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="588"></location>
+        <location filename="../preferences.ui" line="588"/>
         <source>Video window settings</source>
         <translation>Ustawienia okna wideo</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="997"></location>
+        <location filename="../preferences.ui" line="997"/>
         <source>Configure trusted list</source>
-        <translation>Konfigurowanie listy zaufanych</translation>
+        <translation>Konfiguruj listę zaufanych</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1354"></location>
+        <location filename="../preferences.ui" line="1354"/>
         <source>Media file vs. voice volume</source>
-        <translation>Głośność pliku audio vs. głosu</translation>
+        <translation>Głośność multimediów względem audio</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1490"></location>
+        <location filename="../preferences.ui" line="1490"/>
         <source>Playback mode</source>
         <translation>Tryb odtwarzania</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1559"></location>
+        <location filename="../preferences.ui" line="1559"/>
         <source>Browse</source>
         <translation>Przeglądaj</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1650"></location>
+        <location filename="../preferences.ui" line="1650"/>
         <source>Text To Speech</source>
-        <translation>Tts</translation>
+        <translation>Synteza mowy</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1656"></location>
+        <location filename="../preferences.ui" line="1656"/>
         <source>Enable/disable Text to Speech Events</source>
-        <translation>Włączanie/wyłączanie funkcji Tts</translation>
+        <translation>Zarządzanie zdarzeniami TTS</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1581"></location>
-        <location filename="../preferences.ui" line="1730"></location>
+        <location filename="../preferences.ui" line="1581"/>
+        <location filename="../preferences.ui" line="1730"/>
         <source>Enable &amp;all</source>
         <translation>Włącz &amp;wszystkie</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1601"></location>
-        <location filename="../preferences.ui" line="1750"></location>
+        <location filename="../preferences.ui" line="1601"/>
+        <location filename="../preferences.ui" line="1750"/>
         <source>C&amp;lear all</source>
         <translation>&amp;Wyczyść wszystkie</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1621"></location>
-        <location filename="../preferences.ui" line="1770"></location>
+        <location filename="../preferences.ui" line="1621"/>
+        <location filename="../preferences.ui" line="1770"/>
         <source>&amp;Revert</source>
         <translation>&amp;Przywróć</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1782"></location>
+        <location filename="../preferences.ui" line="1782"/>
         <source>Text to Speech Preferences</source>
-        <translation>Ustawienia Tts</translation>
+        <translation>Ustawienia syntezy mowy</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1790"></location>
+        <location filename="../preferences.ui" line="1790"/>
         <source>Text to Speech Engine</source>
-        <translation>Silnik Tts</translation>
+        <translation>Silnik syntezy mowy</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1803"></location>
+        <location filename="../preferences.ui" line="1803"/>
         <source>Language</source>
         <translation>Język</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1829"></location>
+        <location filename="../preferences.ui" line="1829"/>
         <source>Voice rate</source>
-        <translation>Prętkość</translation>
+        <translation>Szybkość mowy</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1855"></location>
+        <location filename="../preferences.ui" line="1855"/>
         <source>Voice volume</source>
         <translation>Głośność</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1881"></location>
+        <location filename="../preferences.ui" line="1881"/>
         <source>Display duration of notifications</source>
-        <translation>Wyświetl trwałość powiadomień</translation>
+        <translation>Czas wyświetlania powiadomień</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1917"></location>
-        <source>Use SAPI instead of current screenreader</source>
-        <translation>Używaj SAPI zamiast bieżącego czytnika ekranu</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="2059"></location>
+        <location filename="../preferences.ui" line="2052"/>
         <source>Customize video format</source>
         <translation>Dostosuj format wideo</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2194"></location>
+        <location filename="../preferences.ui" line="2187"/>
         <source>Bitrate</source>
-        <translation>Przepływność</translation>
+        <translation>Bitrate</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="629"></location>
+        <location filename="../preferences.ui" line="629"/>
         <source>Start video in popup dialog</source>
-        <translation>Uruchom wideo w wyskakującym okienku</translation>
+        <translation>Otwieraj wideo w osobnym oknie</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="187"></location>
+        <location filename="../preferences.ui" line="187"/>
         <source>Disable voice activation during inactivity</source>
-        <translation>Wyłącz aktywację głosową podczas bezczynności</translation>
+        <translation>Wyłącz aktywację głosem podczas bezczynności</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="241"></location>
+        <location filename="../preferences.ui" line="241"/>
         <source>Status message during inactivity</source>
-        <translation>Wiadomość stanu podczas bezczynności</translation>
+        <translation>Status podczas bezczynności</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="718"></location>
+        <location filename="../preferences.ui" line="718"/>
         <source>Show user and channel icons</source>
-        <translation>Pokazywanie ikon użytkowników i kanałów</translation>
+        <translation>Pokazuj ikony użytkowników i kanałów</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="725"></location>
+        <location filename="../preferences.ui" line="725"/>
         <source>Show channel topic in channel list</source>
         <translation>Pokaż temat kanału na liście kanałów</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="636"></location>
+        <location filename="../preferences.ui" line="636"/>
         <source>Start desktops in popup dialog</source>
-        <translation>Uruchom transmisję pulpitu w wyskakującym okienku</translation>
+        <translation>Otwieraj sesje pulpitu w osobnym oknie</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="520"></location>
+        <location filename="../preferences.ui" line="520"/>
         <source>Timestamp format</source>
         <translation>Format znacznika czasu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="657"></location>
-        <source>Show dialog box with server's message of the day</source>
-        <translation>Pokaż okno dialogowe z wiadomością dnia od serwera</translation>
+        <location filename="../preferences.ui" line="657"/>
+        <source>Show dialog box with server&apos;s message of the day</source>
+        <translation>Pokaż okno dialogowe z wiadomością powitalną serwera</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="581"></location>
+        <location filename="../preferences.ui" line="581"/>
         <source>Show source in corner of video window</source>
-        <translation>Pokaż źródło w rogu okna wideo</translation>
+        <translation>Pokaż informacje o nadawcy w rogu okna wideo</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="211"></location>
+        <location filename="../preferences.ui" line="211"/>
         <source>Status message</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="341"></location>
+        <location filename="../preferences.ui" line="341"/>
         <source>Key Combination:</source>
-        <translation>Kombinacja klawiszy:</translation>
+        <translation>Skrót klawiszowy:</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="442"></location>
+        <location filename="../preferences.ui" line="442"/>
         <source>Ask confirmation before exiting</source>
-        <translation>Poproś o potwierdzenie przed wyjściem</translation>
+        <translation>Pytaj o potwierdzenie przed zakończeniem programu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="463"></location>
+        <location filename="../preferences.ui" line="463"/>
         <source>Show voice activation level slider</source>
-        <translation>Pokaż suwak poziomu aktywacji głosowej</translation>
+        <translation>Pokazuj suwak progu aktywacji głosem</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="470"></location>
+        <location filename="../preferences.ui" line="470"/>
         <source>Show chat history as list view instead of text edit</source>
         <translation>Pokaż historię czatu jako widok listy zamiast pola edycyjnego</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="486"></location>
+        <location filename="../preferences.ui" line="486"/>
         <source>Setup text message templates</source>
-        <translation>Konfigurowanie szablonów wiadomości tekstowych</translation>
+        <translation>Używaj własnych szablonów wiadomości czatu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="493"></location>
+        <location filename="../preferences.ui" line="493"/>
         <source>Edit Chat Message Templates</source>
-        <translation>Edytowanie szablonów wiadomości czatu</translation>
+        <translation>Edytuj szablony wiadomości czatu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="616"></location>
+        <location filename="../preferences.ui" line="616"/>
         <source>Dialogs</source>
         <translation>Okna dialogowe</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="691"></location>
+        <location filename="../preferences.ui" line="691"/>
         <source>Channels Tree</source>
         <translation>Drzewo kanałów</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="734"></location>
+        <location filename="../preferences.ui" line="734"/>
         <source>Maximum text length in channel list</source>
-        <translation>Maksymalna długość tekstu na kanale</translation>
+        <translation>Maksymalna długość tekstu na liście kanałów</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="784"></location>
+        <location filename="../preferences.ui" line="784"/>
         <source>Style of user and channel info</source>
         <translation>Styl informacji o użytkowniku i kanale</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="836"></location>
+        <location filename="../preferences.ui" line="836"/>
         <source>Software Update</source>
         <translation>Aktualizacja oprogramowania</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="882"></location>
+        <location filename="../preferences.ui" line="882"/>
         <source>Connection</source>
         <translation>Połączenie</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="888"></location>
+        <location filename="../preferences.ui" line="888"/>
         <source>Client Connection</source>
-        <translation>Połączenia klienta</translation>
+        <translation>Połączenie klienta</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="894"></location>
+        <location filename="../preferences.ui" line="894"/>
         <source>Connect to latest host on startup</source>
-        <translation>Połącz do ostatniego hosta przy starcie</translation>
+        <translation>Automatycznie łącz z ostatnim serwerem przy starcie</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="901"></location>
+        <location filename="../preferences.ui" line="901"/>
         <source>Reconnect on connection dropped</source>
-        <translation>Połącz ponownie po rozłączeniu</translation>
+        <translation>Połącz ponownie po utracie połączenia</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="908"></location>
+        <location filename="../preferences.ui" line="908"/>
         <source>Join root channel upon connection</source>
-        <translation>Połącz z kanałem głównym po połączeniu</translation>
+        <translation>Automatycznie łącz z głównym kanałem po połączeniu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="915"></location>
-        <source>Query server's maximum payload upon connection</source>
-        <translation>Zapytaj serwery o maksymalne rozmiar wiadomości po połączeniu</translation>
+        <location filename="../preferences.ui" line="915"/>
+        <source>Query server&apos;s maximum payload upon connection</source>
+        <translation>Sprawdzaj po połączeniu maksymalny rozmiar pakietów UDP</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="922"></location>
+        <location filename="../preferences.ui" line="922"/>
         <source>Add application to Windows Firewall exceptions list</source>
-        <translation>Dodaj aplikację do listy wyjątków w zaporze Systemu Windows</translation>
+        <translation>Dodaj aplikację do listy wyjątków zapory systemu Windows</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="929"></location>
-        <location filename="../preferences.ui" line="932"></location>
+        <location filename="../preferences.ui" line="929"/>
+        <location filename="../preferences.ui" line="932"/>
         <source>Default Subscriptions upon Connection</source>
-        <translation>Domyślne subskrypcje po połączeniu</translation>
+        <translation>Usługi akceptowane domyślnie przy połączeniu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="940"></location>
+        <location filename="../preferences.ui" line="940"/>
         <source>User Messages</source>
-        <translation>Wiadomości użytkownika</translation>
+        <translation>Wiadomości prywatne</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="947"></location>
+        <location filename="../preferences.ui" line="947"/>
         <source>Channel Messages</source>
-        <translation>Wiadomości kanału</translation>
+        <translation>Wiadomości czatu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="954"></location>
+        <location filename="../preferences.ui" line="954"/>
         <source>Broadcast Messages</source>
-        <translation>Wiadomości rozgłoszeniowe</translation>
+        <translation>Wiadomości administracyjne</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="975"></location>
+        <location filename="../preferences.ui" line="975"/>
         <source>Desktop</source>
-        <translation>Pulpit</translation>
+        <translation>Sesje pulpitu zdalnego</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="987"></location>
+        <location filename="../preferences.ui" line="987"/>
         <source>Desktop Access</source>
         <translation>Dostęp do pulpitu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1034"></location>
-        <location filename="../preferences.ui" line="1037"></location>
+        <location filename="../preferences.ui" line="1034"/>
+        <location filename="../preferences.ui" line="1037"/>
         <source>Local Socket Settings</source>
         <translation>Ustawienia portów lokalnych</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1043"></location>
+        <location filename="../preferences.ui" line="1043"/>
         <source>TCP port</source>
         <translation>Port TCP</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1053"></location>
-        <location filename="../preferences.ui" line="1070"></location>
+        <location filename="../preferences.ui" line="1053"/>
+        <location filename="../preferences.ui" line="1070"/>
         <source>Default: 0</source>
         <translation>Domyślnie: 0</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1060"></location>
+        <location filename="../preferences.ui" line="1060"/>
         <source>UDP port</source>
         <translation>Port UDP</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1143"></location>
-        <location filename="../preferences.ui" line="1170"></location>
-        <location filename="../preferencesdlg.cpp" line="945"></location>
+        <location filename="../preferences.ui" line="1143"/>
+        <location filename="../preferences.ui" line="1170"/>
+        <location filename="../preferencesdlg.cpp" line="973"/>
         <source>Sound System</source>
-        <translation>System audio</translation>
+        <translation>Dźwięk</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1149"></location>
+        <location filename="../preferences.ui" line="1149"/>
         <source>Sound System Settings</source>
-        <translation>Ustawienia systemu audio</translation>
+        <translation>Ustawienia systemu dźwięku</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2210"></location>
+        <location filename="../preferences.ui" line="1931"/>
+        <source>Speak selected item in lists</source>
+        <translation>Odczytuj zaznaczony element na listach</translation>
+    </message>
+    <message>
+        <location filename="../preferences.ui" line="2203"/>
         <source> kbps</source>
         <translation> Kb/s</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="558"></location>
+        <location filename="../preferencesdlg.cpp" line="580"/>
         <source>DirectSound</source>
-        <translation>Dźwięk bezpośredni</translation>
+        <translation>DirectSound</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="561"></location>
+        <location filename="../preferencesdlg.cpp" line="583"/>
         <source>CoreAudio</source>
         <translation>CoreAudio</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="564"></location>
+        <location filename="../preferencesdlg.cpp" line="590"/>
         <source>PulseAudio</source>
-        <translation>Audio impulsowe</translation>
+        <translation>PulseAudio</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1200"></location>
+        <location filename="../preferences.ui" line="1200"/>
         <source>Input device</source>
-        <translation>Urządzenie wejściowe</translation>
+        <translation>Urządzenie wejścia</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1246"></location>
+        <location filename="../preferences.ui" line="1246"/>
         <source>Output device</source>
-        <translation>Urządzenia wyjściowe</translation>
+        <translation>Urządzenie wyjścia</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1213"></location>
-        <location filename="../preferences.ui" line="1259"></location>
+        <location filename="../preferences.ui" line="1213"/>
+        <location filename="../preferences.ui" line="1259"/>
         <source>Refresh devices</source>
         <translation>Odśwież urządzenia</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1306"></location>
+        <location filename="../preferences.ui" line="1306"/>
         <source>&amp;Test Selected</source>
-        <translation>&amp;Testuj wybrane</translation>
+        <translation>&amp;Testuj</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1331"></location>
+        <location filename="../preferences.ui" line="1331"/>
         <source>Enable echo cancellation (remove echo from speakers)</source>
-        <translation>Włączenie tłumienia echa</translation>
+        <translation>Włącz antyzwrotkę (redukuje echo z głośników mogące prowadzić do sprzężeń zwrotnych)</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1391"></location>
-        <location filename="../preferences.ui" line="2276"></location>
+        <location filename="../preferences.ui" line="1391"/>
+        <location filename="../preferences.ui" line="2269"/>
         <source>&amp;Default</source>
         <translation>&amp;Domyślne</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1417"></location>
-        <location filename="../preferences.ui" line="1423"></location>
+        <location filename="../preferences.ui" line="1417"/>
+        <location filename="../preferences.ui" line="1423"/>
         <source>Sound Events</source>
-        <translation>Dźwięki powiadomień</translation>
+        <translation>Dźwięki zdarzeń</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1431"></location>
+        <location filename="../preferences.ui" line="1431"/>
         <source>Sound pack</source>
-        <translation>Pakiet dźwięków</translation>
+        <translation>Schemat dźwięków</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1457"></location>
+        <location filename="../preferences.ui" line="1457"/>
         <source>Sound event volume level</source>
         <translation>Poziom głośności zdarzenia dźwiękowego</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="961"></location>
-        <location filename="../preferences.ui" line="1816"></location>
+        <location filename="../preferences.ui" line="961"/>
+        <location filename="../preferences.ui" line="1816"/>
         <source>Voice</source>
-        <translation>Głos</translation>
+        <translation>Audio</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1009"></location>
+        <location filename="../preferences.ui" line="1009"/>
         <source>Media Files</source>
         <translation>Pliki multimedialne</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1338"></location>
+        <location filename="../preferences.ui" line="1338"/>
         <source>Enable automatic gain control (microphone level adjusted automatically)</source>
-        <translation>Włącz automatyczną kontrolę wzmocnienia mikrofonu</translation>
+        <translation>Włącz automatyczną kontrolę głośności mikrofonu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1345"></location>
+        <location filename="../preferences.ui" line="1345"/>
         <source>Enable denoising (suppress noise from microphone)</source>
-        <translation>Włącz zapobieganie szumom mikrofonu</translation>
+        <translation>Włącz odszumiacz</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1904"></location>
+        <location filename="../preferences.ui" line="1904"/>
         <source>Text to Speech output mode</source>
-        <translation>Tryb wyjściowy Tts</translation>
+        <translation>Tryb wyjścia syntezy mowy</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1924"></location>
-        <source>Switch to SAPI if current screenreader is not available</source>
-        <translation>Przełącz na SAPI, jeśli bieżący czytnik ekranu nie jest dostępny</translation>
-    </message>
-    <message>
-        <location filename="../preferences.ui" line="1964"></location>
+        <location filename="../preferences.ui" line="1957"/>
         <source>Shortcuts</source>
         <translation>Skróty</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1970"></location>
+        <location filename="../preferences.ui" line="1963"/>
         <source>Keyboard Shortcuts</source>
         <translation>Skróty klawiszowe</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="968"></location>
-        <location filename="../preferences.ui" line="2012"></location>
+        <location filename="../preferences.ui" line="968"/>
+        <location filename="../preferences.ui" line="2005"/>
         <source>Video Capture</source>
-        <translation>Przechwytywanie wideo</translation>
+        <translation>Wideo</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1515"></location>
+        <location filename="../preferences.ui" line="1515"/>
         <source>Enable/disable Sound Events</source>
-        <translation>Włączanie/wyłączanie dźwięku</translation>
+        <translation>Włączanie/wyłączanie dźwięków zdarzeń</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1521"></location>
-        <location filename="../preferences.ui" line="1662"></location>
+        <location filename="../preferences.ui" line="1521"/>
+        <location filename="../preferences.ui" line="1662"/>
         <source>Double click to check/uncheck</source>
         <translation>Kliknij dwukrotnie, aby zaznaczyć/odznaczyć</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1540"></location>
+        <location filename="../preferences.ui" line="1540"/>
         <source>Sound Event File</source>
         <translation>Plik zdarzenia dźwiękowego</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1546"></location>
+        <location filename="../preferences.ui" line="1546"/>
         <source>File</source>
         <translation>Plik</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1569"></location>
+        <location filename="../preferences.ui" line="1569"/>
         <source>Reset to Default File</source>
-        <translation>Zresetuj do pliku domyślnego</translation>
+        <translation>Przywróć domyślny plik</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1681"></location>
+        <location filename="../preferences.ui" line="1681"/>
         <source>Text to Speech Message</source>
-        <translation>Wiadomość tts</translation>
+        <translation>Komunikat syntezy mowy</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1689"></location>
-        <location filename="../preferencesdlg.cpp" line="1765"></location>
+        <location filename="../preferences.ui" line="1689"/>
+        <location filename="../preferencesdlg.cpp" line="1850"/>
         <source>Message</source>
         <translation>Wiadomość</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="533"></location>
-        <location filename="../preferences.ui" line="1704"></location>
+        <location filename="../preferences.ui" line="533"/>
+        <location filename="../preferences.ui" line="1704"/>
         <source>&amp;Variables...</source>
         <translation>&amp;Zmienne...</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1503"></location>
+        <location filename="../preferences.ui" line="1503"/>
         <source>Use the sound output device selected in TeamTalk for playing sound events</source>
-        <translation>Użyj urządzenia wyjściowego dźwięku wybranego w TeamTalk do odtwarzania wydarzeń dźwiękowych</translation>
+        <translation>Odtwarzaj dźwięki zdarzeń przez urządzenie wyjścia wybrane w TeamTalku</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1506"></location>
+        <location filename="../preferences.ui" line="1506"/>
         <source>Use selected sound output device for playback</source>
-        <translation>Użyj wybranego urządzenia wyjściowego dźwięku do odtwarzania</translation>
+        <translation>Odtwarzaj przez wybrane urządzenie wyjścia</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1711"></location>
+        <location filename="../preferences.ui" line="1711"/>
         <source>Reset to Default Value</source>
-        <translation>Zresetuj do wartości domyślnej</translation>
+        <translation>Przywróć wartość domyślną</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1718"></location>
+        <location filename="../preferences.ui" line="1718"/>
         <source>Reset All to Default Values</source>
-        <translation>Zresetuj wszystko do wartości domyślnych</translation>
+        <translation>Przywróć wszystkie wartości domyślne</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1931"></location>
+        <location filename="../preferences.ui" line="1917"/>
         <source>Interrupt current screenreader speech on new event</source>
         <translation>Przerwij bieżącą mowę czytnika ekranu w przypadku nowego zdarzenia</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1938"></location>
+        <location filename="../preferences.ui" line="1924"/>
         <source>Use toast notification</source>
-        <translation>Korzystanie z wyskakującego powiadomienia</translation>
+        <translation>Używaj powiadomień systemowych</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="1976"></location>
+        <location filename="../preferences.ui" line="1969"/>
         <source>Double click to configure keys</source>
-        <translation>Kliknij dwukrotnie, aby skonfigurować klucze</translation>
+        <translation>Kliknij dwukrotnie, aby ustawić klawisze</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2018"></location>
+        <location filename="../preferences.ui" line="2011"/>
         <source>Video Capture Settings</source>
         <translation>Ustawienia przechwytywania wideo</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2024"></location>
+        <location filename="../preferences.ui" line="2017"/>
         <source>Video Capture Device</source>
-        <translation>Urządzenia przechwytywania wideo</translation>
+        <translation>Urządzenie przechwytywania wideo</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2044"></location>
+        <location filename="../preferences.ui" line="2037"/>
         <source>Video Resolution</source>
         <translation>Rozdzielczość wideo</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2071"></location>
+        <location filename="../preferences.ui" line="2064"/>
         <source>Image Format</source>
         <translation>Format obrazu</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="659"></location>
+        <location filename="../preferencesdlg.cpp" line="687"/>
         <source>RGB32</source>
         <translation>RGB32</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="660"></location>
+        <location filename="../preferencesdlg.cpp" line="688"/>
         <source>I420</source>
         <translation>I420</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="661"></location>
+        <location filename="../preferencesdlg.cpp" line="689"/>
         <source>YUY2</source>
         <translation>YUY2</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2099"></location>
-        <location filename="../preferencesdlg.cpp" line="1276"></location>
+        <location filename="../preferences.ui" line="2092"/>
+        <location filename="../preferencesdlg.cpp" line="1319"/>
         <source>Test Selected</source>
-        <translation>Testuj wybrane</translation>
+        <translation>Testuj</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2127"></location>
-        <location filename="../preferences.ui" line="2130"></location>
+        <location filename="../preferences.ui" line="2120"/>
+        <location filename="../preferences.ui" line="2123"/>
         <source>Video Codec Settings</source>
         <translation>Ustawienia kodeka wideo</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="2138"></location>
+        <location filename="../preferences.ui" line="2131"/>
         <source>Codec</source>
         <translation>Kodek</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="309"></location>
+        <location filename="../preferencesdlg.cpp" line="331"/>
         <source>Default Input Device</source>
         <translation>Domyślne urządzenie wejściowe</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="342"></location>
+        <location filename="../preferencesdlg.cpp" line="364"/>
         <source>Default Output Device</source>
         <translation>Domyślne urządzenie wyjściowe</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="326"></location>
-        <location filename="../preferencesdlg.cpp" line="355"></location>
+        <location filename="../preferencesdlg.cpp" line="348"/>
+        <location filename="../preferencesdlg.cpp" line="377"/>
         <source>No Sound Device</source>
-        <translation>Brak urządzenia audio</translation>
+        <translation>Bez urządzenia dźwiękowego</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="69"></location>
+        <location filename="../preferencesdlg.cpp" line="80"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="70"></location>
+        <location filename="../preferencesdlg.cpp" line="81"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="396"></location>
+        <location filename="../preferencesdlg.cpp" line="418"/>
         <source>Open Wave File</source>
-        <translation>Otwórz plik wav</translation>
+        <translation>Otwórz plik WAV</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="397"></location>
+        <location filename="../preferencesdlg.cpp" line="419"/>
         <source>Wave files (*.wav)</source>
-        <translation>Pliki *.wav</translation>
+        <translation>Pliki WAV (*.wav)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="418"></location>
+        <location filename="../preferencesdlg.cpp" line="440"/>
         <source>&amp;Reset</source>
         <translation>&amp;Zresetuj</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="482"></location>
-        <location filename="../preferencesdlg.cpp" line="604"></location>
+        <location filename="../preferencesdlg.cpp" line="504"/>
+        <location filename="../preferencesdlg.cpp" line="632"/>
         <source>None</source>
         <translation>Brak</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="577"></location>
-        <location filename="../preferencesdlg.cpp" line="591"></location>
-        <location filename="../preferencesdlg.cpp" line="606"></location>
+        <location filename="../preferencesdlg.cpp" line="605"/>
+        <location filename="../preferencesdlg.cpp" line="619"/>
+        <location filename="../preferencesdlg.cpp" line="634"/>
         <source>Default</source>
         <translation>Domyślny</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="71"></location>
+        <location filename="../preferencesdlg.cpp" line="82"/>
         <source>Client settings</source>
         <translation>Ustawienia klienta</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="508"></location>
+        <location filename="../preferencesdlg.cpp" line="530"/>
         <source>Do nothing</source>
         <translation>Nic nie rób</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="509"></location>
+        <location filename="../preferencesdlg.cpp" line="531"/>
         <source>Join only</source>
-        <translation>Tylko dołączanie</translation>
+        <translation>Tylko dołączenie</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="510"></location>
+        <location filename="../preferencesdlg.cpp" line="532"/>
         <source>Leave only</source>
-        <translation>Zostaw tylko</translation>
+        <translation>Tylko opuszczenie</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="511"></location>
+        <location filename="../preferencesdlg.cpp" line="533"/>
         <source>Join or leave</source>
-        <translation>Dołącz lub opuść</translation>
+        <translation>Dołączenie lub opuszczenie</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="515"></location>
+        <location filename="../preferencesdlg.cpp" line="537"/>
         <source>Ascending</source>
         <translation>Rosnąco</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="516"></location>
+        <location filename="../preferencesdlg.cpp" line="538"/>
         <source>Popularity</source>
         <translation>Popularność</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="592"></location>
+        <location filename="../preferencesdlg.cpp" line="620"/>
         <source>One by One</source>
-        <translation>Jeden po drugim</translation>
+        <translation>Każde oddzielnie</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="593"></location>
+        <location filename="../preferencesdlg.cpp" line="621"/>
         <source>Overlapping</source>
         <translation>Nakładanie się</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="609"></location>
-        <source>Tolk</source>
-        <translation>Tolk</translation>
-    </message>
-    <message>
-        <location filename="../preferencesdlg.cpp" line="613"></location>
+        <location filename="../preferencesdlg.cpp" line="640"/>
         <source>VoiceOver (via Apple Script)</source>
         <translation>VoiceOver (przez Apple Script)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="818"></location>
-        <location filename="../preferencesdlg.cpp" line="825"></location>
+        <location filename="../preferencesdlg.cpp" line="846"/>
+        <location filename="../preferencesdlg.cpp" line="853"/>
         <source>Windows Firewall</source>
         <translation>Zapora systemu Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="819"></location>
+        <location filename="../preferencesdlg.cpp" line="847"/>
         <source>Failed to add %1 to Windows Firewall exception list</source>
-        <translation>Błąd dodawania %1 do lity wyjątków Zapory systemu Windows</translation>
+        <translation>Błąd dodawania %1 do listy wyjątków zapory systemu Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="826"></location>
+        <location filename="../preferencesdlg.cpp" line="854"/>
         <source>Failed to remove %1 from Windows Firewall exception list</source>
-        <translation>Błąd usuwania %1 z lity wyjątków Zapory systemu Windows</translation>
+        <translation>Błąd usuwania %1 z listy wyjątków zapory systemu Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1277"></location>
+        <location filename="../preferencesdlg.cpp" line="1320"/>
         <source>This sound device configuration gives suboptimal echo cancellation. Check manual for details.</source>
-        <translation>Ta konfiguracja urządzenia dźwiękowego zapewnia nieoptymalną eliminację echa. Sprawdź instrukcję, aby uzyskać szczegółowe informacje.</translation>
+        <translation>Ta konfiguracja urządzeń dźwiękowych nie zapewnia optymalnego działania antyzwrotki. Szczegóły znajdziesz w podręczniku użytkownika.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1294"></location>
+        <location filename="../preferencesdlg.cpp" line="1337"/>
         <source>Sound Initialization</source>
         <translation>Inicjalizacja dźwięku</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1035"></location>
-        <location filename="../preferencesdlg.cpp" line="1069"></location>
+        <location filename="../preferencesdlg.cpp" line="1071"/>
+        <location filename="../preferencesdlg.cpp" line="1112"/>
         <source>Video Device</source>
         <translation>Urządzenie wideo</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="103"></location>
+        <location filename="../preferencesdlg.cpp" line="114"/>
         <source>The day as a number without a leading zero (1 to 31)</source>
         <translation>Dzień jako liczba bez zera wiodącego (od 1 do 31)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="104"></location>
+        <location filename="../preferencesdlg.cpp" line="115"/>
         <source>The day as a number with a leading zero (01 to 31)</source>
         <translation>Dzień jako liczba z zerem wiodącym (od 01 do 31)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="105"></location>
-        <source>The abbreviated day name ('Mon' to 'Sun').</source>
-        <translation>Skrócona nazwa dnia (od 'Mon' do 'Sun').</translation>
+        <location filename="../preferencesdlg.cpp" line="116"/>
+        <source>The abbreviated day name (&apos;Mon&apos; to &apos;Sun&apos;).</source>
+        <translation>Skrócona nazwa dnia tygodnia.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="106"></location>
-        <source>The long day name ('Monday' to 'Sunday').</source>
-        <translation>Nazwa długiego dnia (od 'poniedziałku' do 'niedzieli').</translation>
+        <location filename="../preferencesdlg.cpp" line="117"/>
+        <source>The long day name (&apos;Monday&apos; to &apos;Sunday&apos;).</source>
+        <translation>Pełna nazwa dnia tygodnia.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="107"></location>
+        <location filename="../preferencesdlg.cpp" line="118"/>
         <source>The month as a number without a leading zero (1 to 12)</source>
         <translation>Miesiąc jako liczba bez zera wiodącego (od 1 do 12)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="108"></location>
+        <location filename="../preferencesdlg.cpp" line="119"/>
         <source>The month as a number with a leading zero (01 to 12)</source>
         <translation>Miesiąc jako liczba z początkowym zerem (od 01 do 12)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="109"></location>
-        <source>The abbreviated month name ('Jan' to 'Dec').</source>
-        <translation>Skrócona nazwa miesiąca (od 'Jan' do 'Dec').</translation>
+        <location filename="../preferencesdlg.cpp" line="120"/>
+        <source>The abbreviated month name (&apos;Jan&apos; to &apos;Dec&apos;).</source>
+        <translation>Skrócona nazwa miesiąca.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="110"></location>
-        <source>The long month name ('January' to 'December').</source>
-        <translation>Nazwa długiego miesiąca (od 'Styczeń' do 'Grudzień').</translation>
+        <location filename="../preferencesdlg.cpp" line="121"/>
+        <source>The long month name (&apos;January&apos; to &apos;December&apos;).</source>
+        <translation>Pełna nazwa miesiąca.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="111"></location>
+        <location filename="../preferencesdlg.cpp" line="122"/>
         <source>The year as a two digit number (00 to 99)</source>
         <translation>Rok jako liczba dwucyfrowa (od 00 do 99)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="112"></location>
+        <location filename="../preferencesdlg.cpp" line="123"/>
         <source>The year as a four digit number.</source>
         <translation>Rok jako liczba czterocyfrowa.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="113"></location>
+        <location filename="../preferencesdlg.cpp" line="124"/>
         <source>The hour without a leading zero (0 to 23)</source>
         <translation>Godzina bez zera wiodącego (od 0 do 23)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="114"></location>
+        <location filename="../preferencesdlg.cpp" line="125"/>
         <source>The hour with a leading zero (00 to 23)</source>
         <translation>Godzina z zerem wiodącym (od 00 do 23)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="115"></location>
+        <location filename="../preferencesdlg.cpp" line="126"/>
         <source>The minute without a leading zero (0 to 59)</source>
         <translation>Minuta bez zera wiodącego (od 0 do 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="116"></location>
+        <location filename="../preferencesdlg.cpp" line="127"/>
         <source>The minute with a leading zero (00 to 59)</source>
         <translation>Minuta z zerem wiodącym (od 00 do 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="117"></location>
+        <location filename="../preferencesdlg.cpp" line="128"/>
         <source>The whole second, without any leading zero (0 to 59)</source>
-        <translation>Cała sekunda, bez zera wiodącego (od 0 do 59)</translation>
+        <translation>Sekunda bez zera wiodącego (od 0 do 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="118"></location>
+        <location filename="../preferencesdlg.cpp" line="129"/>
         <source>The whole second, with a leading zero where applicable (00 to 59)</source>
-        <translation>Cała sekunda, z zerem wiodącym, w stosownych przypadkach (od 00 do 59)</translation>
+        <translation>Sekunda z zerem wiodącym (od 00 do 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="483"></location>
+        <location filename="../preferencesdlg.cpp" line="505"/>
         <source>Emojis</source>
         <translation>Emoji</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="484"></location>
+        <location filename="../preferencesdlg.cpp" line="506"/>
         <source>Text</source>
         <translation>Tekst</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="557"></location>
+        <location filename="../preferencesdlg.cpp" line="579"/>
         <source>Windows Audio Session API (WASAPI)</source>
         <translation>Windows Audio Session API (WASAPI)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="559"></location>
+        <location filename="../preferencesdlg.cpp" line="581"/>
         <source>Windows legacy audio system</source>
-        <translation>Windows legacy audio system</translation>
+        <translation>Starszy system audio Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="563"></location>
+        <location filename="../preferencesdlg.cpp" line="585"/>
         <source>Advanced Linux Sound Architecture (ALSA)</source>
         <translation>Advanced Linux Sound Architecture (ALSA)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="616"></location>
-        <source>Qt Accessibility Announcement</source>
-        <translation>Ogłoszenie dotyczące ułatwień dostępu Qt</translation>
+        <location filename="../preferencesdlg.cpp" line="590"/>
+        <source>PulseAudio / PipeWire</source>
+        <translation>PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="793"></location>
+        <location filename="../preferencesdlg.cpp" line="637"/>
+        <source>Prism</source>
+        <translation>Prism</translation>
+    </message>
+    <message>
+        <location filename="../preferencesdlg.cpp" line="643"/>
+        <source>Qt Accessibility Announcement</source>
+        <translation>Powiadomienia dostępności Qt</translation>
+    </message>
+    <message>
+        <location filename="../preferencesdlg.cpp" line="821"/>
         <source>Chat History</source>
         <translation>Historia czatu</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="794"></location>
+        <location filename="../preferencesdlg.cpp" line="822"/>
         <source>Please restart application to change to chat history control</source>
-        <translation>Uruchom ponownie aplikację, aby zmienić kontrolkę historii czatu</translation>
+        <translation>Uruchom ponownie aplikację, aby zmienić sposób wyświetlania historii czatu</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1036"></location>
-        <location filename="../preferencesdlg.cpp" line="1070"></location>
-        <location filename="../preferencesdlg.cpp" line="1654"></location>
+        <location filename="../preferencesdlg.cpp" line="1072"/>
+        <location filename="../preferencesdlg.cpp" line="1113"/>
+        <location filename="../preferencesdlg.cpp" line="1739"/>
         <source>Failed to initialize video device</source>
         <translation>Nie można uruchomić urządzenia wideo</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1125"></location>
+        <location filename="../preferencesdlg.cpp" line="1168"/>
         <source>Key Combination: %1</source>
-        <translation>Kombinacja klawiszy: %1</translation>
+        <translation>Skrót klawiszowy: %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1180"></location>
+        <location filename="../preferencesdlg.cpp" line="1223"/>
         <source>Max Input Channels %1</source>
         <translation>Maksymalna liczba kanałów wejściowych %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1182"></location>
-        <location filename="../preferencesdlg.cpp" line="1206"></location>
+        <location filename="../preferencesdlg.cpp" line="1225"/>
+        <location filename="../preferencesdlg.cpp" line="1249"/>
         <source>Sample Rates:</source>
-        <translation>Szybkość próbkowania:</translation>
+        <translation>Częstotliwości próbkowania:</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1204"></location>
+        <location filename="../preferencesdlg.cpp" line="1247"/>
         <source>Max Output Channels %1</source>
         <translation>Maksymalna liczba kanałów wyjściowych %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1235"></location>
+        <location filename="../preferencesdlg.cpp" line="1278"/>
         <source>Refresh Sound Devices</source>
         <translation>Odśwież urządzenia audio</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1236"></location>
+        <location filename="../preferencesdlg.cpp" line="1279"/>
         <source>Failed to restart sound systems. Please restart application.</source>
-        <translation>Nie można zrestartować systemu audio. Proszę zrestartować aplikację.</translation>
+        <translation>Nie można ponownie uruchomić systemu dźwięku. Uruchom ponownie aplikację.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1295"></location>
+        <location filename="../preferencesdlg.cpp" line="1338"/>
         <source>Failed to initialize new sound devices</source>
-        <translation>Nie można uruchomić nowego urządzenia audio</translation>
+        <translation>Nie można uruchomić nowych urządzeń dźwiękowych</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1477"></location>
-        <source>Use SAPI instead of %1 screenreader</source>
-        <translation>Używaj SAPI zamiast %1 screenreader</translation>
-    </message>
-    <message>
-        <location filename="../preferencesdlg.cpp" line="1478"></location>
-        <source>Switch to SAPI if %1 screenreader is not available</source>
-        <translation>Przełącz się na SAPI, jeśli %1 screenreader nie jest dostępny</translation>
-    </message>
-    <message>
-        <location filename="../preferencesdlg.cpp" line="1484"></location>
+        <location filename="../preferencesdlg.cpp" line="1545"/>
         <source>Speech and Braille</source>
-        <translation>Mowa i alfabet Braille'a</translation>
+        <translation>Mowa i brajl</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1486"></location>
+        <location filename="../preferencesdlg.cpp" line="1547"/>
         <source>Braille only</source>
-        <translation>Tylko alfabet Braille'a</translation>
+        <translation>Tylko brajl</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1488"></location>
+        <location filename="../preferencesdlg.cpp" line="1546"/>
         <source>Speech only</source>
         <translation>Tylko mowa</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1613"></location>
+        <location filename="../preferencesdlg.cpp" line="1510"/>
+        <source>Backend</source>
+        <translation>Interfejs wyjścia</translation>
+    </message>
+    <message>
+        <location filename="../preferencesdlg.cpp" line="1517"/>
+        <source>Auto</source>
+        <translation>Automatycznie</translation>
+    </message>
+    <message>
+        <location filename="../preferencesdlg.cpp" line="1698"/>
         <source>Custom video format</source>
         <translation>Niestandardowy format wideo</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1701"></location>
+        <location filename="../preferencesdlg.cpp" line="1786"/>
         <source>Default Video Capture</source>
         <translation>Domyślne urządzenie przechwytywania wideo</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1702"></location>
+        <location filename="../preferencesdlg.cpp" line="1787"/>
         <source>Unable to find preferred video capture settings</source>
         <translation>Nie można znaleźć preferowanych ustawień urządzenia przechwytywania wideo</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1765"></location>
-        <source>Message for Event "%1"</source>
-        <translation>Komunikat dotyczący zdarzenia "%1"</translation>
+        <location filename="../preferencesdlg.cpp" line="1850"/>
+        <source>Message for Event &quot;%1&quot;</source>
+        <translation>Komunikat dotyczący zdarzenia &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1835"></location>
+        <location filename="../preferencesdlg.cpp" line="1920"/>
         <source>Are you sure you want to restore all TTS messages to default values?</source>
         <translation>Czy na pewno chcesz przywrócić wszystkie komunikaty TTS do wartości domyślnych?</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1836"></location>
-        <location filename="../preferencesdlg.cpp" line="1950"></location>
+        <location filename="../preferencesdlg.cpp" line="1921"/>
+        <location filename="../preferencesdlg.cpp" line="2035"/>
         <source>&amp;Yes</source>
         <translation>&amp;Tak</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1837"></location>
-        <location filename="../preferencesdlg.cpp" line="1951"></location>
+        <location filename="../preferencesdlg.cpp" line="1922"/>
+        <location filename="../preferencesdlg.cpp" line="2036"/>
         <source>&amp;No</source>
         <translation>&amp;Nie</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1840"></location>
+        <location filename="../preferencesdlg.cpp" line="1925"/>
         <source>Restore default values</source>
         <translation>Przywróć wartości domyślne</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1949"></location>
+        <location filename="../preferencesdlg.cpp" line="2034"/>
         <source>%1 language has been changed. Should the default values of Text-to-Speech events and Status Messages, Chat Templates and Date Time format be restored? This ensures all messages are retranslated, but your custom messages will be lost.</source>
-        <translation>Język %1 został zmieniony. Czy należy przywrócić domyślne wartości zdarzeń zamiany tekstu na mowę i komunikatów o stanie, szablonów czatu i formatu daty i godziny? Dzięki temu wszystkie wiadomości zostaną ponownie przetłumaczone, ale wiadomości niestandardowe zostaną utracone.</translation>
+        <translation>Zmieniono język programu %1. Czy przywrócić domyślne komunikaty syntezy mowy i paska stanu, szablony czatu oraz format daty i godziny? Zostaną one dostosowane do nowego języka, ale Twoje własne ustawienia zostaną utracone.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1954"></location>
+        <location filename="../preferencesdlg.cpp" line="2039"/>
         <source>Language configuration changed</source>
         <translation>Zmieniono konfigurację języka</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="363"></location>
+        <location filename="../preferences.ui" line="363"/>
         <source>Press to transmit.  Press to stop transmit</source>
-        <translation>Naciśnij, aby nadać.  Naciśnij, aby zatrzymać transmisję</translation>
+        <translation>Naciśnij, aby rozpocząć transmisję. Naciśnij ponownie, aby ją zatrzymać.</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="366"></location>
+        <location filename="../preferences.ui" line="366"/>
         <source>Push To Talk Lock</source>
-        <translation>Blokada Push To Talk</translation>
+        <translation>Klawisz naciśnij i mów działa jako przełącznik</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="775"></location>
+        <location filename="../preferences.ui" line="775"/>
         <source>Auto expand channels</source>
-        <translation>Automatyczne rozwijanie kanałów</translation>
+        <translation>Automatycznie rozwijaj kanały</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="818"></location>
+        <location filename="../preferences.ui" line="818"/>
         <source>Double click on a channel</source>
-        <translation>Kliknij dwukrotnie kanał</translation>
+        <translation>Dwukrotne kliknięcie kanału</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="801"></location>
+        <location filename="../preferences.ui" line="801"/>
         <source>Sort channels by</source>
         <translation>Sortuj kanały według</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="650"></location>
+        <location filename="../preferences.ui" line="650"/>
         <source>Close dialog box when a file transfer is finished</source>
         <translation>Zamknij okno dialogowe po zakończeniu przesyłania pliku</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="643"></location>
+        <location filename="../preferences.ui" line="643"/>
         <source>Show dialog box when excluded from channel or server</source>
-        <translation>Pokaż okno dialogowe po wykluczeniu z kanału lub serwera</translation>
+        <translation>Pokaż okno dialogowe po wyrzuceniu z kanału lub serwera</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="842"></location>
+        <location filename="../preferences.ui" line="842"/>
         <source>Check for software updates on startup</source>
-        <translation>Sprawdzanie dostępności aktualizacji oprogramowania podczas uruchamiania</translation>
+        <translation>Sprawdzaj dostępność aktualizacji przy uruchamianiu</translation>
     </message>
     <message>
-        <location filename="../preferences.ui" line="849"></location>
+        <location filename="../preferences.ui" line="849"/>
         <source>Check for beta software updates on startup</source>
-        <translation>Sprawdź dostępność aktualizacji oprogramowania w wersji beta podczas uruchamiania</translation>
+        <translation>Sprawdzaj dostępność wersji beta przy uruchamianiu</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilesDlg</name>
+    <message>
+        <location filename="../profiles.ui" line="14"/>
+        <location filename="../profiles.ui" line="27"/>
+        <location filename="../profiles.ui" line="33"/>
+        <source>Profiles</source>
+        <translation>Profile</translation>
+    </message>
+    <message>
+        <location filename="../profiles.ui" line="70"/>
+        <source>&amp;New Profile</source>
+        <translation>&amp;Nowy profil</translation>
+    </message>
+    <message>
+        <location filename="../profiles.ui" line="77"/>
+        <source>Use &amp;Current Profile</source>
+        <translation>Uruchom z &amp;bieżącym profilem</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="126"/>
+        <location filename="../profilesdlg.cpp" line="135"/>
+        <source>New Profile</source>
+        <translation>Nowy profil</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="126"/>
+        <source>Maximum number of profiles reached.</source>
+        <translation>Osiągnięto maksymalną liczbę profili.</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="131"/>
+        <location filename="../profilesdlg.cpp" line="181"/>
+        <source>&amp;OK</source>
+        <translation>&amp;OK</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="132"/>
+        <location filename="../profilesdlg.cpp" line="182"/>
+        <source>&amp;Cancel</source>
+        <translation>&amp;Anuluj</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="134"/>
+        <source>Profile %1</source>
+        <translation>Profil %1</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="136"/>
+        <location filename="../profilesdlg.cpp" line="186"/>
+        <source>Profile name</source>
+        <translation>Nazwa profilu</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="185"/>
+        <source>Edit Profile</source>
+        <translation>Zmień nazwę profilu</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="213"/>
+        <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
+        <translation>Czy na pewno chcesz usunąć profil „%1”?</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="214"/>
+        <source>&amp;Yes</source>
+        <translation>&amp;Tak</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="215"/>
+        <source>&amp;No</source>
+        <translation>&amp;Nie</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="218"/>
+        <source>Delete profile</source>
+        <translation>Usuń profil</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="255"/>
+        <source>&amp;Open Profile</source>
+        <translation>Uruchom z &amp;tym profilem</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="256"/>
+        <source>&amp;Edit Profile</source>
+        <translation>&amp;Zmień nazwę profilu…</translation>
+    </message>
+    <message>
+        <location filename="../profilesdlg.cpp" line="257"/>
+        <source>&amp;Delete Profile</source>
+        <translation>&amp;Usuń profil</translation>
+    </message>
+</context>
+<context>
+    <name>ProfilesModel</name>
+    <message>
+        <location filename="../profilesmodel.cpp" line="34"/>
+        <source>Profile Name</source>
+        <translation>Nazwa profilu</translation>
     </message>
 </context>
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../utilsound.cpp" line="326"></location>
+        <location filename="../utilsound.cpp" line="337"/>
         <source>Failed to initialize sound duplex mode: %1 - %2</source>
-        <translation>Nie udało się zainicjować trybu dupleksu dźwięku: %1 - %2</translation>
+        <translation>Nie udało się uruchomić urządzeń dźwiękowych w trybie dupleksowym: %1 - %2</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="334"></location>
+        <location filename="../utilsound.cpp" line="345"/>
         <source>Failed to initialize sound input device: %1</source>
-        <translation>Nie udało się zainicjować urządzenia wejściowego dźwięku: %1</translation>
+        <translation>Nie udało się uruchomić urządzenia wejścia: %1</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="338"></location>
+        <location filename="../utilsound.cpp" line="349"/>
         <source>Failed to initialize sound output device: %1</source>
-        <translation>Nie udało się zainicjować urządzenia wyjściowego dźwięku: %1</translation>
+        <translation>Nie udało się uruchomić urządzenia wyjścia: %1</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="364"></location>
+        <location filename="../utilsound.cpp" line="375"/>
         <source>Switching to default sound devices</source>
         <translation>Przełączanie na domyślne urządzenia dźwiękowe</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="372"></location>
+        <location filename="../utilsound.cpp" line="383"/>
         <source>Unable to get default sound devices</source>
-        <translation>Nie można pobrać domyślnych urządzeń dźwiękowych</translation>
+        <translation>Nie można ustalić domyślnych urządzeń dźwiękowych</translation>
     </message>
     <message>
-        <location filename="../common.cpp" line="512"></location>
+        <location filename="../common.cpp" line="515"/>
         <source>Conference</source>
         <translation>Konferencja</translation>
     </message>
     <message>
-        <location filename="../utilhotkey.cpp" line="35"></location>
+        <location filename="../utilhotkey.cpp" line="35"/>
         <source>Push-to-Talk</source>
-        <translation>Funkcja Push-to-Talk (Naciśnij i mów)</translation>
+        <translation>Klawisz naciśnij i mów</translation>
     </message>
     <message>
-        <location filename="../utilhotkey.cpp" line="37"></location>
+        <location filename="../utilhotkey.cpp" line="37"/>
         <source>Enable/disable voice activation</source>
-        <translation>Włączanie/wyłączanie aktywacji głosowej</translation>
+        <translation>Włącz/wyłącz aktywację głosem</translation>
     </message>
     <message>
-        <location filename="../utilhotkey.cpp" line="39"></location>
+        <location filename="../utilhotkey.cpp" line="39"/>
         <source>Decrease microphone gain</source>
-        <translation>Zmniejsz wzmocnienie mikrofonu</translation>
+        <translation>Zmniejsz głośność mikrofonu</translation>
     </message>
     <message>
-        <location filename="../utilhotkey.cpp" line="41"></location>
+        <location filename="../utilhotkey.cpp" line="41"/>
         <source>Increase microphone gain</source>
-        <translation>Zwiększ wzmocnienie mikrofonu</translation>
+        <translation>Zwiększ głośność mikrofonu</translation>
     </message>
     <message>
-        <location filename="../utilhotkey.cpp" line="43"></location>
+        <location filename="../utilhotkey.cpp" line="43"/>
         <source>Decrease volume</source>
         <translation>Zmniejsz głośność</translation>
     </message>
     <message>
-        <location filename="../utilhotkey.cpp" line="45"></location>
+        <location filename="../utilhotkey.cpp" line="45"/>
         <source>Increase volume</source>
         <translation>Zwiększ głośność</translation>
     </message>
     <message>
-        <location filename="../utilhotkey.cpp" line="47"></location>
+        <location filename="../utilhotkey.cpp" line="47"/>
         <source>Enable/disable mute all</source>
         <translation>Włącz/wyłącz wyciszenie wszystkich</translation>
     </message>
     <message>
-        <location filename="../utilhotkey.cpp" line="49"></location>
+        <location filename="../utilhotkey.cpp" line="49"/>
         <source>Enable/disable video transmission</source>
         <translation>Włącz/wyłącz transmisję wideo</translation>
     </message>
     <message>
-        <location filename="../utilhotkey.cpp" line="51"></location>
+        <location filename="../utilhotkey.cpp" line="51"/>
         <source>Reinitialize sound devices</source>
-        <translation>Ponowna inicjalizacja urządzeń dźwiękowych</translation>
+        <translation>Odśwież urządzenia dźwiękowe</translation>
     </message>
     <message>
-        <location filename="../utilhotkey.cpp" line="53"></location>
+        <location filename="../utilhotkey.cpp" line="53"/>
         <source>Show/hide main window</source>
         <translation>Pokaż/ukryj okno główne</translation>
     </message>
     <message>
-        <location filename="../utilhotkey.cpp" line="58"></location>
+        <location filename="../utilhotkey.cpp" line="58"/>
         <source>Unknown hotkey</source>
         <translation>Nieznany skrót klawiszowy</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="30"></location>
+        <location filename="../utilmedia.cpp" line="32"/>
         <source>Stereo</source>
         <translation>Stereo</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="32"></location>
+        <location filename="../utilmedia.cpp" line="34"/>
         <source>Mono</source>
         <translation>Mono</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="34"></location>
+        <location filename="../utilmedia.cpp" line="36"/>
         <source>%1 audio channels</source>
         <translation>%1 kanałów audio</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="36"></location>
+        <location filename="../utilmedia.cpp" line="38"/>
         <source>%1 Hz, %2</source>
         <translation>%1 Hz, %2</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="39"></location>
-        <location filename="../utilmedia.cpp" line="49"></location>
+        <location filename="../utilmedia.cpp" line="41"/>
+        <location filename="../utilmedia.cpp" line="51"/>
         <source>Unknown format</source>
         <translation>Nieznany format</translation>
     </message>
     <message>
-        <location filename="../utilmedia.cpp" line="47"></location>
+        <location filename="../utilmedia.cpp" line="49"/>
         <source>%1x%2 %3 FPS</source>
         <translation>%1x%2 %3 FPS</translation>
     </message>
@@ -6616,887 +6747,974 @@ Możesz go pobrać na poniższej stronie:
 <context>
     <name>ServerDlg</name>
     <message>
-        <location filename="../serverdlg.ui" line="20"></location>
+        <location filename="../serverdlg.ui" line="20"/>
         <source>Server Information</source>
-        <translation>Informacja o serwerze</translation>
+        <translation>Informacje o serwerze</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="28"></location>
+        <location filename="../serverdlg.ui" line="28"/>
         <source>Entry name</source>
         <translation>Nazwa wpisu</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="43"></location>
+        <location filename="../serverdlg.ui" line="43"/>
         <source>Host IP-address</source>
-        <translation>Adres IP hosta</translation>
+        <translation>Adres IP serwera</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="60"></location>
+        <location filename="../serverdlg.ui" line="60"/>
         <source>TCP port</source>
         <translation>Port TCP</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="72"></location>
+        <location filename="../serverdlg.ui" line="72"/>
         <source>TCP Port (Default: 10333)</source>
         <translation>Port TCP (domyślnie: 10333)</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="82"></location>
-        <location filename="../serverdlg.ui" line="113"></location>
+        <location filename="../serverdlg.ui" line="82"/>
+        <location filename="../serverdlg.ui" line="113"/>
         <source>Default: 10333</source>
         <translation>Domyślnie: 10333</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="91"></location>
+        <location filename="../serverdlg.ui" line="91"/>
         <source>UDP port</source>
         <translation>Port UDP</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="103"></location>
+        <location filename="../serverdlg.ui" line="103"/>
         <source>UDP Port (Default: 10333)</source>
         <translation>Port UDP (domyślnie: 10333)</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="124"></location>
+        <location filename="../serverdlg.ui" line="124"/>
         <source>Encrypted server</source>
-        <translation>Szyfrowany serwer</translation>
+        <translation>Serwer zabezpieczony</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="134"></location>
+        <location filename="../serverdlg.ui" line="134"/>
         <source>Setup</source>
-        <translation>Konfiguracja</translation>
+        <translation>Ustaw</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="156"></location>
-        <location filename="../serverdlg.ui" line="159"></location>
+        <location filename="../serverdlg.ui" line="156"/>
+        <location filename="../serverdlg.ui" line="159"/>
         <source>Authentication (optional)</source>
-        <translation>Uwierzytelnianie (opcjonalnie)</translation>
+        <translation>Uwierzytelnianie (opcjonalne)</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="165"></location>
+        <location filename="../serverdlg.ui" line="165"/>
         <source>Use BearWare.dk Web Login</source>
-        <translation>Korzystanie z logowania internetowego BearWare.dk</translation>
+        <translation>Użyj BearWare.dk Web Login</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="172"></location>
+        <location filename="../serverdlg.ui" line="172"/>
         <source>Username</source>
         <translation>Nazwa użytkownika</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="185"></location>
-        <location filename="../serverdlg.ui" line="271"></location>
+        <location filename="../serverdlg.ui" line="185"/>
+        <location filename="../serverdlg.ui" line="271"/>
         <source>Password</source>
         <translation>Hasło</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="204"></location>
-        <location filename="../serverdlg.ui" line="290"></location>
+        <location filename="../serverdlg.ui" line="204"/>
+        <location filename="../serverdlg.ui" line="290"/>
         <source>Show password</source>
         <translation>Pokaż hasło</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="216"></location>
+        <location filename="../serverdlg.ui" line="216"/>
         <source>Nickname (optional)</source>
-        <translation>Ksywa (opcjonalnie)</translation>
+        <translation>Nick (opcjonalnie)</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="229"></location>
+        <location filename="../serverdlg.ui" line="229"/>
         <source>Status message (optional)</source>
-        <translation>Stan (opcjonalnie)</translation>
+        <translation>Status (opcjonalnie)</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="242"></location>
-        <location filename="../serverdlg.ui" line="245"></location>
+        <location filename="../serverdlg.ui" line="242"/>
+        <location filename="../serverdlg.ui" line="245"/>
         <source>Join specific channel after authentication (optional)</source>
         <translation>Dołącz do określonego kanału po uwierzytelnieniu (opcjonalnie)</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="251"></location>
+        <location filename="../serverdlg.ui" line="251"/>
         <source>Last Joined Channel</source>
-        <translation>Ostatnio dołączony kanał</translation>
+        <translation>Zapamiętuj ostatni kanał i dołączaj do niego po połączeniu</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="258"></location>
+        <location filename="../serverdlg.ui" line="258"/>
         <source>Channel</source>
         <translation>Kanał</translation>
     </message>
     <message>
-        <location filename="../serverdlg.ui" line="305"></location>
-        <source>&amp;Connect to Server on exit</source>
-        <translation>&amp;Połącz się z serwerem przy wyjściu</translation>
+        <location filename="../serverdlg.ui" line="299"/>
+        <source>Channel type</source>
+        <translation>Typ kanału</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="42"></location>
+        <location filename="../serverdlg.ui" line="309"/>
+        <source>Select the channel types used when creating a missing channel</source>
+        <translation>Wybierz typy kanału używane przy tworzeniu brakującego kanału</translation>
+    </message>
+    <message>
+        <location filename="../serverdlg.ui" line="312"/>
+        <source>Default</source>
+        <translation>Domyślny</translation>
+    </message>
+    <message>
+        <location filename="../serverdlg.ui" line="322"/>
+        <source>Join Code for Easy Login</source>
+        <translation>Kod połączenia ułatwiający logowanie</translation>
+    </message>
+    <message>
+        <location filename="../serverdlg.ui" line="328"/>
+        <source>Join Code</source>
+        <translation>Kod połączenia</translation>
+    </message>
+    <message>
+        <location filename="../serverdlg.ui" line="351"/>
+        <source>&amp;Connect to Server on exit</source>
+        <translation>&amp;Połącz z serwerem po zamknięciu tego okna</translation>
+    </message>
+    <message>
+        <location filename="../serverdlg.cpp" line="44"/>
         <source>&amp;Save and Close</source>
         <translation>&amp;Zapisz i zamknij</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="43"></location>
+        <location filename="../serverdlg.cpp" line="45"/>
         <source>&amp;Close without saving</source>
         <translation>&amp;Zamknij bez zapisywania</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="64"></location>
-        <location filename="../serverdlg.cpp" line="65"></location>
+        <location filename="../serverdlg.cpp" line="75"/>
+        <location filename="../serverdlg.cpp" line="76"/>
         <source>Add Server</source>
         <translation>Dodaj serwer</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="69"></location>
+        <location filename="../serverdlg.cpp" line="80"/>
         <source>Edit Server</source>
         <translation>Edytuj serwer</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="70"></location>
+        <location filename="../serverdlg.cpp" line="81"/>
         <source>Edit Server %1</source>
         <translation>Edytuj serwer %1</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="74"></location>
+        <location filename="../serverdlg.cpp" line="85"/>
         <source>View Server Information</source>
-        <translation>Wyświetlanie informacji o serwerze</translation>
+        <translation>Pokaż informacje o serwerze</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="75"></location>
+        <location filename="../serverdlg.cpp" line="86"/>
         <source>View %1 Information</source>
-        <translation>Wyświetl %1 informacji</translation>
+        <translation>Pokaż informacje o %1</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="92"></location>
+        <location filename="../serverdlg.cpp" line="104"/>
         <source>&amp;Close</source>
         <translation>&amp;Zamknij</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="157"></location>
+        <location filename="../serverdlg.cpp" line="179"/>
         <source>Name already used</source>
         <translation>Nazwa już używana</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="157"></location>
+        <location filename="../serverdlg.cpp" line="179"/>
         <source>Another server with this name already exists. Please use a different name.</source>
         <translation>Inny serwer o tej nazwie już istnieje. Użyj innej nazwy.</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="162"></location>
+        <location filename="../serverdlg.cpp" line="184"/>
         <source>Missing information</source>
         <translation>Brakujące informacje</translation>
     </message>
     <message>
-        <location filename="../serverdlg.cpp" line="162"></location>
-        <source>Please fill in "Host IP-address" field</source>
-        <translation>Wypełnij pole "Adres IP hosta"</translation>
+        <location filename="../serverdlg.cpp" line="184"/>
+        <source>Please fill in &quot;Host IP-address&quot; field</source>
+        <translation>Wypełnij pole „Adres IP serwera”</translation>
     </message>
 </context>
 <context>
     <name>ServerListDlg</name>
     <message>
-        <location filename="../serverlist.ui" line="84"></location>
+        <location filename="../serverlist.ui" line="84"/>
         <source>Server List</source>
         <translation>Lista serwerów</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="863"></location>
+        <location filename="../serverlistdlg.cpp" line="982"/>
         <source>&amp;Connect</source>
         <translation>&amp;Połącz</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="14"></location>
+        <location filename="../serverlist.ui" line="14"/>
         <source>Connect to a Server</source>
         <translation>Połącz z serwerem</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="65"></location>
+        <location filename="../serverlist.ui" line="65"/>
         <source>Include official servers (blue ones)</source>
         <translation>Uwzględnij oficjalne serwery (niebieskie)</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="72"></location>
+        <location filename="../serverlist.ui" line="72"/>
         <source>Include unofficial servers (orange ones)</source>
         <translation>Uwzględnij nieoficjalne serwery (pomarańczowe)</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="22"></location>
-        <location filename="../serverlist.ui" line="25"></location>
+        <location filename="../serverlist.ui" line="22"/>
+        <location filename="../serverlist.ui" line="25"/>
         <source>Filter Servers</source>
         <translation>Filtruj serwery</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="33"></location>
+        <location filename="../serverlist.ui" line="33"/>
         <source>Name</source>
         <translation>Nazwa</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="46"></location>
+        <location filename="../serverlist.ui" line="46"/>
         <source>Users</source>
         <translation>Użytkownicy</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="90"></location>
+        <location filename="../serverlist.ui" line="90"/>
         <source>Saved Hosts</source>
-        <translation>Zapisane hosty</translation>
+        <translation>Zapisane serwery</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="111"></location>
+        <location filename="../serverlist.ui" line="111"/>
         <source>&amp;Add new server</source>
         <translation>&amp;Dodaj nowy serwer</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="125"></location>
+        <location filename="../serverlist.ui" line="118"/>
         <source>&amp;Export Server list to .tt File</source>
         <translation>&amp;Eksportuj listę serwerów do pliku .tt</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="134"></location>
+        <location filename="../serverlist.ui" line="132"/>
+        <location filename="../serverlistdlg.cpp" line="817"/>
+        <location filename="../serverlistdlg.cpp" line="837"/>
+        <location filename="../serverlistdlg.cpp" line="859"/>
+        <source>Enter Join Code</source>
+        <translation>Wprowadź kod połączenia</translation>
+    </message>
+    <message>
+        <location filename="../serverlist.ui" line="141"/>
         <source>Latest hosts</source>
-        <translation>Najnowsze hosty</translation>
+        <translation>Ostatnio odwiedzone serwery</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="144"></location>
+        <location filename="../serverlist.ui" line="151"/>
         <source>Latest Hosts</source>
-        <translation>Najnowsze hosty</translation>
+        <translation>Ostatnio odwiedzone serwery</translation>
     </message>
     <message>
-        <location filename="../serverlist.ui" line="118"></location>
+        <location filename="../serverlist.ui" line="125"/>
         <source>&amp;Import .tt File</source>
         <translation>&amp;Importuj plik .tt</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="394"></location>
+        <location filename="../serverlistdlg.cpp" line="401"/>
         <source>Open File</source>
         <translation>Otwórz plik</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="402"></location>
-        <location filename="../serverlistdlg.cpp" line="411"></location>
-        <location filename="../serverlistdlg.cpp" line="422"></location>
-        <location filename="../serverlistdlg.cpp" line="442"></location>
+        <location filename="../serverlistdlg.cpp" line="409"/>
+        <location filename="../serverlistdlg.cpp" line="418"/>
+        <location filename="../serverlistdlg.cpp" line="429"/>
+        <location filename="../serverlistdlg.cpp" line="449"/>
         <source>Load File</source>
-        <translation>Załaduj plik</translation>
+        <translation>Wczytaj plik</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="403"></location>
-        <location filename="../serverlistdlg.cpp" line="412"></location>
-        <location filename="../serverlistdlg.cpp" line="443"></location>
+        <location filename="../serverlistdlg.cpp" line="410"/>
+        <location filename="../serverlistdlg.cpp" line="419"/>
+        <location filename="../serverlistdlg.cpp" line="450"/>
         <source>Failed to load file %1</source>
-        <translation>Nie udało się załadować pliku %1</translation>
+        <translation>Nie udało się wczytać pliku %1</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="423"></location>
-        <source>The file "%1" is incompatible with %2</source>
-        <translation>Plik "%1" jest niezgodny z %2</translation>
+        <location filename="../serverlistdlg.cpp" line="430"/>
+        <source>The file &quot;%1&quot; is incompatible with %2</source>
+        <translation>Plik „%1” jest niezgodny z %2</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="520"></location>
-        <location filename="../serverlistdlg.cpp" line="757"></location>
+        <location filename="../serverlistdlg.cpp" line="527"/>
+        <location filename="../serverlistdlg.cpp" line="766"/>
+        <location filename="../serverlistdlg.cpp" line="867"/>
         <source>&amp;Yes</source>
         <translation>&amp;Tak</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="521"></location>
-        <location filename="../serverlistdlg.cpp" line="758"></location>
+        <location filename="../serverlistdlg.cpp" line="528"/>
+        <location filename="../serverlistdlg.cpp" line="767"/>
+        <location filename="../serverlistdlg.cpp" line="868"/>
         <source>&amp;No</source>
         <translation>&amp;Nie</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="569"></location>
+        <location filename="../serverlistdlg.cpp" line="576"/>
         <source>Duplicate Server Entry</source>
         <translation>Zduplikowany wpis serwera</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="570"></location>
+        <location filename="../serverlistdlg.cpp" line="577"/>
         <source>Entry Name</source>
         <translation>Nazwa wpisu</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="571"></location>
+        <location filename="../serverlistdlg.cpp" line="578"/>
         <source>%1 - COPY</source>
-        <translation>%1 - KOPIUJ</translation>
+        <translation>%1 - KOPIA</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="642"></location>
+        <location filename="../serverlistdlg.cpp" line="651"/>
         <source>Export entire list in single file</source>
         <translation>Eksportuj całą listę w jednym pliku</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="643"></location>
+        <location filename="../serverlistdlg.cpp" line="652"/>
         <source>Export one server per file</source>
-        <translation>Eksportowanie jednego serwera na plik</translation>
+        <translation>Eksportuj każdy serwer do osobnego pliku</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="666"></location>
-        <location filename="../serverlistdlg.cpp" line="705"></location>
-        <location filename="../serverlistdlg.cpp" line="723"></location>
-        <location filename="../serverlistdlg.cpp" line="741"></location>
+        <location filename="../serverlistdlg.cpp" line="675"/>
+        <location filename="../serverlistdlg.cpp" line="714"/>
+        <location filename="../serverlistdlg.cpp" line="732"/>
+        <location filename="../serverlistdlg.cpp" line="750"/>
         <source>Export Server List</source>
         <translation>Eksportuj listę serwerów</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="666"></location>
-        <location filename="../serverlistdlg.cpp" line="723"></location>
+        <location filename="../serverlistdlg.cpp" line="675"/>
+        <location filename="../serverlistdlg.cpp" line="732"/>
         <source>No server to export.</source>
         <translation>Brak serwera do wyeksportowania.</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="672"></location>
-        <location filename="../serverlistdlg.cpp" line="700"></location>
+        <location filename="../serverlistdlg.cpp" line="681"/>
+        <location filename="../serverlistdlg.cpp" line="709"/>
         <source>Save File</source>
         <translation>Zapisz plik</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="395"></location>
-        <location filename="../serverlistdlg.cpp" line="673"></location>
+        <location filename="../serverlistdlg.cpp" line="402"/>
+        <location filename="../serverlistdlg.cpp" line="682"/>
         <source>TT Files (*.tt)</source>
-        <translation>TT Pliki (*.tt)</translation>
+        <translation>Pliki TT (*.tt)</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="700"></location>
+        <location filename="../serverlistdlg.cpp" line="709"/>
         <source>Unable to save file</source>
         <translation>Nie można zapisać pliku</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="705"></location>
-        <location filename="../serverlistdlg.cpp" line="741"></location>
+        <location filename="../serverlistdlg.cpp" line="714"/>
+        <location filename="../serverlistdlg.cpp" line="750"/>
         <source>All servers have been exported successfully.</source>
         <translation>Wszystkie serwery zostały pomyślnie wyeksportowane.</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="728"></location>
+        <location filename="../serverlistdlg.cpp" line="737"/>
         <source>Select Directory</source>
         <translation>Wybierz katalog</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="761"></location>
-        <location filename="../serverlistdlg.cpp" line="789"></location>
+        <location filename="../serverlistdlg.cpp" line="770"/>
+        <location filename="../serverlistdlg.cpp" line="798"/>
         <source>Publish Server</source>
-        <translation>Serwer publikowania</translation>
+        <translation>Opublikuj serwer</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="838"></location>
+        <location filename="../serverlistdlg.cpp" line="817"/>
+        <source>Join Code</source>
+        <translation>Kod połączenia</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="838"/>
+        <location filename="../serverlistdlg.cpp" line="899"/>
+        <source>Failed to get server information.</source>
+        <translation>Nie udało się pobrać informacji o serwerze.</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="860"/>
+        <source>Join Code incorrect</source>
+        <translation>Nieprawidłowy kod połączenia</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="866"/>
+        <source>This will publish server&apos;s login information so others can join it using a generated code. Continue?</source>
+        <translation>Dane logowania do serwera zostaną opublikowane, aby inni mogli się z nim łączyć za pomocą wygenerowanego kodu. Kontynuować?</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="871"/>
+        <location filename="../serverlistdlg.cpp" line="898"/>
+        <location filename="../serverlistdlg.cpp" line="915"/>
+        <source>Generate Join Code</source>
+        <translation>Utwórz kod połączenia</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="916"/>
+        <source>Enter the following Join Code to connect to server:</source>
+        <translation>Wprowadź następujący kod, aby połączyć się z serwerem:</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="955"/>
         <source>Ascending</source>
         <translation>Rosnąco</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="838"></location>
+        <location filename="../serverlistdlg.cpp" line="955"/>
         <source>Descending</source>
         <translation>Malejąco</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="840"></location>
+        <location filename="../serverlistdlg.cpp" line="957"/>
         <source>De&amp;fault (%1)</source>
         <translation>&amp;Domyślnie (%1)</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="846"></location>
+        <location filename="../serverlistdlg.cpp" line="963"/>
         <source>&amp;Name (%1)</source>
         <translation>&amp;Nazwa (%1)</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="852"></location>
+        <location filename="../serverlistdlg.cpp" line="969"/>
         <source>&amp;User Count (%1)</source>
         <translation>&amp;Liczba użytkowników (%1)</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="858"></location>
+        <location filename="../serverlistdlg.cpp" line="975"/>
         <source>Country (%1)</source>
         <translation>Kraj (%1)</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="864"></location>
+        <location filename="../serverlistdlg.cpp" line="983"/>
         <source>&amp;Delete</source>
         <translation>&amp;Usuń</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="865"></location>
+        <location filename="../serverlistdlg.cpp" line="984"/>
         <source>&amp;Edit</source>
-        <translation>&amp;Edycja</translation>
+        <translation>&amp;Edytuj</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="866"></location>
+        <location filename="../serverlistdlg.cpp" line="985"/>
         <source>D&amp;uplicate</source>
         <translation>&amp;Duplikuj</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="867"></location>
+        <location filename="../serverlistdlg.cpp" line="988"/>
         <source>&amp;Generate .tt file</source>
-        <translation>&amp;Generuj plik .tt</translation>
+        <translation>&amp;Utwórz plik .tt</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="868"></location>
+        <location filename="../serverlistdlg.cpp" line="987"/>
         <source>&amp;Publish Publicly</source>
-        <translation>&amp;Opublikuj</translation>
+        <translation>&amp;Opublikuj publicznie</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="921"></location>
+        <location filename="../serverlistdlg.cpp" line="989"/>
+        <source>Generate &amp;Join Code</source>
+        <translation>Utwórz &amp;kod połączenia</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="1044"/>
         <source>Co&amp;nnect</source>
-        <translation>&amp;Podłącz</translation>
+        <translation>Połą&amp;cz</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="922"></location>
+        <location filename="../serverlistdlg.cpp" line="1045"/>
         <source>&amp;Remove from Latest Hosts</source>
-        <translation>&amp;Usuń z najnowszych hostów</translation>
+        <translation>&amp;Usuń z ostatnio odwiedzonych serwerów</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="923"></location>
+        <location filename="../serverlistdlg.cpp" line="1046"/>
         <source>&amp;Add to Saved Hosts</source>
-        <translation>&amp;Dodaj do zapisanych hostów</translation>
+        <translation>&amp;Dodaj do zapisanych serwerów</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="924"></location>
+        <location filename="../serverlistdlg.cpp" line="1047"/>
         <source>&amp;Clear Latest Hosts</source>
-        <translation>&amp;Wyczyść najnowsze hosty</translation>
+        <translation>&amp;Wyczyść listę ostatnio odwiedzonych serwerów</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="756"></location>
-        <source>Are you sure you want to publish the server named "%1"</source>
-        <translation>Czy na pewno chcesz opublikować serwer o nazwie "%1"</translation>
+        <location filename="../serverlistdlg.cpp" line="765"/>
+        <source>Are you sure you want to publish the server named &quot;%1&quot;</source>
+        <translation>Czy na pewno chcesz opublikować serwer o nazwie &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="270"></location>
+        <location filename="../serverlistdlg.cpp" line="276"/>
         <source>Host manager</source>
-        <translation>Menedżer hostów</translation>
+        <translation>Menedżer serwerów</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="790"></location>
+        <location filename="../serverlistdlg.cpp" line="799"/>
         <source>Failed to publish server.</source>
         <translation>Nie można opublikować serwera.</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="794"></location>
+        <location filename="../serverlistdlg.cpp" line="803"/>
         <source>Publish Server Completed</source>
-        <translation>Serwer publikowania ukończono</translation>
+        <translation>Opublikowano serwer</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="795"></location>
-        <source>Update your server's properties so its server name includes the text #teamtalkpublish#.
-This will verify that you're the owner of the server.
+        <location filename="../serverlistdlg.cpp" line="804"/>
+        <source>Update your server&apos;s properties so its server name includes the text #teamtalkpublish#.
+This will verify that you&apos;re the owner of the server.
 Once the server is verified your server will appear in a couple of minutes.
 
 The #teamtalkpublish# notification can be removed once
 the server has been verified.
 
 Delete the published user account to unregister your server.</source>
-        <translation>Zaktualizuj właściwości serwera tak, aby jego nazwa serwera zawierała tekst #teamtalkpublish#.
-Spowoduje to sprawdzenie, czy jesteś właścicielem serwera.
-Gdy serwer zostanie zweryfikowany, Twój serwer pojawi się w ciągu kilku minut.
+        <translation>Zmień właściwości serwera tak, aby jego nazwa zawierała tekst #teamtalkpublish#.
+Pozwoli to potwierdzić, że jesteś właścicielem serwera.
+Po weryfikacji serwer pojawi się na liście w ciągu kilku minut.
 
-Powiadomienie #teamtalkpublish# można usunąć jednorazowo
-Serwer został zweryfikowany.
+Po potwierdzeniu własności serwera możesz usunąć tekst #teamtalkpublish# z jego nazwy.
 
-Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
+Aby wyrejestrować serwer, usuń opublikowane konto użytkownika.</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="837"></location>
+        <location filename="../serverlistdlg.cpp" line="954"/>
         <source>Sort By...</source>
         <translation>Sortuj według...</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="524"></location>
+        <location filename="../serverlistdlg.cpp" line="531"/>
         <source>Delete Server</source>
         <translation>Usuń serwer</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="519"></location>
-        <source>Delete server named "%1"</source>
-        <translation>Usuń serwer o nazwie "%1"</translation>
+        <location filename="../serverlistdlg.cpp" line="526"/>
+        <source>Delete server named &quot;%1&quot;</source>
+        <translation>Usuń serwer o nazwie &quot;%1&quot;</translation>
     </message>
 </context>
 <context>
     <name>ServerListModel</name>
     <message>
-        <location filename="../serverlistdlg.cpp" line="93"></location>
+        <location filename="../serverlistdlg.cpp" line="94"/>
         <source>Name</source>
         <translation>Nazwa</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="94"></location>
+        <location filename="../serverlistdlg.cpp" line="95"/>
         <source>Users</source>
         <translation>Użytkownicy</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="95"></location>
+        <location filename="../serverlistdlg.cpp" line="96"/>
         <source>Country</source>
         <translation>Kraj</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="130"></location>
+        <location filename="../serverlistdlg.cpp" line="97"/>
+        <source>MOTD</source>
+        <translation>Wiadomość powitalna</translation>
+    </message>
+    <message>
+        <location filename="../serverlistdlg.cpp" line="134"/>
         <source>Local server, Name: %1</source>
         <translation>Serwer lokalny, Nazwa: %1</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="132"></location>
+        <location filename="../serverlistdlg.cpp" line="136"/>
         <source>Official server</source>
         <translation>Oficjalny serwer</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="135"></location>
+        <location filename="../serverlistdlg.cpp" line="139"/>
         <source>Public server</source>
         <translation>Serwer publiczny</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="138"></location>
+        <location filename="../serverlistdlg.cpp" line="142"/>
         <source>Unofficial server</source>
         <translation>Nieoficjalny serwer</translation>
     </message>
     <message>
-        <location filename="../serverlistdlg.cpp" line="141"></location>
+        <location filename="../serverlistdlg.cpp" line="145"/>
         <source>%1, Name: %2, Users: %3, Country: %4, MOTD: %5</source>
-        <translation>%1, Nazwa: %2, Użytkownicy: %3, Kraj: %4, MOTD: %5</translation>
+        <translation>%1, Nazwa: %2, Użytkownicy: %3, Kraj: %4, Wiadomość powitalna: %5</translation>
     </message>
 </context>
 <context>
     <name>ServerLogEventsModel</name>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="65"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="67"/>
         <source>Event</source>
         <translation>Zdarzenie</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="143"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="143"/>
+        <source>User login caused encryption error</source>
+        <translation>Logowanie użytkownika spowodowało błąd szyfrowania</translation>
+    </message>
+    <message>
+        <location filename="../serverlogeventsmodel.cpp" line="149"/>
         <source>Enabled</source>
         <translation>Włączone</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="143"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="149"/>
         <source>Disabled</source>
         <translation>Wyłączone</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="89"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="91"/>
         <source>User connected</source>
-        <translation>Połączono z użytkownikiem</translation>
+        <translation>Użytkownik połączony</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="91"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="93"/>
         <source>User disconnected</source>
         <translation>Użytkownik rozłączony</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="93"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="95"/>
         <source>User logged in</source>
-        <translation>Użytkownik jest zalogowany</translation>
+        <translation>Użytkownik loguje się</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="95"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="97"/>
         <source>User logged out</source>
-        <translation>Użytkownik jest wylogowany</translation>
+        <translation>Użytkownik wylogowuje się</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="97"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="99"/>
         <source>User login failed</source>
         <translation>Logowanie nieudane</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="99"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="101"/>
         <source>User connection timed out</source>
         <translation>Upłynął limit czasu połączenia użytkownika</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="101"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="103"/>
         <source>User kicked</source>
-        <translation>Użytkownik wykopany</translation>
+        <translation>Użytkownik wyrzucony</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="103"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="105"/>
         <source>User banned</source>
         <translation>Użytkownik zbanowany</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="105"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="107"/>
         <source>User ban removed</source>
-        <translation>Usunięto blokadę użytkownika</translation>
+        <translation>Użytkownik odbanowany</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="107"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="109"/>
         <source>User status updated</source>
         <translation>Zaktualizowano status użytkownika</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="109"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="111"/>
         <source>User joined channel</source>
-        <translation>Kanał, do którego dołączył użytkownik</translation>
+        <translation>Użytkownik dołącza się do kanału</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="111"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="113"/>
         <source>User left channel</source>
-        <translation>Kanał po lewej stronie użytkownika</translation>
+        <translation>Użytkownik opuszcza kanał</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="113"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="115"/>
         <source>User moved to other channel</source>
         <translation>Użytkownik został przeniesiony do innego kanału</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="115"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="117"/>
         <source>User sent private text message</source>
         <translation>Prywatna wiadomość tekstowa wysłana przez użytkownika</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="117"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="119"/>
         <source>User sent custom text message</source>
         <translation>Niestandardowa wiadomość tekstowa wysłana przez użytkownika</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="119"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="121"/>
         <source>User sent channel text message</source>
         <translation>Wiadomość tekstowa wysłana przez użytkownika na kanale</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="121"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="123"/>
         <source>User sent broadcast text message</source>
-        <translation>Wiadomość tekstowa emisji wysłana przez użytkownika</translation>
+        <translation>Wiadomość administracyjna wysłana przez użytkownika</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="123"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="125"/>
+        <source>User started new stream</source>
+        <translation>Użytkownik rozpoczął nową transmisję</translation>
+    </message>
+    <message>
+        <location filename="../serverlogeventsmodel.cpp" line="127"/>
         <source>Channel created</source>
         <translation>Utworzony kanał</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="125"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="129"/>
         <source>Channel updated</source>
         <translation>Zaktualizowano kanał</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="127"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="131"/>
         <source>Channel removed</source>
         <translation>Kanał usunięty</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="129"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="133"/>
         <source>File uploaded</source>
         <translation>Plik przesłany</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="131"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="135"/>
         <source>File downloaded</source>
         <translation>Pobrany plik</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="133"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="137"/>
         <source>File deleted</source>
         <translation>Plik usunięty</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="135"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="139"/>
         <source>Server updated</source>
         <translation>Serwer zaktualizowany</translation>
     </message>
     <message>
-        <location filename="../serverlogeventsmodel.cpp" line="137"></location>
+        <location filename="../serverlogeventsmodel.cpp" line="141"/>
         <source>Server configuration saved</source>
-        <translation>Zapisano konfigurację serwera</translation>
+        <translation>Zachowano konfigurację serwera</translation>
     </message>
 </context>
 <context>
     <name>ServerPropertiesDlg</name>
     <message>
-        <location filename="../serverproperties.ui" line="14"></location>
-        <location filename="../serverproperties.ui" line="22"></location>
+        <location filename="../serverproperties.ui" line="14"/>
+        <location filename="../serverproperties.ui" line="22"/>
         <source>Server Properties</source>
-        <translation>Opcje serwera</translation>
+        <translation>Właściwości serwera</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="31"></location>
+        <location filename="../serverproperties.ui" line="31"/>
         <source>Server name</source>
         <translation>Nazwa serwera</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="44"></location>
+        <location filename="../serverproperties.ui" line="44"/>
         <source>Max users</source>
         <translation>Maksymalna liczba użytkowników</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="70"></location>
-        <location filename="../serverpropertiesdlg.cpp" line="177"></location>
+        <location filename="../serverproperties.ui" line="70"/>
+        <location filename="../serverpropertiesdlg.cpp" line="177"/>
         <source>Message of the day</source>
-        <translation>Wiadomość dnia</translation>
+        <translation>Wiadomość powitalna</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="106"></location>
+        <location filename="../serverproperties.ui" line="106"/>
         <source>&amp;Variables...</source>
         <translation>&amp;Zmienne...</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="113"></location>
+        <location filename="../serverproperties.ui" line="113"/>
         <source>TCP port</source>
         <translation>Port TCP</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="142"></location>
+        <location filename="../serverproperties.ui" line="142"/>
         <source>UDP port</source>
         <translation>Port UDP</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="171"></location>
+        <location filename="../serverproperties.ui" line="171"/>
         <source>User timeout</source>
-        <translation>Czas oczekiwania (time out)</translation>
+        <translation>Limit czasu braku odpowiedzi użytkownika</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="203"></location>
+        <location filename="../serverproperties.ui" line="203"/>
         <source>Auto save server changes</source>
-        <translation>Automatyczne zapisywanie ustawień serwera</translation>
+        <translation>Zapisuj zmiany ustawień serwera automatycznie</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="96"></location>
+        <location filename="../serverproperties.ui" line="96"/>
         <source>Show variables</source>
-        <translation>Pokaż parametry</translation>
+        <translation>Pokaż zmienne</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="230"></location>
+        <location filename="../serverproperties.ui" line="230"/>
         <source>Server Bandwidth Limitations</source>
-        <translation>Ograniczenia przepustowości serwera</translation>
+        <translation>Limity pasma serwera</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="374"></location>
+        <location filename="../serverproperties.ui" line="374"/>
         <source>Server Abuse</source>
-        <translation>Nadużycia na serwerze</translation>
+        <translation>Ochrona przed nadużyciami</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="380"></location>
+        <location filename="../serverproperties.ui" line="380"/>
         <source>Max login attempts before ban</source>
-        <translation>Ile prób logowań przed banem</translation>
+        <translation>Liczba prób logowania przed zbanowaniem</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="400"></location>
-        <location filename="../serverproperties.ui" line="427"></location>
+        <location filename="../serverproperties.ui" line="400"/>
+        <location filename="../serverproperties.ui" line="427"/>
         <source>(0 = disabled)</source>
-        <translation>0 = wyłączone</translation>
+        <translation>(0 = wyłączone)</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="407"></location>
+        <location filename="../serverproperties.ui" line="407"/>
         <source>Max logins per IP-address</source>
-        <translation>Ile max. logowań z jednego adresu IP</translation>
+        <translation>Maksymalna liczba sesji na adres IP</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="256"></location>
-        <location filename="../serverproperties.ui" line="283"></location>
-        <location filename="../serverproperties.ui" line="310"></location>
-        <location filename="../serverproperties.ui" line="337"></location>
-        <location filename="../serverproperties.ui" line="364"></location>
+        <location filename="../serverproperties.ui" line="256"/>
+        <location filename="../serverproperties.ui" line="283"/>
+        <location filename="../serverproperties.ui" line="310"/>
+        <location filename="../serverproperties.ui" line="337"/>
+        <location filename="../serverproperties.ui" line="364"/>
         <source>KBytes/sec (0 = disabled)</source>
-        <translation>KBytes/s (0 = wyłączone)</translation>
+        <translation>KB/s (0 = wyłączone)</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="263"></location>
+        <location filename="../serverproperties.ui" line="263"/>
         <source>Video TX max</source>
-        <translation>Nadawanie wideo max</translation>
+        <translation>Maksymalna przepływność dla danych wideo</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="236"></location>
+        <location filename="../serverproperties.ui" line="236"/>
         <source>Voice TX max</source>
-        <translation>Nadawanie głosu max</translation>
+        <translation>Maksymalna przepływność dla danych audio</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="344"></location>
+        <location filename="../serverproperties.ui" line="344"/>
         <source>Total TX max</source>
-        <translation>Nadawanie razem max</translation>
+        <translation>Ogólny limit przepływności serwera</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="317"></location>
+        <location filename="../serverproperties.ui" line="317"/>
         <source>Desktop TX max</source>
-        <translation>Nadawanie pulpitu max</translation>
+        <translation>Maksymalna przepływność dla danych pulpitu</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="290"></location>
+        <location filename="../serverproperties.ui" line="290"/>
         <source>Media File TX max</source>
-        <translation>Nadawanie plików multimedialnych max</translation>
+        <translation>Maksymalna przepływność dla plików multimedialnych</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="434"></location>
+        <location filename="../serverproperties.ui" line="434"/>
         <source>Login delay per IP-address</source>
         <translation>Opóźnienie logowania na adres IP</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="451"></location>
+        <location filename="../serverproperties.ui" line="451"/>
         <source>msec (0 = disabled)</source>
-        <translation>msec (0 = wyłączone)</translation>
+        <translation>ms (0 = wyłączone)</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="461"></location>
+        <location filename="../serverproperties.ui" line="461"/>
         <source>Server Logging</source>
-        <translation>Rejestrowanie serwera</translation>
+        <translation>Dziennik serwera</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="467"></location>
+        <location filename="../serverproperties.ui" line="467"/>
         <source>Server events logged</source>
         <translation>Rejestrowane zdarzenia serwera</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="489"></location>
+        <location filename="../serverproperties.ui" line="489"/>
         <source>Server Information</source>
         <translation>Informacje o serwerze</translation>
     </message>
     <message>
-        <location filename="../serverproperties.ui" line="501"></location>
+        <location filename="../serverproperties.ui" line="501"/>
         <source>Server version: 0.0</source>
         <translation>Wersja serwera: 0.0</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="79"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="79"/>
         <source>Server version</source>
         <translation>Wersja serwera</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="37"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="37"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="38"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="38"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="47"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="47"/>
         <source>&amp;Close</source>
         <translation>&amp;Zamknij</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="54"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="54"/>
         <source>Properties of %1</source>
         <translation>Właściwości %1</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="114"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="114"/>
         <source>Number of users on server</source>
         <translation>Liczba użytkowników na serwerze</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="114"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="114"/>
         <source>Number of admins on server</source>
         <translation>Liczba administratorów na serwerze</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="114"></location>
-        <source>Server's time online</source>
-        <translation>Czas serwera w trybie online</translation>
+        <location filename="../serverpropertiesdlg.cpp" line="114"/>
+        <source>Server&apos;s time online</source>
+        <translation>Czas pracy serwera</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="114"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="114"/>
         <source>KBytes received</source>
-        <translation>Otrzymane KBytes</translation>
+        <translation>Odebrano KB</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="114"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="114"/>
         <source>KBytes sent</source>
-        <translation>Wysłane KBytes</translation>
+        <translation>Wysłano KB</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="114"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="114"/>
         <source>last user to log on</source>
         <translation>ostatni użytkownik, który się zalogował</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="172"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="172"/>
         <source>Change message of the day?</source>
-        <translation>Czy zmienić wiadomość dnia?</translation>
+        <translation>Czy zmienić wiadomość powitalną?</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="173"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="173"/>
         <source>&amp;Yes</source>
         <translation>&amp;Tak</translation>
     </message>
     <message>
-        <location filename="../serverpropertiesdlg.cpp" line="174"></location>
+        <location filename="../serverpropertiesdlg.cpp" line="174"/>
         <source>&amp;No</source>
         <translation>&amp;Nie</translation>
     </message>
@@ -7504,85 +7722,85 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>ServerStatisticsDlg</name>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="32"></location>
+        <location filename="../serverstatsdlg.cpp" line="32"/>
         <source>Server statistics</source>
         <translation>Statystyki serwera</translation>
     </message>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="54"></location>
+        <location filename="../serverstatsdlg.cpp" line="54"/>
         <source>Total RX/TX</source>
-        <translation>Całkowita wartość RX/TX</translation>
+        <translation>Ogólny RX/TX</translation>
     </message>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="57"></location>
+        <location filename="../serverstatsdlg.cpp" line="57"/>
         <source>Voice RX/TX</source>
-        <translation>Głos RX/TX</translation>
+        <translation>RX/TX danych audio</translation>
     </message>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="60"></location>
+        <location filename="../serverstatsdlg.cpp" line="60"/>
         <source>Video RX/TX</source>
-        <translation>Wideo RX/TX</translation>
+        <translation>RX/TX danych wideo</translation>
     </message>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="63"></location>
+        <location filename="../serverstatsdlg.cpp" line="63"/>
         <source>Media File RX/TX</source>
-        <translation>Plik multimedialny RX/TX</translation>
+        <translation>RX/TX multimediów</translation>
     </message>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="66"></location>
+        <location filename="../serverstatsdlg.cpp" line="66"/>
         <source>Desktop RX/TX</source>
-        <translation>Komputer stacjonarny RX/TX</translation>
+        <translation>RX/TX danych pulpitu</translation>
     </message>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="78"></location>
+        <location filename="../serverstatsdlg.cpp" line="78"/>
         <source>Throughput RX/TX</source>
         <translation>Przepustowość RX/TX</translation>
     </message>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="78"></location>
+        <location filename="../serverstatsdlg.cpp" line="78"/>
         <source>KBytes/sec</source>
-        <translation>KBytes/sec</translation>
+        <translation>KB/s</translation>
     </message>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="87"></location>
+        <location filename="../serverstatsdlg.cpp" line="87"/>
         <source>Files RX/TX</source>
-        <translation>Pliki RX/TX</translation>
+        <translation>RX/TX plików</translation>
     </message>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="90"></location>
+        <location filename="../serverstatsdlg.cpp" line="90"/>
         <source>Users served</source>
-        <translation>Obsługiwani użytkownicy</translation>
+        <translation>Obsłużeni użytkownicy</translation>
     </message>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="91"></location>
+        <location filename="../serverstatsdlg.cpp" line="91"/>
         <source>Users peak</source>
-        <translation>Szczyt użytkowników</translation>
+        <translation>Rekord użytkowników</translation>
     </message>
     <message>
-        <location filename="../serverstatsdlg.cpp" line="93"></location>
+        <location filename="../serverstatsdlg.cpp" line="93"/>
         <source>Uptime: %1 hours, %2 minutes, %3 seconds</source>
-        <translation>Czas pracy: %1 godziny, %2 minuty, %3 s sekundy</translation>
+        <translation>Czas pracy: %1 godz., %2 min, %3 s</translation>
     </message>
 </context>
 <context>
     <name>ServerStatsDlg</name>
     <message>
-        <location filename="../serverstats.ui" line="14"></location>
+        <location filename="../serverstats.ui" line="14"/>
         <source>Server Statistics</source>
         <translation>Statystyki serwera</translation>
     </message>
     <message>
-        <location filename="../serverstats.ui" line="126"></location>
+        <location filename="../serverstats.ui" line="126"/>
         <source>Update interval</source>
-        <translation>Czas odświeżania</translation>
+        <translation>Automatycznie odświeżaj statystyki</translation>
     </message>
     <message>
-        <location filename="../serverstats.ui" line="136"></location>
+        <location filename="../serverstats.ui" line="136"/>
         <source>Update information every</source>
         <translation>Aktualizuj informacje co</translation>
     </message>
     <message>
-        <location filename="../serverstats.ui" line="142"></location>
+        <location filename="../serverstats.ui" line="142"/>
         <source>msec</source>
         <translation>ms</translation>
     </message>
@@ -7590,195 +7808,211 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>ShortcutsModel</name>
     <message>
-        <location filename="../shortcutsmodel.cpp" line="57"></location>
+        <location filename="../shortcutsmodel.cpp" line="55"/>
         <source>Action</source>
         <translation>Akcja</translation>
     </message>
     <message>
-        <location filename="../shortcutsmodel.cpp" line="58"></location>
+        <location filename="../shortcutsmodel.cpp" line="56"/>
         <source>Shortcut</source>
         <translation>Skrót</translation>
     </message>
     <message>
-        <location filename="../shortcutsmodel.cpp" line="89"></location>
+        <location filename="../shortcutsmodel.cpp" line="57"/>
+        <source>Type</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <location filename="../shortcutsmodel.cpp" line="94"/>
+        <location filename="../shortcutsmodel.cpp" line="100"/>
         <source>None</source>
         <translation>Brak</translation>
+    </message>
+    <message>
+        <location filename="../shortcutsmodel.cpp" line="104"/>
+        <source>Interface Shortcut</source>
+        <translation>Skrót interfejsu</translation>
+    </message>
+    <message>
+        <location filename="../shortcutsmodel.cpp" line="105"/>
+        <source>Global Shortcut</source>
+        <translation>Skrót globalny</translation>
     </message>
 </context>
 <context>
     <name>SoundEventsModel</name>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="78"></location>
+        <location filename="../soundeventsmodel.cpp" line="78"/>
         <source>Event</source>
         <translation>Zdarzenie</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="79"></location>
+        <location filename="../soundeventsmodel.cpp" line="79"/>
         <source>File</source>
         <translation>Plik</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="105"></location>
+        <location filename="../soundeventsmodel.cpp" line="105"/>
         <source>User logged in</source>
-        <translation>Użytkownik jest zalogowany</translation>
+        <translation>Logowanie użytkownika</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="107"></location>
+        <location filename="../soundeventsmodel.cpp" line="107"/>
         <source>User logged out</source>
-        <translation>Użytkownik jest wylogowany</translation>
+        <translation>Wylogowanie użytkownika</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="109"></location>
+        <location filename="../soundeventsmodel.cpp" line="109"/>
         <source>User joined channel</source>
-        <translation>Kanał, do którego dołączył użytkownik</translation>
+        <translation>Dołączenie użytkownika do kanału</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="111"></location>
+        <location filename="../soundeventsmodel.cpp" line="111"/>
         <source>User left channel</source>
-        <translation>Kanał po lewej stronie użytkownika</translation>
+        <translation>Opuszczenie kanału przez użytkownika</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="113"></location>
+        <location filename="../soundeventsmodel.cpp" line="113"/>
         <source>Connection to server lost</source>
-        <translation>Utracono połączenie z serwerem</translation>
+        <translation>Utrata połączenia z serwerem</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="115"></location>
+        <location filename="../soundeventsmodel.cpp" line="115"/>
         <source>Private message received</source>
-        <translation>Odebrano prywatną wiadomość</translation>
+        <translation>Nowa wiadomość</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="117"></location>
+        <location filename="../soundeventsmodel.cpp" line="117"/>
         <source>Private message sent</source>
-        <translation>Wysłano prywatną wiadomość</translation>
+        <translation>Wysłanie prywatnej wiadomości</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="119"></location>
+        <location filename="../soundeventsmodel.cpp" line="119"/>
         <source>User is typing a private message in focused window</source>
-        <translation>Użytkownik pisze prywatną wiadomość w aktywnym oknie</translation>
+        <translation>Pisanie prywatnej wiadomości w aktywnym oknie</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="121"></location>
+        <location filename="../soundeventsmodel.cpp" line="121"/>
         <source>Channel message received</source>
-        <translation>Odebrana wiadomość na kanale</translation>
+        <translation>Wiadomość kanału</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="123"></location>
+        <location filename="../soundeventsmodel.cpp" line="123"/>
         <source>Channel message sent</source>
-        <translation>Wiadomość z kanału została wysłana</translation>
+        <translation>Wysłanie wiadomości na kanale</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="125"></location>
+        <location filename="../soundeventsmodel.cpp" line="125"/>
         <source>Broadcast message received</source>
-        <translation>Odebrano wiadomość rozgłoszeniową</translation>
+        <translation>Odebranie wiadomości administracyjnej</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="127"></location>
+        <location filename="../soundeventsmodel.cpp" line="127"/>
         <source>Hotkey pressed</source>
-        <translation>Naciśnięty skrótu</translation>
+        <translation>Naciśnięcie klawisza Push-To-Talk</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="129"></location>
+        <location filename="../soundeventsmodel.cpp" line="129"/>
         <source>Channel silent</source>
-        <translation>Kanał cichy</translation>
+        <translation>Cisza na kanale</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="131"></location>
+        <location filename="../soundeventsmodel.cpp" line="131"/>
         <source>New video session</source>
         <translation>Nowa sesja wideo</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="133"></location>
+        <location filename="../soundeventsmodel.cpp" line="133"/>
         <source>New desktop session</source>
-        <translation>Nowa sesja pulpitu</translation>
+        <translation>Nowa sesja udostępniania pulpitu</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="135"></location>
+        <location filename="../soundeventsmodel.cpp" line="135"/>
         <source>Desktop access request</source>
         <translation>Prośba o dostęp do pulpitu</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="137"></location>
+        <location filename="../soundeventsmodel.cpp" line="137"/>
         <source>Files updated</source>
-        <translation>Zaktualizowane pliki</translation>
+        <translation>Aktualizacja listy plików</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="139"></location>
+        <location filename="../soundeventsmodel.cpp" line="139"/>
         <source>File transfer completed</source>
-        <translation>Przesyłanie plików zakończone</translation>
+        <translation>Zakończenie transferu pliku</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="141"></location>
+        <location filename="../soundeventsmodel.cpp" line="141"/>
         <source>User enabled question mode</source>
-        <translation>Tryb pytań włączony przez użytkownika</translation>
+        <translation>Tryb pytania</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="143"></location>
+        <location filename="../soundeventsmodel.cpp" line="143"/>
         <source>Voice activation enabled</source>
         <translation>Aktywacja głosem włączona</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="145"></location>
+        <location filename="../soundeventsmodel.cpp" line="145"/>
         <source>Voice activation disabled</source>
         <translation>Aktywacja głosem wyłączona</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="147"></location>
-        <source>Voice activation enabled via "Me" menu</source>
-        <translation>Aktywacja głosowa włączona za pomocą menu "Ja"</translation>
+        <location filename="../soundeventsmodel.cpp" line="147"/>
+        <source>Voice activation enabled via &quot;Me&quot; menu</source>
+        <translation>Aktywacja głosem włączona przez menu „Ja”</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="149"></location>
-        <source>Voice activation disabled via "Me" menu</source>
-        <translation>Aktywacja głosowa wyłączona za pomocą menu "Ja"</translation>
+        <location filename="../soundeventsmodel.cpp" line="149"/>
+        <source>Voice activation disabled via &quot;Me&quot; menu</source>
+        <translation>Aktywacja głosem wyłączona przez menu „Ja”</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="151"></location>
+        <location filename="../soundeventsmodel.cpp" line="151"/>
         <source>Voice activation triggered</source>
-        <translation>Wyzwalana aktywacja głosowa</translation>
+        <translation>Zadziałanie aktywacji głosem</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="153"></location>
+        <location filename="../soundeventsmodel.cpp" line="153"/>
         <source>Voice activation stopped</source>
-        <translation>Aktywacja głosowa została zatrzymana</translation>
+        <translation>Zatrzymanie aktywacji głosem</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="155"></location>
+        <location filename="../soundeventsmodel.cpp" line="155"/>
         <source>Mute master volume</source>
-        <translation>Wyciszanie głośności głównej</translation>
+        <translation>Wyciszenie głośności głównej</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="157"></location>
+        <location filename="../soundeventsmodel.cpp" line="157"/>
         <source>Unmute master volume</source>
-        <translation>Wyłącz wyciszenie głośności głównej</translation>
+        <translation>Wyłączenie wyciszenia głośności głównej</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="159"></location>
-        <source>Transmit ready in "No interruption" channel</source>
-        <translation>Gotowość do transmisji w kanale "Bez zakłóceń"</translation>
+        <location filename="../soundeventsmodel.cpp" line="159"/>
+        <source>Transmit ready in &quot;No interruption&quot; channel</source>
+        <translation>Gotowość do transmisji w kanale „Bez przerywania”</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="161"></location>
-        <source>Transmit stopped in "No interruption" channel</source>
-        <translation>Transmisja zatrzymana w kanale "Bez przerwy"</translation>
+        <location filename="../soundeventsmodel.cpp" line="161"/>
+        <source>Transmit stopped in &quot;No interruption&quot; channel</source>
+        <translation>Zatrzymanie transmisji w kanale „Bez przerywania”</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="163"></location>
+        <location filename="../soundeventsmodel.cpp" line="163"/>
         <source>Interception by another user</source>
         <translation>Przechwycenie przez innego użytkownika</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="165"></location>
+        <location filename="../soundeventsmodel.cpp" line="165"/>
         <source>End of interception by another user</source>
         <translation>Koniec przechwytywania przez innego użytkownika</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="191"></location>
+        <location filename="../soundeventsmodel.cpp" line="191"/>
         <source>Enabled</source>
         <translation>Włączone</translation>
     </message>
     <message>
-        <location filename="../soundeventsmodel.cpp" line="191"></location>
+        <location filename="../soundeventsmodel.cpp" line="191"/>
         <source>Disabled</source>
         <translation>Wyłączone</translation>
     </message>
@@ -7786,93 +8020,93 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>StatusBarDlg</name>
     <message>
-        <location filename="../statusbardlg.ui" line="14"></location>
+        <location filename="../statusbardlg.ui" line="14"/>
         <source>Configure status bar</source>
         <translation>Konfiguruj pasek stanu</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.ui" line="20"></location>
+        <location filename="../statusbardlg.ui" line="20"/>
         <source>Enable/disable status bar events</source>
         <translation>Włączanie/wyłączanie zdarzeń paska stanu</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.ui" line="26"></location>
+        <location filename="../statusbardlg.ui" line="26"/>
         <source>Double click to check/uncheck</source>
         <translation>Kliknij dwukrotnie, aby zaznaczyć/odznaczyć</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.ui" line="45"></location>
+        <location filename="../statusbardlg.ui" line="45"/>
         <source>Status Bar Message</source>
         <translation>Komunikat na pasku stanu</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.ui" line="53"></location>
-        <location filename="../statusbardlg.cpp" line="95"></location>
+        <location filename="../statusbardlg.ui" line="53"/>
+        <location filename="../statusbardlg.cpp" line="95"/>
         <source>Message</source>
         <translation>Wiadomość</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.ui" line="68"></location>
+        <location filename="../statusbardlg.ui" line="68"/>
         <source>&amp;Variables...</source>
         <translation>&amp;Zmienne...</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.ui" line="75"></location>
+        <location filename="../statusbardlg.ui" line="75"/>
         <source>Reset to Default Value</source>
-        <translation>Zresetuj do wartości domyślnej</translation>
+        <translation>Przywróć wartość domyślną</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.ui" line="82"></location>
+        <location filename="../statusbardlg.ui" line="82"/>
         <source>Reset All to Default Value</source>
-        <translation>Zresetuj wszystko do wartości domyślnej</translation>
+        <translation>Przywróć wszystkie wartości domyślne</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.ui" line="94"></location>
+        <location filename="../statusbardlg.ui" line="94"/>
         <source>Enable &amp;all</source>
         <translation>Włącz &amp;wszystkie</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.ui" line="114"></location>
+        <location filename="../statusbardlg.ui" line="114"/>
         <source>C&amp;lear all</source>
         <translation>&amp;Wyczyść wszystkie</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.ui" line="134"></location>
+        <location filename="../statusbardlg.ui" line="134"/>
         <source>&amp;Revert</source>
         <translation>&amp;Przywróć</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.cpp" line="34"></location>
+        <location filename="../statusbardlg.cpp" line="34"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.cpp" line="35"></location>
+        <location filename="../statusbardlg.cpp" line="35"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.cpp" line="95"></location>
-        <source>Message for Event "%1"</source>
-        <translation>Komunikat dotyczący zdarzenia "%1"</translation>
+        <location filename="../statusbardlg.cpp" line="95"/>
+        <source>Message for Event &quot;%1&quot;</source>
+        <translation>Komunikat dotyczący zdarzenia &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.cpp" line="165"></location>
+        <location filename="../statusbardlg.cpp" line="165"/>
         <source>Are you sure you want to restore all Status bar messages to default values?</source>
         <translation>Czy na pewno chcesz przywrócić wszystkie komunikaty paska stanu do wartości domyślnych?</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.cpp" line="166"></location>
+        <location filename="../statusbardlg.cpp" line="166"/>
         <source>&amp;Yes</source>
         <translation>&amp;Tak</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.cpp" line="167"></location>
+        <location filename="../statusbardlg.cpp" line="167"/>
         <source>&amp;No</source>
         <translation>&amp;Nie</translation>
     </message>
     <message>
-        <location filename="../statusbardlg.cpp" line="170"></location>
+        <location filename="../statusbardlg.cpp" line="170"/>
         <source>Restore default values</source>
         <translation>Przywróć wartości domyślne</translation>
     </message>
@@ -7880,642 +8114,647 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>StatusBarEventsModel</name>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="80"></location>
+        <location filename="../statusbareventsmodel.cpp" line="82"/>
         <source>Event</source>
         <translation>Zdarzenie</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="115"></location>
+        <location filename="../statusbareventsmodel.cpp" line="117"/>
         <source>User joined current channel</source>
-        <translation>Użytkownik dołączył do bieżącego kanału</translation>
+        <translation>Dołączenie użytkownika do bieżącego kanału</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="161"></location>
+        <location filename="../statusbareventsmodel.cpp" line="163"/>
         <source>Server configuration saved</source>
-        <translation>Zapisano konfigurację serwera</translation>
+        <translation>Zapisanie konfiguracji serwera</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="163"></location>
+        <location filename="../statusbareventsmodel.cpp" line="165"/>
         <source>Recording started</source>
-        <translation>Rozpoczęło się nagrywanie</translation>
+        <translation>Rozpoczęcie nagrywania</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="192"></location>
+        <location filename="../statusbareventsmodel.cpp" line="169"/>
+        <source>Sound device detected</source>
+        <translation>Wykrycie urządzenia dźwiękowego</translation>
+    </message>
+    <message>
+        <location filename="../statusbareventsmodel.cpp" line="196"/>
         <source>Enabled</source>
         <translation>Włączone</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="192"></location>
+        <location filename="../statusbareventsmodel.cpp" line="196"/>
         <source>Disabled</source>
         <translation>Wyłączone</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="107"></location>
+        <location filename="../statusbareventsmodel.cpp" line="109"/>
         <source>User logged in</source>
-        <translation>Użytkownik jest zalogowany</translation>
+        <translation>Logowanie użytkownika</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="81"></location>
+        <location filename="../statusbareventsmodel.cpp" line="83"/>
         <source>Message</source>
         <translation>Wiadomość</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="109"></location>
+        <location filename="../statusbareventsmodel.cpp" line="111"/>
         <source>User logged out</source>
-        <translation>Użytkownik jest wylogowany</translation>
+        <translation>Wylogowanie użytkownika</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="111"></location>
+        <location filename="../statusbareventsmodel.cpp" line="113"/>
         <source>User joined channel</source>
-        <translation>Kanał, do którego dołączył użytkownik</translation>
+        <translation>Dołączenie użytkownika do kanału</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="113"></location>
+        <location filename="../statusbareventsmodel.cpp" line="115"/>
         <source>User left channel</source>
-        <translation>Kanał po lewej stronie użytkownika</translation>
+        <translation>Opuszczenie kanału przez użytkownika</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="117"></location>
+        <location filename="../statusbareventsmodel.cpp" line="119"/>
         <source>User left current channel</source>
-        <translation>Użytkownik opuścił bieżący kanał</translation>
+        <translation>Opuszczenie bieżącego kanału przez użytkownika</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="119"></location>
+        <location filename="../statusbareventsmodel.cpp" line="121"/>
         <source>Subscription private text message changed</source>
-        <translation>Zmieniono prywatną wiadomość tekstową subskrypcji</translation>
+        <translation>Usługa prywatnych wiadomości</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="121"></location>
+        <location filename="../statusbareventsmodel.cpp" line="123"/>
         <source>Subscription channel text message changed</source>
-        <translation>Zmieniono wiadomość tekstową kanału subskrypcji</translation>
+        <translation>Usługa czatu</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="123"></location>
+        <location filename="../statusbareventsmodel.cpp" line="125"/>
         <source>Subscription broadcast text message changed</source>
-        <translation>Zmieniono wiadomość tekstową emisji subskrypcji</translation>
+        <translation>Usługa wiadomości administracyjnych</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="125"></location>
+        <location filename="../statusbareventsmodel.cpp" line="127"/>
         <source>Subscription voice stream changed</source>
-        <translation>Zmieniono strumień głosowy w ramach subskrypcji</translation>
+        <translation>Usługa audio</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="127"></location>
+        <location filename="../statusbareventsmodel.cpp" line="129"/>
         <source>Subscription webcam stream changed</source>
-        <translation>Zmieniono strumień z kamery internetowej w ramach subskrypcji</translation>
+        <translation>Usługa wideo</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="129"></location>
+        <location filename="../statusbareventsmodel.cpp" line="131"/>
         <source>Subscription shared desktop stream changed</source>
-        <translation>Zmieniono strumień udostępnionego pulpitu w ramach subskrypcji</translation>
+        <translation>Usługa pulpitu</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="131"></location>
+        <location filename="../statusbareventsmodel.cpp" line="133"/>
         <source>Subscription desktop access changed</source>
-        <translation>Zmieniono dostęp do pulpitu w ramach subskrypcji</translation>
+        <translation>Usługa dostępu do pulpitu</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="133"></location>
+        <location filename="../statusbareventsmodel.cpp" line="135"/>
         <source>Subscription media file stream changed</source>
-        <translation>Zmieniono strumień pliku multimedialnego subskrypcji</translation>
+        <translation>Usługa strumieniowania multimediów</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="135"></location>
+        <location filename="../statusbareventsmodel.cpp" line="137"/>
         <source>Subscription intercept private text message changed</source>
-        <translation>Zmieniono prywatną wiadomość tekstową przechwytującą subskrypcję</translation>
+        <translation>Usługa przechwytywania wiadomości prywatnych</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="137"></location>
+        <location filename="../statusbareventsmodel.cpp" line="139"/>
         <source>Subscription intercept channel text message changed</source>
-        <translation>Zmieniono wiadomość tekstową kanału przechwytywania subskrypcji</translation>
+        <translation>Usługa przechwytywania wiadomości kanału</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="139"></location>
+        <location filename="../statusbareventsmodel.cpp" line="141"/>
         <source>Subscription intercept voice stream changed</source>
-        <translation>Zmieniono strumień głosowy przechwytywania subskrypcji</translation>
+        <translation>Usługa przechwytywania audio</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="141"></location>
+        <location filename="../statusbareventsmodel.cpp" line="143"/>
         <source>Subscription intercept webcam stream changed</source>
-        <translation>Zmieniono strumień z kamery internetowej przechwytujący subskrypcję</translation>
+        <translation>Usługa przechwytywania wideo</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="143"></location>
+        <location filename="../statusbareventsmodel.cpp" line="145"/>
         <source>Subscription intercept desktop stream changed</source>
-        <translation>Zmieniono strumień przechwytywania subskrypcji na pulpicie</translation>
+        <translation>Usługa przechwytywania pulpitu</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="145"></location>
+        <location filename="../statusbareventsmodel.cpp" line="147"/>
         <source>Subscription intercept media file stream changed</source>
-        <translation>Zmieniono strumień plików multimedialnych przechwytywania subskrypcji</translation>
+        <translation>Usługa przechwytywania multimediów</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="147"></location>
+        <location filename="../statusbareventsmodel.cpp" line="149"/>
         <source>Classroom allow channel messages transmission changed</source>
-        <translation>Classroom zezwala na transmisję wiadomości na kanale</translation>
+        <translation>Zmiana uprawnień do wysyłania wiadomości na kanale</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="149"></location>
+        <location filename="../statusbareventsmodel.cpp" line="151"/>
         <source>Classroom allow voice transmission changed</source>
-        <translation>Klasa zezwala na transmisję głosu</translation>
+        <translation>Zmiana uprawnień do transmisji mowy</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="151"></location>
+        <location filename="../statusbareventsmodel.cpp" line="153"/>
         <source>Classroom allow webcam transmission changed</source>
-        <translation>Zmieniono klasę zezwalającą na transmisję z kamery internetowej</translation>
+        <translation>Zmiana uprawnień do transmisji wideo</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="153"></location>
+        <location filename="../statusbareventsmodel.cpp" line="155"/>
         <source>Classroom allow desktop transmission changed</source>
-        <translation>Zmieniono opcję Classroom zezwalającą na transmisję pulpitu</translation>
+        <translation>Zmiana uprawnień do udostępniania pulpitu</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="155"></location>
+        <location filename="../statusbareventsmodel.cpp" line="157"/>
         <source>Classroom allow media file transmission changed</source>
-        <translation>Zmieniono opcję Classroom zezwalającą na transmisję plików multimedialnych</translation>
+        <translation>Zmiana uprawnień do transmisji multimediów</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="157"></location>
+        <location filename="../statusbareventsmodel.cpp" line="159"/>
         <source>File added</source>
-        <translation>Plik dodany</translation>
+        <translation>Dodanie pliku</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="159"></location>
+        <location filename="../statusbareventsmodel.cpp" line="161"/>
         <source>File removed</source>
-        <translation>Plik usunięty</translation>
+        <translation>Usunięcie pliku</translation>
     </message>
     <message>
-        <location filename="../statusbareventsmodel.cpp" line="165"></location>
+        <location filename="../statusbareventsmodel.cpp" line="167"/>
         <source>Transmission blocked by channel operator</source>
-        <translation>Transmisja wideo zablokowana przez operatora kanału</translation>
+        <translation>Zablokowanie transmisji przez operatora kanału</translation>
     </message>
 </context>
 <context>
     <name>StreamMediaFileDlg</name>
     <message>
-        <location filename="../streammediafile.ui" line="14"></location>
+        <location filename="../streammediafile.ui" line="14"/>
         <source>Stream Media File To Channel</source>
-        <translation>Przesyłaj plik z mediami na kanał</translation>
+        <translation>Odtwórz plik multimedialny na kanał</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="20"></location>
+        <location filename="../streammediafile.ui" line="20"/>
         <source>Media File Properties</source>
-        <translation>Ustawienia pliku z mediami</translation>
+        <translation>Właściwości multimediów</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="28"></location>
+        <location filename="../streammediafile.ui" line="28"/>
         <source>Media file</source>
-        <translation>Plik z mediami</translation>
+        <translation>Ścieżka do pliku multimedialnego</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="45"></location>
-        <location filename="../streammediafile.ui" line="48"></location>
+        <location filename="../streammediafile.ui" line="45"/>
+        <location filename="../streammediafile.ui" line="48"/>
         <source>Browse</source>
         <translation>Przeglądaj</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="62"></location>
-        <location filename="../streammediafile.ui" line="65"></location>
+        <location filename="../streammediafile.ui" line="62"/>
+        <location filename="../streammediafile.ui" line="65"/>
         <source>Refresh</source>
         <translation>Odśwież</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="79"></location>
-        <location filename="../streammediafile.ui" line="82"></location>
+        <location filename="../streammediafile.ui" line="79"/>
+        <location filename="../streammediafile.ui" line="82"/>
         <source>Delete from history</source>
         <translation>Usuń z historii</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="85"></location>
+        <location filename="../streammediafile.ui" line="85"/>
         <source>&amp;D</source>
         <translation>&amp;D</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="96"></location>
-        <location filename="../streammediafile.ui" line="99"></location>
-        <location filename="../streammediafiledlg.cpp" line="181"></location>
+        <location filename="../streammediafile.ui" line="96"/>
+        <location filename="../streammediafile.ui" line="99"/>
+        <location filename="../streammediafiledlg.cpp" line="182"/>
         <source>Clear history</source>
         <translation>Wyczyść historię</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="102"></location>
+        <location filename="../streammediafile.ui" line="102"/>
         <source>&amp;L</source>
         <translation>&amp;L</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="117"></location>
+        <location filename="../streammediafile.ui" line="117"/>
         <source>Audio format:</source>
         <translation>Format audio:</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="178"></location>
+        <location filename="../streammediafile.ui" line="178"/>
         <source>Co&amp;ntinuously play media file</source>
-        <translation>Współ&amp;nérnozyjnie odtwarzaj plik multimedialny</translation>
+        <translation>Odtwarza&amp;j plik multimedialny w pętli</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="188"></location>
+        <location filename="../streammediafile.ui" line="188"/>
         <source>Playback Settings</source>
         <translation>Ustawienia odtwarzania</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="196"></location>
+        <location filename="../streammediafile.ui" line="196"/>
         <source>Audio preprocessor</source>
-        <translation>Procesor dźwięku</translation>
+        <translation>Przetwarzanie dźwięku</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="51"></location>
+        <location filename="../streammediafile.ui" line="51"/>
         <source>&amp;B</source>
         <translation>&amp;B</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="68"></location>
+        <location filename="../streammediafile.ui" line="68"/>
         <source>&amp;R</source>
         <translation>&amp;R</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="209"></location>
+        <location filename="../streammediafile.ui" line="209"/>
         <source>&amp;Setup</source>
-        <translation>&amp;Konfiguracja</translation>
+        <translation>&amp;Ustaw</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="236"></location>
-        <location filename="../streammediafile.ui" line="243"></location>
+        <location filename="../streammediafile.ui" line="236"/>
+        <location filename="../streammediafile.ui" line="243"/>
         <source>Start position</source>
-        <translation>Pozycja początkowa</translation>
+        <translation>Pozycja startowa</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="280"></location>
+        <location filename="../streammediafile.ui" line="280"/>
         <source>Test playback</source>
-        <translation>Odtwarzanie testowe</translation>
+        <translation>Testuj odtwarzanie</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="301"></location>
+        <location filename="../streammediafile.ui" line="301"/>
         <source>S&amp;top</source>
         <translation>&amp;Zatrzymaj</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="287"></location>
-        <location filename="../streammediafiledlg.cpp" line="267"></location>
-        <location filename="../streammediafiledlg.cpp" line="292"></location>
-        <location filename="../streammediafiledlg.cpp" line="375"></location>
-        <location filename="../streammediafiledlg.cpp" line="408"></location>
+        <location filename="../streammediafile.ui" line="287"/>
+        <location filename="../streammediafiledlg.cpp" line="269"/>
+        <location filename="../streammediafiledlg.cpp" line="294"/>
+        <location filename="../streammediafiledlg.cpp" line="377"/>
+        <location filename="../streammediafiledlg.cpp" line="410"/>
         <source>&amp;Play</source>
         <translation>&amp;Odtwórz</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="264"></location>
-        <location filename="../streammediafiledlg.cpp" line="278"></location>
-        <location filename="../streammediafiledlg.cpp" line="316"></location>
+        <location filename="../streammediafiledlg.cpp" line="266"/>
+        <location filename="../streammediafiledlg.cpp" line="280"/>
+        <location filename="../streammediafiledlg.cpp" line="318"/>
         <source>Play</source>
         <translation>Odtwórz</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="403"></location>
+        <location filename="../streammediafile.ui" line="403"/>
         <source>Bitrate</source>
-        <translation>Przepływność</translation>
+        <translation>Bitrate</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="138"></location>
+        <location filename="../streammediafile.ui" line="138"/>
         <source>Video format:</source>
         <translation>Format wideo:</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="159"></location>
+        <location filename="../streammediafile.ui" line="159"/>
         <source>Duration:</source>
-        <translation>Czas trwania:</translation>
+        <translation>Długość:</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="336"></location>
-        <location filename="../streammediafile.ui" line="339"></location>
+        <location filename="../streammediafile.ui" line="336"/>
+        <location filename="../streammediafile.ui" line="339"/>
         <source>Video Codec Settings</source>
         <translation>Ustawienia kodeka wideo</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="347"></location>
+        <location filename="../streammediafile.ui" line="347"/>
         <source>Codec</source>
         <translation>Kodek</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="489"></location>
+        <location filename="../streammediafile.ui" line="489"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../streammediafile.ui" line="496"></location>
+        <location filename="../streammediafile.ui" line="496"/>
         <source>&amp;Cancel</source>
-        <translation>&amp;anuluj</translation>
+        <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="135"></location>
+        <location filename="../streammediafiledlg.cpp" line="136"/>
         <source>Open Media File</source>
-        <translation>Otwórz plik z mediami</translation>
+        <translation>Otwórz plik multimedialny</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="62"></location>
+        <location filename="../streammediafiledlg.cpp" line="63"/>
         <source>No Audio Preprocessor</source>
-        <translation>Brak preprocesora dźwięku</translation>
+        <translation>Bez przetwarzania dźwięku</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="40"></location>
+        <location filename="../streammediafiledlg.cpp" line="40"/>
         <source>Streaming to channel</source>
         <translation>Przesyłanie strumieniowe do kanału</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="63"></location>
+        <location filename="../streammediafiledlg.cpp" line="64"/>
         <source>TeamTalk Audio Preprocessor</source>
-        <translation>Preprocesor dźwięku TeamTalk</translation>
+        <translation>Przetwarzanie TeamTalk</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="64"></location>
+        <location filename="../streammediafiledlg.cpp" line="65"/>
         <source>Speex DSP Audio Preprocessor</source>
-        <translation>Preprocesor dźwięku Speex DSP</translation>
+        <translation>Przetwarzanie Speex DSP</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="82"></location>
+        <location filename="../streammediafiledlg.cpp" line="83"/>
         <source>No video</source>
         <translation>Brak wideo</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="137"></location>
+        <location filename="../streammediafiledlg.cpp" line="138"/>
         <source>Media files %1</source>
         <translation>Plik multimedialny %1</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="176"></location>
+        <location filename="../streammediafiledlg.cpp" line="177"/>
         <source>Are you sure you want to clear stream history?</source>
         <translation>Czy na pewno chcesz wyczyścić historię transmisji?</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="177"></location>
+        <location filename="../streammediafiledlg.cpp" line="178"/>
         <source>&amp;Yes</source>
         <translation>&amp;Tak</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="178"></location>
+        <location filename="../streammediafiledlg.cpp" line="179"/>
         <source>&amp;No</source>
         <translation>&amp;Nie</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="264"></location>
-        <location filename="../streammediafiledlg.cpp" line="278"></location>
-        <location filename="../streammediafiledlg.cpp" line="316"></location>
+        <location filename="../streammediafiledlg.cpp" line="266"/>
+        <location filename="../streammediafiledlg.cpp" line="280"/>
+        <location filename="../streammediafiledlg.cpp" line="318"/>
         <source>Failed to play media file</source>
         <translation>Nie udało się odtworzyć pliku multimedialnego</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="281"></location>
-        <location filename="../streammediafiledlg.cpp" line="370"></location>
-        <location filename="../streammediafiledlg.cpp" line="403"></location>
+        <location filename="../streammediafiledlg.cpp" line="283"/>
+        <location filename="../streammediafiledlg.cpp" line="372"/>
+        <location filename="../streammediafiledlg.cpp" line="405"/>
         <source>&amp;Pause</source>
         <translation>&amp;Wstrzymaj</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="324"></location>
+        <location filename="../streammediafiledlg.cpp" line="326"/>
         <source>Stream</source>
-        <translation>Strumień</translation>
+        <translation>Transmituj</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="324"></location>
+        <location filename="../streammediafiledlg.cpp" line="326"/>
         <source>Failed to stream media file</source>
         <translation>Nie udało się przesłać strumieniowo pliku multimedialnego</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="349"></location>
-        <location filename="../streammediafiledlg.cpp" line="354"></location>
+        <location filename="../streammediafiledlg.cpp" line="351"/>
+        <location filename="../streammediafiledlg.cpp" line="356"/>
         <source>Audio Preprocessor</source>
-        <translation>Preprocesor dźwięku</translation>
+        <translation>Przetwarzanie dźwięku</translation>
     </message>
     <message>
-        <location filename="../streammediafiledlg.cpp" line="349"></location>
-        <location filename="../streammediafiledlg.cpp" line="354"></location>
+        <location filename="../streammediafiledlg.cpp" line="351"/>
+        <location filename="../streammediafiledlg.cpp" line="356"/>
         <source>Failed to activate audio preprocessor</source>
-        <translation>Nie udało się aktywować preprocesora dźwięku</translation>
+        <translation>Nie udało się aktywować przetwarzania dźwięku</translation>
     </message>
 </context>
 <context>
     <name>TTSEventsModel</name>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="96"></location>
+        <location filename="../ttseventsmodel.cpp" line="96"/>
         <source>Event</source>
         <translation>Zdarzenie</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="131"></location>
+        <location filename="../ttseventsmodel.cpp" line="131"/>
         <source>User joined current channel</source>
-        <translation>Użytkownik dołączył do bieżącego kanału</translation>
+        <translation>Dołączenie użytkownika do bieżącego kanału</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="135"></location>
+        <location filename="../ttseventsmodel.cpp" line="135"/>
         <source>Private message received</source>
-        <translation>Odebrano prywatną wiadomość</translation>
+        <translation>Odebranie prywatnej wiadomości</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="137"></location>
+        <location filename="../ttseventsmodel.cpp" line="137"/>
         <source>Private message sent</source>
-        <translation>Wysłano prywatną wiadomość</translation>
+        <translation>Wysłanie prywatnej wiadomości</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="139"></location>
+        <location filename="../ttseventsmodel.cpp" line="139"/>
         <source>User is typing a private message in focused window</source>
-        <translation>Użytkownik pisze prywatną wiadomość w aktywnym oknie</translation>
+        <translation>Pisanie prywatnej wiadomości w aktywnym oknie</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="141"></location>
+        <location filename="../ttseventsmodel.cpp" line="141"/>
         <source>User is typing a private message</source>
-        <translation>Użytkownik pisze prywatną wiadomość</translation>
+        <translation>Pisanie prywatnej wiadomości przez użytkownika</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="143"></location>
+        <location filename="../ttseventsmodel.cpp" line="143"/>
         <source>Channel message received</source>
-        <translation>Odebrana wiadomość na kanale</translation>
+        <translation>Wiadomość kanału</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="145"></location>
+        <location filename="../ttseventsmodel.cpp" line="145"/>
         <source>Channel message sent</source>
-        <translation>Wiadomość z kanału została wysłana</translation>
+        <translation>Wysłanie wiadomości na kanale</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="147"></location>
+        <location filename="../ttseventsmodel.cpp" line="147"/>
         <source>Broadcast message received</source>
-        <translation>Odebrano wiadomość rozgłoszeniową</translation>
+        <translation>Odebranie wiadomości administracyjnej</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="149"></location>
+        <location filename="../ttseventsmodel.cpp" line="149"/>
         <source>Broadcast message sent</source>
-        <translation>Wysłano wiadomość emisji</translation>
+        <translation>Wysłanie wiadomości administracyjnej</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="229"></location>
+        <location filename="../ttseventsmodel.cpp" line="229"/>
         <source>Enabled</source>
         <translation>Włączone</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="229"></location>
+        <location filename="../ttseventsmodel.cpp" line="229"/>
         <source>Disabled</source>
         <translation>Wyłączone</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="123"></location>
+        <location filename="../ttseventsmodel.cpp" line="123"/>
         <source>User logged in</source>
-        <translation>Użytkownik jest zalogowany</translation>
+        <translation>Logowanie użytkownika</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="97"></location>
+        <location filename="../ttseventsmodel.cpp" line="97"/>
         <source>Message</source>
         <translation>Wiadomość</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="125"></location>
+        <location filename="../ttseventsmodel.cpp" line="125"/>
         <source>User logged out</source>
-        <translation>Użytkownik jest wylogowany</translation>
+        <translation>Wylogowanie użytkownika</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="127"></location>
+        <location filename="../ttseventsmodel.cpp" line="127"/>
         <source>User joined channel</source>
-        <translation>Kanał, do którego dołączył użytkownik</translation>
+        <translation>Dołączenie użytkownika do kanału</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="129"></location>
+        <location filename="../ttseventsmodel.cpp" line="129"/>
         <source>User left channel</source>
-        <translation>Kanał po lewej stronie użytkownika</translation>
+        <translation>Opuszczenie kanału przez użytkownika</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="133"></location>
+        <location filename="../ttseventsmodel.cpp" line="133"/>
         <source>User left current channel</source>
-        <translation>Użytkownik opuścił bieżący kanał</translation>
+        <translation>Opuszczenie bieżącego kanału przez użytkownika</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="151"></location>
+        <location filename="../ttseventsmodel.cpp" line="151"/>
         <source>User enabled question mode</source>
-        <translation>Tryb pytań włączony przez użytkownika</translation>
+        <translation>Tryb pytania</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="153"></location>
+        <location filename="../ttseventsmodel.cpp" line="153"/>
         <source>Subscription private text message changed</source>
-        <translation>Zmieniono prywatną wiadomość tekstową subskrypcji</translation>
+        <translation>Usługa prywatnych wiadomości</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="155"></location>
+        <location filename="../ttseventsmodel.cpp" line="155"/>
         <source>Subscription channel text message changed</source>
-        <translation>Zmieniono wiadomość tekstową kanału subskrypcji</translation>
+        <translation>Usługa czatu</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="157"></location>
+        <location filename="../ttseventsmodel.cpp" line="157"/>
         <source>Subscription broadcast text message changed</source>
-        <translation>Zmieniono wiadomość tekstową emisji subskrypcji</translation>
+        <translation>Usługa wiadomości administracyjnych</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="159"></location>
+        <location filename="../ttseventsmodel.cpp" line="159"/>
         <source>Subscription voice stream changed</source>
-        <translation>Zmieniono strumień głosowy w ramach subskrypcji</translation>
+        <translation>Usługa audio</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="161"></location>
+        <location filename="../ttseventsmodel.cpp" line="161"/>
         <source>Subscription webcam stream changed</source>
-        <translation>Zmieniono strumień z kamery internetowej w ramach subskrypcji</translation>
+        <translation>Usługa wideo</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="163"></location>
+        <location filename="../ttseventsmodel.cpp" line="163"/>
         <source>Subscription shared desktop stream changed</source>
-        <translation>Zmieniono strumień udostępnionego pulpitu w ramach subskrypcji</translation>
+        <translation>Usługa pulpitu</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="165"></location>
+        <location filename="../ttseventsmodel.cpp" line="165"/>
         <source>Subscription desktop access changed</source>
-        <translation>Zmieniono dostęp do pulpitu w ramach subskrypcji</translation>
+        <translation>Usługa dostępu do pulpitu</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="167"></location>
+        <location filename="../ttseventsmodel.cpp" line="167"/>
         <source>Subscription media file stream changed</source>
-        <translation>Zmieniono strumień pliku multimedialnego subskrypcji</translation>
+        <translation>Usługa strumieniowania multimediów</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="169"></location>
+        <location filename="../ttseventsmodel.cpp" line="169"/>
         <source>Subscription intercept private text message changed</source>
-        <translation>Zmieniono prywatną wiadomość tekstową przechwytującą subskrypcję</translation>
+        <translation>Usługa przechwytywania wiadomości prywatnych</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="171"></location>
+        <location filename="../ttseventsmodel.cpp" line="171"/>
         <source>Subscription intercept channel text message changed</source>
-        <translation>Zmieniono wiadomość tekstową kanału przechwytywania subskrypcji</translation>
+        <translation>Usługa przechwytywania wiadomości kanału</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="173"></location>
+        <location filename="../ttseventsmodel.cpp" line="173"/>
         <source>Subscription intercept voice stream changed</source>
-        <translation>Zmieniono strumień głosowy przechwytywania subskrypcji</translation>
+        <translation>Usługa przechwytywania audio</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="175"></location>
+        <location filename="../ttseventsmodel.cpp" line="175"/>
         <source>Subscription intercept webcam stream changed</source>
-        <translation>Zmieniono strumień z kamery internetowej przechwytujący subskrypcję</translation>
+        <translation>Usługa przechwytywania wideo</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="177"></location>
+        <location filename="../ttseventsmodel.cpp" line="177"/>
         <source>Subscription intercept desktop stream changed</source>
-        <translation>Zmieniono strumień przechwytywania subskrypcji na pulpicie</translation>
+        <translation>Usługa przechwytywania pulpitu</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="179"></location>
+        <location filename="../ttseventsmodel.cpp" line="179"/>
         <source>Subscription intercept media file stream changed</source>
-        <translation>Zmieniono strumień plików multimedialnych przechwytywania subskrypcji</translation>
+        <translation>Usługa przechwytywania multimediów</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="181"></location>
+        <location filename="../ttseventsmodel.cpp" line="181"/>
         <source>Classroom allow channel messages transmission changed</source>
-        <translation>Classroom zezwala na transmisję wiadomości na kanale</translation>
+        <translation>Zmiana uprawnień do wysyłania wiadomości na kanale</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="183"></location>
+        <location filename="../ttseventsmodel.cpp" line="183"/>
         <source>Classroom allow voice transmission changed</source>
-        <translation>Klasa zezwala na transmisję głosu</translation>
+        <translation>Zmiana uprawnień do transmisji mowy</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="185"></location>
+        <location filename="../ttseventsmodel.cpp" line="185"/>
         <source>Classroom allow webcam transmission changed</source>
-        <translation>Zmieniono klasę zezwalającą na transmisję z kamery internetowej</translation>
+        <translation>Zmiana uprawnień do transmisji wideo</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="187"></location>
+        <location filename="../ttseventsmodel.cpp" line="187"/>
         <source>Classroom allow desktop transmission changed</source>
-        <translation>Zmieniono opcję Classroom zezwalającą na transmisję pulpitu</translation>
+        <translation>Zmiana uprawnień do udostępniania pulpitu</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="189"></location>
+        <location filename="../ttseventsmodel.cpp" line="189"/>
         <source>Classroom allow media file transmission changed</source>
-        <translation>Zmieniono opcję Classroom zezwalającą na transmisję plików multimedialnych</translation>
+        <translation>Zmiana uprawnień do transmisji multimediów</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="191"></location>
+        <location filename="../ttseventsmodel.cpp" line="191"/>
         <source>File added</source>
-        <translation>Plik dodany</translation>
+        <translation>Dodanie pliku</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="193"></location>
+        <location filename="../ttseventsmodel.cpp" line="193"/>
         <source>File removed</source>
-        <translation>Plik usunięty</translation>
+        <translation>Usunięcie pliku</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="195"></location>
+        <location filename="../ttseventsmodel.cpp" line="195"/>
         <source>Menu actions</source>
         <translation>Akcje menu</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="197"></location>
+        <location filename="../ttseventsmodel.cpp" line="197"/>
         <source>Voice transmission mode toggled</source>
-        <translation>Przełączany tryb transmisji głosu</translation>
+        <translation>Zmiana trybu transmisji mowy</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="199"></location>
+        <location filename="../ttseventsmodel.cpp" line="199"/>
         <source>Video transmission toggled</source>
-        <translation>Transmisja wideo przełączona</translation>
+        <translation>Włączenie/wyłączenie transmisji wideo</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="201"></location>
+        <location filename="../ttseventsmodel.cpp" line="201"/>
         <source>Desktop sharing toggled</source>
-        <translation>Udostępnianie pulpitu przełączone</translation>
+        <translation>Włączenie/wyłączenie udostępniania pulpitu</translation>
     </message>
     <message>
-        <location filename="../ttseventsmodel.cpp" line="203"></location>
+        <location filename="../ttseventsmodel.cpp" line="203"/>
         <source>Server connectivity</source>
         <translation>Łączność z serwerem</translation>
     </message>
@@ -8523,466 +8762,466 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>TextMessageDlg</name>
     <message>
-        <location filename="../textmessage.ui" line="14"></location>
-        <location filename="../textmessagedlg.cpp" line="108"></location>
+        <location filename="../textmessage.ui" line="14"/>
+        <location filename="../textmessagedlg.cpp" line="114"/>
         <source>Messages</source>
         <translation>Wiadomości</translation>
     </message>
     <message>
-        <location filename="../textmessage.ui" line="42"></location>
+        <location filename="../textmessage.ui" line="42"/>
         <source>History</source>
         <translation>Historia</translation>
     </message>
     <message>
-        <location filename="../textmessage.ui" line="80"></location>
+        <location filename="../textmessage.ui" line="80"/>
         <source>Message</source>
         <translation>Wiadomość</translation>
     </message>
     <message>
-        <location filename="../textmessage.ui" line="139"></location>
+        <location filename="../textmessage.ui" line="139"/>
         <source>&amp;Close</source>
         <translation>&amp;Zamknij</translation>
     </message>
     <message>
-        <location filename="../textmessagedlg.cpp" line="153"></location>
-        <location filename="../textmessagedlg.cpp" line="211"></location>
-        <location filename="../textmessagedlg.cpp" line="254"></location>
+        <location filename="../textmessagedlg.cpp" line="159"/>
+        <location filename="../textmessagedlg.cpp" line="217"/>
+        <location filename="../textmessagedlg.cpp" line="260"/>
         <source>New message</source>
-        <translation>Nowa wiadomość</translation>
+        <translation>Twoja wiadomość</translation>
     </message>
     <message>
-        <location filename="../textmessage.ui" line="120"></location>
+        <location filename="../textmessage.ui" line="120"/>
         <source>&amp;Send</source>
         <translation>&amp;Wyślij</translation>
     </message>
     <message>
-        <location filename="../textmessagedlg.cpp" line="109"></location>
+        <location filename="../textmessagedlg.cpp" line="115"/>
         <source>Private chat with %1</source>
         <translation>Prywatny czat z %1</translation>
     </message>
     <message>
-        <location filename="../textmessagedlg.cpp" line="233"></location>
+        <location filename="../textmessagedlg.cpp" line="239"/>
         <source>New message - remote user typing.</source>
-        <translation>Nowa wiadomość - zdalnego użytkownika.</translation>
+        <translation>Nowa wiadomość — użytkownik pisze.</translation>
     </message>
 </context>
 <context>
     <name>UserAccountDlg</name>
     <message>
-        <location filename="../useraccountdlg.ui" line="24"></location>
+        <location filename="../useraccountdlg.ui" line="24"/>
         <source>Basic Information</source>
         <translation>Informacje podstawowe</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="30"></location>
+        <location filename="../useraccountdlg.ui" line="30"/>
         <source>Basic Account Properties</source>
         <translation>Podstawowe właściwości konta</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="36"></location>
+        <location filename="../useraccountdlg.ui" line="36"/>
         <source>User Type</source>
         <translation>Typ użytkownika</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="49"></location>
+        <location filename="../useraccountdlg.ui" line="49"/>
         <source>Username</source>
         <translation>Nazwa użytkownika</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="69"></location>
+        <location filename="../useraccountdlg.ui" line="69"/>
         <source>Password</source>
         <translation>Hasło</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="89"></location>
+        <location filename="../useraccountdlg.ui" line="89"/>
         <source>Note</source>
-        <translation>Uwaga</translation>
+        <translation>Komentarz</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="106"></location>
+        <location filename="../useraccountdlg.ui" line="106"/>
         <source>Initial Channel</source>
         <translation>Kanał początkowy</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="116"></location>
-        <location filename="../useraccountdlg.ui" line="119"></location>
+        <location filename="../useraccountdlg.ui" line="116"/>
+        <location filename="../useraccountdlg.ui" line="119"/>
         <source>User should automatically join this channel after login</source>
         <translation>Użytkownik powinien automatycznie dołączyć do tego kanału po zalogowaniu</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="166"></location>
-        <location filename="../useraccountdlg.ui" line="178"></location>
-        <location filename="../useraccountdlg.cpp" line="248"></location>
-        <location filename="../useraccountdlg.cpp" line="366"></location>
+        <location filename="../useraccountdlg.ui" line="166"/>
+        <location filename="../useraccountdlg.ui" line="178"/>
+        <location filename="../useraccountdlg.cpp" line="248"/>
+        <location filename="../useraccountdlg.cpp" line="366"/>
         <source>User Rights</source>
-        <translation>Prawa użytkownika</translation>
+        <translation>Prawa użytkowników</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="172"></location>
+        <location filename="../useraccountdlg.ui" line="172"/>
         <source>User Actions Allowed on Server</source>
         <translation>Działania użytkownika dozwolone na serwerze</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="204"></location>
-        <location filename="../useraccountdlg.cpp" line="258"></location>
+        <location filename="../useraccountdlg.ui" line="204"/>
+        <location filename="../useraccountdlg.cpp" line="258"/>
         <source>Channel Operator</source>
         <translation>Operator kanału</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="210"></location>
-        <location filename="../useraccountdlg.ui" line="213"></location>
+        <location filename="../useraccountdlg.ui" line="210"/>
+        <location filename="../useraccountdlg.ui" line="213"/>
         <source>Auto-Operator Channels</source>
-        <translation>Kanały automatycznego operatora</translation>
+        <translation>Ustawienia kanałów autooperatora</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="219"></location>
+        <location filename="../useraccountdlg.ui" line="219"/>
         <source>Selected Channels</source>
         <translation>Wybrane kanały</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="229"></location>
+        <location filename="../useraccountdlg.ui" line="229"/>
         <source>User will automatically become operator when joining these channels</source>
         <translation>Użytkownik automatycznie stanie się operatorem po dołączeniu do tych kanałów</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="242"></location>
+        <location filename="../useraccountdlg.ui" line="242"/>
         <source>Available Channels</source>
         <translation>Dostępne kanały</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="261"></location>
+        <location filename="../useraccountdlg.ui" line="261"/>
         <source>Set selected user auto operator for selected channels</source>
-        <translation>Ustawianie wybranego operatora automatycznego użytkownika dla wybranych kanałów</translation>
+        <translation>Nadaj użytkownikowi uprawnienia autooperatora na wybranych kanałach</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="264"></location>
+        <location filename="../useraccountdlg.ui" line="264"/>
         <source>Add</source>
         <translation>Dodaj</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="271"></location>
+        <location filename="../useraccountdlg.ui" line="271"/>
         <source>No longer set selected user auto operator for selected channels</source>
-        <translation>Nie ustawia już wybranego operatora automatycznego użytkownika dla wybranych kanałów</translation>
+        <translation>Odbierz użytkownikowi uprawnienia autooperatora na wybranych kanałach</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="274"></location>
+        <location filename="../useraccountdlg.ui" line="274"/>
         <source>Remove</source>
         <translation>Usuń</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="300"></location>
+        <location filename="../useraccountdlg.ui" line="300"/>
         <source>Codec Limitations</source>
         <translation>Ograniczenia kodeka</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="306"></location>
+        <location filename="../useraccountdlg.ui" line="306"/>
         <source>Audio Codec Limitations</source>
-        <translation>Ograniczenia kodeka audio</translation>
+        <translation>Limity kodeka audio</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="312"></location>
+        <location filename="../useraccountdlg.ui" line="312"/>
         <source>Max bitrate for audio codecs</source>
-        <translation>Maksymalna szybkość transmisji bitów dla kodeków audio</translation>
+        <translation>Maksymalna przepływność dla kodeków audio</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="335"></location>
+        <location filename="../useraccountdlg.ui" line="335"/>
         <source>kbps (0 = disabled)</source>
-        <translation>kb/s (0 = wyłączone)</translation>
+        <translation>kbps (0 = wyłączone)</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="359"></location>
+        <location filename="../useraccountdlg.ui" line="359"/>
         <source>Abuse Prevention</source>
         <translation>Zapobieganie nadużyciom</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="365"></location>
+        <location filename="../useraccountdlg.ui" line="365"/>
         <source>Flood Protection</source>
-        <translation>Ochrona przeciwpowodziowa</translation>
+        <translation>Ochrona antyflood</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="371"></location>
+        <location filename="../useraccountdlg.ui" line="371"/>
         <source>Prevent user from e.g. spamming text messages by limiting the number of commands they can issue within a given timeframe.</source>
-        <translation>Zapobiegaj np. spamowaniu wiadomości tekstowych przez użytkownika, ograniczając liczbę poleceń, które może wydać w danym przedziale czasowym.</translation>
+        <translation>Ogranicz możliwość spamowania przez użytkownika, limitując liczbę wywołanych komend w ustawionym czasie.</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.ui" line="383"></location>
+        <location filename="../useraccountdlg.ui" line="383"/>
         <source>Limit issued commands</source>
-        <translation>Ogranicz wydane polecenia</translation>
+        <translation>Ogranicz wywołane polecenia</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="57"></location>
+        <location filename="../useraccountdlg.cpp" line="57"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="58"></location>
+        <location filename="../useraccountdlg.cpp" line="58"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="65"></location>
+        <location filename="../useraccountdlg.cpp" line="65"/>
         <source>Default User</source>
-        <translation>Użytkownik domyślny</translation>
+        <translation>Użytkownik</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="66"></location>
+        <location filename="../useraccountdlg.cpp" line="66"/>
         <source>Administrator</source>
         <translation>Administrator</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="67"></location>
-        <location filename="../useraccountdlg.cpp" line="96"></location>
+        <location filename="../useraccountdlg.cpp" line="67"/>
+        <location filename="../useraccountdlg.cpp" line="96"/>
         <source>Disabled</source>
         <translation>Wyłączone</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="97"></location>
+        <location filename="../useraccountdlg.cpp" line="97"/>
         <source>10 commands in 10 sec.</source>
-        <translation>10 poleceń w 10 sekund.</translation>
+        <translation>10 poleceń w 10 sekund</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="98"></location>
+        <location filename="../useraccountdlg.cpp" line="98"/>
         <source>10 commands in 1 minute</source>
-        <translation>10 poleceń w 1 minutę</translation>
+        <translation>10 poleceń w 1 minucie</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="99"></location>
+        <location filename="../useraccountdlg.cpp" line="99"/>
         <source>60 commands in 1 minute</source>
-        <translation>60 poleceń w 1 minutę</translation>
+        <translation>60 poleceń w 1 minucie</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="100"></location>
+        <location filename="../useraccountdlg.cpp" line="100"/>
         <source>Custom specified</source>
-        <translation>Niestandardowe określone</translation>
+        <translation>Niestandardowe</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="116"></location>
+        <location filename="../useraccountdlg.cpp" line="116"/>
         <source>Add User</source>
         <translation>Dodaj użytkownika</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="117"></location>
+        <location filename="../useraccountdlg.cpp" line="117"/>
         <source>Add User on Server</source>
         <translation>Dodaj użytkownika na serwerze</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="125"></location>
+        <location filename="../useraccountdlg.cpp" line="125"/>
         <source>Edit User</source>
         <translation>Edytuj użytkownika</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="126"></location>
+        <location filename="../useraccountdlg.cpp" line="126"/>
         <source>Edit User %1</source>
         <translation>Edytuj użytkownika %1</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="131"></location>
+        <location filename="../useraccountdlg.cpp" line="131"/>
         <source>View User Information</source>
-        <translation>Wyświetlanie informacji o użytkowniku</translation>
+        <translation>Pokaż informacje o użytkowniku</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="132"></location>
+        <location filename="../useraccountdlg.cpp" line="132"/>
         <source>View %1 Information</source>
-        <translation>Wyświetl %1 informacji</translation>
+        <translation>Pokaż informacje o %1</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="146"></location>
+        <location filename="../useraccountdlg.cpp" line="146"/>
         <source>&amp;Close</source>
         <translation>&amp;Zamknij</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="196"></location>
+        <location filename="../useraccountdlg.cpp" line="196"/>
         <source>Create anonymous user account?</source>
-        <translation>Utworzyć anonimowe konto użytkownika?</translation>
+        <translation>Czy chcesz utworzyć użytkownika anonimowego?</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="197"></location>
+        <location filename="../useraccountdlg.cpp" line="197"/>
         <source>&amp;Yes</source>
         <translation>&amp;Tak</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="198"></location>
+        <location filename="../useraccountdlg.cpp" line="198"/>
         <source>&amp;No</source>
         <translation>&amp;Nie</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="201"></location>
+        <location filename="../useraccountdlg.cpp" line="201"/>
         <source>Anonymous User</source>
         <translation>Anonimowy użytkownik</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="259"></location>
+        <location filename="../useraccountdlg.cpp" line="259"/>
         <source>The maximum number of channels where a user can automatically become channel operator is %1.</source>
         <translation>Maksymalna liczba kanałów, w których użytkownik może automatycznie stać się operatorem kanału, wynosi %1.</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="372"></location>
+        <location filename="../useraccountdlg.cpp" line="372"/>
         <source>Last edited: %1</source>
         <translation>Ostatnio edytowane: %1</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="373"></location>
+        <location filename="../useraccountdlg.cpp" line="373"/>
         <source>Last login: %1</source>
         <translation>Ostatnie logowanie: %1</translation>
     </message>
     <message>
-        <location filename="../useraccountdlg.cpp" line="438"></location>
+        <location filename="../useraccountdlg.cpp" line="438"/>
         <source>Custom (%1 commands per %2 seconds)</source>
-        <translation>Niestandardowe (%1 commandy na %2 sśrodowiska)</translation>
+        <translation>Niestandardowe (%1 poleceń w ciągu %2 sekund)</translation>
     </message>
 </context>
 <context>
     <name>UserAccountsDlg</name>
     <message>
-        <location filename="../useraccounts.ui" line="14"></location>
+        <location filename="../useraccounts.ui" line="14"/>
         <source>User Accounts</source>
         <translation>Konta użytkowników</translation>
     </message>
     <message>
-        <location filename="../useraccounts.ui" line="27"></location>
+        <location filename="../useraccounts.ui" line="27"/>
         <source>Active User Accounts</source>
         <translation>Aktywne konta użytkowników</translation>
     </message>
     <message>
-        <location filename="../useraccounts.ui" line="70"></location>
+        <location filename="../useraccounts.ui" line="70"/>
         <source>&amp;New User Account</source>
         <translation>&amp;Nowe konto użytkownika</translation>
     </message>
     <message>
-        <location filename="../useraccounts.ui" line="33"></location>
+        <location filename="../useraccounts.ui" line="33"/>
         <source>User accounts</source>
         <translation>Konta użytkowników</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="124"></location>
+        <location filename="../useraccountsdlg.cpp" line="124"/>
         <source>&amp;Yes</source>
         <translation>&amp;Tak</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="125"></location>
+        <location filename="../useraccountsdlg.cpp" line="125"/>
         <source>&amp;No</source>
         <translation>&amp;Nie</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="171"></location>
+        <location filename="../useraccountsdlg.cpp" line="171"/>
         <source>Sort By...</source>
         <translation>Sortuj według...</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="172"></location>
+        <location filename="../useraccountsdlg.cpp" line="172"/>
         <source>Ascending</source>
         <translation>Rosnąco</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="172"></location>
+        <location filename="../useraccountsdlg.cpp" line="172"/>
         <source>Descending</source>
         <translation>Malejąco</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="174"></location>
+        <location filename="../useraccountsdlg.cpp" line="174"/>
         <source>&amp;Username (%1)</source>
         <translation>&amp;Nazwa użytkownika (%1)</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="180"></location>
+        <location filename="../useraccountsdlg.cpp" line="180"/>
         <source>User &amp;Type (%1)</source>
-        <translation>Użytkownik i typ (%1)</translation>
+        <translation>&amp;Typ użytkownika (%1)</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="186"></location>
+        <location filename="../useraccountsdlg.cpp" line="186"/>
         <source>&amp;Channel (%1)</source>
         <translation>&amp;Kanał (%1)</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="192"></location>
+        <location filename="../useraccountsdlg.cpp" line="192"/>
         <source>&amp;Modified (%1)</source>
         <translation>&amp;Zmodyfikowane (%1)</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="198"></location>
+        <location filename="../useraccountsdlg.cpp" line="198"/>
         <source>&amp;Last Login Time (%1)</source>
         <translation>&amp;Czas ostatniego logowania (%1)</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="203"></location>
+        <location filename="../useraccountsdlg.cpp" line="203"/>
         <source>&amp;Create New User Account</source>
         <translation>&amp;Utwórz nowe konto użytkownika</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="204"></location>
+        <location filename="../useraccountsdlg.cpp" line="204"/>
         <source>&amp;Delete Selected User Account</source>
         <translation>&amp;Usuń wybrane konto użytkownika</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="205"></location>
+        <location filename="../useraccountsdlg.cpp" line="205"/>
         <source>&amp;Edit Selected User Account</source>
         <translation>&amp;Edytuj wybrane konto użytkownika</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="123"></location>
-        <source>Are you sure you want to delete user "%1"?</source>
-        <translation>Czy na pewno chcesz usunąć użytkownika "%1"?</translation>
+        <location filename="../useraccountsdlg.cpp" line="123"/>
+        <source>Are you sure you want to delete user &quot;%1&quot;?</source>
+        <translation>Czy na pewno chcesz usunąć użytkownika &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../useraccountsdlg.cpp" line="128"></location>
+        <location filename="../useraccountsdlg.cpp" line="128"/>
         <source>Delete user</source>
-        <translation>Usuń pole</translation>
+        <translation>Usuń użytkownika</translation>
     </message>
 </context>
 <context>
     <name>UserAccountsModel</name>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="35"></location>
+        <location filename="../useraccountsmodel.cpp" line="35"/>
         <source>Username</source>
         <translation>Nazwa użytkownika</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="36"></location>
+        <location filename="../useraccountsmodel.cpp" line="36"/>
         <source>Password</source>
         <translation>Hasło</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="37"></location>
+        <location filename="../useraccountsmodel.cpp" line="37"/>
         <source>User Type</source>
         <translation>Typ użytkownika</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="38"></location>
+        <location filename="../useraccountsmodel.cpp" line="38"/>
         <source>Note</source>
-        <translation>Notatki</translation>
+        <translation>Komentarz</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="39"></location>
+        <location filename="../useraccountsmodel.cpp" line="39"/>
         <source>Channel</source>
         <translation>Kanał</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="40"></location>
+        <location filename="../useraccountsmodel.cpp" line="40"/>
         <source>Modified</source>
         <translation>Zmodyfikowano</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="41"></location>
+        <location filename="../useraccountsmodel.cpp" line="41"/>
         <source>Last Login</source>
         <translation>Ostatnie logowanie</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="67"></location>
+        <location filename="../useraccountsmodel.cpp" line="67"/>
         <source>Administrator</source>
         <translation>Administrator</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="69"></location>
+        <location filename="../useraccountsmodel.cpp" line="69"/>
         <source>Default User</source>
-        <translation>Domyślny użytkownik</translation>
+        <translation>Użytkownik</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="71"></location>
+        <location filename="../useraccountsmodel.cpp" line="71"/>
         <source>Disabled</source>
         <translation>Wyłączone</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="73"></location>
+        <location filename="../useraccountsmodel.cpp" line="73"/>
         <source>Unknown</source>
         <translation>Nieznany</translation>
     </message>
@@ -8990,14 +9229,14 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>UserDesktopDlg</name>
     <message>
-        <location filename="../userdesktop.ui" line="14"></location>
-        <location filename="../userdesktopdlg.cpp" line="72"></location>
-        <location filename="../userdesktopdlg.cpp" line="74"></location>
+        <location filename="../userdesktop.ui" line="14"/>
+        <location filename="../userdesktopdlg.cpp" line="72"/>
+        <location filename="../userdesktopdlg.cpp" line="74"/>
         <source>Desktop</source>
         <translation>Pulpit</translation>
     </message>
     <message>
-        <location filename="../userdesktopdlg.cpp" line="72"></location>
+        <location filename="../userdesktopdlg.cpp" line="72"/>
         <source>Myself</source>
         <translation>Ja</translation>
     </message>
@@ -9005,33 +9244,33 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>UserDesktopWidget</name>
     <message>
-        <location filename="../userdesktopwidget.cpp" line="245"></location>
-        <location filename="../userdesktopwidget.cpp" line="262"></location>
+        <location filename="../userdesktopwidget.cpp" line="245"/>
+        <location filename="../userdesktopwidget.cpp" line="262"/>
         <source>&amp;Save to Image File</source>
         <translation>Zapi&amp;sz do pliku z obrazem</translation>
     </message>
     <message>
-        <location filename="../userdesktopwidget.cpp" line="251"></location>
+        <location filename="../userdesktopwidget.cpp" line="251"/>
         <source>Retract &amp;Desktop Access</source>
         <translation>Odwołaj dostęp do &amp;pulpitu</translation>
     </message>
     <message>
-        <location filename="../userdesktopwidget.cpp" line="253"></location>
+        <location filename="../userdesktopwidget.cpp" line="253"/>
         <source>Request &amp;Desktop Access</source>
-        <translation>Żądaj &amp;dostępu do pulpitu</translation>
+        <translation>Poproś o &amp;dostęp do pulpitu</translation>
     </message>
     <message>
-        <location filename="../userdesktopwidget.cpp" line="259"></location>
+        <location filename="../userdesktopwidget.cpp" line="259"/>
         <source>Save File</source>
         <translation>Zapisz plik</translation>
     </message>
     <message>
-        <location filename="../userdesktopwidget.cpp" line="260"></location>
+        <location filename="../userdesktopwidget.cpp" line="260"/>
         <source>PNG files (*.png)</source>
-        <translation>Plik PNG (*.png)</translation>
+        <translation>Pliki PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../userdesktopwidget.cpp" line="262"></location>
+        <location filename="../userdesktopwidget.cpp" line="262"/>
         <source>Failed to save file.</source>
         <translation>Błąd zapisu pliku.</translation>
     </message>
@@ -9039,28 +9278,28 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>UserImageWidget</name>
     <message>
-        <location filename="../userimagewidget.cpp" line="194"></location>
-        <location filename="../userimagewidget.cpp" line="204"></location>
+        <location filename="../userimagewidget.cpp" line="194"/>
+        <location filename="../userimagewidget.cpp" line="204"/>
         <source>&amp;Save to Image File</source>
         <translation>Zapi&amp;sz do pliku z obrazem</translation>
     </message>
     <message>
-        <location filename="../userimagewidget.cpp" line="195"></location>
+        <location filename="../userimagewidget.cpp" line="195"/>
         <source>&amp;Flip image</source>
         <translation>&amp;Odwróć obraz</translation>
     </message>
     <message>
-        <location filename="../userimagewidget.cpp" line="201"></location>
+        <location filename="../userimagewidget.cpp" line="201"/>
         <source>Save File</source>
         <translation>Zapisz plik</translation>
     </message>
     <message>
-        <location filename="../userimagewidget.cpp" line="202"></location>
+        <location filename="../userimagewidget.cpp" line="202"/>
         <source>PNG files (*.png)</source>
-        <translation>Plik PNG (*.png)</translation>
+        <translation>Pliki PNG (*.png)</translation>
     </message>
     <message>
-        <location filename="../userimagewidget.cpp" line="204"></location>
+        <location filename="../userimagewidget.cpp" line="204"/>
         <source>Failed to save file.</source>
         <translation>Błąd zapisu pliku.</translation>
     </message>
@@ -9068,129 +9307,129 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>UserInfoDlg</name>
     <message>
-        <location filename="../userinfo.ui" line="14"></location>
+        <location filename="../userinfo.ui" line="14"/>
         <source>User Information</source>
         <translation>Informacje o użytkowniku</translation>
     </message>
     <message>
-        <location filename="../userinfo.ui" line="143"></location>
+        <location filename="../userinfo.ui" line="143"/>
         <source>Copy User Information to Clipboard</source>
         <translation>Skopiuj informacje o użytkowniku do schowka</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="54"></location>
+        <location filename="../userinfodlg.cpp" line="54"/>
         <source>User ID</source>
-        <translation>ID użytkownika</translation>
+        <translation>Identyfikator użytkownika</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="58"></location>
+        <location filename="../userinfodlg.cpp" line="58"/>
         <source>Nickname</source>
         <translation>Nick</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="88"></location>
+        <location filename="../userinfodlg.cpp" line="88"/>
         <source>Username</source>
         <translation>Nazwa użytkownika</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="74"></location>
+        <location filename="../userinfodlg.cpp" line="74"/>
         <source>Status mode</source>
+        <translation>Tryb statusu</translation>
+    </message>
+    <message>
+        <location filename="../userinfodlg.cpp" line="80"/>
+        <source>Status message</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="80"></location>
-        <source>Status message</source>
-        <translation>Opis statusu</translation>
-    </message>
-    <message>
-        <location filename="../userinfodlg.cpp" line="105"></location>
+        <location filename="../userinfodlg.cpp" line="105"/>
         <source>User type</source>
         <translation>Typ użytkownika</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="111"></location>
+        <location filename="../userinfodlg.cpp" line="111"/>
         <source>IP-address</source>
         <translation>Adres IP</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="123"></location>
+        <location filename="../userinfodlg.cpp" line="123"/>
         <source>Voice packet loss</source>
-        <translation>Straty pakietów wideo</translation>
+        <translation>Utrata pakietów mowy</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="125"></location>
+        <location filename="../userinfodlg.cpp" line="125"/>
         <source>Audio file packets loss</source>
-        <translation>Straty pakietów pliku audio</translation>
+        <translation>Utrata pakietów pliku audio</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="126"></location>
+        <location filename="../userinfodlg.cpp" line="126"/>
         <source>Video file frame loss</source>
-        <translation>Straty ramek pliku wideo</translation>
+        <translation>Utrata klatek pliku wideo</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="124"></location>
+        <location filename="../userinfodlg.cpp" line="124"/>
         <source>Video frame loss</source>
-        <translation>Straty ramek wideo</translation>
+        <translation>Utrata klatek wideo</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="52"></location>
+        <location filename="../userinfodlg.cpp" line="52"/>
         <source>Information of %1</source>
         <translation>Informacje o %1</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="66"></location>
+        <location filename="../userinfodlg.cpp" line="66"/>
         <source>Available</source>
         <comment>For female</comment>
-        <translation>Dostępne</translation>
+        <translation>Dostępna</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="66"></location>
+        <location filename="../userinfodlg.cpp" line="66"/>
         <source>Available</source>
         <comment>For male and neutral</comment>
-        <translation>Dostępne</translation>
+        <translation>Dostępny</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="68"></location>
+        <location filename="../userinfodlg.cpp" line="68"/>
         <source>Away</source>
         <comment>For female</comment>
-        <translation>Na wyjeździe</translation>
+        <translation>Zaraz wracam</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="68"></location>
+        <location filename="../userinfodlg.cpp" line="68"/>
         <source>Away</source>
         <comment>For male and neutral</comment>
-        <translation>Na wyjeździe</translation>
+        <translation>Zaraz wracam</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="70"></location>
+        <location filename="../userinfodlg.cpp" line="70"/>
         <source>Question</source>
-        <translation>Opis</translation>
+        <translation>Pytanie</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="72"></location>
-        <location filename="../userinfodlg.cpp" line="103"></location>
+        <location filename="../userinfodlg.cpp" line="72"/>
+        <location filename="../userinfodlg.cpp" line="103"/>
         <source>Unknown</source>
         <translation>Nieznany</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="92"></location>
+        <location filename="../userinfodlg.cpp" line="92"/>
         <source>Client</source>
         <translation>Klient</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="99"></location>
+        <location filename="../userinfodlg.cpp" line="99"/>
         <source>Administrator</source>
         <comment>For female</comment>
-        <translation>Administrator</translation>
+        <translation>Administratorka</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="99"></location>
+        <location filename="../userinfodlg.cpp" line="99"/>
         <source>Administrator</source>
         <comment>For male and neutral</comment>
         <translation>Administrator</translation>
     </message>
     <message>
-        <location filename="../userinfodlg.cpp" line="101"></location>
+        <location filename="../userinfodlg.cpp" line="101"/>
         <source>Default</source>
         <translation>Domyślny</translation>
     </message>
@@ -9198,139 +9437,139 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>UserRightsModel</name>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="214"></location>
+        <location filename="../useraccountsmodel.cpp" line="214"/>
         <source>Name</source>
         <translation>Nazwa</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="237"></location>
+        <location filename="../useraccountsmodel.cpp" line="237"/>
         <source>Log in multiple times</source>
-        <translation>Loguj się wiele razy</translation>
+        <translation>Użytkownik może logować się z więcej niż jednej sesji</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="239"></location>
+        <location filename="../useraccountsmodel.cpp" line="239"/>
         <source>See users in all channels</source>
-        <translation>Wyświetlanie użytkowników we wszystkich kanałach</translation>
+        <translation>Użytkownik może widzieć użytkowników we wszystkich kanałach</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="241"></location>
+        <location filename="../useraccountsmodel.cpp" line="241"/>
         <source>See hidden channels</source>
-        <translation>Zobacz ukryte kanały</translation>
+        <translation>Użytkownik może widzieć kanały ukryte</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="243"></location>
+        <location filename="../useraccountsmodel.cpp" line="243"/>
         <source>Create/modify all channels</source>
-        <translation>Tworzenie/modyfikowanie wszystkich kanałów</translation>
+        <translation>Użytkownik może tworzyć i modyfikować wszystkie kanały</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="245"></location>
+        <location filename="../useraccountsmodel.cpp" line="245"/>
         <source>Create temporary channels</source>
-        <translation>Tworzenie kanałów tymczasowych</translation>
+        <translation>Użytkownik może tworzyć kanały tymczasowe</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="247"></location>
+        <location filename="../useraccountsmodel.cpp" line="247"/>
         <source>Edit server properties</source>
-        <translation>Edytowanie właściwości serwera</translation>
+        <translation>Użytkownik może uaktualniać ustawienia serwera</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="249"></location>
+        <location filename="../useraccountsmodel.cpp" line="249"/>
         <source>Kick users off the server</source>
-        <translation>Wyrzuć użytkowników z serwera</translation>
+        <translation>Użytkownik może wyrzucać użytkowników z serwera</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="251"></location>
+        <location filename="../useraccountsmodel.cpp" line="251"/>
         <source>Ban users from server</source>
-        <translation>Zablokuj użytkownikom dostęp do serwera</translation>
+        <translation>Użytkownik może banować użytkowników na serwerze</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="253"></location>
+        <location filename="../useraccountsmodel.cpp" line="253"/>
         <source>Move users between channels</source>
-        <translation>Przenoszenie użytkowników między kanałami</translation>
+        <translation>Użytkownik może przenosić innych użytkowników między kanałami</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="255"></location>
+        <location filename="../useraccountsmodel.cpp" line="255"/>
         <source>Make other users channel operator</source>
-        <translation>Spraw, aby inni użytkownicy byli operatorami kanału</translation>
+        <translation>Użytkownik może uczynić innych użytkowników operatorami kanału</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="257"></location>
+        <location filename="../useraccountsmodel.cpp" line="257"/>
         <source>Upload files</source>
-        <translation>Prześlij pliki</translation>
+        <translation>Użytkownik może wysyłać pliki</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="259"></location>
+        <location filename="../useraccountsmodel.cpp" line="259"/>
         <source>Download files</source>
-        <translation>Pobierz pliki</translation>
+        <translation>Użytkownik może pobierać pliki</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="261"></location>
+        <location filename="../useraccountsmodel.cpp" line="261"/>
         <source>Record voice in all channels</source>
-        <translation>Nagrywaj głos we wszystkich kanałach</translation>
+        <translation>Użytkownik może nagrywać rozmowy we wszystkich kanałach</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="263"></location>
+        <location filename="../useraccountsmodel.cpp" line="263"/>
         <source>Transmit voice data (microphone)</source>
-        <translation>Przesyłanie danych głosowych (mikrofon)</translation>
+        <translation>Użytkownik może wysyłać audio (mikrofon)</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="265"></location>
+        <location filename="../useraccountsmodel.cpp" line="265"/>
         <source>Transmit video data (webcam)</source>
-        <translation>Przesyłanie danych wideo (kamera internetowa)</translation>
+        <translation>Użytkownik może transmitować dane wideo</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="267"></location>
+        <location filename="../useraccountsmodel.cpp" line="267"/>
         <source>Transmit desktop sessions (shared desktop)</source>
-        <translation>Transmitowanie sesji pulpitu (pulpit współdzielony)</translation>
+        <translation>Użytkownik może transmitować obrazy pulpitu</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="269"></location>
+        <location filename="../useraccountsmodel.cpp" line="269"/>
         <source>Get remote access to desktop sessions</source>
-        <translation>Uzyskaj zdalny dostęp do sesji pulpitu</translation>
+        <translation>Użytkownik może uzyskać zdalny dostęp do sesji pulpitu</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="271"></location>
+        <location filename="../useraccountsmodel.cpp" line="271"/>
         <source>Stream audio files (wav, mp3 files)</source>
-        <translation>Strumieniowe przesyłanie plików audio (pliki wav, mp3)</translation>
+        <translation>Użytkownik może transmitować pliki audio (wav, mp3)</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="273"></location>
+        <location filename="../useraccountsmodel.cpp" line="273"/>
         <source>Stream video files (avi, mp4 files)</source>
-        <translation>Strumieniowe przesyłanie plików wideo (pliki avi, mp4)</translation>
+        <translation>Użytkownik może transmitować pliki wideo (avi, mp4)</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="279"></location>
+        <location filename="../useraccountsmodel.cpp" line="279"/>
         <source>Send private text messages</source>
-        <translation>Wysyłaj prywatne wiadomości tekstowe</translation>
+        <translation>Użytkownik może wysyłać wiadomości prywatne</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="281"></location>
+        <location filename="../useraccountsmodel.cpp" line="281"/>
         <source>Send channel text messages</source>
-        <translation>Wysyłanie wiadomości tekstowych na kanale</translation>
+        <translation>Użytkownik może wysyłać wiadomości kanału</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="283"></location>
+        <location filename="../useraccountsmodel.cpp" line="283"/>
         <source>Send broadcast text messages</source>
-        <translation>Wysyłanie emitowanych wiadomości tekstowych</translation>
+        <translation>Użytkownik może wysyłać wiadomości administracyjne</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="285"></location>
+        <location filename="../useraccountsmodel.cpp" line="285"/>
         <source>Change nickname</source>
-        <translation>Zmień pseudonim</translation>
+        <translation>Użytkownik może zmieniać nick</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="287"></location>
+        <location filename="../useraccountsmodel.cpp" line="287"/>
         <source>Change status mode</source>
-        <translation>Zmień tryb statusu</translation>
+        <translation>Użytkownik może zmieniać tryb statusu</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="297"></location>
-        <location filename="../useraccountsmodel.cpp" line="299"></location>
+        <location filename="../useraccountsmodel.cpp" line="297"/>
+        <location filename="../useraccountsmodel.cpp" line="299"/>
         <source>Enabled</source>
         <translation>Włączone</translation>
     </message>
     <message>
-        <location filename="../useraccountsmodel.cpp" line="297"></location>
-        <location filename="../useraccountsmodel.cpp" line="299"></location>
+        <location filename="../useraccountsmodel.cpp" line="297"/>
+        <location filename="../useraccountsmodel.cpp" line="299"/>
         <source>Disabled</source>
         <translation>Wyłączone</translation>
     </message>
@@ -9338,14 +9577,14 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>UserVideoDlg</name>
     <message>
-        <location filename="../uservideo.ui" line="14"></location>
-        <location filename="../uservideodlg.cpp" line="89"></location>
-        <location filename="../uservideodlg.cpp" line="91"></location>
+        <location filename="../uservideo.ui" line="14"/>
+        <location filename="../uservideodlg.cpp" line="89"/>
+        <location filename="../uservideodlg.cpp" line="91"/>
         <source>Video</source>
         <translation>Wideo</translation>
     </message>
     <message>
-        <location filename="../uservideodlg.cpp" line="89"></location>
+        <location filename="../uservideodlg.cpp" line="89"/>
         <source>Myself</source>
         <translation>Ja</translation>
     </message>
@@ -9353,17 +9592,17 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>UserVideoWidget</name>
     <message>
-        <location filename="../uservideowidget.cpp" line="50"></location>
+        <location filename="../uservideowidget.cpp" line="50"/>
         <source>Waiting for video from %1</source>
-        <translation>Oczekiwanie na wideo z %1</translation>
+        <translation>Oczekiwanie na wideo od %1</translation>
     </message>
     <message>
-        <location filename="../uservideowidget.cpp" line="54"></location>
+        <location filename="../uservideowidget.cpp" line="54"/>
         <source>Waiting for media file from %1</source>
-        <translation>Oczekiwanie na plik multimedialny z %1</translation>
+        <translation>Oczekiwanie na plik multimedialny od %1</translation>
     </message>
     <message>
-        <location filename="../uservideowidget.cpp" line="48"></location>
+        <location filename="../uservideowidget.cpp" line="48"/>
         <source>Waiting for local video</source>
         <translation>Oczekiwanie na lokalne wideo</translation>
     </message>
@@ -9371,806 +9610,806 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>UserVolumeDlg</name>
     <message>
-        <location filename="../uservolume.ui" line="14"></location>
-        <location filename="../uservolume.ui" line="28"></location>
-        <location filename="../uservolume.ui" line="84"></location>
-        <location filename="../uservolumedlg.cpp" line="80"></location>
+        <location filename="../uservolume.ui" line="14"/>
+        <location filename="../uservolume.ui" line="28"/>
+        <location filename="../uservolume.ui" line="84"/>
+        <location filename="../uservolumedlg.cpp" line="80"/>
         <source>Volume</source>
         <translation>Głośność</translation>
     </message>
     <message>
-        <location filename="../uservolume.ui" line="20"></location>
+        <location filename="../uservolume.ui" line="20"/>
         <source>Voice Volume Settings</source>
-        <translation>Ustawienia głośności głosu</translation>
+        <translation>Ustawienia głośności ogólnego audio</translation>
     </message>
     <message>
-        <location filename="../uservolume.ui" line="50"></location>
-        <location filename="../uservolume.ui" line="106"></location>
+        <location filename="../uservolume.ui" line="50"/>
+        <location filename="../uservolume.ui" line="106"/>
         <source>Stereo Option</source>
         <translation>Opcje stereo</translation>
     </message>
     <message>
-        <location filename="../uservolume.ui" line="56"></location>
-        <location filename="../uservolume.ui" line="112"></location>
+        <location filename="../uservolume.ui" line="56"/>
+        <location filename="../uservolume.ui" line="112"/>
         <source>Mute left</source>
-        <translation>Wycisz lewy</translation>
+        <translation>Wycisz kanał lewy</translation>
     </message>
     <message>
-        <location filename="../uservolume.ui" line="63"></location>
-        <location filename="../uservolume.ui" line="119"></location>
+        <location filename="../uservolume.ui" line="63"/>
+        <location filename="../uservolume.ui" line="119"/>
         <source>Mute right</source>
-        <translation>Wycisz prawy</translation>
+        <translation>Wycisz kanał prawy</translation>
     </message>
     <message>
-        <location filename="../uservolume.ui" line="76"></location>
+        <location filename="../uservolume.ui" line="76"/>
         <source>Media File Volume Settings</source>
-        <translation>Ustawienia głośności pliku multimedialnego</translation>
+        <translation>Kontrola głośności plików multimedialnych</translation>
     </message>
     <message>
-        <location filename="../uservolume.ui" line="147"></location>
+        <location filename="../uservolume.ui" line="147"/>
         <source>&amp;Default</source>
-        <translation>&amp;Domyślna</translation>
+        <translation>&amp;Domyślne</translation>
     </message>
     <message>
-        <location filename="../uservolumedlg.cpp" line="55"></location>
+        <location filename="../uservolumedlg.cpp" line="55"/>
         <source>Volume for %1</source>
         <translation>Głośność dla %1</translation>
     </message>
     <message>
-        <location filename="../uservolumedlg.cpp" line="81"></location>
-        <source>Failed to change user's volume</source>
+        <location filename="../uservolumedlg.cpp" line="81"/>
+        <source>Failed to change user&apos;s volume</source>
         <translation>Nie można zmienić głośności użytkownika</translation>
     </message>
 </context>
 <context>
     <name>UtilTTS</name>
     <message>
-        <location filename="../settings.h" line="432"></location>
+        <location filename="../settings.h" line="439"/>
         <source>{user} has logged in on {server}</source>
-        <translation>{user} zalogował się na {server}</translation>
+        <translation>{user} loguje się na {server}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="434"></location>
+        <location filename="../settings.h" line="441"/>
         <source>{user} has logged out from {server}</source>
-        <translation>{user} wylogował się z {server}</translation>
+        <translation>{user} wylogowuje się z {server}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="436"></location>
+        <location filename="../settings.h" line="443"/>
         <source>{user} joined channel {channel}</source>
-        <translation>{user} dołączył do kanału {channel}</translation>
+        <translation>{user} wchodzi na kanał {channel}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="438"></location>
+        <location filename="../settings.h" line="445"/>
         <source>{user} left channel {channel}</source>
-        <translation>{user} opuścił kanał {channel}</translation>
+        <translation>{user} opuszcza kanał {channel}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="440"></location>
+        <location filename="../settings.h" line="447"/>
         <source>{user} joined channel</source>
-        <translation>{user} dołączył do kanału</translation>
+        <translation>Dołącza się {user}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="442"></location>
+        <location filename="../settings.h" line="449"/>
         <source>{user} left channel</source>
-        <translation>{user} opuścił kanał</translation>
+        <translation>Odchodzi {user}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="444"></location>
+        <location filename="../settings.h" line="451"/>
         <source>Private message from {user}: {message}</source>
         <translation>Prywatna wiadomość od {user}: {message}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="446"></location>
+        <location filename="../settings.h" line="453"/>
         <source>Private message sent: {message}</source>
         <translation>Wiadomość prywatna wysłana: {message}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="448"></location>
+        <location filename="../settings.h" line="455"/>
         <source>{user} is typing...</source>
         <translation>{user} pisze...</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="450"></location>
+        <location filename="../settings.h" line="457"/>
         <source>{user} set question mode</source>
-        <translation>{user} ustawił tryb pytań</translation>
+        <translation>{user} włącza tryb pytania</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="452"></location>
+        <location filename="../settings.h" line="459"/>
         <source>Channel message from {user}: {message}</source>
-        <translation>Wiadomość od {user}: {message}</translation>
+        <translation>{user} pisze: {message}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="454"></location>
+        <location filename="../settings.h" line="461"/>
         <source>Channel message sent: {message}</source>
         <translation>Wysłana wiadomość na kanale: {message}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="456"></location>
+        <location filename="../settings.h" line="463"/>
         <source>Broadcast message from {user}: {message}</source>
         <translation>Wiadomość administracyjna od {user}: {message}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="458"></location>
+        <location filename="../settings.h" line="465"/>
         <source>Broadcast message sent: {message}</source>
         <translation>Wysłana wiadomość administracyjna: {message}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="460"></location>
-        <source>Subscription "{type}" {state} for {user}</source>
-        <translation>Subskrybcja "{type}" {state} dla {user}</translation>
+        <location filename="../settings.h" line="467"/>
+        <source>Subscription &quot;{type}&quot; {state} for {user}</source>
+        <translation>Usługa „{type}” {state} dla {user}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="462"></location>
-        <source>Transmission "{type}" {state} for {user}</source>
-        <translation>Transmisja "{type}" {state} dla {user}</translation>
+        <location filename="../settings.h" line="469"/>
+        <source>Transmission &quot;{type}&quot; {state} for {user}</source>
+        <translation>Transmisja „{type}” {state} dla {user}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="464"></location>
+        <location filename="../settings.h" line="471"/>
         <source>File {filename} added by {user}</source>
-        <translation>Plik {filename} dodany przez {user}</translation>
+        <translation>{user} dodaje plik {filename}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="466"></location>
+        <location filename="../settings.h" line="473"/>
         <source>File {file} removed by {user}</source>
-        <translation>Plik {file} usunięty przez {user}</translation>
+        <translation>{user} usuwa plik {file}</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="50"></location>
-        <source>User's nickname who logged in</source>
-        <translation>Pseudonim użytkownika, który się zalogował</translation>
+        <location filename="../utiltts.cpp" line="54"/>
+        <source>User&apos;s nickname who logged in</source>
+        <translation>Nick użytkownika, który się zalogował</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="50"></location>
-        <location filename="../utiltts.cpp" line="51"></location>
-        <location filename="../utiltts.cpp" line="56"></location>
-        <location filename="../utiltts.cpp" line="60"></location>
-        <location filename="../utiltts.cpp" line="61"></location>
-        <location filename="../utiltts.cpp" line="63"></location>
-        <source>Server's name from which event was emited</source>
-        <translation>Nazwa serwera, z którego zostało wyemitowane zdarzenie</translation>
+        <location filename="../utiltts.cpp" line="54"/>
+        <location filename="../utiltts.cpp" line="55"/>
+        <location filename="../utiltts.cpp" line="60"/>
+        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="67"/>
+        <source>Server&apos;s name from which event was emited</source>
+        <translation>Nazwa serwera, na którym wystąpiło zdarzenie</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="50"></location>
-        <source>User's username who logged in</source>
-        <translation>Nazwa użytkownika użytkownika, który się zalogował</translation>
+        <location filename="../utiltts.cpp" line="54"/>
+        <source>User&apos;s username who logged in</source>
+        <translation>Nazwa użytkownika, który się zalogował</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="51"></location>
-        <source>User's nickname who logged out</source>
-        <translation>Pseudonim użytkownika, który się wylogował</translation>
+        <location filename="../utiltts.cpp" line="55"/>
+        <source>User&apos;s nickname who logged out</source>
+        <translation>Nick użytkownika, który się wylogował</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="51"></location>
-        <source>User's username who logged out</source>
+        <location filename="../utiltts.cpp" line="55"/>
+        <source>User&apos;s username who logged out</source>
         <translation>Nazwa użytkownika, który się wylogował</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="52"></location>
-        <location filename="../utiltts.cpp" line="54"></location>
-        <source>User's nickname who joined channel</source>
-        <translation>Ksywa użytkownika, który dołączył do kanału</translation>
+        <location filename="../utiltts.cpp" line="56"/>
+        <location filename="../utiltts.cpp" line="58"/>
+        <source>User&apos;s nickname who joined channel</source>
+        <translation>Nick użytkownika, który dołączył do kanału</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="52"></location>
-        <source>Channel's name joined by user</source>
+        <location filename="../utiltts.cpp" line="56"/>
+        <source>Channel&apos;s name joined by user</source>
         <translation>Nazwa kanału, do którego dołączył użytkownik</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="52"></location>
-        <location filename="../utiltts.cpp" line="54"></location>
-        <source>User's username who joined channel</source>
+        <location filename="../utiltts.cpp" line="56"/>
+        <location filename="../utiltts.cpp" line="58"/>
+        <source>User&apos;s username who joined channel</source>
         <translation>Nazwa użytkownika, który dołączył do kanału</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="53"></location>
-        <location filename="../utiltts.cpp" line="55"></location>
-        <source>User's nickname who left channel</source>
-        <translation>Pseudonim użytkownika, który opuścił kanał</translation>
+        <location filename="../utiltts.cpp" line="57"/>
+        <location filename="../utiltts.cpp" line="59"/>
+        <source>User&apos;s nickname who left channel</source>
+        <translation>Nick użytkownika, który opuścił kanał</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="53"></location>
-        <source>Channel's name left by user</source>
-        <translation>Nazwa kanału, opuszczonego przez użytkownika</translation>
+        <location filename="../utiltts.cpp" line="57"/>
+        <source>Channel&apos;s name left by user</source>
+        <translation>Nazwa kanału, który opuścił użytkownik</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="53"></location>
-        <location filename="../utiltts.cpp" line="55"></location>
-        <source>User's username who left channel</source>
+        <location filename="../utiltts.cpp" line="57"/>
+        <location filename="../utiltts.cpp" line="59"/>
+        <source>User&apos;s username who left channel</source>
         <translation>Nazwa użytkownika, który opuścił kanał</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"></location>
-        <location filename="../utiltts.cpp" line="61"></location>
-        <location filename="../utiltts.cpp" line="63"></location>
-        <source>User's nickname who sent message</source>
-        <translation>Ksywa użytkownika, który wysłał wiadomość</translation>
+        <location filename="../utiltts.cpp" line="60"/>
+        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="67"/>
+        <source>User&apos;s nickname who sent message</source>
+        <translation>Nick użytkownika, który wysłał wiadomość</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"></location>
-        <location filename="../utiltts.cpp" line="57"></location>
-        <location filename="../utiltts.cpp" line="61"></location>
-        <location filename="../utiltts.cpp" line="62"></location>
-        <location filename="../utiltts.cpp" line="63"></location>
-        <location filename="../utiltts.cpp" line="64"></location>
+        <location filename="../utiltts.cpp" line="60"/>
+        <location filename="../utiltts.cpp" line="61"/>
+        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="66"/>
+        <location filename="../utiltts.cpp" line="67"/>
+        <location filename="../utiltts.cpp" line="68"/>
         <source>Message content</source>
-        <translation>Zawartość wiadomości</translation>
+        <translation>Treść wiadomości</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"></location>
-        <location filename="../utiltts.cpp" line="61"></location>
-        <location filename="../utiltts.cpp" line="63"></location>
-        <source>User's username who sent message</source>
+        <location filename="../utiltts.cpp" line="60"/>
+        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="67"/>
+        <source>User&apos;s username who sent message</source>
         <translation>Nazwa użytkownika, który wysłał wiadomość</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="58"></location>
-        <location filename="../utiltts.cpp" line="59"></location>
-        <source>User's nickname who is typing</source>
-        <translation>Pseudonim użytkownika, który pisze</translation>
+        <location filename="../utiltts.cpp" line="62"/>
+        <location filename="../utiltts.cpp" line="63"/>
+        <source>User&apos;s nickname who is typing</source>
+        <translation>Nick użytkownika, który pisze</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="58"></location>
-        <location filename="../utiltts.cpp" line="59"></location>
+        <location filename="../utiltts.cpp" line="62"/>
+        <location filename="../utiltts.cpp" line="63"/>
         <source>User typing</source>
-        <translation>Wpisywanie przez użytkownika</translation>
+        <translation>Pisanie wiadomości przez użytkownika</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="58"></location>
-        <location filename="../utiltts.cpp" line="59"></location>
-        <source>User's username who is typing</source>
-        <translation>Nazwa użytkownika piszącego</translation>
+        <location filename="../utiltts.cpp" line="62"/>
+        <location filename="../utiltts.cpp" line="63"/>
+        <source>User&apos;s username who is typing</source>
+        <translation>Nazwa użytkownika, który pisze</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="60"></location>
-        <source>User's nickname who set question mode</source>
-        <translation>Pseudonim użytkownika, który ustawił tryb pytań</translation>
+        <location filename="../utiltts.cpp" line="64"/>
+        <source>User&apos;s nickname who set question mode</source>
+        <translation>Nick użytkownika, który ustawił tryb pytania</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="60"></location>
-        <source>User's username who set question mode</source>
-        <translation>Nazwa użytkownika, który ustawił tryb pytań</translation>
+        <location filename="../utiltts.cpp" line="64"/>
+        <source>User&apos;s username who set question mode</source>
+        <translation>Nazwa użytkownika, który ustawił tryb pytania</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="65"></location>
-        <location filename="../utiltts.cpp" line="66"></location>
-        <location filename="../utiltts.cpp" line="67"></location>
-        <location filename="../utiltts.cpp" line="68"></location>
-        <location filename="../utiltts.cpp" line="69"></location>
-        <location filename="../utiltts.cpp" line="70"></location>
-        <location filename="../utiltts.cpp" line="71"></location>
-        <location filename="../utiltts.cpp" line="72"></location>
-        <location filename="../utiltts.cpp" line="73"></location>
-        <location filename="../utiltts.cpp" line="74"></location>
-        <location filename="../utiltts.cpp" line="75"></location>
-        <location filename="../utiltts.cpp" line="76"></location>
-        <location filename="../utiltts.cpp" line="77"></location>
-        <location filename="../utiltts.cpp" line="78"></location>
-        <location filename="../utiltts.cpp" line="79"></location>
-        <location filename="../utiltts.cpp" line="80"></location>
-        <location filename="../utiltts.cpp" line="81"></location>
-        <location filename="../utiltts.cpp" line="82"></location>
-        <location filename="../utiltts.cpp" line="83"></location>
+        <location filename="../utiltts.cpp" line="69"/>
+        <location filename="../utiltts.cpp" line="70"/>
+        <location filename="../utiltts.cpp" line="71"/>
+        <location filename="../utiltts.cpp" line="72"/>
+        <location filename="../utiltts.cpp" line="73"/>
+        <location filename="../utiltts.cpp" line="74"/>
+        <location filename="../utiltts.cpp" line="75"/>
+        <location filename="../utiltts.cpp" line="76"/>
+        <location filename="../utiltts.cpp" line="77"/>
+        <location filename="../utiltts.cpp" line="78"/>
+        <location filename="../utiltts.cpp" line="79"/>
+        <location filename="../utiltts.cpp" line="80"/>
+        <location filename="../utiltts.cpp" line="81"/>
+        <location filename="../utiltts.cpp" line="82"/>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
+        <location filename="../utiltts.cpp" line="85"/>
+        <location filename="../utiltts.cpp" line="86"/>
+        <location filename="../utiltts.cpp" line="87"/>
         <source>User concerns by change</source>
-        <translation>Obawy użytkowników według zmian</translation>
+        <translation>Nick użytkownika, którego dotyczy zmiana</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="65"></location>
-        <location filename="../utiltts.cpp" line="66"></location>
-        <location filename="../utiltts.cpp" line="67"></location>
-        <location filename="../utiltts.cpp" line="68"></location>
-        <location filename="../utiltts.cpp" line="69"></location>
-        <location filename="../utiltts.cpp" line="70"></location>
-        <location filename="../utiltts.cpp" line="71"></location>
-        <location filename="../utiltts.cpp" line="72"></location>
-        <location filename="../utiltts.cpp" line="73"></location>
-        <location filename="../utiltts.cpp" line="74"></location>
-        <location filename="../utiltts.cpp" line="75"></location>
-        <location filename="../utiltts.cpp" line="76"></location>
-        <location filename="../utiltts.cpp" line="77"></location>
-        <location filename="../utiltts.cpp" line="78"></location>
+        <location filename="../utiltts.cpp" line="69"/>
+        <location filename="../utiltts.cpp" line="70"/>
+        <location filename="../utiltts.cpp" line="71"/>
+        <location filename="../utiltts.cpp" line="72"/>
+        <location filename="../utiltts.cpp" line="73"/>
+        <location filename="../utiltts.cpp" line="74"/>
+        <location filename="../utiltts.cpp" line="75"/>
+        <location filename="../utiltts.cpp" line="76"/>
+        <location filename="../utiltts.cpp" line="77"/>
+        <location filename="../utiltts.cpp" line="78"/>
+        <location filename="../utiltts.cpp" line="79"/>
+        <location filename="../utiltts.cpp" line="80"/>
+        <location filename="../utiltts.cpp" line="81"/>
+        <location filename="../utiltts.cpp" line="82"/>
         <source>Subscription type</source>
-        <translation>Typ subskrypcji</translation>
+        <translation>Typ usługi</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="65"></location>
-        <location filename="../utiltts.cpp" line="66"></location>
-        <location filename="../utiltts.cpp" line="67"></location>
-        <location filename="../utiltts.cpp" line="68"></location>
-        <location filename="../utiltts.cpp" line="69"></location>
-        <location filename="../utiltts.cpp" line="70"></location>
-        <location filename="../utiltts.cpp" line="71"></location>
-        <location filename="../utiltts.cpp" line="72"></location>
-        <location filename="../utiltts.cpp" line="73"></location>
-        <location filename="../utiltts.cpp" line="74"></location>
-        <location filename="../utiltts.cpp" line="75"></location>
-        <location filename="../utiltts.cpp" line="76"></location>
-        <location filename="../utiltts.cpp" line="77"></location>
-        <location filename="../utiltts.cpp" line="78"></location>
+        <location filename="../utiltts.cpp" line="69"/>
+        <location filename="../utiltts.cpp" line="70"/>
+        <location filename="../utiltts.cpp" line="71"/>
+        <location filename="../utiltts.cpp" line="72"/>
+        <location filename="../utiltts.cpp" line="73"/>
+        <location filename="../utiltts.cpp" line="74"/>
+        <location filename="../utiltts.cpp" line="75"/>
+        <location filename="../utiltts.cpp" line="76"/>
+        <location filename="../utiltts.cpp" line="77"/>
+        <location filename="../utiltts.cpp" line="78"/>
+        <location filename="../utiltts.cpp" line="79"/>
+        <location filename="../utiltts.cpp" line="80"/>
+        <location filename="../utiltts.cpp" line="81"/>
+        <location filename="../utiltts.cpp" line="82"/>
         <source>Subscription state</source>
-        <translation>Stan subskrypcji</translation>
+        <translation>Stan usługi</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="65"></location>
-        <location filename="../utiltts.cpp" line="66"></location>
-        <location filename="../utiltts.cpp" line="67"></location>
-        <location filename="../utiltts.cpp" line="68"></location>
-        <location filename="../utiltts.cpp" line="69"></location>
-        <location filename="../utiltts.cpp" line="70"></location>
-        <location filename="../utiltts.cpp" line="71"></location>
-        <location filename="../utiltts.cpp" line="72"></location>
-        <location filename="../utiltts.cpp" line="73"></location>
-        <location filename="../utiltts.cpp" line="74"></location>
-        <location filename="../utiltts.cpp" line="75"></location>
-        <location filename="../utiltts.cpp" line="76"></location>
-        <location filename="../utiltts.cpp" line="77"></location>
-        <location filename="../utiltts.cpp" line="78"></location>
+        <location filename="../utiltts.cpp" line="69"/>
+        <location filename="../utiltts.cpp" line="70"/>
+        <location filename="../utiltts.cpp" line="71"/>
+        <location filename="../utiltts.cpp" line="72"/>
+        <location filename="../utiltts.cpp" line="73"/>
+        <location filename="../utiltts.cpp" line="74"/>
+        <location filename="../utiltts.cpp" line="75"/>
+        <location filename="../utiltts.cpp" line="76"/>
+        <location filename="../utiltts.cpp" line="77"/>
+        <location filename="../utiltts.cpp" line="78"/>
+        <location filename="../utiltts.cpp" line="79"/>
+        <location filename="../utiltts.cpp" line="80"/>
+        <location filename="../utiltts.cpp" line="81"/>
+        <location filename="../utiltts.cpp" line="82"/>
         <source>Subscription change</source>
-        <translation>Zmiana subskrypcji</translation>
+        <translation>Informacje o zmienianych usługach</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="65"></location>
-        <location filename="../utiltts.cpp" line="66"></location>
-        <location filename="../utiltts.cpp" line="67"></location>
-        <location filename="../utiltts.cpp" line="68"></location>
-        <location filename="../utiltts.cpp" line="69"></location>
-        <location filename="../utiltts.cpp" line="70"></location>
-        <location filename="../utiltts.cpp" line="71"></location>
-        <location filename="../utiltts.cpp" line="72"></location>
-        <location filename="../utiltts.cpp" line="73"></location>
-        <location filename="../utiltts.cpp" line="74"></location>
-        <location filename="../utiltts.cpp" line="75"></location>
-        <location filename="../utiltts.cpp" line="76"></location>
-        <location filename="../utiltts.cpp" line="77"></location>
-        <location filename="../utiltts.cpp" line="78"></location>
-        <source>User's username concerns by change</source>
-        <translation>Problemy z nazwą użytkownika po zmianie</translation>
+        <location filename="../utiltts.cpp" line="69"/>
+        <location filename="../utiltts.cpp" line="70"/>
+        <location filename="../utiltts.cpp" line="71"/>
+        <location filename="../utiltts.cpp" line="72"/>
+        <location filename="../utiltts.cpp" line="73"/>
+        <location filename="../utiltts.cpp" line="74"/>
+        <location filename="../utiltts.cpp" line="75"/>
+        <location filename="../utiltts.cpp" line="76"/>
+        <location filename="../utiltts.cpp" line="77"/>
+        <location filename="../utiltts.cpp" line="78"/>
+        <location filename="../utiltts.cpp" line="79"/>
+        <location filename="../utiltts.cpp" line="80"/>
+        <location filename="../utiltts.cpp" line="81"/>
+        <location filename="../utiltts.cpp" line="82"/>
+        <source>User&apos;s username concerns by change</source>
+        <translation>Nazwa użytkownika, którego dotyczy zmiana</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="79"></location>
-        <location filename="../utiltts.cpp" line="80"></location>
-        <location filename="../utiltts.cpp" line="81"></location>
-        <location filename="../utiltts.cpp" line="82"></location>
-        <location filename="../utiltts.cpp" line="83"></location>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
+        <location filename="../utiltts.cpp" line="85"/>
+        <location filename="../utiltts.cpp" line="86"/>
+        <location filename="../utiltts.cpp" line="87"/>
         <source>Transmission type</source>
         <translation>Typ transmisji</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="79"></location>
-        <location filename="../utiltts.cpp" line="80"></location>
-        <location filename="../utiltts.cpp" line="81"></location>
-        <location filename="../utiltts.cpp" line="82"></location>
-        <location filename="../utiltts.cpp" line="83"></location>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
+        <location filename="../utiltts.cpp" line="85"/>
+        <location filename="../utiltts.cpp" line="86"/>
+        <location filename="../utiltts.cpp" line="87"/>
         <source>Transmission state</source>
         <translation>Stan transmisji</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="79"></location>
-        <location filename="../utiltts.cpp" line="80"></location>
-        <location filename="../utiltts.cpp" line="81"></location>
-        <location filename="../utiltts.cpp" line="82"></location>
-        <location filename="../utiltts.cpp" line="83"></location>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
+        <location filename="../utiltts.cpp" line="85"/>
+        <location filename="../utiltts.cpp" line="86"/>
+        <location filename="../utiltts.cpp" line="87"/>
         <source>Classroom transmission authorization change</source>
-        <translation>Zmiana autoryzacji transmisji w pokoju klasowym</translation>
+        <translation>Zmiana uprawnień do nadawania w kanale kontrolowanym</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="84"></location>
-        <location filename="../utiltts.cpp" line="85"></location>
+        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>File name</source>
         <translation>Nazwa pliku</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="84"></location>
-        <source>User's nickname who added the file</source>
-        <translation>Pseudonim użytkownika, który dodał plik</translation>
+        <location filename="../utiltts.cpp" line="88"/>
+        <source>User&apos;s nickname who added the file</source>
+        <translation>Nick użytkownika, który dodał plik</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="84"></location>
+        <location filename="../utiltts.cpp" line="88"/>
         <source>File size</source>
         <translation>Rozmiar pliku</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="84"></location>
-        <source>User's username who added the file</source>
-        <translation>Nazwa użytkownika użytkownika, który dodał plik</translation>
+        <location filename="../utiltts.cpp" line="88"/>
+        <source>User&apos;s username who added the file</source>
+        <translation>Nazwa użytkownika, który dodał plik</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="85"></location>
-        <source>User's nickname who removed the file</source>
-        <translation>Ksywa użytkownika, który usunął plik</translation>
+        <location filename="../utiltts.cpp" line="89"/>
+        <source>User&apos;s nickname who removed the file</source>
+        <translation>Nick użytkownika, który usunął plik</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="85"></location>
-        <source>User's username who removed the file</source>
-        <translation>Nazwa użytkownika, usuwającego plik</translation>
+        <location filename="../utiltts.cpp" line="89"/>
+        <source>User&apos;s username who removed the file</source>
+        <translation>Nazwa użytkownika, który usunął plik</translation>
     </message>
 </context>
 <context>
     <name>UtilUI</name>
     <message>
-        <location filename="../settings.h" line="469"></location>
+        <location filename="../settings.h" line="476"/>
         <source>{user} has logged in</source>
-        <translation>{user} się zalogował</translation>
+        <translation>{user} loguje się</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="471"></location>
+        <location filename="../settings.h" line="478"/>
         <source>{user} has logged out</source>
-        <translation>{user} się wylogował</translation>
+        <translation>{user} wylogowuje się</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="473"></location>
+        <location filename="../settings.h" line="480"/>
         <source>{user} joined channel {channel}</source>
-        <translation>{user} dołączył do kanału {channel}</translation>
+        <translation>{user} wchodzi na kanał {channel}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="475"></location>
+        <location filename="../settings.h" line="482"/>
         <source>{user} left channel {channel}</source>
-        <translation>{user} opuścił kanał {channel}</translation>
+        <translation>{user} opuszcza kanał {channel}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="477"></location>
+        <location filename="../settings.h" line="484"/>
         <source>{user} joined channel</source>
-        <translation>{user} dołączył do kanału</translation>
+        <translation>Dołącza się {user}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="479"></location>
+        <location filename="../settings.h" line="486"/>
         <source>{user} left channel</source>
-        <translation>{user} opuścił kanał</translation>
+        <translation>Odchodzi {user}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="481"></location>
-        <source>Subscription "{type}" {state} for {user}</source>
-        <translation>Subskrybcja "{type}" {state} dla {user}</translation>
+        <location filename="../settings.h" line="488"/>
+        <source>Subscription &quot;{type}&quot; {state} for {user}</source>
+        <translation>Usługa „{type}” {state} dla {user}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="483"></location>
-        <source>Transmission "{type}" {state} for {user}</source>
-        <translation>Transmisja "{type}" {state} dla {user}</translation>
+        <location filename="../settings.h" line="490"/>
+        <source>Transmission &quot;{type}&quot; {state} for {user}</source>
+        <translation>Transmisja „{type}” {state} dla {user}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="485"></location>
+        <location filename="../settings.h" line="492"/>
         <source>File {filename} added by {user}</source>
-        <translation>Plik {filename} dodany przez {user}</translation>
+        <translation>{user} dodaje plik {filename}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="487"></location>
+        <location filename="../settings.h" line="494"/>
         <source>File {file} removed by {user}</source>
-        <translation>Plik {file} usunięty przez {user}</translation>
+        <translation>{user} usuwa plik {file}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="490"></location>
-        <location filename="../settings.h" line="494"></location>
+        <location filename="../settings.h" line="497"/>
+        <location filename="../settings.h" line="501"/>
         <source>{date} &lt;{user}&gt;
 {content}</source>
         <translation>{date} &lt;{user}&gt;
 {content}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="492"></location>
+        <location filename="../settings.h" line="499"/>
         <source>{date} &lt;{user}-&gt;BROADCAST&gt;
 {content}</source>
-        <translation>{date} &lt;{user}-&gt;TRANSMISJA&gt;
+        <translation>{date} &lt;{user}-&gt;ADMINISTRACYJNA&gt;
 {content}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="496"></location>
+        <location filename="../settings.h" line="503"/>
         <source>{date} * {content}</source>
         <translation>{date} * {content}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="498"></location>
+        <location filename="../settings.h" line="505"/>
         <source>{date} Server Name: {server}</source>
         <translation>{date} Nazwa serwera: {server}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="500"></location>
+        <location filename="../settings.h" line="507"/>
         <source>{date} Message of the day: {MOTD}</source>
-        <translation>{date} Wiadomość dnia: {MOTD}</translation>
+        <translation>{date} Wiadomość powitalna: {MOTD}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="502"></location>
+        <location filename="../settings.h" line="509"/>
         <source>{date} Joined channel: {channelpath}</source>
-        <translation>{date} dołączył do kanału: {channelpath}</translation>
+        <translation>{date} Dołączono do kanału: {channelpath}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="504"></location>
+        <location filename="../settings.h" line="511"/>
         <source>Topic: {channeltopic}</source>
         <translation>Temat: {channeltopic}</translation>
     </message>
     <message>
-        <location filename="../settings.h" line="506"></location>
+        <location filename="../settings.h" line="513"/>
         <source>Disk quota: {quota}</source>
-        <translation>Przydział dysku: {quota}</translation>
+        <translation>Miejsce na dysku: {quota}</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="193"></location>
-        <source>User's nickname who logged in</source>
-        <translation>Pseudonim użytkownika, który się zalogował</translation>
+        <location filename="../utilui.cpp" line="201"/>
+        <source>User&apos;s nickname who logged in</source>
+        <translation>Nick użytkownika, który się zalogował</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="193"></location>
-        <location filename="../utilui.cpp" line="194"></location>
-        <location filename="../utilui.cpp" line="195"></location>
-        <location filename="../utilui.cpp" line="196"></location>
-        <source>Server's name from which event was emited</source>
-        <translation>Nazwa serwera, z którego zostało wyemitowane zdarzenie</translation>
+        <location filename="../utilui.cpp" line="201"/>
+        <location filename="../utilui.cpp" line="202"/>
+        <location filename="../utilui.cpp" line="203"/>
+        <location filename="../utilui.cpp" line="204"/>
+        <source>Server&apos;s name from which event was emited</source>
+        <translation>Nazwa serwera, na którym wystąpiło zdarzenie</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="193"></location>
-        <source>User's username who logged in</source>
-        <translation>Nazwa użytkownika, logującego się</translation>
+        <location filename="../utilui.cpp" line="201"/>
+        <source>User&apos;s username who logged in</source>
+        <translation>Nazwa użytkownika, który się zalogował</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="194"></location>
-        <source>User's nickname who logged out</source>
-        <translation>Pseudonim użytkownika, który się wylogował</translation>
+        <location filename="../utilui.cpp" line="202"/>
+        <source>User&apos;s nickname who logged out</source>
+        <translation>Nick użytkownika, który się wylogował</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="194"></location>
-        <source>User's username who logged out</source>
-        <translation>Nazwa użytkownika, wylogowującego się</translation>
+        <location filename="../utilui.cpp" line="202"/>
+        <source>User&apos;s username who logged out</source>
+        <translation>Nazwa użytkownika, który się wylogował</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="195"></location>
-        <location filename="../utilui.cpp" line="197"></location>
-        <source>User's nickname who joined channel</source>
-        <translation>Ksywa użytkownika, który dołączył do kanału</translation>
+        <location filename="../utilui.cpp" line="203"/>
+        <location filename="../utilui.cpp" line="205"/>
+        <source>User&apos;s nickname who joined channel</source>
+        <translation>Nick użytkownika, który dołączył do kanału</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="195"></location>
-        <source>Channel's name joined by user</source>
+        <location filename="../utilui.cpp" line="203"/>
+        <source>Channel&apos;s name joined by user</source>
         <translation>Nazwa kanału, do którego dołączył użytkownik</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="195"></location>
-        <location filename="../utilui.cpp" line="197"></location>
-        <source>User's username who joined channel</source>
-        <translation>Nazwa użytkownika, dołączającego do kanału</translation>
+        <location filename="../utilui.cpp" line="203"/>
+        <location filename="../utilui.cpp" line="205"/>
+        <source>User&apos;s username who joined channel</source>
+        <translation>Nazwa użytkownika, który dołączył do kanału</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="196"></location>
-        <location filename="../utilui.cpp" line="198"></location>
-        <source>User's nickname who left channel</source>
-        <translation>Pseudonim użytkownika, który opuścił kanał</translation>
+        <location filename="../utilui.cpp" line="204"/>
+        <location filename="../utilui.cpp" line="206"/>
+        <source>User&apos;s nickname who left channel</source>
+        <translation>Nick użytkownika, który opuścił kanał</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="196"></location>
-        <source>Channel's name left by user</source>
-        <translation>Nazwa kanału, opuszczonego przez użytkownika</translation>
+        <location filename="../utilui.cpp" line="204"/>
+        <source>Channel&apos;s name left by user</source>
+        <translation>Nazwa kanału, który opuścił użytkownik</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="196"></location>
-        <location filename="../utilui.cpp" line="198"></location>
-        <source>User's username who left channel</source>
-        <translation>Nazwa użytkownika, opuszczającego kanał</translation>
+        <location filename="../utilui.cpp" line="204"/>
+        <location filename="../utilui.cpp" line="206"/>
+        <source>User&apos;s username who left channel</source>
+        <translation>Nazwa użytkownika, który opuścił kanał</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="199"></location>
-        <location filename="../utilui.cpp" line="200"></location>
-        <location filename="../utilui.cpp" line="201"></location>
-        <location filename="../utilui.cpp" line="202"></location>
-        <location filename="../utilui.cpp" line="203"></location>
-        <location filename="../utilui.cpp" line="204"></location>
-        <location filename="../utilui.cpp" line="205"></location>
-        <location filename="../utilui.cpp" line="206"></location>
-        <location filename="../utilui.cpp" line="207"></location>
-        <location filename="../utilui.cpp" line="208"></location>
-        <location filename="../utilui.cpp" line="209"></location>
-        <location filename="../utilui.cpp" line="210"></location>
-        <location filename="../utilui.cpp" line="211"></location>
-        <location filename="../utilui.cpp" line="212"></location>
-        <location filename="../utilui.cpp" line="213"></location>
-        <location filename="../utilui.cpp" line="214"></location>
-        <location filename="../utilui.cpp" line="215"></location>
-        <location filename="../utilui.cpp" line="216"></location>
-        <location filename="../utilui.cpp" line="217"></location>
+        <location filename="../utilui.cpp" line="207"/>
+        <location filename="../utilui.cpp" line="208"/>
+        <location filename="../utilui.cpp" line="209"/>
+        <location filename="../utilui.cpp" line="210"/>
+        <location filename="../utilui.cpp" line="211"/>
+        <location filename="../utilui.cpp" line="212"/>
+        <location filename="../utilui.cpp" line="213"/>
+        <location filename="../utilui.cpp" line="214"/>
+        <location filename="../utilui.cpp" line="215"/>
+        <location filename="../utilui.cpp" line="216"/>
+        <location filename="../utilui.cpp" line="217"/>
+        <location filename="../utilui.cpp" line="218"/>
+        <location filename="../utilui.cpp" line="219"/>
+        <location filename="../utilui.cpp" line="220"/>
+        <location filename="../utilui.cpp" line="221"/>
+        <location filename="../utilui.cpp" line="222"/>
+        <location filename="../utilui.cpp" line="223"/>
+        <location filename="../utilui.cpp" line="224"/>
+        <location filename="../utilui.cpp" line="225"/>
         <source>User concerns by change</source>
-        <translation>Obawy użytkowników według zmian</translation>
+        <translation>Nick użytkownika, którego dotyczy zmiana</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="199"></location>
-        <location filename="../utilui.cpp" line="200"></location>
-        <location filename="../utilui.cpp" line="201"></location>
-        <location filename="../utilui.cpp" line="202"></location>
-        <location filename="../utilui.cpp" line="203"></location>
-        <location filename="../utilui.cpp" line="204"></location>
-        <location filename="../utilui.cpp" line="205"></location>
-        <location filename="../utilui.cpp" line="206"></location>
-        <location filename="../utilui.cpp" line="207"></location>
-        <location filename="../utilui.cpp" line="208"></location>
-        <location filename="../utilui.cpp" line="209"></location>
-        <location filename="../utilui.cpp" line="210"></location>
-        <location filename="../utilui.cpp" line="211"></location>
-        <location filename="../utilui.cpp" line="212"></location>
+        <location filename="../utilui.cpp" line="207"/>
+        <location filename="../utilui.cpp" line="208"/>
+        <location filename="../utilui.cpp" line="209"/>
+        <location filename="../utilui.cpp" line="210"/>
+        <location filename="../utilui.cpp" line="211"/>
+        <location filename="../utilui.cpp" line="212"/>
+        <location filename="../utilui.cpp" line="213"/>
+        <location filename="../utilui.cpp" line="214"/>
+        <location filename="../utilui.cpp" line="215"/>
+        <location filename="../utilui.cpp" line="216"/>
+        <location filename="../utilui.cpp" line="217"/>
+        <location filename="../utilui.cpp" line="218"/>
+        <location filename="../utilui.cpp" line="219"/>
+        <location filename="../utilui.cpp" line="220"/>
         <source>Subscription type</source>
-        <translation>Typ subskrypcji</translation>
+        <translation>Typ usługi</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="199"></location>
-        <location filename="../utilui.cpp" line="200"></location>
-        <location filename="../utilui.cpp" line="201"></location>
-        <location filename="../utilui.cpp" line="202"></location>
-        <location filename="../utilui.cpp" line="203"></location>
-        <location filename="../utilui.cpp" line="204"></location>
-        <location filename="../utilui.cpp" line="205"></location>
-        <location filename="../utilui.cpp" line="206"></location>
-        <location filename="../utilui.cpp" line="207"></location>
-        <location filename="../utilui.cpp" line="208"></location>
-        <location filename="../utilui.cpp" line="209"></location>
-        <location filename="../utilui.cpp" line="210"></location>
-        <location filename="../utilui.cpp" line="211"></location>
-        <location filename="../utilui.cpp" line="212"></location>
+        <location filename="../utilui.cpp" line="207"/>
+        <location filename="../utilui.cpp" line="208"/>
+        <location filename="../utilui.cpp" line="209"/>
+        <location filename="../utilui.cpp" line="210"/>
+        <location filename="../utilui.cpp" line="211"/>
+        <location filename="../utilui.cpp" line="212"/>
+        <location filename="../utilui.cpp" line="213"/>
+        <location filename="../utilui.cpp" line="214"/>
+        <location filename="../utilui.cpp" line="215"/>
+        <location filename="../utilui.cpp" line="216"/>
+        <location filename="../utilui.cpp" line="217"/>
+        <location filename="../utilui.cpp" line="218"/>
+        <location filename="../utilui.cpp" line="219"/>
+        <location filename="../utilui.cpp" line="220"/>
         <source>Subscription state</source>
-        <translation>Stan subskrypcji</translation>
+        <translation>Stan usługi</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="199"></location>
-        <location filename="../utilui.cpp" line="200"></location>
-        <location filename="../utilui.cpp" line="201"></location>
-        <location filename="../utilui.cpp" line="202"></location>
-        <location filename="../utilui.cpp" line="203"></location>
-        <location filename="../utilui.cpp" line="204"></location>
-        <location filename="../utilui.cpp" line="205"></location>
-        <location filename="../utilui.cpp" line="206"></location>
-        <location filename="../utilui.cpp" line="207"></location>
-        <location filename="../utilui.cpp" line="208"></location>
-        <location filename="../utilui.cpp" line="209"></location>
-        <location filename="../utilui.cpp" line="210"></location>
-        <location filename="../utilui.cpp" line="211"></location>
-        <location filename="../utilui.cpp" line="212"></location>
+        <location filename="../utilui.cpp" line="207"/>
+        <location filename="../utilui.cpp" line="208"/>
+        <location filename="../utilui.cpp" line="209"/>
+        <location filename="../utilui.cpp" line="210"/>
+        <location filename="../utilui.cpp" line="211"/>
+        <location filename="../utilui.cpp" line="212"/>
+        <location filename="../utilui.cpp" line="213"/>
+        <location filename="../utilui.cpp" line="214"/>
+        <location filename="../utilui.cpp" line="215"/>
+        <location filename="../utilui.cpp" line="216"/>
+        <location filename="../utilui.cpp" line="217"/>
+        <location filename="../utilui.cpp" line="218"/>
+        <location filename="../utilui.cpp" line="219"/>
+        <location filename="../utilui.cpp" line="220"/>
         <source>Subscription change</source>
-        <translation>Zmiana subskrypcji</translation>
+        <translation>Informacje o zmienianych usługach</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="199"></location>
-        <location filename="../utilui.cpp" line="200"></location>
-        <location filename="../utilui.cpp" line="201"></location>
-        <location filename="../utilui.cpp" line="202"></location>
-        <location filename="../utilui.cpp" line="203"></location>
-        <location filename="../utilui.cpp" line="204"></location>
-        <location filename="../utilui.cpp" line="205"></location>
-        <location filename="../utilui.cpp" line="206"></location>
-        <location filename="../utilui.cpp" line="207"></location>
-        <location filename="../utilui.cpp" line="208"></location>
-        <location filename="../utilui.cpp" line="209"></location>
-        <location filename="../utilui.cpp" line="210"></location>
-        <location filename="../utilui.cpp" line="211"></location>
-        <location filename="../utilui.cpp" line="212"></location>
-        <source>User's username concerns by change</source>
-        <translation>Problemy z nazwą użytkownika po zmianie</translation>
+        <location filename="../utilui.cpp" line="207"/>
+        <location filename="../utilui.cpp" line="208"/>
+        <location filename="../utilui.cpp" line="209"/>
+        <location filename="../utilui.cpp" line="210"/>
+        <location filename="../utilui.cpp" line="211"/>
+        <location filename="../utilui.cpp" line="212"/>
+        <location filename="../utilui.cpp" line="213"/>
+        <location filename="../utilui.cpp" line="214"/>
+        <location filename="../utilui.cpp" line="215"/>
+        <location filename="../utilui.cpp" line="216"/>
+        <location filename="../utilui.cpp" line="217"/>
+        <location filename="../utilui.cpp" line="218"/>
+        <location filename="../utilui.cpp" line="219"/>
+        <location filename="../utilui.cpp" line="220"/>
+        <source>User&apos;s username concerns by change</source>
+        <translation>Nazwa użytkownika, którego dotyczy zmiana</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="213"></location>
-        <location filename="../utilui.cpp" line="214"></location>
-        <location filename="../utilui.cpp" line="215"></location>
-        <location filename="../utilui.cpp" line="216"></location>
-        <location filename="../utilui.cpp" line="217"></location>
+        <location filename="../utilui.cpp" line="221"/>
+        <location filename="../utilui.cpp" line="222"/>
+        <location filename="../utilui.cpp" line="223"/>
+        <location filename="../utilui.cpp" line="224"/>
+        <location filename="../utilui.cpp" line="225"/>
         <source>Transmission type</source>
         <translation>Typ transmisji</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="213"></location>
-        <location filename="../utilui.cpp" line="214"></location>
-        <location filename="../utilui.cpp" line="215"></location>
-        <location filename="../utilui.cpp" line="216"></location>
-        <location filename="../utilui.cpp" line="217"></location>
+        <location filename="../utilui.cpp" line="221"/>
+        <location filename="../utilui.cpp" line="222"/>
+        <location filename="../utilui.cpp" line="223"/>
+        <location filename="../utilui.cpp" line="224"/>
+        <location filename="../utilui.cpp" line="225"/>
         <source>Transmission state</source>
         <translation>Stan transmisji</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="213"></location>
-        <location filename="../utilui.cpp" line="214"></location>
-        <location filename="../utilui.cpp" line="215"></location>
-        <location filename="../utilui.cpp" line="216"></location>
-        <location filename="../utilui.cpp" line="217"></location>
+        <location filename="../utilui.cpp" line="221"/>
+        <location filename="../utilui.cpp" line="222"/>
+        <location filename="../utilui.cpp" line="223"/>
+        <location filename="../utilui.cpp" line="224"/>
+        <location filename="../utilui.cpp" line="225"/>
         <source>Classroom transmission authorization change</source>
-        <translation>Zmiana autoryzacji transmisji w pokoju klasowym</translation>
+        <translation>Zmiana uprawnień do nadawania w kanale kontrolowanym</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="218"></location>
-        <location filename="../utilui.cpp" line="219"></location>
+        <location filename="../utilui.cpp" line="226"/>
+        <location filename="../utilui.cpp" line="227"/>
         <source>File name</source>
         <translation>Nazwa pliku</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="218"></location>
-        <source>User's nickname who added the file</source>
-        <translation>Ksywa użytkownika, który dodał plik</translation>
+        <location filename="../utilui.cpp" line="226"/>
+        <source>User&apos;s nickname who added the file</source>
+        <translation>Nick użytkownika, który dodał plik</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="218"></location>
+        <location filename="../utilui.cpp" line="226"/>
         <source>File size</source>
         <translation>Rozmiar pliku</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="218"></location>
-        <source>User's username who added the file</source>
-        <translation>Nazwa użytkownika, dodającego plik</translation>
+        <location filename="../utilui.cpp" line="226"/>
+        <source>User&apos;s username who added the file</source>
+        <translation>Nazwa użytkownika, który dodał plik</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="219"></location>
-        <source>User's nickname who removed the file</source>
-        <translation>Ksywa użytkownika, który usunął plik</translation>
+        <location filename="../utilui.cpp" line="227"/>
+        <source>User&apos;s nickname who removed the file</source>
+        <translation>Nick użytkownika, który usunął plik</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="219"></location>
-        <source>User's username who removed the file</source>
-        <translation>Nazwa użytkownika, usuwającego plik</translation>
+        <location filename="../utilui.cpp" line="227"/>
+        <source>User&apos;s username who removed the file</source>
+        <translation>Nazwa użytkownika, który usunął plik</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="228"></location>
-        <location filename="../utilui.cpp" line="229"></location>
-        <location filename="../utilui.cpp" line="230"></location>
-        <location filename="../utilui.cpp" line="231"></location>
+        <location filename="../utilui.cpp" line="236"/>
+        <location filename="../utilui.cpp" line="237"/>
+        <location filename="../utilui.cpp" line="238"/>
+        <location filename="../utilui.cpp" line="239"/>
         <source>Message date</source>
         <translation>Data wiadomości</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="228"></location>
-        <location filename="../utilui.cpp" line="229"></location>
-        <location filename="../utilui.cpp" line="230"></location>
-        <source>Sender's nickname</source>
-        <translation>Ksywa nadawcy</translation>
+        <location filename="../utilui.cpp" line="236"/>
+        <location filename="../utilui.cpp" line="237"/>
+        <location filename="../utilui.cpp" line="238"/>
+        <source>Sender&apos;s nickname</source>
+        <translation>Nick nadawcy</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="228"></location>
-        <location filename="../utilui.cpp" line="229"></location>
-        <location filename="../utilui.cpp" line="230"></location>
-        <location filename="../utilui.cpp" line="231"></location>
+        <location filename="../utilui.cpp" line="236"/>
+        <location filename="../utilui.cpp" line="237"/>
+        <location filename="../utilui.cpp" line="238"/>
+        <location filename="../utilui.cpp" line="239"/>
         <source>Message content</source>
         <translation>Treść wiadomości</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="232"></location>
-        <location filename="../utilui.cpp" line="233"></location>
-        <location filename="../utilui.cpp" line="234"></location>
-        <location filename="../utilui.cpp" line="235"></location>
-        <location filename="../utilui.cpp" line="236"></location>
+        <location filename="../utilui.cpp" line="240"/>
+        <location filename="../utilui.cpp" line="241"/>
+        <location filename="../utilui.cpp" line="242"/>
+        <location filename="../utilui.cpp" line="243"/>
+        <location filename="../utilui.cpp" line="244"/>
         <source>Date</source>
         <translation>Data</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="232"></location>
+        <location filename="../utilui.cpp" line="240"/>
         <source>Server name</source>
         <translation>Nazwa serwera</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="233"></location>
-        <source>Server's Message of the Day</source>
-        <translation>Wiadomość dnia serwera</translation>
+        <location filename="../utilui.cpp" line="241"/>
+        <source>Server&apos;s Message of the Day</source>
+        <translation>Wiadomość powitalna serwera</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="234"></location>
-        <location filename="../utilui.cpp" line="235"></location>
-        <location filename="../utilui.cpp" line="236"></location>
+        <location filename="../utilui.cpp" line="242"/>
+        <location filename="../utilui.cpp" line="243"/>
+        <location filename="../utilui.cpp" line="244"/>
         <source>Channel Path</source>
         <translation>Ścieżka kanału</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="234"></location>
-        <location filename="../utilui.cpp" line="235"></location>
-        <location filename="../utilui.cpp" line="236"></location>
+        <location filename="../utilui.cpp" line="242"/>
+        <location filename="../utilui.cpp" line="243"/>
+        <location filename="../utilui.cpp" line="244"/>
         <source>Channel Name</source>
         <translation>Nazwa kanału</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="234"></location>
-        <location filename="../utilui.cpp" line="235"></location>
-        <location filename="../utilui.cpp" line="236"></location>
+        <location filename="../utilui.cpp" line="242"/>
+        <location filename="../utilui.cpp" line="243"/>
+        <location filename="../utilui.cpp" line="244"/>
         <source>Channel Topic</source>
         <translation>Temat kanału</translation>
     </message>
     <message>
-        <location filename="../utilui.cpp" line="234"></location>
-        <location filename="../utilui.cpp" line="235"></location>
-        <location filename="../utilui.cpp" line="236"></location>
+        <location filename="../utilui.cpp" line="242"/>
+        <location filename="../utilui.cpp" line="243"/>
+        <location filename="../utilui.cpp" line="244"/>
         <source>Disk Quota</source>
-        <translation>Przydział miejsca na dysku</translation>
+        <translation>Miejsce na dysku</translation>
     </message>
 </context>
 <context>
     <name>VideoGridWidget</name>
     <message>
-        <location filename="../videogridwidget.cpp" line="29"></location>
+        <location filename="../videogridwidget.cpp" line="29"/>
         <source>No active video sessions</source>
         <translation>Brak aktywnych sesji wideo</translation>
     </message>
@@ -10178,117 +10417,117 @@ Usuń opublikowane konto użytkownika, aby wyrejestrować serwer.</translation>
 <context>
     <name>VideoTextDlg</name>
     <message>
-        <location filename="../videotext.ui" line="14"></location>
+        <location filename="../videotext.ui" line="14"/>
         <source>Video Source Text Box</source>
-        <translation>Okienko tekstowe źródła wideo</translation>
+        <translation>Informacje o nadawcy w oknie wideo</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="24"></location>
+        <location filename="../videotext.ui" line="24"/>
         <source>Text to Show</source>
         <translation>Pokazywany tekst</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="30"></location>
+        <location filename="../videotext.ui" line="30"/>
         <source>Show nickname</source>
         <translation>Pokaż nick</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="40"></location>
+        <location filename="../videotext.ui" line="40"/>
         <source>Show username</source>
         <translation>Pokaż nazwę użytkownika</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="47"></location>
+        <location filename="../videotext.ui" line="47"/>
         <source>Show status text</source>
         <translation>Pokaż status</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="57"></location>
+        <location filename="../videotext.ui" line="57"/>
         <source>Text Position</source>
         <translation>Pozycja tekstu</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="63"></location>
+        <location filename="../videotext.ui" line="63"/>
         <source>Top-Left</source>
-        <translation>Lewy górny</translation>
+        <translation>Lewy górny róg</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="70"></location>
+        <location filename="../videotext.ui" line="70"/>
         <source>Bottom-Left</source>
-        <translation>Lewy dolny</translation>
+        <translation>Lewy dolny róg</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="80"></location>
+        <location filename="../videotext.ui" line="80"/>
         <source>Top-Right</source>
-        <translation>Prawy górny</translation>
+        <translation>Prawy górny róg</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="90"></location>
+        <location filename="../videotext.ui" line="90"/>
         <source>Bottom-Right</source>
-        <translation>Prawy dolny</translation>
+        <translation>Prawy dolny róg</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="105"></location>
+        <location filename="../videotext.ui" line="105"/>
         <source>Text Appearance</source>
         <translation>Wygląd tekstu</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="111"></location>
-        <location filename="../videotext.ui" line="124"></location>
+        <location filename="../videotext.ui" line="111"/>
+        <location filename="../videotext.ui" line="124"/>
         <source>Font color</source>
         <translation>Kolor czcionki</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="121"></location>
-        <location filename="../videotext.ui" line="141"></location>
+        <location filename="../videotext.ui" line="121"/>
+        <location filename="../videotext.ui" line="141"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="131"></location>
-        <location filename="../videotext.ui" line="144"></location>
+        <location filename="../videotext.ui" line="131"/>
+        <location filename="../videotext.ui" line="144"/>
         <source>Background color</source>
         <translation>Kolor tła</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="151"></location>
+        <location filename="../videotext.ui" line="151"/>
         <source>Width in percent</source>
         <translation>Szerokość w procentach</translation>
     </message>
     <message>
-        <location filename="../videotext.ui" line="180"></location>
+        <location filename="../videotext.ui" line="180"/>
         <source>Height in percent</source>
         <translation>Wysokość w procentach</translation>
     </message>
     <message>
-        <location filename="../videotextdlg.cpp" line="35"></location>
+        <location filename="../videotextdlg.cpp" line="35"/>
         <source>&amp;OK</source>
         <translation>&amp;OK</translation>
     </message>
     <message>
-        <location filename="../videotextdlg.cpp" line="36"></location>
+        <location filename="../videotextdlg.cpp" line="36"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Anuluj</translation>
     </message>
     <message>
-        <location filename="../videotextdlg.cpp" line="37"></location>
+        <location filename="../videotextdlg.cpp" line="37"/>
         <source>Video window settings</source>
         <translation>Ustawienia okna wideo</translation>
     </message>
     <message>
-        <location filename="../videotextdlg.cpp" line="183"></location>
+        <location filename="../videotextdlg.cpp" line="183"/>
         <source>Nickname</source>
-        <translation>Ksywa</translation>
+        <translation>Nick</translation>
     </message>
     <message>
-        <location filename="../videotextdlg.cpp" line="186"></location>
+        <location filename="../videotextdlg.cpp" line="186"/>
         <source>Username</source>
         <translation>Nazwa użytkownika</translation>
     </message>
     <message>
-        <location filename="../videotextdlg.cpp" line="189"></location>
+        <location filename="../videotextdlg.cpp" line="189"/>
         <source>Status message</source>
-        <translation>Opis</translation>
+        <translation>Status</translation>
     </message>
 </context>
 </TS>

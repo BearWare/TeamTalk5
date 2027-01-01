@@ -24,7 +24,7 @@
 #if !defined(STREAMHANDLER_H)
 #define STREAMHANDLER_H
 
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 #include "teamtalk/TTAssert.h"
 
 #include <ace/Event_Handler.h>
@@ -33,6 +33,7 @@
 #include <ace/Null_Mutex.h>
 #include <ace/Reactor.h>
 #include <ace/Svc_Handler.h>
+#include <ace/Synch_Traits.h>
 #include <ace/Thread_Manager.h>
 
 #if defined(ENABLE_ENCRYPTION)
@@ -40,14 +41,13 @@
 #include <ace/SSL/SSL_SOCK_Stream.h>
 #include <map>
 #else
-#include <ace/SOCK_Stream.h>
 #include <ace/SOCK_Acceptor.h>
+#include <ace/SOCK_Stream.h>
 #endif
 
 #include <cerrno>
 #include <cstddef>
 #include <cstdlib>
-#include <memory>
 #include <vector>
 
 template < typename STREAMHANDLER >
@@ -69,7 +69,7 @@ class StreamHandler : public ACE_Svc_Handler< ACE_SOCK_STREAM_TYPE, ACE_MT_SYNCH
 public:
     using super = ACE_Svc_Handler< ACE_SOCK_STREAM_TYPE, ACE_MT_SYNCH >;
     using StreamHandler_t = StreamHandler;
-    StreamHandler(ACE_Thread_Manager *thr_mgr = nullptr,
+    explicit StreamHandler(ACE_Thread_Manager *thr_mgr = nullptr,
                   ACE_Message_Queue<ACE_MT_SYNCH> *mq = nullptr,
                   ACE_Reactor *reactor = ACE_Reactor::instance())
     : super(thr_mgr, mq, reactor)
@@ -86,12 +86,12 @@ public:
             m_listener->OnClosed(*this);
 
         ACE_HANDLE const hh = this->get_handle();
-#if defined (ACE_WIN32)
-        MYTRACE(ACE_TEXT("~StreamHandler() %p. Handle: 0x%p, Sent: %u Recv: %u\n"),
-                this, hh, ACE_UINT32(sent_), ACE_UINT32(recv_));
+#if defined (WIN32)
+        MYTRACE(TTEXT("~StreamHandler() %p. Handle: 0x%p, Sent: %u Recv: %u\n"),
+                this, hh, uint32_t(sent_), uint32_t(recv_));
 #else
-        MYTRACE(ACE_TEXT("~StreamHandler() %p, Handle: 0x%x, Sent: %u Recv: %u\n"),
-                this, hh, ACE_UINT32(sent_), ACE_UINT32(recv_));
+        MYTRACE(TTEXT("~StreamHandler() %p, Handle: 0x%x, Sent: %u Recv: %u\n"),
+                this, hh, uint32_t(sent_), uint32_t(recv_));
 #endif
 
     }
@@ -131,7 +131,7 @@ public:
             recv_ += ret;
             if(m_listener)
             {
-                if(!m_listener->OnReceive(*this, m_buffer.data(), (int)ret))
+                if(!m_listener->OnReceive(*this, m_buffer.data(), static_cast<int>(ret)))
                     break;
             }
 
@@ -209,7 +209,7 @@ public:
         return -1;
     }
 
-    ACE_INT64 sent_ = 0, recv_ = 0;
+    int64_t sent_ = 0, recv_ = 0;
 
 protected:
     StreamListener<StreamHandler>* m_listener = nullptr;
@@ -227,12 +227,12 @@ class DefaultStreamHandler : public StreamHandler<ACE_SOCK_STREAM>
 public:
     using StreamListener_t = StreamListener< DefaultStreamHandler::StreamHandler_t >;
 
-    DefaultStreamHandler(ACE_Thread_Manager *thr_mgr = nullptr,
+    explicit DefaultStreamHandler(ACE_Thread_Manager *thr_mgr = nullptr,
                          ACE_Message_Queue<ACE_MT_SYNCH> *mq = nullptr,
         ACE_Reactor *reactor = ACE_Reactor::instance())
         : StreamHandler<ACE_SOCK_STREAM>(thr_mgr, mq, reactor) { }
 
-    DefaultStreamHandler(ACE_Reactor *reactor)
+    explicit DefaultStreamHandler(ACE_Reactor *reactor)
     : DefaultStreamHandler(nullptr, nullptr, reactor) { }
 };
 
@@ -246,7 +246,7 @@ using ssl_ctx_t = std::map<ACE_Reactor*, std::shared_ptr<ACE_SSL_Context>>;
 class MySSLSockStream : public ACE_SSL_SOCK_Stream
 {
 public:
-    MySSLSockStream(ACE_SSL_Context* ctx = ACE_SSL_Context::instance());
+    explicit MySSLSockStream(ACE_SSL_Context* ctx = ACE_SSL_Context::instance());
     // Horrifying hack to get around ACE's forced singleton SSL
     // context implementation
     void ReinitSSL(ACE_SSL_Context* ctx);
@@ -267,11 +267,11 @@ public:
     using StreamListener_t = StreamListener< CryptStreamHandler::StreamHandler_t >;
 
     // defaults to CRYPTSTREAMHANDLER_ACCEPT
-    CryptStreamHandler(ACE_Thread_Manager *thr_mgr = nullptr,
+    explicit CryptStreamHandler(ACE_Thread_Manager *thr_mgr = nullptr,
                        ACE_Message_Queue<ACE_MT_SYNCH> *mq = nullptr,
                        ACE_Reactor *reactor = nullptr);
     // defaults to CRYPTSTREAMHANDLER_CONNECT
-    CryptStreamHandler(ACE_Reactor *reactor);
+    explicit CryptStreamHandler(ACE_Reactor *reactor);
 
     //Callback to handle any input received
     int handle_input(ACE_HANDLE fd = ACE_INVALID_HANDLE) override;

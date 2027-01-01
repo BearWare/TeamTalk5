@@ -24,10 +24,7 @@
 #ifndef SOUNDSYSTEM_H
 #define SOUNDSYSTEM_H
 
-#include "myace/MyACE.h"
 #include "mystd/MyStd.h"
-
-#include <ace/SString.h>
 
 #include <cassert>
 #include <cstdint>
@@ -89,15 +86,15 @@ constexpr auto VOLUME_MIN = 0;
 
     struct DeviceInfo
     {
-        ACE_TString devicename;
-        SoundAPI soundsystem;
-        int id;
-        ACE_TString deviceid;
-        int wavedeviceid;
-        SoundDeviceFeatures features = 0;
-        int max_input_channels;
-        int max_output_channels;
-        int default_samplerate;
+        tstring devicename;
+        SoundAPI soundsystem{SOUND_API_NOSOUND};
+        int id{SOUND_DEVICEID_INVALID};
+        tstring deviceid;
+        int wavedeviceid{-1};
+        SoundDeviceFeatures features{0};
+        int max_input_channels{0};
+        int max_output_channels{0};
+        int default_samplerate{0};
         std::set<int> input_samplerates;
         std::set<int> output_samplerates;
         std::set<int> input_channels;
@@ -149,11 +146,14 @@ constexpr auto VOLUME_MIN = 0;
                 return 0;
             if(output_channels.contains(preffered_channels))
                 return preffered_channels;
-            auto ii = output_channels.end();
+            auto ii = output_channels.lower_bound(preffered_channels);
+            if (ii != output_channels.end())
+                return *ii;
+            ii = output_channels.end();
             return *(--ii);
         }
 
-        DeviceInfo() : id(SOUND_DEVICEID_INVALID), default_samplerate(0), soundsystem(SOUND_API_NOSOUND), wavedeviceid(-1)
+        DeviceInfo()
         {
             max_input_channels = max_output_channels = 0;
         }
@@ -163,11 +163,9 @@ constexpr auto VOLUME_MIN = 0;
 
     struct SoundGroup
     {
-        int mastervolume;
-        bool muteall;
-        SoundGroup() : mastervolume(VOLUME_DEFAULT), muteall(false)
-        {
-        }
+        int mastervolume{VOLUME_DEFAULT};
+        bool muteall{false};
+        SoundGroup() = default;
     };
 
     struct SoundStreamer
@@ -201,7 +199,7 @@ constexpr auto VOLUME_MIN = 0;
 
         virtual ~InputStreamer()
         {
-            MYTRACE(ACE_TEXT("~InputStreamer() - %p for StreamCapture %p\n"), this, recorder);
+            MYTRACE(TTEXT("~InputStreamer() - %p for StreamCapture %p\n"), this, recorder);
         }
         bool IsVirtual() const { return inputdeviceid == SOUND_DEVICEID_VIRTUAL; }
         bool IsShared() const { return (inputdeviceid & SOUND_DEVICE_SHARED_FLAG) != 0; }
@@ -228,7 +226,7 @@ constexpr auto VOLUME_MIN = 0;
             { }
         virtual ~OutputStreamer()
         {
-            MYTRACE(ACE_TEXT("~OutputStreamer() - %p for StreamPlayer %p\n"), this, player);
+            MYTRACE(TTEXT("~OutputStreamer() - %p for StreamPlayer %p\n"), this, player);
         }
         bool IsVirtual() const { return outputdeviceid == SOUND_DEVICEID_VIRTUAL; }
         bool IsShared() const { return (outputdeviceid & SOUND_DEVICE_SHARED_FLAG) != 0; }
@@ -256,13 +254,13 @@ constexpr auto VOLUME_MIN = 0;
             , inputdeviceid(indevid)
             , outputdeviceid(outdevid)
             {
-                tmpOutputBuffer.resize(outchs * fs);
+                tmpOutputBuffer.resize(static_cast<size_t>(outchs) * fs);
             }
 
         virtual ~DuplexStreamer()
         {
             assert(players.empty());
-            MYTRACE(ACE_TEXT("~DuplexStreamer() - %p for StreamDuplex %p\n"), this, duplex);
+            MYTRACE(TTEXT("~DuplexStreamer() - %p for StreamDuplex %p\n"), this, duplex);
         }
 
         bool IsVirtual() const { return inputdeviceid == SOUND_DEVICEID_VIRTUAL &&

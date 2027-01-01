@@ -24,7 +24,6 @@
 #include "SpeexEncoder.h"
 
 #include <cassert>
-#include <cstddef>
 
 SpeexEncoder::SpeexEncoder()
 : m_encstate(nullptr)
@@ -74,11 +73,9 @@ bool SpeexEncoder::InitCommon(int bandmode, int complexity)
 
 bool SpeexEncoder::Initialize(int bandmode, int complexity, int quality)
 {
-    if(InitCommon(bandmode, complexity))
-    {
-        if(speex_encoder_ctl(m_encstate, SPEEX_SET_QUALITY, &quality) == 0)
-            return true;
-    }
+    if (InitCommon(bandmode, complexity) && speex_encoder_ctl(m_encstate, SPEEX_SET_QUALITY, &quality) == 0)
+        return true;
+
     Close();
     return false;
 }
@@ -101,7 +98,9 @@ bool SpeexEncoder::Initialize(int bandmode, int complexity, float vbr_quality,
             goto error;
     }
     else if(speex_encoder_ctl(m_encstate, SPEEX_SET_VBR_QUALITY, &vbr_quality) != 0)
+    {
         goto error;
+    }
 
     if(dtx && speex_encoder_ctl(m_encstate, SPEEX_SET_DTX, &dtx_enable) != 0)
         goto error;

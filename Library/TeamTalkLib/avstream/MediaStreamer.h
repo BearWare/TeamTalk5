@@ -25,19 +25,17 @@
 #define MEDIASTREAMER_H
 
 #include "codec/MediaUtil.h"
-#include "myace/MyACE.h"
-
-#include <ace/ACE.h>
-#include <ace/Future.h>
-#include <ace/SString.h>
+#include "mystd/MyQueue.h"
 
 #include <cstdint>
 #include <functional>
+#include <future>
 #include <memory>
 #include <mutex>
 #include <thread>
+#include <utility>
 
-constexpr auto DEBUG_MEDIASTREAMER = 0;
+constexpr auto DEBUG_MEDIASTREAMER = false;
 
 struct MediaStream
 {
@@ -52,11 +50,11 @@ struct MediaStream
 
 struct MediaFileProp : public MediaStream
 {
-    ACE_UINT32 duration_ms = 0, elapsed_ms = 0;
-    ACE_TString filename;
+    uint32_t duration_ms = 0, elapsed_ms = 0;
+    tstring filename;
 
     MediaFileProp() = default;
-    MediaFileProp(const ACE_TString& fname) : filename(fname) { }
+    explicit MediaFileProp(tstring  fname) : filename(std::move(fname)) { }
 };
 
 struct MediaStreamOutput : public MediaStream
@@ -68,7 +66,7 @@ struct MediaStreamOutput : public MediaStream
     MediaStreamOutput() = default;
 
     MediaStreamOutput(const media::AudioFormat& afmt, int audio_samples) : audio_samples(audio_samples) { audio = afmt; }
-    MediaStreamOutput(const media::VideoFormat& vfmt) { video = vfmt; }
+    explicit MediaStreamOutput(const media::VideoFormat& vfmt) { video = vfmt; }
     MediaStreamOutput(const media::AudioFormat& afmt, int audio_samples, const media::VideoFormat& vfmt)
     : audio_samples(audio_samples) { audio = afmt; video = vfmt; }
     MediaStreamOutput(const media::AudioFormat& afmt, int audio_samples, media::FourCC fourcc)
@@ -89,7 +87,7 @@ struct MediaStreamOutput : public MediaStream
     }
 };
 
-bool GetMediaFileProp(const ACE_TString& filename, MediaFileProp& fileprop);
+bool GetMediaFileProp(const tstring& filename, MediaFileProp& fileprop);
 
 enum MediaStreamStatus
 {
@@ -101,24 +99,31 @@ enum MediaStreamStatus
     MEDIASTREAM_PLAYING     = 5,
 };
 
-using mediastream_videocallback_t = std::function< bool (media::VideoFrame& video_frame,
-                             ACE_Message_Block* mb_video) >;
+using mediastream_videocallback_t = std::function< void (media::VideoFrame& video_frame,
+                             msgblock_t mb_video) >;
 
 //'audio_frame' is a reference to mb_audio->rd_ptr()
-//@return if false 'mb_audio' will be deleted
-using mediastream_audiocallback_t = std::function< bool (media::AudioFrame& audio_frame,
-                             ACE_Message_Block* mb_audio) >;
+using mediastream_audiocallback_t = std::function< void (media::AudioFrame& audio_frame,
+                             msgblock_t mb_audio) >;
 
 using mediastream_statuscallback_t = std::function< void (const MediaFileProp& mfp,
                              MediaStreamStatus status) >;
 
+
+enum MediaStreamControl
+{
+    MEDIASTREAM_CTRL_NONE,
+    MEDIASTREAM_CTRL_PAUSE,
+    MEDIASTREAM_CTRL_RESUME,
+    MEDIASTREAM_CTRL_STOP,
+};
 
 static const uint32_t MEDIASTREAMER_OFFSET_IGNORE = 0xFFFFFFFF;
 
 class MediaStreamer
 {
 public:
-    MediaStreamer(const MediaStreamOutput& out_prop);
+    explicit MediaStreamer(const MediaStreamOutput& out_prop);
     virtual ~MediaStreamer();
 
     void RegisterVideoCallback(mediastream_videocallback_t cb, bool enable);
@@ -131,76 +136,75 @@ public:
     bool Pause();
 
     const MediaStreamOutput& GetMediaOutput() const { return m_media_out; }
+    // completed is set prior to MEDIASTREAM_FINISHED callback
+    bool Completed() const { return m_completed; }
 
 protected:
-    const int BUF_SECS = 3;
+    static constexpr int BUFFER_DURATION_SECONDS = 3;
+
+    MediaStreamOutput& ModifyMediaOutput() { return m_media_out; }
 
     void Close();
 
     virtual void Run() = 0;
     virtual void AudioProgress(uint32_t queuedmsec, uint32_t elapsedmsec) {}
+    void SetCompleted() { m_completed = true; }
 
     bool QueueAudio(const media::AudioFrame& frame);
-    bool QueueAudio(ACE_Message_Block* mb);
+    bool QueueAudio(std::unique_ptr<MsgBlock> mb);
     bool QueueVideo(const media::VideoFrame& frame);
     
     void InitBuffers();
     void ClearBuffers();
-    ACE_UINT32 GetMinimumFrameDurationMSec() const;
+    uint32_t GetMinimumFrameDurationMSec() const;
     int GetQueuedAudioDataSize();
 
-    MediaStreamOutput m_media_out;
-    
-    std::shared_ptr< std::thread > m_thread;
-    ACE_Future<bool> m_open, m_run;
-    bool m_pause = false;
-    // stop thread
-    bool m_stop = false;
+    MediaStreamControl GetStreamControl(std::chrono::milliseconds timeout = std::chrono::milliseconds::max(),
+                                        MediaStreamControl default_value = MEDIASTREAM_CTRL_NONE);
+    std::promise<bool> m_open;
     
     //return 'true' if it should be called again
-    bool ProcessAVQueues(ACE_UINT32 starttime, ACE_UINT32 curtime, bool flush);
+    bool ProcessAVQueues(uint32_t starttime, uint32_t curtime, bool flush);
 
 private:
+    MediaStreamOutput m_media_out;
+    std::thread m_thread;
+    std::atomic<bool> m_completed = false;
+    BlockingQueue<MediaStreamControl> m_stream_control_queue;
 
     mediastream_videocallback_t m_videocallback;
     mediastream_audiocallback_t m_audiocallback;
 
-    bool ProcessAudioFrame(ACE_UINT32 starttime, ACE_UINT32 curtime, bool flush);
-    bool ProcessVideoFrame(ACE_UINT32 starttime, ACE_UINT32 curtime);
+    bool ProcessAudioFrame(uint32_t starttime, uint32_t curtime, bool flush);
+    bool ProcessVideoFrame(uint32_t starttime, uint32_t curtime);
     
-    msg_queue_t m_audio_frames;
-    msg_queue_t m_video_frames;
+    MsgQueue m_audio_frames;
+    MsgQueue m_video_frames;
 };
 
 class MediaFileStreamer : public MediaStreamer
 {
 public:
-    MediaFileStreamer(const ACE_TString& filename, const MediaStreamOutput& out_prop);
+    MediaFileStreamer(const tstring& filename, const MediaStreamOutput& out_prop);
     
     void RegisterStatusCallback(mediastream_statuscallback_t cb, bool enable);
     
     // return previous offset (was)
-    ACE_UINT32 SetOffset(ACE_UINT32 offset);
+    uint32_t SetOffset(uint32_t offset);
 
     const MediaFileProp& GetMediaFile() const { return m_media_in; }
 
-    bool Completed() const;
-
 private:
-    ACE_UINT32 m_offset = MEDIASTREAMER_OFFSET_IGNORE;
+    uint32_t m_offset = MEDIASTREAMER_OFFSET_IGNORE;
     std::mutex m_mutex;
 
 protected:
-    MediaFileProp m_media_in;
-    
+    MediaFileProp m_media_in;    
     mediastream_statuscallback_t m_statuscallback;
-
-    // 'm_completed=true' means thread is ready to be joined
-    bool m_completed = false;
 };
 
 using mediafile_streamer_t = std::shared_ptr< MediaFileStreamer >;
 
-mediafile_streamer_t MakeMediaFileStreamer(const ACE_TString& filename, const MediaStreamOutput& out_prop);
+mediafile_streamer_t MakeMediaFileStreamer(const tstring& filename, const MediaStreamOutput& out_prop);
 
 #endif

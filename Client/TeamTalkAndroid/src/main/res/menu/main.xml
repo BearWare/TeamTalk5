@@ -9,6 +9,12 @@
         android:title="@string/action_settings"/>
 
     <item
+        android:id="@+id/action_statusnick"
+        android:orderInCategory="101"
+        app:showAsAction="never"
+        android:title="@string/action_statusnick"/>
+
+    <item
         android:id="@+id/action_newchannel"
         app:showAsAction="ifRoom|withText"
         android:title="@string/action_new_channel"/>
@@ -21,9 +27,21 @@
         app:showAsAction="ifRoom|withText"
         android:title="@string/action_edit"/>
     <item
+        android:id="@+id/action_toggle_video"
+        app:showAsAction="ifRoom|withText"
+        android:title="@string/action_start_video"/>
+    <item
+        android:id="@+id/action_switch_camera"
+        app:showAsAction="never"
+        android:title="@string/action_switch_camera"/>
+    <item
         android:id="@+id/action_stream"
         app:showAsAction="ifRoom|withText"
         android:title="@string/action_stream"/>
+    <item
+        android:id="@+id/action_pause"
+        app:showAsAction="ifRoom|withText"
+        android:title="@string/action_pause"/>
     <item
         android:id="@+id/action_leave"
         app:showAsAction="ifRoom|withText"

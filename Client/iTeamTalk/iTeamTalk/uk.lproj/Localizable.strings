@@ -1,0 +1,966 @@
+/* TTS EVENT */
+"%@ has joined the channel" = "%@ приєднується до каналу";
+
+/* TTS EVENT */
+"%@ has left the channel" = "%@ виходить з каналу";
+
+/* TTS EVENT */
+"%@ has logged on" = "%@ входить на сервер";
+
+/* TTS EVENT */
+"%@ has logged out" = "%@ виходить із сервера";
+
+/* log entry */
+"%@ joined channel" = "%@ приєднується до каналу";
+
+/* log entry */
+"%@ left channel" = "%@ виходить з каналу";
+
+/* Web Login Controller */
+"%@, your username \"%@\" has been validated" = "%1$@, ваш логін «%2$@» підтверджено";
+
+/* preferences */
+"%d %% - Default" = "%d %% — Типово";
+
+/* codec detail */
+"(Active)" = "(Активно)";
+
+/* codec detail */
+"12 KHz" = "12 кГц";
+
+/* codec detail
+   create channel */
+"16 KHz" = "16 кГц";
+
+/* codec detail */
+"24 KHz" = "24 кГц";
+
+/* codec detail
+   create channel */
+"32 KHz" = "32 кГц";
+
+/* codec detail */
+"48 KHz" = "48 кГц";
+
+/* codec detail
+   create channel */
+"8 KHz" = "8 кГц";
+
+/* serverlist */
+"Access preferences" = "Відкриває налаштування";
+
+/* server entry
+   user detail */
+"Actions" = "Дії";
+
+/* channel list */
+"Active" = "Активний";
+
+/* serverlist */
+"Add new server entry" = "Додати сервер";
+
+/* preferences */
+"Announce content of text message" = "Зачитувати текст повідомлення";
+
+/* preferences */
+"Announce lost server connection" = "Озвучувати втрату з’єднання з сервером";
+
+/* preferences */
+"Announce user joining channel" = "Озвучувати приєднання користувача до каналу";
+
+/* preferences */
+"Announce user leaving channel" = "Озвучувати вихід користувача з каналу";
+
+/* preferences */
+"Announce user logged onto server" = "Озвучувати вхід користувача на сервер";
+
+/* preferences */
+"Announce user logged out of server" = "Озвучувати вихід користувача з сервера";
+
+/* text to speech */
+"Announcements" = "Озвучення";
+
+/* preferences */
+"App Version" = "Версія програми";
+
+/* codec detail */
+"Application" = "Призначення";
+
+/* preferences */
+"Ascending" = "За абеткою";
+
+/* codec detail */
+"Audio Channels" = "Аудіоканали";
+
+/* create channel */
+"Audio Codec" = "Аудіокодек";
+
+/* Web Login Controller */
+"Authenticate" = "Увійти";
+
+/* server entry */
+"Authentication" = "Автентифікація";
+
+/* channel list */
+"Ban user" = "Вигнати й заблокувати користувача";
+
+/* server entry */
+"BearWare.dk Web Login" = "Вхід через BearWare.dk";
+
+/* weblogin event */
+"BearWare.dk Web Login failed to authenticate. Check BearWare.dk Web Login in Preferences" = "Не вдалося увійти через BearWare.dk. Перевірте налаштування входу через BearWare.dk";
+
+/* codec detail */
+"Bitrate" = "Бітрейт";
+
+/* preferences */
+"Bjoern D. Rasmussen, contact@bearware.dk" = "Олександр Гордійко";
+
+/* Sound Devices */
+"Bluetooth A2DP Playback" = "Відтворення через Bluetooth A2DP";
+
+/* Sound Devices */
+"Bluetooth playback should use Advanced Audio Distribution Profile" = "Використовувати профіль A2DP для відтворення через Bluetooth";
+
+/* text message type */
+"Broadcast message" = "Загальне повідомлення";
+
+/* preferences
+   user detail */
+"Broadcast Messages" = "Загальні повідомлення";
+
+/* preferences */
+"Broadcast Text Message" = "Загальне повідомлення";
+
+/* Dialog message */
+"Cancel" = "Скасувати";
+
+/* channel list
+   server entry */
+"Channel" = "Канал";
+
+/* text message type */
+"Channel message" = "Повідомлення каналу";
+
+/* TTS EVENT */
+"Channel message from %@. %@" = "Повідомлення каналу від %@. %@";
+
+/* preferences
+   user detail */
+"Channel Messages" = "Повідомлення каналу";
+
+/* create channel */
+"Channel Properties" = "Властивості каналу";
+
+/* preferences */
+"Channel Text Message" = "Повідомлення каналу";
+
+/* channel list */
+"Channel. %d users" = "Канал. Користувачів: %d";
+
+/* server entry */
+"Check only if this server has enabled BearWare.dk Web Login" = "Вмикайте, лише якщо сервер підтримує вхід через BearWare.dk";
+
+/* log entry */
+"Command failed: %@" = "Помилка команди: %@";
+
+/* create channel */
+"Commands" = "Команди";
+
+/* serverlist */
+"Connect to server" = "Під’єднатися до сервера";
+
+/* connect to a server */
+"Connect to Server" = "Під’єднання до сервера";
+
+/* preferences
+   server entry */
+"Connection" = "Під’єднання";
+
+/* preferences
+   tts event */
+"Connection lost" = "З’єднання втрачено";
+
+/* server entry */
+"Copy" = "Копіювати";
+
+/* server entry */
+"Country" = "Країна";
+
+/* View Title */
+"Create Channel" = "Створити канал";
+
+/* main-tab */
+"Create new channel" = "Створити новий канал";
+
+/* Sound Input */
+"Default" = "Типово";
+
+/* preferences */
+"Default Subscriptions" = "Типові підписки";
+
+/* serverlist */
+"Delete server from list" = "Видалити сервер зі списку";
+
+/* preferences
+   user detail */
+"Desktop" = "Робочий стіл";
+
+/* preferences */
+"Display" = "Вигляд";
+
+/* channel list */
+"Double tap and hold to transmit. Triple tap fast to lock transmission." = "Двічі торкніться й утримуйте, щоб передавати голос. Швидко торкніться тричі, щоб зафіксувати передавання.";
+
+/* preferences */
+"Double tap to lock TX button" = "Подвійний дотик фіксує кнопку «Натисни і говори»";
+
+/* codec detail */
+"DTX" = "DTX";
+
+/* channel list */
+"Edit properties" = "Редагувати властивості";
+
+/* server entry */
+"Encrypted" = "Сервер із шифруванням";
+
+/* serverlist */
+"Enter Join Code" = "Ввести код під’єднання";
+
+/* Dialog message */
+"Enter Password" = "Введіть пароль";
+
+/* Dialog
+   Dialog message
+   message dialog
+   user detail */
+"Error" = "Помилка";
+
+/* preferences */
+"Exclusive Mode Toggled" = "Черга в каналі «Без переривань»";
+
+/* connect to a server */
+"Failed to setup encryption" = "Не вдалося налаштувати шифрування";
+
+/* preferences */
+"Female" = "Жінка";
+
+/* codec detail */
+"Frame Size" = "Розмір кадру";
+
+/* preferences */
+"Gender" = "Стать";
+
+/* preferences
+   user detail */
+"General" = "Загальні";
+
+/* preferences */
+"Headset TX Toggle" = "Керування передаванням з гарнітури";
+
+/* hidden channel */
+"Hidden Channel" = "Прихований канал";
+
+/* server entry */
+"Host address" = "Адреса сервера";
+
+/* channel list */
+"Inactive" = "Неактивний";
+
+/* Dialog message */
+"Join" = "Приєднатися";
+
+/* server entry */
+"Join Channel" = "Приєднатися до каналу";
+
+/* channel list */
+"Join channel" = "Приєднатися до каналу";
+
+/* server entry */
+"Join Code: %@" = "Код під’єднання: %@";
+
+/* preferences */
+"Join Root Channel" = "Приєднатися до кореневого каналу";
+
+/* preferences */
+"Join root channel after login" = "Приєднуватися до кореневого каналу після входу";
+
+/* log entry */
+"Joined %@" = "Ви приєдналися до каналу %@";
+
+/* channel list */
+"Kick user" = "Вигнати користувача";
+
+/* preferences */
+"Limit length of names in channel list to %d characters" = "Обмежити довжину назв у списку каналів до %d символів";
+
+/* serverlist */
+"Local server" = "Локальний сервер";
+
+/* text message type */
+"Log message" = "Системне повідомлення";
+
+/* log entry */
+"Logged on to server" = "Ви увійшли на сервер";
+
+/* preferences */
+"Male" = "Чоловік";
+
+/* preferences */
+"Master Volume" = "Загальна гучність";
+
+/* preferences */
+"Maximum Text Length" = "Максимальна довжина тексту";
+
+/* preferences
+   user detail */
+"Media File" = "Медіафайли";
+
+/* preferences
+   user detail */
+"Media File Volume" = "Гучність медіафайлів";
+
+/* preferences */
+"Media file vs. voice volume" = "Гучність медіафайлів відносно голосу";
+
+/* server entry */
+"Message of the Day" = "Повідомлення дня";
+
+/* preferences */
+"Microphone Gain" = "Підсилення мікрофона";
+
+/* codec detail
+   create channel */
+"Mono" = "Моно";
+
+/* channel list */
+"Move user" = "Перемістити користувача";
+
+/* channel list */
+"Move users here" = "Перемістити користувачів сюди";
+
+/* codec detail */
+"Music" = "Музика";
+
+/* channel list */
+"Mute" = "Вимкнути / увімкнути звук";
+
+/* user detail */
+"Mute Media File" = "Вимкнути звук медіафайлу";
+
+/* user detail */
+"Mute Voice" = "Вимкнути голос";
+
+/* create channel
+   server entry */
+"Name" = "Назва";
+
+/* preferences */
+"Name displayed in channel list" = "Так вас бачитимуть у списку каналів";
+
+/* Dialog message */
+"New Server" = "Новий сервер";
+
+/* preferences */
+"Nickname" = "Псевдонім";
+
+/* server entry */
+"Nickname (optional)" = "Псевдонім (необов’язково)";
+
+/* Dialog message */
+"No" = "Ні";
+
+/* codec detail
+   create channel */
+"No Audio" = "Без аудіо";
+
+/* create channel */
+"No Audio Recording" = "Заборона запису";
+
+/* create channel */
+"No Interruptions" = "Без переривань";
+
+/* channel list */
+"No password" = "Без пароля";
+
+/* serverlist */
+"No server found" = "Сервер не знайдено";
+
+/* create channel */
+"No Voice Activation" = "Без активації голосом";
+
+/* default nickname */
+"Noname" = "Без імені";
+
+/* serverlist */
+"Official server" = "Офіційний сервер";
+
+/* Dialog
+   Dialog message
+   message dialog
+   user detail */
+"OK" = "OK";
+
+/* codec detail */
+"OPUS Codec" = "Кодек OPUS";
+
+/* preferences */
+"Order of channels in Channel List" = "Порядок каналів у списку";
+
+/* channel list */
+"Parent channel" = "На рівень вище";
+
+/* create channel
+   Dialog message
+   server entry */
+"Password" = "Пароль";
+
+/* channel list */
+"Password protected" = "Захищено паролем";
+
+/* create channel */
+"Permanent Channel" = "Постійний канал";
+
+/* preferences */
+"Play sound when a user joins the channel" = "Звук при вході користувача до каналу";
+
+/* preferences */
+"Play sound when a user leaves the channel" = "Звук при виході користувача з каналу";
+
+/* preferences */
+"Play sound when broadcast text message is received" = "Звук при отриманні загального повідомлення";
+
+/* preferences */
+"Play sound when channel text message is received" = "Звук при отриманні повідомлення каналу";
+
+/* preferences */
+"Play sound when connection is dropped" = "Звук у разі втрати з’єднання";
+
+/* preferences */
+"Play sound when private text message is received" = "Звук при отриманні приватного повідомлення";
+
+/* preferences */
+"Play sound when transmit ready in \"No Interruptions\" channel" = "Звук, коли можна говорити в каналі «Без переривань»";
+
+/* preferences */
+"Play sound when user logs off to the server" = "Звук при виході користувача з сервера";
+
+/* preferences */
+"Play sound when user logs on to the server" = "Звук при вході користувача на сервер";
+
+/* preferences */
+"Play sound when voice activation is triggered" = "Звук, коли активація голосом вмикає чи вимикає передавання";
+
+/* preferences */
+"Play sound when voice transmission is toggled" = "Звук у разі увімкнення чи вимкнення передавання голосу";
+
+/* preferences */
+"Pop up text message when new messages are received" = "Відкривати чат, коли надходить нове приватне повідомлення";
+
+/* preferences */
+"Popularity" = "За популярністю";
+
+/* serverlist */
+"Preferences" = "Налаштування";
+
+/* Sound Input */
+"Preferred" = "Бажаний";
+
+/* preferences */
+"Pressing Return-key sends text message" = "Надсилати повідомлення клавішею Enter";
+
+/* text message type */
+"Private message" = "Приватне повідомлення";
+
+/* preferences */
+"Private Text Message" = "Приватне повідомлення";
+
+/* TTS EVENT */
+"Private text message from %@. %@" = "Приватне повідомлення від %@. %@";
+
+/* preferences */
+"Proximity Sensor" = "Датчик наближення";
+
+/* serverlist */
+"Public server" = "Публічний сервер";
+
+/* preferences */
+"Push To Talk Lock" = "Фіксація кнопки «Натисни і говори»";
+
+/* codec detail */
+"Quality" = "Якість";
+
+/* preferences */
+"Receive broadcast messages by default" = "Отримувати загальні повідомлення";
+
+/* preferences */
+"Receive channel messages by default" = "Отримувати повідомлення каналу";
+
+/* preferences */
+"Receive desktop sessions by default" = "Отримувати сеанси робочого столу";
+
+/* preferences */
+"Receive media file streams by default" = "Отримувати трансляції медіафайлів";
+
+/* preferences */
+"Receive text messages by default" = "Отримувати приватні повідомлення";
+
+/* preferences */
+"Receive voice streams by default" = "Отримувати голос користувачів";
+
+/* preferences */
+"Receive webcam streams by default" = "Отримувати відео з вебкамер";
+
+/* preferences */
+"Return Sends Message" = "Enter надсилає повідомлення";
+
+/* channel list */
+"Return to previous channel" = "Повернутися на рівень вище";
+
+/* log entry */
+"root channel" = "кореневий канал";
+
+/* codec detail */
+"Sample Rate" = "Частота дискретизації";
+
+/* Dialog message */
+"Save Server" = "Зберегти сервер";
+
+/* Dialog message */
+"Save server to server list?" = "Зберегти сервер у списку?";
+
+/* text message */
+"Send empty message to close keyboard" = "Надішліть порожнє повідомлення, щоб згорнути клавіатуру";
+
+/* channel list */
+"Send private message" = "Надіслати приватне повідомлення";
+
+/* preferences */
+"Server Connection Lost" = "Втрата з’єднання з сервером";
+
+/* server entry */
+"Server List Entry" = "Запис у списку серверів";
+
+/* server entry */
+"Server Status" = "Стан сервера";
+
+/* preferences */
+"Show in Server List" = "Показувати у списку серверів";
+
+/* preferences */
+"Show male or female icon" = "Показувати значки статі";
+
+/* preferences */
+"Show Text Messages Instantly" = "Одразу відкривати приватні повідомлення";
+
+/* preferences */
+"Show Usernames" = "Показувати логіни";
+
+/* preferences */
+"Show usernames instead of nicknames" = "Показувати логіни замість псевдонімів";
+
+/* channel list */
+"Silent" = "Мовчить";
+
+/* preferences */
+"Sort Channels" = "Сортування каналів";
+
+/* preferences
+   text to speech */
+"Sound Events" = "Звуки подій";
+
+/* preferences */
+"Sound System" = "Звукова система";
+
+/* preferences */
+"Speaker Output" = "Гучномовець";
+
+/* preferences */
+"Speech Rate" = "Швидкість мовлення";
+
+/* preferences */
+"Speech Volume" = "Гучність мовлення";
+
+/* codec detail */
+"Speex Codec" = "Кодек Speex";
+
+/* codec detail */
+"Speex Variable Bitrate Codec" = "Кодек Speex із змінним бітрейтом";
+
+/* Text message view */
+"Status Event" = "Подія";
+
+/* codec detail
+   create channel */
+"Stereo" = "Стерео";
+
+/* user detail */
+"Subscriptions" = "Підписки";
+
+/* channel list */
+"Talking" = "Говорить";
+
+/* server entry */
+"TCP Port" = "TCP-порт";
+
+/* preferences */
+"Text To Speech Events" = "Озвучення подій";
+
+/* preferences */
+"The rate of the speaking voice is %.1f" = "Швидкість мовлення %.1f";
+
+/* preferences */
+"The volume of the speaking voice is %.1f" = "Гучність мовлення %.1f";
+
+/* channel list */
+"Toggle to enable/disable transmission" = "Вмикає або вимикає передавання голосу";
+
+/* preferences */
+"Toggle voice transmission using headset" = "Вмикати й вимикати передавання голосу кнопкою гарнітури";
+
+/* create channel */
+"Topic" = "Тема";
+
+/* preferences */
+"Translator" = "Перекладач";
+
+/* channel list */
+"Transmit inactive" = "Передавання голосу вимкнено";
+
+/* codec detail */
+"Transmit Interval" = "Інтервал передавання";
+
+/* channel list */
+"Transmitting" = "Передавання голосу увімкнено";
+
+/* preferences */
+"Turn off screen when holding phone near ear" = "Вимикати екран, коли телефон біля вуха";
+
+/* serverlist */
+"Type Join Code" = "Введіть код під’єднання";
+
+/* text field hint
+   text message */
+"Type text here" = "Введіть текст";
+
+/* server entry */
+"UDP Port" = "UDP-порт";
+
+/* serverlist */
+"Unofficial server" = "Неофіційний сервер";
+
+/* preferences */
+"Use echo cancellation and automatic gain control" = "Використовувати усунення відлуння та автоматичне регулювання підсилення";
+
+/* preferences */
+"Use iPhone's speaker instead of earpiece" = "Використовувати зовнішній динамік замість розмовного";
+
+/* channel list */
+"User" = "Користувач";
+
+/* channel list */
+"User female" = "Користувачка";
+
+/* preferences */
+"User Joins Channel" = "Приєднання користувача до каналу";
+
+/* preferences */
+"User joins channel" = "Приєднання користувача до каналу";
+
+/* preferences */
+"User leaves channel" = "Вихід користувача з каналу";
+
+/* preferences */
+"User Leaves Channel" = "Вихід користувача з каналу";
+
+/* preferences */
+"User logged in" = "Вхід користувача на сервер";
+
+/* preferences */
+"User Logged In" = "Вхід користувача на сервер";
+
+/* preferences */
+"User logged out" = "Вихід користувача з сервера";
+
+/* preferences */
+"User Logged Out" = "Вихід користувача з сервера";
+
+/* preferences
+   user detail */
+"User Messages" = "Приватні повідомлення";
+
+/* server entry
+   user detail */
+"Username" = "Логін";
+
+/* Web Login Controller */
+"Username or password incorrect" = "Неправильний логін або пароль";
+
+/* server entry */
+"Users Online" = "Користувачі онлайн";
+
+/* serverlist */
+"Users: %d, Country: %@" = "Користувачів: %1$d, країна: %2$@";
+
+/* codec detail */
+"Variable Bitrate" = "Змінний бітрейт";
+
+/* preferences */
+"Version Information" = "Інформація про версію";
+
+/* channel list */
+"View" = "Переглянути";
+
+/* channel list */
+"View properties" = "Переглянути властивості";
+
+/* preferences
+   user detail */
+"Voice" = "Голос";
+
+/* preferences */
+"Voice Activation Level" = "Поріг активації голосом";
+
+/* preferences */
+"Voice Activation Level: %d. Recommended: %d" = "Поріг активації голосом: %d. Рекомендований: %d";
+
+/* preferences */
+"Voice Activation Level: Disabled" = "Активацію голосом вимкнено";
+
+/* preferences */
+"Voice Activation Triggered" = "Спрацювання активації голосом";
+
+/* preferences */
+"Voice Preprocessing" = "Попередня обробка голосу";
+
+/* preferences */
+"Voice Transmission Toggled" = "Увімкнення / вимкнення передавання голосу";
+
+/* user detail */
+"Voice Volume" = "Гучність голосу";
+
+/* codec detail */
+"VoIP" = "VoIP";
+
+/* user detail */
+"Volume Controls" = "Керування гучністю";
+
+/* Web Login controller */
+"Web Login ID" = "Логін BearWare.dk";
+
+/* preferences
+   user detail */
+"WebCam" = "Вебкамера";
+
+/* Dialog message */
+"Yes" = "Так";
+
+/* Dialog */
+"You have been kicked from channel" = "Вас вигнали з каналу";
+
+/* Dialog */
+"You have been kicked from channel by %@" = "Вас вигнав із каналу користувач %@";
+
+/* Dialog */
+"You have been kicked from server" = "Вас вигнали з сервера";
+
+/* Dialog */
+"You have been kicked from server by %@" = "Вас вигнав із сервера користувач %@";
+
+/* speech */
+"You have selected %@" = "Ви вибрали %@";
+
+/* Interface */
+"Channels" = "Канали";
+
+/* Interface */
+"Messages" = "Повідомлення";
+
+/* Interface */
+"Connect" = "Під’єднатися";
+
+/* Interface */
+"Disconnect" = "Від’єднатися";
+
+/* Interface */
+"Save" = "Зберегти";
+
+/* Interface */
+"Delete" = "Видалити";
+
+/* Interface */
+"Delete Server" = "Видалити сервер";
+
+/* Interface */
+"Save server" = "Зберегти сервер";
+
+/* Interface */
+"Channel name" = "Назва каналу";
+
+/* Interface */
+"Channel password" = "Пароль каналу";
+
+/* Interface */
+"Show password" = "Показати пароль";
+
+/* Interface */
+"Channel Detail" = "Властивості каналу";
+
+/* Interface */
+"Delete Channel" = "Видалити канал";
+
+/* Interface */
+"Join this channel" = "Приєднатися до цього каналу";
+
+/* Interface */
+"Message" = "Повідомлення";
+
+/* Interface */
+"Send" = "Надіслати";
+
+/* Preferences */
+"Neutral" = "Не вказано";
+
+/* Preferences */
+"Show male, female or neutral icon" = "Показувати значки статі";
+
+/* Preferences */
+"Filter Server List" = "Фільтр списку серверів";
+
+/* Preferences */
+"Limit types of servers to show" = "Виберіть, які сервери показувати";
+
+/* Preferences */
+"Official Servers" = "Офіційні сервери";
+
+/* Preferences */
+"Unofficial Servers" = "Неофіційні сервери";
+
+/* Preferences */
+"Disabled" = "Вимкнено";
+
+/* Preferences */
+"Set by the channel's volume leveling" = "Задається вирівнюванням гучності в каналі";
+
+/* Preferences */
+"Setup Sound Devices" = "Звукові пристрої";
+
+/* Preferences */
+"Choose input and output devices" = "Виберіть пристрої введення і виведення";
+
+/* Sound and speech settings */
+"Setup Sound Events" = "Звуки подій";
+
+/* Sound and speech settings */
+"Choose sounds events to play" = "Виберіть, для яких подій відтворювати звук";
+
+/* Sound and speech settings */
+"Speech" = "Голос синтезу мовлення";
+
+/* Sound and speech settings */
+"Select the text-to-speech voice to use" = "Виберіть голос синтезу мовлення";
+
+/* Sound and speech settings */
+"Text-to-Speech Voice" = "Голос синтезу мовлення";
+
+/* Sound and speech settings */
+"Selected" = "Вибрано";
+
+/* Sound and speech settings */
+"Setup Announcements" = "Озвучення подій";
+
+/* Sound and speech settings */
+"Choose events to playback" = "Виберіть, які події озвучувати";
+
+/* Messages */
+"Text Messaging" = "Приватний чат";
+
+/* Codec and user settings */
+"Use No Audio" = "Не використовувати аудіо";
+
+/* Codec and user settings */
+"Use OPUS Codec" = "Використовувати кодек OPUS";
+
+/* Codec and user settings */
+"Use Speex Codec" = "Використовувати кодек Speex";
+
+/* Codec and user settings */
+"Use Speex VBR Codec" = "Використовувати кодек Speex VBR";
+
+/* Codec and user settings */
+"User ID" = "Ідентифікатор користувача";
+
+/* Codec and user settings */
+"Kick User" = "Вигнати користувача";
+
+/* Codec and user settings */
+"Kick and Ban User" = "Вигнати й заблокувати користувача";
+
+/* Codec and user settings */
+"Deselect user" = "Скасувати позначення";
+
+/* Codec and user settings */
+"No users selected to move" = "Не позначено користувачів для переміщення";
+
+/* Codec and user settings */
+"%@ selected" = "Позначено: %@";
+
+/* Codec and user settings */
+"%@ deselected" = "Позначення скасовано: %@";
+
+/* Codec and user settings */
+"1 user selected to move here" = "Позначено 1 користувача для переміщення сюди";
+
+/* Codec and user settings */
+"%d users selected to move here" = "Позначено користувачів для переміщення сюди: %d";
+
+/* Server list */
+"TeamTalk Servers" = "Сервери TeamTalk";
+
+/* Server list */
+"Server Entry" = "Запис у списку серверів";
+
+/* Server list */
+"Show server details" = "Показати дані сервера";
+
+/* Server list */
+"Join Code" = "Код під’єднання";
+
+/* Server list */
+"Copy Join Code" = "Копіювати код під’єднання";
+
+/* Server list */
+"Delete \"%@\" from the server list?" = "Видалити «%@» зі списку серверів?";
+
+/* Login and accessibility */
+"Login ID from BearWare.dk" = "Ваш логін BearWare.dk";
+
+/* Login and accessibility */
+"Reset Web Login" = "Видалити збережений логін BearWare.dk";
+
+/* Login and accessibility */
+"Create Web Login" = "Створити обліковий запис BearWare.dk";
+
+/* Login and accessibility */
+"Show user details" = "Показати властивості користувача";
+
+/* Login and accessibility */
+"Message this user" = "Написати приватне повідомлення";
+
+/* Login and accessibility */
+"Expand" = "Показати вміст каналу";
+
+/* Login and accessibility */
+"Edit" = "Редагувати";
+
+/* Login and accessibility */
+"Talk" = "Говорити";
+
+/* Login and accessibility */
+"Push to Talk" = "Натисни і говори";
+
+/* Codec bitrate */
+"%lld KB/s" = "%lld Кбіт/с";
+
+/* codec detail */
+"%lld ms" = "%lld мс";

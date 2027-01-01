@@ -1,3 +1,15 @@
+/* TTS EVENT */
+"%@ has joined the channel" = "%@ إنضم للقناة";
+
+/* TTS EVENT */
+"%@ has left the channel" = "%@ غادر القناة";
+
+/* TTS EVENT */
+"%@ has logged on" = "%@ سجل دخول";
+
+/* TTS EVENT */
+"%@ has logged out" = "%@ سجل خروج";
+
 /* log entry */
 "%@ joined channel" = "%@ إنضم للقناة";
 
@@ -170,6 +182,9 @@
 "Connection lost" = "تم فقد الاتصال";
 
 /* server entry */
+"Copy" = "Copy";
+
+/* server entry */
 "Country" = "الدولة";
 
 /* View Title */
@@ -209,6 +224,9 @@
 /* server entry */
 "Encrypted" = "مشفر";
 
+/* serverlist */
+"Enter Join Code" = "Enter Join Code";
+
 /* Dialog message */
 "Enter Password" = "أدخل كلمة المرور";
 
@@ -237,18 +255,6 @@
    user detail */
 "General" = "عام";
 
-/* TTS EVENT */
-"has joined the channel" = "إنضم للقناة";
-
-/* TTS EVENT */
-"has left the channel" = "غادر القناة";
-
-/* TTS EVENT */
-"has logged on" = "سجل دخول";
-
-/* TTS EVENT */
-"has logged out" = "سجل خروج";
-
 /* preferences */
 "Headset TX Toggle" = "تبديل المايكروفون عن طريق سماعة الرأس";
 
@@ -269,6 +275,9 @@
 
 /* channel list */
 "Join channel" = "الانضمام إلى القناة";
+
+/* server entry */
+"Join Code: %@" = "Join Code: %@";
 
 /* preferences */
 "Join Root Channel" = "الانضمام إلى القناة الرئيسية";
@@ -313,6 +322,9 @@
 
 /* preferences */
 "Media file vs. voice volume" = "ملف الوسائط مقابل حجم الصوت";
+
+/* accessibility label */
+"Message" = "Message";
 
 /* server entry */
 "Message of the Day" = "رسالة اليوم";
@@ -373,6 +385,9 @@
 
 /* channel list */
 "No password" = "لا توجد كلمة مرور";
+
+/* serverlist */
+"No server found" = "No server found";
 
 /* create channel */
 "No Voice Activation" = "تعطيل وضع التنشيط الصوتي";
@@ -471,6 +486,9 @@
 
 /* serverlist */
 "Public server" = "خادم عام";
+
+/* accessibility label */
+"Push to Talk" = "Push to Talk";
 
 /* preferences */
 "Push To Talk Lock" = "قفل إضغط وتحدث";
@@ -591,6 +609,9 @@
 /* server entry */
 "TCP Port" = "منفذ TCP";
 
+/* accessibility label */
+"Text Messaging" = "الرسائل النصية";
+
 /* preferences */
 "Text To Speech Events" = "أحداث تحويل النص إلى كلام";
 
@@ -624,6 +645,9 @@
 /* preferences */
 "Turn off screen when holding phone near ear" = "إيقاف الشاشة عندَ  تقريب الهاتف بالقرب من الأذن ";
 
+/* serverlist */
+"Type Join Code" = "Type Join Code";
+
 /* text field hint
    text message */
 "Type text here" = "اكتب النص هنا";
@@ -645,6 +669,9 @@
 
 /* channel list */
 "User female" = "أنثى";
+
+/* accessibility label */
+"User ID" = "User ID";
 
 /* preferences */
 "User Joins Channel" = "ينضم المستخدم إلى القناة";

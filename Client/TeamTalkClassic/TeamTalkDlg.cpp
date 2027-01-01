@@ -160,18 +160,35 @@ void CTeamTalkDlg::EnableVoiceActivation(BOOL bEnable,
     PlaySoundEvent(bEnable? on :  off);
 }
 
+#if defined(ENABLE_PRISM)
+PrismContext* g_prismContext = nullptr;
+PrismBackend* g_prismBackend = nullptr;
+#endif
+
 void CTeamTalkDlg::EnableSpeech(BOOL bEnable)
 {
-#if defined(ENABLE_TOLK)
-    if(g_bSpeech)
+#if defined(ENABLE_PRISM)
+    if (g_prismBackend)
     {
-        Tolk_Unload();
+        prism_backend_free(g_prismBackend);
+        g_prismBackend = nullptr;
+    }
+    if (g_prismContext)
+    {
+        prism_shutdown(g_prismContext);
+        g_prismContext = nullptr;
     }
 
-    if(bEnable)
+    if (bEnable)
     {
-        Tolk_Load();
-        Tolk_TrySAPI(true);
+        PrismConfig cfg = prism_config_init();
+        g_prismContext = prism_init(&cfg);
+        if (g_prismContext)
+        {
+            g_prismBackend = prism_registry_create_best(g_prismContext);
+            if (g_prismBackend)
+                prism_backend_initialize(g_prismBackend);
+        }
     }
 #endif
     g_bSpeech = bEnable;
@@ -2214,7 +2231,7 @@ void CTeamTalkDlg::OnUserDesktopInput(const TTMessage& msg)
         return;
 
     //ignore input if we're not sharing a window
-    if((TT_GetFlags(ttInst) & CLIENT_DESKTOP_ACTIVE) == 0)
+    if((TT_GetFlags(ttInst) & CLIENT_DESKTOP_ACTIVE) == CLIENT_CLOSED)
         return;
 
     TTKeyTranslate key_trans = TTKEY_NO_TRANSLATE;
@@ -2970,9 +2987,16 @@ void CTeamTalkDlg::Exit()
 
 	//Close TeamTalk DLLs
 	TT_CloseTeamTalk(ttInst);
-#if defined(ENABLE_TOLK)
-	if (Tolk_IsLoaded()) {
-		Tolk_Unload();
+#if defined(ENABLE_PRISM)
+	if (g_prismBackend)
+	{
+		prism_backend_free(g_prismBackend);
+		g_prismBackend = nullptr;
+	}
+	if (g_prismContext)
+	{
+		prism_shutdown(g_prismContext);
+		g_prismContext = nullptr;
 	}
 #endif
 	m_xmlSettings.SaveFile();
@@ -3258,7 +3282,7 @@ void CTeamTalkDlg::OnFileHostmanager()
     m_host.szChannel.clear();
     m_host.szChPasswd.clear();
 
-    if( (TT_GetFlags(ttInst) & CLIENT_CONNECTION) == 0)
+    if( (TT_GetFlags(ttInst) & CLIENT_CONNECTION) == CLIENT_CLOSED)
     {
         CHostManagerDlg dlg(&m_xmlSettings, this);
         for(int i=m_xmlSettings.GetLatestHostEntryCount()-1; i>=0; i--)
@@ -4788,12 +4812,12 @@ void CTeamTalkDlg::OnTimer(UINT_PTR nIDEvent)
             m_nReconnectTimerID = 0;
             break;
         }
-        if((TT_GetFlags(ttInst) & CLIENT_CONNECTION) == 0)
+        if((TT_GetFlags(ttInst) & CLIENT_CONNECTION) == CLIENT_CLOSED)
             Connect( STR_UTF8( m_host.szAddress.c_str() ), m_host.nTcpPort, 
                     m_host.nUdpPort, m_host.bEncrypted);
         break;
     case TIMER_DESKTOPSHARE_ID:
-        if((TT_GetFlags(ttInst) & CLIENT_TX_DESKTOP) == 0)
+        if((TT_GetFlags(ttInst) & CLIENT_TX_DESKTOP) == CLIENT_CLOSED)
         {
             //only update desktop if there's users in the channel
             //(save bandwidth)

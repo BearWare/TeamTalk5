@@ -34,6 +34,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.ServiceInfo;
+import android.content.res.Configuration;
+import android.hardware.camera2.CameraAccessException;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraManager;
 import android.media.AudioManager;
 import android.os.AsyncTask;
 import android.os.Binder;
@@ -64,6 +68,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.io.StringReader;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Vector;
 
@@ -81,9 +86,11 @@ import dk.bearware.Channel;
 import dk.bearware.ClientErrorMsg;
 import dk.bearware.ClientEvent;
 import dk.bearware.ClientFlag;
+import dk.bearware.Codec;
 import dk.bearware.EncryptionContext;
 import dk.bearware.FileTransfer;
 import dk.bearware.FileTransferStatus;
+import dk.bearware.FourCC;
 import dk.bearware.MediaFileInfo;
 import dk.bearware.MediaFileStatus;
 import dk.bearware.RemoteFile;
@@ -99,10 +106,14 @@ import dk.bearware.TextMsgType;
 import dk.bearware.User;
 import dk.bearware.UserAccount;
 import dk.bearware.UserRight;
+import dk.bearware.VideoCaptureDevice;
+import dk.bearware.VideoCodec;
+import dk.bearware.VideoFormat;
 import dk.bearware.WebRTCConstants;
 import dk.bearware.data.AppInfo;
 import dk.bearware.data.License;
 import dk.bearware.data.MyTextMessage;
+import dk.bearware.data.Permissions;
 import dk.bearware.data.Preferences;
 import dk.bearware.data.ServerEntry;
 import dk.bearware.data.UserCached;
@@ -118,6 +129,7 @@ import static dk.bearware.gui.CmdComplete.CMD_COMPLETE_NONE;
 
 public class TeamTalkService extends Service
         implements BluetoothHeadsetHelper.HeadsetConnectionListener,
+        BluetoothHeadsetHelper.ScoAudioConnectionListener,
         ClientEventListener.OnConnectSuccessListener,
         ClientEventListener.OnConnectFailedListener,
         ClientEventListener.OnConnectionLostListener,
@@ -148,15 +160,28 @@ public class TeamTalkService extends Service
 
     public static final String TAG = "bearware";
 
+    public MediaFileInfo currentMediaFileInfo = new MediaFileInfo();
+
     private static final int UI_WIDGET_ID = 1;
     private static final String UI_CHANNEL_ID = "TeamtalkConnection";
+    /** Delay before re-connecting Bluetooth SCO after a phone call ends (system needs time to release SCO). */
+    private static final long BLUETOOTH_SCO_RECONNECT_DELAY_MS = 500;
 
     // Binder given to clients
     private final IBinder mBinder = new LocalBinder();
 
     private BluetoothHeadsetHelper bluetoothHeadsetHelper;
+    private boolean microphoneSelected;
     private TelephonyManager telephonyManager;
     OnVoiceTransmissionToggleListener onVoiceTransmissionToggleListener;
+    public interface OnVideoCaptureStateListener {
+        void onVideoCaptureStateChanged(boolean active, boolean frontCamera);
+    }
+    private OnVideoCaptureStateListener onVideoCaptureStateListener;
+    private boolean videoTransmissionEnabled;
+    private boolean preferFrontCamera = true;
+    private boolean usingFrontCamera = true;
+    private Boolean cachedMultipleCameras;
     private boolean listeningPhoneStateChanges;
     private boolean txSuspended;
     private boolean voxSuspended;
@@ -168,6 +193,7 @@ public class TeamTalkService extends Service
     private MediaSessionCompat mediaSession;
     Handler reconnectHandler = new Handler();
     Runnable reconnectTimer = this::reconnect;
+    private Runnable reconnectBluetoothScoAfterCall;
 
     TeamTalkBase ttclient;
     ServerEntry ttserver;
@@ -186,6 +212,7 @@ public class TeamTalkService extends Service
     Map<String, UserCached> usercache = new HashMap<>();
 
     public void resetState() {
+        stopVideoCapture();
         reconnectHandler.removeCallbacks(reconnectTimer);
         disablePhoneCallReaction();
 
@@ -311,6 +338,7 @@ public class TeamTalkService extends Service
         createEventTimer();
 
         bluetoothHeadsetHelper = new BluetoothHeadsetHelper(this);
+        reconnectBluetoothScoAfterCall = this::reconnectBluetoothScoAfterCallRun;
 
         ComponentName receiver = new ComponentName(getPackageName(), MediaButtonEventReceiver.class.getName());
         //mediaSession = new MediaSessionCompat(this, "MediaService", receiver, null);
@@ -362,6 +390,7 @@ public class TeamTalkService extends Service
         eventTimer.cancel();
 
         mEventHandler.unregisterListener(this);
+        stopVideoCapture();
         disablePhoneCallReaction();
         unwatchBluetoothHeadset();
 
@@ -388,7 +417,7 @@ public class TeamTalkService extends Service
                 Intent ui = new Intent(this, MainActivity.class);
                 ui.setFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    NotificationChannel mChannel = new NotificationChannel(UI_CHANNEL_ID, "Teamtalk connection", NotificationManager.IMPORTANCE_DEFAULT);
+                    NotificationChannel mChannel = new NotificationChannel(UI_CHANNEL_ID, getString(R.string.notification_channel_connection), NotificationManager.IMPORTANCE_DEFAULT);
                     mChannel.enableVibration(false);
                     mChannel.setVibrationPattern(null);
                     mChannel.enableLights(false);
@@ -405,16 +434,228 @@ public class TeamTalkService extends Service
                     .setContentText(getNotificationText())
                     .setShowWhen(false)
                     .build();
-                ServiceCompat.startForeground(this, UI_WIDGET_ID, widget, ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST);
+                ServiceCompat.startForeground(this, UI_WIDGET_ID, widget, getActiveForegroundServiceTypes());
             } else {
                 widget = new NotificationCompat.Builder(this, widget)
                     .setContentText(getNotificationText())
                     .build();
-                notificationManager.notify(UI_WIDGET_ID, widget);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    try {
+                        ServiceCompat.startForeground(this, UI_WIDGET_ID, widget, getActiveForegroundServiceTypes());
+                    } catch (RuntimeException e) {
+                        Log.w(TAG, "Unable to update foreground service type", e);
+                        notificationManager.notify(UI_WIDGET_ID, widget);
+                    }
+                } else {
+                    notificationManager.notify(UI_WIDGET_ID, widget);
+                }
             }
         } else if (widget != null) {
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
             widget = null;
+        }
+    }
+
+    private int getActiveForegroundServiceTypes() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            return ServiceInfo.FOREGROUND_SERVICE_TYPE_MANIFEST;
+        }
+        int types = ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE;
+        if (videoTransmissionEnabled && Permissions.CAMERA.isGranted(this)) {
+            types |= ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA;
+        }
+        return types;
+    }
+
+    public void setOnVideoCaptureStateListener(OnVideoCaptureStateListener listener) {
+        this.onVideoCaptureStateListener = listener;
+    }
+
+    public boolean isVideoTransmissionEnabled() {
+        return videoTransmissionEnabled && ttclient != null
+                && ((ttclient.getFlags() & ClientFlag.CLIENT_TX_VIDEOCAPTURE) != 0);
+    }
+
+    public boolean isUsingFrontCamera() {
+        return videoTransmissionEnabled ? usingFrontCamera : preferFrontCamera;
+    }
+
+    public Vector<VideoCaptureDevice> getVideoCaptureDevices() {
+        Vector<VideoCaptureDevice> devices = new Vector<>();
+        TeamTalkBase.getVideoCaptureDevices(devices);
+        return devices;
+    }
+
+    public boolean hasMultipleCameras() {
+        if (cachedMultipleCameras != null) {
+            return cachedMultipleCameras;
+        }
+        Vector<VideoCaptureDevice> devices = getVideoCaptureDevices();
+        if (!devices.isEmpty()) {
+            cachedMultipleCameras = devices.size() > 1;
+            return cachedMultipleCameras;
+        }
+        return false;
+    }
+
+    private boolean isFrontCameraDevice(VideoCaptureDevice dev) {
+        if (dev == null) {
+            return false;
+        }
+        if (dev.szDeviceID != null) {
+            CameraManager cm = (CameraManager) getSystemService(Context.CAMERA_SERVICE);
+            if (cm != null) {
+                try {
+                    CameraCharacteristics chars = cm.getCameraCharacteristics(dev.szDeviceID);
+                    Integer facing = chars.get(CameraCharacteristics.LENS_FACING);
+                    if (facing != null) {
+                        return facing == CameraCharacteristics.LENS_FACING_FRONT;
+                    }
+                } catch (CameraAccessException | IllegalArgumentException ignored) {
+                }
+            }
+        }
+        return dev.szDeviceName != null
+                && dev.szDeviceName.toLowerCase(Locale.ROOT).contains("front");
+    }
+
+    private VideoFormat pickVideoFormat(VideoCaptureDevice dev, boolean portrait) {
+        int targetW = portrait ? 480 : 640;
+        int targetH = portrait ? 640 : 480;
+        int targetFps = 15;
+
+        VideoFormat best = null;
+        int bestScore = Integer.MAX_VALUE;
+        if (dev.videoFormats != null) {
+            for (VideoFormat fmt : dev.videoFormats) {
+                if (fmt == null || fmt.picFourCC != FourCC.FOURCC_I420
+                        || fmt.nWidth <= 0 || fmt.nHeight <= 0) {
+                    continue;
+                }
+                int fps = (fmt.nFPS_Denominator > 0)
+                        ? (fmt.nFPS_Numerator / fmt.nFPS_Denominator)
+                        : targetFps;
+                boolean fmtPortrait = fmt.nHeight > fmt.nWidth;
+                int penalty = 0;
+                if (fmtPortrait != portrait) {
+                    penalty += 20000;
+                }
+                if (Math.max(fmt.nWidth, fmt.nHeight) > 640) {
+                    penalty += 10000;
+                }
+                if ((fmt.nWidth % 16) != 0 || (fmt.nHeight % 16) != 0) {
+                    penalty += 200;
+                }
+                int score = penalty
+                        + Math.abs(fmt.nWidth - targetW)
+                        + Math.abs(fmt.nHeight - targetH)
+                        + Math.abs(fps - targetFps) * 10;
+                if (score < bestScore) {
+                    bestScore = score;
+                    best = fmt;
+                }
+            }
+        }
+
+        if (best != null) {
+            return best;
+        }
+
+        VideoFormat fallback = new VideoFormat();
+        fallback.nWidth = targetW;
+        fallback.nHeight = targetH;
+        fallback.nFPS_Numerator = targetFps;
+        fallback.nFPS_Denominator = 1;
+        fallback.picFourCC = FourCC.FOURCC_I420;
+        return fallback;
+    }
+
+    public boolean startVideoCapture(boolean frontCamera) {
+        if (ttclient == null || ttclient.getMyChannelID() <= 0 || !Permissions.CAMERA.isGranted(this)) {
+            return false;
+        }
+
+        stopVideoCapture();
+        preferFrontCamera = frontCamera;
+
+        Vector<VideoCaptureDevice> devices = getVideoCaptureDevices();
+        if (devices.isEmpty()) {
+            Log.e(TAG, "No video capture devices available");
+            return false;
+        }
+
+        VideoCaptureDevice selected = null;
+        for (VideoCaptureDevice dev : devices) {
+            if (isFrontCameraDevice(dev) == frontCamera) {
+                selected = dev;
+                break;
+            }
+        }
+        if (selected == null) {
+            selected = devices.get(0);
+        }
+
+        boolean portrait = getResources().getConfiguration().orientation != Configuration.ORIENTATION_LANDSCAPE;
+        VideoFormat vidfmt = pickVideoFormat(selected, portrait);
+
+        videoTransmissionEnabled = true;
+        usingFrontCamera = isFrontCameraDevice(selected);
+        if (widget != null) {
+            displayNotification(true);
+        }
+
+        if (!ttclient.initVideoCaptureDevice(selected.szDeviceID, vidfmt)) {
+            Log.e(TAG, "initVideoCaptureDevice failed for " + selected.szDeviceID
+                    + " " + vidfmt.nWidth + "x" + vidfmt.nHeight);
+            stopVideoCapture();
+            return false;
+        }
+
+        VideoCodec vidcodec = new VideoCodec(true);
+        if (!ttclient.startVideoCaptureTransmission(vidcodec)) {
+            Log.e(TAG, "startVideoCaptureTransmission failed");
+            stopVideoCapture();
+            return false;
+        }
+
+        notifyVideoStateChanged();
+        return true;
+    }
+
+    public boolean switchCamera() {
+        if (!isVideoTransmissionEnabled()) {
+            return false;
+        }
+        return startVideoCapture(!isUsingFrontCamera());
+    }
+
+    public void stopVideoCapture() {
+        boolean wasActive = videoTransmissionEnabled;
+        videoTransmissionEnabled = false;
+        if (ttclient != null) {
+            if ((ttclient.getFlags() & ClientFlag.CLIENT_TX_VIDEOCAPTURE) != 0) {
+                ttclient.stopVideoCaptureTransmission();
+                wasActive = true;
+            }
+            if ((ttclient.getFlags() & ClientFlag.CLIENT_VIDEOCAPTURE_READY) != 0) {
+                ttclient.closeVideoCaptureDevice();
+                wasActive = true;
+            }
+        }
+        if (wasActive && widget != null) {
+            displayNotification(true);
+        }
+        if (wasActive) {
+            notifyVideoStateChanged();
+        }
+    }
+
+    private void notifyVideoStateChanged() {
+        OnVideoCaptureStateListener listener = onVideoCaptureStateListener;
+        if (listener != null) {
+            boolean active = isVideoTransmissionEnabled();
+            boolean front = isUsingFrontCamera();
+            reconnectHandler.post(() -> listener.onVideoCaptureStateChanged(active, front));
         }
     }
 
@@ -437,32 +678,38 @@ public class TeamTalkService extends Service
 
                 switch (state) {
                 case TelephonyManager.CALL_STATE_IDLE:
-                    if (voxSuspended)
-                        enableVoiceActivation(true);
-                    else if (txSuspended)
-                        enableVoiceTransmission(true);
-                    setMute(permanentMuteState);
-                    if ((myself != null) && ((myStatus & TeamTalkConstants.STATUSMODE_AWAY) == 0))
-                        ttclient.doChangeStatus(myself.nStatusMode & ~TeamTalkConstants.STATUSMODE_AWAY, myself.szStatusMsg);
-                    inPhoneCall = false;
+                    if (inPhoneCall) {
+                        if (voxSuspended)
+                            enableVoiceActivation(true);
+                        else if (txSuspended)
+                            enableVoiceTransmission(true);
+                        setMute(permanentMuteState);
+                        if ((myself != null) && ((myStatus & TeamTalkConstants.STATUSMODE_AWAY) == 0))
+                            ttclient.doChangeStatus(myself.nStatusMode & ~TeamTalkConstants.STATUSMODE_AWAY, myself.szStatusMsg);
+                        inPhoneCall = false;
+                        scheduleReconnectBluetoothScoAfterCall();
+                    }
                     break;
                 case TelephonyManager.CALL_STATE_RINGING:
-                    inPhoneCall = true;
-                    if (!isMute()) {
-                        ttclient.setSoundOutputMute(true);
-                        currentMuteState = true;
+                case TelephonyManager.CALL_STATE_OFFHOOK:
+                    if (!inPhoneCall) {
+                        inPhoneCall = true;
+                        if (!isMute()) {
+                            ttclient.setSoundOutputMute(true);
+                            currentMuteState = true;
+                        }
+                        if (isVoiceActivationEnabled()) {
+                            voxSuspended = true;
+                            enableVoiceActivation(false);
+                        }
+                        else if (isVoiceTransmissionEnabled()) {
+                            txSuspended = true;
+                            enableVoiceTransmission(false);
+                        }
+                        myStatus = myself.nStatusMode;
+                        if ((myStatus & TeamTalkConstants.STATUSMODE_AWAY) == 0)
+                            ttclient.doChangeStatus(myStatus | TeamTalkConstants.STATUSMODE_AWAY, myself.szStatusMsg);
                     }
-                    if (isVoiceActivationEnabled()) {
-                        voxSuspended = true;
-                        enableVoiceActivation(false);
-                    }
-                    else if (isVoiceTransmissionEnabled()) {
-                        txSuspended = true;
-                        enableVoiceTransmission(false);
-                    }
-                    myStatus = myself.nStatusMode;
-                    if ((myStatus & TeamTalkConstants.STATUSMODE_AWAY) == 0)
-                        ttclient.doChangeStatus(myStatus | TeamTalkConstants.STATUSMODE_AWAY, myself.szStatusMsg);
                     break;
                 default:
                     break;
@@ -497,16 +744,87 @@ public class TeamTalkService extends Service
             if (bluetoothHeadsetHelper.isHeadsetConnected())
                 bluetoothHeadsetHelper.scoAudioConnect();
             bluetoothHeadsetHelper.registerHeadsetConnectionListener(this);
+            bluetoothHeadsetHelper.registerScoAudioConnectionListener(this);
         }
     }
 
     public void unwatchBluetoothHeadset() {
+        reconnectHandler.removeCallbacks(reconnectBluetoothScoAfterCall);
+        bluetoothHeadsetHelper.unregisterScoAudioConnectionListener(this);
         bluetoothHeadsetHelper.unregisterHeadsetConnectionListener(this);
         bluetoothHeadsetHelper.stop();
     }
 
+    /** After a phone call ends, Bluetooth returns to A2DP and SCO is released. Schedule re-connecting SCO
+     * so that the headset microphone works again when the user returns to TeamTalk. */
+    private void scheduleReconnectBluetoothScoAfterCall() {
+        reconnectHandler.removeCallbacks(reconnectBluetoothScoAfterCall);
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+        if (!prefs.getBoolean(Preferences.PREF_SOUNDSYSTEM_BLUETOOTH_HEADSET, false))
+            return;
+        if (bluetoothHeadsetHelper == null || !bluetoothHeadsetHelper.isStarted())
+            return;
+        reconnectHandler.postDelayed(reconnectBluetoothScoAfterCall, BLUETOOTH_SCO_RECONNECT_DELAY_MS);
+    }
+
+    private void reconnectBluetoothScoAfterCallRun() {
+        if (bluetoothHeadsetHelper == null || !bluetoothHeadsetHelper.isStarted())
+            return;
+        if (bluetoothHeadsetHelper.isHeadsetConnected() && !bluetoothHeadsetHelper.isOnHeadsetSco())
+            bluetoothHeadsetHelper.scoAudioConnect();
+    }
+
+    /** When "use bluetooth headset microphone" is on and headset SCO is active, use VOICECOM
+     * so that input is routed to the Bluetooth headset mic. */
+	private int getPreferredSoundInputDeviceId() {
+		// a selected microphone is routed as voice communication audio
+		return shouldUseBluetoothVoiceCom() || microphoneSelected
+				? SoundDeviceConstants.TT_SOUNDDEVICE_ID_OPENSLES_VOICECOM
+				: SoundDeviceConstants.TT_SOUNDDEVICE_ID_OPENSLES_DEFAULT;
+	}
+
+	private boolean shouldUseBluetoothVoiceCom() {
+		if (bluetoothHeadsetHelper == null || !bluetoothHeadsetHelper.isStarted()) {
+			return false;
+		}
+
+		SharedPreferences prefs =
+				PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
+
+		if (!prefs.getBoolean(Preferences.PREF_SOUNDSYSTEM_BLUETOOTH_HEADSET, false)) {
+			return false;
+		}
+
+		return bluetoothHeadsetHelper.isHeadsetConnected()
+				&& bluetoothHeadsetHelper.isOnHeadsetSco();
+	}
+
+    /** Record from the voice communication device when a microphone is selected in preferences. */
+    public void setMicrophoneSelected(boolean selected) {
+        if (microphoneSelected == selected)
+            return;
+        microphoneSelected = selected;
+        reinitSoundInputDevice();
+    }
+
+    /** Re-initialize sound input with the preferred device (e.g. after SCO connect/disconnect). */
+    private void reinitSoundInputDevice() {
+        if (ttclient == null) return;
+        boolean tx = (ttclient.getFlags() & ClientFlag.CLIENT_TX_VOICE) != 0;
+        boolean vox = (ttclient.getFlags() & (ClientFlag.CLIENT_SNDINPUT_VOICEACTIVATED | ClientFlag.CLIENT_SNDINPUT_VOICEACTIVE)) != 0;
+        if (!tx && !vox) return;
+        ttclient.closeSoundInputDevice();
+        int indevid = getPreferredSoundInputDeviceId();
+        if (!ttclient.initSoundInputDevice(indevid)) return;
+        if (tx) ttclient.enableVoiceTransmission(true);
+        if (vox) ttclient.enableVoiceActivation(true);
+    }
+
     private void setMyChannel(Channel chan) {
         this.mychannel = chan;
+        if (chan == null) {
+            stopVideoCapture();
+        }
 
         setupAudioPreprocessor();
     }
@@ -572,7 +890,7 @@ public class TeamTalkService extends Service
         if (enable) {
             txSuspended = false;
             voxSuspended = false;
-            int indevid = SoundDeviceConstants.TT_SOUNDDEVICE_ID_OPENSLES_DEFAULT;
+            int indevid = getPreferredSoundInputDeviceId();
             if (((ttclient.getFlags() & ClientFlag.CLIENT_SNDINPUT_READY) != 0) || ttclient.initSoundInputDevice(indevid))
                 ttclient.enableVoiceTransmission(true);
         }
@@ -587,7 +905,7 @@ public class TeamTalkService extends Service
         if (enable) {
             txSuspended = false;
             voxSuspended = false;
-            int indevid = SoundDeviceConstants.TT_SOUNDDEVICE_ID_OPENSLES_DEFAULT;
+            int indevid = getPreferredSoundInputDeviceId();
             if (((ttclient.getFlags() & ClientFlag.CLIENT_SNDINPUT_READY) != 0) || ttclient.initSoundInputDevice(indevid))
                 ttclient.enableVoiceActivation(true);
         }
@@ -680,26 +998,28 @@ public class TeamTalkService extends Service
     public int HISTORY_USER_MSG_MAX = 100;
 
     public Vector<MyTextMessage> getUserTextMsgs(int userid) {
-        Vector<MyTextMessage> msgs;
-        if(usertxtmsgs.get(userid) == null) {
-            msgs = new Vector<>();
+        Vector<MyTextMessage> msgs = usertxtmsgs.get(userid);
+        if (msgs == null) {
+            msgs = new Vector<MyTextMessage>();
             usertxtmsgs.put(userid, msgs);
         }
-        msgs = usertxtmsgs.get(userid);
-        if(msgs.size() > HISTORY_USER_MSG_MAX)
+        if (msgs.size() > HISTORY_USER_MSG_MAX)
             msgs.remove(0);
+
+        MyTextMessage.merge(msgs);
+
         return msgs;
     }
 
     public Vector<MyTextMessage> getChatLogTextMsgs() {
-        if(chatlogtxtmsgs.size()>HISTORY_CHATLOG_MSG_MAX)
+        if (chatlogtxtmsgs.size() > HISTORY_CHATLOG_MSG_MAX)
             chatlogtxtmsgs.remove(0);
-
+        MyTextMessage.merge(chatlogtxtmsgs);
         return chatlogtxtmsgs;
     }
 
     void createEventTimer() {
-        eventTimer = new CountDownTimer(10000, 100) {
+        eventTimer = new CountDownTimer(10000, 33) {
             private boolean prevVoiceTransmissionState = isVoiceTransmissionEnabled();
             private boolean prevVoiceActivationState = isVoiceActivationEnabled();
 
@@ -839,7 +1159,7 @@ public class TeamTalkService extends Service
 
     @Override
     public void onConnectionLost() {
-        
+        stopVideoCapture();
         Log.i(TAG, "Connection lost to " + ttserver.ipaddr + ":" + ttserver.tcpport);
         
         activecmds.clear();
@@ -919,18 +1239,19 @@ public class TeamTalkService extends Service
             statusmsg = prefs.getString(Preferences.PREF_GENERAL_STATUSMSG, "");
         }
 
-        if (prefs.getBoolean(Preferences.PREF_GENERAL_GENDER, false))
-            statusmode |= TeamTalkConstants.STATUSMODE_FEMALE;
+        statusmode |= Utils.getGenderStatusMode(prefs);
 
         ttclient.doChangeStatus(statusmode, statusmsg);
     }
 
     @Override
     public void onCmdMyselfKickedFromChannel() {
+        stopVideoCapture();
     }
 
     @Override
     public void onCmdMyselfKickedFromChannel(User kicker) {
+        stopVideoCapture();
         users.put(kicker.nUserID, kicker);
     }
 
@@ -963,7 +1284,7 @@ public class TeamTalkService extends Service
 
         String name = Utils.getDisplayName(getBaseContext(), user);
         MyTextMessage msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO,
-            name + " " + getResources().getString(R.string.text_cmd_userloggedin));
+            getResources().getString(R.string.text_cmd_userloggedin, name));
         getChatLogTextMsgs().add(msg);
 
         // sync weblogin user settings from cache
@@ -976,7 +1297,7 @@ public class TeamTalkService extends Service
 
         String name = Utils.getDisplayName(getBaseContext(), user);
         MyTextMessage msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO,
-            name + " " + getResources().getString(R.string.text_cmd_userloggedout));
+            getResources().getString(R.string.text_cmd_userloggedout, name));
         getChatLogTextMsgs().add(msg);
 
         // sync user settings to cache
@@ -985,6 +1306,14 @@ public class TeamTalkService extends Service
 
     @Override
     public void onCmdUserUpdate(User user) {
+
+        User olduser = users.get(user.nUserID);
+
+        if (olduser != null) {
+            Utils.subscriptionLogChanged(getBaseContext(), olduser, user)
+                .ifPresent(text -> getChatLogTextMsgs().add(MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO, text)));
+        }
+
         users.put(user.nUserID, user);
     }
 
@@ -1017,13 +1346,13 @@ public class TeamTalkService extends Service
             
             String name = Utils.getDisplayName(getBaseContext(), user);
             MyTextMessage msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO,
-                name + " " + getResources().getString(R.string.text_cmd_userjoinchan));
+                getResources().getString(R.string.text_cmd_userjoinchan, name));
             getChatLogTextMsgs().add(msg);
         }
         
         // set media file volume
         SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        int mf_volume = pref.getInt(Preferences.PREF_SOUNDSYSTEM_MEDIAFILE_VOLUME, 100);
+        int mf_volume = pref.getInt(Preferences.PREF_SOUNDSYSTEM_MEDIAFILE_VOLUME, 50);
         mf_volume = Utils.refVolume(mf_volume);
         ttclient.setUserVolume(user.nUserID, StreamType.STREAMTYPE_MEDIAFILE_AUDIO, mf_volume);
         ttclient.pumpMessage(ClientEvent.CLIENTEVENT_USER_STATECHANGE, user.nUserID);
@@ -1061,7 +1390,7 @@ public class TeamTalkService extends Service
                 // other user left current channel
                 String name = Utils.getDisplayName(getBaseContext(), user);
                 msg = MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO,
-                    name + " " + getResources().getString(R.string.text_cmd_userleftchan));                
+                    getResources().getString(R.string.text_cmd_userleftchan, name));                
             }
             getChatLogTextMsgs().add(msg);
         }
@@ -1087,19 +1416,19 @@ public class TeamTalkService extends Service
         MyTextMessage newmsg = new MyTextMessage(textmessage, 
                                                  user == null? "" : Utils.getDisplayName(getBaseContext(), user));
 
+        Vector<MyTextMessage> msgs = null;
         switch(textmessage.nMsgType) {
-            case TextMsgType.MSGTYPE_USER : {
-                getUserTextMsgs(textmessage.nFromUserID).add(newmsg);
+            case TextMsgType.MSGTYPE_USER :
+                msgs = getUserTextMsgs(textmessage.nFromUserID);
                 break;
-            }
-            case TextMsgType.MSGTYPE_BROADCAST : {
-                getChatLogTextMsgs().add(newmsg);
+            case TextMsgType.MSGTYPE_BROADCAST :
+            case TextMsgType.MSGTYPE_CHANNEL :
+                msgs = getChatLogTextMsgs();
                 break;
-            }
-            case TextMsgType.MSGTYPE_CHANNEL : {
-                getChatLogTextMsgs().add(newmsg);
-                break;
-            }
+        }
+        if (msgs != null) {
+            msgs.add(newmsg);
+            MyTextMessage.merge(msgs);
         }
     }
 
@@ -1110,6 +1439,14 @@ public class TeamTalkService extends Service
 
     @Override
     public void onCmdChannelUpdate(Channel channel) {
+
+        Channel oldchannel = channels.get(channel.nChannelID);
+
+        if (oldchannel != null && mychannel != null && mychannel.nChannelID == channel.nChannelID) {
+            Utils.transmitUsersLogChanged(getBaseContext(), oldchannel, channel, getUsers())
+                .ifPresent(text -> getChatLogTextMsgs().add(MyTextMessage.createLogMsg(MyTextMessage.MSGTYPE_LOG_INFO, text)));
+        }
+
         channels.put(channel.nChannelID, channel);
 
         if (mychannel != null && mychannel.nChannelID == channel.nChannelID) {
@@ -1163,6 +1500,7 @@ public class TeamTalkService extends Service
 
     @Override
     public void onStreamMediaFile(MediaFileInfo mediafileinfo) {
+        currentMediaFileInfo = mediafileinfo;
         User myself = users.get(ttclient.getMyUserID());
         if (myself == null) // event may have been generated before ttclient.disconnect() was called
             return;
@@ -1192,6 +1530,16 @@ public class TeamTalkService extends Service
     @Override
     public void onHeadsetDisconnected() {
         bluetoothHeadsetHelper.scoAudioDisconnect();
+    }
+
+    @Override
+    public void onScoAudioConnected() {
+        reinitSoundInputDevice();
+    }
+
+    @Override
+    public void onScoAudioDisconnected() {
+        reinitSoundInputDevice();
     }
 
 

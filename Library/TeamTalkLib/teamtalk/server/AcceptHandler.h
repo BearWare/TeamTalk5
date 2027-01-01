@@ -24,17 +24,15 @@
 #if !defined(ACCEPTHANDLER_H)
 #define ACCEPTHANDLER_H
 
-#include "myace/MyACE.h"
+#include "mystd/MyStd.h"
 #include "teamtalk/StreamHandler.h"
 
 #include <ace/Acceptor.h>
-#include <ace/Addr.h>
 #include <ace/INET_Addr.h>
 #include <ace/Reactor.h>
-#include <ace/SOCK_Acceptor.h>
 
 #if defined(ENABLE_ENCRYPTION)
-#include <ace/SSL/SSL_SOCK_Acceptor.h>
+#include <ace/SOCK_Acceptor.h>
 #include <ace/SSL/SSL_SOCK_Stream.h>
 #endif
 
@@ -46,16 +44,16 @@ class Acceptor : public ACE_Acceptor< STREAMHANDLER, MYACCEPTOR >
 
 public:
     Acceptor(const ACE_INET_Addr& addr, ACE_Reactor* r, int flags,
-             typename STREAMHANDLER::StreamListener_t * lsn)
+             STREAMHANDLER::StreamListener_t * lsn)
         : super(addr, r, flags)
         , m_listener(lsn)
     {
-        //MYTRACE(ACE_TEXT("%p Acceptor()\n"), this);
+        //MYTRACE(TTEXT("%p Acceptor()\n"), this);
     }
 
     ~Acceptor()
     {
-        MYTRACE(ACE_TEXT("~Acceptor()\n"));
+        MYTRACE(TTEXT("~Acceptor()\n"));
     }
 
     int activate_svc_handler (STREAMHANDLER* svc_handler) override
@@ -67,7 +65,7 @@ public:
     }
 
 private:
-    typename STREAMHANDLER::StreamListener_t * m_listener;
+    STREAMHANDLER::StreamListener_t * m_listener;
 };
 
 using DefaultAcceptor = Acceptor< DefaultStreamHandler, ACE_SOCK_ACCEPTOR >;

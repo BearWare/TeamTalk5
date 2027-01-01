@@ -23,34 +23,33 @@
 
 #pragma once
 
-#include <ace/OS.h>
+#include "mystd/MyStd.h"
 
-#include <vector>
+#if defined(WIN32)
+#include <winsock2.h> // NOLINT(misc-include-cleaner)
+#endif
+#include <Windows.h> // NOLINT(misc-include-cleaner)
+
 #include <set>
+#include <vector>
 
 class HotKeyListener
 {
 public:
-    virtual ~HotKeyListener() {}
+    virtual ~HotKeyListener() = default;
     virtual void OnHotKeyActive(int hotkeyid) = 0;
     virtual void OnHotKeyInactive(int hotkeyid) = 0;
     virtual void OnKeyDown(UINT nVK) = 0;
     virtual void OnKeyUp(UINT nVK) = 0;
 };
 
-typedef std::set<int> intset_t;
 struct HotKeyHook
 {
-    int hotkeyid;
+    int hotkeyid{0};
     intset_t keys;
-    bool active;
-    HotKeyListener* listener;
-    HotKeyHook()
-    {
-        hotkeyid = 0;
-        active = false;
-        listener = NULL;
-    }
+    bool active{false};
+    HotKeyListener* listener{nullptr};
+    HotKeyHook() { }
 };
 
 class HotKey
@@ -78,9 +77,9 @@ public:
 
 private:
     intset_t m_ActiveKeys;
-    typedef std::vector< HotKeyHook > hotkeys_t;
+    using hotkeys_t = std::vector< HotKeyHook >;
     hotkeys_t m_hotkeys;
-    typedef std::set<HotKeyListener*> keytesters_t;
+    using keytesters_t = std::set<HotKeyListener*>;
     keytesters_t m_keyTesters;
 };
 

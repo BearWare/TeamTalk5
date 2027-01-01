@@ -1,3 +1,15 @@
+/* TTS EVENT */
+"%@ has joined the channel" = "%@ er nu i kanalen";
+
+/* TTS EVENT */
+"%@ has left the channel" = "%@ har forladt kanalen";
+
+/* TTS EVENT */
+"%@ has logged on" = "%@ er logget på";
+
+/* TTS EVENT */
+"%@ has logged out" = "%@ er logget ud";
+
 /* log entry */
 "%@ joined channel" = "%@ er nu i kanalen";
 
@@ -170,6 +182,9 @@
 "Connection lost" = "Mistet serverforbindelse";
 
 /* server entry */
+"Copy" = "Copy";
+
+/* server entry */
 "Country" = "Land";
 
 /* View Title */
@@ -209,6 +224,9 @@
 /* server entry */
 "Encrypted" = "Krypteret";
 
+/* serverlist */
+"Enter Join Code" = "Enter Join Code";
+
 /* Dialog message */
 "Enter Password" = "Skriv Kodeord";
 
@@ -237,18 +255,6 @@
    user detail */
 "General" = "Generelt";
 
-/* TTS EVENT */
-"has joined the channel" = "er nu i kanalen";
-
-/* TTS EVENT */
-"has left the channel" = "har forladt kanalen";
-
-/* TTS EVENT */
-"has logged on" = "er logget på";
-
-/* TTS EVENT */
-"has logged out" = "er logget ud";
-
 /* preferences */
 "Headset TX Toggle" = "Headset TX Omskifter";
 
@@ -269,6 +275,9 @@
 
 /* channel list */
 "Join channel" = "Skift til kanal";
+
+/* server entry */
+"Join Code: %@" = "Join Code: %@";
 
 /* preferences */
 "Join Root Channel" = "Skift til Rodkanalen";
@@ -313,6 +322,9 @@
 
 /* preferences */
 "Media file vs. voice volume" = "Mediefil versus talelydstyrke";
+
+/* accessibility label */
+"Message" = "Message";
 
 /* server entry */
 "Message of the Day" = "Dagens Besked";
@@ -373,6 +385,9 @@
 
 /* channel list */
 "No password" = "Intet kodeord";
+
+/* serverlist */
+"No server found" = "No server found";
 
 /* create channel */
 "No Voice Activation" = "Ingen taleaktivering";
@@ -471,6 +486,9 @@
 
 /* serverlist */
 "Public server" = "Offentlig server";
+
+/* accessibility label */
+"Push to Talk" = "Push to Talk";
 
 /* preferences */
 "Push To Talk Lock" = "Tryk vil låse stemmetransmission";
@@ -591,6 +609,9 @@
 /* server entry */
 "TCP Port" = "TCP Port";
 
+/* accessibility label */
+"Text Messaging" = "Tekstbesked";
+
 /* preferences */
 "Text To Speech Events" = "Tekst til Tale Hændelser";
 
@@ -624,6 +645,9 @@
 /* preferences */
 "Turn off screen when holding phone near ear" = "Sluk for skærm når telefonen holdes tæt ved øret";
 
+/* serverlist */
+"Type Join Code" = "Type Join Code";
+
 /* text field hint
    text message */
 "Type text here" = "Skriv tekst her";
@@ -645,6 +669,9 @@
 
 /* channel list */
 "User female" = "User female";
+
+/* accessibility label */
+"User ID" = "User ID";
 
 /* preferences */
 "User Joins Channel" = "Ny bruger er i kanalen";

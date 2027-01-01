@@ -1,0 +1,171 @@
+/*
+ * Copyright (c) 2005-2018, BearWare.dk
+ *
+ * Contact Information:
+ *
+ * Bjoern D. Rasmussen
+ * Kirketoften 5
+ * DK-8260 Viby J
+ * Denmark
+ * Email: contact@bearware.dk
+ * Phone: +45 20 20 54 59
+ * Web: http://www.bearware.dk
+ *
+ * This source code is part of the TeamTalk SDK owned by
+ * BearWare.dk. Use of this file, or its compiled unit, requires a
+ * TeamTalk SDK License Key issued by BearWare.dk.
+ *
+ * The TeamTalk SDK License Agreement along with its Terms and
+ * Conditions are outlined in the file License.txt included with the
+ * TeamTalk SDK distribution.
+ *
+ */
+
+#include "Trial.h"
+#include "TeamTalkDefs.h"
+#include "myace/MyINet.h"
+
+#include <ace/INet/HTTP_ClientRequestHandler.h>
+#include <ace/INet/HTTP_Status.h>
+#include <ace/INet/HTTP_URL.h>
+
+#if defined(WIN32)
+#include <array>
+#endif
+#include <atomic>
+#include <cassert>
+#include <cstdint>
+#include <iostream>
+#include <map>
+#include <thread>
+
+tstring g_lpszRegName;
+tstring g_lpszRegKey;
+bool g_LicenseValid = true;
+
+void LicenseCheck()
+{
+    static std::atomic<uint64_t> checks{0};
+
+    if (++checks == 1)
+    {
+        if (g_lpszRegName.empty() || g_lpszRegKey.empty())
+        {
+            std::cerr << "----------------------------------------------------" << std::endl;
+            std::cerr << "TeamTalk 5 SDK. Copyright (c) 2005-2026, BearWare.dk" << std::endl;
+            std::cerr << "----------------------------------------------------" << std::endl;
+            std::cerr << "TeamTalk 5 DLL running in TRAIL MODE." << std::endl;
+            std::cerr << "Check out the \"License TeamTalk 5 SDK\" section in the SDK's documentation" << std::endl;
+            std::cerr << "for licensing information!" << std::endl;
+        }
+        ValidTeamTalkSDK();
+    }
+}
+
+#if defined(WIN32)
+tstring GetProcessName()
+{
+    std::array<tchar, MAX_PATH> buff{};
+    GetModuleFileName(nullptr, buff.data(), MAX_PATH);
+
+    const tchar* p = tstrrchr(buff.data(), DIRECTORY_SEPARATOR_CHAR);
+    if(p != nullptr)
+        return ++p;
+
+    return buff.data();
+}
+#elif defined(ACE_ANDROID)
+extern char *__progname;
+tstring GetProcessName()
+{
+    if(__progname)
+    {
+        const tchar* p = tstrrchr(__progname, DIRECTORY_SEPARATOR_CHAR);
+        if(p)
+            return ++p;
+        return __progname;
+    }
+    return tstring();
+}
+#elif !defined(__APPLE__)
+tstring GetProcessName()
+{
+    if(program_invocation_short_name)
+    {
+        const tchar* p = tstrrchr(program_invocation_short_name, DIRECTORY_SEPARATOR_CHAR);
+        if(p)
+            return ++p;
+        return program_invocation_short_name;
+    }
+    return tstring();
+}
+#elif defined(__APPLE__)
+/* process name found in TrialObjC.mm */
+#else
+#error "Cannot get process name"
+#endif
+
+using http_prop_t = std::map<std::string, std::string>;
+
+static void PerformCheck()
+{
+    std::string url(TEAMTALK_SDK_URL);
+
+    http_prop_t http_prop;
+
+#if defined(WIN32)
+    http_prop["os"] =  (sizeof(void*) == sizeof(uint64_t)? "win64" : "win32");
+#elif defined(ACE_HAS_IPHONE)
+    http_prop["os"] =  (sizeof(void*) == sizeof(uint64_t)? "ios64" : "ios32");
+#elif defined(__APPLE__)
+    http_prop["os"] =  (sizeof(void*) == sizeof(uint64_t)? "mac64" : "mac32");
+#elif defined(ACE_ANDROID)
+    http_prop["os"] =  (sizeof(void*) == sizeof(uint64_t)? "android64" : "android32");
+#else
+    http_prop["os"] =  (sizeof(void*) == sizeof(uint64_t)? "linux64" : "linux32");
+#endif
+    http_prop["client"] = TEAMTALK_LIB_NAME;
+    http_prop["version"] = TEAMTALK_VERSION;
+
+    std::string process = UnicodeToUtf8(GetProcessName().c_str());
+    http_prop["program"] = URLEncode(process);
+    if (!g_lpszRegName.empty())
+    {
+        std::string regname = UnicodeToUtf8(g_lpszRegName);
+        http_prop["regname"] = URLEncode(regname);
+    }
+    if (!g_lpszRegKey.empty())
+    {
+        std::string regkey = UnicodeToUtf8(g_lpszRegKey);
+        http_prop["regkey"] = URLEncode(regkey);
+    }
+
+    for(http_prop_t::const_iterator i=http_prop.begin();i!=http_prop.end();)
+    {
+        url += i->first;
+        url += '=';
+        url += i->second;
+        i++;
+        if(i != http_prop.end())
+            url += '&';
+    }
+
+    ACE::HTTP::Status::Code statusCode;
+    std::string response;
+    if (HttpGetRequest(url, response, &statusCode) >= 0)
+    {
+        switch (statusCode)
+        {
+        case ACE::HTTP::Status::HTTP_PAYMENT_REQUIRED:
+            g_LicenseValid = false;
+            break;
+        default:
+            break;
+        }
+    }
+}
+
+void ValidTeamTalkSDK()
+{
+    std::thread(PerformCheck).detach();
+}

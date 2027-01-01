@@ -25,9 +25,7 @@
 #define VIDEOCAPTURE_H
 
 #include "codec/MediaUtil.h"
-
-#include <ace/Message_Block.h>
-#include <ace/SString.h>
+#include "mystd/MyQueue.h"
 
 #include <functional>
 #include <memory>
@@ -37,9 +35,9 @@ namespace vidcap {
 
     struct VidCapDevice
     {
-        ACE_TString api;
-        ACE_TString devicename;
-        ACE_TString deviceid;
+        tstring api;
+        tstring devicename;
+        tstring deviceid;
 
         std::vector<media::VideoFormat> vidcapformats;
     };
@@ -51,8 +49,8 @@ namespace vidcap {
     class VideoCapture
     {
     public:
-        // return true to take overship of 'mb_video'. 'mb_video' may be NULL
-        using VideoCaptureCallback = std::function<bool(media::VideoFrame& video_frame, ACE_Message_Block* mb_video)>;
+        // 'mb_video' may be empty
+        using VideoCaptureCallback = std::function<void(media::VideoFrame& video_frame, msgblock_t mb_video)>;
 
         virtual ~VideoCapture() = default;
 
@@ -60,7 +58,7 @@ namespace vidcap {
 
         virtual vidcap_devices_t GetDevices() = 0;
 
-        virtual bool InitVideoCapture(const ACE_TString& deviceid,
+        virtual bool InitVideoCapture(const tstring& deviceid,
                                       const media::VideoFormat& vidfmt) = 0;
     
         virtual bool StartVideoCapture() = 0;

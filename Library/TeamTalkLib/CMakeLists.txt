@@ -1,5 +1,9 @@
 project (TeamTalk5Lib LANGUAGES CXX)
 
+# Build Multi-threaded instead of Multi-Treaded DLL to avoid MSVC
+# dependency hell
+set (CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
 include (FeatureSummary)
 
 set (TEAMTALKLIB_ROOT ${CMAKE_CURRENT_LIST_DIR})
@@ -19,28 +23,17 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
   endif()
 endif()
 
-# Build Multi-threaded instead of Multi-Treaded DLL to avoid MSVC
-# dependency hell
 if (MSVC)
   set (COMPILE_FLAGS -DUNICODE -D_UNICODE
     -D_CRT_NONSTDC_NO_WARNINGS
     -D_CRT_SECURE_NO_WARNINGS
     -D_CRT_SECURE_NO_DEPRECATE
     -D_CRT_NONSTDC_NO_DEPRECATE
-    -D_WINSOCK_DEPRECATED_NO_WARNINGS)
-
-  foreach (flag_var
-      CMAKE_C_FLAGS CMAKE_C_FLAGS_DEBUG CMAKE_C_FLAGS_RELEASE
-      CMAKE_C_FLAGS_MINSIZEREL CMAKE_C_FLAGS_RELWITHDEBINFO
-      CMAKE_CXX_FLAGS CMAKE_CXX_FLAGS_DEBUG CMAKE_CXX_FLAGS_RELEASE
-      CMAKE_CXX_FLAGS_MINSIZEREL CMAKE_CXX_FLAGS_RELWITHDEBINFO)
-    if (${flag_var} MATCHES "/MD")
-      STRING(REGEX REPLACE "/MD" "/MT" ${flag_var} "${${flag_var}}")
-    endif()
-  endforeach(flag_var)
+    -D_WINSOCK_DEPRECATED_NO_WARNINGS
+    -DNOMINMAX)
 
   # Use for building TeamTalk toolchain
-  set (PLATFORMTOOLSET "/property:PlatformToolset=v143")
+  set (PLATFORMTOOLSET "/property:PlatformToolset=v145")
 
 else()
   set (COMPILE_FLAGS -Wno-deprecated-declarations)
@@ -49,7 +42,7 @@ endif()
 if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
 
   if (NOT CMAKE_OSX_DEPLOYMENT_TARGET)
-    set (CMAKE_OSX_DEPLOYMENT_TARGET 10.13)
+    set (CMAKE_OSX_DEPLOYMENT_TARGET 13.3)
     message(WARNING "No deployment target specified. Defaulting to ${CMAKE_OSX_DEPLOYMENT_TARGET}")
   endif()
 
@@ -64,8 +57,16 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
 
 elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
 
+  set (TEAMTALK_IOS_OUTPUT_ARCH ${CMAKE_OSX_ARCHITECTURES})
+  set (TEAMTALK_IOS_SIMULATOR OFF)
+  string (TOLOWER "${CMAKE_OSX_SYSROOT}" TEAMTALK_OSX_SYSROOT_LOWER)
+  if ("${TEAMTALK_OSX_SYSROOT_LOWER}" MATCHES "iphonesimulator")
+    set (TEAMTALK_IOS_SIMULATOR ON)
+    set (TEAMTALK_IOS_OUTPUT_ARCH "${TEAMTALK_IOS_OUTPUT_ARCH}-simulator")
+  endif()
+
   if (NOT CMAKE_OSX_DEPLOYMENT_TARGET)
-    set (CMAKE_OSX_DEPLOYMENT_TARGET 8.0)
+    set (CMAKE_OSX_DEPLOYMENT_TARGET 13.0)
     message(WARNING "No deployment target specified. Defaulting to ${CMAKE_OSX_DEPLOYMENT_TARGET}")
   endif()
   list (APPEND COMPILE_FLAGS -fembed-bitcode)
@@ -76,6 +77,12 @@ elseif (${CMAKE_SYSTEM_NAME} MATCHES "Android")
     message(WARNING "No Android API level specified.")
   endif()
 
+endif()
+
+if (${CMAKE_SYSTEM_NAME} MATCHES "Android")
+  set (DLL_INSTALL_DIR Library/TeamTalk_DLL/${CMAKE_ANDROID_ARCH_ABI})
+else()
+  set (DLL_INSTALL_DIR Library/TeamTalk_DLL)
 endif()
 
 function(set_output_dir target dir)
@@ -108,12 +115,12 @@ add_feature_info (FEATURE_SPEEXDSP FEATURE_SPEEXDSP "SpeexDSP for audio processi
 add_feature_info (FEATURE_WEBRTC FEATURE_WEBRTC "WebRTC for audio processing (AGC, echo cancellation, voice detection, etc.)")
 
 if (MSVC)
-  option (FEATURE_DSHOW "Build TeamTalk DLL with Microsoft DirectShow Streaming support (obsolete)" OFF)
   option (FEATURE_MEDIAFOUNDATION "Build TeamTalk DLL with Media Foundation Streaming support" ON)
   option (FEATURE_MSDMO "Build TeamTalk DLL with Microsoft DirectX Media Objects (DMO) Resampler support" ON)
-  option (FEATURE_VIDCAP "Build TeamTalk DLL with DirectShow Video Capture support (obsolete)" OFF)
+  option (FEATURE_FFMPEG "Build TeamTalk DLL with FFmpeg support" ON)
   add_feature_info (FEATURE_MEDIAFOUNDATION FEATURE_MEDIAFOUNDATION "Microsoft Media Foundation for A/V processing")
   add_feature_info (FEATURE_MSDMO FEATURE_MSDMO "Microsoft DirectX for audio resampling")
+  add_feature_info (FEATURE_FFMPEG FEATURE_FFMPEG "FFmpeg A/V library")
 else()
   option (FEATURE_FFMPEG "Build TeamTalk DLL with FFmpeg support" ON)
   add_feature_info (FEATURE_FFMPEG FEATURE_FFMPEG "FFmpeg A/V library")
@@ -137,6 +144,8 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "Darwin" OR
 elseif (${CMAKE_SYSTEM_NAME} MATCHES "Android")
   option (FEATURE_OPENSLES "Build using OpenSL ES as sound system" ON)
   add_feature_info (FEATURE_OPENSLES FEATURE_OPENSLES "OpenSL ES as sound system")
+  option (FEATURE_ANDROID_VIDEO "Build TeamTalk DLL with Android NDK Camera2 support (video capture)" ON)
+  add_feature_info (FEATURE_ANDROID_VIDEO FEATURE_ANDROID_VIDEO "Android NDK Camera2 for video capture")
 elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
   option (FEATURE_AUDIOUNIT "Build using AudioUnit as sound system" ON)
   add_feature_info (FEATURE_AUDIOUNIT FEATURE_AUDIOUNIT "AudioUnit as sound system")
@@ -159,10 +168,6 @@ option (BUILD_TEAMTALK_LIBRARY_DLL "Build TeamTalk5 shared library" ON)
 add_feature_info (BUILD_TEAMTALK_LIBRARY_DLL BUILD_TEAMTALK_LIBRARY_DLL "Build shared library [TeamTalk5.dll | libTeamTalk5.so | libTeamTalk5.dylib] in Library/TeamTalk_DLL")
 if (BUILD_TEAMTALK_LIBRARY_DLL)
 
-  if (MSVS_UNITTEST)
-    list (APPEND TTCLIENTDLL_SOURCES ${MSVS_UNITTEST_SOURCES})
-  endif()
-
   add_library (TeamTalk5DLL SHARED ${TTCLIENTDLL_SOURCES} ${TTCLIENTDLL_HEADERS})
 
   target_include_directories (TeamTalk5DLL PRIVATE ${TTCLIENTDLL_INCLUDE_DIR} INTERFACE ${TEAMTALK_ROOT}/Library/TeamTalk_DLL)
@@ -177,18 +182,13 @@ if (BUILD_TEAMTALK_LIBRARY_DLL)
   if (${CMAKE_SYSTEM_NAME} MATCHES "Android")
     set_output_dir(TeamTalk5DLL ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${CMAKE_ANDROID_ARCH_ABI})
   elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
-    set_output_dir(TeamTalk5DLL ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${CMAKE_OSX_ARCHITECTURES})
+    set_output_dir(TeamTalk5DLL ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${TEAMTALK_IOS_OUTPUT_ARCH})
   else()
     set_output_dir(TeamTalk5DLL ${TEAMTALK_ROOT}/Library/TeamTalk_DLL)
   endif()
 
   install (FILES ${CMAKE_CURRENT_LIST_DIR}/../TeamTalk_DLL/TeamTalk.h DESTINATION Library/TeamTalk_DLL)
-  install (TARGETS TeamTalk5DLL DESTINATION Library/TeamTalk_DLL)
-
-  if (MSVS_UNITTEST)
-    set_target_properties (TeamTalk5DLL PROPERTIES LINK_FLAGS "/LIBPATH:$(VCInstallDir)UnitTest/lib")
-    set_target_properties (TeamTalk5DLL PROPERTIES COMPILE_FLAGS "/I$(VCInstallDir)UnitTest/include")
-  endif()
+  install (TARGETS TeamTalk5DLL DESTINATION ${DLL_INSTALL_DIR})
 
 endif()
 
@@ -201,10 +201,6 @@ add_feature_info (BUILD_TEAMTALK_LIBRARY_LIB BUILD_TEAMTALK_LIBRARY_LIB "Build s
 
 if (BUILD_TEAMTALK_LIBRARY_LIB)
 
-  if (MSVS_UNITTEST)
-    list (APPEND TTCLIENTDLL_SOURCES ${MSVS_UNITTEST_SOURCES})
-  endif()
-
   add_library (TeamTalk5Lib STATIC ${TTCLIENTDLL_SOURCES} ${TTCLIENTDLL_HEADERS})
 
   target_include_directories (TeamTalk5Lib PRIVATE ${TTCLIENTDLL_INCLUDE_DIR} INTERFACE ${TEAMTALK_ROOT}/Library/TeamTalk_DLL)
@@ -215,12 +211,12 @@ if (BUILD_TEAMTALK_LIBRARY_LIB)
   if (${CMAKE_SYSTEM_NAME} MATCHES "Android")
     set_output_dir(TeamTalk5Lib ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${CMAKE_ANDROID_ARCH_ABI})
   elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
-    set_output_dir(TeamTalk5Lib ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${CMAKE_OSX_ARCHITECTURES})
+    set_output_dir(TeamTalk5Lib ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${TEAMTALK_IOS_OUTPUT_ARCH})
   else()
     set_output_dir(TeamTalk5Lib ${TEAMTALK_ROOT}/Library/TeamTalk_DLL)
   endif()
 
-  install (TARGETS TeamTalk5Lib DESTINATION Library/TeamTalk_DLL)
+  install (TARGETS TeamTalk5Lib DESTINATION ${DLL_INSTALL_DIR})
 
 endif()
 
@@ -234,10 +230,6 @@ option (BUILD_TEAMTALK_LIBRARY_DLLPRO "Build TeamTalk5Pro shared library" ON)
 add_feature_info (BUILD_TEAMTALK_LIBRARY_DLLPRO BUILD_TEAMTALK_LIBRARY_DLLPRO "Build shared library [TeamTalk5Pro.dll | libTeamTalk5Pro.so | libTeamTalk5Pro.dylib] in Library/TeamTalk_DLL")
 
 if (BUILD_TEAMTALK_LIBRARY_DLLPRO)
-
-  if (MSVS_UNITTEST)
-    list (APPEND TTCLIENTPRODLL_SOURCES ${MSVS_UNITTEST_SOURCES})
-  endif()
 
   add_library (TeamTalk5ProDLL SHARED
     ${TTCLIENTPRODLL_SOURCES} ${TTCLIENTPRODLL_HEADERS})
@@ -257,20 +249,15 @@ if (BUILD_TEAMTALK_LIBRARY_DLLPRO)
   if (${CMAKE_SYSTEM_NAME} MATCHES "Android")
     set_output_dir(TeamTalk5ProDLL ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${CMAKE_ANDROID_ARCH_ABI})
   elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
-    set_output_dir(TeamTalk5ProDLL ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${CMAKE_OSX_ARCHITECTURES})
+    set_output_dir(TeamTalk5ProDLL ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${TEAMTALK_IOS_OUTPUT_ARCH})
   else()
     set_output_dir(TeamTalk5ProDLL ${TEAMTALK_ROOT}/Library/TeamTalk_DLL)
   endif()
 
   install (FILES ${CMAKE_CURRENT_LIST_DIR}/../TeamTalk_DLL/TeamTalk.h ${CMAKE_CURRENT_LIST_DIR}/../TeamTalk_DLL/TeamTalkSrv.h DESTINATION Library/TeamTalk_DLL)
-  install (TARGETS TeamTalk5ProDLL DESTINATION Library/TeamTalk_DLL)
+  install (TARGETS TeamTalk5ProDLL DESTINATION ${DLL_INSTALL_DIR})
 
   set_target_properties (TeamTalk5ProDLL PROPERTIES OUTPUT_NAME TeamTalk5Pro)
-
-  if (MSVS_UNITTEST)
-    set_target_properties (TeamTalk5ProDLL PROPERTIES LINK_FLAGS "/LIBPATH:$(VCInstallDir)UnitTest/lib")
-    set_target_properties (TeamTalk5ProDLL PROPERTIES COMPILE_FLAGS "/I$(VCInstallDir)UnitTest/include")
-  endif()
 
 endif()
 
@@ -282,10 +269,6 @@ option (BUILD_TEAMTALK_LIBRARY_LIBPRO "Build TeamTalk5Pro static library" OFF)
 add_feature_info (BUILD_TEAMTALK_LIBRARY_LIBPRO BUILD_TEAMTALK_LIBRARY_LIBPRO "Build static library [TeamTalk5Pro.lib | libTeamTalk5Pro.a ] in Library/TeamTalk_DLL")
 
 if (BUILD_TEAMTALK_LIBRARY_LIBPRO)
-
-  if (MSVS_UNITTEST)
-    list (APPEND TTCLIENTPRODLL_SOURCES ${MSVS_UNITTEST_SOURCES})
-  endif()
 
   add_library (TeamTalk5ProLib STATIC
     ${TTCLIENTPRODLL_SOURCES} ${TTCLIENTPRODLL_HEADERS})
@@ -302,12 +285,12 @@ if (BUILD_TEAMTALK_LIBRARY_LIBPRO)
   if (${CMAKE_SYSTEM_NAME} MATCHES "Android")
     set_output_dir(TeamTalk5ProLib ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${CMAKE_ANDROID_ARCH_ABI})
   elseif (${CMAKE_SYSTEM_NAME} MATCHES "iOS")
-    set_output_dir(TeamTalk5ProLib ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${CMAKE_OSX_ARCHITECTURES})
+    set_output_dir(TeamTalk5ProLib ${TEAMTALK_ROOT}/Library/TeamTalk_DLL/${TEAMTALK_IOS_OUTPUT_ARCH})
   else()
     set_output_dir(TeamTalk5ProLib ${TEAMTALK_ROOT}/Library/TeamTalk_DLL)
   endif()
 
-  install (TARGETS TeamTalk5ProLib DESTINATION Library/TeamTalk_DLL)
+  install (TARGETS TeamTalk5ProLib DESTINATION ${DLL_INSTALL_DIR})
 
   set_target_properties (TeamTalk5ProLib PROPERTIES OUTPUT_NAME TeamTalk5Pro)
 
@@ -457,13 +440,13 @@ if (BUILD_TEAMTALK_LIBRARY_UNITTEST_CATCH2)
   endif()
 
   target_include_directories (catchtt PRIVATE
-    ${TTCLIENTPRODLL_INCLUDE_DIR} ${TINYXML_INCLUDE_DIR})
+    ${TTCLIENTPRODLL_INCLUDE_DIR})
 
   target_compile_options (catchtt PRIVATE
-    ${TTCLIENTPRODLL_COMPILE_FLAGS} ${COMPILE_FLAGS})
+    ${TTCLIENTPRODLL_COMPILE_FLAGS} ${COMPILE_FLAGS} -DCATCH_CONFIG_EXPERIMENTAL_THREAD_SAFE_ASSERTIONS)
 
   target_link_libraries (catchtt ${TTCLIENTPRODLL_LINK_FLAGS}
-    ${LINK_LIBS} ${CATCH_LINK_FLAGS} ${TINYXML_LINK_FLAGS})
+    ${LINK_LIBS} ${CATCH_LINK_FLAGS} ${TINYXML2_LINK_FLAGS})
 
   if (MSVC AND ${CMAKE_SIZEOF_VOID_P} EQUAL 4)
     target_link_options (catchtt PRIVATE /NODEFAULTLIB:MSVCRT /NODEFAULTLIB:vcruntime.lib)

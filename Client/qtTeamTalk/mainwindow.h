@@ -53,7 +53,8 @@ enum CommandComplete
     CMD_COMPLETE_SUBSCRIBE,
     CMD_COMPLETE_UNSUBSCRIBE,
 
-    CMD_COMPLETE_SAVECONFIG
+    CMD_COMPLETE_SAVECONFIG,
+    CMD_COMPLETE_PING
 };
 
 enum TimerEvent
@@ -89,6 +90,7 @@ public:
     ~MainWindow();
 
     void loadSettings();
+    QList<QAction*> shortcutActions() const;
 
     bool parseArgs(const QStringList& args);
 #if defined(Q_OS_LINUX)
@@ -161,6 +163,8 @@ private:
     UserAccount m_myuseraccount;
     //ping and tx/rx information
     ClientStatistics m_clientstats;
+    //tx/rx of the last second, as shown in the status bar
+    float m_rxbytes = 0, m_txbytes = 0;
     //last channel that were joined by the client
     Channel m_last_channel;
     //server properties
@@ -211,6 +215,7 @@ private:
     int m_relayvoice_userid = 0, m_relaymediafile_userid = 0;
 
     void processTTMessage(const TTMessage& msg);
+    void drainTTMessages();
     void addStatusMsg(StatusBarEvent event, const QString& msg);
     void connectToServer();
     void disconnectFromServer();
@@ -246,6 +251,7 @@ private:
     /* 'mode' is mask of 'AudioStorageMode' */
     void updateAudioStorage(bool enable, AudioStorageMode mode);
     void updateAudioConfig();
+    void speakClientStats();
     bool sendDesktopWindow();
     void restartSendDesktopWindowTimer();
     void sendDesktopCursor();
@@ -257,7 +263,11 @@ private:
     void changeMediaFileOffset(int pos);
     void changeMediaFileVolume(int pos);
     void setMediaFilePosition();
+    void setMediaFileTabProgress(const MediaFileInfo& mfi);
     void loadHotKeys();
+    void initializeActionShortcuts();
+    void updateActionShortcutTexts();
+    void setShortcuts();
     void enableHotKey(HotKeyID id, const hotkey_t& hk);
     void disableHotKey(HotKeyID id);
     void pttHotKey(bool active);
@@ -481,6 +491,7 @@ private:
     void clienteventUserAudioBlock(int source, StreamTypes streamtypes);
     void clienteventSoundDeviceAdded(const SoundDevice& snddev);
     void clienteventSoundDeviceRemoved(const SoundDevice& snddev);
+    void clienteventSoundDeviceUnplugged(const SoundDevice& snddev);
     MediaFilePlayback m_mfp = {};
     VideoCodec m_mfp_videocodec = {};
     std::optional<MediaFileInfo> m_mfi;

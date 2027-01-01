@@ -30,20 +30,25 @@
 #include "teamtalk/DesktopSession.h"
 #include "teamtalk/TTAssert.h"
 
-#include <algorithm>
-#include <cassert>
-#include <cerrno>
-#include <cstddef>
-#include <cstring>
-#include <ctime>
-
-#include <ace/OS.h>
-
 #if defined(ENABLE_ENCRYPTION)
 #include <openssl/rand.h>
 #endif
 
+#include <algorithm>
+#include <array>
+#include <cassert>
+#include <cerrno>
+#include <cstddef>
+#include <cstdlib>
+#include <cstring>
+#include <ctime>
+#include <filesystem>
+#include <memory>
+#include <system_error>
+#include <utility>
+
 using namespace teamtalk;
+
 using namespace media;
 using namespace soundsystem;
 using namespace vidcap;
@@ -54,9 +59,6 @@ using namespace vidcap;
 constexpr auto VIDEOFILE_ENCODER_FRAMES_MAX         = 3;
 constexpr auto VIDEOCAPTURE_ENCODER_FRAMES_MAX      = 3;
 constexpr auto VIDEOCAPTURE_LOCAL_FRAMES_MAX        = 10;
-constexpr auto UDP_SOCKET_RECV_BUF_SIZE             = 0x20000;
-constexpr auto UDP_SOCKET_SEND_BUF_SIZE             = 0x20000;
-
 constexpr auto LOCAL_USERID                         = 0; // Local user recording
 constexpr auto MUX_USERID                           = 0x1001; // User ID for recording muxed stream
 constexpr auto LOCAL_TX_USERID                      = 0x1002; // User ID for local user transmitting
@@ -64,24 +66,24 @@ constexpr auto LOCAL_MEDIAPLAYBACK_SESSIONID_MAX    = 16; // Max session id. Sho
                                                // use all on STREAMTYPE_LOCALMEDIAPLAYBACK_AUDIO
                                                // in EnableAudioBlockCallback()
 
-#define SIMULATE_RX_PACKETLOSS 0
-#define SIMULATE_TX_PACKETLOSS 0
+constexpr auto SIMULATE_RX_PACKETLOSS = 0;
+constexpr auto SIMULATE_TX_PACKETLOSS = 0;
 
 #if (SIMULATE_RX_PACKETLOSS || SIMULATE_TX_PACKETLOSS) && defined(NDEBUG)
 #error Packetloss in release mode
 #endif
 
-ClientNode::ClientNode(const ACE_TString& version, ClientListener* listener)
+ClientNode::ClientNode(tstring version, ClientListener* listener)
                        : m_flags(CLIENT_CLOSED)
                        , m_connector(GetEventLoop(), ACE_NONBLOCK)
 #if defined(ENABLE_ENCRYPTION)
                        , m_crypt_connector(GetEventLoop(), ACE_NONBLOCK)
 #endif
                        , m_packethandler(GetEventLoop())
-                       , m_version(version)
+                       , m_version(std::move(version))
                        , m_listener(listener)
 {
-    MYTRACE(ACE_TEXT("ClientNode %p\n"), this);
+    MYTRACE(TTEXT("ClientNode %p\n"), this);
 
     m_listener->RegisterEventSuspender(this);
 
@@ -119,7 +121,7 @@ ClientNode::~ClientNode()
     //close reactor so no one can register new handlers
     SuspendEventHandling(true);
 
-    MYTRACE(ACE_TEXT("~ClientNode %p\n"), this);
+    MYTRACE(TTEXT("~ClientNode %p\n"), this);
 }
 
 VoiceLogger& ClientNode::GetVoiceLogger()
@@ -143,7 +145,7 @@ bool ClientNode::GetServerInfo(ServerInfo& info)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_CONNECTED) != 0u)
+    if((m_flags & CLIENT_CONNECTED) != CLIENT_CLOSED)
     {
         info = m_serverinfo;
         return true;
@@ -155,7 +157,7 @@ bool ClientNode::GetClientStatistics(ClientStats& stats)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_CONNECTED) != 0u)
+    if((m_flags & CLIENT_CONNECTED) != CLIENT_CLOSED)
     {
         stats = m_clientstats;
 
@@ -208,17 +210,16 @@ clientchannel_t ClientNode::GetChannel(int channelid)
             return m_mychannel; //most likely scenario
         if(c->GetChannelID() == channelid)
             return c;
-        else
-            return c->GetSubChannel(channelid, true);//recursive (SLOW)
+        return c->GetSubChannel(channelid, true);//recursive (SLOW)
     }
     return {};
 }
 
-ACE_TString ClientNode::GetChannelPath(int channelid)
+tstring ClientNode::GetChannelPath(int channelid)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    ACE_TString chanpath;
+    tstring chanpath;
     clientchannel_t const chan = GetChannel(channelid);
     if (chan)
         chanpath = chan->GetChannelPath();
@@ -260,7 +261,7 @@ clientuser_t ClientNode::GetUser(int userid, bool include_local/* = false*/)
     return suser;
 }
 
-clientuser_t ClientNode::GetUserByUsername(const ACE_TString& username)
+clientuser_t ClientNode::GetUserByUsername(const tstring& username)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
@@ -275,7 +276,7 @@ clientuser_t ClientNode::GetUserByUsername(const ACE_TString& username)
 
     //with view-all-users disabled we need to check channels
     if((m_rootchannel.get() != nullptr) && 
-        (m_myuseraccount.userrights & USERRIGHT_VIEW_ALL_USERS) == 0)
+        (m_myuseraccount.userrights & USERRIGHT_VIEW_ALL_USERS) == USERRIGHT_NONE)
     {
         ClientChannel::users_t users;
         m_rootchannel->GetUsers(users, true);
@@ -301,7 +302,7 @@ void ClientNode::GetUsers(std::set<int>& userids)
     }
     //with view-all-users disabled we need to check channels
     if((m_rootchannel.get() != nullptr) && 
-       (m_myuseraccount.userrights & USERRIGHT_VIEW_ALL_USERS) == 0)
+       (m_myuseraccount.userrights & USERRIGHT_VIEW_ALL_USERS) == USERRIGHT_NONE)
     {
         ClientChannel::users_t users;
         m_rootchannel->GetUsers(users, true);
@@ -325,23 +326,17 @@ void ClientNode::UpdateKeepAlive(const ClientKeepAlive& keepalive)
 
     bool restarttcp = false;
     bool restartudp = false;
-    if (m_keepalive.tcp_keepalive_interval != keepalive.tcp_keepalive_interval)
+    if (m_keepalive.tcp_keepalive_interval != keepalive.tcp_keepalive_interval && TimerExists(TIMER_TCPKEEPALIVE_ID))
     {
-        if (TimerExists(TIMER_TCPKEEPALIVE_ID))
-        {
-            restarttcp = true;
-            StopTimer(TIMER_TCPKEEPALIVE_ID);
-        }
+        restarttcp = true;
+        StopTimer(TIMER_TCPKEEPALIVE_ID);
     }
 
-    if (m_keepalive.udp_keepalive_interval != keepalive.udp_keepalive_interval ||
-        m_keepalive.udp_keepalive_rtx != keepalive.udp_keepalive_rtx)
+    if ((m_keepalive.udp_keepalive_interval != keepalive.udp_keepalive_interval ||
+        m_keepalive.udp_keepalive_rtx != keepalive.udp_keepalive_rtx) && TimerExists(TIMER_UDPKEEPALIVE_ID))
     {
-        if (TimerExists(TIMER_UDPKEEPALIVE_ID))
-        {
-            restartudp = true;
-            StopTimer(TIMER_UDPKEEPALIVE_ID);
-        }
+        restartudp = true;
+        StopTimer(TIMER_UDPKEEPALIVE_ID);
     }
 
     //reset keep alive counters (otherwise we might disconnect by mistake)
@@ -376,7 +371,7 @@ ClientKeepAlive ClientNode::GetKeepAlive()
 }
 
 //TimerListener
-int ClientNode::TimerEvent(ACE_UINT32 timer_event_id, long userdata)
+int ClientNode::TimerEvent(uint32_t timer_event_id, long userdata)
 {
     GUARD_REACTOR(this);
 
@@ -397,7 +392,7 @@ int ClientNode::TimerEvent(ACE_UINT32 timer_event_id, long userdata)
         ACE_Time_Value const duration(m_clientstats.udp_silence_sec, 0);
         if (duration >= m_keepalive.udp_connect_timeout)
         {
-            if ((m_flags & CLIENT_CONNECTING) != 0u)
+            if ((m_flags & CLIENT_CONNECTING) != CLIENT_CLOSED)
                 OnClosed();
             ret = -1;
         }
@@ -460,7 +455,9 @@ int ClientNode::TimerEvent(ACE_UINT32 timer_event_id, long userdata)
         break;
     case TIMER_STOP_STREAM_MEDIAFILE_ID :
         if (!m_mediafile_streamer)
+        {
             ret = -1;
+        }
         else if (m_mediafile_streamer->Completed())
         {
             StopStreamingMediaFile(false);
@@ -553,15 +550,11 @@ int ClientNode::TimerEvent(ACE_UINT32 timer_event_id, long userdata)
                 continue;
             }
 
-            MYTRACE(ACE_TEXT("Sending desktop input RTX. Session %d, pkt: %d\n"),
+            MYTRACE(TTEXT("Sending desktop input RTX. Session %d, pkt: %d\n"),
                     p.GetSessionID(), p.GetPacketNo());
             //queue desktop input packet for RTX
-            DesktopInputPacket* packet = nullptr;
-            ACE_NEW_RETURN(packet,
-                           DesktopInputPacket(p),
-                           0);
-            if(!QueuePacket(packet))
-                delete packet;
+            auto packet = std::make_unique<DesktopInputPacket>(p);
+            QueuePacket(std::move(packet));
             ret = 0;
             break;
         }
@@ -575,23 +568,17 @@ int ClientNode::TimerEvent(ACE_UINT32 timer_event_id, long userdata)
         if (!user || !m_desktop || !m_mychannel)
             break;
 
-        DesktopInputAckPacket* ack_pkt = nullptr;
-        ACE_NEW_NORETURN(ack_pkt,
-                         DesktopInputAckPacket(m_myuserid,
-                                               GETTIMESTAMP(),
-                                               m_desktop->GetSessionID(),
-                                               user->GetNextDesktopInputRxPacketNo()-1));
-        if(ack_pkt == nullptr)
-            break;
+        auto ack_pkt = std::make_unique<DesktopInputAckPacket>(m_myuserid,
+                                                               GETTIMESTAMP(),
+                                                               m_desktop->GetSessionID(),
+                                                               user->GetNextDesktopInputRxPacketNo()-1);
         ack_pkt->SetChannel(m_mychannel->GetChannelID());
         ack_pkt->SetDestUser(userid);
 
-        MYTRACE(ACE_TEXT("Sending desktop input ACK. Session %d. Pkt: %d\n"),
+        MYTRACE(TTEXT("Sending desktop input ACK. Session %d. Pkt: %d\n"),
                 ack_pkt->GetSessionID(), ack_pkt->GetPacketNo());
-                
-        if(!QueuePacket(ack_pkt))
-            delete ack_pkt;
 
+        QueuePacket(std::move(ack_pkt));
         break;
     }
     case USER_TIMER_REMOVE_FILETRANSFER_ID :
@@ -667,7 +654,7 @@ int ClientNode::TimerUdpKeepAlive()
     // try reconnecting on UDP
     if (ACE_Time_Value(m_clientstats.udp_silence_sec, 0) >= m_keepalive.udp_keepalive_interval * 2)
     {
-        MYTRACE(ACE_TEXT("Recreating UDP socket due to connectivity problems\n"));
+        MYTRACE(TTEXT("Recreating UDP socket due to connectivity problems\n"));
         RecreateUdpSocket();
 
         if (TimerExists(TIMER_UDPCONNECT_ID))
@@ -692,7 +679,7 @@ int ClientNode::TimerBuildDesktopPackets()
     if (!m_desktop)
         return -1;
 
-    if(m_desktop->thr_count() != 0u)
+    if(m_desktop->IsThreadActive())
         return 0;
 
     TTASSERT(m_desktop_tx);
@@ -717,7 +704,7 @@ int ClientNode::TimerBuildDesktopPackets()
         pk_size = std::max<int>(pk_size, (*ii)->GetPacketSize());
         ii++;
     }
-    //MYTRACE(ACE_TEXT("Packets ready: %u, Total size: %d, Biggest packet: %d\n"), 
+    //MYTRACE(TTEXT("Packets ready: %u, Total size: %d, Biggest packet: %d\n"), 
     //        packets.size(), total_size, pk_size);
 
     int const session_id = m_desktop->GetSessionID();
@@ -729,14 +716,9 @@ int ClientNode::TimerBuildDesktopPackets()
     auto dpi = tx_packets.begin();
     while(dpi != tx_packets.end())
     {
-        DesktopPacket* dp = nullptr;
-        ACE_NEW_RETURN(dp, DesktopPacket(*(*dpi)), true);
-        if(!QueuePacket(dp))
-        {
-            delete dp;
+        if (!QueuePacket(std::make_unique<DesktopPacket>(*(*dpi))))
             break;
-        }
-        //MYTRACE(ACE_TEXT("Queued desktop packet %d, %u\n"), 
+        //MYTRACE(TTEXT("Queued desktop packet %d, %u\n"), 
         //    (*dpi)->GetPacketIndex(), GETTIMESTAMP());
         dpi++;
     }
@@ -744,7 +726,7 @@ int ClientNode::TimerBuildDesktopPackets()
     if(!TimerExists(TIMER_DESKTOPPACKET_RTX_TIMEOUT_ID))
     {
         //start RTX timer
-        ACE_Time_Value const rtx_interval(DESKTOP_RTX_TIMER_INTERVAL);
+        ACE_Time_Value const rtx_interval = ToAceDuration(DESKTOP_RTX_TIMER_INTERVAL);
         
         if(StartTimer(TIMER_DESKTOPPACKET_RTX_TIMEOUT_ID, 0,
                       rtx_interval, rtx_interval) < 0)
@@ -769,18 +751,14 @@ int ClientNode::TimerDesktopPacketRtx()
     TTASSERT(m_desktop_tx);
     if (m_desktop_tx)
     {
-        ACE_Time_Value const rtx_timeout(DESKTOP_DEFAULT_RTX_TIMEOUT);
+        auto const rtx_timeout = DESKTOP_DEFAULT_RTX_TIMEOUT;
             /*GetDesktopPacketRTxTimeout(m_clientstats.udpping_time);*/
         desktoppackets_t rtx_packets;
         m_desktop_tx->GetLostDesktopPackets(rtx_timeout, rtx_packets, 1);
         auto dpi = rtx_packets.begin();
         while(dpi != rtx_packets.end())
         {
-            DesktopPacket* dp = nullptr;
-            ACE_NEW_RETURN(dp, DesktopPacket(*(*dpi)), 0);
-            if(!QueuePacket(dp))
-                delete dp;
-
+            QueuePacket(std::make_unique<DesktopPacket>(*(*dpi)));
             dpi++;
         }
     }
@@ -793,19 +771,17 @@ int ClientNode::TimerDesktopNakPacket()
 
     if (m_desktop_nak_tx && m_mychannel)
     {
-        DesktopNakPacket* nak_pkt = nullptr;
-        ACE_NEW_RETURN(nak_pkt, DesktopNakPacket(GetUserID(), 
-                                                 m_desktop_nak_tx->GetUpdateID(),
-                                                 m_desktop_nak_tx->GetSessionID()), 0);
+        auto nak_pkt = std::make_unique<DesktopNakPacket>(GetUserID(),
+                                                          m_desktop_nak_tx->GetUpdateID(),
+                                                          m_desktop_nak_tx->GetSessionID());
 
         nak_pkt->SetChannel(m_mychannel->GetChannelID());
 
-        MYTRACE(ACE_TEXT("Sending NAK for session %d:%u\n"), 
+        MYTRACE(TTEXT("Sending NAK for session %d:%u\n"),
                 m_desktop_nak_tx->GetSessionID(),
                 m_desktop_nak_tx->GetUpdateID());
 
-        if(!QueuePacket(nak_pkt))
-            delete nak_pkt;
+        QueuePacket(std::move(nak_pkt));
     }
     return 0;
 }
@@ -814,7 +790,7 @@ int ClientNode::TimerQueryMtu(int mtu_index)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    TTASSERT(mtu_index < MTU_QUERY_SIZES_COUNT);
+    TTASSERT(std::cmp_less(mtu_index, MTU_QUERY_SIZES_COUNT));
 
     if(m_mtu_packets.size() >= MTU_QUERY_RETRY_COUNT)
     {
@@ -828,14 +804,9 @@ int ClientNode::TimerQueryMtu(int mtu_index)
         return -1;
     }
 
-    KeepAlivePacket* ka_pkt = nullptr;
-
     uint32_t const tm = GETTIMESTAMP();
-    ACE_NEW_RETURN(ka_pkt, KeepAlivePacket(GetUserID(), tm, 
-                                              MTU_QUERY_SIZES[mtu_index]), 0);
-
-    ka_mtu_packet_t const pkt(ka_pkt);
-
+    ka_mtu_packet_t const pkt = std::make_shared<KeepAlivePacket>(GetUserID(), tm,
+                                                                  MTU_QUERY_SIZES[mtu_index]);
     if(SendPacket(*pkt, m_serverinfo.udpaddr)>0)
         m_mtu_packets[tm] = pkt;
 
@@ -849,7 +820,7 @@ void ClientNode::RecreateUdpSocket()
     //recreate the UDP socket which has the server connection
     m_packethandler.Close();
     auto localaddr = GetLocalAddr();
-    m_packethandler.Open(localaddr, UDP_SOCKET_RECV_BUF_SIZE, UDP_SOCKET_SEND_BUF_SIZE);
+    m_packethandler.Open(localaddr);
 }
 
 void ClientNode::OpenAudioCapture(const AudioCodec& codec)
@@ -871,7 +842,7 @@ void ClientNode::OpenAudioCapture(const AudioCodec& codec)
     m_soundprop.samples_delay_msec = GETTIMESTAMP();
 
     bool opened = false;
-    if ((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != 0u)
+    if ((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != CLIENT_CLOSED)
     {
         int samplerate = codec_samplerate;
         int output_channels = GetAudioCodecSimulateStereo(codec) ? 2 : codec_channels;
@@ -887,17 +858,17 @@ void ClientNode::OpenAudioCapture(const AudioCodec& codec)
         {
             output_channels = outdev.GetSupportedOutputChannels(output_channels);
             samplerate = outdev.default_samplerate; // duplex callback should use output device's sample rate
-            media::AudioFormat infmt(samplerate, output_channels);
-            media::AudioFormat outfmt(codec_samplerate, codec_channels);
+            media::AudioFormat const infmt(samplerate, output_channels);
+            media::AudioFormat const outfmt(codec_samplerate, codec_channels);
             m_playback_resampler = MakeAudioResampler(infmt, outfmt);  //sample rate shared in dpx mode
             if (!m_playback_resampler)
             {
                 m_playback_resampler.reset();
                 m_listener->OnInternalError(TT_INTERR_SNDOUTPUT_FAILURE,
-                                            ACE_TEXT("Cannot create resampler for sound output device"));
+                                            TTEXT("Cannot create resampler for sound output device"));
                 return;
             }
-            m_playback_buffer.resize(codec_samples * codec_channels);
+            m_playback_buffer.resize(static_cast<size_t>(codec_samples) * codec_channels);
         }
 
         // resample if output device already forced resampling or 
@@ -909,18 +880,18 @@ void ClientNode::OpenAudioCapture(const AudioCodec& codec)
 
         if (samplerate != codec_samplerate || input_channels != codec_channels)
         {
-            media::AudioFormat infmt(samplerate, input_channels);
-            media::AudioFormat outfmt(codec_samplerate, codec_channels);
+            media::AudioFormat const infmt(samplerate, input_channels);
+            media::AudioFormat const outfmt(codec_samplerate, codec_channels);
             m_capture_resampler = MakeAudioResampler(infmt, outfmt);
 
             if (!m_capture_resampler)
             {
                 m_capture_resampler.reset();
                 m_listener->OnInternalError(TT_INTERR_SNDINPUT_FAILURE,
-                    ACE_TEXT("Cannot create resampler for sound input device."));
+                    TTEXT("Cannot create resampler for sound input device."));
                 return;
             }
-            m_capture_buffer.resize(codec_samples * codec_channels);
+            m_capture_buffer.resize(static_cast<size_t>(codec_samples) * codec_channels);
 
             samples = CalcSamples(codec_samplerate, codec_samples, samplerate);
         }
@@ -946,7 +917,7 @@ void ClientNode::OpenAudioCapture(const AudioCodec& codec)
                 dev.default_samplerate == 0)
             {
                 m_listener->OnInternalError(TT_INTERR_SNDINPUT_FAILURE,
-                    ACE_TEXT("Cannot open sound input device."));
+                    TTEXT("Cannot open sound input device."));
                 return;
             }
 
@@ -957,18 +928,18 @@ void ClientNode::OpenAudioCapture(const AudioCodec& codec)
             //get callback size for new samplerate
             input_samples = CalcSamples(codec_samplerate, codec_samples,
                 input_samplerate);
-            media::AudioFormat infmt(input_samplerate, input_channels);
-            media::AudioFormat outfmt(codec_samplerate, codec_channels);
+            media::AudioFormat const infmt(input_samplerate, input_channels);
+            media::AudioFormat const outfmt(codec_samplerate, codec_channels);
             m_capture_resampler = MakeAudioResampler(infmt, outfmt);
 
             if(!m_capture_resampler)
             {
                 m_capture_resampler.reset();
                 m_listener->OnInternalError(TT_INTERR_SNDINPUT_FAILURE,
-                    ACE_TEXT("Cannot create resampler for sound input device."));
+                    TTEXT("Cannot create resampler for sound input device."));
                 return;
             }
-            m_capture_buffer.resize(codec_samples * codec_channels);
+            m_capture_buffer.resize(static_cast<size_t>(codec_samples) * codec_channels);
         }
         else
         {
@@ -983,19 +954,16 @@ void ClientNode::OpenAudioCapture(const AudioCodec& codec)
                                                 input_samples);
     }
 
-    if (!opened)
-    {
-        if (m_listener != nullptr)
-            m_listener->OnInternalError(TT_INTERR_SNDINPUT_FAILURE,
-                                        GetErrorDescription(TT_INTERR_SNDINPUT_FAILURE));
-    }
+    if (!opened)    
+        m_listener->OnInternalError(TT_INTERR_SNDINPUT_FAILURE,
+                                    GetErrorDescription(TT_INTERR_SNDINPUT_FAILURE));
 }
 
 void ClientNode::CloseAudioCapture()
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != 0u)
+    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != CLIENT_CLOSED)
         m_soundsystem->CloseDuplexStream(this);
     else
         m_soundsystem->CloseInputStream(this);
@@ -1033,17 +1001,17 @@ void ClientNode::CloseAudioCapture()
 void ClientNode::QueueAudioCapture(media::AudioFrame& audframe)
 {
     bool const ptt_close = m_voice_tx_closed.exchange(false);
-    audframe.force_enc = (((m_flags & CLIENT_TX_VOICE) != 0u) || ptt_close);
-    audframe.voiceact_enc = ((m_flags & CLIENT_SNDINPUT_VOICEACTIVATED) != 0u);
+    audframe.force_enc = (((m_flags & CLIENT_TX_VOICE) != CLIENT_CLOSED) || ptt_close);
+    audframe.voiceact_enc = ((m_flags & CLIENT_SNDINPUT_VOICEACTIVATED) != CLIENT_CLOSED);
     audframe.sample_no = m_soundprop.samples_recorded;
     m_soundprop.samples_recorded += audframe.input_samples;
 
-    MYTRACE_COND(m_soundprop.samples_delay_msec, ACE_TEXT("%p Audio recorder delay: %u msec\n"),
+    MYTRACE_COND(m_soundprop.samples_delay_msec, TTEXT("%p Audio recorder delay: %u msec\n"),
                  this, GETTIMESTAMP() - m_soundprop.samples_delay_msec);
 
     if (m_soundprop.samples_delay_msec != 0u)
     {
-        int delay = int(GETTIMESTAMP() - m_soundprop.samples_delay_msec);
+        int delay = static_cast<int>(GETTIMESTAMP() - m_soundprop.samples_delay_msec);
         delay -= PCM16_SAMPLES_DURATION(audframe.input_samples, audframe.inputfmt.samplerate);
         m_clientstats.streamcapture_delay_msec = std::max(delay, 1); // put minimum 1 to indicate it was set
         m_soundprop.samples_delay_msec = 0;
@@ -1055,7 +1023,7 @@ void ClientNode::QueueAudioCapture(media::AudioFrame& audframe)
 
 // Separate thread
 void ClientNode::QueueVoiceFrame(media::AudioFrame& audframe,
-                                 ACE_Message_Block* mb_audio)
+                                 msgblock_t mb_audio)
 {
     audframe.soundgrpid = m_soundprop.soundgroupid;
     audframe.userdata = STREAMTYPE_VOICE;
@@ -1066,14 +1034,15 @@ void ClientNode::QueueVoiceFrame(media::AudioFrame& audframe,
         m_listener->OnUserAudioBlock(LOCAL_USERID, STREAMTYPE_VOICE);
     }
     
-    if (mb_audio != nullptr)
+    if (mb_audio)
     {
-        m_voice_thread.QueueAudio(mb_audio);
-        // don't touch 'mb_audio' after this
+        m_voice_thread.QueueAudio(std::move(mb_audio));
     }
     else
+    {
         m_voice_thread.QueueAudio(audframe);
     }
+}
 
 void ClientNode::SendVoicePacket(const VoicePacket& packet)
 {
@@ -1089,20 +1058,20 @@ void ClientNode::SendVoicePacket(const VoicePacket& packet)
             return;
 
         CryptVoicePacket const crypt_pkt(packet, chan->GetEncryptKey());
-        if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_VOICE) != 0u)
+        if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_VOICE) != USERRIGHT_NONE)
             SendPacket(crypt_pkt, m_serverinfo.udpaddr);
         TTASSERT(crypt_pkt.ValidatePacket());
     }
     else
 #endif
     {
-        if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_VOICE) != 0u)
+        if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_VOICE) != USERRIGHT_NONE)
             SendPacket(packet, m_serverinfo.udpaddr);
         TTASSERT(packet.ValidatePacket());
     }
 
     //int ss = tx_pkt->GetPacketSize();
-    //MYTRACE(ACE_TEXT("Packet no %d became %d bytes\n"),
+    //MYTRACE(TTEXT("Packet no %d became %d bytes\n"),
     //    packet.GetPacketNumber(), packet.GetPacketSize());
 }
 
@@ -1121,21 +1090,21 @@ void ClientNode::SendAudioFilePacket(const AudioFilePacket& packet)
             return;
 
         CryptAudioFilePacket const crypt_pkt(packet, chan->GetEncryptKey());
-        if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_MEDIAFILE_AUDIO) != 0u)
+        if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_MEDIAFILE_AUDIO) != USERRIGHT_NONE)
             SendPacket(crypt_pkt, m_serverinfo.udpaddr);
         TTASSERT(crypt_pkt.ValidatePacket());
     }
     else
 #endif
     {
-        MYTRACE_COND(!m_def_stream, ACE_TEXT("Sending UDP data on closed connected\n"));
-        if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_MEDIAFILE_AUDIO) != 0u)
+        MYTRACE_COND(!m_def_stream, TTEXT("Sending UDP data on closed connected\n"));
+        if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_MEDIAFILE_AUDIO) != USERRIGHT_NONE)
             SendPacket(packet, m_serverinfo.udpaddr);
         TTASSERT(packet.ValidatePacket());
     }
 
     //int ss = tx_pkt->GetPacketSize();
-    //MYTRACE(ACE_TEXT("Packet no %d became %d bytes\n"),
+    //MYTRACE(TTEXT("Packet no %d became %d bytes\n"),
     //    packet.GetPacketNumber(), packet.GetPacketSize());
 }
 
@@ -1152,8 +1121,8 @@ void ClientNode::EncodedAudioVoiceFrame(const teamtalk::AudioCodec& codec,
 
     if(enc_length == 0)
     {
-        if(((m_flags & CLIENT_SNDINPUT_VOICEACTIVE) != 0u) &&
-           ((m_flags & CLIENT_SNDINPUT_VOICEACTIVATED) != 0u))
+        if(((m_flags & CLIENT_SNDINPUT_VOICEACTIVE) != CLIENT_CLOSED) &&
+           ((m_flags & CLIENT_SNDINPUT_VOICEACTIVATED) != CLIENT_CLOSED))
         {
             m_flags &= ~CLIENT_SNDINPUT_VOICEACTIVE;
             m_listener->OnVoiceActivated(false);
@@ -1168,13 +1137,13 @@ void ClientNode::EncodedAudioVoiceFrame(const teamtalk::AudioCodec& codec,
         
         return;
     }
-    if((m_flags & CLIENT_SNDINPUT_VOICEACTIVE) == 0 &&
-            (m_flags & CLIENT_SNDINPUT_VOICEACTIVATED))
+    if ((m_flags & CLIENT_SNDINPUT_VOICEACTIVE) == CLIENT_CLOSED &&
+        ((m_flags & CLIENT_SNDINPUT_VOICEACTIVATED) != CLIENT_CLOSED))
     {
         m_flags |= CLIENT_SNDINPUT_VOICEACTIVE;
         m_listener->OnVoiceActivated(true);
 
-        if((m_flags & CLIENT_TX_VOICE) == 0)
+        if((m_flags & CLIENT_TX_VOICE) == CLIENT_CLOSED)
             GEN_NEXT_ID(m_voice_stream_id);
     }
 
@@ -1189,30 +1158,27 @@ void ClientNode::EncodedAudioVoiceFrame(const teamtalk::AudioCodec& codec,
     m_soundprop.samples_transmitted += org_frame.input_samples;
 
     MYTRACE_COND(enc_length > MAX_ENC_FRAMESIZE,
-                 ACE_TEXT("Queue voice packet #%d at TS: %u, pkt time: %u, size: %d\n"),
+                 TTEXT("Queue voice packet #%d at TS: %u, pkt time: %u, size: %d\n"),
                  m_voice_pkt_counter, GETTIMESTAMP(), org_frame.timestamp, enc_length);
     
     assert(enc_length <= MAX_ENC_FRAMESIZE);
 
-    VoicePacket* newpacket = nullptr;
+    std::unique_ptr<VoicePacket> newpacket;
     if (GetAudioCodecFramesPerPacket(codec) > 1 && GetAudioCodecVariableFrameSizes(codec))
     {
-        ACE_NEW(newpacket, 
-                VoicePacket(PACKET_KIND_VOICE, m_myuserid, 
-                            org_frame.timestamp, m_voice_stream_id, 
-                            m_voice_pkt_counter++, enc_data, enc_length,
-                            ConvertFrameSizes(enc_frame_sizes)));
+        newpacket = std::make_unique<VoicePacket>(PACKET_KIND_VOICE, m_myuserid,
+                                                  org_frame.timestamp, m_voice_stream_id,
+                                                  m_voice_pkt_counter++, enc_data, enc_length,
+                                                  ConvertFrameSizes(enc_frame_sizes));
     }
     else
     {
-        ACE_NEW(newpacket, 
-                VoicePacket(PACKET_KIND_VOICE, m_myuserid, 
-                            org_frame.timestamp,  m_voice_stream_id, 
-                            m_voice_pkt_counter++, enc_data, enc_length));
+        newpacket = std::make_unique<VoicePacket>(PACKET_KIND_VOICE, m_myuserid,
+                                                  org_frame.timestamp,  m_voice_stream_id,
+                                                  m_voice_pkt_counter++, enc_data, enc_length);
     }
 
-    if(!QueuePacket(newpacket))
-        delete newpacket;
+    QueuePacket(std::move(newpacket));
 }
 
 void ClientNode::EncodedAudioFileFrame(const teamtalk::AudioCodec& codec, 
@@ -1223,25 +1189,22 @@ void ClientNode::EncodedAudioFileFrame(const teamtalk::AudioCodec& codec,
     assert(GetFlags() & CLIENT_STREAM_AUDIOFILE);
     TTASSERT(org_frame.userdata == STREAMTYPE_MEDIAFILE_AUDIO);
     
-    AudioFilePacket* newpacket = nullptr;
+    std::unique_ptr<AudioFilePacket> newpacket;
     if (GetAudioCodecFramesPerPacket(codec) > 1 && GetAudioCodecVariableFrameSizes(codec))
     {
-        ACE_NEW(newpacket, 
-                AudioFilePacket(PACKET_KIND_MEDIAFILE_AUDIO, m_myuserid, 
-                                org_frame.timestamp, m_mediafile_stream_id, 
-                                m_audiofile_pkt_counter++, enc_data, enc_length,
-                                ConvertFrameSizes(enc_frame_sizes)));
+        newpacket = std::make_unique<AudioFilePacket>(PACKET_KIND_MEDIAFILE_AUDIO, m_myuserid,
+                                                      org_frame.timestamp, m_mediafile_stream_id,
+                                                      m_audiofile_pkt_counter++, enc_data, enc_length,
+                                                      ConvertFrameSizes(enc_frame_sizes));
     }
     else
     {
-        ACE_NEW(newpacket, 
-                AudioFilePacket(PACKET_KIND_MEDIAFILE_AUDIO, m_myuserid, 
-                                org_frame.timestamp,  m_mediafile_stream_id, 
-                                m_audiofile_pkt_counter++, enc_data, enc_length));
+        newpacket = std::make_unique<AudioFilePacket>(PACKET_KIND_MEDIAFILE_AUDIO, m_myuserid,
+                                                      org_frame.timestamp,  m_mediafile_stream_id,
+                                                      m_audiofile_pkt_counter++, enc_data, enc_length);
     }
 
-    if(!QueuePacket(newpacket))
-        delete newpacket;
+    QueuePacket(std::move(newpacket));
 }
 
 
@@ -1257,19 +1220,21 @@ void ClientNode::StreamCaptureCb(const soundsystem::InputStreamer& /*streamer*/,
     const short* capture_buffer = nullptr;
     if (m_capture_resampler)
     {
-        assert((int)m_capture_buffer.size() == codec_samples * codec_channels);
+        assert(static_cast<int>(m_capture_buffer.size()) == codec_samples * codec_channels);
         int const ret = m_capture_resampler->Resample(buffer, n_samples, 
                                                 m_capture_buffer.data(),
                                                 codec_samples);
         assert(ret > 0);
         assert(ret <= codec_samples);
         MYTRACE_COND(ret != codec_samples,
-                     ACE_TEXT("Resampler output incorrect no. samples, expect %d, got %d\n"),
+                     TTEXT("Resampler output incorrect no. samples, expect %d, got %d\n"),
                      codec_samples, ret);
         capture_buffer = m_capture_buffer.data();
     }
     else
+    {
         capture_buffer = buffer;
+    }
 
     AudioFrame audframe(AudioFormat(codec_samplerate, codec_channels),
                         const_cast<short*>(capture_buffer), codec_samples);
@@ -1290,38 +1255,42 @@ void ClientNode::StreamDuplexCb(const soundsystem::DuplexStreamer& streamer,
     const short* capture_buffer = nullptr;
     if (m_capture_resampler)
     {
-        assert((int)m_capture_buffer.size() == codec_samples * codec_channels);
+        assert(static_cast<int>(m_capture_buffer.size()) == codec_samples * codec_channels);
         int const ret = m_capture_resampler->Resample(input_buffer, n_samples, 
                                                 m_capture_buffer.data(),
                                                 codec_samples);
         assert(ret > 0);
         assert(ret <= codec_samples);
         MYTRACE_COND(ret != codec_samples,
-                     ACE_TEXT("Resampler output incorrect no. samples, expect %d, got %d\n"),
+                     TTEXT("Resampler output incorrect no. samples, expect %d, got %d\n"),
                      codec_samples, ret);
 
         capture_buffer = m_capture_buffer.data();
     }
     else
+    {
         capture_buffer = input_buffer;
+    }
 
     const short* playback_buffer = nullptr;
     if (m_playback_resampler)
     {
-        assert((int)m_playback_buffer.size() == codec_samples * codec_channels);
+        assert(static_cast<int>(m_playback_buffer.size()) == codec_samples * codec_channels);
         int const ret = m_playback_resampler->Resample(output_buffer, n_samples, 
                                                  m_playback_buffer.data(),
                                                  codec_samples);
         assert(ret>0);
         assert(ret <= codec_samples);
         MYTRACE_COND(ret != codec_samples,
-                     ACE_TEXT("Resampler output incorrect no. samples, expect %d, got %d\n"),
+                     TTEXT("Resampler output incorrect no. samples, expect %d, got %d\n"),
                      codec_samples, ret);
 
         playback_buffer = m_playback_buffer.data();
     }
     else
+    {
         playback_buffer = output_buffer;
+    }
 
     AudioFrame audframe(AudioFormat(codec_samplerate, codec_channels),
                         const_cast<short*>(capture_buffer), codec_samples);
@@ -1361,86 +1330,77 @@ SoundDeviceFeatures ClientNode::GetDuplexFeatures()
     return GetCaptureFeatures();
 }
 
-bool ClientNode::VideoCaptureRGB32Callback(media::VideoFrame& video_frame,
-                                           ACE_Message_Block* mb_video)
+void ClientNode::VideoCaptureRGB32Callback(media::VideoFrame& video_frame,
+                                           msgblock_t mb_video)
 {
-    if (mb_video == nullptr)
-        mb_video = VideoFrameToMsgBlock(video_frame);
+    msgblock_t mb = mb_video ? std::move(mb_video) : VideoFrameToMsgBlock(video_frame);
 
-    ACE_Time_Value tm_zero;
-    if (m_local_vidcapframes.enqueue(mb_video, &tm_zero) < 0)
+    if (m_local_vidcapframes.LengthQueued() + mb->Length() > m_local_vidcapframes.GetCapacity())
     {
         //make room by deleting oldest video frame
-        ACE_Message_Block* mb = nullptr;
-        if(m_local_vidcapframes.dequeue(mb, &tm_zero) >= 0)
-            mb->release();
-        if(m_local_vidcapframes.enqueue(mb_video, &tm_zero) < 0)
-            return false;
+        msgblock_t old;
+        m_local_vidcapframes.Get(old, std::chrono::milliseconds(0));
     }
 
-    m_listener->OnUserVideoCaptureFrame(0, m_vidcap_stream_id);
+    if (!m_local_vidcapframes.Put(std::move(mb)))
+        return;
 
-    return true; //took ownership of 'org_frame'
+    m_listener->OnUserVideoCaptureFrame(0, m_vidcap_stream_id);
 }
 
-bool ClientNode::VideoCaptureEncodeCallback(media::VideoFrame& video_frame,
-                                            ACE_Message_Block* mb_video)
+void ClientNode::VideoCaptureEncodeCallback(media::VideoFrame& video_frame,
+                                            msgblock_t mb_video)
 {
     // FOURCC of 'video_frame' must be RGB32 or I420
 
     if ((m_flags & CLIENT_TX_VIDEOCAPTURE) == CLIENT_CLOSED)
-        return false;
+        return;
 
-    if(mb_video != nullptr)
+    if (mb_video)
     {
-        m_vidcap_thread.QueueFrame(mb_video);
-        return true;
+        m_vidcap_thread.QueueFrame(std::move(mb_video));
+        return;
     }
     
-            m_vidcap_thread.QueueFrame(video_frame);
-   
-    return false;
+    m_vidcap_thread.QueueFrame(video_frame);
 }
 
-bool ClientNode::VideoCaptureDualCallback(media::VideoFrame& video_frame,
-                                          ACE_Message_Block* mb_video)
+void ClientNode::VideoCaptureDualCallback(media::VideoFrame& video_frame,
+                                          msgblock_t mb_video)
 {
-    if ((m_flags & CLIENT_TX_VIDEOCAPTURE) != 0u)
+    if ((m_flags & CLIENT_TX_VIDEOCAPTURE) != CLIENT_CLOSED)
     {
-        return VideoCaptureEncodeCallback(video_frame, mb_video);
+        VideoCaptureEncodeCallback(video_frame, std::move(mb_video));
     }
     
-            return VideoCaptureRGB32Callback(video_frame, mb_video);
-   
+    VideoCaptureRGB32Callback(video_frame, std::move(mb_video));
 }
 
-bool ClientNode::MediaStreamVideoCallback(media::VideoFrame& /*video_frame*/,
-                                          ACE_Message_Block* mb_video)
+void ClientNode::MediaStreamVideoCallback(media::VideoFrame& /*video_frame*/,
+                                          msgblock_t mb_video)
 {
     TTASSERT(m_flags & CLIENT_STREAM_VIDEOFILE);
     TTASSERT(m_videofile_thread);
     if (!m_videofile_thread)
-        return false;
+        return;
 
 //    VideoFormat cap_format = m_videofile_thread->GetVideoFormat();
 //     static int x = 1;
 //     if((x++ % 200) == 0)
-//         WriteBitmap(i2string(x) + ACE_TString(".bmp"), video_frame.width, video_frame.height, 4,
+//         WriteBitmap(i2string(x) + tstring(".bmp"), video_frame.width, video_frame.height, 4,
 //                     video_frame.frame, video_frame.frame_length);
-    m_videofile_thread->QueueFrame(mb_video);
-
-    return true; //m_video_thread always takes ownership
+    m_videofile_thread->QueueFrame(std::move(mb_video));
 }
 
-bool ClientNode::MediaStreamAudioCallback(AudioFrame& audio_frame,
-                                          ACE_Message_Block* mb_audio)
+void ClientNode::MediaStreamAudioCallback(AudioFrame& audio_frame,
+                                          msgblock_t mb_audio)
 {
     TTASSERT(m_flags & CLIENT_STREAM_AUDIOFILE);
 /*
     static int x = 0;
-    static ACE_UINT32 start = GETTIMESTAMP();
-    ACE_UINT32 now = GETTIMESTAMP();
-    MYTRACE(ACE_TEXT("Sent %d msec at %u. Duration: %u. Frame time: %u\n"), 
+    static uint32_t start = GETTIMESTAMP();
+    uint32_t now = GETTIMESTAMP();
+    MYTRACE(TTEXT("Sent %d msec at %u. Duration: %u. Frame time: %u\n"), 
         x += GetAudioCodecCbMillis(m_audiofile_thread.Codec()),
         GETTIMESTAMP(), now - start, audio_frame.timestamp);
     assert(audio_frame.timestamp < now + 2000);
@@ -1459,10 +1419,9 @@ bool ClientNode::MediaStreamAudioCallback(AudioFrame& audio_frame,
 
     AudioUserCallback(LOCAL_USERID, STREAMTYPE_MEDIAFILE_AUDIO, audio_frame);
 
-    m_audiofile_thread.QueueAudio(mb_audio);
+    m_audiofile_thread.QueueAudio(std::move(mb_audio));
     // don't touch 'mb_audio' after this
 
-    return true;  //m_audiofile_thread always takes ownership
 }
 
 void ClientNode::MediaStreamStatusCallback(const MediaFileProp& mfp,
@@ -1499,14 +1458,12 @@ void ClientNode::MediaStreamStatusCallback(const MediaFileProp& mfp,
     m_listener->OnChannelStreamMediaFile(mfp, mfs);
 }
 
-bool ClientNode::AudioInputCallback(media::AudioFrame& audio_frame,
-                                    ACE_Message_Block* mb_audio)
+void ClientNode::AudioInputCallback(media::AudioFrame& audio_frame,
+                                    msgblock_t mb_audio)
 {
     assert(mb_audio);
     audio_frame.force_enc = true;
     QueueVoiceFrame(audio_frame);
-
-    return false; // delete 'mb_audio'
 }
 
 void ClientNode::AudioInputStatusCallback(const AudioInputStatus& ais)
@@ -1529,13 +1486,25 @@ void ClientNode::AudioMuxCallback(teamtalk::StreamTypes sts, const media::AudioF
     }
 }
 
+void ClientNode::SetStreamMuxer(audiomuxer_t muxer)
+{
+    // The old muxer stops its thread when it is destroyed, so
+    // keep it in 'muxer' until the lock is released.
+    std::scoped_lock const g(m_audiomuxer_stream_mtx);
+    m_audiomuxer_stream.swap(muxer);
+}
+
 void ClientNode::AudioUserCallback(int userid, StreamType st,
                                    const media::AudioFrame& audio_frame)
 {
     m_channelrecord.QueueUserAudio(userid, st, audio_frame);
 
     // make copy since we're in a separate thread
-    auto streammuxer = m_audiomuxer_stream;
+    audiomuxer_t streammuxer;
+    {
+        std::scoped_lock const g(m_audiomuxer_stream_mtx);
+        streammuxer = m_audiomuxer_stream;
+    }
     if (streammuxer)
         streammuxer->QueueUserAudio(userid, st, audio_frame);
 
@@ -1603,7 +1572,7 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
     m_clientstats.udpbytes_recv += packet_size;
 
     MYTRACE_COND(m_serverinfo.udpaddr != addr, 
-                 ACE_TEXT("Received packet not from server: Was %s != %s\n"),
+                 TTEXT("Received packet not from server: Was %s != %s\n"),
                  InetAddrToString(addr).c_str(), InetAddrToString(m_serverinfo.udpaddr).c_str());
 
     if(m_serverinfo.udpaddr != addr)
@@ -1617,11 +1586,11 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
 #if SIMULATE_RX_PACKETLOSS
     static int dropped = 0, received = 0;
     received++;
-    if((ACE_OS::rand() % SIMULATE_RX_PACKETLOSS) == 0)
+    if((std::rand() % SIMULATE_RX_PACKETLOSS) == 0)
     {
         dropped++;
-        MYTRACE(ACE_TEXT("Dropped RX packet kind %d from #%d, dropped %d/%d\n"), 
-            (int)packet.GetKind(),(int)packet.GetSrcUserID(), dropped, received);
+        MYTRACE(TTEXT("Dropped RX packet kind %d from #%d, dropped %d/%d\n"), 
+            packet.GetKind(), packet.GetSrcUserID(), dropped, received);
         return;
     }
 #endif
@@ -1651,7 +1620,7 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
     clientchannel_t const chan = GetChannel(chanpacket.GetChannel());
     if (!chan)
     {
-        MYTRACE(ACE_TEXT("Received packet kind %d without a specified channel\n"), int(packet.GetKind()));
+        MYTRACE(TTEXT("Received packet kind %d without a specified channel\n"), static_cast<int>(packet.GetKind()));
         return;
     }
     
@@ -1662,16 +1631,16 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
     {
         CryptVoicePacket const crypt_pkt(packet_data, packet_size);
         auto decrypt_pkt = crypt_pkt.Decrypt(chan->GetEncryptKey());
-        MYTRACE_COND(!decrypt_pkt, ACE_TEXT("Failed to decrypted voice packet from #%d\n"),
+        MYTRACE_COND(!decrypt_pkt, TTEXT("Failed to decrypted voice packet from #%d\n"),
                      crypt_pkt.GetSrcUserID());
         if(!decrypt_pkt)
             return;
 
         MYTRACE_COND(!user,
-                     ACE_TEXT("Received crypt voice packet from unknown user #%d\n"),
+                     TTEXT("Received crypt voice packet from unknown user #%d\n"),
                      packet.GetSrcUserID());
         m_clientstats.voicebytes_recv += packet_size;
-        bool const no_record = ((chan->GetChannelType() & CHANNEL_NO_RECORDING) != 0u) &&
+        bool const no_record = ((chan->GetChannelType() & CHANNEL_NO_RECORDING) != CHANNEL_DEFAULT) &&
             (GetMyUserAccount().userrights & USERRIGHT_RECORD_VOICE) == USERRIGHT_NONE;
         if (user)
             user->AddVoicePacket(*decrypt_pkt, m_soundprop, !no_record);
@@ -1682,10 +1651,10 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
     {
         VoicePacket const audio_pkt(packet_data, packet_size);
         MYTRACE_COND(!user,
-                     ACE_TEXT("Received voice packet from unknown user #%d\n"),
+                     TTEXT("Received voice packet from unknown user #%d\n"),
                      packet.GetSrcUserID());
         m_clientstats.voicebytes_recv += packet_size;
-        bool const no_record = ((chan->GetChannelType() & CHANNEL_NO_RECORDING) != 0u) &&
+        bool const no_record = ((chan->GetChannelType() & CHANNEL_NO_RECORDING) != CHANNEL_DEFAULT) &&
             (GetMyUserAccount().userrights & USERRIGHT_RECORD_VOICE) == USERRIGHT_NONE;
         if (user)
             user->AddVoicePacket(audio_pkt, m_soundprop, !no_record);
@@ -1696,12 +1665,12 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
     {
         CryptAudioFilePacket const crypt_pkt(packet_data, packet_size);
         auto decrypt_pkt = crypt_pkt.Decrypt(chan->GetEncryptKey());
-        MYTRACE_COND(!decrypt_pkt, ACE_TEXT("Failed to decrypted audio packet from #%d\n"),
+        MYTRACE_COND(!decrypt_pkt, TTEXT("Failed to decrypted audio packet from #%d\n"),
                      crypt_pkt.GetSrcUserID());
         if(!decrypt_pkt)
             return;
         MYTRACE_COND(!user,
-                     ACE_TEXT("Received CryptAudioFilePacket from unknown user #%d"),
+                     TTEXT("Received CryptAudioFilePacket from unknown user #%d"),
                      packet.GetSrcUserID());
         m_clientstats.mediafile_audio_bytes_recv += packet_size;
         if (user)
@@ -1713,7 +1682,7 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
     {
         AudioFilePacket const audio_pkt(packet_data, packet_size);
         MYTRACE_COND(!user,
-                     ACE_TEXT("Received AudioFilePacket from unknown user #%d"),
+                     TTEXT("Received AudioFilePacket from unknown user #%d"),
                      packet.GetSrcUserID());
         m_clientstats.mediafile_audio_bytes_recv += packet_size;
         if (user)
@@ -1728,7 +1697,7 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
         if(!decrypt_pkt)
             return;
         MYTRACE_COND(!user,
-                     ACE_TEXT("Received CryptVideoCapturePacket from unknown user #%d"),
+                     TTEXT("Received CryptVideoCapturePacket from unknown user #%d"),
                      packet.GetSrcUserID());
         m_clientstats.vidcapbytes_recv += packet_size;
         if (user)
@@ -1740,7 +1709,7 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
     {
         VideoCapturePacket const video_pkt(packet_data, packet_size);
         MYTRACE_COND(!user,
-                     ACE_TEXT("Received VideoCapturePacket from unknown user #%d\n"),
+                     TTEXT("Received VideoCapturePacket from unknown user #%d\n"),
                      packet.GetSrcUserID());
         m_clientstats.vidcapbytes_recv += packet_size;
         if (user)
@@ -1755,7 +1724,7 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
         if(!decrypt_pkt)
             return;
         MYTRACE_COND(!user,
-                     ACE_TEXT("Received CryptVideoCapturePacket from unknown user #%d"),
+                     TTEXT("Received CryptVideoCapturePacket from unknown user #%d"),
                      packet.GetSrcUserID());
         m_clientstats.mediafile_video_bytes_recv += packet_size;
         if (user)
@@ -1767,7 +1736,7 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
     {
         VideoFilePacket const video_pkt(packet_data, packet_size);
         MYTRACE_COND(!user,
-                     ACE_TEXT("Received VideoFilePacket from unknown user #%d\n"),
+                     TTEXT("Received VideoFilePacket from unknown user #%d\n"),
                      packet.GetSrcUserID());
         m_clientstats.mediafile_video_bytes_recv += packet_size;
         if (user)
@@ -1782,7 +1751,7 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
         if(!decrypt_pkt)
             return;
         MYTRACE_COND(!user,
-                     ACE_TEXT("Received CryptDesktopPacket from unknown user #%d"),
+                     TTEXT("Received CryptDesktopPacket from unknown user #%d"),
                      packet.GetSrcUserID());
 
         m_clientstats.desktopbytes_recv += packet_size;
@@ -1795,7 +1764,7 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
     {
         DesktopPacket const desktop_pkt(packet_data, packet_size);
         MYTRACE_COND(!user,
-                     ACE_TEXT("Received DesktopPacket from unknown user #%d"),
+                     TTEXT("Received DesktopPacket from unknown user #%d"),
                      packet.GetSrcUserID());
 
         m_clientstats.desktopbytes_recv += packet_size;
@@ -1905,8 +1874,8 @@ void ClientNode::ReceivedPacket(PacketHandler* /*ph*/,
     break;
     default :
         MYTRACE_COND(user.get(),
-                     ACE_TEXT("Received unknown packet type %d from #%d, %s\n"), 
-                     (int)packet.GetKind(), user->GetUserID(), user->GetNickname().c_str());
+                     TTEXT("Received unknown packet type %d from #%d, %s\n"), 
+                     packet.GetKind(), user->GetUserID(), user->GetNickname().c_str());
         break;
     }
 }
@@ -1918,7 +1887,7 @@ void ClientNode::ReceivedHelloAckPacket(const HelloPacket& packet,
     ASSERT_REACTOR_THREAD(*GetEventLoop());
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if( (m_flags & CLIENT_CONNECTING) != 0u)//server ACK
+    if( (m_flags & CLIENT_CONNECTING) != CLIENT_CLOSED)//server ACK
     {
         m_flags &= ~CLIENT_CONNECTING;
         m_flags |= CLIENT_CONNECTED;
@@ -1941,7 +1910,7 @@ void ClientNode::ReceivedHelloAckPacket(const HelloPacket& packet,
         if(m_listener != nullptr)
             m_listener->OnConnectSuccess();
     }
-    else if ((m_flags & CLIENT_CONNECTED) != 0u)//server ACK
+    else if ((m_flags & CLIENT_CONNECTED) != CLIENT_CLOSED)//server ACK
     {
         if(TimerExists(TIMER_UDPCONNECT_ID))
             StopTimer(TIMER_UDPCONNECT_ID);
@@ -1965,7 +1934,7 @@ void ClientNode::ReceivedKeepAliveReplyPacket(const KeepAlivePacket& packet,
     ASSERT_CLIENTNODE_LOCKED(this);
 
     int const userid = packet.GetSrcUserID();
-    MYTRACE( ACE_TEXT("Received UDP keepalive reply from #%d %s\n"), 
+    MYTRACE( TTEXT("Received UDP keepalive reply from #%d %s\n"), 
         userid, InetAddrToString(addr).c_str());
 
     //reset server keep aliver timeout
@@ -1980,7 +1949,7 @@ void ClientNode::ReceivedKeepAliveReplyPacket(const KeepAlivePacket& packet,
         TTASSERT(ii->second->GetPayloadSize()>0);
 
         uint16_t const payload_size = ii->second->GetPayloadSize();
-        MYTRACE(ACE_TEXT("MTU query %u reported reply to %d payload\n"),
+        MYTRACE(TTEXT("MTU query %u reported reply to %d payload\n"),
                 ii->second->GetTime(), payload_size);
         StopTimer(TIMER_QUERY_MTU_ID);
 
@@ -1997,8 +1966,8 @@ void ClientNode::ReceivedKeepAliveReplyPacket(const KeepAlivePacket& packet,
                 if(MTU_QUERY_SIZES[i] > payload_size)
                     break;
             }
-            StartTimer(TIMER_QUERY_MTU_ID, long(i), ACE_Time_Value::zero,
-                        CLIENT_QUERY_MTU_INTERVAL);
+            StartTimer(TIMER_QUERY_MTU_ID, static_cast<long>(i), ACE_Time_Value::zero,
+                       CLIENT_QUERY_MTU_INTERVAL);
         }
         else
         {
@@ -2044,13 +2013,8 @@ void ClientNode::ReceivedDesktopAckPacket(const DesktopAckPacket& ack_pkt)
         auto dpi = tx_packets.begin();
         while(dpi != tx_packets.end())
         {
-            DesktopPacket* dp = nullptr;
-            ACE_NEW(dp, DesktopPacket(*(*dpi)));
-            if(!QueuePacket(dp))
-            {
-                delete dp;
+            if (!QueuePacket(std::make_unique<DesktopPacket>(*(*dpi))))
                 break;
-            }
 
             dpi++;
         }
@@ -2062,7 +2026,7 @@ void ClientNode::ReceivedDesktopAckPacket(const DesktopAckPacket& ack_pkt)
         {
             if(TimerExists(TIMER_DESKTOPPACKET_RTX_TIMEOUT_ID))
                 StopTimer(TIMER_DESKTOPPACKET_RTX_TIMEOUT_ID);
-            MYTRACE(ACE_TEXT("Desktop update %d:%u completed, duration %u msec\n"),
+            MYTRACE(TTEXT("Desktop update %d:%u completed, duration %u msec\n"),
                     m_desktop_tx->GetSessionID(), m_desktop_tx->GetUpdateID(),
                     GETTIMESTAMP()-m_desktop_tx->GetUpdateID());
             m_desktop_tx.reset();
@@ -2083,7 +2047,7 @@ void ClientNode::ReceivedDesktopAckPacket(const DesktopAckPacket& ack_pkt)
            StopTimer(TIMER_DESKTOPNAKPACKET_TIMEOUT_ID);
            m_desktop_nak_tx.reset();
 
-           MYTRACE(ACE_TEXT("Server ack'ed NAK to close desktop session %d:%u\n"),
+           MYTRACE(TTEXT("Server ack'ed NAK to close desktop session %d:%u\n"),
                    session_id, time_ack);
         }
     }
@@ -2094,14 +2058,14 @@ void ClientNode::ReceivedDesktopNakPacket(const DesktopNakPacket& nak_pkt)
     ASSERT_REACTOR_THREAD(*GetEventLoop());
 
     clientuser_t const user = GetUser(nak_pkt.GetSrcUserID());
-    MYTRACE_COND(!user, ACE_TEXT("Asked to delete desktop session #%d ")
-                 ACE_TEXT("from user who doesn't exist\n"), nak_pkt.GetSessionID());
+    MYTRACE_COND(!user, TTEXT("Asked to delete desktop session #%d ")
+                 TTEXT("from user who doesn't exist\n"), nak_pkt.GetSessionID());
     if(!user)
         return;
 
     desktop_viewer_t const viewer = user->GetDesktopSession();
-    MYTRACE_COND(!viewer, ACE_TEXT("Asked to delete desktop session #%d ")
-                 ACE_TEXT("which doesn't exist from user #%d\n"), 
+    MYTRACE_COND(!viewer, TTEXT("Asked to delete desktop session #%d ")
+                 TTEXT("which doesn't exist from user #%d\n"), 
                  nak_pkt.GetSessionID(), nak_pkt.GetSrcUserID());
 
     if (!viewer)
@@ -2109,7 +2073,7 @@ void ClientNode::ReceivedDesktopNakPacket(const DesktopNakPacket& nak_pkt)
 
     if(viewer->GetSessionID() == nak_pkt.GetSessionID())
     {
-        MYTRACE(ACE_TEXT("Closing desktop session %d:%u for user #%d due to NAK\n"),
+        MYTRACE(TTEXT("Closing desktop session %d:%u for user #%d due to NAK\n"),
             nak_pkt.GetSessionID(), nak_pkt.GetTime(), user->GetUserID());
         user->CloseDesktopSession();
     }
@@ -2143,18 +2107,17 @@ void ClientNode::ReceivedDesktopInputPacket(const DesktopInputPacket& di_pkt)
 
     clientuser_t const src_user = GetUser(di_pkt.GetSrcUserID());
     clientchannel_t const chan = GetChannel(di_pkt.GetChannel());
-    if (!chan)
+    if (!src_user || !chan)
         return;
 
     if (!m_desktop || m_desktop->GetSessionID() != di_pkt.GetSessionID())
         return;
 
-    MYTRACE(ACE_TEXT("Received desktop input from #%d session: %d, pktno: %u\n"),
+    MYTRACE(TTEXT("Received desktop input from #%d session: %d, pktno: %u\n"),
             di_pkt.GetSrcUserID(), di_pkt.GetSessionID(),
-            (ACE_UINT32)di_pkt.GetPacketNo());
+            static_cast<uint32_t>(di_pkt.GetPacketNo()));
     
-    if (src_user)
-        src_user->AddPacket(di_pkt, *chan);
+    src_user->AddPacket(di_pkt, *chan);
 
     if(std::cmp_equal(di_pkt.GetDestUserID() , m_myuserid))
     {
@@ -2183,9 +2146,9 @@ void ClientNode::ReceivedDesktopInputAckPacket(const DesktopInputAckPacket& ack_
     if(!ack_pkt.GetSessionInfo(&session_id, &packetno))
         return;
 
-    MYTRACE(ACE_TEXT("Received desktop input ACK for user #%d, session %d, pkt %u. Remain: %u\n"),
-            ack_pkt.GetSrcUserID(), (int)session_id, (ACE_UINT32)packetno,
-            (ACE_UINT32)user->GetDesktopInputRtxQueue().size());
+    MYTRACE(TTEXT("Received desktop input ACK for user #%d, session %d, pkt %u. Remain: %u\n"),
+            ack_pkt.GetSrcUserID(), static_cast<int>(session_id), static_cast<uint32_t>(packetno),
+            static_cast<uint32_t>(user->GetDesktopInputRtxQueue().size()));
 
     while((!user->GetDesktopInputRtxQueue().empty()) &&
           user->GetDesktopInputRtxQueue().front()->GetSessionID() == session_id &&
@@ -2197,19 +2160,14 @@ void ClientNode::ReceivedDesktopInputAckPacket(const DesktopInputAckPacket& ack_
           (!user->GetDesktopInputTxQueue().empty()))
     {
         desktopinput_pkt_t const tx_pkt(user->GetDesktopInputTxQueue().front());
-        DesktopInputPacket* packet = nullptr;
-        ACE_NEW_NORETURN(packet,
-                         DesktopInputPacket(*tx_pkt));
-        if(!QueuePacket(packet))
-            delete packet;
-        else
+        if (QueuePacket(std::make_unique<DesktopInputPacket>(*tx_pkt)))
         {
             user->GetDesktopInputRtxQueue().push_back(tx_pkt);
             user->GetDesktopInputTxQueue().pop_front();
         }
     }
 
-    //MYTRACE(ACE_TEXT("Desktop input Tx queues, TX: %u, RTX: %u. Timer active: %d\n"),
+    //MYTRACE(TTEXT("Desktop input Tx queues, TX: %u, RTX: %u. Timer active: %d\n"),
     //        user->GetDesktopInputTxQueue().size(),
     //        user->GetDesktopInputRtxQueue().size(), 
     //        (int)TimerExists(USER_TIMER_DESKTOPINPUT_RTX_ID, userid));
@@ -2247,7 +2205,7 @@ void ClientNode::SendPackets()
         // trigger send but they don't check if connection has been
         // dropped.
         MYTRACE_COND(!m_def_stream && !m_crypt_stream,
-                     ACE_TEXT("Cannot send packet type %d on closed connection.\n"), int(p->GetKind()));
+                     TTEXT("Cannot send packet type %d on closed connection.\n"), int(p->GetKind()));
 
         if ((m_def_stream == nullptr) && (m_crypt_stream == nullptr))
             continue;
@@ -2270,30 +2228,32 @@ void ClientNode::SendPackets()
                 if(!m_mychannel->CanTransmit(m_myuserid, STREAMTYPE_VOICE))
                     break;
                 
-                if(((m_mychannel->GetChannelType() & CHANNEL_NO_VOICEACTIVATION) != 0u) &&
-                   ((GetFlags() & CLIENT_SNDINPUT_VOICEACTIVATED) != 0u) &&
-                   ((GetFlags() & CLIENT_SNDINPUT_VOICEACTIVE) != 0u))
+                if(((m_mychannel->GetChannelType() & CHANNEL_NO_VOICEACTIVATION) != CHANNEL_DEFAULT) &&
+                   ((GetFlags() & CLIENT_SNDINPUT_VOICEACTIVATED) != CLIENT_CLOSED) &&
+                   ((GetFlags() & CLIENT_SNDINPUT_VOICEACTIVE) != CLIENT_CLOSED))
                     break;
 
                 audpkt->SetChannel(m_mychannel->GetChannelID());
             }
 
-            bool const no_record = ((m_mychannel->GetChannelType() & CHANNEL_NO_RECORDING) != 0u) &&
+            bool const no_record = ((m_mychannel->GetChannelType() & CHANNEL_NO_RECORDING) != CHANNEL_DEFAULT) &&
                 (GetMyUserAccount().userrights & USERRIGHT_RECORD_VOICE) == USERRIGHT_NONE;
             //store in voicelog
             if((!m_local_voicelog->GetAudioFolder().empty()) && !no_record)
                 GetVoiceLogger().AddVoicePacket(*m_local_voicelog, *m_mychannel, *audpkt);
 
             //if packet is too big we turn it into fragments (packet protocol 2)
-            audiopackets_t fragments = BuildAudioFragments(*audpkt, 
-                                                           m_mtu_data_size);
+            audiopackets_t const fragments = BuildAudioFragments(*audpkt,
+                                                                 m_mtu_data_size);
             if(!fragments.empty())
             {
                 for(const auto & fragment : fragments)
                     SendVoicePacket(*fragment);
             }
             else
+            {
                 SendVoicePacket(*audpkt);
+            }
         }
         break;
         case PACKET_KIND_MEDIAFILE_AUDIO :
@@ -2312,7 +2272,7 @@ void ClientNode::SendPackets()
             audpkt->SetChannel(m_mychannel->GetChannelID());
 
             //if packet is too big we turn it into fragments (packet protocol 2)
-            audiopackets_t fragments = BuildAudioFragments(*audpkt, 
+            audiopackets_t const fragments = BuildAudioFragments(*audpkt,
                                                            m_mtu_data_size);
             if(!fragments.empty())
             {
@@ -2320,7 +2280,9 @@ void ClientNode::SendPackets()
                     SendAudioFilePacket(*fragment);
             }
             else
+            {
                 SendAudioFilePacket(*audpkt);
+            }
         }
         break;
         case PACKET_KIND_VIDEO :
@@ -2333,7 +2295,7 @@ void ClientNode::SendPackets()
                 //only transmit if we're in a channel, transmitting and
                 //there's active users
                 if (!m_mychannel || 
-                   (m_flags & CLIENT_TX_VIDEOCAPTURE) == 0 ||
+                   (m_flags & CLIENT_TX_VIDEOCAPTURE) == CLIENT_CLOSED ||
                    !m_mychannel->CanTransmit(m_myuserid, STREAMTYPE_VIDEOCAPTURE))
                     break;
 
@@ -2348,7 +2310,7 @@ void ClientNode::SendPackets()
                 if (!chan)
                     break;
                 CryptVideoCapturePacket const crypt_pkt(*vidpkt, chan->GetEncryptKey());
-                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_VIDEOCAPTURE) != 0u)
+                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_VIDEOCAPTURE) != USERRIGHT_NONE)
                     ret = SendPacket(crypt_pkt, m_serverinfo.udpaddr);
                 TTASSERT(crypt_pkt.ValidatePacket());
             }
@@ -2356,7 +2318,7 @@ void ClientNode::SendPackets()
 #endif
             {
                 TTASSERT(m_def_stream);
-                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_VIDEOCAPTURE) != 0u)
+                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_VIDEOCAPTURE) != USERRIGHT_NONE)
                     ret = SendPacket(*vidpkt, m_serverinfo.udpaddr);
                 TTASSERT(vidpkt->ValidatePacket());
             }
@@ -2372,7 +2334,7 @@ void ClientNode::SendPackets()
                 //only transmit if we're in a channel, transmitting and
                 //there's active users
                 if (!m_mychannel || 
-                   (m_flags & CLIENT_STREAM_VIDEOFILE) == 0 ||
+                   (m_flags & CLIENT_STREAM_VIDEOFILE) == CLIENT_CLOSED ||
                    !m_mychannel->CanTransmit(m_myuserid, STREAMTYPE_MEDIAFILE))
                     break;
 
@@ -2387,7 +2349,7 @@ void ClientNode::SendPackets()
                 if (!chan)
                     break;
                 CryptVideoFilePacket const crypt_pkt(*vidpkt, chan->GetEncryptKey());
-                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_MEDIAFILE_VIDEO) != 0u)
+                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_MEDIAFILE_VIDEO) != USERRIGHT_NONE)
                     ret = SendPacket(crypt_pkt, m_serverinfo.udpaddr);
                 TTASSERT(crypt_pkt.ValidatePacket());
             }
@@ -2395,7 +2357,7 @@ void ClientNode::SendPackets()
 #endif
             {
                 TTASSERT(m_def_stream);
-                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_MEDIAFILE_VIDEO) != 0u)
+                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_MEDIAFILE_VIDEO) != USERRIGHT_NONE)
                 {
                     ret = SendPacket(*vidpkt, m_serverinfo.udpaddr);
                 }
@@ -2420,7 +2382,7 @@ void ClientNode::SendPackets()
             //packet has been ack'ed since it was readded to the tx queue
             if(m_desktop_tx->IsDesktopPacketAcked(desktoppkt->GetPacketIndex()))
             {
-                MYTRACE(ACE_TEXT("Skipped desktop packet %d\n"), 
+                MYTRACE(TTEXT("Skipped desktop packet %d\n"), 
                         desktoppkt->GetPacketIndex());
                 break;
             }
@@ -2431,7 +2393,7 @@ void ClientNode::SendPackets()
             {
                 CryptDesktopPacket const crypt_pkt(*desktoppkt, m_mychannel->GetEncryptKey());
                 ret = 0;
-                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_DESKTOP) != 0u)
+                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_DESKTOP) != USERRIGHT_NONE)
                     ret = SendPacket(crypt_pkt, m_serverinfo.udpaddr);
                 TTASSERT(crypt_pkt.ValidatePacket());
             }
@@ -2440,11 +2402,11 @@ void ClientNode::SendPackets()
             {
                 TTASSERT(m_def_stream);
                 ret = 0;
-                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_DESKTOP) != 0u)
+                if((m_myuseraccount.userrights & USERRIGHT_TRANSMIT_DESKTOP) != USERRIGHT_NONE)
                     ret = SendPacket(*desktoppkt, m_serverinfo.udpaddr);
                 TTASSERT(desktoppkt->ValidatePacket());
             }
-            //MYTRACE(ACE_TEXT("Sent desktop packet %d size %d, %u\n"), 
+            //MYTRACE(TTEXT("Sent desktop packet %d size %d, %u\n"), 
             //    desktoppkt->GetPacketIndex(), ret, desktoppkt->GetTime());
         }
         break;
@@ -2545,7 +2507,7 @@ void ClientNode::SendPackets()
                 TTASSERT(input_pkt->ValidatePacket());
             }
 
-            //MYTRACE(ACE_TEXT("Sent desktop input packet, %d:%u pkt no: %d\n"),
+            //MYTRACE(TTEXT("Sent desktop input packet, %d:%u pkt no: %d\n"),
             //        cursor_pkt->GetSessionID(), cursor_pkt->GetTime(),
             //        cursor_pkt->GetPacketNo());
         }
@@ -2579,15 +2541,16 @@ void ClientNode::SendPackets()
             ret = SendPacket(*p, m_serverinfo.udpaddr);
         }
     }
-    ACE_UNUSED_ARG(ret);
 }
 
-bool ClientNode::QueuePacket(FieldPacket* packet)
+bool ClientNode::QueuePacket(packet_ptr_t packet)
 {
-    bool const b = m_tx_queue.QueuePacket(packet) >= 0;
+    auto kind = packet->GetKind();
+    int chanid = packet->GetChannel();
+    bool const b = m_tx_queue.QueuePacket(std::move(packet)) >= 0;
 
-    MYTRACE_COND(!b, ACE_TEXT("Failed to queue packet kind %d to channel %d\n"),
-                 (int)packet->GetKind(), (int)packet->GetChannel());
+    MYTRACE_COND(!b, TTEXT("Failed to queue packet kind %d to channel %d\n"),
+                 kind, chanid);
 
     ACE_Time_Value tv;
     auto *reactor = GetEventLoop();
@@ -2610,11 +2573,11 @@ int ClientNode::SendPacket(const FieldPacket& packet, const ACE_INET_Addr& addr)
 #if SIMULATE_TX_PACKETLOSS
     static int dropped = 0, transmitted = 0;
     transmitted++;
-    if((ACE_OS::rand() % SIMULATE_TX_PACKETLOSS) == 0)
+    if((std::rand() % SIMULATE_TX_PACKETLOSS) == 0)
     {
         dropped++;
-        MYTRACE(ACE_TEXT("Dropped TX packet kind %d, dropped %d/%d\n"), 
-                (int)packet.GetKind(), dropped, transmitted);
+        MYTRACE(TTEXT("Dropped TX packet kind %d, dropped %d/%d\n"), 
+                packet.GetKind(), dropped, transmitted);
         return packet.GetPacketSize();
     }
 #endif
@@ -2631,11 +2594,11 @@ int ClientNode::SendPacket(const FieldPacket& packet, const ACE_INET_Addr& addr)
         switch(packet.GetKind())
         {
         case PACKET_KIND_HELLO :
-            MYTRACE(ACE_TEXT("Sent hello to %s\n"), 
+            MYTRACE(TTEXT("Sent hello to %s\n"), 
                     InetAddrToString(addr).c_str());
             break;
         case PACKET_KIND_KEEPALIVE :
-            MYTRACE(ACE_TEXT("Sent keepalive to %s\n"), 
+            MYTRACE(TTEXT("Sent keepalive to %s\n"), 
                     InetAddrToString(addr).c_str());
             break;
         case PACKET_KIND_VOICE :
@@ -2679,25 +2642,25 @@ int ClientNode::SendPacket(const FieldPacket& packet, const ACE_INET_Addr& addr)
         case PACKET_KIND_DESKTOPINPUT_ACK_CRYPT :
             m_clientstats.desktopbytes_sent += ret; break;
         default :
-            MYTRACE(ACE_TEXT("Sending unknown packet type %d\n"), packet.GetKind());
+            MYTRACE(TTEXT("Sending unknown packet type %d\n"), packet.GetKind());
             break;
         }
         m_clientstats.udpbytes_sent += ret;
     }
     else
     {
-        MYTRACE(ACE_TEXT("Failed to UDP packet kind %d of size %d\n"),
-                (int)packet.GetKind(), (int)packet.GetPacketSize());
+        MYTRACE(TTEXT("Failed to UDP packet kind %d of size %d\n"),
+                static_cast<int>(packet.GetKind()), static_cast<int>(packet.GetPacketSize()));
     }
 
-    return (int)ret;
+    return static_cast<int>(ret);
 }
 
 bool ClientNode::InitSoundInputDevice(int inputdevice)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_SNDINPUT_READY) != 0u)
+    if((m_flags & CLIENT_SNDINPUT_READY) != CLIENT_CLOSED)
         return false;
 
     if(!m_soundsystem->CheckInputDevice(inputdevice))
@@ -2706,7 +2669,7 @@ bool ClientNode::InitSoundInputDevice(int inputdevice)
     rguard_t g_snd(LockSndprop());
     TTASSERT(m_soundprop.inputdeviceid == SOUNDDEVICE_IGNORE_ID);
     m_soundprop.inputdeviceid = inputdevice;
-    g_snd.release();
+    g_snd.unlock();
 
     if (m_mychannel)
     {
@@ -2723,7 +2686,7 @@ bool ClientNode::InitSoundOutputDevice(int outputdevice)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_SNDOUTPUT_READY) != 0u)
+    if((m_flags & CLIENT_SNDOUTPUT_READY) != CLIENT_CLOSED)
         return false;
     if(!m_soundsystem->CheckOutputDevice(outputdevice))
         return false;
@@ -2732,7 +2695,7 @@ bool ClientNode::InitSoundOutputDevice(int outputdevice)
 
     TTASSERT(m_soundprop.outputdeviceid == SOUNDDEVICE_IGNORE_ID);
     m_soundprop.outputdeviceid = outputdevice;
-    g_snd.release();
+    g_snd.unlock();
 
     m_flags |= CLIENT_SNDOUTPUT_READY;
 
@@ -2746,8 +2709,8 @@ bool ClientNode::InitSoundDuplexDevices(int inputdeviceid,
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if(((m_flags & CLIENT_SNDINPUT_READY) != 0u) ||
-       ((m_flags & CLIENT_SNDOUTPUT_READY) != 0u))
+    if(((m_flags & CLIENT_SNDINPUT_READY) != CLIENT_CLOSED) ||
+       ((m_flags & CLIENT_SNDOUTPUT_READY) != CLIENT_CLOSED))
         return false; //already enabled
     if(!m_soundsystem->CheckInputDevice(inputdeviceid))
         return false;
@@ -2760,7 +2723,7 @@ bool ClientNode::InitSoundDuplexDevices(int inputdeviceid,
     TTASSERT(m_soundprop.outputdeviceid == SOUNDDEVICE_IGNORE_ID);
     m_soundprop.inputdeviceid = inputdeviceid;
     m_soundprop.outputdeviceid = outputdeviceid;
-    g_snd.release();
+    g_snd.unlock();
 
     m_flags |= CLIENT_SNDINPUT_READY;
     m_flags |= CLIENT_SNDOUTPUT_READY;
@@ -2777,14 +2740,14 @@ bool ClientNode::CloseSoundInputDevice()
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != 0u)
+    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != CLIENT_CLOSED)
         return false;
 
     CloseAudioCapture();
 
     rguard_t g_snd(LockSndprop());
     m_soundprop.inputdeviceid = SOUNDDEVICE_IGNORE_ID;
-    g_snd.release();
+    g_snd.unlock();
 
     m_flags &= ~CLIENT_SNDINPUT_READY;
     return true;
@@ -2794,12 +2757,12 @@ bool ClientNode::CloseSoundOutputDevice()
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != 0u)
+    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != CLIENT_CLOSED)
         return false;
 
     rguard_t g_snd(LockSndprop());
     m_soundprop.outputdeviceid = SOUNDDEVICE_IGNORE_ID;
-    g_snd.release();
+    g_snd.unlock();
 
     m_flags &= ~CLIENT_SNDOUTPUT_READY;
 
@@ -2812,7 +2775,7 @@ bool ClientNode::CloseSoundDuplexDevices()
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) == 0)
+    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) == CLIENT_CLOSED)
         return false; //already enabled
 
     ResetAudioPlayers();
@@ -2823,7 +2786,7 @@ bool ClientNode::CloseSoundDuplexDevices()
     rguard_t g_snd(LockSndprop());
     m_soundprop.inputdeviceid = SOUNDDEVICE_IGNORE_ID;
     m_soundprop.outputdeviceid = SOUNDDEVICE_IGNORE_ID;
-    g_snd.release();
+    g_snd.unlock();
 
     m_flags &= ~CLIENT_SNDINPUT_READY;
     m_flags &= ~CLIENT_SNDOUTPUT_READY;
@@ -2844,12 +2807,12 @@ bool ClientNode::SetSoundDeviceEffects(const SoundDeviceEffects& effects)
         m_soundprop.effects = effects;
     }
 
-    if ((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != 0u)
+    if ((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != CLIENT_CLOSED)
     {
         if (!m_soundsystem->IsStreamStopped(static_cast<StreamDuplex*>(this)))
             return m_soundsystem->UpdateStreamDuplexFeatures(this);
     }
-    else if ((m_flags & CLIENT_SNDINPUT_READY) != 0u)
+    else if ((m_flags & CLIENT_SNDINPUT_READY) != CLIENT_CLOSED)
     {
         if (!m_soundsystem->IsStreamStopped(static_cast<StreamCapture*>(this)))
             return m_soundsystem->UpdateStreamCaptureFeatures(this);
@@ -2890,15 +2853,15 @@ bool ClientNode::EnableVoiceTransmission(bool enable)
 
         //don't increment stream id if voice activated and voice active
         if ((m_flags & CLIENT_SNDINPUT_VOICEACTIVATED) == CLIENT_CLOSED ||
-            (((m_flags & CLIENT_SNDINPUT_VOICEACTIVATED) != 0u) &&
-             ((m_flags & CLIENT_SNDINPUT_VOICEACTIVE) != 0u)))
+            (((m_flags & CLIENT_SNDINPUT_VOICEACTIVATED) != CLIENT_CLOSED) &&
+             ((m_flags & CLIENT_SNDINPUT_VOICEACTIVE) != CLIENT_CLOSED)))
         {
             GEN_NEXT_ID(m_voice_stream_id);
         }
     }
     else
     {
-        m_voice_tx_closed = ((m_flags & CLIENT_TX_VOICE) != 0u);
+        m_voice_tx_closed = ((m_flags & CLIENT_TX_VOICE) != CLIENT_CLOSED);
         m_flags &= ~CLIENT_TX_VOICE;
     }
     
@@ -2940,19 +2903,18 @@ int ClientNode::GetVoiceActivationLevel() const
 }
 void ClientNode::SetVoiceActivationStoppedDelay(int msec)
 {
-    m_voice_thread.m_voiceact_delay = ACE_Time_Value(msec / 1000, 
-                                                     (msec % 1000) * 1000);
+    m_voice_thread.m_voiceact_delay = std::chrono::milliseconds(msec);
 }
 int ClientNode::GetVoiceActivationStoppedDelay() const
 {
-    return (int)m_voice_thread.m_voiceact_delay.msec();
+    return static_cast<int>(m_voice_thread.m_voiceact_delay.count());
 }
 
 bool ClientNode::EnableAutoPositioning(bool enable)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != 0u)
+    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != CLIENT_CLOSED)
         return false;
 
     if(enable)
@@ -2966,7 +2928,7 @@ bool ClientNode::AutoPositionUsers()
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != 0u)
+    if((m_flags & CLIENT_SNDINOUTPUT_DUPLEX) != CLIENT_CLOSED)
         return false;
     return m_soundsystem->AutoPositionPlayers(m_soundprop.soundgroupid, true);
 }
@@ -3006,11 +2968,13 @@ bool ClientNode::EnableAudioBlockCallback(int userid, StreamTypes sts,
     {
         if (enable)
         {
-            audiomuxer_t const newmuxer(new AudioMuxer(sts));
+            audiomuxer_t const newmuxer = std::make_shared<AudioMuxer>(sts);
             media::AudioInputFormat infmt;
 
             if (outfmt.IsValid())
+            {
                 infmt = media::AudioInputFormat(outfmt, PCM16_DURATION_SAMPLES(20, outfmt.samplerate));
+            }
             else if (m_mychannel)
             {
                 auto codec = m_mychannel->GetAudioCodec();
@@ -3020,7 +2984,7 @@ bool ClientNode::EnableAudioBlockCallback(int userid, StreamTypes sts,
             if (infmt.IsValid())
             {
                 bool const startmux = newmuxer->RegisterMuxCallback(infmt,[this](auto && PH1, auto && PH2) { AudioMuxCallback(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2)); });
-                MYTRACE_COND(!startmux, ACE_TEXT("Failed to start audio muxer\n"));
+                MYTRACE_COND(!startmux, TTEXT("Failed to start audio muxer\n"));
                 if (!startmux)
                     return false;
             }
@@ -3029,11 +2993,11 @@ bool ClientNode::EnableAudioBlockCallback(int userid, StreamTypes sts,
                 return false;
             }
 
-            m_audiomuxer_stream = newmuxer;
+            SetStreamMuxer(newmuxer);
         }
         else
         {
-            m_audiomuxer_stream.reset();
+            SetStreamMuxer(nullptr);
         }
     }
 
@@ -3154,7 +3118,7 @@ void ClientNode::SetSoundInputTone(StreamTypes streams, int frequency)
 
 bool ClientNode::StartRecordingMuxedAudioFile(const AudioCodec& codec, 
                                               StreamTypes sts,
-                                              const ACE_TString& filename,
+                                              const tstring& filename,
                                               AudioFileFormat aff)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
@@ -3170,7 +3134,7 @@ bool ClientNode::StartRecordingMuxedAudioFile(const AudioCodec& codec,
 
 bool ClientNode::StartRecordingMuxedAudioFile(int channelid,
                                               StreamTypes sts,
-                                              const ACE_TString& filename,
+                                              const tstring& filename,
                                               AudioFileFormat aff)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
@@ -3212,7 +3176,7 @@ bool ClientNode::StartMTUQuery()
                       CLIENT_QUERY_MTU_INTERVAL)>=0;
 }
 
-bool ClientNode::StartStreamingMediaFile(const ACE_TString& filename,
+bool ClientNode::StartStreamingMediaFile(const tstring& filename,
                                          uint32_t offset, bool paused,
                                          const AudioPreprocessor& preprocessor,
                                          const VideoCodec& vid_codec)
@@ -3228,7 +3192,7 @@ bool ClientNode::StartStreamingMediaFile(const ACE_TString& filename,
     if (!m_mychannel)
         return false;
 
-    if (((m_flags & CLIENT_STREAM_VIDEOFILE) != 0u) || ((m_flags & CLIENT_STREAM_AUDIOFILE) != 0u))
+    if (((m_flags & CLIENT_STREAM_VIDEOFILE) != CLIENT_CLOSED) || ((m_flags & CLIENT_STREAM_AUDIOFILE) != CLIENT_CLOSED))
         return false;
 
     MediaStreamOutput media_out(GetAudioCodecAudioFormat(m_mychannel->GetAudioCodec()),
@@ -3323,7 +3287,7 @@ bool ClientNode::UpdateStreamingMediaFile(uint32_t offset, bool paused,
     {
         if (!m_videofile_thread->UpdateEncoder(vid_codec))
         {
-            MYTRACE(ACE_TEXT("Failed to update video encoder on %s\n"),
+            MYTRACE(TTEXT("Failed to update video encoder on %s\n"),
                     m_mediafile_streamer->GetMediaFile().filename.c_str());
             return false;
         }
@@ -3376,7 +3340,7 @@ void ClientNode::StopStreamingMediaFile(bool killtimer/* = true*/)
     }
 }
 
-int ClientNode::InitMediaPlayback(const ACE_TString& filename, uint32_t offset, bool paused, 
+int ClientNode::InitMediaPlayback(const tstring& filename, uint32_t offset, bool paused, 
                                   const AudioPreprocessor& preprocessor)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
@@ -3390,15 +3354,15 @@ int ClientNode::InitMediaPlayback(const ACE_TString& filename, uint32_t offset, 
         GEN_NEXT_ID_MAX(m_mediaplayback_counter, LOCAL_MEDIAPLAYBACK_SESSIONID_MAX);
     }
 
-    mediaplayback_t playback;
-    playback = std::make_shared<MediaPlayback>(m_mediaplayback_counter, m_soundsystem,
-                                     [this](auto && PH1, auto && PH2, auto && PH3) { MediaPlaybackStatus(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2), std::forward<decltype(PH3)>(PH3)); },
-                                     [this](auto && PH1, auto && PH2) { MediaPlaybackAudio(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2)); });
+    mediaplayback_t playback = std::make_shared<MediaPlayback>(m_mediaplayback_counter, m_soundsystem,
+                                                               [this](auto && PH1, auto && PH2, auto && PH3) {
+        MediaPlaybackStatus(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2), std::forward<decltype(PH3)>(PH3));
+    },
+                                                               [this](auto && PH1, auto && PH2) {
+        MediaPlaybackAudio(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2));
+    });
     
-    if (!playback)
-        return 0;
-
-    if(!playback->OpenFile(filename))
+    if (!playback->OpenFile(filename))
         return 0;
 
     if ((m_soundprop.soundgroupid != 0) && m_soundprop.outputdeviceid != SOUNDDEVICE_IGNORE_ID)
@@ -3425,8 +3389,8 @@ int ClientNode::InitMediaPlayback(const ACE_TString& filename, uint32_t offset, 
         TTASSERT(ret >= 0);
     }
 
-    MYTRACE(ACE_TEXT("Opened local media playback #%d for file %s. Active %d \n"),
-            m_mediaplayback_counter, filename.c_str(), int(m_mediaplayback_streams.size()));
+    MYTRACE(TTEXT("Opened local media playback #%d for file %s. Active %d \n"),
+            m_mediaplayback_counter, filename.c_str(), static_cast<int>(m_mediaplayback_streams.size()));
 
     return m_mediaplayback_counter;
 }
@@ -3455,7 +3419,7 @@ bool ClientNode::UpdateMediaPlayback(int id, uint32_t offset, bool paused,
     case AUDIOPREPROCESSOR_SPEEXDSP:
     {
 #if defined(ENABLE_SPEEXDSP)
-        SpeexAGC const agc(float(preprocessor.speexdsp.agc_gainlevel), preprocessor.speexdsp.agc_maxincdbsec,
+        SpeexAGC const agc(static_cast<float>(preprocessor.speexdsp.agc_gainlevel), preprocessor.speexdsp.agc_maxincdbsec,
                      preprocessor.speexdsp.agc_maxdecdbsec, preprocessor.speexdsp.agc_maxgaindb);
 
         if(!playback->SetupSpeexPreprocess(preprocessor.speexdsp.enable_agc, agc,
@@ -3479,7 +3443,7 @@ bool ClientNode::UpdateMediaPlayback(int id, uint32_t offset, bool paused,
 
     if (paused)
         return playback->Pause();
-            return playback->PlayMedia();
+    return playback->PlayMedia();
 }
 
 bool ClientNode::StopMediaPlayback(int id)
@@ -3539,12 +3503,12 @@ void ClientNode::MediaPlaybackAudio(int id, const media::AudioFrame& frm)
     AudioUserCallback(id, STREAMTYPE_LOCALMEDIAPLAYBACK_AUDIO, cpyframe);
 }
 
-bool ClientNode::InitVideoCapture(const ACE_TString& src_id,
+bool ClientNode::InitVideoCapture(const tstring& src_id,
                                   const media::VideoFormat& cap_format)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_VIDEOCAPTURE_READY) != 0u)
+    if((m_flags & CLIENT_VIDEOCAPTURE_READY) != CLIENT_CLOSED)
         return false;
 
     assert(!m_vidcap);
@@ -3558,19 +3522,19 @@ bool ClientNode::InitVideoCapture(const ACE_TString& src_id,
         
     if (session->RegisterVideoFormat([this](auto && PH1, auto && PH2) { return VideoCaptureEncodeCallback(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2)); }, media::FOURCC_I420))
     {
-        MYTRACE(ACE_TEXT("Video capture sends I420 directly to encoder\n"));
+        MYTRACE(TTEXT("Video capture sends I420 directly to encoder\n"));
         if (session->RegisterVideoFormat([this](auto && PH1, auto && PH2) { return VideoCaptureRGB32Callback(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2)); }, media::FOURCC_RGB32))
         {
-            MYTRACE(ACE_TEXT("Video capture sends RGB32 directly to 'm_local_vidcapframes'\n"));
+            MYTRACE(TTEXT("Video capture sends RGB32 directly to 'm_local_vidcapframes'\n"));
         }
         else
         {
-            MYTRACE(ACE_TEXT("Video capture cannot send RGB32', i.e. 'm_local_vidcapframes' is ignored\n"));
+            MYTRACE(TTEXT("Video capture cannot send RGB32', i.e. 'm_local_vidcapframes' is ignored\n"));
         }
     }
     else if (session->RegisterVideoFormat([this](auto && PH1, auto && PH2) { return VideoCaptureDualCallback(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2)); }, media::FOURCC_RGB32))
     {
-        MYTRACE(ACE_TEXT("Video capture sends RGB32 directly to encoder. Encoder forwards to 'm_local_vidcapframes'\n"));
+        MYTRACE(TTEXT("Video capture sends RGB32 directly to encoder. Encoder forwards to 'm_local_vidcapframes'\n"));
     }
     else
     {
@@ -3580,11 +3544,11 @@ bool ClientNode::InitVideoCapture(const ACE_TString& src_id,
     m_vidcap.swap(session);
 
     //set max buffers for local video frames
-    int bytes = sizeof(media::VideoFrame) + RGB32_BYTES(cap_format.width, cap_format.height);
+    std::size_t bytes = sizeof(media::VideoFrame) + RGB32_BYTES(cap_format.width, cap_format.height);
     bytes *= VIDEOCAPTURE_LOCAL_FRAMES_MAX;
-    m_local_vidcapframes.high_water_mark(bytes);//room for one frame
-    m_local_vidcapframes.low_water_mark(bytes);
-    m_local_vidcapframes.activate();
+    m_local_vidcapframes.Activate();
+    m_local_vidcapframes.SetCapacity(bytes);//room for one frame
+
 
     if (!m_vidcap->StartVideoCapture())
     {
@@ -3611,7 +3575,7 @@ bool ClientNode::OpenVideoCaptureSession(const VideoCodec& codec)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_TX_VIDEOCAPTURE) != 0u)
+    if((m_flags & CLIENT_TX_VIDEOCAPTURE) != CLIENT_CLOSED)
         return false;
 
     if (!m_vidcap)
@@ -3641,106 +3605,100 @@ void ClientNode::CloseVideoCaptureSession()
     ASSERT_CLIENTNODE_LOCKED(this);
 
     m_vidcap_thread.StopEncoder();
-    m_local_vidcapframes.close();
+    m_local_vidcapframes.Close();
 
     m_flags &= ~CLIENT_TX_VIDEOCAPTURE;
 }
 
-ACE_Message_Block* ClientNode::AcquireVideoCaptureFrame()
+std::unique_ptr<MsgBlock> ClientNode::AcquireVideoCaptureFrame()
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    ACE_Message_Block* mb = nullptr;
-    ACE_Time_Value tm_zero;
-    m_local_vidcapframes.dequeue(mb, &tm_zero);
+    std::unique_ptr<MsgBlock> mb;
+    m_local_vidcapframes.Get(mb, std::chrono::milliseconds(0));
     return mb;
 }
 
-bool ClientNode::EncodedVideoCaptureFrame(ACE_Message_Block* org_frame,
+void ClientNode::EncodedVideoCaptureFrame(msgblock_t org_frame,
                                           const char* enc_data, int enc_len,
-                                          ACE_UINT32 packet_no,
-                                          ACE_UINT32 timestamp)
+                                          uint32_t packet_no,
+                                          uint32_t timestamp)
 {
-    if((enc_data != nullptr) && ((m_flags & CLIENT_AUTHORIZED) != 0u) &&
-       ((m_flags & CLIENT_TX_VIDEOCAPTURE) != 0u))
+    if((enc_data != nullptr) && ((m_flags & CLIENT_AUTHORIZED) != CLIENT_CLOSED) &&
+       ((m_flags & CLIENT_TX_VIDEOCAPTURE) != CLIENT_CLOSED))
     {
-        auto w = (uint16_t)m_vidcap_thread.GetVideoFormat().width;
-        auto h = (uint16_t)m_vidcap_thread.GetVideoFormat().height;
+        auto w = static_cast<uint16_t>(m_vidcap_thread.GetVideoFormat().width);
+        auto h = static_cast<uint16_t>(m_vidcap_thread.GetVideoFormat().height);
         //max supported is uint16 * MAX_PAYLOAD_SIZE
         videopackets_t packets = BuildVideoPackets(PACKET_KIND_VIDEO,
-                                                   m_myuserid, timestamp,
-                                                   m_mtu_data_size,
-                                                   m_vidcap_stream_id, 
-                                                   packet_no, &w, &h,
-                                                   enc_data, enc_len);
+                                                         m_myuserid, timestamp,
+                                                         m_mtu_data_size,
+                                                         m_vidcap_stream_id,
+                                                         packet_no, &w, &h,
+                                                         enc_data, enc_len);
 
         bool failed = false;
         for(auto & packet : packets)
         {
-            if(failed || !QueuePacket(packet))
+            if (!failed && !QueuePacket(std::move(packet)))
             {
-                delete packet;
                 failed = true;
             }
         }
     }
-    //MYTRACE(ACE_TEXT("Local video frame queue: %d\n"), m_local_vidcapframes.message_count());
+    //MYTRACE(TTEXT("Local video frame queue: %d\n"), m_local_vidcapframes.message_count());
 
     ACE_Time_Value const tm_zero;
-    if(org_frame != nullptr)
+    if (org_frame)
     {
-        VideoFrame vid_frm(org_frame);
+        VideoFrame vid_frm(*org_frame.get());
         vid_frm.stream_id = m_vidcap_stream_id;
 
         if (vid_frm.fourcc == media::FOURCC_RGB32)
-            return VideoCaptureRGB32Callback(vid_frm, org_frame);
+            VideoCaptureRGB32Callback(vid_frm, std::move(org_frame));
     }
 
-    return false; //ignored 'org_frame'
 }
 
-bool ClientNode::EncodedVideoFileFrame(ACE_Message_Block* /*org_frame*/,
+void ClientNode::EncodedVideoFileFrame(msgblock_t /*org_frame*/,
                                        const char* enc_data, int enc_len,
-                                       ACE_UINT32 packet_no,
-                                       ACE_UINT32 timestamp)
+                                       uint32_t packet_no,
+                                       uint32_t timestamp)
 {
     //max supported is uint16 * MAX_PAYLOAD_SIZE
-    auto w = (uint16_t)m_videofile_thread->GetVideoFormat().width;
-    auto h = (uint16_t)m_videofile_thread->GetVideoFormat().height;
+    auto w = static_cast<uint16_t>(m_videofile_thread->GetVideoFormat().width);
+    auto h = static_cast<uint16_t>(m_videofile_thread->GetVideoFormat().height);
     videopackets_t packets = BuildVideoPackets(PACKET_KIND_MEDIAFILE_VIDEO,
                                                m_myuserid, timestamp,
                                                m_mtu_data_size,
-                                               m_mediafile_stream_id, 
+                                               m_mediafile_stream_id,
                                                packet_no,
                                                &w, &h,
                                                enc_data, enc_len);
 
-    // MYTRACE(ACE_TEXT("Video packet %d, fragments %d, size %d, csum 0x%x\n"),
+    // MYTRACE(TTEXT("Video packet %d, fragments %d, size %d, csum 0x%x\n"),
     //         packet_no, (int)packets.size(), enc_len, 
     //         ACE::crc32(enc_data, enc_len));
 
     bool failed = false;
     for(auto & packet : packets)
     {
-        if(failed || !QueuePacket(packet))
+        if (!failed && !QueuePacket(std::move(packet)))
         {
-            delete packet;
             failed = true;
         }
     }
 
-    return false; //ignored 'org_frame'
 }
 
 int ClientNode::SendDesktopWindow(int width, int height, RGBMode rgb,
-                                  DesktopProtocol protocol, 
+                                  DesktopProtocol /*protocol*/, 
                                   const char* bmp_buf, int bmp_buf_len)
 {
-    ACE_UNUSED_ARG(protocol);
     ASSERT_CLIENTNODE_LOCKED(this);
 
     if (!m_mychannel ||
-       (m_myuseraccount.userrights & USERRIGHT_TRANSMIT_DESKTOP) == 0)
+       (m_myuseraccount.userrights & USERRIGHT_TRANSMIT_DESKTOP) == USERRIGHT_NONE)
         return -1;
 
     if(!m_mychannel->CanTransmit(m_myuserid, STREAMTYPE_DESKTOP))
@@ -3757,12 +3715,9 @@ int ClientNode::SendDesktopWindow(int width, int height, RGBMode rgb,
         DesktopWindow const new_wnd(m_desktop_session_id, width, height, rgb, 
                               DESKTOPPROTOCOL_ZLIB_1);
 
-        DesktopInitiator* desktop = nullptr;
-        ACE_NEW_RETURN(desktop, DesktopInitiator(GetUserID(), new_wnd,
-                                                 m_mtu_data_size,
-                                                 m_mtu_max_payload_size),
-                                                 false);
-        m_desktop = desktop_initiator_t(desktop);
+        m_desktop = std::make_shared<DesktopInitiator>(GetUserID(), new_wnd,
+                                                       m_mtu_data_size,
+                                                       m_mtu_max_payload_size);
 
         m_flags |= CLIENT_DESKTOP_ACTIVE;
     }
@@ -3771,20 +3726,20 @@ int ClientNode::SendDesktopWindow(int width, int height, RGBMode rgb,
     if (m_desktop_tx && !m_desktop_tx->Done() &&
         m_desktop_tx->GetSessionID() == m_desktop->GetSessionID())
     {
-        MYTRACE(ACE_TEXT("Ignored desktop update. Transmission already ongoing\n"));
+        MYTRACE(TTEXT("Ignored desktop update. Transmission already ongoing\n"));
         return -1;
     }
 
-    if((m_desktop->thr_count() != 0u) || m_desktop->HasDesktopPackets())
+    if(m_desktop->IsThreadActive() || m_desktop->HasDesktopPackets())
     {
-        MYTRACE(ACE_TEXT("Ignored desktop updated. Thread active: %d, Desktop packets: %d\n"),
-                (int)m_desktop->thr_count(), (int)m_desktop->HasDesktopPackets());
+        MYTRACE(TTEXT("Ignored desktop updated. Thread active: %d, Desktop packets: %d\n"),
+                static_cast<int>(m_desktop->IsThreadActive()), static_cast<int>(m_desktop->HasDesktopPackets()));
         return -1;
     }
 
     //ensure we don't get the same timestamp for next desktop update
     if (m_desktop_tx)
-        DUP_TIMESTAMP_DELAY(m_desktop_tx->GetUpdateID());
+        DuplicateTimestampDelay(m_desktop_tx->GetUpdateID());
 
     uint32_t const tm = GETTIMESTAMP();
 
@@ -3793,14 +3748,7 @@ int ClientNode::SendDesktopWindow(int width, int height, RGBMode rgb,
 
     if(ret > 0)
     {
-        DesktopTransmitter* dtx = nullptr;
-        ACE_NEW_NORETURN(dtx, DesktopTransmitter(m_desktop_session_id, tm));
-        if(dtx == nullptr)
-        {
-            CloseDesktopSession(false);
-            return -1;
-        }
-        m_desktop_tx = desktop_transmitter_t(dtx);
+        m_desktop_tx = std::make_shared<DesktopTransmitter>(m_desktop_session_id, tm);
 
         //TODO: find a better way to query for 'complete' instead of busy wait
         ACE_Time_Value const tm(0, 1000);
@@ -3828,12 +3776,7 @@ bool ClientNode::CloseDesktopWindow()
 
     if(session_id != 0u)
     {
-        DesktopNakTransmitter* nak_tx = nullptr;
-        ACE_NEW_RETURN(nak_tx, DesktopNakTransmitter(session_id,
-                                                     GETTIMESTAMP()),
-                       false);
-
-        m_desktop_nak_tx = desktop_nak_tx_t(nak_tx);
+        m_desktop_nak_tx = std::make_shared<DesktopNakTransmitter>(session_id, GETTIMESTAMP());
 
         //start timer to close session
         StartTimer(TIMER_DESKTOPNAKPACKET_TIMEOUT_ID, 0, 
@@ -3861,7 +3804,7 @@ void ClientNode::CloseDesktopSession(bool stop_nak_timer)
     if (m_desktop)
     {
         m_desktop->Abort();
-        m_desktop->wait();
+        m_desktop->JoinThread();
         m_desktop.reset();
     }
     m_desktop_tx.reset();
@@ -3899,7 +3842,6 @@ bool ClientNode::SendDesktopCursor(int x, int y)
     ASSERT_CLIENTNODE_LOCKED(this);
 
     clientchannel_t chan;
-    DesktopCursorPacket* pkt = nullptr;
 
     chan = GetMyChannel();
     if (!chan)
@@ -3907,18 +3849,13 @@ bool ClientNode::SendDesktopCursor(int x, int y)
     if (!m_desktop)
         return false;
 
-    ACE_NEW_RETURN(pkt, DesktopCursorPacket(GetUserID(),
-                                            GETTIMESTAMP(),
-                                            m_desktop->GetSessionID(),
-                                            x, y), false);
+    auto pkt = std::make_unique<DesktopCursorPacket>(GetUserID(),
+                                                     GETTIMESTAMP(),
+                                                     m_desktop->GetSessionID(),
+                                                     x, y);
     pkt->SetChannel(chan->GetChannelID());
 
-    if(!QueuePacket(pkt))
-    {
-        delete pkt;
-        return false;
-    }
-    return true;
+    return QueuePacket(std::move(pkt));
 }
 
 bool ClientNode::SendDesktopInput(int userid,
@@ -3932,7 +3869,7 @@ bool ClientNode::SendDesktopInput(int userid,
     if (!user)
         return false;
 
-    int const n_tx_queue = int(user->GetDesktopInputTxQueue().size() + user->GetDesktopInputRtxQueue().size());
+    int const n_tx_queue = static_cast<int>(user->GetDesktopInputTxQueue().size() + user->GetDesktopInputRtxQueue().size());
     TTASSERT(n_tx_queue <= DESKTOPINPUT_QUEUE_MAX_SIZE);
 
     TTASSERT(n_tx_queue == 0 ||
@@ -3950,41 +3887,28 @@ bool ClientNode::SendDesktopInput(int userid,
     if (!viewer)
         return false;
 
-    DesktopInputPacket* pkt = nullptr;
-    ACE_NEW_RETURN(pkt, DesktopInputPacket(GetUserID(),
-                                           GETTIMESTAMP(),
-                                           viewer->GetSessionID(),
-                                           user->NextDesktopInputTxPacket(),
-                                           inputs), false);
+    auto pkt = std::make_unique<DesktopInputPacket>(GetUserID(),
+                                                    GETTIMESTAMP(),
+                                                    viewer->GetSessionID(),
+                                                    user->NextDesktopInputTxPacket(),
+                                                    inputs);
     pkt->SetDestUser(userid);
     pkt->SetChannel(chan->GetChannelID());
 
     //store packet for retransmission
-    DesktopInputPacket* rtx_pkt = nullptr;
-    ACE_NEW_NORETURN(rtx_pkt,
-                     DesktopInputPacket(*pkt));
-    if(rtx_pkt == nullptr)
-    {
-        delete pkt;
-        return false;
-    }
-
-    MYTRACE(ACE_TEXT("Queueing packet no %d with %u keys\n"),
-            (int)pkt->GetPacketNo(), (unsigned)inputs.size());
-    //store for tx
-    desktopinput_pkt_t const tx_pkt(rtx_pkt);
-    user->GetDesktopInputTxQueue().push_back(tx_pkt);
+    MYTRACE(TTEXT("Queueing packet no %d with %u keys\n"),
+            static_cast<int>(pkt->GetPacketNo()), static_cast<unsigned>(inputs.size()));
+    auto rtx_pkt = std::make_shared<DesktopInputPacket>(*pkt);
+    user->GetDesktopInputTxQueue().push_back(rtx_pkt);
 
     //start RTX timer?
     if(user->GetDesktopInputTxQueue().size() == 1 &&
        user->GetDesktopInputRtxQueue().empty())
     {
-        if(!QueuePacket(pkt))
-            delete pkt;
-        else
+        if (QueuePacket(std::move(pkt)))
         {
             //move from Tx queue to Rtx queue
-            user->GetDesktopInputRtxQueue().push_back(tx_pkt);
+            user->GetDesktopInputRtxQueue().push_back(rtx_pkt);
             user->GetDesktopInputTxQueue().pop_front();
         }
 
@@ -3995,17 +3919,15 @@ bool ClientNode::SendDesktopInput(int userid,
                         CLIENT_DESKTOPINPUT_RTX_TIMEOUT,
                         CLIENT_DESKTOPINPUT_RTX_TIMEOUT);
     }
-    else
-        delete pkt;
 
     return true;
 }
 
 
-bool ClientNode::Connect(bool encrypted, const ACE_TString& hostaddr,
+bool ClientNode::Connect(bool encrypted, const tstring& hostaddr,
                          u_short tcpport, u_short udpport, 
-                         const ACE_TString& sysid,
-                         const ACE_TString& localaddr,
+                         const tstring& sysid,
+                         const tstring& localaddr,
                          u_short local_tcpport/* = 0*/, 
                          u_short local_udpport/* = 0*/)
 {
@@ -4013,7 +3935,7 @@ bool ClientNode::Connect(bool encrypted, const ACE_TString& hostaddr,
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
     // can't double connect
-    if (((m_flags & CLIENT_CONNECTION) != 0u) || (!m_serverinfo.hostaddrs.empty()))
+    if (((m_flags & CLIENT_CONNECTION) != CLIENT_CLOSED) || (!m_serverinfo.hostaddrs.empty()))
         return false;
 
     if ((!localaddr.empty()) || (local_tcpport != 0u) || (local_udpport != 0u))
@@ -4026,20 +3948,18 @@ bool ClientNode::Connect(bool encrypted, const ACE_TString& hostaddr,
     m_serverinfo.systemid = sysid;
     
     m_serverinfo.hostaddrs = DetermineHostAddress(hostaddr, tcpport);
+    MYTRACE(TTEXT("Resolved %d IP-addresses for \"%s\"\n"), static_cast<int>(m_serverinfo.hostaddrs.size()), hostaddr.c_str());
     if (!m_serverinfo.hostaddrs.empty())
     {
         m_serverinfo.udpaddr = m_serverinfo.hostaddrs[0];
         m_serverinfo.udpaddr.set_port_number(udpport);
-    }
-    MYTRACE(ACE_TEXT("Resolved %d IP-addresses for \"%s\"\n"), int(m_serverinfo.hostaddrs.size()), hostaddr.c_str());
-    
-    if ((!m_serverinfo.hostaddrs.empty()) &&
-        Connect(encrypted, m_serverinfo.hostaddrs[0], m_localTcpAddr != ACE_INET_Addr() ? &m_localTcpAddr : nullptr))
-    {
-        StartTimer(TIMER_ONE_SECOND_ID, 0, ACE_Time_Value(1), ACE_Time_Value(1));
 
         m_flags |= CLIENT_CONNECTING;
-        return true;
+        if (Connect(encrypted, m_serverinfo.hostaddrs[0], m_localTcpAddr != ACE_INET_Addr() ? &m_localTcpAddr : nullptr))
+        {
+            StartTimer(TIMER_ONE_SECOND_ID, 0, ACE_Time_Value(1), ACE_Time_Value(1));
+            return true;
+        }
     }
 
     Disconnect(); //clean up
@@ -4051,18 +3971,21 @@ bool ClientNode::Connect(bool encrypted, const ACE_INET_Addr& hosttcpaddr,
                          const ACE_INET_Addr* localtcpaddr)
 {
     int ret = 0;
+    std::array<tchar, 128> remoteipaddr{};
+    std::array<tchar, 128> localtcpipaddr{};
+    std::array<tchar, 128> localudpipaddr{};
+    hosttcpaddr.addr_to_string(remoteipaddr.data(), remoteipaddr.size());
+    (localtcpaddr != nullptr) ? localtcpaddr->addr_to_string(localtcpipaddr.data(), localtcpipaddr.size())
+                 : m_localTcpAddr.addr_to_string(localtcpipaddr.data(), localtcpipaddr.size());
+    m_localUdpAddr.addr_to_string(localudpipaddr.data(), localudpipaddr.size());
 
-#if !defined(UNICODE)
-    MYTRACE(ACE_TEXT("Trying remote TCP: %s:%d, Local TCP: %s:%d, UDP: %s:%d\n"),
-            hosttcpaddr.get_host_addr(), hosttcpaddr.get_port_number(),
-            m_localTcpAddr.get_host_addr(), m_localTcpAddr.get_port_number(),
-            m_localUdpAddr.get_host_addr(), m_localUdpAddr.get_port_number());
-#endif            
+    MYTRACE(TTEXT("Trying remote TCP: %s, Local TCP: %s, UDP: %s\n"),
+            remoteipaddr.data(), localtcpipaddr.data(), localudpipaddr.data());
     
 #if defined(ENABLE_ENCRYPTION)
     if(encrypted)
     {
-        ACE_NEW_RETURN(m_crypt_stream, CryptStreamHandler(GetEventLoop()), false);
+        m_crypt_stream = std::make_unique<CryptStreamHandler>(GetEventLoop()).release(); // NOLINT(bugprone-unused-return-value)
         m_crypt_stream->SetListener(this);
         ACE_Synch_Options const options(ACE_Synch_Options::USE_REACTOR, ACE_Time_Value(0, 0));
         if (localtcpaddr != nullptr)
@@ -4075,7 +3998,7 @@ bool ClientNode::Connect(bool encrypted, const ACE_INET_Addr& hosttcpaddr,
     else
 #endif
     {
-        ACE_NEW_RETURN(m_def_stream, DefaultStreamHandler(GetEventLoop()), false);
+        m_def_stream = std::make_unique<DefaultStreamHandler>(GetEventLoop()).release(); // NOLINT(bugprone-unused-return-value)
         m_def_stream->SetListener(this);
         ACE_Synch_Options const options(ACE_Synch_Options::USE_REACTOR, ACE_Time_Value(0,0));
         if (localtcpaddr != nullptr)
@@ -4085,7 +4008,7 @@ bool ClientNode::Connect(bool encrypted, const ACE_INET_Addr& hosttcpaddr,
     }
 
     int const err = ACE_OS::last_error();
-    MYTRACE( ACE_TEXT("Last error: %d. Would block is %d\n"), err, EWOULDBLOCK);
+    MYTRACE( TTEXT("Last error: %d. Would block is %d\n"), err, EWOULDBLOCK);
     return ret == 0 || (ret == -1 && err == EWOULDBLOCK);
 }
 
@@ -4095,9 +4018,12 @@ void ClientNode::Disconnect()
 
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    MYTRACE(ACE_TEXT("Disconnecting #%d.\n"), GetUserID());
+    MYTRACE(TTEXT("Disconnecting #%d.\n"), GetUserID());
 
     ResetTimers();
+    if (!m_mediaplayback_streams.empty())
+        StartTimer(TIMER_REMOVE_LOCALPLAYBACK, 0, ACE_Time_Value::zero,
+                   ToTimeValue(PB_FRAMEDURATION_MSEC));
     
     ACE_HANDLE h = ACE_INVALID_HANDLE;
 #if defined(ENABLE_ENCRYPTION)
@@ -4158,7 +4084,7 @@ void ClientNode::Disconnect()
     m_clientstats = ClientStats();
     m_localTcpAddr = m_localUdpAddr = ACE_INET_Addr();
 
-    MYTRACE(ACE_TEXT("Disconnected #%d.\n"), GetUserID());
+    MYTRACE(TTEXT("Disconnected #%d.\n"), GetUserID());
 }
 
 void ClientNode::JoinChannel(clientchannel_t& chan)
@@ -4214,7 +4140,7 @@ void ClientNode::LeftChannel(ClientChannel& chan)
         m_mychannel.reset();
 
     //clear files if not admin
-    if((m_myuseraccount.usertype & USERTYPE_DEFAULT) != 0u)
+    if((m_myuseraccount.usertype & USERTYPE_DEFAULT) != USERTYPE_NONE)
         chan.ClearFiles();
 
     //stop streaming media file
@@ -4231,7 +4157,7 @@ void ClientNode::LeftChannel(ClientChannel& chan)
             m_listener->OnChannelStreamMediaFile(mfp, MFS_ABORTED);
     }
 
-    ClientChannel::users_t users = chan.GetUsers();
+    ClientChannel::users_t const users = chan.GetUsers();
     for(const auto & user : users)
         user->ResetAllStreams();
 
@@ -4305,21 +4231,21 @@ void ClientNode::LoggedOut()
     m_flags &= ~CLIENT_AUTHORIZED;
 }
 
-int ClientNode::DoLogin(const ACE_TString& nickname,
-                        const ACE_TString& username,
-                        const ACE_TString& password,
-                        const ACE_TString& clientname)
+int ClientNode::DoLogin(const tstring& nickname,
+                        const tstring& username,
+                        const tstring& password,
+                        const tstring& clientname)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
     
     //now do login
-    ACE_TString command = CLIENT_LOGIN;
+    tstring command = CLIENT_LOGIN;
     AppendProperty(TT_NICKNAME, nickname, command);
     AppendProperty(TT_USERNAME, username, command);
     AppendProperty(TT_PASSWORD, password, command);
     AppendProperty(TT_CLIENTNAME, clientname, command);
-    AppendProperty(TT_PROTOCOL, ACE_TString( TEAMTALK_PROTOCOL_VERSION ), command);
+    AppendProperty(TT_PROTOCOL, tstring( TEAMTALK_PROTOCOL_VERSION ), command);
     AppendProperty(TT_VERSION, m_version, command);
 
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
@@ -4332,18 +4258,18 @@ int ClientNode::DoLogout()
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_LOGOUT;
+    tstring command = CLIENT_LOGOUT;
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
     command += EOL;
     return TransmitCommand(command, m_cmdid_counter);
 }
 
-int ClientNode::DoChangeNickname(const ACE_TString& newnick)
+int ClientNode::DoChangeNickname(const tstring& newnick)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_CHANGENICK;
+    tstring command = CLIENT_CHANGENICK;
     AppendProperty(TT_NICKNAME, newnick, command);
 
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
@@ -4351,12 +4277,12 @@ int ClientNode::DoChangeNickname(const ACE_TString& newnick)
     return TransmitCommand(command, m_cmdid_counter);
 }
 
-int ClientNode::DoChangeStatus(int statusmode, const ACE_TString& statusmsg)
+int ClientNode::DoChangeStatus(int statusmode, const tstring& statusmsg)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_CHANGESTATUS;
+    tstring command = CLIENT_CHANGESTATUS;
     AppendProperty(TT_STATUSMODE, statusmode, command);
     AppendProperty(TT_STATUSMESSAGE, statusmsg, command);
 
@@ -4370,8 +4296,8 @@ int ClientNode::DoTextMessage(const TextMessage& msg)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_MESSAGE;
-    AppendProperty(TT_MSGTYPE, (int)msg.msgType, command);
+    tstring command = CLIENT_MESSAGE;
+    AppendProperty(TT_MSGTYPE, static_cast<int>(msg.msgType), command);
     AppendProperty(TT_MSGCONTENT, msg.content, command);
     switch(msg.msgType)
     {
@@ -4388,7 +4314,7 @@ int ClientNode::DoTextMessage(const TextMessage& msg)
         TTASSERT(0);
         break;
     }
-    AppendProperty(TT_TEXTMSG_MORE, static_cast<ACE_INT64>(msg.more), command);
+    AppendProperty(TT_TEXTMSG_MORE, static_cast<int64_t>(msg.more), command);
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
     command += EOL;
 
@@ -4400,12 +4326,12 @@ int ClientNode::DoPing(bool issue_cmdid)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    ACE_TString command = CLIENT_KEEPALIVE;
+    tstring command = CLIENT_KEEPALIVE;
     if(issue_cmdid)
         AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
     command += EOL;
     
-    m_clientstats.ping_issue_time = ACE_OS::gettimeofday();
+    m_clientstats.ping_issue_time = std::chrono::system_clock::now();
 
     if(!issue_cmdid)
         return TransmitCommand(command, 0);
@@ -4417,7 +4343,7 @@ int ClientNode::DoJoinChannel(const ChannelProp& chanprop, bool forceexisting)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_JOINCHANNEL;
+    tstring command = CLIENT_JOINCHANNEL;
     if (!GetChannel(chanprop.channelid) && !forceexisting) //new channel
     {
         AppendProperty(TT_CHANNAME, chanprop.name, command);
@@ -4435,7 +4361,7 @@ int ClientNode::DoJoinChannel(const ChannelProp& chanprop, bool forceexisting)
         AppendProperty(TT_DESKTOPUSERS, chanprop.GetTransmitUsers(STREAMTYPE_DESKTOP), command);
         AppendProperty(TT_MEDIAFILEUSERS, chanprop.GetTransmitUsers(STREAMTYPE_MEDIAFILE), command);
         AppendProperty(TT_CHANMSGUSERS, chanprop.GetTransmitUsers(STREAMTYPE_CHANNELMSG), command);
-        if (((chanprop.chantype & CHANNEL_SOLO_TRANSMIT) != 0u) && chanprop.transmitswitchdelay > 0)
+        if (((chanprop.chantype & CHANNEL_SOLO_TRANSMIT) != CHANNEL_DEFAULT) && chanprop.transmitswitchdelay > 0)
             AppendProperty(TT_TRANSMITSWITCHDELAY, chanprop.transmitswitchdelay, command);
         AppendProperty(TT_TOTVOICE, chanprop.totvoice, command);
         AppendProperty(TT_TOTMEDIAFILE, chanprop.totmediafile, command);
@@ -4457,7 +4383,7 @@ int ClientNode::DoLeaveChannel()
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_LEAVECHANNEL;
+    tstring command = CLIENT_LEAVECHANNEL;
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
     command += EOL;
     return TransmitCommand(command, m_cmdid_counter);
@@ -4468,7 +4394,7 @@ int ClientNode::DoKickUser(int userid, int channelid)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_KICK;
+    tstring command = CLIENT_KICK;
     if(channelid != 0)
         AppendProperty(TT_CHANNELID, channelid, command);
 
@@ -4480,15 +4406,15 @@ int ClientNode::DoKickUser(int userid, int channelid)
 }
 
 int ClientNode::DoChannelOperator(int userid, int channelid, 
-                                  const ACE_TString& oppasswd, bool op)
+                                  const tstring& oppasswd, bool op)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_CHANNELOP;
+    tstring command = CLIENT_CHANNELOP;
     AppendProperty(TT_CHANNELID, channelid, command);
     AppendProperty(TT_USERID, userid, command);
-    AppendProperty(TT_OPERATORSTATUS, static_cast<ACE_INT64>(op), command);
+    AppendProperty(TT_OPERATORSTATUS, static_cast<int64_t>(op), command);
     if(!oppasswd.empty())
         AppendProperty(TT_OPPASSWORD, oppasswd, command);
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
@@ -4497,15 +4423,17 @@ int ClientNode::DoChannelOperator(int userid, int channelid,
     return TransmitCommand(command, m_cmdid_counter);
 }
 
-int ClientNode::DoFileSend(int channelid, const ACE_TString& localfilepath)
+int ClientNode::DoFileSend(int channelid, const tstring& localfilepath)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_INT64 const filesize = ACE_OS::filesize(localfilepath.c_str());
-    ACE_TString filename = localfilepath;
-    size_t const index = localfilepath.rfind(ACE_DIRECTORY_SEPARATOR_CHAR);
-    if(index != ACE_TString::npos)
+    std::error_code ec;
+    auto const fsize = std::filesystem::file_size(localfilepath.c_str(), ec);
+    int64_t const filesize = ec ? -1 : static_cast<int64_t>(fsize);
+    tstring filename = localfilepath;
+    size_t const index = localfilepath.rfind(DIRECTORY_SEPARATOR_CHAR);
+    if(index != tstring::npos)
         filename = filename.substr(index+1, localfilepath.length()-index+1);
 
     FileTransfer transfer;
@@ -4517,14 +4445,14 @@ int ClientNode::DoFileSend(int channelid, const ACE_TString& localfilepath)
     transfer.transferid = 0;
     transfer.userid = GetUserID();
 #if defined(ENABLE_ENCRYPTION)
-    uint8_t transferkey[TRANSFERKEY_SIZE];
-    RAND_bytes(transferkey, sizeof(transferkey));
-    transfer.transferkey = KeyToHexString(transferkey, TRANSFERKEY_SIZE);
+    std::array<uint8_t, TRANSFERKEY_SIZE> transferkey;
+    RAND_bytes(transferkey.data(), sizeof(transferkey));
+    transfer.transferkey = KeyToHexString(transferkey.data(), TRANSFERKEY_SIZE);
 #endif
     TTASSERT(GetUserID()>0);
 
     //first register file transfer before sending
-    ACE_TString command = CLIENT_REGSENDFILE;
+    tstring command = CLIENT_REGSENDFILE;
     AppendProperty(TT_FILENAME, transfer.filename, command);
     AppendProperty(TT_FILESIZE, transfer.filesize, command);
     AppendProperty(TT_CHANNELID, transfer.channelid, command);
@@ -4538,8 +4466,8 @@ int ClientNode::DoFileSend(int channelid, const ACE_TString& localfilepath)
 }
 
 int ClientNode::DoFileRecv(int channelid, 
-                           const ACE_TString& localfilepath, 
-                           const ACE_TString& remotefilename)
+                           const tstring& localfilepath, 
+                           const tstring& remotefilename)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
@@ -4553,14 +4481,14 @@ int ClientNode::DoFileRecv(int channelid,
     transfer.transferid = 0;
     transfer.userid = GetUserID();
 #if defined(ENABLE_ENCRYPTION)
-    uint8_t transferkey[TRANSFERKEY_SIZE];
-    RAND_bytes(transferkey, sizeof(transferkey));
-    transfer.transferkey = KeyToHexString(transferkey, TRANSFERKEY_SIZE);
+    std::array<uint8_t, TRANSFERKEY_SIZE> transferkey;
+    RAND_bytes(transferkey.data(), sizeof(transferkey));
+    transfer.transferkey = KeyToHexString(transferkey.data(), TRANSFERKEY_SIZE);
 #endif
     TTASSERT(GetUserID()>0);
 
     //first register file transfer before sending
-    ACE_TString command = CLIENT_REGRECVFILE;
+    tstring command = CLIENT_REGRECVFILE;
     AppendProperty(TT_FILENAME, transfer.filename, command);
     AppendProperty(TT_CHANNELID, transfer.channelid, command);
     AppendProperty(TT_TRANSFERKEY, transfer.transferkey, command);
@@ -4572,12 +4500,12 @@ int ClientNode::DoFileRecv(int channelid,
     return cmdid;
 }
 
-int ClientNode::DoFileDelete(int channelid, const ACE_TString& filename)
+int ClientNode::DoFileDelete(int channelid, const tstring& filename)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_DELETEFILE;
+    tstring command = CLIENT_DELETEFILE;
     AppendProperty(TT_CHANNELID, channelid, command);
     AppendProperty(TT_FILENAME, filename, command);
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
@@ -4590,7 +4518,7 @@ int ClientNode::DoSubscribe(int userid, Subscriptions subscript)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_SUBSCRIBE;
+    tstring command = CLIENT_SUBSCRIBE;
     AppendProperty(TT_USERID, userid, command);
     AppendProperty(TT_LOCALSUBSCRIPTIONS, subscript, command);
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
@@ -4603,7 +4531,7 @@ int ClientNode::DoUnsubscribe(int userid, Subscriptions subscript)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_UNSUBSCRIBE;
+    tstring command = CLIENT_UNSUBSCRIBE;
     AppendProperty(TT_USERID, userid, command);
     AppendProperty(TT_LOCALSUBSCRIPTIONS, subscript, command);
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
@@ -4616,7 +4544,7 @@ int ClientNode::DoQueryServerStats()
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_QUERYSTATS;
+    tstring command = CLIENT_QUERYSTATS;
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
     command += EOL;
     return TransmitCommand(command, m_cmdid_counter);
@@ -4627,7 +4555,7 @@ int ClientNode::DoQuit()
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_QUIT;
+    tstring command = CLIENT_QUIT;
     command += EOL;
     return TransmitCommand(command, 0);
 }
@@ -4637,7 +4565,7 @@ int ClientNode::DoMakeChannel(const ChannelProp& chanprop)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_MAKECHANNEL;
+    tstring command = CLIENT_MAKECHANNEL;
     AppendProperty(TT_PARENTID, chanprop.parentid, command);
     AppendProperty(TT_CHANNAME, chanprop.name, command);
     AppendProperty(TT_PASSWORD, chanprop.passwd, command);
@@ -4656,7 +4584,7 @@ int ClientNode::DoMakeChannel(const ChannelProp& chanprop)
     AppendProperty(TT_DESKTOPUSERS, chanprop.GetTransmitUsers(STREAMTYPE_DESKTOP), command);
     AppendProperty(TT_MEDIAFILEUSERS, chanprop.GetTransmitUsers(STREAMTYPE_MEDIAFILE), command);
     AppendProperty(TT_CHANMSGUSERS, chanprop.GetTransmitUsers(STREAMTYPE_CHANNELMSG), command);
-    if (((chanprop.chantype & CHANNEL_SOLO_TRANSMIT) != 0u) && chanprop.transmitswitchdelay > 0)
+    if (((chanprop.chantype & CHANNEL_SOLO_TRANSMIT) != CHANNEL_DEFAULT) && chanprop.transmitswitchdelay > 0)
         AppendProperty(TT_TRANSMITSWITCHDELAY, chanprop.transmitswitchdelay, command);
     AppendProperty(TT_TOTVOICE, chanprop.totvoice, command);
     AppendProperty(TT_TOTMEDIAFILE, chanprop.totmediafile, command);
@@ -4671,7 +4599,7 @@ int ClientNode::DoUpdateChannel(const ChannelProp& chanprop)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_UPDATECHANNEL;
+    tstring command = CLIENT_UPDATECHANNEL;
     AppendProperty(TT_CHANNELID, chanprop.channelid, command);
     AppendProperty(TT_CHANNAME, chanprop.name, command);
     AppendProperty(TT_PASSWORD, chanprop.passwd, command);
@@ -4690,7 +4618,7 @@ int ClientNode::DoUpdateChannel(const ChannelProp& chanprop)
     AppendProperty(TT_DESKTOPUSERS, chanprop.GetTransmitUsers(STREAMTYPE_DESKTOP), command);
     AppendProperty(TT_MEDIAFILEUSERS, chanprop.GetTransmitUsers(STREAMTYPE_MEDIAFILE), command);
     AppendProperty(TT_CHANMSGUSERS, chanprop.GetTransmitUsers(STREAMTYPE_CHANNELMSG), command);
-    if ((chanprop.chantype & CHANNEL_SOLO_TRANSMIT) != 0u)
+    if ((chanprop.chantype & CHANNEL_SOLO_TRANSMIT) != CHANNEL_DEFAULT)
         AppendProperty(TT_TRANSMITSWITCHDELAY, chanprop.transmitswitchdelay, command);
     AppendProperty(TT_TOTVOICE, chanprop.totvoice, command);
     AppendProperty(TT_TOTMEDIAFILE, chanprop.totmediafile, command);
@@ -4706,7 +4634,7 @@ int ClientNode::DoRemoveChannel(int channelid)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_REMOVECHANNEL;
+    tstring command = CLIENT_REMOVECHANNEL;
     AppendProperty(TT_CHANNELID, channelid, command);
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
     command += EOL;
@@ -4719,7 +4647,7 @@ int ClientNode::DoMoveUser(int userid, int channelid)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_MOVEUSER;
+    tstring command = CLIENT_MOVEUSER;
     AppendProperty(TT_USERID, userid, command);
     AppendProperty(TT_CHANNELID, channelid, command);
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
@@ -4733,14 +4661,14 @@ int ClientNode::DoUpdateServer(const ServerInfo& serverprop)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_UPDATESERVER;
+    tstring command = CLIENT_UPDATESERVER;
     AppendProperty(TT_SERVERNAME, serverprop.servername, command);
     AppendProperty(TT_MOTDRAW, serverprop.motd_raw, command);
     AppendProperty(TT_MAXUSERS, serverprop.maxusers, command);
     AppendProperty(TT_MAXLOGINATTEMPTS, serverprop.maxloginattempts, command);
     AppendProperty(TT_MAXLOGINSPERIP, serverprop.max_logins_per_ipaddr, command);
     AppendProperty(TT_LOGINDELAY, serverprop.logindelay, command);
-    AppendProperty(TT_AUTOSAVE, static_cast<ACE_INT64>(serverprop.autosave), command);
+    AppendProperty(TT_AUTOSAVE, static_cast<int64_t>(serverprop.autosave), command);
     if (!serverprop.hostaddrs.empty())
     {
         AppendProperty(TT_TCPPORT, serverprop.hostaddrs[0].get_port_number(), command);
@@ -4764,7 +4692,7 @@ int ClientNode::DoBanUser(int userid, const BannedUser& ban)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_BAN;
+    tstring command = CLIENT_BAN;
     if(userid>0)
         AppendProperty(TT_USERID, userid, command);
     if(!ban.ipaddr.empty())
@@ -4788,7 +4716,7 @@ int ClientNode::DoUnBanUser(const BannedUser& ban)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_UNBAN;
+    tstring command = CLIENT_UNBAN;
     AppendProperty(TT_IPADDR, ban.ipaddr, command);
     AppendProperty(TT_BANTYPE, ban.bantype, command);
     AppendProperty(TT_USERNAME, ban.username, command);
@@ -4804,7 +4732,7 @@ int ClientNode::DoListBans(int chanid, int index, int count)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_LISTBANS;
+    tstring command = CLIENT_LISTBANS;
     AppendProperty(TT_INDEX, index, command);
     AppendProperty(TT_COUNT, count, command);
     if (chanid > 0)
@@ -4820,7 +4748,7 @@ int ClientNode::DoListUserAccounts(int index, int count)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_LISTUSERACCOUNTS;
+    tstring command = CLIENT_LISTUSERACCOUNTS;
     AppendProperty(TT_INDEX, index, command);
     AppendProperty(TT_COUNT, count, command);
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
@@ -4834,7 +4762,7 @@ int ClientNode::DoNewUserAccount(const UserAccount& user)
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_NEWUSERACCOUNT;
+    tstring command = CLIENT_NEWUSERACCOUNT;
     AppendProperty(TT_USERNAME, user.username, command);
     AppendProperty(TT_PASSWORD, user.passwd, command);
     AppendProperty(TT_USERTYPE, user.usertype, command);
@@ -4851,12 +4779,12 @@ int ClientNode::DoNewUserAccount(const UserAccount& user)
     return TransmitCommand(command, m_cmdid_counter);
 }
 
-int ClientNode::DoDeleteUserAccount(const ACE_TString& username)
+int ClientNode::DoDeleteUserAccount(const tstring& username)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_DELUSERACCOUNT;
+    tstring command = CLIENT_DELUSERACCOUNT;
     AppendProperty(TT_USERNAME, username, command);
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
     command += EOL;
@@ -4869,26 +4797,26 @@ int ClientNode::DoSaveConfig()
     ASSERT_CLIENTNODE_LOCKED(this);
     ASSERT_NOT_REACTOR_THREAD(*GetEventLoop());
 
-    ACE_TString command = CLIENT_SAVECONFIG;
+    tstring command = CLIENT_SAVECONFIG;
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
     command += EOL;
 
     return TransmitCommand(command, m_cmdid_counter);
 }
 
-int ClientNode::TransmitCommand(const ACE_TString& command, int cmdid)
+int ClientNode::TransmitCommand(const tstring& command, int cmdid)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if((m_flags & CLIENT_CONNECTED) == 0)
+    if((m_flags & CLIENT_CONNECTED) == CLIENT_CLOSED)
         return -1;
 
-    MYTRACE(ACE_TEXT("CLIENT #%d: %s"), m_myuserid, command.c_str());
+    MYTRACE(TTEXT("CLIENT #%d: %s"), m_myuserid, command.c_str());
 
 #if defined(UNICODE)
-    ACE_CString data = UnicodeToUtf8(command.c_str());
+    std::string data(UnicodeToUtf8(command));
 #else
-    const ACE_CString& data = command;
+    std::string data(command.c_str());
 #endif /* UNICODE */
 
     bool const empty = m_sendbuffer.empty();
@@ -4943,7 +4871,7 @@ ACE_SSL_Context* ClientNode::SetupEncryptionContext()
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    if ((m_flags & CLIENT_CONNECTION) != 0u)
+    if ((m_flags & CLIENT_CONNECTION) != CLIENT_CLOSED)
         return nullptr;
     
     CryptStreamHandler::RemoveSSLContext(GetEventLoop());
@@ -4955,14 +4883,13 @@ ACE_SSL_Context* ClientNode::SetupEncryptionContext()
 
 void ClientNode::OnOpened()
 {
-    MYTRACE( ACE_TEXT("Connected successfully on TCP\n") );
+    MYTRACE( TTEXT("Connected successfully on TCP\n") );
 
     ACE_INET_Addr const localaddr = GetLocalAddr();
     
-    MYTRACE(ACE_TEXT("UDP bind: %s. %d\n"), InetAddrToString(localaddr).c_str(), localaddr.get_type());
+    MYTRACE(TTEXT("UDP bind: %s. %d\n"), InetAddrToString(localaddr).c_str(), localaddr.get_type());
 
-    if (m_packethandler.Open(localaddr, UDP_SOCKET_RECV_BUF_SIZE,
-                             UDP_SOCKET_SEND_BUF_SIZE))
+    if (m_packethandler.Open(localaddr))
     {
         m_packethandler.AddListener(this);
     }
@@ -5004,14 +4931,14 @@ void ClientNode::OnClosed()
 #endif
     m_def_stream = nullptr;
     
-    if((m_flags & CLIENT_CONNECTED) != 0u)
+    if ((m_flags & CLIENT_CONNECTED) == CLIENT_CONNECTED)
     {
         m_flags &= ~CLIENT_CONNECTED;
         //Disconnect and clean up clientnode
         if(m_listener != nullptr)
             m_listener->OnConnectionLost();
     }
-    else if((m_flags & CLIENT_CONNECTING) != 0u)
+    else if ((m_flags & CLIENT_CONNECTING) == CLIENT_CONNECTING)
     {
         // try next resolved host before giving up
         if (m_serverinfo.hostaddrs.size() > 1)
@@ -5020,9 +4947,8 @@ void ClientNode::OnClosed()
             u_short const udpport = m_serverinfo.udpaddr.get_port_number();
             m_serverinfo.udpaddr = m_serverinfo.hostaddrs[0];
             m_serverinfo.udpaddr.set_port_number(udpport);
-            if (Connect(encrypted, m_serverinfo.hostaddrs[0],
-                        m_localTcpAddr != ACE_INET_Addr() ? &m_localTcpAddr : nullptr))
-                return;
+            Connect(encrypted, m_serverinfo.hostaddrs[0], m_localTcpAddr != ACE_INET_Addr() ? &m_localTcpAddr : nullptr);
+            return; // if Connect() returns false then OnClosed() is automatically called by callback
         }
 
         m_flags &= ~CLIENT_CONNECTING;
@@ -5035,10 +4961,10 @@ void ClientNode::OnClosed()
             auto ace_lasterr = ACE_OS::last_error();
             if (encrypted && (ace_lasterr != 0))
             {
-                char sslerr_str[MAX_STRING_LENGTH] = "";
-                ::ERR_error_string_n(ace_lasterr, sslerr_str, sizeof(sslerr_str)-1);
-                MYTRACE(ACE_TEXT("SSL errno: 0x%x, %s\n"), ace_lasterr, sslerr_str);
-                m_listener->OnEncryptionFailed(ace_lasterr, LocalToUnicode(sslerr_str));
+                std::array<char, MAX_STRING_LENGTH> sslerr_str;
+                ::ERR_error_string_n(ace_lasterr, sslerr_str.data(), sslerr_str.size()-1);
+                MYTRACE(TTEXT("SSL errno: 0x%x, %s\n"), ace_lasterr, sslerr_str.data());
+                m_listener->OnEncryptionFailed(ace_lasterr, LocalToUnicode(sslerr_str.data()));
             }
             m_listener->OnConnectFailed();
         }
@@ -5062,8 +4988,8 @@ bool ClientNode::OnReceive(const char* buff, int len)
     if(len>0)
     {
         m_recvbuffer.append(buff, len);
-        ACE_CString cmd;
-        ACE_CString remain;
+        std::string cmd;
+        std::string remain;
         while(GetCmdLine(m_recvbuffer, cmd, remain))
         {
             if(ProcessCommand(cmd))
@@ -5094,7 +5020,7 @@ bool ClientNode::OnSend(ACE_Message_Queue_Base& msgqueue)
         ACE_Time_Value tm = ACE_Time_Value::zero;
         if((!m_sendbuffer.empty()) &&
            QueueStreamData(msgqueue, m_sendbuffer.c_str(), 
-                           (int)m_sendbuffer.length(), &tm)<0)
+                           static_cast<int>(m_sendbuffer.length()), &tm)<0)
         {
             return false;
         }
@@ -5117,30 +5043,30 @@ bool ClientNode::OnSend(DefaultStreamHandler::StreamHandler_t& handler)
     return OnSend(*handler.msg_queue());
 }
 
-bool ClientNode::ProcessCommand(const ACE_CString& cmdline)
+bool ClientNode::ProcessCommand(const std::string& cmdline)
 {
     GUARD_REACTOR(this);
 
-    ACE_CString tmp_cmd;
+    std::string tmp_cmd;
     if(!GetCmd(cmdline, tmp_cmd))
     {
         return true;
     }
 
 #if defined(UNICODE)
-    ACE_TString cmd = Utf8ToUnicode(tmp_cmd.c_str(), (int)tmp_cmd.length());
-    ACE_TString command = Utf8ToUnicode(cmdline.c_str(), (int)cmdline.length());
+    tstring cmd = Utf8ToUnicode(tmp_cmd.c_str(), static_cast<int>(tmp_cmd.length()));
+    tstring command = Utf8ToUnicode(cmdline.c_str(), static_cast<int>(cmdline.length()));
 #else
-    ACE_TString const cmd = tmp_cmd;
-    const ACE_CString& command = cmdline;
+    tstring const cmd = tmp_cmd.c_str();
+    tstring const command = cmdline.c_str();
 #endif
 
-    MYTRACE(ACE_TEXT("SERVER #%d: %s"), m_myuserid, command.c_str());
+    MYTRACE(TTEXT("SERVER #%d: %s"), m_myuserid, command.c_str());
 
     mstrings_t properties;
     if (ExtractProperties(command, properties) < 0)
     {
-        MYTRACE(ACE_TEXT("Failed to extract properties from server command: %s\n"), command.c_str());
+        MYTRACE(TTEXT("Failed to extract properties from server command: %s\n"), command.c_str());
         return true;
     }
     
@@ -5217,9 +5143,11 @@ void ClientNode::HandleWelcome(const mstrings_t& properties)
         //now wait for UDP timer to complete connection
     }
     else if(m_listener != nullptr)
+    {
         m_listener->OnCommandError(m_current_cmdid,
                                    TT_CMDERR_INCOMPATIBLE_PROTOCOLS,
                                    GetErrorDescription(TT_CMDERR_INCOMPATIBLE_PROTOCOLS));
+    }
 }
 
 void ClientNode::HandleAccepted(const mstrings_t& properties)
@@ -5228,7 +5156,7 @@ void ClientNode::HandleAccepted(const mstrings_t& properties)
 
     TTASSERT(m_flags & CLIENT_CONNECTED);
     int userid = 0;
-    ACE_TString ipaddr;
+    tstring ipaddr;
     ACE_INET_Addr const udpaddr;
 
     if (GetProperty(properties, TT_USERID, userid) &&
@@ -5270,18 +5198,18 @@ void ClientNode::HandleServerUpdate(const mstrings_t& properties)
     if(!m_serverinfo.hostaddrs.empty())
     {
         int newtcpport = 0;
-        int tcpport = m_serverinfo.hostaddrs[0].get_port_number();
+        int const tcpport = m_serverinfo.hostaddrs[0].get_port_number();
         int newudpport = 0;
-        int udpport = m_serverinfo.udpaddr.get_port_number();
+        int const udpport = m_serverinfo.udpaddr.get_port_number();
         
         GetProperty(properties, TT_TCPPORT, newtcpport);
         MYTRACE_COND(newtcpport && newtcpport != tcpport,
-                     ACE_TEXT("TCP port is different. Indicates server is behind NAT.\n"));
+                     TTEXT("TCP port is different. Indicates server is behind NAT.\n"));
         // don't change m_serverinfo.udpaddr. This will not work for
         // servers behind NAT
         GetProperty(properties, TT_UDPPORT, newudpport);
         MYTRACE_COND(newudpport && newudpport != udpport,
-                     ACE_TEXT("UDP port is different. Indicates server is behind NAT.\n"));
+                     TTEXT("UDP port is different. Indicates server is behind NAT.\n"));
     }
     GetProperty(properties, TT_MOTD, m_serverinfo.motd);
     GetProperty(properties, TT_MOTDRAW, m_serverinfo.motd_raw);
@@ -5298,7 +5226,7 @@ void ClientNode::HandleKeepAlive(const mstrings_t& /*properties*/)
     ASSERT_CLIENTNODE_LOCKED(this);
 
     m_clientstats.tcp_silence_sec = 0;
-    m_clientstats.tcpping_time = (ACE_OS::gettimeofday() - m_clientstats.ping_issue_time).msec();
+    m_clientstats.tcpping_time = static_cast<int32_t>(std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::system_clock::now() - m_clientstats.ping_issue_time).count());
     m_clientstats.tcp_ping_dirty = false;
 }
 
@@ -5307,14 +5235,14 @@ void ClientNode::HandleLoggedIn(const mstrings_t& properties)
     ASSERT_CLIENTNODE_LOCKED(this);
 
     int userid = 0;
-    ACE_TString nick;
-    ACE_TString username;
-    ACE_TString ipaddr;
-    ACE_TString clientname;
+    tstring nick;
+    tstring username;
+    tstring ipaddr;
+    tstring clientname;
     ACE_INET_Addr const udpaddr;
     int status = 0;
-    ACE_TString statusmsg;
-    ACE_TString version;
+    tstring statusmsg;
+    tstring version;
     UserTypes type = USERTYPE_NONE;
     Subscriptions localsubscript = SUBSCRIBE_NONE;
     Subscriptions peersubscript = SUBSCRIBE_NONE;
@@ -5371,7 +5299,7 @@ void ClientNode::HandleLoggedOut(const mstrings_t& properties)
     else
     {
         MYTRACE_COND(m_users.find(userid) == m_users.end(),
-                     ACE_TEXT("Unknown user: #%d\n"), userid);
+                     TTEXT("Unknown user: #%d\n"), userid);
 
         TTASSERT(m_users.find(userid) != m_users.end());
         //if user is admin he might have file stream coming in
@@ -5391,13 +5319,13 @@ void ClientNode::HandleAddUser(const mstrings_t& properties)
 
     int userid = 0;
     int chanid = 0;
-    ACE_TString nickname;
-    ACE_TString username;
-    ACE_TString ipaddr;
-    ACE_TString clientname;
+    tstring nickname;
+    tstring username;
+    tstring ipaddr;
+    tstring clientname;
     int statusmode = 0;
-    ACE_TString statusmsg;
-    ACE_TString version;
+    tstring statusmsg;
+    tstring version;
     int packet_protocol = 0;
     int userdata = 0;
     UserTypes type = USERTYPE_NONE;
@@ -5464,11 +5392,11 @@ void ClientNode::HandleUpdateUser(const mstrings_t& properties)
     ASSERT_CLIENTNODE_LOCKED(this);
 
     int userid = 0;
-    ACE_TString nickname;
-    ACE_TString ipaddr;
-    ACE_TString clientname;
+    tstring nickname;
+    tstring ipaddr;
+    tstring clientname;
     int statusmode = 0;
-    ACE_TString statusmsg;
+    tstring statusmsg;
     Subscriptions localsubscript = SUBSCRIBE_NONE;
     Subscriptions peersubscript = SUBSCRIBE_NONE;
 
@@ -5517,7 +5445,7 @@ void ClientNode::HandleRemoveUser(const mstrings_t& properties)
     GetProperty(properties, TT_USERID, userid);
 
     clientuser_t const user = GetUser(userid);
-    MYTRACE_COND(!user, ACE_TEXT("Unknown user: #%d\n"), userid);
+    MYTRACE_COND(!user, TTEXT("Unknown user: #%d\n"), userid);
     TTASSERT(user.get());
     clientchannel_t const chan = GetChannel(channelid);
     TTASSERT(chan.get());
@@ -5598,24 +5526,16 @@ void ClientNode::HandleAddChannel(const mstrings_t& properties)
     GetProperty(properties, TT_CHANMSGUSERS, chanprop.transmitusers[STREAMTYPE_CHANNELMSG]);
     newchan->SetChannelTextMsgUsers(chanprop.transmitusers[STREAMTYPE_CHANNELMSG]);
     GetProperty(properties, TT_TRANSMITSWITCHDELAY, chanprop.transmitswitchdelay);
-    newchan->SetTransmitSwitchDelay(ToTimeValue(chanprop.transmitswitchdelay));
+    newchan->SetTransmitSwitchDelay(std::chrono::milliseconds(chanprop.transmitswitchdelay));
     GetProperty(properties, TT_TOTVOICE, chanprop.totvoice);
-    newchan->SetTimeOutTimerVoice(ToTimeValue(chanprop.totvoice));
+    newchan->SetTimeOutTimerVoice(std::chrono::milliseconds(chanprop.totvoice));
     GetProperty(properties, TT_TOTMEDIAFILE, chanprop.totmediafile);
-    newchan->SetTimeOutTimerMediaFile(ToTimeValue(chanprop.totmediafile));
+    newchan->SetTimeOutTimerMediaFile(std::chrono::milliseconds(chanprop.totmediafile));
 
 #if defined(ENABLE_ENCRYPTION)
-    ACE_TString crypt_key;
+    tstring crypt_key;
     if(GetProperty(properties, TT_CRYPTKEY, crypt_key))
-    {
-        //check that key sizes match
-        byte_t encrypt[CRYPTKEY_SIZE];
-        memset(encrypt, 0, sizeof(encrypt));
-        TTASSERT(sizeof(encrypt) == crypt_key.length()/2);
-        if(sizeof(encrypt) == crypt_key.length()/2)
-            HexStringToKey(crypt_key, encrypt);
-        newchan->SetEncryptKey(encrypt);
-    }
+        newchan->SetEncryptKey(crypt_key);
 #endif
 
     m_listener->OnAddChannel(*newchan);
@@ -5673,24 +5593,16 @@ void ClientNode::HandleUpdateChannel(const mstrings_t& properties)
     GetProperty(properties, TT_CHANMSGUSERS, chanprop.transmitusers[STREAMTYPE_CHANNELMSG]);
     chan->SetChannelTextMsgUsers(chanprop.transmitusers[STREAMTYPE_CHANNELMSG]);
     GetProperty(properties, TT_TRANSMITSWITCHDELAY, chanprop.transmitswitchdelay);
-    chan->SetTransmitSwitchDelay(ToTimeValue(chanprop.transmitswitchdelay));
+    chan->SetTransmitSwitchDelay(std::chrono::milliseconds(chanprop.transmitswitchdelay));
     GetProperty(properties, TT_TOTVOICE, chanprop.totvoice);
-    chan->SetTimeOutTimerVoice(ToTimeValue(chanprop.totvoice));
+    chan->SetTimeOutTimerVoice(std::chrono::milliseconds(chanprop.totvoice));
     GetProperty(properties, TT_TOTMEDIAFILE, chanprop.totmediafile);
-    chan->SetTimeOutTimerMediaFile(ToTimeValue(chanprop.totmediafile));
+    chan->SetTimeOutTimerMediaFile(std::chrono::milliseconds(chanprop.totmediafile));
 
 #if defined(ENABLE_ENCRYPTION)
-    ACE_TString crypt_key;
+    tstring crypt_key;
     if(GetProperty(properties, TT_CRYPTKEY, crypt_key))
-    {
-        //check that key sizes match
-        byte_t encrypt[CRYPTKEY_SIZE];
-        memset(encrypt, 0, sizeof(encrypt));
-        TTASSERT(sizeof(encrypt) == crypt_key.length()/2);
-        if(sizeof(encrypt) == crypt_key.length()/2)
-            HexStringToKey(crypt_key, encrypt);
-        chan->SetEncryptKey(encrypt);
-    }
+        chan->SetEncryptKey(crypt_key);
 #endif
 
     m_listener->OnUpdateChannel(*chan);
@@ -5740,17 +5652,9 @@ void ClientNode::HandleJoinedChannel(const mstrings_t& properties)
     if (chan)
     {
 #if defined(ENABLE_ENCRYPTION)
-        ACE_TString crypt_key;
+        tstring crypt_key;
         if(GetProperty(properties, TT_CRYPTKEY, crypt_key))
-        {
-            //check that key sizes match
-            byte_t encrypt[CRYPTKEY_SIZE];
-            memset(encrypt, 0, sizeof(encrypt));
-            TTASSERT(sizeof(encrypt) == crypt_key.length()/2);
-            if(sizeof(encrypt) == crypt_key.length()/2)
-                HexStringToKey(crypt_key, encrypt);
-            chan->SetEncryptKey(encrypt);
-        }
+            chan->SetEncryptKey(crypt_key);
 #endif
         JoinChannel(chan);
 
@@ -5782,7 +5686,7 @@ void ClientNode::HandleTextMessage(const mstrings_t& properties)
     int msgtype = 0;
     TextMessage msg;
     GetProperty(properties, TT_MSGTYPE, msgtype);
-    msg.msgType = (MsgType)msgtype;
+    msg.msgType = static_cast<MsgType>(msgtype);
     GetProperty(properties, TT_USERID, msg.to_userid);
     GetProperty(properties, TT_SRCUSERID, msg.from_userid);
     GetProperty(properties, TT_CHANNELID, msg.channelid);
@@ -5828,7 +5732,7 @@ void ClientNode::HandleCmdError(const mstrings_t& properties)
     ASSERT_CLIENTNODE_LOCKED(this);
 
     int errnum = 0;
-    ACE_TString msg;
+    tstring msg;
     GetProperty(properties, TT_ERRORNUM, errnum);
     GetProperty(properties, TT_ERRORMSG, msg);
 
@@ -5890,7 +5794,7 @@ void ClientNode::HandleRemoveUserAccount(const mstrings_t& properties)
 {
     ASSERT_CLIENTNODE_LOCKED(this);
 
-    ACE_TString username;
+    tstring username;
     GetProperty(properties, TT_USERNAME, username);
 
     m_listener->OnRemoveUserAccount(username);
@@ -5918,11 +5822,9 @@ void ClientNode::HandleFileAccepted(const mstrings_t& properties)
 #if defined(ENABLE_ENCRYPTION)
         if((m_crypt_stream != nullptr) && (!m_serverinfo.hostaddrs.empty()))
         {
-            FileNode* f_ptr = nullptr;
             auto *reactor = m_crypt_stream->reactor();
-            ACE_NEW(f_ptr, FileNode(*reactor, true, m_serverinfo.hostaddrs[0],
-                                    m_serverinfo, transfer, this));
-            ptr = filenode_t(f_ptr);
+            ptr = std::make_shared<FileNode>(*reactor, true, m_serverinfo.hostaddrs[0],
+                                             m_serverinfo, transfer, this);
         }
         else
 #endif
@@ -5931,9 +5833,8 @@ void ClientNode::HandleFileAccepted(const mstrings_t& properties)
             {
                 FileNode* f_ptr = nullptr;
                 auto *reactor = m_def_stream->reactor();
-                ACE_NEW(f_ptr, FileNode(*reactor, false, m_serverinfo.hostaddrs[0],
-                                        m_serverinfo, transfer, this));
-                ptr = filenode_t(f_ptr);
+                ptr = std::make_shared<FileNode>(*reactor, false, m_serverinfo.hostaddrs[0],
+                                                 m_serverinfo, transfer, this);
             }
         }
 
@@ -5951,7 +5852,7 @@ void ClientNode::HandleServerStats(const mstrings_t& properties)
 
     ServerStats serverstats;
 
-    ACE_INT64 uptime = 0;
+    int64_t uptime = 0;
     GetProperty(properties, TT_TOTALTX, serverstats.total_bytessent);
     GetProperty(properties, TT_TOTALRX, serverstats.total_bytesreceived);
     GetProperty(properties, TT_VOICETX, serverstats.voice_bytessent);
@@ -5969,8 +5870,7 @@ void ClientNode::HandleServerStats(const mstrings_t& properties)
 
     GetProperty(properties, TT_UPTIME, uptime);
     //not really stored as "start time"
-    serverstats.starttime = ACE_Time_Value((time_t)uptime / 1000, 
-                                             ((suseconds_t)uptime % 1000) * 1000);
+    serverstats.starttime = std::chrono::system_clock::time_point(std::chrono::milliseconds(uptime));
 
     m_listener->OnServerStatistics(serverstats);
 }
@@ -6018,7 +5918,10 @@ void ClientNode::HandleAddFile(const mstrings_t& properties)
         if(m_listener != nullptr)
             m_listener->OnAddFile(*chan, remotefile);
     }
-    else TTASSERT(0);
+    else
+    {
+        TTASSERT(0);
+    }
 }
 
 void ClientNode::HandleRemoveFile(const mstrings_t& properties)
@@ -6026,7 +5929,7 @@ void ClientNode::HandleRemoveFile(const mstrings_t& properties)
     ASSERT_CLIENTNODE_LOCKED(this);
 
     int channelid = 0;
-    ACE_TString filename;
+    tstring filename;
     GetProperty(properties, TT_CHANNELID, channelid);
     GetProperty(properties, TT_FILENAME, filename);
 
@@ -6040,6 +5943,8 @@ void ClientNode::HandleRemoveFile(const mstrings_t& properties)
         if(m_listener != nullptr)
             m_listener->OnRemoveFile(*chan, remotefile);
     }
-    else TTASSERT(0);
+    else
+    {
+        TTASSERT(0);
+    }
 }
-

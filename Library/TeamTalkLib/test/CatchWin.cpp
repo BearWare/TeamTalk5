@@ -27,6 +27,7 @@
 
 #include "TTUnitTest.h"
 
+#include "mystd/MyStd.h"
 #include "bin/dll/Convert.h"
 #include "codec/WaveFile.h"
 
@@ -54,14 +55,14 @@ TEST_CASE("TestAudioTransform")
 
     media::AudioFrame frame;
     frame.inputfmt = input;
-    frame.input_buffer = &buff[0];
+    frame.input_buffer = buff.data();
     frame.input_samples = input.samplerate;
 
     WavePCMFile inwavefile, outwavefile;
-    REQUIRE(inwavefile.NewFile(ACE_TEXT("hest_in.wav"), input.samplerate, input.channels));
-    REQUIRE(outwavefile.NewFile(ACE_TEXT("hest_out.wav"), output.samplerate, output.channels));
+    REQUIRE(inwavefile.NewFile(TTEXT("hest_in.wav"), input.samplerate, input.channels));
+    REQUIRE(outwavefile.NewFile(TTEXT("hest_out.wav"), output.samplerate, output.channels));
 
-    int output_samples = int(output.samplerate * .1);
+    int output_samples = static_cast<int>(output.samplerate * .1);
 
     auto transform = MFTransform::Create(input, output, output_samples);
     REQUIRE(transform.get() != nullptr);
@@ -76,12 +77,11 @@ TEST_CASE("TestAudioTransform")
         auto mbs = transform->ProcessAudioResampler(frame);
         for (auto& mb : mbs)
         {
-            media::AudioFrame outframe(mb);
+            media::AudioFrame outframe(mb.get());
             REQUIRE(outframe.inputfmt.samplerate == output.samplerate);
             REQUIRE(outframe.inputfmt.channels == output.channels);
             //Assert::AreEqual(output_samples, outframe.input_samples);
             outwavefile.AppendSamples(outframe.input_buffer, outframe.input_samples);
-            mb->release();
         }
     }
 }
@@ -94,14 +94,14 @@ TEST_CASE("TestAudioEncoderTransform")
 
     media::AudioFrame frame;
     frame.inputfmt = input;
-    frame.input_buffer = &buff[0];
+    frame.input_buffer = buff.data();
     frame.input_samples = input.samplerate;
 
     WavePCMFile inwavefile;
-    REQUIRE(inwavefile.NewFile(ACE_TEXT("hest_in.wav"), input.samplerate, input.channels));
+    REQUIRE(inwavefile.NewFile(TTEXT("hest_in.wav"), input.samplerate, input.channels));
 
     MyFile outwavefile;
-    REQUIRE(outwavefile.NewFile(ACE_TEXT("hest_out.wav")));
+    REQUIRE(outwavefile.NewFile(TTEXT("hest_out.wav")));
             
     auto transform = MFTransform::CreateMP3(input, 64000);
     REQUIRE(transform.get() != nullptr);
@@ -115,7 +115,7 @@ TEST_CASE("TestAudioEncoderTransform")
     REQUIRE(header.size());
     REQUIRE(pWaveFormat);
 
-    WriteWaveFileHeader(outwavefile, pWaveFormat, int(header.size()));
+    WriteWaveFileHeader(outwavefile, pWaveFormat, static_cast<int>(header.size()));
 
     int sampleindex = 0;
     for(int i = 0; i<10; i++)
@@ -123,11 +123,10 @@ TEST_CASE("TestAudioEncoderTransform")
         sampleindex = GenerateTone(frame, sampleindex, 600);
         inwavefile.AppendSamples(frame.input_buffer, frame.input_samples);
 
-        auto mbs = transform->ProcessAudioEncoder(frame, false);
+        auto mbs = transform->ProcessAudioEncoder(frame);
         for(auto& mb : mbs)
         {
-            outwavefile.Write(mb->rd_ptr(), mb->length());
-            mb->release();
+            outwavefile.Write(mb->RdPtr(), mb->Length());
         }
     }
 
@@ -135,8 +134,7 @@ TEST_CASE("TestAudioEncoderTransform")
     auto mbs = transform->RetrieveAudioFrames();
     for(auto& mb : mbs)
     {
-        outwavefile.Write(mb->rd_ptr(), mb->length());
-        mb->release();
+        outwavefile.Write(mb->RdPtr(), mb->Length());
     }
 
     UpdateWaveFileHeader(outwavefile);
@@ -162,12 +160,12 @@ TEST_CASE("TestAACEncoder")
     REQUIRE(transform);
 
     std::vector<short> buf(mfi.audioFmt.nChannels * mfi.audioFmt.nSampleRate);
-    media::AudioFrame frm(aacout, &buf[0], mfi.audioFmt.nSampleRate);
-    int samples;
-    while ((samples = wavfile.ReadSamples(&buf[0], int(mfi.audioFmt.nSampleRate * 0.01))) > 0)
+    media::AudioFrame frm(aacout, buf.data(), mfi.audioFmt.nSampleRate);
+    int samples = 0;
+    while ((samples = wavfile.ReadSamples(buf.data(), static_cast<int>(mfi.audioFmt.nSampleRate * 0.01))) > 0)
     {
         frm.input_samples = samples;
-        transform->ProcessAudioEncoder(frm, true);
+        transform->ProcessAudioEncoder(frm);
         frm.sample_no += samples;
     }
 }
@@ -192,18 +190,18 @@ TEST_CASE("TestWavEncoder")
     REQUIRE(transform);
 
     std::vector<short> buf(mfi.audioFmt.nChannels * mfi.audioFmt.nSampleRate);
-    media::AudioFrame frm(aacout, &buf[0], mfi.audioFmt.nSampleRate);
-    int samples;
-    while ((samples = wavfile.ReadSamples(&buf[0], int(mfi.audioFmt.nSampleRate * 0.01))) > 0)
+    media::AudioFrame frm(aacout, buf.data(), mfi.audioFmt.nSampleRate);
+    int samples = 0;
+    while ((samples = wavfile.ReadSamples(buf.data(), static_cast<int>(mfi.audioFmt.nSampleRate * 0.01))) > 0)
     {
         frm.input_samples = samples;
-        transform->ProcessAudioEncoder(frm, true);
+        transform->ProcessAudioEncoder(frm);
         frm.sample_no += samples;
     }
 }
 
 enum {
-    MP3, WMA, AAC };
+    MP3, WMA, AAC, };
 
 void AudioTransformEncoder(const media::AudioFormat& input, int bitrate, int fmt)
 {
@@ -229,12 +227,12 @@ void AudioTransformEncoder(const media::AudioFormat& input, int bitrate, int fmt
 
     media::AudioFrame frame;
     frame.inputfmt = input;
-    frame.input_buffer = &buff[0];
+    frame.input_buffer = buff.data();
     frame.input_samples = input.samplerate;
 
     WavePCMFile inwavefile;
     wos << L"hest_in_" << input.channels << L"_" << input.samplerate << L".wav";
-    REQUIRE(inwavefile.NewFile(wos.str().c_str(), input.samplerate, input.channels));
+    REQUIRE(inwavefile.NewFile(wos.str(), input.samplerate, input.channels));
 
     wos.str(L"");
     mftransform_t transform;
@@ -265,7 +263,7 @@ void AudioTransformEncoder(const media::AudioFormat& input, int bitrate, int fmt
     {
         sampleindex = GenerateTone(frame, sampleindex, 600);
         inwavefile.AppendSamples(frame.input_buffer, frame.input_samples);
-        transform->ProcessAudioEncoder(frame, true);
+        transform->ProcessAudioEncoder(frame);
     }
 }
 
@@ -277,7 +275,7 @@ TEST_CASE("TestAudioTransformEncoder")
                     teamtalk::AFFToMP3Bitrate(teamtalk::AFF_MP3_64KBIT_FORMAT),
                     teamtalk::AFFToMP3Bitrate(teamtalk::AFF_MP3_128KBIT_FORMAT), 
                     teamtalk::AFFToMP3Bitrate(teamtalk::AFF_MP3_256KBIT_FORMAT),
-                    teamtalk::AFFToMP3Bitrate(teamtalk::AFF_MP3_320KBIT_FORMAT)},
+                    teamtalk::AFFToMP3Bitrate(teamtalk::AFF_MP3_320KBIT_FORMAT),},
         fmts = { MP3 , WMA, AAC};
 
     for (auto sr :samplerates)
@@ -319,11 +317,11 @@ TEST_CASE("TestAudioTransformMP3")
 
     media::AudioFrame frame;
     frame.inputfmt = input;
-    frame.input_buffer = &buff[0];
+    frame.input_buffer = buff.data();
     frame.input_samples = input.samplerate;
 
     WavePCMFile inwavefile;
-    REQUIRE(inwavefile.NewFile(ACE_TEXT("hest_in.wav"), input.samplerate, input.channels));
+    REQUIRE(inwavefile.NewFile(TTEXT("hest_in.wav"), input.samplerate, input.channels));
 
     auto transformmp3 = MFTransform::CreateMP3(input, 64000, L"hest_mp3.wav");
     REQUIRE(transformmp3.get() != nullptr);
@@ -337,7 +335,7 @@ TEST_CASE("TestAudioTransformMP3")
     {
         sampleindex = GenerateTone(frame, sampleindex, 600);
         inwavefile.AppendSamples(frame.input_buffer, frame.input_samples);
-        transformmp3->ProcessAudioEncoder(frame, true);
+        transformmp3->ProcessAudioEncoder(frame);
     }
 }
 #endif

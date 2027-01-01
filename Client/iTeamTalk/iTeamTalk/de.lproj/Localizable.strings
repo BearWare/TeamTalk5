@@ -1,3 +1,15 @@
+/* TTS EVENT */
+"%@ has joined the channel" = "%@ hat den Raum betreten";
+
+/* TTS EVENT */
+"%@ has left the channel" = "%@ hat den Raum verlassen";
+
+/* TTS EVENT */
+"%@ has logged on" = "%@ hat sich angemeldet";
+
+/* TTS EVENT */
+"%@ has logged out" = "%@ hat sich abgemeldet";
+
 /* log entry */
 "%@ joined channel" = "%@ hat den Raum betreten";
 
@@ -172,6 +184,9 @@
 "Connection lost" = "Verbindung unterbrochen";
 
 /* server entry */
+"Copy" = "Copy";
+
+/* server entry */
 "Country" = "Land";
 
 /* View Title */
@@ -211,6 +226,9 @@
 /* server entry */
 "Encrypted" = "Verschlüsselt";
 
+/* serverlist */
+"Enter Join Code" = "Beitrittscode eingeben";
+
 /* Dialog message */
 "Enter Password" = "Passwort eingeben";
 
@@ -240,18 +258,6 @@
    user detail */
 "General" = "Allgemein";
 
-/* TTS EVENT */
-"has joined the channel" = "hat den Raum betreten";
-
-/* TTS EVENT */
-"has left the channel" = "hat den Raum verlassen";
-
-/* TTS EVENT */
-"has logged on" = "hat sich angemeldet";
-
-/* TTS EVENT */
-"has logged out" = "hat sich abgemeldet";
-
 /* preferences */
 "Headset TX Toggle" = "Headset-Übertragung umschalten";
 
@@ -272,6 +278,9 @@
 
 /* channel list */
 "Join channel" = "Raum betreten";
+
+/* server entry */
+"Join Code: %@" = "Join Code: %@";
 
 /* preferences */
 "Join Root Channel" = "Hauptraum betreten";
@@ -316,6 +325,9 @@
 
 /* preferences */
 "Media file vs. voice volume" = "Lautstärke Medien zu Sprache";
+
+/* accessibility label */
+"Message" = "Message";
 
 /* server entry */
 "Message of the Day" = "Nachricht des Tages";
@@ -376,6 +388,9 @@
 
 /* channel list */
 "No password" = "Kein Passwort";
+
+/* serverlist */
+"No server found" = "Kein Server gefunden";
 
 /* create channel */
 "No Voice Activation" = "Keine Sprachaktivierung";
@@ -476,6 +491,9 @@
 
 /* serverlist */
 "Public server" = "Öffentlicher Server";
+
+/* accessibility label */
+"Push to Talk" = "Push to Talk";
 
 /* preferences */
 "Push To Talk Lock" = "Push-to-Talk-Sperre";
@@ -597,6 +615,9 @@
 /* server entry */
 "TCP Port" = "TCP-Port";
 
+/* accessibility label */
+"Text Messaging" = "Textnachricht";
+
 /* preferences */
 "Text To Speech Events" = "Sprachausgabenereignisse";
 
@@ -630,6 +651,9 @@
 /* preferences */
 "Turn off screen when holding phone near ear" = "Bildschirm ausschalten, wenn Telefon ans Ohr gehalten wird";
 
+/* serverlist */
+"Type Join Code" = "Type Join Code";
+
 /* text field hint
    text message */
 "Type text here" = "Text hier eingeben";
@@ -651,6 +675,9 @@
 
 /* channel list */
 "User female" = "Benutzerin";
+
+/* accessibility label */
+"User ID" = "User ID";
 
 /* preferences */
 "User Joins Channel" = "Benutzer betritt Raum";
