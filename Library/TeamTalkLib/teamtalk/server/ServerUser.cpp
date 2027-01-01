@@ -904,6 +904,11 @@ ErrorMsg ServerUser::HandleUserBan(const mstrings_t& properties)
     GetProperty(properties, TT_CHANNEL, ban.chanpath);
     GetProperty(properties, TT_CHANNELID, chanid);
     GetProperty(properties, TT_NICKNAME, ban.nickname);
+    GetProperty(properties, TT_BANDURATION, ban.banduration);
+    if (ban.banduration < 0)
+        ban.banduration = 0;
+    if (ban.banduration > 0)
+        ban.banexpire = ban.bantime + std::chrono::seconds(ban.banduration);
 
     if (chanid != 0)
         ban.bantype |= BANTYPE_CHANNEL;
@@ -1772,6 +1777,8 @@ void ServerUser::DoShowBan(const BannedUser& ban)
     AppendProperty(TT_USERNAME, ban.username, command);
     AppendProperty(TT_BANTIME, ban.bantime, command);
     AppendProperty(TT_BANOWNER, ban.owner, command);
+    if (ban.banduration > 0)
+        AppendProperty(TT_BANDURATION, ban.banduration, command);
     command += tstring(EOL);
 
     TransmitCommand(command);

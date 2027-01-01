@@ -281,7 +281,10 @@ namespace teamtalk {
         tstring nickname;
         tstring username; // banned username
         tstring owner; // who made the ban
+        int32_t banduration = 0; // seconds, 0 = permanent
+        std::chrono::system_clock::time_point banexpire{};
         BannedUser()  { bantime = std::chrono::system_clock::now(); }
+        bool IsExpired(std::chrono::system_clock::time_point now = std::chrono::system_clock::now()) const;
         bool Same(const BannedUser& user) const;
         bool Match(const BannedUser& user) const;
     };

@@ -1487,6 +1487,7 @@ void Convert(const teamtalk::BannedUser& banuser, BannedUser& result)
     tstrsncpy(result.szBanTime, DateToString(banuser.bantime, true /*local time*/).c_str(), TT_STRLEN);
     tstrsncpy(result.szOwner, banuser.owner.c_str(), TT_STRLEN);
     result.uBanTypes = static_cast<BanTypes>(banuser.bantype);
+    result.nBanDuration = banuser.banduration;
 }
 
 void Convert(const BannedUser& banuser, teamtalk::BannedUser& result)
@@ -1497,6 +1498,9 @@ void Convert(const BannedUser& banuser, teamtalk::BannedUser& result)
     result.nickname = banuser.szNickname;
     result.username = banuser.szUsername;
     result.owner = banuser.szOwner;
+    result.banduration = std::max<int32_t>(0, banuser.nBanDuration);
+    if (result.banduration > 0)
+        result.banexpire = result.bantime + std::chrono::seconds(result.banduration);
 }
 
 void Convert(const teamtalk::FileTransfer& transfer, FileTransfer& result)

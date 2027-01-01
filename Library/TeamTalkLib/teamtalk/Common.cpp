@@ -71,8 +71,21 @@ namespace teamtalk
         return same;
     }
 
+    bool BannedUser::IsExpired(std::chrono::system_clock::time_point now) const
+    {
+        std::chrono::system_clock::time_point const epoch{};
+        if (banduration <= 0 && banexpire == epoch)
+            return false;
+        std::chrono::system_clock::time_point const expire =
+            (banexpire != epoch) ? banexpire : (bantime + std::chrono::seconds(banduration));
+        return now >= expire;
+    }
+
     bool BannedUser::Match(const BannedUser& user) const
     {
+        if (IsExpired())
+            return false;
+
         bool match = bantype != BANTYPE_NONE;
 
         if (((bantype & BANTYPE_IPADDR) != BANTYPE_NONE) && (!ipaddr.empty()))

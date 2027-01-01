@@ -401,6 +401,74 @@ TEST_CASE("ServerXML Bans Write/Read")
     RemoveFile(xmlFile);
 }
 
+TEST_CASE("ServerXML Timed Ban Duration and Expiration")
+{
+    std::string const xmlFile = GetTempFilePath("test_timed_bans.xml");
+    RemoveFile(xmlFile);
+
+    auto const now = std::chrono::system_clock::now();
+
+    {
+        ServerXML xml("teamtalk");
+        REQUIRE(xml.CreateFile(xmlFile));
+
+        BannedUser permBan;
+        permBan.bantype = BANTYPE_USERNAME;
+        permBan.username = TTEXT("perm_user");
+        permBan.banduration = 0;
+        xml.AddUserBan(permBan);
+
+        BannedUser activeBan;
+        activeBan.bantype = BANTYPE_USERNAME;
+        activeBan.username = TTEXT("active_temp");
+        activeBan.bantime = now;
+        activeBan.banduration = 3600;
+        activeBan.banexpire = now + std::chrono::seconds(3600);
+        xml.AddUserBan(activeBan);
+
+        BannedUser expiredBan;
+        expiredBan.bantype = BANTYPE_USERNAME;
+        expiredBan.username = TTEXT("expired_temp");
+        expiredBan.bantime = now - std::chrono::seconds(120);
+        expiredBan.banduration = 60;
+        expiredBan.banexpire = now - std::chrono::seconds(60);
+        xml.AddUserBan(expiredBan);
+
+        REQUIRE(xml.SaveFile());
+    }
+
+    {
+        ServerXML xml("teamtalk");
+        REQUIRE(xml.LoadFile(xmlFile));
+
+        BannedUser checkPerm;
+        checkPerm.bantype = BANTYPE_USERNAME;
+        checkPerm.username = TTEXT("perm_user");
+        REQUIRE(xml.IsUserBanned(checkPerm));
+
+        BannedUser checkActive;
+        checkActive.bantype = BANTYPE_USERNAME;
+        checkActive.username = TTEXT("active_temp");
+        REQUIRE(xml.IsUserBanned(checkActive));
+
+        BannedUser checkExpired;
+        checkExpired.bantype = BANTYPE_USERNAME;
+        checkExpired.username = TTEXT("expired_temp");
+        REQUIRE_FALSE(xml.IsUserBanned(checkExpired));
+
+        auto bans = xml.GetUserBans();
+        REQUIRE(bans.size() == 2);
+        REQUIRE(bans[0].username == TTEXT("perm_user"));
+        REQUIRE(bans[0].banduration == 0);
+        REQUIRE_FALSE(bans[0].IsExpired());
+        REQUIRE(bans[1].username == TTEXT("active_temp"));
+        REQUIRE(bans[1].banduration == 3600);
+        REQUIRE_FALSE(bans[1].IsExpired());
+    }
+
+    RemoveFile(xmlFile);
+}
+
 TEST_CASE("ServerXML Encryption Write/Read")
 {
     std::string const xmlFile = GetTempFilePath("test_encryption.xml");

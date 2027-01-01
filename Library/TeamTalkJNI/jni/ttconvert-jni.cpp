@@ -1622,6 +1622,7 @@ void setBannedUser(JNIEnv* env, BannedUser& banned, jobject lpBannedUser, JConve
    jfieldID fid_username = env->GetFieldID(cls_ban, "szUsername", "Ljava/lang/String;");
    jfieldID fid_bantype = env->GetFieldID(cls_ban, "uBanTypes", "I");
    jfieldID fid_owner = env->GetFieldID(cls_ban, "szOwner", "Ljava/lang/String;");
+   jfieldID fid_duration = env->GetFieldID(cls_ban, "nBanDuration", "I");
 
    assert(fid_ipaddr);
    assert(fid_chan);
@@ -1630,6 +1631,7 @@ void setBannedUser(JNIEnv* env, BannedUser& banned, jobject lpBannedUser, JConve
    assert(fid_username);
    assert(fid_bantype);
    assert(fid_owner);
+   assert(fid_duration);
 
    if (conv == N2J)
    {
@@ -1640,6 +1642,7 @@ void setBannedUser(JNIEnv* env, BannedUser& banned, jobject lpBannedUser, JConve
        env->SetObjectField(lpBannedUser, fid_username, NEW_JSTRING(env, banned.szUsername));
        env->SetIntField(lpBannedUser, fid_bantype, banned.uBanTypes);
        env->SetObjectField(lpBannedUser, fid_owner, NEW_JSTRING(env, banned.szOwner));
+       env->SetIntField(lpBannedUser, fid_duration, banned.nBanDuration);
    }
    else
    {
@@ -1651,6 +1654,7 @@ void setBannedUser(JNIEnv* env, BannedUser& banned, jobject lpBannedUser, JConve
        TT_STRCPY(banned.szUsername, ttstr(env, (jstring)env->GetObjectField(lpBannedUser, fid_username)));
        banned.uBanTypes = env->GetIntField(lpBannedUser, fid_bantype);
        TT_STRCPY(banned.szOwner, ttstr(env, (jstring)env->GetObjectField(lpBannedUser, fid_owner)));
+       banned.nBanDuration = env->GetIntField(lpBannedUser, fid_duration);
    }
 }
 

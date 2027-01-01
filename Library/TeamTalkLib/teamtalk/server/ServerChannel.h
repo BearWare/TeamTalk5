@@ -53,6 +53,7 @@ namespace teamtalk {
         void AddUserBan(const BannedUser& ban);
         bool IsBanned(const BannedUser& testban) const;
         void RemoveUserBan(const BannedUser& ban);
+        bool RemoveExpiredBans();
 
     private:
         void Init();

@@ -1189,6 +1189,27 @@ namespace teamtalk{
         tmp.clear();
         GetString(banElement, "owner", tmp);
         ban.owner = Utf8ToUnicode(tmp.c_str());
+        tmp.clear();
+        ban.banduration = 0;
+        GetInteger(banElement, "ban-duration", ban.banduration);
+        if (ban.banduration < 0)
+            ban.banduration = 0;
+        ban.banexpire = std::chrono::system_clock::time_point{};
+        if (GetString(banElement, "ban-expire", tmp) && !tmp.empty())
+        {
+            try
+            {
+                int64_t const epochSec = std::stoll(tmp);
+                if (epochSec > 0)
+                    ban.banexpire = std::chrono::system_clock::time_point{std::chrono::seconds(epochSec)};
+            }
+            catch (const std::exception&)
+            {
+                ban.banexpire = std::chrono::system_clock::time_point{};
+            }
+        }
+        if (ban.banduration > 0 && ban.banexpire == std::chrono::system_clock::time_point{})
+            ban.banexpire = ban.bantime + std::chrono::seconds(ban.banduration);
         return true;
     }
 
@@ -1202,6 +1223,16 @@ namespace teamtalk{
         PutString(banElement, "username", UnicodeToUtf8(ban.username));
         PutString(banElement, "channel-path", UnicodeToUtf8(ban.chanpath));
         PutString(banElement, "owner", UnicodeToUtf8(ban.owner));
+        if (ban.banduration > 0)
+        {
+            std::chrono::system_clock::time_point const expire =
+                (ban.banexpire != std::chrono::system_clock::time_point{})
+                    ? ban.banexpire
+                    : (ban.bantime + std::chrono::seconds(ban.banduration));
+            PutInteger(banElement, "ban-duration", ban.banduration);
+            PutString(banElement, "ban-expire",
+                      std::to_string(std::chrono::duration_cast<std::chrono::seconds>(expire.time_since_epoch()).count()));
+        }
     }
 
     int ServerXML::GetUserBanCount()
@@ -1220,8 +1251,31 @@ namespace teamtalk{
         return c;
     }
 
+    bool ServerXML::RemoveExpiredBans()
+    {
+        bool removed = false;
+        XMLElement* item = GetServerBansElement();
+        if (item != nullptr)
+        {
+            XMLElement* child = item->FirstChildElement("serverban");
+            while (child != nullptr)
+            {
+                XMLElement* next = child->NextSiblingElement("serverban");
+                BannedUser tmp;
+                if (GetUserBan(child, tmp) && tmp.IsExpired())
+                {
+                    item->DeleteChild(child);
+                    removed = true;
+                }
+                child = next;
+            }
+        }
+        return removed;
+    }
+
     bool ServerXML::IsUserBanned(const BannedUser& ban)
     {
+        RemoveExpiredBans();
         XMLElement* item = GetServerBansElement();
         if (item != nullptr)
         {
@@ -1246,6 +1300,7 @@ namespace teamtalk{
 
     std::vector<BannedUser> ServerXML::GetUserBans()
     {
+        RemoveExpiredBans();
         std::vector<BannedUser> result;
         XMLElement* item = GetServerBansElement();
         if (item != nullptr)

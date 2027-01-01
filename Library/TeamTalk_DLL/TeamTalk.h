@@ -1959,6 +1959,8 @@ extern "C" {
         BanTypes uBanTypes;
         /** @brief The username of the user who made the ban */
         TTCHAR szOwner[TT_STRLEN];
+        /** @brief Duration of ban in seconds. 0 means permanent ban. */
+        INT32 nBanDuration;
     } BannedUser;
 
     /** @ingroup users
