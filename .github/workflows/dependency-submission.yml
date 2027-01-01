@@ -1,6 +1,7 @@
 name: Android Dependency Submission
 
 on:
+  workflow_dispatch:
   push:
     branches: [ "master" ]
 
