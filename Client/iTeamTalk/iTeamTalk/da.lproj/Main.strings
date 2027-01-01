@@ -5,13 +5,13 @@
 "0QA-gn-V1p.text" = "Blank";
 
 /* Class = "UIButton"; normalTitle = "Copy"; ObjectID = "0Zd-t9-MPI"; */
-"0Zd-t9-MPI.normalTitle" = "Copy";
+"0Zd-t9-MPI.normalTitle" = "Kopier";
 
 /* Class = "UIButton"; normalTitle = "Send"; ObjectID = "3NI-HT-A3N"; */
 "3NI-HT-A3N.normalTitle" = "Send";
 
 /* Class = "UILabel"; text = "Join Code"; ObjectID = "3ZB-ZM-KqH"; */
-"3ZB-ZM-KqH.text" = "Join Code";
+"3ZB-ZM-KqH.text" = "Deltagelseskode";
 
 /* Class = "UIButton"; accessibilityHint = "Send private text message"; ObjectID = "4RU-K7-Yga"; */
 "4RU-K7-Yga.accessibilityHint" = "Send privat tekstbesked";
@@ -26,7 +26,7 @@
 "5K7-Hd-4h7.title" = "Tekst-til-Tale Hændelser";
 
 /* Class = "UIButton"; normalTitle = "Login"; ObjectID = "5YA-rx-tGz"; */
-"5YA-rx-tGz.normalTitle" = "Login";
+"5YA-rx-tGz.normalTitle" = "Log ind";
 
 /* Class = "UINavigationItem"; title = "Text-to-Speech Voice"; ObjectID = "79c-sV-yxb"; */
 "79c-sV-yxb.title" = "Tekst-til-Tale Stemme";
@@ -95,7 +95,7 @@
 "GeK-hh-gst.text" = "Vis offentlige servere i server liste";
 
 /* Class = "UILabel"; text = "Title"; ObjectID = "GFy-mN-epU"; */
-"GFy-mN-epU.text" = "Title";
+"GFy-mN-epU.text" = "Titel";
 
 /* Class = "UILabel"; text = "Filter Server List"; ObjectID = "gPj-u1-dPn"; */
 "gPj-u1-dPn.text" = "Vis Offentlige Servere";
@@ -143,7 +143,7 @@
 "NA0-UK-wve.title" = "Indstillinger";
 
 /* Class = "UILabel"; text = "Setup Sound Devices"; ObjectID = "ntU-ZP-sKb"; */
-"ntU-ZP-sKb.text" = "Setup Sound Devices";
+"ntU-ZP-sKb.text" = "Indstil Lydenheder";
 
 /* Class = "UILabel"; text = "Blank"; ObjectID = "nVj-7w-Sta"; */
 "nVj-7w-Sta.text" = "Blank";
@@ -218,7 +218,7 @@
 "WRa-tI-lpY.normalTitle" = "Spark og bloker bruger";
 
 /* Class = "UIButton"; normalTitle = "Enter Join Code"; ObjectID = "wxh-6H-4XJ"; */
-"wxh-6H-4XJ.normalTitle" = "Enter Join Code";
+"wxh-6H-4XJ.normalTitle" = "Indtast deltagelseskode";
 
 /* Class = "UIViewController"; title = "Setup Sound Devices"; ObjectID = "XmQ-1z-cFv"; */
 "XmQ-1z-cFv.title" = "Opsætning af Lydindgange";
