@@ -50,12 +50,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../aboutdlg.cpp" line="31"/>
         <source>Compiled on %1 using Qt %2 (Qt %3 used by this instance).</source>
-        <translation type="unfinished"></translation>
+        <translation>Kompileret den %1 med Qt %2 (Qt %3 brugt af denne instans).</translation>
     </message>
     <message>
         <location filename="../aboutdlg.cpp" line="32"/>
         <source>Version </source>
-        <translation type="unfinished"></translation>
+        <translation>Version </translation>
     </message>
     <message>
         <location filename="../aboutdlg.cpp" line="34"/>
@@ -65,7 +65,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../aboutdlg.cpp" line="36"/>
         <source>TeamTalk 32-bit DLL version %1.</source>
-        <translation type="unfinished"></translation>
+        <translation>TeamTalk 32-bit DLL version %1.</translation>
     </message>
 </context>
 <context>
@@ -73,17 +73,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="14"/>
         <source>Audio Preprocessor Setup</source>
-        <translation type="unfinished"></translation>
+        <translation>Lyd Preprocessor Opsætning</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="42"/>
         <source>Automatic Gain Control (AGC)</source>
-        <translation type="unfinished"></translation>
+        <translation>Automatisk Gain Control (AGC)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="50"/>
         <source>Enable AGC</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiver AGC</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="70"/>
@@ -99,7 +99,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="94"/>
         <source>Max Gain dB</source>
-        <translation type="unfinished"></translation>
+        <translation>Maks Gain dB</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="111"/>
@@ -109,17 +109,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="128"/>
         <source>Max Gain Decrease Per Sec (dB)</source>
-        <translation type="unfinished"></translation>
+        <translation>Maks Gain Fald Per Sek (dB)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="146"/>
         <source>Denoising</source>
-        <translation type="unfinished"></translation>
+        <translation>Støjreduktion</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="154"/>
         <source>Enable Denoising</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiver Støjreduktion</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="178"/>
@@ -139,12 +139,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="237"/>
         <source>Mute right channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Lydløs højre kanal</translation>
     </message>
     <message>
         <location filename="../audiopreprocessordlg.cpp" line="26"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;OK</translation>
     </message>
     <message>
         <location filename="../audiopreprocessordlg.cpp" line="27"/>
@@ -159,12 +159,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessordlg.cpp" line="69"/>
         <source>TeamTalk Audio Preprocessor</source>
-        <translation type="unfinished"></translation>
+        <translation>TeamTalk Lyd Preprocessor</translation>
     </message>
     <message>
         <location filename="../audiopreprocessordlg.cpp" line="62"/>
         <source>Speex DSP Audio Preprocessor</source>
-        <translation type="unfinished"></translation>
+        <translation>Speex DSP Lyd Preprocessor</translation>
     </message>
 </context>
 <context>
@@ -198,17 +198,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusersdlg.cpp" line="328"/>
         <source>Sort By...</source>
-        <translation type="unfinished"></translation>
+        <translation>Sorter Efter...</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="329"/>
         <source>Ascending</source>
-        <translation type="unfinished"></translation>
+        <translation>Stigende</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="329"/>
         <source>Descending</source>
-        <translation type="unfinished"></translation>
+        <translation>Faldende</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="331"/>
@@ -218,32 +218,32 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusersdlg.cpp" line="337"/>
         <source>&amp;Ban Type (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Blokeringstype (%1)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="343"/>
         <source>&amp;Ban Time (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Blokeringstid (%1)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="349"/>
         <source>&amp;IP-Adress (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;IP-adresse (%1)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="354"/>
         <source>&amp;Move Selected User to Unbanned List</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Flyt Valgt Bruger til Ikke-Blokeret Liste</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="388"/>
         <source>&amp;Move Selected User to Banned List</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Flyt Valgt Bruger til Blokeret Liste</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="25"/>
         <source>Filter Banned Users</source>
-        <translation type="unfinished"></translation>
+        <translation>Filtrer Blokerede Brugere</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="31"/>
@@ -253,17 +253,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusers.ui" line="44"/>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>Søg</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="69"/>
         <source>Banned users</source>
-        <translation type="unfinished"></translation>
+        <translation>Blokerede brugere</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="99"/>
         <source>Ban type</source>
-        <translation type="unfinished"></translation>
+        <translation>Blokeringstype</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="106"/>
@@ -306,7 +306,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusersdlg.cpp" line="58"/>
         <source>Nickname</source>
-        <translation type="unfinished"></translation>
+        <translation>Kaldenavn</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="59"/>
@@ -321,12 +321,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusersdlg.cpp" line="61"/>
         <source>Ban Time</source>
-        <translation type="unfinished"></translation>
+        <translation>Blokeringstid</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="62"/>
         <source>Creator</source>
-        <translation type="unfinished"></translation>
+        <translation>Oprettet af</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="63"/>
@@ -365,12 +365,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bearwarelogindlg.ui" line="14"/>
         <source>Activate BearWare.dk Web Login</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiver BearWare.dk Web Login</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.ui" line="20"/>
         <source>BearWare.dk Web Login</source>
-        <translation type="unfinished"></translation>
+        <translation>BearWare.dk Web Login</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.ui" line="26"/>
@@ -380,12 +380,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bearwarelogindlg.ui" line="51"/>
         <source>C&amp;reate</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Opret</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.ui" line="76"/>
         <source>Authentication</source>
-        <translation type="unfinished"></translation>
+        <translation>Godkendelse</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.ui" line="84"/>
@@ -444,7 +444,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../changestatusdlg.cpp" line="31"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;OK</translation>
     </message>
     <message>
         <location filename="../changestatusdlg.cpp" line="32"/>
@@ -524,17 +524,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="181"/>
         <source>Permanent channel (stored on server)</source>
-        <translation type="unfinished"></translation>
+        <translation>Permanent kanal (gemt på server)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="190"/>
         <source>No interruptions (no simultaneous voice transmission)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen afbrydelser (ingen samtidig taletransmission)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="197"/>
         <source>Setup</source>
-        <translation type="unfinished"></translation>
+        <translation>Opsætning</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="200"/>
@@ -544,12 +544,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="237"/>
         <source>Hidden channel (invisible and only known by name)</source>
-        <translation type="unfinished"></translation>
+        <translation>Skjult kanal (usynlig og kun kendt ved navn)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="735"/>
         <source>Variable bitrate</source>
-        <translation type="unfinished"></translation>
+        <translation>Variabel bithastighed</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="871"/>
@@ -559,12 +559,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="877"/>
         <source>Voice stream max duration</source>
-        <translation type="unfinished"></translation>
+        <translation>Tale stream maks varighed</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="887"/>
         <source>Media file stream max duration</source>
-        <translation type="unfinished"></translation>
+        <translation>Mediefil stream maks varighed</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="897"/>
@@ -575,7 +575,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="952"/>
         <source>&amp;Join channel on exit</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Indtræd i kanal ved afslutning</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="209"/>
@@ -612,7 +612,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../channel.ui" line="426"/>
         <location filename="../channel.ui" line="636"/>
         <source>Sample rate</source>
-        <translation type="unfinished"></translation>
+        <translation>Samplefrekvens</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="304"/>
@@ -759,7 +759,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="117"/>
         <source>Music</source>
-        <translation type="unfinished"></translation>
+        <translation>Musik</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="171"/>
@@ -784,7 +784,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="191"/>
         <source>Modify channel %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Ændre kanal %1</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="202"/>
@@ -799,7 +799,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="206"/>
         <source>View %1 information</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis %1 information</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="231"/>
@@ -814,7 +814,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="481"/>
         <source>Delay before switching to next user in queue (in msec)</source>
-        <translation type="unfinished"></translation>
+        <translation>Forsinkelse før skift til næste bruger i kø (i msek)</translation>
     </message>
 </context>
 <context>
@@ -822,12 +822,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeltypedlg.cpp" line="27"/>
         <source>Permanent channel (stored on server)</source>
-        <translation type="unfinished"></translation>
+        <translation>Permanent kanal (gemt på server)</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="28"/>
         <source>No interruptions (no simultaneous voice transmission)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen afbrydelser (ingen samtidig taletransmission)</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="29"/>
@@ -842,22 +842,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeltypedlg.cpp" line="31"/>
         <source>No voice activation (only Push-to-Talk allowed)</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen stemmeaktivering (kun Tryk-for-at-tale tilladt)</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="32"/>
         <source>No audio recording allowed</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen lydoptagelse tilladt</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="33"/>
         <source>Hidden channel (invisible and only known by name)</source>
-        <translation type="unfinished"></translation>
+        <translation>Skjult kanal (usynlig og kun kendt ved navn)</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="35"/>
         <source>Channel Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanaltype</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="36"/>
@@ -867,42 +867,42 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeltypedlg.cpp" line="39"/>
         <source>Select one or more channel types. Clear all options for a default channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vælg en eller flere kanaltyper. Ryd alle indstillinger for en standardkanal.</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="87"/>
         <source>Permanent</source>
-        <translation type="unfinished"></translation>
+        <translation>Permanent</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="89"/>
         <source>No interruptions</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen afbrydelser</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="91"/>
         <source>Classroom</source>
-        <translation type="unfinished"></translation>
+        <translation>Klasseværelse</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="93"/>
         <source>Operator receive only</source>
-        <translation type="unfinished"></translation>
+        <translation>Kun operator modtagelse</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="95"/>
         <source>No voice activation</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen stemmeaktivering</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="97"/>
         <source>No recording</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen optagelse</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="99"/>
         <source>Hidden</source>
-        <translation type="unfinished"></translation>
+        <translation>Skjult</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="100"/>
@@ -920,7 +920,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channelstree.cpp" line="1189"/>
         <source>Collapsed</source>
-        <translation type="unfinished"></translation>
+        <translation>Sammenklappet</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="846"/>
@@ -963,84 +963,84 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channelstree.cpp" line="848"/>
         <source>Video transmission allowed for everyone: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Videotransmission tilladt for alle: %1</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="849"/>
         <source>Desktop transmission allowed for everyone: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrivebordstransmission tilladt for alle: %1</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="850"/>
         <source>Media files transmission allowed for everyone: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Mediefiltransmission tilladt for alle: %1</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="854"/>
         <source>Text message transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Tekstbesked transmission</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="855"/>
         <source>Voice transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Taletransmission</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="856"/>
         <source>Video transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Videotransmission</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="857"/>
         <source>Desktop transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrivebordstransmission</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="858"/>
         <source>Media files transmission</source>
-        <translation type="unfinished"></translation>
+        <translation>Mediefiltransmission</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="977"/>
         <source>Text message transmission allowed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Tekstbesked transmission tilladt: %1</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="978"/>
         <source>Voice transmission allowed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Taletransmission tilladt: %1</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="979"/>
         <source>Video transmission allowed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Videotransmission tilladt: %1</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="980"/>
         <source>Desktop transmission allowed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrivebordstransmission tilladt: %1</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="981"/>
         <source>Media files transmission allowed: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Mediefiltransmission tilladt: %1</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1161"/>
         <location filename="../channelstree.cpp" line="1162"/>
         <source>Hidden</source>
-        <translation type="unfinished"></translation>
+        <translation>Skjult</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1174"/>
         <location filename="../channelstree.cpp" line="1175"/>
         <source>Password protected</source>
-        <translation type="unfinished"></translation>
+        <translation>Kodeordsbeskyttet</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1253"/>
         <source>Unread message</source>
-        <translation type="unfinished"></translation>
+        <translation>Ulæst besked</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1257"/>
@@ -1060,22 +1060,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channelstree.cpp" line="1266"/>
         <source>Streaming mediafile</source>
-        <translation type="unfinished"></translation>
+        <translation>Streamer mediefil</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1269"/>
         <source>Streaming mediafile (Paused)</source>
-        <translation type="unfinished"></translation>
+        <translation>Streamer mediefil (Pauset)</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1272"/>
         <source>Video</source>
-        <translation type="unfinished"></translation>
+        <translation>Video</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1274"/>
         <source>Desktop sharing</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrivebordsdeling</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1332"/>
@@ -1127,38 +1127,38 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.ui" line="20"/>
         <source>Chat Templates</source>
-        <translation type="unfinished"></translation>
+        <translation>Chat Skabeloner</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.ui" line="42"/>
         <source>Chat Template</source>
-        <translation type="unfinished"></translation>
+        <translation>Chat Skabelon</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.ui" line="50"/>
         <location filename="../chattemplatesdlg.cpp" line="72"/>
         <source>Template</source>
-        <translation type="unfinished"></translation>
+        <translation>Skabelon</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.ui" line="65"/>
         <source>&amp;Variables...</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Variabler...</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.ui" line="72"/>
         <source>Reset to Default Value</source>
-        <translation type="unfinished"></translation>
+        <translation>Nulstil til Standardværdi</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.ui" line="79"/>
         <source>Reset All to Default Value</source>
-        <translation type="unfinished"></translation>
+        <translation>Nulstil Alle til Standardværdi</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="33"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;OK</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="34"/>
@@ -1173,17 +1173,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="135"/>
         <source>Are you sure you want to restore all chat templates to default values?</source>
-        <translation type="unfinished"></translation>
+        <translation>Er du sikker på at du vil gendanne alle chat skabeloner til standardværdier?</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="136"/>
         <source>&amp;Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ja</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="137"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nej</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="140"/>
@@ -1196,12 +1196,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="207"/>
         <source>Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Type</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="208"/>
         <source>Template</source>
-        <translation type="unfinished"></translation>
+        <translation>Skabelon</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="234"/>
@@ -1211,12 +1211,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="236"/>
         <source>Broadcast Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Broadcast besked</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="238"/>
         <source>Private Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Privat besked</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="240"/>
@@ -1226,27 +1226,27 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="242"/>
         <source>Server Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Servernavn</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="244"/>
         <source>Server Message of the day</source>
-        <translation type="unfinished"></translation>
+        <translation>Server Dagens besked</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="246"/>
         <source>Joined Channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Indtrådt Kanal</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="248"/>
         <source>Channel topic</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanaleemne</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="250"/>
         <source>Channel Disk Quota</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanal Diskkvote</translation>
     </message>
 </context>
 <context>
@@ -1315,7 +1315,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattextlist.cpp" line="212"/>
         <source>You</source>
-        <translation type="unfinished"></translation>
+        <translation>Dig</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="229"/>
@@ -1325,12 +1325,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattextlist.cpp" line="403"/>
         <source>&amp;Reply</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Svar</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="404"/>
         <source>&amp;Copy</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Kopiér</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="405"/>
@@ -1340,17 +1340,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattextlist.cpp" line="406"/>
         <source>View &amp;Details...</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis &amp;Detaljer...</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="410"/>
         <source>Copy &amp;All</source>
-        <translation type="unfinished"></translation>
+        <translation>Kopiér &amp;Alle</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="411"/>
         <source>C&amp;lear</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ryd</translation>
     </message>
 </context>
 <context>
@@ -1358,17 +1358,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../useraccountdlg.cpp" line="455"/>
         <source>Command Limit: </source>
-        <translation type="unfinished"></translation>
+        <translation>Kommando Grænse: </translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="456"/>
         <source>Command Limit</source>
-        <translation type="unfinished"></translation>
+        <translation>Kommando Grænse</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="462"/>
         <source>Interval: </source>
-        <translation type="unfinished"></translation>
+        <translation>Interval: </translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="463"/>
@@ -1378,12 +1378,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../useraccountdlg.cpp" line="464"/>
         <source>Interval</source>
-        <translation type="unfinished"></translation>
+        <translation>Interval</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="468"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;OK</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="469"/>
@@ -1401,12 +1401,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../customvideofmt.ui" line="14"/>
         <source>Custom Video Format</source>
-        <translation type="unfinished"></translation>
+        <translation>Brugerdefineret Videoformat</translation>
     </message>
     <message>
         <location filename="../customvideofmt.ui" line="20"/>
         <source>Video Format</source>
-        <translation type="unfinished"></translation>
+        <translation>Videoformat</translation>
     </message>
     <message>
         <location filename="../customvideofmt.ui" line="28"/>
@@ -1436,7 +1436,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../customvideofmtdlg.cpp" line="28"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;OK</translation>
     </message>
     <message>
         <location filename="../customvideofmtdlg.cpp" line="29"/>
@@ -1643,12 +1643,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../encryptionsetupdlg.ui" line="20"/>
         <source>Client Encryption Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Klient Krypteringsindstillinger</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.ui" line="26"/>
         <source>Certificate Authority (CA)</source>
-        <translation type="unfinished"></translation>
+        <translation>Certifikat Autoritet (CA)</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.ui" line="48"/>
@@ -1665,29 +1665,29 @@ p, li { white-space: pre-wrap; }
         <location filename="../encryptionsetupdlg.ui" line="110"/>
         <location filename="../encryptionsetupdlg.ui" line="164"/>
         <source>Browse</source>
-        <translation type="unfinished"></translation>
+        <translation>Gennemse</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.ui" line="71"/>
         <location filename="../encryptionsetupdlg.ui" line="125"/>
         <location filename="../encryptionsetupdlg.ui" line="179"/>
         <source>Reset</source>
-        <translation type="unfinished"></translation>
+        <translation>Nulstil</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.ui" line="80"/>
         <source>Client certificate</source>
-        <translation type="unfinished"></translation>
+        <translation>Klient certifikat</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.ui" line="134"/>
         <source>Client private key</source>
-        <translation type="unfinished"></translation>
+        <translation>Klient privat nøgle</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.ui" line="188"/>
         <source>Verify server certificate</source>
-        <translation type="unfinished"></translation>
+        <translation>Verificer server certifikat</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="77"/>
@@ -1699,74 +1699,74 @@ p, li { white-space: pre-wrap; }
         <location filename="../encryptionsetupdlg.cpp" line="78"/>
         <location filename="../encryptionsetupdlg.cpp" line="121"/>
         <source>Subject: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Emne: %1</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="79"/>
         <location filename="../encryptionsetupdlg.cpp" line="122"/>
         <source>Effective date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Gyldig fra: %1</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="80"/>
         <location filename="../encryptionsetupdlg.cpp" line="123"/>
         <source>Expiration date: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Udløbsdato: %1</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="92"/>
         <source>Certificate Authority (*.cer)</source>
-        <translation type="unfinished"></translation>
+        <translation>Certifikat Autoritet (*.cer)</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="106"/>
         <source>Setup Certificate Authority</source>
-        <translation type="unfinished"></translation>
+        <translation>Opsæt Certifikat Autoritet</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="107"/>
         <source>The file %1 does not contain a valid certificate authority</source>
-        <translation type="unfinished"></translation>
+        <translation>Filen %1 indeholder ikke en gyldig certifikat autoritet</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="135"/>
         <source>Client Certificate (*.pem)</source>
-        <translation type="unfinished"></translation>
+        <translation>Klient Certifikat (*.pem)</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="149"/>
         <source>Setup Client Certificate</source>
-        <translation type="unfinished"></translation>
+        <translation>Opsæt Klient Certifikat</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="150"/>
         <source>The file %1 does not contain a valid client certificate</source>
-        <translation type="unfinished"></translation>
+        <translation>Filen %1 indeholder ikke et gyldigt klient certifikat</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="163"/>
         <source>RSA encryption</source>
-        <translation type="unfinished"></translation>
+        <translation>RSA kryptering</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="165"/>
         <source>Private key: %1 bits</source>
-        <translation type="unfinished"></translation>
+        <translation>Privat nøgle: %1 bits</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="177"/>
         <source>Client Private Key (*.pem)</source>
-        <translation type="unfinished"></translation>
+        <translation>Klient Privat Nøgle (*.pem)</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="191"/>
         <source>Setup Client Private Key</source>
-        <translation type="unfinished"></translation>
+        <translation>Opsæt Klient Privat Nøgle</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="192"/>
         <source>The file %1 does not contain a valid client private key</source>
-        <translation type="unfinished"></translation>
+        <translation>Filen %1 indeholder ikke en gyldig klient privat nøgle</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="201"/>
@@ -1871,7 +1871,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="14"/>
         <source>Generate .tt File</source>
-        <translation type="unfinished"></translation>
+        <translation>Generer .tt Fil</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="22"/>
@@ -1912,7 +1912,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="119"/>
         <source>Status Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Statusbesked</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="143"/>
@@ -1982,12 +1982,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="353"/>
         <source>Bitrate</source>
-        <translation type="unfinished"></translation>
+        <translation>Bithastighed</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="445"/>
         <source>&amp;Save .tt File</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Gem .tt Fil</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="452"/>
@@ -2081,22 +2081,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../utilui.cpp" line="717"/>
         <source>Username:</source>
-        <translation type="unfinished"></translation>
+        <translation>Brugernavn:</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="722"/>
         <source>Password:</source>
-        <translation type="unfinished"></translation>
+        <translation>Kodeord:</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="728"/>
         <source>Show password</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis kodeord</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="733"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;OK</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="734"/>
@@ -2404,7 +2404,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="7877"/>
         <location filename="../mainwindow.cpp" line="7901"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nej</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3245"/>
@@ -2697,17 +2697,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="1219"/>
         <source>Kicked from server by unknown user</source>
-        <translation type="unfinished"></translation>
+        <translation>Sparket ud af serveren af ukendt bruger</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1236"/>
         <source>Kicked from channel by %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sparket ud af kanalen af %1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1239"/>
         <source>Kicked from channel by unknown user</source>
-        <translation type="unfinished"></translation>
+        <translation>Sparket ud af kanalen af ukendt bruger</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1375"/>
@@ -2719,7 +2719,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="5235"/>
         <location filename="../mainwindow.cpp" line="6243"/>
         <source>root</source>
-        <translation type="unfinished"></translation>
+        <translation>rod</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1528"/>
@@ -2729,57 +2729,57 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="1535"/>
         <source>Internal message queue overloaded</source>
-        <translation type="unfinished"></translation>
+        <translation>Intern beskedkø overbelastet</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1567"/>
         <source>Streaming from %1 started</source>
-        <translation type="unfinished"></translation>
+        <translation>Streaming fra %1 startet</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1747"/>
         <source>Writing audio file %1 for %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Skriver lydfil %1 for %2</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1752"/>
         <source>Failed to write audio file %1 for %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke skrive lydfil %1 for %2</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1757"/>
         <source>Finished writing to audio file %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Færdig med at skrive til lydfil %1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1761"/>
         <source>Aborted audio file %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Afbrød lydfil %1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2153"/>
         <source>Banned Users in Channel %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Blokerede Brugere i Kanal %1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2214"/>
         <source>Using sound input: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger lydinput: %1</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2214"/>
         <source>Using sound output: %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger lydoutput: %2</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2366"/>
         <source>This client is not compatible with the server, so the action cannot be performed.</source>
-        <translation type="unfinished"></translation>
+        <translation>Denne klient er ikke kompatibel med serveren, så handlingen kan ikke udføres.</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2369"/>
         <source>The username is invalid</source>
-        <translation type="unfinished"></translation>
+        <translation>Brugernavnet er ugyldigt</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3488"/>
@@ -2800,17 +2800,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="797"/>
         <source>Language configuration</source>
-        <translation type="unfinished"></translation>
+        <translation>Sprogkonfiguration</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="999"/>
         <source>Would you like to enable accessibility options with recommended settings for screen reader usage?</source>
-        <translation type="unfinished"></translation>
+        <translation>Vil du aktivere tilgængelighedsindstillinger med anbefalede indstillinger til skærmlæser?</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1259"/>
         <source>Welcome</source>
-        <translation type="unfinished"></translation>
+        <translation>Velkommen</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1259"/>
@@ -2821,27 +2821,27 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="2375"/>
         <source>Incorrect username or password. Try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Forkert brugernavn eller kodeord. Prøv igen.</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2395"/>
         <source>Incorrect channel password. Try again.</source>
-        <translation type="unfinished"></translation>
+        <translation>Forkert kanalkodeord. Prøv igen.</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3542"/>
         <source>Microphone gain is controlled by channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Mikrofonforstærkning styres af kanalen</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3999"/>
         <source>Push To Talk: </source>
-        <translation type="unfinished"></translation>
+        <translation>Tryk for at tale: </translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4620"/>
         <source>Specify new nickname for current server</source>
-        <translation type="unfinished"></translation>
+        <translation>Angiv nyt kaldenavn for nuværende server</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4797"/>
@@ -2851,12 +2851,12 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="4811"/>
         <source>Video transmission enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Videotransmission aktiveret</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4832"/>
         <source>Video transmission disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Videotransmission deaktiveret</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4849"/>
@@ -2871,17 +2871,17 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="4905"/>
         <source>Desktop sharing disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Skrivebordsdeling deaktiveret</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4914"/>
         <source>Text-To-Speech enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Tekst-til-tale aktiveret</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4919"/>
         <source>Text-To-Speech disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Tekst-til-tale deaktiveret</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4972"/>
@@ -3036,12 +3036,12 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="5917"/>
         <source>Ascending</source>
-        <translation type="unfinished"></translation>
+        <translation>Stigende</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5917"/>
         <source>Descending</source>
-        <translation type="unfinished"></translation>
+        <translation>Faldende</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5919"/>
@@ -3103,7 +3103,7 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="6186"/>
         <source>Mute</source>
-        <translation type="unfinished"></translation>
+        <translation>Lydløs</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5508"/>
@@ -3120,7 +3120,7 @@ Message of the day: %2</source>
         <location filename="../mainwindow.cpp" line="5519"/>
         <location filename="../mainwindow.cpp" line="6186"/>
         <source>Webcam</source>
-        <translation type="unfinished"></translation>
+        <translation>Webcam</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3040"/>
@@ -3147,7 +3147,7 @@ Message of the day: %2</source>
         <location filename="../mainwindow.cpp" line="7057"/>
         <location filename="../mainwindow.cpp" line="7070"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Deaktiveret</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6218"/>
@@ -3167,12 +3167,12 @@ Message of the day: %2</source>
     <message>
         <location filename="../mainwindow.cpp" line="6243"/>
         <source>Classroom</source>
-        <translation type="unfinished"></translation>
+        <translation>Klasseværelse</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6243"/>
         <source>Hidden</source>
-        <translation type="unfinished"></translation>
+        <translation>Skjult</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6262"/>
@@ -3208,7 +3208,7 @@ Message of the day: %2</source>
         <location filename="../mainwindow.cpp" line="6640"/>
         <location filename="../mainwindow.cpp" line="6658"/>
         <source>&amp;Play</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Afspil</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6645"/>
@@ -3407,7 +3407,7 @@ You can download it on the page below:<byte value="xd"/>
         <location filename="../mainwindow.cpp" line="2253"/>
         <location filename="../mainwindow.cpp" line="2254"/>
         <source>Disconnected from server</source>
-        <translation type="unfinished"></translation>
+        <translation>Afbrudt fra server</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2299"/>
@@ -3521,13 +3521,13 @@ You can download it on the page below:<byte value="xd"/>
         <location filename="../mainwindow.cpp" line="3030"/>
         <location filename="../mainwindow.cpp" line="7027"/>
         <source>Voice</source>
-        <translation type="unfinished"></translation>
+        <translation>Tale</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3035"/>
         <location filename="../mainwindow.cpp" line="7040"/>
         <source>Video</source>
-        <translation type="unfinished"></translation>
+        <translation>Video</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3045"/>
@@ -3538,7 +3538,7 @@ You can download it on the page below:<byte value="xd"/>
         <location filename="../mainwindow.cpp" line="3050"/>
         <location filename="../mainwindow.cpp" line="7066"/>
         <source>Media files</source>
-        <translation type="unfinished"></translation>
+        <translation>Mediefiler</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3055"/>
@@ -3636,12 +3636,12 @@ You can download it on the page below:<byte value="xd"/>
     <message>
         <location filename="../mainwindow.cpp" line="4753"/>
         <source>Voice activation enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Stemmeaktivering aktiveret</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4753"/>
         <source>Voice activation disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Stemmeaktivering deaktiveret</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4760"/>
@@ -3696,7 +3696,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../mainwindow.cpp" line="5916"/>
         <source>Sort By...</source>
-        <translation type="unfinished"></translation>
+        <translation>Sorter Efter...</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6266"/>
@@ -3751,7 +3751,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../mainwindow.cpp" line="7769"/>
         <source>The file &quot;%1&quot; is incompatible with %2</source>
-        <translation type="unfinished"></translation>
+        <translation>Filen &quot;%1&quot; er inkompatibel med %2</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="7780"/>
@@ -3906,7 +3906,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../mainwindow.ui" line="566"/>
         <source>Browse</source>
-        <translation type="unfinished"></translation>
+        <translation>Gennemse</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="600"/>
@@ -4952,12 +4952,12 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../mediastorage.ui" line="14"/>
         <source>Record Conversations to Disk</source>
-        <translation type="unfinished"></translation>
+        <translation>Optag Samtaler til Disk</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="20"/>
         <source>Store audio conversations</source>
-        <translation type="unfinished"></translation>
+        <translation>Gem lydsamtaler</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="28"/>
@@ -4982,12 +4982,12 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../mediastorage.ui" line="60"/>
         <source>Voice</source>
-        <translation type="unfinished"></translation>
+        <translation>Tale</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="67"/>
         <source>Media files</source>
-        <translation type="unfinished"></translation>
+        <translation>Mediefiler</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="78"/>
@@ -5008,17 +5008,17 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../mediastorage.ui" line="125"/>
         <source>Folder for channel log files</source>
-        <translation type="unfinished"></translation>
+        <translation>Mappe til kanal logfiler</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="148"/>
         <source>Folder for user-to-user log files</source>
-        <translation type="unfinished"></translation>
+        <translation>Mappe til bruger-til-bruger logfiler</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="196"/>
         <source>S&amp;top</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;top</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="189"/>
@@ -5030,7 +5030,7 @@ Do you wish to do this now?</source>
         <location filename="../mediastorage.ui" line="141"/>
         <location filename="../mediastorage.ui" line="164"/>
         <source>Browse</source>
-        <translation type="unfinished"></translation>
+        <translation>Gennemse</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="203"/>
@@ -5047,14 +5047,14 @@ Do you wish to do this now?</source>
         <location filename="../mediastoragedlg.cpp" line="150"/>
         <location filename="../mediastoragedlg.cpp" line="167"/>
         <source>&amp;Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ja</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="113"/>
         <location filename="../mediastoragedlg.cpp" line="151"/>
         <location filename="../mediastoragedlg.cpp" line="168"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nej</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="132"/>
@@ -5064,7 +5064,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../mediastoragedlg.cpp" line="133"/>
         <source>No stream type has been selected as audio input for recording</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen stream type er valgt som lydinput til optagelse</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="149"/>
@@ -5074,7 +5074,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../mediastoragedlg.cpp" line="154"/>
         <source>Folder for channel messages</source>
-        <translation type="unfinished"></translation>
+        <translation>Mappe til kanalbeskeder</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="166"/>
@@ -5093,17 +5093,17 @@ Do you wish to do this now?</source>
         <location filename="../chattextlist.cpp" line="469"/>
         <location filename="../chattextlist.cpp" line="470"/>
         <source>Message Details</source>
-        <translation type="unfinished"></translation>
+        <translation>Besked Detaljer</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="474"/>
         <source>Sent: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Sendt: %1</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="476"/>
         <source>By: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Fra: %1</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="480"/>
@@ -5127,12 +5127,12 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../moveusersdlg.cpp" line="39"/>
         <source>Users</source>
-        <translation type="unfinished"></translation>
+        <translation>Brugere</translation>
     </message>
     <message>
         <location filename="../moveusersdlg.cpp" line="49"/>
         <source>&amp;Channel</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Kanal</translation>
     </message>
     <message>
         <location filename="../moveusersdlg.cpp" line="57"/>
@@ -5166,7 +5166,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../onlineusers.ui" line="48"/>
         <source>Keep disconnected users</source>
-        <translation type="unfinished"></translation>
+        <translation>Behold afbrudte brugere</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="165"/>
@@ -5210,12 +5210,12 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../onlineusersdlg.cpp" line="169"/>
         <source>K&amp;ick from Server</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Spark ud fra Server</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="171"/>
         <source>Kick and B&amp;an from Server</source>
-        <translation type="unfinished"></translation>
+        <translation>Spark og B&amp;loker fra Server</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="172"/>
@@ -5259,17 +5259,17 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../onlineusersdlg.cpp" line="173"/>
         <source>Sort By...</source>
-        <translation type="unfinished"></translation>
+        <translation>Sorter Efter...</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="174"/>
         <source>Ascending</source>
-        <translation type="unfinished"></translation>
+        <translation>Stigende</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="174"/>
         <source>Descending</source>
-        <translation type="unfinished"></translation>
+        <translation>Faldende</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="176"/>
@@ -5340,7 +5340,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../utilui.cpp" line="784"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;OK</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="785"/>
@@ -5393,7 +5393,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../preferences.ui" line="284"/>
         <source>&amp;Activate</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Aktiver</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="150"/>
@@ -5418,7 +5418,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../preferences.ui" line="306"/>
         <source>Restore volume settings and subscriptions on login for Web Login users</source>
-        <translation type="unfinished"></translation>
+        <translation>Gendan lydstyrkeindstillinger og abonnementer ved login for Web Login brugere</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="316"/>
@@ -5490,12 +5490,12 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../preferences.ui" line="711"/>
         <source>Show last to talk in yellow</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis sidst talende i gul</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="477"/>
         <source>Show both server and channel name in window title</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis både server og kanalnavn i vinduets titel</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="622"/>
@@ -5515,17 +5515,17 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../preferences.ui" line="551"/>
         <source>Configure events</source>
-        <translation type="unfinished"></translation>
+        <translation>Konfigurer hændelser</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="664"/>
         <source>Show dialog box with server list on startup</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis dialogboks med serverliste ved opstart</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="588"/>
         <source>Video window settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Videovindue indstillinger</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="997"/>
@@ -5545,7 +5545,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../preferences.ui" line="1559"/>
         <source>Browse</source>
-        <translation type="unfinished"></translation>
+        <translation>Gennemse</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1650"/>
@@ -5561,7 +5561,7 @@ Do you wish to do this now?</source>
         <location filename="../preferences.ui" line="1581"/>
         <location filename="../preferences.ui" line="1730"/>
         <source>Enable &amp;all</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiver &amp;alle</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1601"/>
@@ -5613,7 +5613,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../preferences.ui" line="2187"/>
         <source>Bitrate</source>
-        <translation type="unfinished"></translation>
+        <translation>Bithastighed</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="629"/>
@@ -5898,7 +5898,7 @@ Do you wish to do this now?</source>
         <location filename="../preferences.ui" line="961"/>
         <location filename="../preferences.ui" line="1816"/>
         <source>Voice</source>
-        <translation type="unfinished"></translation>
+        <translation>Tale</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1009"/>
@@ -5945,7 +5945,7 @@ Do you wish to do this now?</source>
         <location filename="../preferences.ui" line="1521"/>
         <location filename="../preferences.ui" line="1662"/>
         <source>Double click to check/uncheck</source>
-        <translation type="unfinished"></translation>
+        <translation>Dobbeltklik for at markere/fjerne markering</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1540"/>
@@ -5955,7 +5955,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../preferences.ui" line="1546"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Fil</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1569"/>
@@ -5992,7 +5992,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../preferences.ui" line="1711"/>
         <source>Reset to Default Value</source>
-        <translation type="unfinished"></translation>
+        <translation>Nulstil til Standardværdi</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1718"/>
@@ -6085,7 +6085,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../preferencesdlg.cpp" line="80"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;OK</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="81"/>
@@ -6130,7 +6130,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../preferencesdlg.cpp" line="537"/>
         <source>Ascending</source>
-        <translation type="unfinished"></translation>
+        <translation>Stigende</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="538"/>
@@ -6151,7 +6151,7 @@ Do you wish to do this now?</source>
         <location filename="../preferencesdlg.cpp" line="504"/>
         <location filename="../preferencesdlg.cpp" line="632"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="605"/>
@@ -6429,13 +6429,13 @@ Do you wish to do this now?</source>
         <location filename="../preferencesdlg.cpp" line="1921"/>
         <location filename="../preferencesdlg.cpp" line="2035"/>
         <source>&amp;Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ja</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="1922"/>
         <location filename="../preferencesdlg.cpp" line="2036"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nej</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="1925"/>
@@ -6505,12 +6505,12 @@ Do you wish to do this now?</source>
         <location filename="../profiles.ui" line="27"/>
         <location filename="../profiles.ui" line="33"/>
         <source>Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Profiler</translation>
     </message>
     <message>
         <location filename="../profiles.ui" line="70"/>
         <source>&amp;New Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ny Profil</translation>
     </message>
     <message>
         <location filename="../profiles.ui" line="77"/>
@@ -6521,7 +6521,7 @@ Do you wish to do this now?</source>
         <location filename="../profilesdlg.cpp" line="126"/>
         <location filename="../profilesdlg.cpp" line="135"/>
         <source>New Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Ny Profil</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="126"/>
@@ -6532,7 +6532,7 @@ Do you wish to do this now?</source>
         <location filename="../profilesdlg.cpp" line="131"/>
         <location filename="../profilesdlg.cpp" line="181"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;OK</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="132"/>
@@ -6549,12 +6549,12 @@ Do you wish to do this now?</source>
         <location filename="../profilesdlg.cpp" line="136"/>
         <location filename="../profilesdlg.cpp" line="186"/>
         <source>Profile name</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilnavn</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="185"/>
         <source>Edit Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Rediger Profil</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="213"/>
@@ -6564,12 +6564,12 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../profilesdlg.cpp" line="214"/>
         <source>&amp;Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ja</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="215"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nej</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="218"/>
@@ -6579,7 +6579,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../profilesdlg.cpp" line="255"/>
         <source>&amp;Open Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Åbn Profil</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="256"/>
@@ -6597,7 +6597,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../profilesmodel.cpp" line="34"/>
         <source>Profile Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Profilnavn</translation>
     </message>
 </context>
 <context>
@@ -6610,12 +6610,12 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../utilsound.cpp" line="345"/>
         <source>Failed to initialize sound input device: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke initialisere lydinputenhed: %1</translation>
     </message>
     <message>
         <location filename="../utilsound.cpp" line="349"/>
         <source>Failed to initialize sound output device: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Kunne ikke initialisere lydoutputenhed: %1</translation>
     </message>
     <message>
         <location filename="../utilsound.cpp" line="375"/>
@@ -6680,22 +6680,22 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../utilhotkey.cpp" line="53"/>
         <source>Show/hide main window</source>
-        <translation type="unfinished"></translation>
+        <translation>Vis/skjul hovedvindue</translation>
     </message>
     <message>
         <location filename="../utilhotkey.cpp" line="58"/>
         <source>Unknown hotkey</source>
-        <translation type="unfinished"></translation>
+        <translation>Ukendt genvejstast</translation>
     </message>
     <message>
         <location filename="../utilmedia.cpp" line="32"/>
         <source>Stereo</source>
-        <translation type="unfinished"></translation>
+        <translation>Stereo</translation>
     </message>
     <message>
         <location filename="../utilmedia.cpp" line="34"/>
         <source>Mono</source>
-        <translation type="unfinished"></translation>
+        <translation>Mono</translation>
     </message>
     <message>
         <location filename="../utilmedia.cpp" line="36"/>
@@ -6744,7 +6744,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../serverdlg.ui" line="72"/>
         <source>TCP Port (Default: 10333)</source>
-        <translation type="unfinished"></translation>
+        <translation>TCP Port (Standard: 10333)</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="82"/>
@@ -6803,12 +6803,12 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../serverdlg.ui" line="216"/>
         <source>Nickname (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>Kaldenavn (valgfri)</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="229"/>
         <source>Status message (optional)</source>
-        <translation type="unfinished"></translation>
+        <translation>Statusbesked (valgfri)</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="242"/>
@@ -6834,7 +6834,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../serverdlg.ui" line="309"/>
         <source>Select the channel types used when creating a missing channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Vælg de kanaltyper der bruges ved oprettelse af en manglende kanal</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="312"/>
@@ -6849,17 +6849,17 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../serverdlg.ui" line="328"/>
         <source>Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Deltagelseskode</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="351"/>
         <source>&amp;Connect to Server on exit</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Forbind til Server ved afslutning</translation>
     </message>
     <message>
         <location filename="../serverdlg.cpp" line="44"/>
         <source>&amp;Save and Close</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Gem og Luk</translation>
     </message>
     <message>
         <location filename="../serverdlg.cpp" line="45"/>
@@ -6959,22 +6959,22 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../serverlist.ui" line="65"/>
         <source>Include official servers (blue ones)</source>
-        <translation type="unfinished"></translation>
+        <translation>Medtag officielle servere (blå)</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="72"/>
         <source>Include unofficial servers (orange ones)</source>
-        <translation type="unfinished"></translation>
+        <translation>Medtag uofficielle servere (orange)</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="111"/>
         <source>&amp;Add new server</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Tilføj ny server</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="118"/>
         <source>&amp;Export Server list to .tt File</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Eksporter Serverliste til .tt Fil</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="132"/>
@@ -6982,22 +6982,22 @@ Do you wish to do this now?</source>
         <location filename="../serverlistdlg.cpp" line="837"/>
         <location filename="../serverlistdlg.cpp" line="859"/>
         <source>Enter Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Indtast deltagelseskode</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="141"/>
         <source>Latest hosts</source>
-        <translation type="unfinished"></translation>
+        <translation>Seneste servere</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="151"/>
         <source>Latest Hosts</source>
-        <translation type="unfinished"></translation>
+        <translation>Seneste Servere</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="125"/>
         <source>&amp;Import .tt File</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Importer .tt Fil</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="401"/>
@@ -7029,14 +7029,14 @@ Do you wish to do this now?</source>
         <location filename="../serverlistdlg.cpp" line="766"/>
         <location filename="../serverlistdlg.cpp" line="867"/>
         <source>&amp;Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ja</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="528"/>
         <location filename="../serverlistdlg.cpp" line="767"/>
         <location filename="../serverlistdlg.cpp" line="868"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nej</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="576"/>
@@ -7046,7 +7046,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../serverlistdlg.cpp" line="577"/>
         <source>Entry Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Postnavn</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="578"/>
@@ -7056,7 +7056,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../serverlistdlg.cpp" line="651"/>
         <source>Export entire list in single file</source>
-        <translation type="unfinished"></translation>
+        <translation>Eksporter hele listen i én fil</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="652"/>
@@ -7114,7 +7114,7 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../serverlistdlg.cpp" line="817"/>
         <source>Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Deltagelseskode</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="838"/>
@@ -7147,12 +7147,12 @@ Do you wish to do this now?</source>
     <message>
         <location filename="../serverlistdlg.cpp" line="955"/>
         <source>Ascending</source>
-        <translation type="unfinished"></translation>
+        <translation>Stigende</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="955"/>
         <source>Descending</source>
-        <translation type="unfinished"></translation>
+        <translation>Faldende</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="957"/>
@@ -7259,7 +7259,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlistdlg.cpp" line="954"/>
         <source>Sort By...</source>
-        <translation type="unfinished"></translation>
+        <translation>Sorter Efter...</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="531"/>
@@ -7292,7 +7292,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlistdlg.cpp" line="97"/>
         <source>MOTD</source>
-        <translation type="unfinished"></translation>
+        <translation>Dagens besked</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="134"/>
@@ -7325,7 +7325,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="67"/>
         <source>Event</source>
-        <translation type="unfinished"></translation>
+        <translation>Hændelse</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="143"/>
@@ -7335,37 +7335,37 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="149"/>
         <source>Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiveret</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="149"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Deaktiveret</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="91"/>
         <source>User connected</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger forbundet</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="93"/>
         <source>User disconnected</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger afbrudt</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="95"/>
         <source>User logged in</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger loggede ind</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="97"/>
         <source>User logged out</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger loggede ud</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="99"/>
         <source>User login failed</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger login fejlede</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="101"/>
@@ -7375,12 +7375,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="103"/>
         <source>User kicked</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger sparket ud</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="105"/>
         <source>User banned</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger blokeret</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="107"/>
@@ -7390,17 +7390,17 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="109"/>
         <source>User status updated</source>
-        <translation type="unfinished"></translation>
+        <translation>Brugerstatus opdateret</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="111"/>
         <source>User joined channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger indtrådte i kanal</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="113"/>
         <source>User left channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger forlod kanal</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="115"/>
@@ -7410,7 +7410,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="117"/>
         <source>User sent private text message</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger sendte privat tekstbesked</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="119"/>
@@ -7420,12 +7420,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="121"/>
         <source>User sent channel text message</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger sendte kanal tekstbesked</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="123"/>
         <source>User sent broadcast text message</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger sendte broadcast tekstbesked</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="125"/>
@@ -7470,7 +7470,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="141"/>
         <source>Server configuration saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Serverkonfiguration gemt</translation>
     </message>
 </context>
 <context>
@@ -7590,22 +7590,22 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverproperties.ui" line="434"/>
         <source>Login delay per IP-address</source>
-        <translation type="unfinished"></translation>
+        <translation>Login forsinkelse per IP-adresse</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="451"/>
         <source>msec (0 = disabled)</source>
-        <translation type="unfinished"></translation>
+        <translation>msek (0 = deaktiveret)</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="461"/>
         <source>Server Logging</source>
-        <translation type="unfinished"></translation>
+        <translation>Server Logning</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="467"/>
         <source>Server events logged</source>
-        <translation type="unfinished"></translation>
+        <translation>Server hændelser logget</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="489"/>
@@ -7645,12 +7645,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="114"/>
         <source>Number of users on server</source>
-        <translation type="unfinished"></translation>
+        <translation>Antal brugere på server</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="114"/>
         <source>Number of admins on server</source>
-        <translation type="unfinished"></translation>
+        <translation>Antal administratorer på server</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="114"/>
@@ -7685,7 +7685,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="174"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nej</translation>
     </message>
 </context>
 <context>
@@ -7693,27 +7693,27 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverstatsdlg.cpp" line="32"/>
         <source>Server statistics</source>
-        <translation type="unfinished"></translation>
+        <translation>Serverstatistik</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="54"/>
         <source>Total RX/TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Total RX/TX</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="57"/>
         <source>Voice RX/TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Tale RX/TX</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="60"/>
         <source>Video RX/TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Video RX/TX</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="63"/>
         <source>Media File RX/TX</source>
-        <translation type="unfinished"></translation>
+        <translation>Mediefil RX/TX</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="66"/>
@@ -7738,12 +7738,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../serverstatsdlg.cpp" line="90"/>
         <source>Users served</source>
-        <translation type="unfinished"></translation>
+        <translation>Brugere betjent</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="91"/>
         <source>Users peak</source>
-        <translation type="unfinished"></translation>
+        <translation>Brugere peak</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="93"/>
@@ -7789,13 +7789,13 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../shortcutsmodel.cpp" line="57"/>
         <source>Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Type</translation>
     </message>
     <message>
         <location filename="../shortcutsmodel.cpp" line="94"/>
         <location filename="../shortcutsmodel.cpp" line="100"/>
         <source>None</source>
-        <translation type="unfinished"></translation>
+        <translation>Ingen</translation>
     </message>
     <message>
         <location filename="../shortcutsmodel.cpp" line="104"/>
@@ -7813,47 +7813,47 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="78"/>
         <source>Event</source>
-        <translation type="unfinished"></translation>
+        <translation>Hændelse</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="79"/>
         <source>File</source>
-        <translation type="unfinished"></translation>
+        <translation>Fil</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="105"/>
         <source>User logged in</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger loggede ind</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="107"/>
         <source>User logged out</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger loggede ud</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="109"/>
         <source>User joined channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger indtrådte i kanal</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="111"/>
         <source>User left channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger forlod kanal</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="113"/>
         <source>Connection to server lost</source>
-        <translation type="unfinished"></translation>
+        <translation>Forbindelse til server mistet</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="115"/>
         <source>Private message received</source>
-        <translation type="unfinished"></translation>
+        <translation>Privat besked modtaget</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="117"/>
         <source>Private message sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Privat besked sendt</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="119"/>
@@ -7863,17 +7863,17 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="121"/>
         <source>Channel message received</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanalbesked modtaget</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="123"/>
         <source>Channel message sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanalbesked sendt</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="125"/>
         <source>Broadcast message received</source>
-        <translation type="unfinished"></translation>
+        <translation>Broadcast besked modtaget</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="127"/>
@@ -7913,7 +7913,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="141"/>
         <source>User enabled question mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger aktiverede spørgsmålstilstand</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="143"/>
@@ -7923,32 +7923,32 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="145"/>
         <source>Voice activation disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Stemmeaktivering deaktiveret</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="147"/>
         <source>Voice activation enabled via &quot;Me&quot; menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Stemmeaktivering aktiveret via &quot;Mig&quot; menu</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="149"/>
         <source>Voice activation disabled via &quot;Me&quot; menu</source>
-        <translation type="unfinished"></translation>
+        <translation>Stemmeaktivering deaktiveret via &quot;Mig&quot; menu</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="151"/>
         <source>Voice activation triggered</source>
-        <translation type="unfinished"></translation>
+        <translation>Stemmeaktivering udløst</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="153"/>
         <source>Voice activation stopped</source>
-        <translation type="unfinished"></translation>
+        <translation>Stemmeaktivering stoppet</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="155"/>
         <source>Mute master volume</source>
-        <translation type="unfinished"></translation>
+        <translation>Lydløs hovedlydstyrke</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="157"/>
@@ -7978,12 +7978,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../soundeventsmodel.cpp" line="191"/>
         <source>Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiveret</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="191"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Deaktiveret</translation>
     </message>
 </context>
 <context>
@@ -7991,7 +7991,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.ui" line="14"/>
         <source>Configure status bar</source>
-        <translation type="unfinished"></translation>
+        <translation>Konfigurer statuslinje</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="20"/>
@@ -8001,12 +8001,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.ui" line="26"/>
         <source>Double click to check/uncheck</source>
-        <translation type="unfinished"></translation>
+        <translation>Dobbeltklik for at markere/fjerne markering</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="45"/>
         <source>Status Bar Message</source>
-        <translation type="unfinished"></translation>
+        <translation>Statuslinje Besked</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="53"/>
@@ -8022,17 +8022,17 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.ui" line="75"/>
         <source>Reset to Default Value</source>
-        <translation type="unfinished"></translation>
+        <translation>Nulstil til Standardværdi</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="82"/>
         <source>Reset All to Default Value</source>
-        <translation type="unfinished"></translation>
+        <translation>Nulstil Alle til Standardværdi</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="94"/>
         <source>Enable &amp;all</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiver &amp;alle</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="114"/>
@@ -8047,7 +8047,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.cpp" line="34"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;OK</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="35"/>
@@ -8067,12 +8067,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbardlg.cpp" line="166"/>
         <source>&amp;Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ja</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="167"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nej</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="170"/>
@@ -8085,22 +8085,22 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="82"/>
         <source>Event</source>
-        <translation type="unfinished"></translation>
+        <translation>Hændelse</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="117"/>
         <source>User joined current channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger indtrådte i nuværende kanal</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="163"/>
         <source>Server configuration saved</source>
-        <translation type="unfinished"></translation>
+        <translation>Serverkonfiguration gemt</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="165"/>
         <source>Recording started</source>
-        <translation type="unfinished"></translation>
+        <translation>Optagelse startet</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="169"/>
@@ -8110,17 +8110,17 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="196"/>
         <source>Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiveret</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="196"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Deaktiveret</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="109"/>
         <source>User logged in</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger loggede ind</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="83"/>
@@ -8135,32 +8135,32 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="113"/>
         <source>User joined channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger indtrådte i kanal</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="115"/>
         <source>User left channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger forlod kanal</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="119"/>
         <source>User left current channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger forlod nuværende kanal</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="121"/>
         <source>Subscription private text message changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement privat tekstbesked ændret</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="123"/>
         <source>Subscription channel text message changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement kanal tekstbesked ændret</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="125"/>
         <source>Subscription broadcast text message changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement broadcast tekstbesked ændret</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="127"/>
@@ -8170,12 +8170,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="129"/>
         <source>Subscription webcam stream changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement webcam stream ændret</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="131"/>
         <source>Subscription shared desktop stream changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement delt skrivebord stream ændret</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="133"/>
@@ -8185,7 +8185,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="135"/>
         <source>Subscription media file stream changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement mediefil stream ændret</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="137"/>
@@ -8245,12 +8245,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="159"/>
         <source>File added</source>
-        <translation type="unfinished"></translation>
+        <translation>Fil tilføjet</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="161"/>
         <source>File removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Fil fjernet</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="167"/>
@@ -8290,7 +8290,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../streammediafile.ui" line="62"/>
         <location filename="../streammediafile.ui" line="65"/>
         <source>Refresh</source>
-        <translation type="unfinished"></translation>
+        <translation>Opdater</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="68"/>
@@ -8301,7 +8301,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../streammediafile.ui" line="79"/>
         <location filename="../streammediafile.ui" line="82"/>
         <source>Delete from history</source>
-        <translation type="unfinished"></translation>
+        <translation>Slet fra historik</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="85"/>
@@ -8313,7 +8313,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../streammediafile.ui" line="99"/>
         <location filename="../streammediafiledlg.cpp" line="182"/>
         <source>Clear history</source>
-        <translation type="unfinished"></translation>
+        <translation>Ryd historik</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="102"/>
@@ -8333,17 +8333,17 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../streammediafile.ui" line="188"/>
         <source>Playback Settings</source>
-        <translation type="unfinished"></translation>
+        <translation>Afspilningsindstillinger</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="196"/>
         <source>Audio preprocessor</source>
-        <translation type="unfinished"></translation>
+        <translation>Lyd preprocessor</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="301"/>
         <source>S&amp;top</source>
-        <translation type="unfinished"></translation>
+        <translation>S&amp;top</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="287"/>
@@ -8352,7 +8352,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../streammediafiledlg.cpp" line="377"/>
         <location filename="../streammediafiledlg.cpp" line="410"/>
         <source>&amp;Play</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Afspil</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="209"/>
@@ -8380,7 +8380,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../streammediafile.ui" line="403"/>
         <source>Bitrate</source>
-        <translation type="unfinished"></translation>
+        <translation>Bithastighed</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="138"/>
@@ -8431,12 +8431,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../streammediafiledlg.cpp" line="64"/>
         <source>TeamTalk Audio Preprocessor</source>
-        <translation type="unfinished"></translation>
+        <translation>TeamTalk Lyd Preprocessor</translation>
     </message>
     <message>
         <location filename="../streammediafiledlg.cpp" line="65"/>
         <source>Speex DSP Audio Preprocessor</source>
-        <translation type="unfinished"></translation>
+        <translation>Speex DSP Lyd Preprocessor</translation>
     </message>
     <message>
         <location filename="../streammediafiledlg.cpp" line="83"/>
@@ -8456,12 +8456,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../streammediafiledlg.cpp" line="178"/>
         <source>&amp;Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ja</translation>
     </message>
     <message>
         <location filename="../streammediafiledlg.cpp" line="179"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nej</translation>
     </message>
     <message>
         <location filename="../streammediafiledlg.cpp" line="266"/>
@@ -8505,22 +8505,22 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="96"/>
         <source>Event</source>
-        <translation type="unfinished"></translation>
+        <translation>Hændelse</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="131"/>
         <source>User joined current channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger indtrådte i nuværende kanal</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="135"/>
         <source>Private message received</source>
-        <translation type="unfinished"></translation>
+        <translation>Privat besked modtaget</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="137"/>
         <source>Private message sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Privat besked sendt</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="139"/>
@@ -8530,42 +8530,42 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="141"/>
         <source>User is typing a private message</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger skriver en privat besked</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="143"/>
         <source>Channel message received</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanalbesked modtaget</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="145"/>
         <source>Channel message sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanalbesked sendt</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="147"/>
         <source>Broadcast message received</source>
-        <translation type="unfinished"></translation>
+        <translation>Broadcast besked modtaget</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="149"/>
         <source>Broadcast message sent</source>
-        <translation type="unfinished"></translation>
+        <translation>Broadcast besked sendt</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="229"/>
         <source>Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiveret</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="229"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Deaktiveret</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="123"/>
         <source>User logged in</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger loggede ind</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="97"/>
@@ -8580,37 +8580,37 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="127"/>
         <source>User joined channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger indtrådte i kanal</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="129"/>
         <source>User left channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger forlod kanal</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="133"/>
         <source>User left current channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger forlod nuværende kanal</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="151"/>
         <source>User enabled question mode</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger aktiverede spørgsmålstilstand</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="153"/>
         <source>Subscription private text message changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement privat tekstbesked ændret</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="155"/>
         <source>Subscription channel text message changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement kanal tekstbesked ændret</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="157"/>
         <source>Subscription broadcast text message changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement broadcast tekstbesked ændret</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="159"/>
@@ -8620,12 +8620,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="161"/>
         <source>Subscription webcam stream changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement webcam stream ændret</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="163"/>
         <source>Subscription shared desktop stream changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement delt skrivebord stream ændret</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="165"/>
@@ -8635,7 +8635,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="167"/>
         <source>Subscription media file stream changed</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement mediefil stream ændret</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="169"/>
@@ -8695,12 +8695,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../ttseventsmodel.cpp" line="191"/>
         <source>File added</source>
-        <translation type="unfinished"></translation>
+        <translation>Fil tilføjet</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="193"/>
         <source>File removed</source>
-        <translation type="unfinished"></translation>
+        <translation>Fil fjernet</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="195"/>
@@ -8784,7 +8784,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.ui" line="30"/>
         <source>Basic Account Properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Grundlæggende Konto Egenskaber</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="36"/>
@@ -8905,7 +8905,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.ui" line="365"/>
         <source>Flood Protection</source>
-        <translation type="unfinished"></translation>
+        <translation>Flood Beskyttelse</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="371"/>
@@ -8915,12 +8915,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.ui" line="383"/>
         <source>Limit issued commands</source>
-        <translation type="unfinished"></translation>
+        <translation>Begræns udstedte kommandoer</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="57"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;OK</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="58"/>
@@ -8941,7 +8941,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../useraccountdlg.cpp" line="67"/>
         <location filename="../useraccountdlg.cpp" line="96"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Deaktiveret</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="97"/>
@@ -8951,7 +8951,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.cpp" line="98"/>
         <source>10 commands in 1 minute</source>
-        <translation type="unfinished"></translation>
+        <translation>10 kommandoer i 1 minut</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="99"/>
@@ -9006,12 +9006,12 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountdlg.cpp" line="197"/>
         <source>&amp;Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ja</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="198"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nej</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="201"/>
@@ -9054,37 +9054,37 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccounts.ui" line="70"/>
         <source>&amp;New User Account</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ny Brugerkonto</translation>
     </message>
     <message>
         <location filename="../useraccounts.ui" line="33"/>
         <source>User accounts</source>
-        <translation type="unfinished"></translation>
+        <translation>Brugerkonti</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="124"/>
         <source>&amp;Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ja</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="125"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Nej</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="171"/>
         <source>Sort By...</source>
-        <translation type="unfinished"></translation>
+        <translation>Sorter Efter...</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="172"/>
         <source>Ascending</source>
-        <translation type="unfinished"></translation>
+        <translation>Stigende</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="172"/>
         <source>Descending</source>
-        <translation type="unfinished"></translation>
+        <translation>Faldende</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="174"/>
@@ -9094,27 +9094,27 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsdlg.cpp" line="180"/>
         <source>User &amp;Type (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger &amp;Type (%1)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="186"/>
         <source>&amp;Channel (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Kanal (%1)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="192"/>
         <source>&amp;Modified (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Ændret (%1)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="198"/>
         <source>&amp;Last Login Time (%1)</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Sidste Login Tid (%1)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="203"/>
         <source>&amp;Create New User Account</source>
-        <translation type="unfinished"></translation>
+        <translation>&amp;Opret Ny Brugerkonto</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="204"/>
@@ -9172,7 +9172,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsmodel.cpp" line="41"/>
         <source>Last Login</source>
-        <translation type="unfinished"></translation>
+        <translation>Sidste Login</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="67"/>
@@ -9418,42 +9418,42 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsmodel.cpp" line="239"/>
         <source>See users in all channels</source>
-        <translation type="unfinished"></translation>
+        <translation>Se brugere i alle kanaler</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="241"/>
         <source>See hidden channels</source>
-        <translation type="unfinished"></translation>
+        <translation>Se skjulte kanaler</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="243"/>
         <source>Create/modify all channels</source>
-        <translation type="unfinished"></translation>
+        <translation>Opret/ændre alle kanaler</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="245"/>
         <source>Create temporary channels</source>
-        <translation type="unfinished"></translation>
+        <translation>Opret midlertidige kanaler</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="247"/>
         <source>Edit server properties</source>
-        <translation type="unfinished"></translation>
+        <translation>Rediger serveregenskaber</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="249"/>
         <source>Kick users off the server</source>
-        <translation type="unfinished"></translation>
+        <translation>Spark brugere ud af serveren</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="251"/>
         <source>Ban users from server</source>
-        <translation type="unfinished"></translation>
+        <translation>Bloker brugere fra serveren</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="253"/>
         <source>Move users between channels</source>
-        <translation type="unfinished"></translation>
+        <translation>Flyt brugere mellem kanaler</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="255"/>
@@ -9473,37 +9473,37 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../useraccountsmodel.cpp" line="261"/>
         <source>Record voice in all channels</source>
-        <translation type="unfinished"></translation>
+        <translation>Optag tale i alle kanaler</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="263"/>
         <source>Transmit voice data (microphone)</source>
-        <translation type="unfinished"></translation>
+        <translation>Transmitter taledata (mikrofon)</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="265"/>
         <source>Transmit video data (webcam)</source>
-        <translation type="unfinished"></translation>
+        <translation>Transmitter videodata (webcam)</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="267"/>
         <source>Transmit desktop sessions (shared desktop)</source>
-        <translation type="unfinished"></translation>
+        <translation>Transmitter skrivebordssessioner (delt skrivebord)</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="269"/>
         <source>Get remote access to desktop sessions</source>
-        <translation type="unfinished"></translation>
+        <translation>Få fjernadgang til skrivebordssessioner</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="271"/>
         <source>Stream audio files (wav, mp3 files)</source>
-        <translation type="unfinished"></translation>
+        <translation>Stream lydfiler (wav, mp3 filer)</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="273"/>
         <source>Stream video files (avi, mp4 files)</source>
-        <translation type="unfinished"></translation>
+        <translation>Stream videofiler (avi, mp4 filer)</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="279"/>
@@ -9534,13 +9534,13 @@ Delete the published user account to unregister your server.</source>
         <location filename="../useraccountsmodel.cpp" line="297"/>
         <location filename="../useraccountsmodel.cpp" line="299"/>
         <source>Enabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Aktiveret</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="297"/>
         <location filename="../useraccountsmodel.cpp" line="299"/>
         <source>Disabled</source>
-        <translation type="unfinished"></translation>
+        <translation>Deaktiveret</translation>
     </message>
 </context>
 <context>
@@ -9640,42 +9640,42 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../settings.h" line="441"/>
         <source>{user} has logged out from {server}</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} er logget ud fra {server}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="443"/>
         <source>{user} joined channel {channel}</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} indtrådte i kanal {channel}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="445"/>
         <source>{user} left channel {channel}</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} forlod kanal {channel}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="447"/>
         <source>{user} joined channel</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} indtrådte i kanal</translation>
     </message>
     <message>
         <location filename="../settings.h" line="449"/>
         <source>{user} left channel</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} forlod kanal</translation>
     </message>
     <message>
         <location filename="../settings.h" line="451"/>
         <source>Private message from {user}: {message}</source>
-        <translation type="unfinished"></translation>
+        <translation>Privat besked fra {user}: {message}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="453"/>
         <source>Private message sent: {message}</source>
-        <translation type="unfinished"></translation>
+        <translation>Privat besked sendt: {message}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="455"/>
         <source>{user} is typing...</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} skriver...</translation>
     </message>
     <message>
         <location filename="../settings.h" line="457"/>
@@ -9685,27 +9685,27 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../settings.h" line="459"/>
         <source>Channel message from {user}: {message}</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanalbesked fra {user}: {message}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="461"/>
         <source>Channel message sent: {message}</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanalbesked sendt: {message}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="463"/>
         <source>Broadcast message from {user}: {message}</source>
-        <translation type="unfinished"></translation>
+        <translation>Broadcast besked fra {user}: {message}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="465"/>
         <source>Broadcast message sent: {message}</source>
-        <translation type="unfinished"></translation>
+        <translation>Broadcast besked sendt: {message}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="467"/>
         <source>Subscription &quot;{type}&quot; {state} for {user}</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement &quot;{type}&quot; {state} for {user}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="469"/>
@@ -9801,7 +9801,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="67"/>
         <location filename="../utiltts.cpp" line="68"/>
         <source>Message content</source>
-        <translation type="unfinished"></translation>
+        <translation>Beskedindhold</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="60"/>
@@ -9820,7 +9820,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="62"/>
         <location filename="../utiltts.cpp" line="63"/>
         <source>User typing</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger skriver</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="62"/>
@@ -9859,7 +9859,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
         <source>User concerns by change</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger berørt af ændring</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="69"/>
@@ -9877,7 +9877,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
         <source>Subscription type</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnementstype</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="69"/>
@@ -9895,7 +9895,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
         <source>Subscription state</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnementstilstand</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="69"/>
@@ -9913,7 +9913,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
         <source>Subscription change</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnementsændring</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="69"/>
@@ -9940,7 +9940,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
         <source>Transmission type</source>
-        <translation type="unfinished"></translation>
+        <translation>Transmissionstype</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="83"/>
@@ -9949,7 +9949,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
         <source>Transmission state</source>
-        <translation type="unfinished"></translation>
+        <translation>Transmissionstilstand</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="83"/>
@@ -9958,13 +9958,13 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
         <source>Classroom transmission authorization change</source>
-        <translation type="unfinished"></translation>
+        <translation>Klasseværelse transmissionsautorisationsændring</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="88"/>
         <location filename="../utiltts.cpp" line="89"/>
         <source>File name</source>
-        <translation type="unfinished"></translation>
+        <translation>Filnavn</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="88"/>
@@ -9974,7 +9974,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../utiltts.cpp" line="88"/>
         <source>File size</source>
-        <translation type="unfinished"></translation>
+        <translation>Filstørrelse</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="88"/>
@@ -9997,37 +9997,37 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../settings.h" line="476"/>
         <source>{user} has logged in</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} er logget ind</translation>
     </message>
     <message>
         <location filename="../settings.h" line="478"/>
         <source>{user} has logged out</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} er logget ud</translation>
     </message>
     <message>
         <location filename="../settings.h" line="480"/>
         <source>{user} joined channel {channel}</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} indtrådte i kanal {channel}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="482"/>
         <source>{user} left channel {channel}</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} forlod kanal {channel}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="484"/>
         <source>{user} joined channel</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} indtrådte i kanal</translation>
     </message>
     <message>
         <location filename="../settings.h" line="486"/>
         <source>{user} left channel</source>
-        <translation type="unfinished"></translation>
+        <translation>{user} forlod kanal</translation>
     </message>
     <message>
         <location filename="../settings.h" line="488"/>
         <source>Subscription &quot;{type}&quot; {state} for {user}</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnement &quot;{type}&quot; {state} for {user}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="490"/>
@@ -10049,43 +10049,45 @@ Delete the published user account to unregister your server.</source>
         <location filename="../settings.h" line="501"/>
         <source>{date} &lt;{user}&gt;
 {content}</source>
-        <translation type="unfinished"></translation>
+        <translation>{date} &lt;{user}&gt;
+{content}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="499"/>
         <source>{date} &lt;{user}-&gt;BROADCAST&gt;
 {content}</source>
-        <translation type="unfinished"></translation>
+        <translation>{date} &lt;{user}-&gt;BROADCAST&gt;
+{content}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="503"/>
         <source>{date} * {content}</source>
-        <translation type="unfinished"></translation>
+        <translation>{date} * {content}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="505"/>
         <source>{date} Server Name: {server}</source>
-        <translation type="unfinished"></translation>
+        <translation>{date} Servernavn: {server}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="507"/>
         <source>{date} Message of the day: {MOTD}</source>
-        <translation type="unfinished"></translation>
+        <translation>{date} Dagens besked: {MOTD}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="509"/>
         <source>{date} Joined channel: {channelpath}</source>
-        <translation type="unfinished"></translation>
+        <translation>{date} Indtrådte i kanal: {channelpath}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="511"/>
         <source>Topic: {channeltopic}</source>
-        <translation type="unfinished"></translation>
+        <translation>Emne: {channeltopic}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="513"/>
         <source>Disk quota: {quota}</source>
-        <translation type="unfinished"></translation>
+        <translation>Diskkvote: {quota}</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="201"/>
@@ -10170,7 +10172,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="224"/>
         <location filename="../utilui.cpp" line="225"/>
         <source>User concerns by change</source>
-        <translation type="unfinished"></translation>
+        <translation>Bruger berørt af ændring</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="207"/>
@@ -10188,7 +10190,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="219"/>
         <location filename="../utilui.cpp" line="220"/>
         <source>Subscription type</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnementstype</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="207"/>
@@ -10206,7 +10208,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="219"/>
         <location filename="../utilui.cpp" line="220"/>
         <source>Subscription state</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnementstilstand</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="207"/>
@@ -10224,7 +10226,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="219"/>
         <location filename="../utilui.cpp" line="220"/>
         <source>Subscription change</source>
-        <translation type="unfinished"></translation>
+        <translation>Abonnementsændring</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="207"/>
@@ -10251,7 +10253,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="224"/>
         <location filename="../utilui.cpp" line="225"/>
         <source>Transmission type</source>
-        <translation type="unfinished"></translation>
+        <translation>Transmissionstype</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="221"/>
@@ -10260,7 +10262,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="224"/>
         <location filename="../utilui.cpp" line="225"/>
         <source>Transmission state</source>
-        <translation type="unfinished"></translation>
+        <translation>Transmissionstilstand</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="221"/>
@@ -10269,13 +10271,13 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="224"/>
         <location filename="../utilui.cpp" line="225"/>
         <source>Classroom transmission authorization change</source>
-        <translation type="unfinished"></translation>
+        <translation>Klasseværelse transmissionsautorisationsændring</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="226"/>
         <location filename="../utilui.cpp" line="227"/>
         <source>File name</source>
-        <translation type="unfinished"></translation>
+        <translation>Filnavn</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="226"/>
@@ -10285,7 +10287,7 @@ Delete the published user account to unregister your server.</source>
     <message>
         <location filename="../utilui.cpp" line="226"/>
         <source>File size</source>
-        <translation type="unfinished"></translation>
+        <translation>Filstørrelse</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="226"/>
@@ -10308,7 +10310,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="238"/>
         <location filename="../utilui.cpp" line="239"/>
         <source>Message date</source>
-        <translation type="unfinished"></translation>
+        <translation>Beskeddato</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="236"/>
@@ -10323,7 +10325,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="238"/>
         <location filename="../utilui.cpp" line="239"/>
         <source>Message content</source>
-        <translation type="unfinished"></translation>
+        <translation>Beskedindhold</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="240"/>
@@ -10332,7 +10334,7 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="243"/>
         <location filename="../utilui.cpp" line="244"/>
         <source>Date</source>
-        <translation type="unfinished"></translation>
+        <translation>Dato</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="240"/>
@@ -10349,28 +10351,28 @@ Delete the published user account to unregister your server.</source>
         <location filename="../utilui.cpp" line="243"/>
         <location filename="../utilui.cpp" line="244"/>
         <source>Channel Path</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanalsti</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="242"/>
         <location filename="../utilui.cpp" line="243"/>
         <location filename="../utilui.cpp" line="244"/>
         <source>Channel Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanalnavn</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="242"/>
         <location filename="../utilui.cpp" line="243"/>
         <location filename="../utilui.cpp" line="244"/>
         <source>Channel Topic</source>
-        <translation type="unfinished"></translation>
+        <translation>Kanaleemne</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="242"/>
         <location filename="../utilui.cpp" line="243"/>
         <location filename="../utilui.cpp" line="244"/>
         <source>Disk Quota</source>
-        <translation type="unfinished"></translation>
+        <translation>Diskkvote</translation>
     </message>
 </context>
 <context>
