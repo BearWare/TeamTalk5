@@ -1674,12 +1674,8 @@ namespace TeamTalkTest.NET
             Assert.AreEqual(chan.nDiskQuota, chan2.nDiskQuota);
             Assert.AreEqual(chan.audiocodec.nCodec, chan2.audiocodec.nCodec);
 
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication, "application");
-                Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity, "complexity");
-            }
+            Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication, "application");
+            Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity, "complexity");
             Assert.AreEqual(chan.audiocodec.opus.nChannels, chan2.audiocodec.opus.nChannels, "channels");
             Assert.AreEqual(chan.audiocodec.opus.nBitRate, chan2.audiocodec.opus.nBitRate, "bitrate");
             Assert.AreEqual(chan.audiocodec.opus.nTxIntervalMSec, chan2.audiocodec.opus.nTxIntervalMSec, "txinterval");
@@ -1716,12 +1712,8 @@ namespace TeamTalkTest.NET
             Assert.AreNotEqual(chan.nMaxUsers, chan2.nMaxUsers);
             Assert.AreNotEqual(chan.nDiskQuota, chan2.nDiskQuota);
             Assert.AreEqual(chan.audiocodec.nCodec, chan2.audiocodec.nCodec);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication);
-                Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity);
-            }
+            Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication);
+            Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity);
             Assert.AreEqual(chan.audiocodec.opus.nChannels, chan2.audiocodec.opus.nChannels);
             Assert.AreEqual(chan.audiocodec.opus.nBitRate, chan2.audiocodec.opus.nBitRate);
             Assert.AreEqual(chan.audiocodec.opus.nTxIntervalMSec, chan2.audiocodec.opus.nTxIntervalMSec);
@@ -1754,12 +1746,8 @@ namespace TeamTalkTest.NET
             Assert.AreNotEqual(chan.nMaxUsers, chan2.nMaxUsers);
             Assert.AreNotEqual(chan.nDiskQuota, chan2.nDiskQuota);
             Assert.AreEqual(chan.audiocodec.nCodec, chan2.audiocodec.nCodec);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication);
-                Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity);
-            }
+            Assert.AreEqual(chan.audiocodec.opus.nApplication, chan2.audiocodec.opus.nApplication);
+            Assert.AreEqual(chan.audiocodec.opus.nComplexity, chan2.audiocodec.opus.nComplexity);
             Assert.AreEqual(chan.audiocodec.opus.nChannels, chan2.audiocodec.opus.nChannels);
             Assert.AreEqual(chan.audiocodec.opus.nBitRate, chan2.audiocodec.opus.nBitRate);
             Assert.AreEqual(chan.audiocodec.opus.nTxIntervalMSec, chan2.audiocodec.opus.nTxIntervalMSec);
@@ -1909,12 +1897,7 @@ namespace TeamTalkTest.NET
             Assert.AreEqual(prop.szServerName, prop2.szServerName);
             Assert.AreEqual(prop.szServerVersion, prop2.szServerVersion);
             Assert.AreEqual(prop.szServerProtocolVersion, prop2.szServerProtocolVersion);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
-            }
-
+            Assert.AreEqual(prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
             Assert.AreEqual(prop.bAutoSave, prop2.bAutoSave);
             Assert.AreEqual(prop.szMOTDRaw, prop2.szMOTDRaw);
             Assert.AreEqual(prop.nMaxLoginAttempts, prop2.nMaxLoginAttempts);
@@ -1957,11 +1940,7 @@ namespace TeamTalkTest.NET
             Assert.AreEqual(prop.nMaxVoiceTxPerSecond, prop2.nMaxVoiceTxPerSecond);
             Assert.AreEqual(prop.nUserTimeout, prop2.nUserTimeout);
             Assert.AreEqual(prop.szServerName, prop2.szServerName);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
-            }
+            Assert.AreEqual(prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
 
             Assert.AreNotEqual(prop.szMOTD, prop2.szMOTD);
             Assert.AreNotEqual(prop.szServerProtocolVersion, prop2.szServerProtocolVersion);
@@ -1987,11 +1966,7 @@ namespace TeamTalkTest.NET
             Assert.AreEqual(org_prop.nMaxVoiceTxPerSecond, prop2.nMaxVoiceTxPerSecond);
             Assert.AreEqual(org_prop.nUserTimeout, prop2.nUserTimeout);
             Assert.AreEqual(org_prop.szServerName, prop2.szServerName);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // msg.DataToObject() is broken
-                Assert.AreEqual(org_prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
-            }
+            Assert.AreEqual(org_prop.nLoginDelayMSec, prop2.nLoginDelayMSec);
         }
 
         [TestMethod]
@@ -2622,12 +2597,8 @@ namespace TeamTalkTest.NET
             Assert.AreEqual(chan.audiocodec.speex_vbr.nBitRate, chan2.audiocodec.speex_vbr.nBitRate);
             Assert.AreEqual(chan.audiocodec.speex_vbr.nMaxBitRate, chan2.audiocodec.speex_vbr.nMaxBitRate);
             Assert.AreEqual(chan.audiocodec.speex_vbr.nQuality, chan2.audiocodec.speex_vbr.nQuality);
-            if (!SKIP_KNOWNBUGS)
-            {
-                // Bug: for some reason these are not aligned correctly
-                Assert.AreEqual(chan.audiocodec.speex_vbr.nTxIntervalMSec, chan2.audiocodec.speex_vbr.nTxIntervalMSec);
-                Assert.AreEqual(chan.audiocodec.speex_vbr.bStereoPlayback, chan2.audiocodec.speex_vbr.bStereoPlayback);
-            }
+            Assert.AreEqual(chan.audiocodec.speex_vbr.nTxIntervalMSec, chan2.audiocodec.speex_vbr.nTxIntervalMSec);
+            Assert.AreEqual(chan.audiocodec.speex_vbr.bStereoPlayback, chan2.audiocodec.speex_vbr.bStereoPlayback);
         }
 
         [TestMethod]
