@@ -108,7 +108,7 @@
 "BearWare.dk Web Login" = "BearWare.dk Web Login";
 
 /* weblogin event */
-"BearWare.dk Web Login failed to authenticate. Check BearWare.dk Web Login in Preferences" = "BearWare.dk Web Login failed to authenticate. Check BearWare.dk Web Login in Preferences";
+"BearWare.dk Web Login failed to authenticate. Check BearWare.dk Web Login in Preferences" = "BearWare.dk Web Login kunne ikke godkendes. Tjek BearWare.dk Web Login i Indstillinger";
 
 /* codec detail */
 "Bitrate" = "Overførselshastighed";
@@ -120,7 +120,7 @@
 "Bluetooth A2DP Playback" = "Bluetooth A2DP Playback";
 
 /* Sound Devices */
-"Bluetooth playback should use Advanced Audio Distribution Profile" = "Bluetooth playback should use Advanced Audio Distribution Profile";
+"Bluetooth playback should use Advanced Audio Distribution Profile" = "Bluetooth-afspilning bør bruge Advanced Audio Distribution Profile";
 
 /* text message type */
 "Broadcast message" = "Send Besked";
@@ -162,7 +162,7 @@
 "Check only if this server has enabled BearWare.dk Web Login" = "Vælg kun hvis server har BearWare.dk Web Login slået til";
 
 /* log entry */
-"Command failed: %@" = "Command failed: %@";
+"Command failed: %@" = "Kommando fejlede: %@";
 
 /* create channel */
 "Commands" = "Kommandoer";
@@ -171,7 +171,7 @@
 "Connect to server" = "Forbind til server";
 
 /* connect to a server */
-"Connect to Server" = "Connect to Server";
+"Connect to Server" = "Forbind til server";
 
 /* preferences
    server entry */
@@ -182,7 +182,7 @@
 "Connection lost" = "Mistet serverforbindelse";
 
 /* server entry */
-"Copy" = "Copy";
+"Copy" = "Kopier";
 
 /* server entry */
 "Country" = "Land";
@@ -225,7 +225,7 @@
 "Encrypted" = "Krypteret";
 
 /* serverlist */
-"Enter Join Code" = "Enter Join Code";
+"Enter Join Code" = "Indtast deltagelseskode";
 
 /* Dialog message */
 "Enter Password" = "Skriv Kodeord";
@@ -240,7 +240,7 @@
 "Exclusive Mode Toggled" = "Eksklusivtilstand valgt";
 
 /* connect to a server */
-"Failed to setup encryption" = "Failed to setup encryption";
+"Failed to setup encryption" = "Kunne ikke opsætte kryptering";
 
 /* preferences */
 "Female" = "Kvinde";
@@ -277,7 +277,7 @@
 "Join channel" = "Skift til kanal";
 
 /* server entry */
-"Join Code: %@" = "Join Code: %@";
+"Join Code: %@" = "Deltagelseskode: %@";
 
 /* preferences */
 "Join Root Channel" = "Skift til Rodkanalen";
@@ -324,7 +324,7 @@
 "Media file vs. voice volume" = "Mediefil versus talelydstyrke";
 
 /* accessibility label */
-"Message" = "Message";
+"Message" = "Besked";
 
 /* server entry */
 "Message of the Day" = "Dagens Besked";
@@ -387,7 +387,7 @@
 "No password" = "Intet kodeord";
 
 /* serverlist */
-"No server found" = "No server found";
+"No server found" = "Ingen server fundet";
 
 /* create channel */
 "No Voice Activation" = "Ingen taleaktivering";
@@ -443,7 +443,7 @@
 "Play sound when private text message is received" = "Afspil lyd når privat tekstbesked modtages";
 
 /* preferences */
-"Play sound when transmit ready in \"No Interruptions\" channel" = "Afspil lyd når transmit er parat i \"No Interruptions\" channel";
+"Play sound when transmit ready in \"No Interruptions\" channel" = "Afspil lyd når transmit er parat i \"Ingen afbrydelser\" kanal";
 
 /* preferences */
 "Play sound when user logs off to the server" = "Afspil lyd når bruger forlader server";
@@ -467,7 +467,7 @@
 "Preferences" = "Indstillinger";
 
 /* Sound Input */
-"Preferred" = "Preferred";
+"Preferred" = "Foretrukken";
 
 /* preferences */
 "Pressing Return-key sends text message" = "Trykkes enter sendes tekstbesked";
@@ -488,7 +488,7 @@
 "Public server" = "Offentlig server";
 
 /* accessibility label */
-"Push to Talk" = "Push to Talk";
+"Push to Talk" = "Tryk for at tale";
 
 /* preferences */
 "Push To Talk Lock" = "Tryk vil låse stemmetransmission";
@@ -548,10 +548,10 @@
 "Server List Entry" = "Serverlisteelement";
 
 /* server entry */
-"Server Status" = "Server Status";
+"Server Status" = "Serverstatus";
 
 /* preferences */
-"Show in Server List" = "Show in Server List";
+"Show in Server List" = "Vis i serverliste";
 
 /* preferences */
 "Show male or female icon" = "Vis mand eller kvinde ikon";
@@ -594,7 +594,7 @@
 "Speex Variable Bitrate Codec" = "Speex Variabel Bithastighed Codec";
 
 /* Text message view */
-"Status Event" = "Status Event";
+"Status Event" = "Statushændelse";
 
 /* codec detail
    create channel */
@@ -646,7 +646,7 @@
 "Turn off screen when holding phone near ear" = "Sluk for skærm når telefonen holdes tæt ved øret";
 
 /* serverlist */
-"Type Join Code" = "Type Join Code";
+"Type Join Code" = "Indtast deltagelseskode";
 
 /* text field hint
    text message */
@@ -656,7 +656,7 @@
 "UDP Port" = "UDP Port";
 
 /* serverlist */
-"Unofficial server" = "Unofficial server";
+"Unofficial server" = "Uofficiel server";
 
 /* preferences */
 "Use echo cancellation and automatic gain control" = "Brug ekkoundertrykkelse og automatisk lydstyrkeregulering";
@@ -668,10 +668,10 @@
 "User" = "Bruger";
 
 /* channel list */
-"User female" = "User female";
+"User female" = "Kvindelig bruger";
 
 /* accessibility label */
-"User ID" = "User ID";
+"User ID" = "Bruger-ID";
 
 /* preferences */
 "User Joins Channel" = "Ny bruger er i kanalen";
@@ -689,13 +689,13 @@
 "User logged in" = "Bruger loggede ind";
 
 /* preferences */
-"User Logged In" = "Bruger Loggede Ind";
+"User Logged In" = "Bruger loggede ind";
 
 /* preferences */
 "User logged out" = "Bruger loggede ud";
 
 /* preferences */
-"User Logged Out" = "User Loggede Ud";
+"User Logged Out" = "Bruger loggede ud";
 
 /* preferences
    user detail */
@@ -715,10 +715,10 @@
 "Users: %d, Country: %@" = "Brugere: %1$d, Land: %2$@";
 
 /* codec detail */
-"Variable Bitrate" = "Variable Bitrate";
+"Variable Bitrate" = "Variabel bithastighed";
 
 /* preferences */
-"Version Information" = "Version Information";
+"Version Information" = "Versionsinformation";
 
 /* channel list */
 "View" = "Vis";
