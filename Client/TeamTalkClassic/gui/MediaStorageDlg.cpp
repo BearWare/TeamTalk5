@@ -94,6 +94,8 @@ BOOL CMediaStorageDlg::OnInitDialog()
     CDialog::OnInitDialog();
 
     TRANSLATE(*this, IDD);
+    TRANSLATE(m_wndStart, IDS_MEDIASTORAGESTART, _T("&Start"));
+    TRANSLATE(*GetDlgItem(IDCLOSE), IDS_STOP, _T("S&top"));
 
     int i = m_wndAFF.AddString(LoadText(IDS_MEDIASTORAGEWAVEFORMAT, _T("Wave-format")));
     m_wndAFF.SetItemData(i, AFF_WAVE_FORMAT);

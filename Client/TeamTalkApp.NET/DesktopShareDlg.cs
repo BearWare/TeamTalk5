@@ -44,12 +44,13 @@ namespace TeamTalkApp.NET
         public DesktopShareDlg()
         {
             InitializeComponent();
+            Localization.Apply(this);
             this.CenterToScreen();
 
-            rgbmodeComboBox.Items.Add("8-bit colors");
-            rgbmodeComboBox.Items.Add("16-bit colors");
-            rgbmodeComboBox.Items.Add("24-bit colors");
-            rgbmodeComboBox.Items.Add("32-bit colors");
+            rgbmodeComboBox.Items.Add(Localization.Get("8-bit colors"));
+            rgbmodeComboBox.Items.Add(Localization.Get("16-bit colors"));
+            rgbmodeComboBox.Items.Add(Localization.Get("24-bit colors"));
+            rgbmodeComboBox.Items.Add(Localization.Get("32-bit colors"));
             rgbmodeComboBox.SelectedIndex = 3;
 
             intervalNumericUpDown.Value = (decimal)update_interval;

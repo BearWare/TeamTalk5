@@ -61,6 +61,7 @@ namespace TeamTalkApp.NET
             ttclient = tt;
             this.settings = settings;
             InitializeComponent();
+            Localization.Apply(this);
             this.CenterToScreen();
 
             dsoundRadioButton.Checked = settings.soundsystem == SoundSystem.SOUNDSYSTEM_DSOUND;
@@ -191,7 +192,7 @@ namespace TeamTalkApp.NET
                 soundloop = TeamTalkBase.StartSoundLoopbackTest(input.id, output.id, in_samplerate, 1, duplexCheckBox.Checked, spxdsp);
                 if (soundloop == IntPtr.Zero)
                 {
-                    MessageBox.Show("Failed to test selected device");
+                    MessageBox.Show(Localization.Get("Failed to test selected device"));
                     sndTestCheckBox.Checked = false;
                 }
             }
@@ -241,7 +242,7 @@ namespace TeamTalkApp.NET
             if (duplexCheckBox.Checked)
             {
                 if (!ttclient.InitSoundDuplexDevices(settings.sndinputid, settings.sndoutputid))
-                    MessageBox.Show("Failed to init sound devices");
+                    MessageBox.Show(Localization.Get("Failed to init sound devices"));
 
                 SpeexDSP spxdsp = new SpeexDSP(false);
                 ttclient.GetSoundInputPreprocess(ref spxdsp);
@@ -253,10 +254,10 @@ namespace TeamTalkApp.NET
             else
             {
                 if (!ttclient.InitSoundInputDevice(settings.sndinputid))
-                    MessageBox.Show("Failed to init sound input device");
+                    MessageBox.Show(Localization.Get("Failed to init sound input device"));
 
                 if (!ttclient.InitSoundOutputDevice(settings.sndoutputid))
-                    MessageBox.Show("Failed to init sound output device");
+                    MessageBox.Show(Localization.Get("Failed to init sound output device"));
             }
 
             if (wasapiRadioButton.Checked)
@@ -290,7 +291,7 @@ namespace TeamTalkApp.NET
                 if (!ttclient.Flags.HasFlag(ClientFlag.CLIENT_VIDEOCAPTURE_READY))
                 {
                     if(!ttclient.InitVideoCaptureDevice(settings.videoid, settings.capformat))
-                        MessageBox.Show("Failed to initialize video capture device");
+                        MessageBox.Show(Localization.Get("Failed to initialize video capture device"));
                 }
             }
 

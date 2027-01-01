@@ -144,12 +144,12 @@ public class ServerEntryActivity extends AppCompatActivity
                 try {
                     int port = Integer.parseInt(text);
                     if (port < MIN_PORT || port > MAX_PORT) {
-                        editText.setError("Port must be between " + MIN_PORT + " and " + MAX_PORT);
+                        editText.setError(editText.getContext().getString(R.string.err_port_range, MIN_PORT, MAX_PORT));
                     } else {
                         editText.setError(null);
                     }
                 } catch (NumberFormatException e) {
-                    editText.setError("Invalid port number");
+                    editText.setError(editText.getContext().getString(R.string.err_invalid_port));
                 }
             }
         }

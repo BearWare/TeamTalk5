@@ -63,6 +63,7 @@ namespace TeamTalkApp.NET
         public MainForm()
         {
             InitializeComponent();
+            Localization.Apply(this);
 
             /* Set license information before creating the client instance */
             //TeamTalk.SetLicenseInformation("", "");
@@ -150,7 +151,7 @@ namespace TeamTalkApp.NET
 
             connectToolStripMenuItem.Text =
                 ((flags & ClientFlag.CLIENT_CONNECTED) == ClientFlag.CLIENT_CONNECTED ||
-                (flags & ClientFlag.CLIENT_CONNECTING) == ClientFlag.CLIENT_CONNECTING) ? "Disconnect" : "Connect";
+                (flags & ClientFlag.CLIENT_CONNECTING) == ClientFlag.CLIENT_CONNECTING) ? Localization.Get("Disconnect") : Localization.Get("Connect");
 
             changeNicknameToolStripMenuItem.Enabled = flags.HasFlag(ClientFlag.CLIENT_AUTHORIZED);
             changeStatusModeToolStripMenuItem.Enabled = flags.HasFlag(ClientFlag.CLIENT_AUTHORIZED);
@@ -264,7 +265,7 @@ namespace TeamTalkApp.NET
 
         void ttclient_OnConnectionSuccess()
         {
-            AddStatusMessage("Connected to server");
+            AddStatusMessage(Localization.Get("Connected to server"));
 
             //the login dialog does its own comand error handling, so unregister event
             ttclient.OnCmdError -= ttclient_OnCmdError;
@@ -279,24 +280,24 @@ namespace TeamTalkApp.NET
 
         void ttclient_OnConnectionFailed()
         {
-            AddStatusMessage("Failed to connect");
+            AddStatusMessage(Localization.Get("Failed to connect"));
 
             //close connnection
             ttclient.Disconnect();
 
-            MessageBox.Show("Failed to connect");
+            MessageBox.Show(Localization.Get("Failed to connect"));
 
             UpdateControls();
         }
 
         void ttclient_OnConnectionLost()
         {
-            AddStatusMessage("Connection lost");
+            AddStatusMessage(Localization.Get("Connection lost"));
 
             //close connnection
             ttclient.Disconnect();
 
-            MessageBox.Show("Connection dropped");
+            MessageBox.Show(Localization.Get("Connection dropped"));
 
             UpdateControls();
         }
@@ -311,24 +312,24 @@ namespace TeamTalkApp.NET
 
         void ttclient_OnCmdError(int nCmdID, ClientErrorMsg clienterrormsg)
         {
-            MessageBox.Show(clienterrormsg.szErrorMsg, "Command Error");
+            MessageBox.Show(clienterrormsg.szErrorMsg, Localization.Get("Command Error"));
         }
 
         void ttclient_OnCmdMyselfLoggedOut()
         {
-            AddStatusMessage("Logged out of server");
+            AddStatusMessage(Localization.Get("Logged out of server"));
         }
 
         void ttclient_OnCmdMyselfLoggedIn(int nMyUserID, UserAccount useraccount)
         {
-            AddStatusMessage("Logged on to server successfully");
-            string s = String.Format("User account information\r\n" +
-                "Username: {0}\r\n" +
-                "UserType: {1}\r\n" +
-                "UserData: {2}\r\n" +
-                "UserRights: {3}\r\n" +
-                "Note: {4}\r\n" +
-                "Initial Channel: {5}\r\n",
+            AddStatusMessage(Localization.Get("Logged on to server successfully"));
+            string s = String.Format(Localization.Get("User account information\r\n") +
+                Localization.Get("Username: {0}\r\n") +
+                Localization.Get("UserType: {1}\r\n") +
+                Localization.Get("UserData: {2}\r\n") +
+                Localization.Get("UserRights: {3}\r\n") +
+                Localization.Get("Note: {4}\r\n") +
+                Localization.Get("Initial Channel: {5}\r\n"),
                 useraccount.szUsername,
                 useraccount.uUserType.ToString(),
                 useraccount.nUserData,
@@ -349,7 +350,7 @@ namespace TeamTalkApp.NET
         {
             //set default gain level for user (software gain volume)
             if (user.nChannelID == ttclient.GetMyChannelID())
-                AddStatusMessage(user.szNickname + " joined channel");
+                AddStatusMessage(user.szNickname + Localization.Get(" joined channel"));
 
             UpdateControls();
         }
@@ -357,7 +358,7 @@ namespace TeamTalkApp.NET
         void ttclient_OnCmdUserLeftChannel(User user)
         {
             if (user.nChannelID == ttclient.GetMyChannelID())
-                AddStatusMessage(user.szNickname + " left channel");
+                AddStatusMessage(user.szNickname + Localization.Get(" left channel"));
             UpdateControls();
 
             //if user has sent desktopinput ensure keys are released
@@ -397,7 +398,7 @@ namespace TeamTalkApp.NET
                         User user = new User();
                         if (ttclient.GetUser(textmessage.nFromUserID, ref user))
                         {
-                            MessageBox.Show("Broadcast message from " + user.szNickname + Environment.NewLine +
+                            MessageBox.Show(Localization.Get("Broadcast message from ") + user.szNickname + Environment.NewLine +
                                             textmessage.szMessage);
                         }
                     }
@@ -427,7 +428,7 @@ namespace TeamTalkApp.NET
 
         void ttclient_OnInternalError(ClientErrorMsg clienterrormsg)
         {
-            MessageBox.Show(clienterrormsg.szErrorMsg, "Internal Error");
+            MessageBox.Show(clienterrormsg.szErrorMsg, Localization.Get("Internal Error"));
         }
 
         void ttclient_OnHotKeyToggle(int nHotKeyID, bool bActive)
@@ -499,16 +500,16 @@ namespace TeamTalkApp.NET
             switch (mediafileinfo.nStatus)
             {
                 case MediaFileStatus.MFS_STARTED :
-                    AddStatusMessage("Start audio file for " + user.szNickname);
+                    AddStatusMessage(Localization.Get("Start audio file for ") + user.szNickname);
                     break;
                 case MediaFileStatus.MFS_FINISHED:
-                    AddStatusMessage("Finished audio file for " + user.szNickname);
+                    AddStatusMessage(Localization.Get("Finished audio file for ") + user.szNickname);
                     break;
                 case MediaFileStatus.MFS_ERROR:
-                    AddStatusMessage("Error writing audio file for " + user.szNickname);
+                    AddStatusMessage(Localization.Get("Error writing audio file for ") + user.szNickname);
                     break;
                 case MediaFileStatus.MFS_ABORTED:
-                    AddStatusMessage("Aborted audio file for " + user.szNickname);
+                    AddStatusMessage(Localization.Get("Aborted audio file for ") + user.szNickname);
                     break;
             }
         }
@@ -555,10 +556,10 @@ namespace TeamTalkApp.NET
             {
                 if ((flags & ClientFlag.CLIENT_SNDINPUT_READY) != ClientFlag.CLIENT_SNDINPUT_READY &&
                     !ttclient.InitSoundInputDevice(settings.sndinputid))
-                    MessageBox.Show("Failed to initialize sound input device");
+                    MessageBox.Show(Localization.Get("Failed to initialize sound input device"));
                 if ((flags & ClientFlag.CLIENT_SNDOUTPUT_READY) != ClientFlag.CLIENT_SNDOUTPUT_READY &&
                     !ttclient.InitSoundOutputDevice(settings.sndoutputid))
-                    MessageBox.Show("Failed to initialize sound output device");
+                    MessageBox.Show(Localization.Get("Failed to initialize sound output device"));
             }
             UpdateControls();
         }
@@ -585,7 +586,7 @@ namespace TeamTalkApp.NET
                 return;
             string passwd = "";
             if (chan.bPassword)
-                passwd = InputBox.Get("Join channel", "Password");
+                passwd = InputBox.Get(Localization.Get("Join channel"), Localization.Get("Password"));
             ttclient.DoJoinChannelByID(channelid, passwd);
         }
 
@@ -676,7 +677,7 @@ namespace TeamTalkApp.NET
             int channelid = channels.GetSelectedChannel();
             string name = "";
             ttclient.GetChannelPath(channelid, ref name);
-            if (MessageBox.Show("Delete channel: " + name, "Delete Channel", MessageBoxButtons.YesNo) == DialogResult.Yes)
+            if (MessageBox.Show(Localization.Get("Delete channel: ") + name, Localization.Get("Delete Channel"), MessageBoxButtons.YesNo) == DialogResult.Yes)
                 ttclient.DoRemoveChannel(channelid);
         }
 
@@ -733,13 +734,13 @@ namespace TeamTalkApp.NET
 
         private void changeNicknameToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            string nickname = InputBox.Get("Change Nickname", "Nickname");
+            string nickname = InputBox.Get(Localization.Get("Change Nickname"), Localization.Get("Nickname"));
             ttclient.DoChangeNickname(nickname);
         }
 
         private void changeStatusModeToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            string msg = InputBox.Get("Change Status Mode", "Status Message");
+            string msg = InputBox.Get(Localization.Get("Change Status Mode"), Localization.Get("Status Message"));
             ttclient.DoChangeStatus(0, msg);
         }
 
@@ -908,7 +909,7 @@ namespace TeamTalkApp.NET
             //toolStripStatusLabel1.Text = String.Format("RX: {0:F} TX: {1:F} VoiceRX: {2:F} VoiceTX {3:F} VideoRX {4:F} VideoTX {5:F}",
             //                totalrx, totaltx, voicerx, voicetx, videorx, videotx);
 
-            toolStripStatusLabel1.Text = String.Format("RX/TX Total: {0:F}/{1:F} Voice: {2:F}/{3:F} Video: {4:F}/{5:F} Desktop: {4:F}/{5:F} Media Files: {6:F}/{7:F} in KBytes",
+            toolStripStatusLabel1.Text = String.Format(Localization.Get("RX/TX Total: {0:F}/{1:F} Voice: {2:F}/{3:F} Video: {4:F}/{5:F} Desktop: {6:F}/{7:F} Media Files: {8:F}/{9:F} in KBytes"),
                             totalrx, totaltx, voicerx, voicetx, videorx, videotx, desktoprx, desktoptx, mediafilerx, mediafiletx);
         }
 
@@ -957,7 +958,7 @@ namespace TeamTalkApp.NET
             Channel chan = new Channel();
             if (!ttclient.GetChannel(ttclient.ChannelID, ref chan))
             {
-                MessageBox.Show("Must be in a channel to start muxed audio recording");
+                MessageBox.Show(Localization.Get("Must be in a channel to start muxed audio recording"));
                 return;
             }
 
@@ -981,9 +982,9 @@ namespace TeamTalkApp.NET
             }
             string filename = settings.audiofolder + "\\" + timestamp + " Conference" + extension;
             if (!ttclient.StartRecordingMuxedAudioFile(chan.audiocodec, filename, settings.aff))
-                MessageBox.Show("Failed to create muxed audio file: " + filename);
+                MessageBox.Show(Localization.Get("Failed to create muxed audio file: ") + filename);
             else
-                AddStatusMessage("Recording to " + filename);
+                AddStatusMessage(Localization.Get("Recording to ") + filename);
         }
 
         List<ToolStripItem> contextmenuitems = new List<ToolStripItem>();
@@ -1024,7 +1025,7 @@ namespace TeamTalkApp.NET
             msg.nFromUserID = ttclient.GetMyUserID();
             msg.szFromUsername = ""; //not required
             msg.nToUserID = 0;
-            msg.szMessage = InputBox.Get("Broadcast message", "Message");
+            msg.szMessage = InputBox.Get(Localization.Get("Broadcast message"), Localization.Get("Message"));
             msg.bMore = false;
             ttclient.DoTextMessage(msg);
         }
@@ -1091,7 +1092,7 @@ namespace TeamTalkApp.NET
             }
             else
             {
-                MessageBox.Show("Video device hasn't been configured in Preferences");
+                MessageBox.Show(Localization.Get("Video device hasn't been configured in Preferences"));
                 vidtxCheckBox.Checked = false;
             }
             UpdateControls();
@@ -1141,7 +1142,7 @@ namespace TeamTalkApp.NET
                 {
                     if (chan.GetTransmitStreamTypes(user.nUserID) == StreamType.STREAMTYPE_NONE &&
                         chan.GetTransmitUserCount() >= TeamTalkBase.TT_TRANSMITUSERS_MAX)
-                        MessageBox.Show("Maximum users to transmit is " + TeamTalkBase.TT_TRANSMITUSERS_MAX.ToString());
+                        MessageBox.Show(Localization.Get("Maximum users to transmit is ") + TeamTalkBase.TT_TRANSMITUSERS_MAX.ToString());
                     else
                         chan.AddTransmitUser(user.nUserID, StreamType.STREAMTYPE_VOICE);
                 }
@@ -1163,7 +1164,7 @@ namespace TeamTalkApp.NET
                 {
                     if (chan.GetTransmitStreamTypes(user.nUserID) == StreamType.STREAMTYPE_NONE &&
                         chan.GetTransmitUserCount() >= TeamTalkBase.TT_TRANSMITUSERS_MAX)
-                        MessageBox.Show("Maximum users to transmit is " + TeamTalkBase.TT_TRANSMITUSERS_MAX.ToString());
+                        MessageBox.Show(Localization.Get("Maximum users to transmit is ") + TeamTalkBase.TT_TRANSMITUSERS_MAX.ToString());
                     else
                         chan.AddTransmitUser(user.nUserID, StreamType.STREAMTYPE_VIDEOCAPTURE);
                 }
@@ -1251,7 +1252,7 @@ namespace TeamTalkApp.NET
                 }
             }
             else
-                MessageBox.Show("Failed to send shared window", "Desktop Sharing Error");
+                MessageBox.Show(Localization.Get("Failed to send shared window"), Localization.Get("Desktop Sharing Error"));
 
             UpdateControls();
         }
@@ -1298,16 +1299,16 @@ namespace TeamTalkApp.NET
             switch (mediafileinfo.nStatus)
             {
                 case MediaFileStatus.MFS_ABORTED:
-                    AddStatusMessage("Aborted media file stream to channel");
+                    AddStatusMessage(Localization.Get("Aborted media file stream to channel"));
                     break;
                 case MediaFileStatus.MFS_ERROR:
-                    AddStatusMessage("Error in media file stream to channel");
+                    AddStatusMessage(Localization.Get("Error in media file stream to channel"));
                     break;
                 case MediaFileStatus.MFS_FINISHED:
-                    AddStatusMessage("Finished media file stream to channel");
+                    AddStatusMessage(Localization.Get("Finished media file stream to channel"));
                     break;
                 case MediaFileStatus.MFS_STARTED:
-                    AddStatusMessage("Started media file stream to channel");
+                    AddStatusMessage(Localization.Get("Started media file stream to channel"));
                     break;
             }
             streamMediaFileToChannelToolStripMenuItem.Checked = mediafileinfo.nStatus == MediaFileStatus.MFS_STARTED;

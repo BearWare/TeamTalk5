@@ -61,13 +61,14 @@ namespace TeamTalkApp.NET
             del_cmdid = 0;
 
             InitializeComponent();
+            Localization.Apply(this);
             this.CenterToScreen();
 
-            listView1.Columns.Add("Username");
-            listView1.Columns.Add("Password");
-            listView1.Columns.Add("User Type");
-            listView1.Columns.Add("UserData");
-            listView1.Columns.Add("Note");
+            listView1.Columns.Add(Localization.Get("Username"));
+            listView1.Columns.Add(Localization.Get("Password"));
+            listView1.Columns.Add(Localization.Get("User Type"));
+            listView1.Columns.Add(Localization.Get("UserData"));
+            listView1.Columns.Add(Localization.Get("Note"));
 
             Channel[] channels;
             if (ttclient.GetServerChannels(out channels))
@@ -326,7 +327,7 @@ namespace TeamTalkApp.NET
             ListViewItem item = new ListViewItem();
             item.Text = account.szUsername;
             item.SubItems.Add(account.szPassword);
-            item.SubItems.Add((account.uUserType & UserType.USERTYPE_ADMIN) == UserType.USERTYPE_ADMIN ? "Admin" : "Default");
+            item.SubItems.Add((account.uUserType & UserType.USERTYPE_ADMIN) == UserType.USERTYPE_ADMIN ? Localization.Get("Admin") : Localization.Get("Default"));
             item.SubItems.Add(account.nUserData.ToString());
             item.SubItems.Add(account.szNote);
             listView1.Items.Add(item);

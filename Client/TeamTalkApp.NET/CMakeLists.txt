@@ -74,6 +74,7 @@ set (APP_SOURCES
   
   ChannelsView.cs
   FilesView.cs
+  Localization.cs
   Program.cs
   UsersView.cs
   Util.cs

@@ -41,6 +41,7 @@ namespace TeamTalkApp.NET
         {
             this.ttclient = ttclient;
             InitializeComponent();
+            Localization.Apply(this);
         }
 
         private void openButton_Click(object sender, EventArgs e)
@@ -48,7 +49,7 @@ namespace TeamTalkApp.NET
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
 
             openFileDialog1.RestoreDirectory = true;
-            openFileDialog1.Filter = "All files (*.*)|*.*";
+            openFileDialog1.Filter = Localization.Get("All files (*.*)|*.*");
             if (openFileDialog1.ShowDialog() != DialogResult.OK)
                 return;
 
@@ -58,9 +59,9 @@ namespace TeamTalkApp.NET
             {
                 if (info.audioFmt.nAudioFmt != AudioFileFormat.AFF_NONE)
                     audioLabel.Text = String.Format("{0} Hz, {1}", info.audioFmt.nSampleRate,
-                    (info.audioFmt.nChannels == 1 ? "Mono" : "Stereo"));
+                    (info.audioFmt.nChannels == 1 ? Localization.Get("Mono") : Localization.Get("Stereo")));
                 else
-                    audioLabel.Text = "Unknown";
+                    audioLabel.Text = Localization.Get("Unknown");
 
                 if (info.videoFmt.picFourCC != FourCC.FOURCC_NONE)
                 {
@@ -68,7 +69,7 @@ namespace TeamTalkApp.NET
                         info.videoFmt.nWidth, info.videoFmt.nHeight, info.videoFmt.nFPS_Numerator);
                 }
                 else
-                    videoLabel.Text = "Unknown";
+                    videoLabel.Text = Localization.Get("Unknown");
             }
             else
             {
@@ -88,7 +89,7 @@ namespace TeamTalkApp.NET
             }
             if (!ttclient.StartStreamingMediaFileToChannel(textBox1.Text,
                                                            vid))
-                MessageBox.Show("Failed to stream media file. Ensure media file can be played in WMP!");
+                MessageBox.Show(Localization.Get("Failed to stream media file. Ensure media file can be played in WMP!"));
         }
     }
 }

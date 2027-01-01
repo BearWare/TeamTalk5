@@ -40,10 +40,10 @@ namespace TeamTalkApp.NET
             this.ttclient = tt;
             this.listview = list;
 
-            listview.Columns.Add("File ID");
-            listview.Columns.Add("Filename");
-            listview.Columns.Add("Size");
-            listview.Columns.Add("Owner");
+            listview.Columns.Add(Localization.Get("File ID"));
+            listview.Columns.Add(Localization.Get("Filename"));
+            listview.Columns.Add(Localization.Get("Size"));
+            listview.Columns.Add(Localization.Get("Owner"));
 
             ttclient.OnCmdFileNew += new TeamTalkBase.FileUpdate(ttclient_OnCmdFileNew);
             ttclient.OnCmdFileRemove += new TeamTalkBase.FileUpdate(ttclient_OnCmdFileRemove);

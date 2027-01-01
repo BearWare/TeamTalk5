@@ -59,6 +59,7 @@ namespace TeamTalkApp.NET
             this.dlgtype = dlgtype;
 
             InitializeComponent();
+            Localization.Apply(this);
 
             if (channelid > 0 && ttclient.GetChannel(channelid, ref chan))
             {
@@ -254,12 +255,12 @@ namespace TeamTalkApp.NET
             {
                 case ChannelDlgType.JOIN_CHANNEL :
                     if(ttclient.DoJoinChannel(chan)<0)
-                        MessageBox.Show("Unable to join channel", "Join Channel");
+                        MessageBox.Show(Localization.Get("Unable to join channel"), Localization.Get("Join Channel"));
                     //else wait for OnCmdChannelNew event
                     break;
                 case ChannelDlgType.CREATE_CHANNEL :
                     if(ttclient.DoMakeChannel(chan)<0)
-                        MessageBox.Show("Unable to create channel", "Create Channel");
+                        MessageBox.Show(Localization.Get("Unable to create channel"), Localization.Get("Create Channel"));
                     //else wait for OnCmdChannelNew event
                     break;
                 case ChannelDlgType.UPDATE_CHANNEL :
@@ -289,7 +290,7 @@ namespace TeamTalkApp.NET
                         chan.uChannelType &= ~ChannelType.CHANNEL_NO_RECORDING;
 
                     if (ttclient.DoUpdateChannel(chan) < 0)
-                        MessageBox.Show("Unable to update channel", "Update Channel");
+                        MessageBox.Show(Localization.Get("Unable to update channel"), Localization.Get("Update Channel"));
                     break;
             }
         }

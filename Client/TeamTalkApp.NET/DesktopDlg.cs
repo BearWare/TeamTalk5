@@ -47,6 +47,7 @@ namespace TeamTalkApp.NET
             this.userid = userid;
 
             InitializeComponent();
+            Localization.Apply(this);
             this.CenterToScreen();
             
             ttclient.OnUserDesktopWindow += new TeamTalkBase.NewDesktopWindow(ttclient_OnUserDesktopWindow);
@@ -56,7 +57,7 @@ namespace TeamTalkApp.NET
         {
             if (unsubscribe_cmdid == 0)
             {
-                if (MessageBox.Show("Do you wish to stop receiving desktops from this user?", "Close Desktop",
+                if (MessageBox.Show(Localization.Get("Do you wish to stop receiving desktops from this user?"), Localization.Get("Close Desktop"),
                     MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     //we wait for the server to repond to us that we'll no 

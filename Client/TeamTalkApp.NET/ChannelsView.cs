@@ -147,7 +147,7 @@ namespace TeamTalkApp.NET
                 User user = new User();
                 if (ttclient.GetUser((int)userNode.Tag, ref user))
                 {
-                    userNode.Text = String.Format("{0} [Voice={1}, Video={2}, Desktop={3}, MediaFile={4}]",
+                    userNode.Text = String.Format(Localization.Get("{0} [Voice={1}, Video={2}, Desktop={3}, MediaFile={4}]"),
                         user.szNickname,
                         chan.GetTransmitStreamTypes(user.nUserID).HasFlag(StreamType.STREAMTYPE_VOICE),
                         chan.GetTransmitStreamTypes(user.nUserID).HasFlag(StreamType.STREAMTYPE_VIDEOCAPTURE),

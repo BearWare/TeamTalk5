@@ -48,6 +48,7 @@ namespace TeamTalkApp.NET
             ttclient = tt;
             this.settings = settings;
             InitializeComponent();
+            Localization.Apply(this);
 
             ipaddrComboBox.Text = settings.server.ipaddr;
             tcpportNumericUpDown.Value = settings.server.tcpport;
@@ -68,7 +69,7 @@ namespace TeamTalkApp.NET
              */
             if (!ttclient.ConnectEx(ipaddrComboBox.Text, (int)tcpportNumericUpDown.Value,
                             (int)udpportNumericUpDown.Value, "", 0, 0, settings.server.encrypted))
-                MessageBox.Show("Failed to connect");
+                MessageBox.Show(Localization.Get("Failed to connect"));
         }
 
         private void ConnectDlg_Load(object sender, EventArgs e)

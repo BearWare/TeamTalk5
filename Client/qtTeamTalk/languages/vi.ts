@@ -84,7 +84,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../aboutdlg.cpp" line="31"/>
         <source>Compiled on %1 using Qt %2 (Qt %3 used by this instance).</source>
-        <translation>Được biên dịch vào %1 sử dụng Qt %2 (Qt %3 được sử dụng bởi phiên bản này).</translation>
+        <translation>Biên dịch ngày %1 bằng Qt %2 (đang chạy với Qt %3).</translation>
     </message>
     <message>
         <location filename="../aboutdlg.cpp" line="32"/>
@@ -112,7 +112,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="42"/>
         <source>Automatic Gain Control (AGC)</source>
-        <translation>Tự động điều chỉnh (AGC)</translation>
+        <translation>Tự động điều chỉnh độ khuếch đại (AGC)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="50"/>
@@ -128,22 +128,22 @@ p, li { white-space: pre-wrap; }
         <location filename="../audiopreprocessor.ui" line="81"/>
         <location filename="../audiopreprocessor.ui" line="202"/>
         <source>Gain Level</source>
-        <translation>Gain Level</translation>
+        <translation>Mức khuếch đại</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="94"/>
         <source>Max Gain dB</source>
-        <translation>Max Gain dB</translation>
+        <translation>Độ khuếch đại tối đa (dB)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="111"/>
         <source>Max Gain Increase Per Sec (dB)</source>
-        <translation>Max Gain Increase Per Sec (dB)</translation>
+        <translation>Mức tăng độ khuếch đại tối đa mỗi giây (dB)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="128"/>
         <source>Max Gain Decrease Per Sec (dB)</source>
-        <translation>Max Gain Decrease Per Sec (dB)</translation>
+        <translation>Mức giảm độ khuếch đại tối đa mỗi giây (dB)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="146"/>
@@ -158,12 +158,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessor.ui" line="178"/>
         <source>Max Attenuation of noise (dB)</source>
-        <translation>Tối đa hóa khả năng giảm tiếng ồn (dB)</translation>
+        <translation>Mức giảm tiếng ồn tối đa (dB)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="219"/>
         <source>&amp;Default</source>
-        <translation>Mặc định</translation>
+        <translation>Mặc định (&amp;D)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessor.ui" line="230"/>
@@ -178,17 +178,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../audiopreprocessordlg.cpp" line="26"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessordlg.cpp" line="27"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../audiopreprocessordlg.cpp" line="51"/>
         <source>No Audio Preprocessor</source>
-        <translation>Không có Bộ xử lý âm thanh</translation>
+        <translation>Không xử lý trước âm thanh</translation>
     </message>
     <message>
         <location filename="../audiopreprocessordlg.cpp" line="69"/>
@@ -212,12 +212,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusersdlg.cpp" line="219"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="220"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="269"/>
@@ -282,7 +282,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusers.ui" line="31"/>
         <source>Search an Username or IP-Address</source>
-        <translation>Tìm kiếm Tên người dùng hoặc Địa chỉ IP</translation>
+        <translation>Tìm tên người dùng hoặc địa chỉ IP</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="44"/>
@@ -322,17 +322,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusers.ui" line="153"/>
         <source>Put back to banned users</source>
-        <translation>&quot;Đưa lại vào danh sách người dùng bị chặn</translation>
+        <translation>Đưa lại vào danh sách người dùng bị chặn</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="178"/>
         <source>Unbanned Users</source>
-        <translation>Bỏ chặn người dùng</translation>
+        <translation>Người dùng đã được bỏ chặn</translation>
     </message>
     <message>
         <location filename="../bannedusers.ui" line="189"/>
         <source>Unbanned users</source>
-        <translation>Bỏ chặn người dùng</translation>
+        <translation>Người dùng đã được bỏ chặn</translation>
     </message>
 </context>
 <context>
@@ -341,7 +341,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../bannedusersdlg.cpp" line="58"/>
         <source>Nickname</source>
         <translatorcomment>	</translatorcomment>
-        <translation>Tên hiển thị</translation>
+        <translation>Biệt danh</translation>
     </message>
     <message>
         <location filename="../bannedusersdlg.cpp" line="59"/>
@@ -392,7 +392,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bannedusersdlg.cpp" line="96"/>
         <source>,Channel</source>
-        <translation>Kênh</translation>
+        <translation>,Kênh</translation>
     </message>
 </context>
 <context>
@@ -415,12 +415,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bearwarelogindlg.ui" line="51"/>
         <source>C&amp;reate</source>
-        <translation>Tạo</translation>
+        <translation>Tạo (&amp;R)</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.ui" line="76"/>
         <source>Authentication</source>
-        <translation>xác thực</translation>
+        <translation>Xác thực</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.ui" line="84"/>
@@ -435,12 +435,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../bearwarelogindlg.cpp" line="42"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.cpp" line="43"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../bearwarelogindlg.cpp" line="107"/>
@@ -478,17 +478,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../changestatusdlg.cpp" line="31"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../changestatusdlg.cpp" line="32"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../changestatusdlg.cpp" line="33"/>
         <source>Available</source>
-        <translation>Trực tuyến</translation>
+        <translation>Sẵn sàng</translation>
     </message>
     <message>
         <location filename="../changestatusdlg.cpp" line="34"/>
@@ -498,13 +498,13 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../changestatusdlg.cpp" line="35"/>
         <source>Question</source>
-        <translation>Câu hỏi</translation>
+        <translation>Có câu hỏi</translation>
     </message>
     <message>
         <location filename="../changestatusdlg.cpp" line="43"/>
         <source>Available</source>
         <comment>For female</comment>
-        <translation>Trực tuyến</translation>
+        <translation>Sẵn sàng</translation>
     </message>
     <message>
         <location filename="../changestatusdlg.cpp" line="44"/>
@@ -548,17 +548,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="100"/>
         <source>Operator password</source>
-        <translation>Mật khẩu người quản lý</translation>
+        <translation>Mật khẩu quản trị viên kênh</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="120"/>
         <source>Max users</source>
-        <translation>Người dùng tối đa</translation>
+        <translation>Số người dùng tối đa</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="146"/>
         <source>Disk quota</source>
-        <translation>Hạn mức ổ đĩa</translation>
+        <translation>Hạn mức dung lượng</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="162"/>
@@ -573,12 +573,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="181"/>
         <source>Permanent channel (stored on server)</source>
-        <translation>Kênh vĩnh viễn (được lưu trên máy chủ)</translation>
+        <translation>Kênh vĩnh viễn (lưu trên máy chủ)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="190"/>
         <source>No interruptions (no simultaneous voice transmission)</source>
-        <translation>Không bị gián đoạn (không truyền giọng nói đồng thời)</translation>
+        <translation>Không ngắt lời (mỗi lần chỉ một người được nói)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="197"/>
@@ -593,44 +593,44 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="209"/>
         <source>Classroom (operator-controlled transmissions)</source>
-        <translation>Lớp học (truyền tải được điều khiển bởi người quản lý)</translation>
+        <translation>Lớp học (quản trị viên kênh kiểm soát quyền truyền)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="216"/>
         <source>Operator receive only (only operator see and hear users)</source>
-        <translation>Chỉ người quản lý nhận (chỉ người quản lý nhìn và nghe thấy người dùng)</translation>
+        <translation>Chỉ quản trị viên kênh được nhận (chỉ họ mới thấy và nghe được người dùng)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="223"/>
         <source>No voice activation (only Push-to-Talk allowed)</source>
-        <translation>Không kích hoạt bằng giọng nói (chỉ cho phép nhấn dữ để nói)</translation>
+        <translation>Không kích hoạt bằng giọng nói (chỉ cho phép giữ để nói)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="230"/>
         <source>No audio recording allowed (save to disk not allowed)</source>
-        <translation>Không cho phép ghi âm (không cho phép lưu vào ổ đĩa)</translation>
+        <translation>Không cho phép ghi âm hoặc lưu âm thanh vào ổ đĩa</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="237"/>
         <source>Hidden channel (invisible and only known by name)</source>
-        <translation>Kênh ẩn (ẩn và chỉ được biết tên)</translation>
+        <translation>Kênh ẩn (cần biết tên kênh để tham gia)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="251"/>
         <source>Audio Codec</source>
-        <translation>Audio Codec</translation>
+        <translation>Bộ mã hóa âm thanh</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="259"/>
         <source>Codec type</source>
-        <translation>Loại mã hóa</translation>
+        <translation>Loại bộ mã hóa</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="289"/>
         <location filename="../channel.ui" line="426"/>
         <location filename="../channel.ui" line="636"/>
         <source>Sample rate</source>
-        <translation>Sample rate</translation>
+        <translation>Tần số lấy mẫu</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="304"/>
@@ -657,7 +657,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../channel.ui" line="568"/>
         <location filename="../channel.ui" line="766"/>
         <source> msec</source>
-        <translation> mili giây</translation>
+        <translation> ms</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="512"/>
@@ -672,23 +672,23 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="799"/>
         <source>msec</source>
-        <translation>giây</translation>
+        <translation>ms</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="500"/>
         <source>Max bitrate</source>
-        <translation>bitrate tối đa</translation>
+        <translation>Tốc độ bit tối đa</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="546"/>
         <location filename="../channel.ui" line="744"/>
         <source>Ignore silence (DTX)</source>
-        <translation>Bỏ qua im lặng (DTX)</translation>
+        <translation>Bỏ qua khoảng lặng (DTX)</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="606"/>
         <source>Application</source>
-        <translation>Application</translation>
+        <translation>Ứng dụng</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="673"/>
@@ -698,17 +698,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="703"/>
         <source>Bitrate</source>
-        <translation>Bitrate</translation>
+        <translation>Tốc độ bit</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="735"/>
         <source>Variable bitrate</source>
-        <translation>Variable bitrate</translation>
+        <translation>Tốc độ bit biến đổi</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="786"/>
         <source>Frame size</source>
-        <translation>Kích thước khung hình</translation>
+        <translation>Kích thước khung âm thanh</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="815"/>
@@ -733,17 +733,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="871"/>
         <source>Stream Timeout Timer</source>
-        <translation>Hẹn giờ phát</translation>
+        <translation>Giới hạn thời gian truyền</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="877"/>
         <source>Voice stream max duration</source>
-        <translation>Thời lượng tối đa của truyền giọng nói</translation>
+        <translation>Thời lượng truyền giọng nói tối đa</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="887"/>
         <source>Media file stream max duration</source>
-        <translation>Thời lượng tối đa của phát tệp phương tiện</translation>
+        <translation>Thời lượng phát tệp phương tiện tối đa</translation>
     </message>
     <message>
         <location filename="../channel.ui" line="897"/>
@@ -754,19 +754,19 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channel.ui" line="952"/>
         <source>&amp;Join channel on exit</source>
-        <translation>Tham gia kênh khi thoát</translation>
+        <translation>Tham gia kênh khi thoát (&amp;J)</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="38"/>
         <location filename="../channeldlg.cpp" line="476"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="39"/>
         <location filename="../channeldlg.cpp" line="477"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="94"/>
@@ -776,12 +776,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="114"/>
         <source>Mono</source>
-        <translation>Mono</translation>
+        <translation>Đơn âm</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="115"/>
         <source>Stereo</source>
-        <translation>Stereo</translation>
+        <translation>Âm thanh nổi</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="116"/>
@@ -791,7 +791,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="117"/>
         <source>Music</source>
-        <translation>Music</translation>
+        <translation>Âm nhạc</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="171"/>
@@ -811,12 +811,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="189"/>
         <source>Modify root channel</source>
-        <translation>Sửa đổi kênh root</translation>
+        <translation>Chỉnh sửa kênh gốc</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="191"/>
         <source>Modify channel %1</source>
-        <translation>sửa đổi kênh %1</translation>
+        <translation>Chỉnh sửa kênh %1</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="202"/>
@@ -826,7 +826,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="204"/>
         <source>View root channel information</source>
-        <translation>Xem thông tin kênh root</translation>
+        <translation>Xem thông tin kênh gốc</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="206"/>
@@ -836,12 +836,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeldlg.cpp" line="231"/>
         <source>&amp;Close</source>
-        <translation>Đóng</translation>
+        <translation>Đóng (&amp;C)</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="480"/>
         <source>Transmission Queue Delay</source>
-        <translation>Độ trễ hàng đợi truyền</translation>
+        <translation>Độ trễ giữa các lượt nói</translation>
     </message>
     <message>
         <location filename="../channeldlg.cpp" line="481"/>
@@ -854,92 +854,92 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channeltypedlg.cpp" line="27"/>
         <source>Permanent channel (stored on server)</source>
-        <translation type="unfinished">Kênh vĩnh viễn (được lưu trên máy chủ)</translation>
+        <translation>Kênh vĩnh viễn (lưu trên máy chủ)</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="28"/>
         <source>No interruptions (no simultaneous voice transmission)</source>
-        <translation type="unfinished">Không bị gián đoạn (không truyền giọng nói đồng thời)</translation>
+        <translation>Không ngắt lời (mỗi lần chỉ một người được nói)</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="29"/>
         <source>Classroom (operator-controlled transmissions)</source>
-        <translation type="unfinished">Lớp học (truyền tải được điều khiển bởi người quản lý)</translation>
+        <translation>Lớp học (quản trị viên kênh kiểm soát quyền truyền)</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="30"/>
         <source>Operator receive only (only operators see and hear users)</source>
-        <translation type="unfinished"></translation>
+        <translation>Chỉ quản trị viên kênh được nhận (chỉ họ mới thấy và nghe được người dùng)</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="31"/>
         <source>No voice activation (only Push-to-Talk allowed)</source>
-        <translation type="unfinished">Không kích hoạt bằng giọng nói (chỉ cho phép nhấn dữ để nói)</translation>
+        <translation>Không kích hoạt bằng giọng nói (chỉ cho phép giữ để nói)</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="32"/>
         <source>No audio recording allowed</source>
-        <translation type="unfinished"></translation>
+        <translation>Không cho phép ghi âm</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="33"/>
         <source>Hidden channel (invisible and only known by name)</source>
-        <translation type="unfinished">Kênh ẩn (ẩn và chỉ được biết tên)</translation>
+        <translation>Kênh ẩn (cần biết tên kênh để tham gia)</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="35"/>
         <source>Channel Type</source>
-        <translation type="unfinished"></translation>
+        <translation>Loại kênh</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="36"/>
         <source>Select the channel types used when creating a missing channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Chọn loại kênh khi tạo kênh chưa tồn tại</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="39"/>
         <source>Select one or more channel types. Clear all options for a default channel.</source>
-        <translation type="unfinished"></translation>
+        <translation>Chọn một hoặc nhiều loại kênh. Bỏ chọn tất cả để dùng loại kênh mặc định.</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="87"/>
         <source>Permanent</source>
-        <translation type="unfinished"></translation>
+        <translation>Vĩnh viễn</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="89"/>
         <source>No interruptions</source>
-        <translation type="unfinished"></translation>
+        <translation>Không ngắt lời</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="91"/>
         <source>Classroom</source>
-        <translation type="unfinished">Lớp học</translation>
+        <translation>Lớp học</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="93"/>
         <source>Operator receive only</source>
-        <translation type="unfinished"></translation>
+        <translation>Chỉ quản trị viên kênh được nhận</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="95"/>
         <source>No voice activation</source>
-        <translation type="unfinished"></translation>
+        <translation>Không kích hoạt bằng giọng nói</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="97"/>
         <source>No recording</source>
-        <translation type="unfinished"></translation>
+        <translation>Không cho phép ghi âm</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="99"/>
         <source>Hidden</source>
-        <translation type="unfinished">Ẩn</translation>
+        <translation>Ẩn</translation>
     </message>
     <message>
         <location filename="../channeltypedlg.cpp" line="100"/>
         <source>Default</source>
-        <translation type="unfinished">Mặc định</translation>
+        <translation>Mặc định</translation>
     </message>
 </context>
 <context>
@@ -947,7 +947,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channelstree.cpp" line="1189"/>
         <source>Expanded</source>
-        <translation>mở rộng</translation>
+        <translation>Mở rộng</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1189"/>
@@ -1082,7 +1082,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../channelstree.cpp" line="1260"/>
         <source>Question</source>
-        <translation>Câu hỏi</translation>
+        <translation>Có câu hỏi</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1264"/>
@@ -1140,13 +1140,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../channelstree.cpp" line="1361"/>
         <source>Channel operator</source>
         <comment>For female</comment>
-        <translation>Quản lý kênh</translation>
+        <translation>Quản trị viên kênh</translation>
     </message>
     <message>
         <location filename="../channelstree.cpp" line="1365"/>
         <source>Channel operator</source>
         <comment>For male and neutral</comment>
-        <translation>Quản lý kênh</translation>
+        <translation>Quản trị viên kênh</translation>
     </message>
 </context>
 <context>
@@ -1190,12 +1190,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="33"/>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="34"/>
         <source>&amp;Cancel</source>
-        <translation>&amp;Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="72"/>
@@ -1210,12 +1210,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="136"/>
         <source>&amp;Yes</source>
-        <translation>&amp;Có</translation>
+        <translation>Có (&amp;Y)</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="137"/>
         <source>&amp;No</source>
-        <translation>&amp;Không</translation>
+        <translation>Khô&amp;ng</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="140"/>
@@ -1243,12 +1243,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattemplatesdlg.cpp" line="236"/>
         <source>Broadcast Message</source>
-        <translation>Tin nhắn Thông báo</translation>
+        <translation>Tin nhắn thông báo</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="238"/>
         <source>Private Message</source>
-        <translation>Tin nhắn Riêng</translation>
+        <translation>Tin nhắn riêng</translation>
     </message>
     <message>
         <location filename="../chattemplatesdlg.cpp" line="240"/>
@@ -1291,12 +1291,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattextedit.cpp" line="438"/>
         <source>&amp;Reply</source>
-        <translation type="unfinished"></translation>
+        <translation>T&amp;rả lời</translation>
     </message>
     <message>
         <location filename="../chattextedit.cpp" line="442"/>
         <source>&amp;Clear</source>
-        <translation>Xóa bỏ</translation>
+        <translation>Xóa hết (&amp;C)</translation>
     </message>
 </context>
 <context>
@@ -1357,32 +1357,32 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../chattextlist.cpp" line="403"/>
         <source>&amp;Reply</source>
-        <translation type="unfinished"></translation>
+        <translation>T&amp;rả lời</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="404"/>
         <source>&amp;Copy</source>
-        <translation>&amp;Sao chép</translation>
+        <translation>Sao &amp;chép</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="405"/>
         <source>C&amp;opy Content Only</source>
-        <translation>Sao chép chỉ nội dung</translation>
+        <translation>Chỉ sa&amp;o chép nội dung</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="406"/>
         <source>View &amp;Details...</source>
-        <translation>Xem Chi tiết...</translation>
+        <translation>Xem Chi tiết... (&amp;D)</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="410"/>
         <source>Copy &amp;All</source>
-        <translation>Sao chép Tất cả</translation>
+        <translation>S&amp;ao chép Tất cả</translation>
     </message>
     <message>
         <location filename="../chattextlist.cpp" line="411"/>
         <source>C&amp;lear</source>
-        <translation>Xóa</translation>
+        <translation>Xóa hết (&amp;L)</translation>
     </message>
 </context>
 <context>
@@ -1415,12 +1415,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../useraccountdlg.cpp" line="468"/>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="469"/>
         <source>&amp;Cancel</source>
-        <translation>&amp;Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="475"/>
@@ -1468,12 +1468,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../customvideofmtdlg.cpp" line="28"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../customvideofmtdlg.cpp" line="29"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
 </context>
 <context>
@@ -1481,27 +1481,27 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopaccess.ui" line="14"/>
         <source>Safe List For Automatic Desktop Access</source>
-        <translation>Danh sách an toàn tự động cho phép truy cập máy tính</translation>
+        <translation>Danh sách an toàn tự động cho phép điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="22"/>
         <source>Safe List For Desktop Access</source>
-        <translation>Danh sách an toàn cho phép truy cập máy tính</translation>
+        <translation>Danh sách an toàn cho phép điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="33"/>
         <source>&amp;Delete</source>
-        <translation>Xóa</translation>
+        <translation>Xóa (&amp;D)</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="60"/>
         <source>Desktop Access Entry</source>
-        <translation>Mục nhập truy cập máy tính</translation>
+        <translation>Mục nhập điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="66"/>
         <source>Here it is possible to automatically give desktop access to a selected group of users on a server. This way it is not required to click &quot;Allow Desktop Access&quot; every time a user logs on.</source>
-        <translation>Tại đây, có thể tự động cấp quyền truy cập máy tính cho một nhóm người dùng đã chọn trên máy chủ. Bằng cách này, không cần phải nhấp vào &quot;Cho phép truy cập&quot; mỗi khi người dùng đăng nhập.</translation>
+        <translation>Tại đây, có thể tự động cấp quyền điều khiển màn hình cho một nhóm người dùng đã chọn trên máy chủ. Bằng cách này, không cần phải nhấp vào &quot;Cho phép truy cập&quot; mỗi khi người dùng đăng nhập.</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="78"/>
@@ -1516,52 +1516,52 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopaccess.ui" line="115"/>
         <source>Enable desktop access to all users in channel</source>
-        <translation>Bật quyền truy cập máy tính cho tất cả người dùng trong kênh</translation>
+        <translation>Bật quyền điều khiển màn hình cho tất cả người dùng trong kênh</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="135"/>
         <source>&amp;Add</source>
-        <translation>Thêm</translation>
+        <translation>Thêm (&amp;A)</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="142"/>
         <source>&amp;Remove</source>
-        <translation>Loại bỏ</translation>
+        <translation>Xóa (&amp;R)</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="153"/>
         <source>Enable desktop access to users with username</source>
-        <translation>Cho phép truy cập máy tính cho người dùng bằng tên người dùng</translation>
+        <translation>Cho phép điều khiển màn hình cho người dùng bằng tên người dùng</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="179"/>
         <source>A&amp;dd</source>
-        <translation>Thêm</translation>
+        <translation>Thêm (&amp;D)</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="186"/>
         <source>R&amp;emove</source>
-        <translation>Loại bỏ</translation>
+        <translation>Xóa (&amp;E)</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="197"/>
         <source>&amp;Clear</source>
-        <translation>Xóa bỏ</translation>
+        <translation>Xóa hết (&amp;C)</translation>
     </message>
     <message>
         <location filename="../desktopaccess.ui" line="217"/>
         <source>Add to &amp;Safe List</source>
-        <translation>Thêm vào danh sách an toàn</translation>
+        <translation>Thêm vào danh &amp;sách an toàn</translation>
     </message>
     <message>
         <location filename="../desktopaccessdlg.cpp" line="28"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../desktopaccessdlg.cpp" line="29"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../desktopaccessdlg.cpp" line="113"/>
@@ -1627,7 +1627,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopshare.ui" line="140"/>
         <source>msec</source>
-        <translation>giây</translation>
+        <translation>ms</translation>
     </message>
     <message>
         <location filename="../desktopshare.ui" line="162"/>
@@ -1637,12 +1637,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../desktopsharedlg.cpp" line="48"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../desktopsharedlg.cpp" line="49"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../desktopsharedlg.cpp" line="156"/>
@@ -1783,7 +1783,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="165"/>
         <source>Private key: %1 bits</source>
-        <translation>khóa riêng: %1 bits</translation>
+        <translation>Khóa riêng: %1 bit</translation>
     </message>
     <message>
         <location filename="../encryptionsetupdlg.cpp" line="177"/>
@@ -1812,12 +1812,12 @@ p, li { white-space: pre-wrap; }
         <location filename="../filetransfer.ui" line="14"/>
         <location filename="../filetransferdlg.cpp" line="67"/>
         <source>File Transfer</source>
-        <translation>Gửi tệp</translation>
+        <translation>Truyền tệp</translation>
     </message>
     <message>
         <location filename="../filetransfer.ui" line="25"/>
         <source>Filename:</source>
-        <translation>tên tệp:</translation>
+        <translation>Tên tệp:</translation>
     </message>
     <message>
         <location filename="../filetransfer.ui" line="45"/>
@@ -1827,7 +1827,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../filetransfer.ui" line="62"/>
         <source>Throughput:</source>
-        <translation>Throughput:</translation>
+        <translation>Tốc độ truyền:</translation>
     </message>
     <message>
         <location filename="../filetransfer.ui" line="79"/>
@@ -1842,17 +1842,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../filetransfer.ui" line="136"/>
         <source>C&amp;lose when completed</source>
-        <translation>Đóng khi hoàn thành</translation>
+        <translation>Đóng khi hoàn thành (&amp;L)</translation>
     </message>
     <message>
         <location filename="../filetransfer.ui" line="156"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../filetransfer.ui" line="163"/>
         <source>&amp;Open</source>
-        <translation>Mở</translation>
+        <translation>Mở (&amp;O)</translation>
     </message>
     <message>
         <location filename="../filetransferdlg.cpp" line="68"/>
@@ -1867,7 +1867,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../filetransferdlg.cpp" line="130"/>
         <source>&amp;Close</source>
-        <translation>Đóng</translation>
+        <translation>Đóng (&amp;C)</translation>
     </message>
     <message>
         <location filename="../filetransferdlg.cpp" line="155"/>
@@ -1939,12 +1939,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="102"/>
         <source>Nickname</source>
-        <translation>Tên hiển thị</translation>
+        <translation>Biệt danh</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="119"/>
         <source>Status Message</source>
-        <translation>Tin nhắn trạng thái</translation>
+        <translation>Thông điệp trạng thái</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="143"/>
@@ -1974,12 +1974,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="241"/>
         <source>Push To Talk</source>
-        <translation>Nhấn để nói</translation>
+        <translation>Giữ để nói</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="251"/>
         <source>&amp;Setup Keys</source>
-        <translation>Thiết lập phím</translation>
+        <translation>Thiết lập phím (&amp;S)</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="258"/>
@@ -1994,7 +1994,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="301"/>
         <source>Video Codec Settings</source>
-        <translation>Cài đặt mã hóa video</translation>
+        <translation>Cài đặt bộ mã hóa video</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="304"/>
@@ -2009,22 +2009,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../generatettfile.ui" line="330"/>
         <source>Codec</source>
-        <translation>Codec</translation>
+        <translation>Bộ mã hóa</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="353"/>
         <source>Bitrate</source>
-        <translation>Bitrate</translation>
+        <translation>Tốc độ bit</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="445"/>
         <source>&amp;Save .tt File</source>
-        <translation>Lưu tệp .tt</translation>
+        <translation>Lưu tệp .tt (&amp;S)</translation>
     </message>
     <message>
         <location filename="../generatettfile.ui" line="452"/>
         <source>&amp;Close</source>
-        <translation>Đóng</translation>
+        <translation>Đóng (&amp;C)</translation>
     </message>
 </context>
 <context>
@@ -2033,7 +2033,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../generatettfiledlg.cpp" line="66"/>
         <location filename="../generatettfiledlg.cpp" line="77"/>
         <source>Any</source>
-        <translation>Any</translation>
+        <translation>Bất kỳ</translation>
     </message>
     <message>
         <location filename="../generatettfiledlg.cpp" line="154"/>
@@ -2094,7 +2094,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../keycompdlg.cpp" line="67"/>
         <source>Modifiers (Option, Control, Command and Shift) must be used in combination with other keys.</source>
-        <translation>Sửa đổi (Option, Control, Command và Shift) phải được sử dụng kết hợp với các phím khác.</translation>
+        <translation>Phải kết hợp các phím bổ trợ (Option, Control, Command và Shift) với phím khác.</translation>
     </message>
     <message>
         <location filename="../keycompdlg.cpp" line="314"/>
@@ -2104,7 +2104,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../keycompdlg.cpp" line="315"/>
         <source>macOS does not support only modifier keys, i.e. Cmd, Option and Shift must be used in combination with other non-modifier keys.</source>
-        <translation>macOS không chỉ hỗ trợ các phím bổ trợ, i.e. Cmd, Option và Shift phải được sử dụng kết hợp với các phím không bổ trợ khác.</translation>
+        <translation>macOS không hỗ trợ dùng riêng các phím bổ trợ. Hãy kết hợp Cmd, Option hoặc Shift với một phím thông thường.</translation>
     </message>
 </context>
 <context>
@@ -2127,12 +2127,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../utilui.cpp" line="733"/>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="734"/>
         <source>&amp;Cancel</source>
-        <translation>&amp;Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
 </context>
 <context>
@@ -2162,14 +2162,14 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="252"/>
         <location filename="../mainwindow.cpp" line="3561"/>
         <source>Microphone gain</source>
-        <translation>Âm lượng Microphone</translation>
+        <translation>Độ khuếch đại micro</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="268"/>
         <location filename="../mainwindow.ui" line="293"/>
         <location filename="../mainwindow.ui" line="296"/>
         <source>Voice activation level</source>
-        <translation>Mức kích hoạt bằng giọng nói</translation>
+        <translation>Ngưỡng kích hoạt bằng giọng nói</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="370"/>
@@ -2188,14 +2188,14 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="1016"/>
         <location filename="../mainwindow.ui" line="1299"/>
         <source>Sen&amp;d</source>
-        <translation>Gửi</translation>
+        <translation>Gửi (&amp;D)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="760"/>
         <location filename="../mainwindow.ui" line="1962"/>
         <location filename="../mainwindow.cpp" line="7675"/>
         <source>&amp;Video</source>
-        <translation>Video</translation>
+        <translation>&amp;Video</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="815"/>
@@ -2219,7 +2219,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="917"/>
         <location filename="../mainwindow.ui" line="920"/>
         <source>Start/Stop Webcam</source>
-        <translation>Bắt đầu/Dừng Webcam</translation>
+        <translation>Bật/tắt camera</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1087"/>
@@ -2230,7 +2230,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1123"/>
         <source>Put back removed window</source>
-        <translation>Đặt lại cửa sổ đã loại bỏ</translation>
+        <translation>Khôi phục cửa sổ đã loại bỏ</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1159"/>
@@ -2242,24 +2242,24 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="1198"/>
         <location filename="../mainwindow.ui" line="1201"/>
         <source>Request desktop access</source>
-        <translation>Yêu cầu quyền truy cập máy tính</translation>
+        <translation>Yêu cầu quyền điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="331"/>
         <source>Ch&amp;at</source>
-        <translation>Trò chuyện</translation>
+        <translation>Trò chuyện (&amp;A)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1032"/>
         <location filename="../mainwindow.cpp" line="7683"/>
         <source>&amp;Desktops</source>
-        <translation>Màn hình</translation>
+        <translation>Màn hình được chia sẻ (&amp;D)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="399"/>
         <location filename="../mainwindow.cpp" line="3428"/>
         <source>&amp;Files</source>
-        <translation>Tệp</translation>
+        <translation>Các tệp (&amp;F)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="427"/>
@@ -2287,57 +2287,57 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1329"/>
         <source>C&amp;lient</source>
-        <translation>Máy khách</translation>
+        <translation>Máy khách (&amp;L)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1367"/>
         <source>&amp;Me</source>
-        <translation>Tôi</translation>
+        <translation>Tôi (&amp;M)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1391"/>
         <source>&amp;Users</source>
-        <translation>người dùng</translation>
+        <translation>Người dùng (&amp;U)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1395"/>
         <source>&amp;Subscriptions</source>
-        <translation>Đăng ký</translation>
+        <translation>Đăng ký (&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1415"/>
         <source>&amp;Advanced</source>
-        <translation>Nâng cao</translation>
+        <translation>Nâng c&amp;ao</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1432"/>
         <source>&amp;Mute</source>
-        <translation>Tắt tiếng</translation>
+        <translation>Tắt tiếng (&amp;M)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1439"/>
         <source>&amp;Kick</source>
-        <translation>Kick</translation>
+        <translation>Mời ra (&amp;K)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1485"/>
         <source>&amp;Channels</source>
-        <translation>Kênh</translation>
+        <translation>Kênh (&amp;C)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1489"/>
         <source>&amp;Channel Information</source>
-        <translation>Thông tin kênh</translation>
+        <translation>Thông tin kênh (&amp;C)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1521"/>
         <source>&amp;Server</source>
-        <translation>Máy chủ</translation>
+        <translation>Máy chủ (&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1536"/>
         <source>&amp;Help</source>
-        <translation>Trợ giúp</translation>
+        <translation>Trợ giúp (&amp;H)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1857"/>
@@ -2347,7 +2347,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1607"/>
         <source>&amp;Connect</source>
-        <translation>Kết nối</translation>
+        <translation>Kết nối (&amp;C)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1610"/>
@@ -2357,7 +2357,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1639"/>
         <source>&amp;Preferences</source>
-        <translation>Tùy chọn</translation>
+        <translation>Tùy chọn (&amp;P)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1642"/>
@@ -2368,12 +2368,12 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="1647"/>
         <location filename="../mainwindow.cpp" line="2811"/>
         <source>&amp;Exit</source>
-        <translation>Thoát</translation>
+        <translation>Thoát (&amp;E)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1667"/>
         <source>Enable &amp;Push To Talk</source>
-        <translation>Bật Tính năng Nhấn để Nói</translation>
+        <translation>Bật chế độ giữ để nói (&amp;P)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1670"/>
@@ -2383,12 +2383,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1680"/>
         <source>&amp;About</source>
-        <translation>Giới thiệu</translation>
+        <translation>Giới thiệu (&amp;A)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1688"/>
         <source>&amp;Manual</source>
-        <translation>Hướng dẫn sử dụng</translation>
+        <translation>Hướng dẫn sử dụng (&amp;M)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1691"/>
@@ -2398,7 +2398,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1696"/>
         <source>Server &amp;Properties</source>
-        <translation>Thông tin máy chủ</translation>
+        <translation>Thông tin máy chủ (&amp;P)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1699"/>
@@ -2408,7 +2408,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1704"/>
         <source>&amp;Create Channel</source>
-        <translation>Tạo kênh</translation>
+        <translation>Tạo kênh (&amp;C)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1707"/>
@@ -2418,7 +2418,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1712"/>
         <source>&amp;Update Channel</source>
-        <translation>Cập nhật kênh</translation>
+        <translation>Cập nhật kênh (&amp;U)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1715"/>
@@ -2428,7 +2428,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1720"/>
         <source>&amp;Delete Channel</source>
-        <translation>Xóa kênh</translation>
+        <translation>Xóa kênh (&amp;D)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1723"/>
@@ -2438,7 +2438,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1728"/>
         <source>&amp;Join Channel</source>
-        <translation>Tham gia kênh</translation>
+        <translation>Tham gia kênh (&amp;J)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1731"/>
@@ -2448,7 +2448,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1751"/>
         <source>Enable Voice &amp;Activation</source>
-        <translation>Bật kích hoạt bằng giọng nói</translation>
+        <translation>Bật kích hoạt bằng giọng nói (&amp;A)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1754"/>
@@ -2458,7 +2458,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1759"/>
         <source>Change &amp;Nickname</source>
-        <translation>Thay đổi tên hiển thị</translation>
+        <translation>Thay đổi biệt da&amp;nh</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1762"/>
@@ -2468,7 +2468,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1767"/>
         <source>Change &amp;Status</source>
-        <translation>Thay đổi trạng thái</translation>
+        <translation>Thay đổi trạng thái (&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1770"/>
@@ -2478,7 +2478,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1775"/>
         <source>&amp;View User Information</source>
-        <translation>Xem thông tin người dùng</translation>
+        <translation>Xem thông tin người dùng (&amp;V)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1778"/>
@@ -2488,7 +2488,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1798"/>
         <source>Mute &amp;All</source>
-        <translation>Tắt tiếng tất cả</translation>
+        <translation>Tắt tiếng tất cả (&amp;A)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1801"/>
@@ -2498,7 +2498,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1806"/>
         <source>Up&amp;load File</source>
-        <translation>Tải tệp lên</translation>
+        <translation>Tải tệp &amp;lên</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1809"/>
@@ -2508,7 +2508,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1814"/>
         <source>D&amp;ownload File</source>
-        <translation>Tải tệp xuống</translation>
+        <translation>Tải tệp xuống (&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1817"/>
@@ -2518,7 +2518,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1822"/>
         <source>Dele&amp;te File</source>
-        <translation>Xóa tệp</translation>
+        <translation>Xóa &amp;tệp</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1825"/>
@@ -2528,7 +2528,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1830"/>
         <source>&amp;Banned Users</source>
-        <translation>Người dùng bị chặn</translation>
+        <translation>Người dùng &amp;bị chặn</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1833"/>
@@ -2538,7 +2538,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1838"/>
         <source>&amp;User Accounts</source>
-        <translation>Tài khoản người dùng</translation>
+        <translation>Tài khoản người dùng (&amp;U)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1841"/>
@@ -2548,7 +2548,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1846"/>
         <source>&amp;Save Configuration</source>
-        <translation>Lưu cấu hình</translation>
+        <translation>Lưu cấu hình (&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1849"/>
@@ -2558,12 +2558,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1854"/>
         <source>&amp;View Channel Info</source>
-        <translation>Xem thông tin kênh</translation>
+        <translation>Xem thông tin kênh (&amp;V)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1878"/>
         <source>M&amp;essages</source>
-        <translation>Tin nhắn</translation>
+        <translation>Tin nhắn (&amp;E)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1881"/>
@@ -2573,7 +2573,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1886"/>
         <source>Kick and &amp;Ban From Server</source>
-        <translation>Kick và chặn khỏi máy chủ</translation>
+        <translation>Mời ra và chặn khỏi máy chủ (&amp;B)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2323"/>
@@ -2588,12 +2588,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1898"/>
         <source>&amp;Op</source>
-        <translation>Người quản lý kênh</translation>
+        <translation>Quyền quản trị viên kênh (&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="526"/>
         <source>M&amp;edia</source>
-        <translation>Phương tiện</translation>
+        <translation>Phương tiện (&amp;E)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="534"/>
@@ -2673,57 +2673,57 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1333"/>
         <source>S&amp;ound Configuration</source>
-        <translation>Cấu hình âm thanh</translation>
+        <translation>Cấu hình âm thanh (&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1337"/>
         <source>&amp;Input Devices</source>
-        <translation>Thiết bị đầu vào</translation>
+        <translation>Th&amp;iết bị đầu vào</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1342"/>
         <source>&amp;Output Devices</source>
-        <translation>Thiết bị đầu ra</translation>
+        <translation>Thiết bị đầu ra (&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1371"/>
         <source>&amp;Notifications</source>
-        <translation>Thông báo</translation>
+        <translation>Thô&amp;ng báo</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1449"/>
         <source>&amp;User Information</source>
-        <translation>Thông tin người dùng</translation>
+        <translation>Thông tin người dùng (&amp;U)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1456"/>
         <source>&amp;Transmit Control</source>
-        <translation>điều khiển truyền</translation>
+        <translation>Kiểm soá&amp;t quyền truyền</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1497"/>
         <source>Streaming to Channel</source>
-        <translation>Phát tới kênh</translation>
+        <translation>Đang phát vào kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1618"/>
         <source>&amp;Enable Echo Cancellation</source>
-        <translation>Kích hoạt tính năng hủy bỏ tiếng vọng</translation>
+        <translation>Bật khử tiếng vọng (&amp;E)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1626"/>
         <source>Enable &amp;Automatic Gain Control</source>
-        <translation>Bật Kiểm soát khuếch đại tự động</translation>
+        <translation>Bật tự động điều chỉnh độ khuếch đại (&amp;A)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1634"/>
         <source>Enable &amp;Denoising</source>
-        <translation>Bật giảm nhiễu</translation>
+        <translation>Bật giảm nhiễu (&amp;D)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1652"/>
         <source>&amp;Speak Client Statistics</source>
-        <translation>Nói thống kê của máy khách</translation>
+        <translation>Đọc thống kê máy khách (&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1655"/>
@@ -2733,7 +2733,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1675"/>
         <source>&amp;Check for Update</source>
-        <translation>Kiểm tra cập nhật</translation>
+        <translation>Kiểm tra &amp;cập nhật</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1739"/>
@@ -2743,7 +2743,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1783"/>
         <source>&amp;Speak User Information</source>
-        <translation>Nói thông tin người dùng</translation>
+        <translation>Đọc thông tin người dùng (&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1786"/>
@@ -2753,7 +2753,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1862"/>
         <source>&amp;Speak Channel Info</source>
-        <translation>Nói thông tin kênh</translation>
+        <translation>Đọc thông tin kênh (&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1865"/>
@@ -2763,7 +2763,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1870"/>
         <source>S&amp;peak Channel State</source>
-        <translation>Nói trạng thái kênh</translation>
+        <translation>Đọc trạng thái kênh (&amp;P)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1873"/>
@@ -2778,7 +2778,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1906"/>
         <source>&amp;Volume</source>
-        <translation>Âm lượng</translation>
+        <translation>Âm lượng (&amp;V)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1909"/>
@@ -2788,7 +2788,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1921"/>
         <source>V&amp;oice</source>
-        <translation>Giọng nói</translation>
+        <translation>Giọng nói (&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1924"/>
@@ -2798,7 +2798,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1936"/>
         <source>&amp;User Messages</source>
-        <translation>Tin nhắn của người dùng</translation>
+        <translation>Tin nhắn người dùng (&amp;U)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1939"/>
@@ -2808,7 +2808,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1947"/>
         <source>&amp;Channel Messages</source>
-        <translation>Tin nhắn kênh</translation>
+        <translation>Tin nhắn kênh (&amp;C)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1950"/>
@@ -2823,7 +2823,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1973"/>
         <source>&amp;Broadcast Messages</source>
-        <translation>Tin nhắn thông báo</translation>
+        <translation>Tin nhắn thông &amp;báo</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1976"/>
@@ -2833,7 +2833,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="1988"/>
         <source>Enable &amp;Video Transmission</source>
-        <translation>Kích hoạt truyền video</translation>
+        <translation>Bật truyền &amp;video</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1991"/>
@@ -2843,12 +2843,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2003"/>
         <source>Record Conversations to &amp;Disk</source>
-        <translation>Ghi lại cuộc trò chuyện vào đĩa</translation>
+        <translation>Ghi lại cuộc trò chuyện vào đĩa (&amp;D)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2006"/>
         <source>Specify a folder where audio from users will be stored</source>
-        <translation>Chỉ định một thư mục nơi âm thanh từ người dùng sẽ được lưu</translation>
+        <translation>Chọn thư mục để lưu âm thanh của người dùng</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2009"/>
@@ -2858,7 +2858,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2021"/>
         <source>Intercept User Messages</source>
-        <translation>Chặn tin nhắn của người dùng</translation>
+        <translation>Theo dõi tin nhắn người dùng</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2024"/>
@@ -2868,7 +2868,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2032"/>
         <source>Intercept Channel Messages</source>
-        <translation>Chặn Tin nhắn Kênh</translation>
+        <translation>Theo dõi tin nhắn kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2035"/>
@@ -2878,7 +2878,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2047"/>
         <source>Intercept Voice</source>
-        <translation>Chặn giọng nói</translation>
+        <translation>Theo dõi luồng giọng nói</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2050"/>
@@ -2888,7 +2888,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2062"/>
         <source>Intercept Video</source>
-        <translation>Chặn Video</translation>
+        <translation>Theo dõi luồng video</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2065"/>
@@ -2898,22 +2898,22 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2070"/>
         <source>&amp;Broadcast Message</source>
-        <translation>Tin nhắn thông báo</translation>
+        <translation>Tin nhắn thông &amp;báo</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2078"/>
         <source>&amp;Increase Voice Volume</source>
-        <translation>Tăng âm lượng giọng nói</translation>
+        <translation>Tăng âm lượng g&amp;iọng nói</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2086"/>
         <source>&amp;Lower Voice Volume</source>
-        <translation>Giảm âm lượng giọng nói</translation>
+        <translation>Giảm âm &amp;lượng giọng nói</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2094"/>
         <source>&amp;Store User(s) for Move</source>
-        <translation>Chọn người dùng để di chuyển</translation>
+        <translation>Chọn người dùng để di chuyển (&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2097"/>
@@ -2923,7 +2923,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2102"/>
         <source>&amp;Move User(s)</source>
-        <translation>Di chuyển người dùng</translation>
+        <translation>Di chuyển người dùng (&amp;M)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2105"/>
@@ -2933,7 +2933,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2110"/>
         <source>Move Users &amp;Dialog</source>
-        <translation>Hộp thoại Di chuyển Người dùng</translation>
+        <translation>Hộp thoại &amp;di chuyển người dùng</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2113"/>
@@ -2943,12 +2943,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2122"/>
         <source>&amp;BearWare.dk Website</source>
-        <translation>Trang web BearWare.dk</translation>
+        <translation>Trang we&amp;b BearWare.dk</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2130"/>
         <source>Allow V&amp;oice Transmission</source>
-        <translation>Cho phép truyền giọng nói</translation>
+        <translation>Ch&amp;o phép truyền giọng nói</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2133"/>
@@ -2968,7 +2968,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2152"/>
         <source>Allow All V&amp;oice Transmission</source>
-        <translation>Cho phép tất cả truyền giọng nói</translation>
+        <translation>Ch&amp;o phép mọi người truyền giọng nói</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2155"/>
@@ -2978,7 +2978,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2163"/>
         <source>Allow All Video Transmission</source>
-        <translation>Cho phép tất cả truyền video</translation>
+        <translation>Cho phép mọi người truyền video</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2166"/>
@@ -2988,7 +2988,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2171"/>
         <source>Server S&amp;tatistics</source>
-        <translation>Thống kê máy chủ</translation>
+        <translation>&amp;Thống kê máy chủ</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2174"/>
@@ -2998,7 +2998,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2179"/>
         <source>&amp;New Client Instance</source>
-        <translation>Mở ứng dụng khách mới</translation>
+        <translation>Mở cửa sổ TeamTalk mới (&amp;N)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2182"/>
@@ -3008,7 +3008,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2190"/>
         <source>&amp;Online Users</source>
-        <translation>Người dùng trực tuyến</translation>
+        <translation>Người dùng trực tuyến (&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2193"/>
@@ -3018,7 +3018,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2309"/>
         <source>Pause/Resume Stream</source>
-        <translation>Dừng/Tiếp tục Phát</translation>
+        <translation>Tạm dừng/tiếp tục phát</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2312"/>
@@ -3028,12 +3028,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2320"/>
         <source>&amp;Generate tt:// URL to Clipboard</source>
-        <translation>Tạo URL tt:// và sao chép vào bộ nhớ tạm</translation>
+        <translation>Tạo URL tt:// và sao chép vào bộ nhớ tạm (&amp;G)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2522"/>
         <source>Toggle &amp;Question Mode</source>
-        <translation>Chuyển đổi chế độ câu hỏi</translation>
+        <translation>Bật/tắt chế độ đặt câu hỏi (&amp;Q)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2528"/>
@@ -3043,12 +3043,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2536"/>
         <source>&amp;Relay Voice Stream</source>
-        <translation>Chuyển tiếp luồng giọng nói</translation>
+        <translation>Chuyển tiếp luồng giọng nói (&amp;R)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2544"/>
         <source>Relay Media &amp;File Stream</source>
-        <translation>Chuyển tiếp luồng phát phương tiện</translation>
+        <translation>Chuyển tiếp luồng phát phương tiện (&amp;F)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2525"/>
@@ -3098,7 +3098,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2249"/>
         <source>Allow All Desktop Transmission</source>
-        <translation>Cho phép tất cả chia sẻ màn hình</translation>
+        <translation>Cho phép mọi người chia sẻ màn hình</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2252"/>
@@ -3108,7 +3108,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2264"/>
         <source>&amp;Desktop</source>
-        <translation>Màn hình</translation>
+        <translation>Chia sẻ màn hình (&amp;D)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2267"/>
@@ -3118,7 +3118,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2279"/>
         <source>Intercept Desktop</source>
-        <translation>Chặn truy cập máy tính</translation>
+        <translation>Theo dõi chia sẻ màn hình</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2282"/>
@@ -3128,7 +3128,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2294"/>
         <source>Stream &amp;Media File to Channel</source>
-        <translation>Phát tệp phương tiện tới kênh</translation>
+        <translation>Phát tệp phương tiện vào kênh (&amp;M)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2297"/>
@@ -3138,12 +3138,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2335"/>
         <source>Desktop Acce&amp;ss</source>
-        <translation>Truy cập máy tính</translation>
+        <translation>Quyền điều khiển màn hình (&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2347"/>
         <source>Allow Desktop Access</source>
-        <translation>Cho phép truy cập máy tính</translation>
+        <translation>Cho phép điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2350"/>
@@ -3163,7 +3163,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2377"/>
         <source>Intercept Media File Stream</source>
-        <translation>Chặn phát tệp phương tiện</translation>
+        <translation>Theo dõi luồng tệp phương tiện</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2380"/>
@@ -3173,7 +3173,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2388"/>
         <source>Allow Media File Transmission</source>
-        <translation>Cho phép phát tệp phương tiện</translation>
+        <translation>Cho phép truyền tệp phương tiện</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2391"/>
@@ -3183,7 +3183,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2399"/>
         <source>Allow All Media File Transmission</source>
-        <translation>Cho phép tất cả phát tệp phương tiện</translation>
+        <translation>Cho phép mọi người phát tệp phương tiện</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2402"/>
@@ -3193,7 +3193,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2410"/>
         <source>Mu&amp;te Voice</source>
-        <translation>Tắt tiếng</translation>
+        <translation>&amp;Tắt tiếng giọng nói</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2413"/>
@@ -3208,7 +3208,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2429"/>
         <source>Kick From Channel</source>
-        <translation>Kick khỏi kênh</translation>
+        <translation>Mời ra khỏi kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2432"/>
@@ -3218,7 +3218,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2437"/>
         <source>Kick From Server</source>
-        <translation>Kick khỏi máy chủ</translation>
+        <translation>Mời ra khỏi máy chủ</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2440"/>
@@ -3238,12 +3238,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2461"/>
         <source>R&amp;eset Preferences to Default</source>
-        <translation>Đặt lại Tùy chọn về Mặc định</translation>
+        <translation>Khôi phục tùy chọn mặc định (&amp;E)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2466"/>
         <source>Kick and Ban From &amp;Channel</source>
-        <translation>Kick và chặn khỏi kênh</translation>
+        <translation>Mời ra và &amp;chặn khỏi kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2469"/>
@@ -3273,7 +3273,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2496"/>
         <source>Allow All Channel Text Messages</source>
-        <translation>Cho phép tất cả gửi tin nhắn kênh</translation>
+        <translation>Cho phép mọi người gửi tin nhắn kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2499"/>
@@ -3283,7 +3283,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2507"/>
         <source>&amp;Hear Myself</source>
-        <translation>Nghe chính mình</translation>
+        <translation>Ng&amp;he chính mình</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="2510"/>
@@ -3342,39 +3342,39 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="5235"/>
         <location filename="../mainwindow.cpp" line="6243"/>
         <source>root</source>
-        <translation>root</translation>
+        <translation>gốc</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1224"/>
         <location filename="../mainwindow.cpp" line="1227"/>
         <source>Kicked from server</source>
-        <translation>Đã bị Kick khỏi máy chủ</translation>
+        <translation>Đã bị mời ra khỏi máy chủ</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1225"/>
         <source>You have been kicked from server by %1</source>
-        <translation>Bạn đã bị kick khỏi máy chủ bởi %1</translation>
+        <translation>%1 đã mời bạn ra khỏi máy chủ</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1228"/>
         <source>You have been kicked from server by unknown user</source>
-        <translation>Bạn đã bị kick khỏi máy chủ bởi một người dùng không xác định</translation>
+        <translation>Một người dùng không xác định đã mời bạn ra khỏi máy chủ</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1244"/>
         <location filename="../mainwindow.cpp" line="1247"/>
         <source>Kicked from channel</source>
-        <translation>Đã bị Kick khỏi kênh</translation>
+        <translation>Đã bị mời ra khỏi kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1245"/>
         <source>You have been kicked from channel by %1</source>
-        <translation>Bạn đã bị kick khỏi kênh bởi %1</translation>
+        <translation>%1 đã mời bạn ra khỏi kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1248"/>
         <source>You have been kicked from channel by unknown user</source>
-        <translation>Bạn đã bị kick khỏi kênh bởi một người dùng không xác định</translation>
+        <translation>Một người dùng không xác định đã mời bạn ra khỏi kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1507"/>
@@ -3396,12 +3396,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="1526"/>
         <source>Failed to initialize sound output device</source>
-        <translation>Không thể khởi động thiết bị âm thanh đầu ra</translation>
+        <translation>Không thể khởi tạo thiết bị âm thanh đầu ra</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1528"/>
         <source>Failed to initialize audio codec</source>
-        <translation>Không thể khởi tạo codec âm thanh</translation>
+        <translation>Không thể khởi tạo bộ mã hóa âm thanh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1535"/>
@@ -3529,7 +3529,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2364"/>
         <source>Unknown audio codec</source>
-        <translation>Codec âm thanh không xác định</translation>
+        <translation>Bộ mã hóa âm thanh không xác định</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2366"/>
@@ -3547,7 +3547,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="6052"/>
         <location filename="../mainwindow.cpp" line="6366"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1467"/>
@@ -3596,7 +3596,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2422"/>
         <source>Incorrect channel operator password</source>
-        <translation>Mật khẩu quản lý kênh không chính xác</translation>
+        <translation>Mật khẩu quản trị viên kênh không đúng</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2428"/>
@@ -3631,7 +3631,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2449"/>
         <source>User not found</source>
-        <translation>Không tìm thấy người dùng</translation>
+        <translation>Không thể tìm thấy người dùng</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2452"/>
@@ -3711,7 +3711,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="2549"/>
         <source>&amp;Refresh Sound Devices</source>
-        <translation>Làm mới lại thiết bị âm thanh</translation>
+        <translation>Làm mới lại thiết bị âm thanh (&amp;R)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="794"/>
@@ -3729,7 +3729,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="7876"/>
         <location filename="../mainwindow.cpp" line="7900"/>
         <source>&amp;Yes</source>
-        <translation>Có</translation>
+        <translation>Có (&amp;Y)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="795"/>
@@ -3747,7 +3747,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="7877"/>
         <location filename="../mainwindow.cpp" line="7901"/>
         <source>&amp;No</source>
-        <translation>Không</translation>
+        <translation>Khô&amp;ng</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3291"/>
@@ -3847,32 +3847,32 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="5917"/>
         <source>Ascending</source>
-        <translation>tăng dần</translation>
+        <translation>Tăng dần</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5917"/>
         <source>Descending</source>
-        <translation>giảm dần</translation>
+        <translation>Giảm dần</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5919"/>
         <source>&amp;Name (%1)</source>
-        <translation>Tên (%1)</translation>
+        <translation>Tê&amp;n (%1)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5925"/>
         <source>&amp;Size (%1)</source>
-        <translation>Dung lượng (%1)</translation>
+        <translation>Dung lượng (%1) (&amp;S)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5931"/>
         <source>&amp;Owner (%1)</source>
-        <translation>Người sở hữu (%1)</translation>
+        <translation>Người sở hữu (%1) (&amp;O)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5937"/>
         <source>&amp;Upload Date (%1)</source>
-        <translation>Ngày tải lên (%1)</translation>
+        <translation>Ngày tải lên (%1) (&amp;U)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6190"/>
@@ -3914,25 +3914,25 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="6204"/>
         <source>Channel operator</source>
         <comment>For female</comment>
-        <translation>Người quản lý kênh</translation>
+        <translation>Quản trị viên kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6204"/>
         <source>Channel operator</source>
         <comment>For male and neutral</comment>
-        <translation>Người quản lý kênh</translation>
+        <translation>Quản trị viên kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6212"/>
         <source>Available</source>
         <comment>For female</comment>
-        <translation>Trực tuyến</translation>
+        <translation>Sẵn sàng</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6212"/>
         <source>Available</source>
         <comment>For male and neutral</comment>
-        <translation>trực tuyến</translation>
+        <translation>Sẵn sàng</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6215"/>
@@ -3949,7 +3949,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="6583"/>
         <source>Resume Stream</source>
-        <translation>Tiếp tục Phát</translation>
+        <translation>Tiếp tục phát</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6640"/>
@@ -3995,12 +3995,12 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="7677"/>
         <source>&amp;Video (%1)</source>
-        <translation>Video (%1)</translation>
+        <translation>&amp;Video (%1)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="7685"/>
         <source>&amp;Desktops (%1)</source>
-        <translation>Chia sẻ màn hình (%1)</translation>
+        <translation>Chia sẻ màn hình (%1) (&amp;D)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="7875"/>
@@ -4030,27 +4030,27 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="2809"/>
         <source>&amp;Restore</source>
-        <translation>Khôi phục</translation>
+        <translation>Khôi phục (&amp;R)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1216"/>
         <source>Kicked from server by %1</source>
-        <translation>Đã bị kick khỏi máy chủ bởi %1</translation>
+        <translation>%1 đã mời bạn ra khỏi máy chủ</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1219"/>
         <source>Kicked from server by unknown user</source>
-        <translation>Đã bị kick khỏi máy chủ bởi một người dùng không xác định</translation>
+        <translation>Một người dùng không xác định đã mời bạn ra khỏi máy chủ</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1236"/>
         <source>Kicked from channel by %1</source>
-        <translation>Đã bị kick khỏi kênh bởi %1</translation>
+        <translation>%1 đã mời bạn ra khỏi kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1239"/>
         <source>Kicked from channel by unknown user</source>
-        <translation>Đã bị kick khỏi kênh bởi một người dùng không xác định</translation>
+        <translation>Một người dùng không xác định đã mời bạn ra khỏi kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="817"/>
@@ -4058,7 +4058,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="6053"/>
         <location filename="../mainwindow.cpp" line="6367"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="793"/>
@@ -4083,7 +4083,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.cpp" line="999"/>
         <source>Would you like to enable accessibility options with recommended settings for screen reader usage?</source>
-        <translation type="unfinished"></translation>
+        <translation>Bạn có muốn bật các tùy chọn trợ năng theo thiết lập được đề xuất cho trình đọc màn hình không?</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1189"/>
@@ -4106,7 +4106,7 @@ Tin nhắn trong ngày: %2</translation>
     <message>
         <location filename="../mainwindow.cpp" line="1530"/>
         <source>Audio preprocessor failed to initialize</source>
-        <translation>Không thể khởi tạo bộ sử lý âm thanh</translation>
+        <translation>Không thể khởi tạo bộ xử lý âm thanh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1532"/>
@@ -4114,14 +4114,19 @@ Tin nhắn trong ngày: %2</translation>
         <translation>Không thể áp dụng hiệu ứng âm thanh trên thiết bị âm thanh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1789"/>
+        <location filename="../mainwindow.cpp" line="1803"/>
         <source>New sound device available: %1. Refresh sound devices to discover new device.</source>
-        <translation>Đã có thiết bị âm thanh mới: %1. hãy làm mới lại thiết bị âm thanh để sử dụng thiết bị mới.</translation>
+        <translation>Có thiết bị âm thanh mới: %1. Hãy làm mới danh sách thiết bị âm thanh để tìm thiết bị này.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1794"/>
+        <location filename="../mainwindow.cpp" line="1816"/>
+        <source>Sound device unplugged: %1.</source>
+        <translation>Đã rút thiết bị âm thanh: %1.</translation>
+    </message>
+    <message>
+        <location filename="../mainwindow.cpp" line="1821"/>
         <source>Sound device removed: %1.</source>
-        <translation>Đã loại bỏ thiết bị âm thanh: %1.</translation>
+        <translation>Đã gỡ thiết bị âm thanh: %1.</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2224"/>
@@ -4169,7 +4174,7 @@ Tin nhắn trong ngày: %2</translation>
     <message>
         <location filename="../mainwindow.cpp" line="2426"/>
         <source>Maximum bitrate for audio codec exceeded</source>
-        <translation>Đã vượt quá bitrate tối đa cho audio codec</translation>
+        <translation>Đã vượt quá tốc độ bit tối đa của bộ mã hóa âm thanh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="2432"/>
@@ -4205,7 +4210,7 @@ Tin nhắn trong ngày: %2</translation>
         <location filename="../mainwindow.cpp" line="3020"/>
         <location filename="../mainwindow.cpp" line="7014"/>
         <source>Channel messages</source>
-        <translation>tin nhắn kênh</translation>
+        <translation>Tin nhắn kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3025"/>
@@ -4227,7 +4232,7 @@ Tin nhắn trong ngày: %2</translation>
     <message>
         <location filename="../mainwindow.cpp" line="3045"/>
         <source>Desktop input</source>
-        <translation>Truy cập máy tính</translation>
+        <translation>Điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3050"/>
@@ -4238,32 +4243,32 @@ Tin nhắn trong ngày: %2</translation>
     <message>
         <location filename="../mainwindow.cpp" line="3055"/>
         <source>Intercept private messages</source>
-        <translation>Chặn tin nhắn riêng</translation>
+        <translation>Theo dõi tin nhắn riêng</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3060"/>
         <source>Intercept channel messages</source>
-        <translation>Chặn tin nhắn kênh</translation>
+        <translation>Theo dõi tin nhắn kênh</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3065"/>
         <source>Intercept voice</source>
-        <translation>Chặn giọng nói</translation>
+        <translation>Theo dõi luồng giọng nói</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3070"/>
         <source>Intercept video capture</source>
-        <translation>Chặn video</translation>
+        <translation>Theo dõi luồng video</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3075"/>
         <source>Intercept desktop</source>
-        <translation>Chặn chia sẻ màn hình</translation>
+        <translation>Theo dõi chia sẻ màn hình</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3080"/>
         <source>Intercept media files</source>
-        <translation>Chặn tệp phương tiện</translation>
+        <translation>Theo dõi tệp phương tiện</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3245"/>
@@ -4306,7 +4311,7 @@ Tin nhắn trong ngày: %2</translation>
     <message>
         <location filename="../mainwindow.cpp" line="3542"/>
         <source>Microphone gain is controlled by channel</source>
-        <translation>Micro được điều khiển theo kênh</translation>
+        <translation>Kênh kiểm soát độ khuếch đại micro</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5611"/>
@@ -4336,52 +4341,52 @@ Tin nhắn trong ngày: %2</translation>
     <message>
         <location filename="../mainwindow.cpp" line="3999"/>
         <source>Push To Talk: </source>
-        <translation>Nhấn để nói</translation>
+        <translation>Giữ để nói: </translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4174"/>
         <source>Text messages blocked by channel operator</source>
-        <translation>Tin nhắn bị chặn bởi người quản lý kênh</translation>
+        <translation>Quản trị viên kênh đã chặn tin nhắn văn bản</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4178"/>
         <source>Voice transmission blocked by channel operator</source>
-        <translation>Truyền giọng nói bị chặn bởi người quản lý kênh</translation>
+        <translation>Quản trị viên kênh đã chặn truyền giọng nói</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4182"/>
         <source>Media file transmission blocked by channel operator</source>
-        <translation>Tệp phương tiện bị chặn bởi người quản lý kênh</translation>
+        <translation>Quản trị viên kênh đã chặn phát tệp phương tiện</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4186"/>
         <source>Video transmission blocked by channel operator</source>
-        <translation>Video bị chặn bởi người quản lý kênh</translation>
+        <translation>Quản trị viên kênh đã chặn truyền video</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4190"/>
         <source>Desktop transmission blocked by channel operator</source>
-        <translation>Chia sẻ màn hình bị chặn bởi người quản lý kênh</translation>
+        <translation>Quản trị viên kênh đã chặn chia sẻ màn hình</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4620"/>
         <source>Specify new nickname for current server</source>
-        <translation>Chỉ định tên hiển thị mới cho máy chủ hiện tại</translation>
+        <translation>Nhập biệt danh mới cho máy chủ hiện tại</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4622"/>
         <source>Specify new nickname</source>
-        <translation>Chỉ định tên hiển thị mới</translation>
+        <translation>Nhập biệt danh mới</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4729"/>
         <source>Push-To-Talk enabled</source>
-        <translation>Đã bật nhấn dữ để nói</translation>
+        <translation>Đã bật chế độ giữ để nói</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4735"/>
         <source>Push-To-Talk disabled</source>
-        <translation>Đã tắt nhấn dữ để nói</translation>
+        <translation>Đã tắt chế độ giữ để nói</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="4753"/>
@@ -4438,15 +4443,15 @@ Tin nhắn trong ngày: %2</translation>
         <location filename="../mainwindow.cpp" line="5297"/>
         <source>To relay voice stream from other channel you must enable subscription &quot;Intercept Voice&quot;.
 Do you wish to do this now?</source>
-        <translation>Để chuyển tiếp luồng giọng nói từ kênh khác, bạn phải bật đăng ký &quot;Chặn Giọng nói&quot;.
-Bạn có muốn làm điều này bây giờ không?</translation>
+        <translation>Để chuyển tiếp giọng nói từ kênh khác, bạn cần bật “Theo dõi luồng giọng nói”.
+Bạn có muốn bật ngay không?</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5317"/>
         <source>To relay media file stream from other channel you must enable subscription &quot;Intercept Media File&quot;.
 Do you wish to do this now?</source>
-        <translation>Để chuyển tiếp luồng phát tệp phương tiện từ kênh khác, bạn phải bật đăng ký &quot;Chặn phát tệp phương tiện&quot;.
-Bạn có muốn làm điều này bây giờ không?</translation>
+        <translation>Để chuyển tiếp tệp phương tiện từ kênh khác, bạn cần bật “Theo dõi luồng tệp phương tiện”.
+Bạn có muốn bật ngay không?</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5746"/>
@@ -4461,7 +4466,7 @@ Bạn có muốn làm điều này bây giờ không?</translation>
     <message>
         <location filename="../mainwindow.cpp" line="6583"/>
         <source>&amp;Pause Stream</source>
-        <translation>&amp;Tạm ngừng Phát</translation>
+        <translation>Tạm dừng &amp;phát</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="5677"/>
@@ -4503,12 +4508,12 @@ Bạn có muốn làm điều này bây giờ không?</translation>
     <message>
         <location filename="../mainwindow.cpp" line="6331"/>
         <source>Are you sure you want to kick yourself?</source>
-        <translation>Bạn có chắc là bạn muốn kick chính mình không?</translation>
+        <translation>Bạn có chắc muốn tự mời mình ra không?</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6351"/>
         <source>Are you sure you want to kick and ban yourself?</source>
-        <translation>Bạn có chắc chắn là bạn muốn kick và chặn chính mình không?</translation>
+        <translation>Bạn có chắc muốn tự mời mình ra và chặn chính mình không?</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6370"/>
@@ -4711,7 +4716,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../mainwindow.cpp" line="6056"/>
         <source>Message to broadcast:</source>
-        <translation>Tin nhắn để thông báo:</translation>
+        <translation>Nội dung tin nhắn thông báo:</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6102"/>
@@ -4759,7 +4764,7 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../mainwindow.cpp" line="5519"/>
         <location filename="../mainwindow.cpp" line="6186"/>
         <source>Webcam</source>
-        <translation>Webcam</translation>
+        <translation>Camera</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="3040"/>
@@ -4771,7 +4776,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../mainwindow.cpp" line="6218"/>
         <source>Question</source>
-        <translation>Câu hỏi</translation>
+        <translation>Có câu hỏi</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6243"/>
@@ -4821,7 +4826,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../mainwindow.ui" line="1736"/>
         <source>&amp;Leave Channel</source>
-        <translation>Rời khỏi kênh</translation>
+        <translation>Rời kênh (&amp;L)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6950"/>
@@ -4831,7 +4836,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../mainwindow.cpp" line="7088"/>
         <source>Start Webcam</source>
-        <translation>Bật Webcam</translation>
+        <translation>Bật camera</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="7110"/>
@@ -4842,7 +4847,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../mainwindow.cpp" line="3434"/>
         <source>&amp;Files (%1)</source>
-        <translation>Các tệp (%1)</translation>
+        <translation>Các tệp (%1) (&amp;F)</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="7508"/>
@@ -4972,7 +4977,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../settings.h" line="38"/>
         <source>NoName</source>
-        <translation>Không Tên</translation>
+        <translation>Vô danh</translation>
     </message>
 </context>
 <context>
@@ -5046,12 +5051,12 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../mediastorage.ui" line="196"/>
         <source>S&amp;top</source>
-        <translation>Dừng</translation>
+        <translation>Dừng (&amp;T)</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="189"/>
         <source>&amp;Start</source>
-        <translation>Bắt đầu</translation>
+        <translation>Bắt đầu (&amp;S)</translation>
     </message>
     <message>
         <location filename="../mediastorage.ui" line="107"/>
@@ -5063,7 +5068,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../mediastorage.ui" line="203"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="111"/>
@@ -5075,14 +5080,14 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../mediastoragedlg.cpp" line="150"/>
         <location filename="../mediastoragedlg.cpp" line="167"/>
         <source>&amp;Yes</source>
-        <translation>Có</translation>
+        <translation>Có (&amp;Y)</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="113"/>
         <location filename="../mediastoragedlg.cpp" line="151"/>
         <location filename="../mediastoragedlg.cpp" line="168"/>
         <source>&amp;No</source>
-        <translation>Không</translation>
+        <translation>Khô&amp;ng</translation>
     </message>
     <message>
         <location filename="../mediastoragedlg.cpp" line="132"/>
@@ -5160,7 +5165,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../moveusersdlg.cpp" line="49"/>
         <source>&amp;Channel</source>
-        <translation>&amp;Kênh</translation>
+        <translation>Kênh (&amp;C)</translation>
     </message>
     <message>
         <location filename="../moveusersdlg.cpp" line="57"/>
@@ -5170,7 +5175,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../moveusersdlg.cpp" line="82"/>
         <source>Root Channel</source>
-        <translation>Kênh root</translation>
+        <translation>Kênh gốc</translation>
     </message>
 </context>
 <context>
@@ -5189,7 +5194,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../onlineusers.ui" line="26"/>
         <source>Online users</source>
-        <translation>Những người dùng đang trực tuyến</translation>
+        <translation>Người dùng trực tuyến</translation>
     </message>
     <message>
         <location filename="../onlineusers.ui" line="48"/>
@@ -5199,7 +5204,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../onlineusersdlg.cpp" line="165"/>
         <source>&amp;View User Information</source>
-        <translation>Xem thông tin người dùng</translation>
+        <translation>Xem thông tin người dùng (&amp;V)</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="58"/>
@@ -5210,7 +5215,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../onlineusersdlg.cpp" line="166"/>
         <source>M&amp;essages</source>
-        <translation>Tin nhắn</translation>
+        <translation>Tin nhắn (&amp;E)</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="63"/>
@@ -5221,7 +5226,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../onlineusersdlg.cpp" line="167"/>
         <source>&amp;Op</source>
-        <translation>Người quản lý kênh</translation>
+        <translation>Quyền quản trị viên kênh (&amp;O)</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="68"/>
@@ -5238,12 +5243,12 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../onlineusersdlg.cpp" line="169"/>
         <source>K&amp;ick from Server</source>
-        <translation>Kick khỏi máy chủ</translation>
+        <translation>Mờ&amp;i ra khỏi máy chủ</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="171"/>
         <source>Kick and B&amp;an from Server</source>
-        <translation>Kick và chặn khỏi máy chủ</translation>
+        <translation>Mời r&amp;a và chặn khỏi máy chủ</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="172"/>
@@ -5253,7 +5258,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../onlineusersdlg.cpp" line="168"/>
         <source>&amp;Kick from Channel</source>
-        <translation>Kick khỏi kênh</translation>
+        <translation>Mời ra &amp;khỏi kênh</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="78"/>
@@ -5270,7 +5275,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../onlineusersdlg.cpp" line="170"/>
         <source>Kick and &amp;Ban from Channel</source>
-        <translation>Kick và chặn khỏi kênh</translation>
+        <translation>Mời ra và chặn khỏi kênh (&amp;B)</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="88"/>
@@ -5302,17 +5307,17 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../onlineusersdlg.cpp" line="176"/>
         <source>&amp;Id (%1)</source>
-        <translation>Id (%1)</translation>
+        <translation>&amp;Id (%1)</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="182"/>
         <source>&amp;Nickname (%1)</source>
-        <translation>Tên hiển thị (%1)</translation>
+        <translation>Biệt da&amp;nh (%1)</translation>
     </message>
     <message>
         <location filename="../onlineusersdlg.cpp" line="288"/>
         <source>Nickname: %2, Status message: %3, Username: %4, Channel: %5, IP address: %6, Version: %7, ID: %1</source>
-        <translation>Tên hiển thị: %2, Trạng thái: %3, Tên người dùng: %4, Kênh: %5, địa chỉ IP: %6, Phiên bản: %7, ID: %1</translation>
+        <translation>Biệt danh: %2, thông điệp trạng thái: %3, tên người dùng: %4, kênh: %5, địa chỉ IP: %6, phiên bản: %7, ID: %1</translation>
     </message>
 </context>
 <context>
@@ -5325,12 +5330,12 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../onlineusersmodel.cpp" line="132"/>
         <source>Nickname</source>
-        <translation>Tên hiển thị</translation>
+        <translation>Biệt danh</translation>
     </message>
     <message>
         <location filename="../onlineusersmodel.cpp" line="134"/>
         <source>Status message</source>
-        <translation>Trạng thái</translation>
+        <translation>Thông điệp trạng thái</translation>
     </message>
     <message>
         <location filename="../onlineusersmodel.cpp" line="136"/>
@@ -5368,12 +5373,12 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../utilui.cpp" line="784"/>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="785"/>
         <source>&amp;Cancel</source>
-        <translation>&amp;Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
 </context>
 <context>
@@ -5396,7 +5401,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="87"/>
         <source>Nickname</source>
-        <translation>Tên hiển thị</translation>
+        <translation>Biệt danh</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="120"/>
@@ -5421,7 +5426,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="284"/>
         <source>&amp;Activate</source>
-        <translation>Kích hoạt</translation>
+        <translation>Kích hoạt (&amp;A)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="150"/>
@@ -5456,12 +5461,12 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="324"/>
         <source>Push To Talk</source>
-        <translation>Nhấn dữ để nói</translation>
+        <translation>Giữ để nói</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="331"/>
         <source>&amp;Setup Keys</source>
-        <translation>Thiết lập phím</translation>
+        <translation>Thiết lập phím (&amp;S)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="373"/>
@@ -5496,7 +5501,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="449"/>
         <source>&amp;Always on top</source>
-        <translation>Luôn luôn trên đầu</translation>
+        <translation>Luôn luôn trên đầu (&amp;A)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="456"/>
@@ -5511,7 +5516,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="704"/>
         <source>Show username instead of nickname</source>
-        <translation>Hiển thị tên người dùng thay vì tên hiển thị</translation>
+        <translation>Hiển thị tên người dùng thay vì biệt danh</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="711"/>
@@ -5561,7 +5566,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="211"/>
         <source>Status message</source>
-        <translation>Thông báo trạng thái</translation>
+        <translation>Thông điệp trạng thái</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="241"/>
@@ -5581,7 +5586,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="463"/>
         <source>Show voice activation level slider</source>
-        <translation>Hiển thị thanh trượt mức kích hoạt giọng nói</translation>
+        <translation>Hiện thanh trượt điều chỉnh ngưỡng kích hoạt bằng giọng nói</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="470"/>
@@ -5656,7 +5661,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="908"/>
         <source>Join root channel upon connection</source>
-        <translation>Tham gia kênh root khi kết nối</translation>
+        <translation>Tham gia kênh gốc khi kết nối</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="915"/>
@@ -5677,7 +5682,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="940"/>
         <source>User Messages</source>
-        <translation>Tin nhắn của người dùng</translation>
+        <translation>Tin nhắn người dùng</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="947"/>
@@ -5709,7 +5714,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="987"/>
         <source>Desktop Access</source>
-        <translation>Truy cập máy tính</translation>
+        <translation>Quyền điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="997"/>
@@ -5758,7 +5763,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="1931"/>
         <source>Speak selected item in lists</source>
-        <translation type="unfinished"></translation>
+        <translation>Đọc mục đã chọn trong danh sách</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="2203"/>
@@ -5799,7 +5804,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="1306"/>
         <source>&amp;Test Selected</source>
-        <translation>Kiểm tra thiết bị đã chọn</translation>
+        <translation>&amp;Thử thiết bị đã chọn</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1331"/>
@@ -5809,29 +5814,29 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="1338"/>
         <source>Enable automatic gain control (microphone level adjusted automatically)</source>
-        <translation>Bật điều khiển khuếch đại tự động (mức micrô được điều chỉnh tự động)</translation>
+        <translation>Tự động điều chỉnh độ khuếch đại của micro</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1345"/>
         <source>Enable denoising (suppress noise from microphone)</source>
-        <translation>Kích hoạt giảm nhiễu (khử tiếng ồn từ micrô)</translation>
+        <translation>Bật giảm nhiễu (lọc tiếng ồn từ micro)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1354"/>
         <source>Media file vs. voice volume</source>
-        <translation>Tệp phương tiện và âm lượng giọng nói</translation>
+        <translation>Âm lượng tệp phương tiện so với âm lượng giọng nói</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1391"/>
         <location filename="../preferences.ui" line="2269"/>
         <source>&amp;Default</source>
-        <translation>Mặc định</translation>
+        <translation>Mặc định (&amp;D)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1417"/>
         <location filename="../preferences.ui" line="1423"/>
         <source>Sound Events</source>
-        <translation>Sự kiện thông báo bằng âm thanh</translation>
+        <translation>Thông báo âm thanh</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1431"/>
@@ -5882,7 +5887,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="657"/>
         <source>Show dialog box with server&apos;s message of the day</source>
-        <translation>Hiển thị hộp thoại với thông điệp trong ngày của máy chủ</translation>
+        <translation>Hiện hộp thoại tin nhắn trong ngày của máy chủ</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="664"/>
@@ -5902,7 +5907,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="1490"/>
         <source>Playback mode</source>
-        <translation>chế độ phát</translation>
+        <translation>Chế độ phát</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1650"/>
@@ -5918,7 +5923,7 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../preferences.ui" line="1581"/>
         <location filename="../preferences.ui" line="1730"/>
         <source>Enable &amp;all</source>
-        <translation>Bật tất cả</translation>
+        <translation>Bật tất cả (&amp;A)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1503"/>
@@ -5934,13 +5939,13 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../preferences.ui" line="1601"/>
         <location filename="../preferences.ui" line="1750"/>
         <source>C&amp;lear all</source>
-        <translation>Xóa tất cả</translation>
+        <translation>Xóa tất cả (&amp;L)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1621"/>
         <location filename="../preferences.ui" line="1770"/>
         <source>&amp;Revert</source>
-        <translation>Hoàn tác</translation>
+        <translation>Hoàn tác (&amp;R)</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1718"/>
@@ -5990,7 +5995,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="1924"/>
         <source>Use toast notification</source>
-        <translation>Sử dụng thông báo toast</translation>
+        <translation>Hiển thị thông báo bật lên</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="1957"/>
@@ -6046,23 +6051,23 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../preferences.ui" line="2092"/>
         <location filename="../preferencesdlg.cpp" line="1319"/>
         <source>Test Selected</source>
-        <translation>Kiểm tra</translation>
+        <translation>Thử thiết bị đã chọn</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="2120"/>
         <location filename="../preferences.ui" line="2123"/>
         <source>Video Codec Settings</source>
-        <translation>Cài đặt mã hóa Video</translation>
+        <translation>Cài đặt bộ mã hóa video</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="2131"/>
         <source>Codec</source>
-        <translation>Codec</translation>
+        <translation>Bộ mã hóa</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="2187"/>
         <source>Bitrate</source>
-        <translation>Bitrate</translation>
+        <translation>Tốc độ bit</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="331"/>
@@ -6120,17 +6125,17 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferencesdlg.cpp" line="80"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="81"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="440"/>
         <source>&amp;Reset</source>
-        <translation>Đặt lại</translation>
+        <translation>Đặt lại (&amp;R)</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="504"/>
@@ -6233,17 +6238,17 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferencesdlg.cpp" line="579"/>
         <source>Windows Audio Session API (WASAPI)</source>
-        <translation>Windows Âm thanh Session API (WASAPI)</translation>
+        <translation>API phiên âm thanh Windows (WASAPI)</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="581"/>
         <source>Windows legacy audio system</source>
-        <translation>Hệ thống âm thanh Windows legacy</translation>
+        <translation>Hệ thống âm thanh cũ của Windows</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="585"/>
         <source>Advanced Linux Sound Architecture (ALSA)</source>
-        <translation>Advanced Linux Sound Architecture (ALSA)</translation>
+        <translation>Kiến trúc âm thanh Linux nâng cao (ALSA)</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="530"/>
@@ -6283,7 +6288,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferencesdlg.cpp" line="538"/>
         <source>Popularity</source>
-        <translation>Phổ biến</translation>
+        <translation>Mức độ phổ biến</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="620"/>
@@ -6336,7 +6341,7 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../preferencesdlg.cpp" line="1225"/>
         <location filename="../preferencesdlg.cpp" line="1249"/>
         <source>Sample Rates:</source>
-        <translation>Sample Rates:</translation>
+        <translation>Tần số lấy mẫu:</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="1247"/>
@@ -6381,22 +6386,22 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferencesdlg.cpp" line="590"/>
         <source>PulseAudio / PipeWire</source>
-        <translation type="unfinished"></translation>
+        <translation>PulseAudio / PipeWire</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="637"/>
         <source>Prism</source>
-        <translation type="unfinished"></translation>
+        <translation>Prism</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="1510"/>
         <source>Backend</source>
-        <translation type="unfinished"></translation>
+        <translation>Công cụ đọc</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="1517"/>
         <source>Auto</source>
-        <translation type="unfinished"></translation>
+        <translation>Tự động</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="1698"/>
@@ -6406,12 +6411,12 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferencesdlg.cpp" line="1786"/>
         <source>Default Video Capture</source>
-        <translation>Mặc định video</translation>
+        <translation>Thiết bị quay video mặc định</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="1787"/>
         <source>Unable to find preferred video capture settings</source>
-        <translation>Không thể tìm thấy cài đặt video</translation>
+        <translation>Không tìm thấy cài đặt quay video ưu tiên</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="1850"/>
@@ -6427,13 +6432,13 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../preferencesdlg.cpp" line="1921"/>
         <location filename="../preferencesdlg.cpp" line="2035"/>
         <source>&amp;Yes</source>
-        <translation>&amp;Có</translation>
+        <translation>Có (&amp;Y)</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="1922"/>
         <location filename="../preferencesdlg.cpp" line="2036"/>
         <source>&amp;No</source>
-        <translation>&amp;Không</translation>
+        <translation>Khô&amp;ng</translation>
     </message>
     <message>
         <location filename="../preferencesdlg.cpp" line="1925"/>
@@ -6458,7 +6463,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="366"/>
         <source>Push To Talk Lock</source>
-        <translation>Khóa Nhấn dữ Để Nói</translation>
+        <translation>Khóa nút giữ để nói</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="775"/>
@@ -6483,7 +6488,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="643"/>
         <source>Show dialog box when excluded from channel or server</source>
-        <translation>Hiển thị hộp thoại khi bị kick khỏi kênh hoặc máy chủ</translation>
+        <translation>Hiện hộp thoại khi bị mời ra khỏi kênh hoặc máy chủ</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="842"/>
@@ -6530,91 +6535,91 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../profiles.ui" line="27"/>
         <location filename="../profiles.ui" line="33"/>
         <source>Profiles</source>
-        <translation type="unfinished"></translation>
+        <translation>Hồ sơ</translation>
     </message>
     <message>
         <location filename="../profiles.ui" line="70"/>
         <source>&amp;New Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Hồ sơ mới (&amp;N)</translation>
     </message>
     <message>
         <location filename="../profiles.ui" line="77"/>
         <source>Use &amp;Current Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Dùng hồ sơ hiện tại (&amp;C)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="126"/>
         <location filename="../profilesdlg.cpp" line="135"/>
         <source>New Profile</source>
-        <translation type="unfinished">Hồ sơ mới</translation>
+        <translation>Hồ sơ mới</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="126"/>
         <source>Maximum number of profiles reached.</source>
-        <translation type="unfinished"></translation>
+        <translation>Đã đạt số hồ sơ tối đa.</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="131"/>
         <location filename="../profilesdlg.cpp" line="181"/>
         <source>&amp;OK</source>
-        <translation type="unfinished"></translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="132"/>
         <location filename="../profilesdlg.cpp" line="182"/>
         <source>&amp;Cancel</source>
-        <translation type="unfinished"></translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="134"/>
         <source>Profile %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Hồ sơ %1</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="136"/>
         <location filename="../profilesdlg.cpp" line="186"/>
         <source>Profile name</source>
-        <translation type="unfinished">Tên hồ sơ</translation>
+        <translation>Tên hồ sơ</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="185"/>
         <source>Edit Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Chỉnh sửa hồ sơ</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="213"/>
         <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
-        <translation type="unfinished"></translation>
+        <translation>Bạn có chắc muốn xóa hồ sơ “%1” không?</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="214"/>
         <source>&amp;Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>Có (&amp;Y)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="215"/>
         <source>&amp;No</source>
-        <translation type="unfinished"></translation>
+        <translation>Khô&amp;ng</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="218"/>
         <source>Delete profile</source>
-        <translation type="unfinished">Xóa hồ sơ</translation>
+        <translation>Xóa hồ sơ</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="255"/>
         <source>&amp;Open Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Mở hồ sơ (&amp;O)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="256"/>
         <source>&amp;Edit Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Chỉnh sửa hồ sơ (&amp;E)</translation>
     </message>
     <message>
         <location filename="../profilesdlg.cpp" line="257"/>
         <source>&amp;Delete Profile</source>
-        <translation type="unfinished"></translation>
+        <translation>Xóa hồ sơ (&amp;D)</translation>
     </message>
 </context>
 <context>
@@ -6622,7 +6627,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../profilesmodel.cpp" line="34"/>
         <source>Profile Name</source>
-        <translation type="unfinished"></translation>
+        <translation>Tên hồ sơ</translation>
     </message>
 </context>
 <context>
@@ -6660,7 +6665,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../utilhotkey.cpp" line="35"/>
         <source>Push-to-Talk</source>
-        <translation>Nhấn để nói</translation>
+        <translation>Giữ để nói</translation>
     </message>
     <message>
         <location filename="../utilhotkey.cpp" line="37"/>
@@ -6670,12 +6675,12 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../utilhotkey.cpp" line="39"/>
         <source>Decrease microphone gain</source>
-        <translation>Giảm âm lượng micro</translation>
+        <translation>Giảm độ khuếch đại micro</translation>
     </message>
     <message>
         <location filename="../utilhotkey.cpp" line="41"/>
         <source>Increase microphone gain</source>
-        <translation>Tăng âm lượng micro</translation>
+        <translation>Tăng độ khuếch đại micro</translation>
     </message>
     <message>
         <location filename="../utilhotkey.cpp" line="43"/>
@@ -6715,12 +6720,12 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../utilmedia.cpp" line="32"/>
         <source>Stereo</source>
-        <translation>Stereo</translation>
+        <translation>Âm thanh nổi</translation>
     </message>
     <message>
         <location filename="../utilmedia.cpp" line="34"/>
         <source>Mono</source>
-        <translation>Mono</translation>
+        <translation>Đơn âm</translation>
     </message>
     <message>
         <location filename="../utilmedia.cpp" line="36"/>
@@ -6828,12 +6833,12 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../serverdlg.ui" line="216"/>
         <source>Nickname (optional)</source>
-        <translation>Tên hiện thị (tùy chọn)</translation>
+        <translation>Biệt danh (tùy chọn)</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="229"/>
         <source>Status message (optional)</source>
-        <translation>Tin nhắn trạng thái (tùy chọn)</translation>
+        <translation>Thông điệp trạng thái (tùy chọn)</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="242"/>
@@ -6844,7 +6849,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../serverdlg.ui" line="251"/>
         <source>Last Joined Channel</source>
-        <translation>Kênh tham gia lần cuối</translation>
+        <translation>Kênh đã tham gia gần nhất</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="258"/>
@@ -6854,27 +6859,27 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../serverdlg.ui" line="299"/>
         <source>Channel type</source>
-        <translation type="unfinished">Loại kênh</translation>
+        <translation>Loại kênh</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="309"/>
         <source>Select the channel types used when creating a missing channel</source>
-        <translation type="unfinished"></translation>
+        <translation>Chọn loại kênh khi tạo kênh chưa tồn tại</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="312"/>
         <source>Default</source>
-        <translation type="unfinished">Mặc định</translation>
+        <translation>Mặc định</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="322"/>
         <source>Join Code for Easy Login</source>
-        <translation type="unfinished"></translation>
+        <translation>Mã tham gia để đăng nhập nhanh</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="328"/>
         <source>Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Mã tham gia</translation>
     </message>
     <message>
         <location filename="../serverdlg.ui" line="351"/>
@@ -6884,7 +6889,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../serverdlg.cpp" line="44"/>
         <source>&amp;Save and Close</source>
-        <translation>Lưu và đóng</translation>
+        <translation>Lưu và đóng (&amp;S)</translation>
     </message>
     <message>
         <location filename="../serverdlg.cpp" line="45"/>
@@ -6895,17 +6900,17 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../serverdlg.cpp" line="75"/>
         <location filename="../serverdlg.cpp" line="76"/>
         <source>Add Server</source>
-        <translation>Thêm Máy chủ</translation>
+        <translation>Thêm máy chủ</translation>
     </message>
     <message>
         <location filename="../serverdlg.cpp" line="80"/>
         <source>Edit Server</source>
-        <translation>Sửa Máy chủ</translation>
+        <translation>Chỉnh sửa máy chủ</translation>
     </message>
     <message>
         <location filename="../serverdlg.cpp" line="81"/>
         <source>Edit Server %1</source>
-        <translation>Sửa Máy chủ %1</translation>
+        <translation>Chỉnh sửa máy chủ %1</translation>
     </message>
     <message>
         <location filename="../serverdlg.cpp" line="85"/>
@@ -7002,7 +7007,7 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../serverlistdlg.cpp" line="837"/>
         <location filename="../serverlistdlg.cpp" line="859"/>
         <source>Enter Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Nhập mã tham gia</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="141"/>
@@ -7017,12 +7022,12 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../serverlistdlg.cpp" line="982"/>
         <source>&amp;Connect</source>
-        <translation>Kết nối</translation>
+        <translation>Kết nối (&amp;C)</translation>
     </message>
     <message>
         <location filename="../serverlist.ui" line="125"/>
         <source>&amp;Import .tt File</source>
-        <translation>Nhập tệp .tt</translation>
+        <translation>Nhập tệp .tt (&amp;I)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="401"/>
@@ -7054,14 +7059,14 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../serverlistdlg.cpp" line="766"/>
         <location filename="../serverlistdlg.cpp" line="867"/>
         <source>&amp;Yes</source>
-        <translation>Có</translation>
+        <translation>Có (&amp;Y)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="528"/>
         <location filename="../serverlistdlg.cpp" line="767"/>
         <location filename="../serverlistdlg.cpp" line="868"/>
         <source>&amp;No</source>
-        <translation>Không</translation>
+        <translation>Khô&amp;ng</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="576"/>
@@ -7139,35 +7144,35 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../serverlistdlg.cpp" line="817"/>
         <source>Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Mã tham gia</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="838"/>
         <location filename="../serverlistdlg.cpp" line="899"/>
         <source>Failed to get server information.</source>
-        <translation type="unfinished"></translation>
+        <translation>Không thể lấy thông tin máy chủ.</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="860"/>
         <source>Join Code incorrect</source>
-        <translation type="unfinished"></translation>
+        <translation>Mã tham gia không đúng</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="866"/>
         <source>This will publish server&apos;s login information so others can join it using a generated code. Continue?</source>
-        <translation type="unfinished"></translation>
+        <translation>Thao tác này sẽ công khai thông tin đăng nhập máy chủ để người khác có thể tham gia bằng mã được tạo.</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="871"/>
         <location filename="../serverlistdlg.cpp" line="898"/>
         <location filename="../serverlistdlg.cpp" line="915"/>
         <source>Generate Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Tạo mã tham gia</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="916"/>
         <source>Enter the following Join Code to connect to server:</source>
-        <translation type="unfinished"></translation>
+        <translation>Nhập mã tham gia sau để kết nối với máy chủ:</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="955"/>
@@ -7182,17 +7187,17 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../serverlistdlg.cpp" line="957"/>
         <source>De&amp;fault (%1)</source>
-        <translation>Mặc định (%1)</translation>
+        <translation>Mặc định (%1) (&amp;F)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="963"/>
         <source>&amp;Name (%1)</source>
-        <translation>Tên (%1)</translation>
+        <translation>Tê&amp;n (%1)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="969"/>
         <source>&amp;User Count (%1)</source>
-        <translation>Số lượng người dùng (%1)</translation>
+        <translation>Số lượng người dùng (%1) (&amp;U)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="975"/>
@@ -7202,7 +7207,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../serverlistdlg.cpp" line="983"/>
         <source>&amp;Delete</source>
-        <translation>&amp;Xóa</translation>
+        <translation>Xóa (&amp;D)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="984"/>
@@ -7212,7 +7217,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../serverlistdlg.cpp" line="985"/>
         <source>D&amp;uplicate</source>
-        <translation>Nhân đôi</translation>
+        <translation>Nhân đôi (&amp;U)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="988"/>
@@ -7227,12 +7232,12 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../serverlistdlg.cpp" line="989"/>
         <source>Generate &amp;Join Code</source>
-        <translation type="unfinished"></translation>
+        <translation>Tạo mã tham gia (&amp;J)</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="1044"/>
         <source>Co&amp;nnect</source>
-        <translation>Kết nối</translation>
+        <translation>Kết &amp;nối</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="1045"/>
@@ -7314,7 +7319,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverlistdlg.cpp" line="95"/>
         <source>Users</source>
-        <translation>người dùng</translation>
+        <translation>Người dùng</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="96"/>
@@ -7324,7 +7329,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverlistdlg.cpp" line="97"/>
         <source>MOTD</source>
-        <translation type="unfinished"></translation>
+        <translation>Tin nhắn trong ngày</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="134"/>
@@ -7339,7 +7344,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverlistdlg.cpp" line="139"/>
         <source>Public server</source>
-        <translation>Máy chủ công khaig</translation>
+        <translation>Máy chủ công khai</translation>
     </message>
     <message>
         <location filename="../serverlistdlg.cpp" line="142"/>
@@ -7349,7 +7354,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverlistdlg.cpp" line="145"/>
         <source>%1, Name: %2, Users: %3, Country: %4, MOTD: %5</source>
-        <translation>%1, Tên: %2, Người dùng: %3, Quốc gia: %4, MOTD: %5</translation>
+        <translation>%1, Tên: %2, Người dùng: %3, Quốc gia: %4, Tin nhắn trong ngày: %5</translation>
     </message>
 </context>
 <context>
@@ -7362,7 +7367,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="143"/>
         <source>User login caused encryption error</source>
-        <translation type="unfinished"></translation>
+        <translation>Lỗi mã hóa khi người dùng đăng nhập</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="149"/>
@@ -7387,7 +7392,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="95"/>
         <source>User logged in</source>
-        <translation>Người dùng đã đăng nhập</translation>
+        <translation>Người dùng đăng nhập</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="97"/>
@@ -7407,7 +7412,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="103"/>
         <source>User kicked</source>
-        <translation>Người dùng bị kick</translation>
+        <translation>Người dùng bị mời ra</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="105"/>
@@ -7462,7 +7467,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="125"/>
         <source>User started new stream</source>
-        <translation type="unfinished"></translation>
+        <translation>Người dùng đã bắt đầu luồng phát mới</translation>
     </message>
     <message>
         <location filename="../serverlogeventsmodel.cpp" line="127"/>
@@ -7521,7 +7526,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverproperties.ui" line="44"/>
         <source>Max users</source>
-        <translation>Người dùng tối đa</translation>
+        <translation>Số người dùng tối đa</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="70"/>
@@ -7627,7 +7632,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverproperties.ui" line="451"/>
         <source>msec (0 = disabled)</source>
-        <translation>giây (0 = bị vô hiệu hóa)</translation>
+        <translation>ms (0 = tắt)</translation>
     </message>
     <message>
         <location filename="../serverproperties.ui" line="461"/>
@@ -7657,17 +7662,17 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="37"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="38"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="47"/>
         <source>&amp;Close</source>
-        <translation>Đóng</translation>
+        <translation>Đóng (&amp;C)</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="54"/>
@@ -7712,12 +7717,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="173"/>
         <source>&amp;Yes</source>
-        <translation>Có</translation>
+        <translation>Có (&amp;Y)</translation>
     </message>
     <message>
         <location filename="../serverpropertiesdlg.cpp" line="174"/>
         <source>&amp;No</source>
-        <translation>Không</translation>
+        <translation>Khô&amp;ng</translation>
     </message>
 </context>
 <context>
@@ -7725,7 +7730,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverstatsdlg.cpp" line="32"/>
         <source>Server statistics</source>
-        <translation>Thống kê của máy chủ</translation>
+        <translation>Thống kê máy chủ</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="54"/>
@@ -7775,7 +7780,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverstatsdlg.cpp" line="91"/>
         <source>Users peak</source>
-        <translation>Users peak</translation>
+        <translation>Số người dùng đồng thời cao nhất</translation>
     </message>
     <message>
         <location filename="../serverstatsdlg.cpp" line="93"/>
@@ -7788,7 +7793,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverstats.ui" line="14"/>
         <source>Server Statistics</source>
-        <translation>Thống kê của máy chủ</translation>
+        <translation>Thống kê máy chủ</translation>
     </message>
     <message>
         <location filename="../serverstats.ui" line="136"/>
@@ -7798,7 +7803,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../serverstats.ui" line="142"/>
         <source>msec</source>
-        <translation>giây</translation>
+        <translation>ms</translation>
     </message>
     <message>
         <location filename="../serverstats.ui" line="126"/>
@@ -7821,7 +7826,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../shortcutsmodel.cpp" line="57"/>
         <source>Type</source>
-        <translation type="unfinished">Loại</translation>
+        <translation>Loại</translation>
     </message>
     <message>
         <location filename="../shortcutsmodel.cpp" line="94"/>
@@ -7832,12 +7837,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../shortcutsmodel.cpp" line="104"/>
         <source>Interface Shortcut</source>
-        <translation type="unfinished"></translation>
+        <translation>Phím tắt giao diện</translation>
     </message>
     <message>
         <location filename="../shortcutsmodel.cpp" line="105"/>
         <source>Global Shortcut</source>
-        <translation type="unfinished"></translation>
+        <translation>Phím tắt toàn hệ thống</translation>
     </message>
 </context>
 <context>
@@ -7895,7 +7900,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../soundeventsmodel.cpp" line="121"/>
         <source>Channel message received</source>
-        <translation>Đã nhận tin nhắn kênh</translation>
+        <translation>Tin nhắn kênh đã nhận</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="123"/>
@@ -7950,32 +7955,32 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../soundeventsmodel.cpp" line="143"/>
         <source>Voice activation enabled</source>
-        <translation>Kích hoạt bằng giọng nói đã bật</translation>
+        <translation>Đã bật kích hoạt bằng giọng nói</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="145"/>
         <source>Voice activation disabled</source>
-        <translation>Kích hoạt bằng giọng nói đã tắt</translation>
+        <translation>Đã tắt kích hoạt bằng giọng nói</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="147"/>
         <source>Voice activation enabled via &quot;Me&quot; menu</source>
-        <translation>Kích hoạt bằng giọng nói qua menu &quot;Tôi&quot; đã bật</translation>
+        <translation>Đã bật kích hoạt bằng giọng nói từ trình đơn “Tôi”</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="149"/>
         <source>Voice activation disabled via &quot;Me&quot; menu</source>
-        <translation>Kích hoạt bằng giọng nói qua menu &quot;Tôi&quot; đã tắt</translation>
+        <translation>Đã tắt kích hoạt bằng giọng nói từ trình đơn “Tôi”</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="151"/>
         <source>Voice activation triggered</source>
-        <translation>Đã kích hoạt giọng nói</translation>
+        <translation>Đã phát hiện giọng nói</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="153"/>
         <source>Voice activation stopped</source>
-        <translation>Đã dừng kích hoạt giọng nói</translation>
+        <translation>Không còn phát hiện giọng nói</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="155"/>
@@ -7990,22 +7995,22 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../soundeventsmodel.cpp" line="159"/>
         <source>Transmit ready in &quot;No interruption&quot; channel</source>
-        <translation>Truyền sẵn sàng trong kênh &quot;Không bị gián đoạn&quot;</translation>
+        <translation>Truyền sẵn sàng trong kênh &quot;Không ngắt lời&quot;</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="161"/>
         <source>Transmit stopped in &quot;No interruption&quot; channel</source>
-        <translation>Đã dừng truyền trong kênh &quot;Không bị gián đoạn&quot;</translation>
+        <translation>Đã dừng truyền trong kênh &quot;Không ngắt lời&quot;</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="163"/>
         <source>Interception by another user</source>
-        <translation>Bị chặn bởi người dùng khác</translation>
+        <translation>Bị theo dõi bởi người dùng khác</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="165"/>
         <source>End of interception by another user</source>
-        <translation>Kết thúc chặn bởi người dùng khác</translation>
+        <translation>Kết thúc theo dõi bởi người dùng khác</translation>
     </message>
     <message>
         <location filename="../soundeventsmodel.cpp" line="191"/>
@@ -8064,27 +8069,27 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../statusbardlg.ui" line="94"/>
         <source>Enable &amp;all</source>
-        <translation>Bật tất cả</translation>
+        <translation>Bật tất cả (&amp;A)</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="114"/>
         <source>C&amp;lear all</source>
-        <translation>Xóa tất cả</translation>
+        <translation>Xóa tất cả (&amp;L)</translation>
     </message>
     <message>
         <location filename="../statusbardlg.ui" line="134"/>
         <source>&amp;Revert</source>
-        <translation>Hoàn tác</translation>
+        <translation>Hoàn tác (&amp;R)</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="34"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="35"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="95"/>
@@ -8099,12 +8104,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../statusbardlg.cpp" line="166"/>
         <source>&amp;Yes</source>
-        <translation>&amp;Có</translation>
+        <translation>Có (&amp;Y)</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="167"/>
         <source>&amp;No</source>
-        <translation>&amp;Không</translation>
+        <translation>Khô&amp;ng</translation>
     </message>
     <message>
         <location filename="../statusbardlg.cpp" line="170"/>
@@ -8137,7 +8142,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../statusbareventsmodel.cpp" line="169"/>
         <source>Sound device detected</source>
-        <translation type="unfinished"></translation>
+        <translation>Đã phát hiện thiết bị âm thanh</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="196"/>
@@ -8152,7 +8157,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../statusbareventsmodel.cpp" line="109"/>
         <source>User logged in</source>
-        <translation>Người dùng đã đăng nhập</translation>
+        <translation>Người dùng đăng nhập</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="83"/>
@@ -8202,7 +8207,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../statusbareventsmodel.cpp" line="129"/>
         <source>Subscription webcam stream changed</source>
-        <translation>Đã thay đổi đăng ký webcam</translation>
+        <translation>Đã thay đổi đăng ký camera</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="131"/>
@@ -8212,7 +8217,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../statusbareventsmodel.cpp" line="133"/>
         <source>Subscription desktop access changed</source>
-        <translation>Đã thay đổi quyền truy cập máy tính</translation>
+        <translation>Đã thay đổi quyền điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="135"/>
@@ -8222,32 +8227,32 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../statusbareventsmodel.cpp" line="137"/>
         <source>Subscription intercept private text message changed</source>
-        <translation>Đã thay đổi đăng kýchặn tin nhắn riêng</translation>
+        <translation>Đã thay đổi đăng ký theo dõi tin nhắn riêng</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="139"/>
         <source>Subscription intercept channel text message changed</source>
-        <translation>Đã thay đổi đăng ký chặn tin nhắn kênh</translation>
+        <translation>Đã thay đổi đăng ký theo dõi tin nhắn kênh</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="141"/>
         <source>Subscription intercept voice stream changed</source>
-        <translation>Đã thay đổi đăng ký chặn giọng nói</translation>
+        <translation>Đã thay đổi đăng ký theo dõi giọng nói</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="143"/>
         <source>Subscription intercept webcam stream changed</source>
-        <translation>Đã thay đổi đăng ký chặn webcam</translation>
+        <translation>Đã thay đổi đăng ký theo dõi camera</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="145"/>
         <source>Subscription intercept desktop stream changed</source>
-        <translation>Đã thay đổi đăng ký chặn chia sẻ màn hình</translation>
+        <translation>Đã thay đổi đăng ký theo dõi chia sẻ màn hình</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="147"/>
         <source>Subscription intercept media file stream changed</source>
-        <translation>Đã thay đổi đăng ký chặn phát tệp phương tiện</translation>
+        <translation>Đã thay đổi đăng ký theo dõi phát tệp phương tiện</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="149"/>
@@ -8262,7 +8267,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../statusbareventsmodel.cpp" line="153"/>
         <source>Classroom allow webcam transmission changed</source>
-        <translation>Đã thay đổi cho phép webcam trong lớp học</translation>
+        <translation>Đã thay đổi cho phép camera trong lớp học</translation>
     </message>
     <message>
         <location filename="../statusbareventsmodel.cpp" line="155"/>
@@ -8287,7 +8292,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../statusbareventsmodel.cpp" line="167"/>
         <source>Transmission blocked by channel operator</source>
-        <translation>Truyền đã bị chặn bởi người quản lý kênh</translation>
+        <translation>Quản trị viên kênh đã chặn truyền</translation>
     </message>
 </context>
 <context>
@@ -8295,7 +8300,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../streammediafile.ui" line="14"/>
         <source>Stream Media File To Channel</source>
-        <translation>Phát tệp phương tiện đến kênh</translation>
+        <translation>Phát tệp phương tiện vào kênh</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="20"/>
@@ -8316,7 +8321,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../streammediafile.ui" line="51"/>
         <source>&amp;B</source>
-        <translation>B</translation>
+        <translation>&amp;B</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="62"/>
@@ -8327,7 +8332,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../streammediafile.ui" line="68"/>
         <source>&amp;R</source>
-        <translation>R</translation>
+        <translation>&amp;R</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="79"/>
@@ -8338,7 +8343,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../streammediafile.ui" line="85"/>
         <source>&amp;D</source>
-        <translation>D</translation>
+        <translation>&amp;D</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="96"/>
@@ -8350,7 +8355,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../streammediafile.ui" line="102"/>
         <source>&amp;L</source>
-        <translation>L</translation>
+        <translation>&amp;L</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="117"/>
@@ -8370,7 +8375,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../streammediafile.ui" line="178"/>
         <source>Co&amp;ntinuously play media file</source>
-        <translation>Phát tệp phương tiện liên tục</translation>
+        <translation>Phát tệp phươ&amp;ng tiện liên tục</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="188"/>
@@ -8385,7 +8390,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../streammediafile.ui" line="301"/>
         <source>S&amp;top</source>
-        <translation>Dừng</translation>
+        <translation>Dừng (&amp;T)</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="287"/>
@@ -8394,12 +8399,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../streammediafiledlg.cpp" line="377"/>
         <location filename="../streammediafiledlg.cpp" line="410"/>
         <source>&amp;Play</source>
-        <translation>Phát</translation>
+        <translation>&amp;Phát</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="209"/>
         <source>&amp;Setup</source>
-        <translation>Thiết lập</translation>
+        <translation>Thiết lập (&amp;S)</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="236"/>
@@ -8423,27 +8428,27 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../streammediafile.ui" line="336"/>
         <location filename="../streammediafile.ui" line="339"/>
         <source>Video Codec Settings</source>
-        <translation>Cài đặt Codec Video</translation>
+        <translation>Cài đặt bộ mã hóa video</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="347"/>
         <source>Codec</source>
-        <translation>Codec</translation>
+        <translation>Bộ mã hóa</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="403"/>
         <source>Bitrate</source>
-        <translation>Bitrate</translation>
+        <translation>Tốc độ bit</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="489"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../streammediafile.ui" line="496"/>
         <source>&amp;Cancel</source>
-        <translation>hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../streammediafiledlg.cpp" line="40"/>
@@ -8488,12 +8493,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../streammediafiledlg.cpp" line="178"/>
         <source>&amp;Yes</source>
-        <translation>Có</translation>
+        <translation>Có (&amp;Y)</translation>
     </message>
     <message>
         <location filename="../streammediafiledlg.cpp" line="179"/>
         <source>&amp;No</source>
-        <translation>Không</translation>
+        <translation>Khô&amp;ng</translation>
     </message>
     <message>
         <location filename="../streammediafiledlg.cpp" line="266"/>
@@ -8507,7 +8512,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../streammediafiledlg.cpp" line="372"/>
         <location filename="../streammediafiledlg.cpp" line="405"/>
         <source>&amp;Pause</source>
-        <translation>Tạm dừng</translation>
+        <translation>Tạm dừng (&amp;P)</translation>
     </message>
     <message>
         <location filename="../streammediafiledlg.cpp" line="326"/>
@@ -8567,7 +8572,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../ttseventsmodel.cpp" line="143"/>
         <source>Channel message received</source>
-        <translation>Đã nhận được tin nhắn kênh</translation>
+        <translation>Tin nhắn kênh đã nhận</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="145"/>
@@ -8597,7 +8602,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../ttseventsmodel.cpp" line="123"/>
         <source>User logged in</source>
-        <translation>Người dùng đã đăng nhập</translation>
+        <translation>Người dùng đăng nhập</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="97"/>
@@ -8652,7 +8657,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../ttseventsmodel.cpp" line="161"/>
         <source>Subscription webcam stream changed</source>
-        <translation>Đã thay đổi đăng ký webcam</translation>
+        <translation>Đã thay đổi đăng ký camera</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="163"/>
@@ -8662,7 +8667,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../ttseventsmodel.cpp" line="165"/>
         <source>Subscription desktop access changed</source>
-        <translation>Đã thay đổi đăng ký quyền truy cập máy tính</translation>
+        <translation>Đã thay đổi đăng ký quyền điều khiển màn hình</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="167"/>
@@ -8672,32 +8677,32 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../ttseventsmodel.cpp" line="169"/>
         <source>Subscription intercept private text message changed</source>
-        <translation>Đã thay đổi đăng ký chặn tin nhắn riêng</translation>
+        <translation>Đã thay đổi đăng ký theo dõi tin nhắn riêng</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="171"/>
         <source>Subscription intercept channel text message changed</source>
-        <translation>Đã thay đổi chặn tin nhắn kênh</translation>
+        <translation>Đã thay đổi theo dõi tin nhắn kênh</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="173"/>
         <source>Subscription intercept voice stream changed</source>
-        <translation>Đã thay đổi đăng ký chặn giọng nói</translation>
+        <translation>Đã thay đổi đăng ký theo dõi giọng nói</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="175"/>
         <source>Subscription intercept webcam stream changed</source>
-        <translation>Đã thay đổi đăng ký chặn webcam</translation>
+        <translation>Đã thay đổi đăng ký theo dõi camera</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="177"/>
         <source>Subscription intercept desktop stream changed</source>
-        <translation>Đã thay đổi đăng ký chặn chia sẻ màn hình</translation>
+        <translation>Đã thay đổi đăng ký theo dõi chia sẻ màn hình</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="179"/>
         <source>Subscription intercept media file stream changed</source>
-        <translation>Đã thay đổi chặn phát tệp phương tiện</translation>
+        <translation>Đã thay đổi theo dõi phát tệp phương tiện</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="181"/>
@@ -8712,7 +8717,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../ttseventsmodel.cpp" line="185"/>
         <source>Classroom allow webcam transmission changed</source>
-        <translation>Đã thay đổi cho phép webcam trong lớp học</translation>
+        <translation>Đã thay đổi cho phép camera trong lớp học</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="187"/>
@@ -8737,7 +8742,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../ttseventsmodel.cpp" line="195"/>
         <source>Menu actions</source>
-        <translation>Menu hành động</translation>
+        <translation>Thao tác trên trình đơn</translation>
     </message>
     <message>
         <location filename="../ttseventsmodel.cpp" line="197"/>
@@ -8757,7 +8762,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../ttseventsmodel.cpp" line="203"/>
         <source>Server connectivity</source>
-        <translation>Server connectivity</translation>
+        <translation>Kết nối máy chủ</translation>
     </message>
 </context>
 <context>
@@ -8781,7 +8786,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../textmessage.ui" line="139"/>
         <source>&amp;Close</source>
-        <translation>Đóng</translation>
+        <translation>Đóng (&amp;C)</translation>
     </message>
     <message>
         <location filename="../textmessagedlg.cpp" line="159"/>
@@ -8793,7 +8798,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../textmessage.ui" line="120"/>
         <source>&amp;Send</source>
-        <translation>Gửi</translation>
+        <translation>Gửi (&amp;S)</translation>
     </message>
     <message>
         <location filename="../textmessagedlg.cpp" line="115"/>
@@ -8866,13 +8871,13 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../useraccountdlg.ui" line="204"/>
         <location filename="../useraccountdlg.cpp" line="258"/>
         <source>Channel Operator</source>
-        <translation>Quản lý kênh</translation>
+        <translation>Quản trị viên kênh</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="210"/>
         <location filename="../useraccountdlg.ui" line="213"/>
         <source>Auto-Operator Channels</source>
-        <translation>Kênh Tự động cấp quyền quản lý</translation>
+        <translation>Kênh tự động cấp quyền quản trị</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="219"/>
@@ -8882,7 +8887,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountdlg.ui" line="229"/>
         <source>User will automatically become operator when joining these channels</source>
-        <translation>Người dùng sẽ tự động trở thành quản lý khi tham gia các kênh này</translation>
+        <translation>Người dùng sẽ tự động nhận quyền quản trị khi tham gia các kênh này</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="242"/>
@@ -8892,7 +8897,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountdlg.ui" line="261"/>
         <source>Set selected user auto operator for selected channels</source>
-        <translation>Đặt người dùng đã chọn làm quản lý tự động cho các kênh đã chọn</translation>
+        <translation>Tự động cấp quyền quản trị cho người dùng đã chọn trong các kênh đã chọn</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="264"/>
@@ -8902,7 +8907,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountdlg.ui" line="271"/>
         <source>No longer set selected user auto operator for selected channels</source>
-        <translation>Không còn đặt người dùng đã chọn làm quản lý tự động cho các kênh đã chọn</translation>
+        <translation>Ngừng tự động cấp quyền quản trị cho người dùng đã chọn trong các kênh đã chọn</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="274"/>
@@ -8912,17 +8917,17 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountdlg.ui" line="300"/>
         <source>Codec Limitations</source>
-        <translation>Giới hạn Codec</translation>
+        <translation>Giới hạn bộ mã hóa</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="306"/>
         <source>Audio Codec Limitations</source>
-        <translation>Giới hạn Codec</translation>
+        <translation>Giới hạn bộ mã hóa âm thanh</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="312"/>
         <source>Max bitrate for audio codecs</source>
-        <translation>Giới hạn bitrate</translation>
+        <translation>Tốc độ bit tối đa của bộ mã hóa âm thanh</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.ui" line="335"/>
@@ -8952,12 +8957,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountdlg.cpp" line="57"/>
         <source>&amp;OK</source>
-        <translation>&amp;OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="58"/>
         <source>&amp;Cancel</source>
-        <translation>&amp;Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="65"/>
@@ -9038,12 +9043,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountdlg.cpp" line="197"/>
         <source>&amp;Yes</source>
-        <translation>&amp;Có</translation>
+        <translation>Có (&amp;Y)</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="198"/>
         <source>&amp;No</source>
-        <translation>&amp;Không</translation>
+        <translation>Khô&amp;ng</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="201"/>
@@ -9053,7 +9058,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountdlg.cpp" line="259"/>
         <source>The maximum number of channels where a user can automatically become channel operator is %1.</source>
-        <translation>Số lượng kênh tối đa mà người dùng có thể tự động trở thành quản lý là %1.</translation>
+        <translation>Một người dùng có thể tự động nhận quyền quản trị trong tối đa %1 kênh.</translation>
     </message>
     <message>
         <location filename="../useraccountdlg.cpp" line="372"/>
@@ -9096,12 +9101,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountsdlg.cpp" line="124"/>
         <source>&amp;Yes</source>
-        <translation>Có</translation>
+        <translation>Có (&amp;Y)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="125"/>
         <source>&amp;No</source>
-        <translation>Không</translation>
+        <translation>Khô&amp;ng</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="171"/>
@@ -9121,22 +9126,22 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountsdlg.cpp" line="174"/>
         <source>&amp;Username (%1)</source>
-        <translation>Tên người dùng (%1)</translation>
+        <translation>Tên người dùng (%1) (&amp;U)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="180"/>
         <source>User &amp;Type (%1)</source>
-        <translation>Loại người dùng (%1)</translation>
+        <translation>Loại người dùng (%1) (&amp;T)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="186"/>
         <source>&amp;Channel (%1)</source>
-        <translation>Kênh (%1)</translation>
+        <translation>Kênh (%1) (&amp;C)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="192"/>
         <source>&amp;Modified (%1)</source>
-        <translation>đã sửa đổi (%1)</translation>
+        <translation>Đã sửa đổi (%1) (&amp;M)</translation>
     </message>
     <message>
         <location filename="../useraccountsdlg.cpp" line="198"/>
@@ -9234,7 +9239,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../userdesktopdlg.cpp" line="72"/>
         <location filename="../userdesktopdlg.cpp" line="74"/>
         <source>Desktop</source>
-        <translation>Máy tính</translation>
+        <translation>Chia sẻ màn hình</translation>
     </message>
     <message>
         <location filename="../userdesktopdlg.cpp" line="72"/>
@@ -9248,17 +9253,17 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../userdesktopwidget.cpp" line="245"/>
         <location filename="../userdesktopwidget.cpp" line="262"/>
         <source>&amp;Save to Image File</source>
-        <translation>Lưu vào tệp hình ảnh</translation>
+        <translation>Lưu vào tệp hình ảnh (&amp;S)</translation>
     </message>
     <message>
         <location filename="../userdesktopwidget.cpp" line="251"/>
         <source>Retract &amp;Desktop Access</source>
-        <translation>Rút lại quyền truy cập Máy tính</translation>
+        <translation>Rút lại quyền truy cập Máy tính (&amp;D)</translation>
     </message>
     <message>
         <location filename="../userdesktopwidget.cpp" line="253"/>
         <source>Request &amp;Desktop Access</source>
-        <translation>Yêu cầu quyền truy cập Máy tính</translation>
+        <translation>Yêu cầu quyền điều khiển màn hình (&amp;D)</translation>
     </message>
     <message>
         <location filename="../userdesktopwidget.cpp" line="259"/>
@@ -9282,12 +9287,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../userimagewidget.cpp" line="194"/>
         <location filename="../userimagewidget.cpp" line="204"/>
         <source>&amp;Save to Image File</source>
-        <translation>Lưu vào tệp hình ảnh</translation>
+        <translation>Lưu vào tệp hình ảnh (&amp;S)</translation>
     </message>
     <message>
         <location filename="../userimagewidget.cpp" line="195"/>
         <source>&amp;Flip image</source>
-        <translation>Lật hình</translation>
+        <translation>Lật hình (&amp;F)</translation>
     </message>
     <message>
         <location filename="../userimagewidget.cpp" line="201"/>
@@ -9315,7 +9320,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../userinfo.ui" line="143"/>
         <source>Copy User Information to Clipboard</source>
-        <translation>Sao chép thông tin người dùng vào Clipboard</translation>
+        <translation>Sao chép thông tin người dùng vào bộ nhớ tạm</translation>
     </message>
     <message>
         <location filename="../userinfodlg.cpp" line="54"/>
@@ -9325,7 +9330,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../userinfodlg.cpp" line="58"/>
         <source>Nickname</source>
-        <translation>Tên hiển thị</translation>
+        <translation>Biệt danh</translation>
     </message>
     <message>
         <location filename="../userinfodlg.cpp" line="88"/>
@@ -9335,12 +9340,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../userinfodlg.cpp" line="74"/>
         <source>Status mode</source>
-        <translation>Chế độ trạng thái</translation>
+        <translation>Trạng thái</translation>
     </message>
     <message>
         <location filename="../userinfodlg.cpp" line="80"/>
         <source>Status message</source>
-        <translation>Thông báo trạng thái</translation>
+        <translation>Thông điệp trạng thái</translation>
     </message>
     <message>
         <location filename="../userinfodlg.cpp" line="105"/>
@@ -9381,13 +9386,13 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../userinfodlg.cpp" line="66"/>
         <source>Available</source>
         <comment>For female</comment>
-        <translation>Trực tuyến</translation>
+        <translation>Sẵn sàng</translation>
     </message>
     <message>
         <location filename="../userinfodlg.cpp" line="66"/>
         <source>Available</source>
         <comment>For male and neutral</comment>
-        <translation>Trực tuyến</translation>
+        <translation>Sẵn sàng</translation>
     </message>
     <message>
         <location filename="../userinfodlg.cpp" line="68"/>
@@ -9404,7 +9409,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../userinfodlg.cpp" line="70"/>
         <source>Question</source>
-        <translation>Câu hỏi</translation>
+        <translation>Có câu hỏi</translation>
     </message>
     <message>
         <location filename="../userinfodlg.cpp" line="72"/>
@@ -9475,7 +9480,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountsmodel.cpp" line="249"/>
         <source>Kick users off the server</source>
-        <translation>Kick người dùng khỏi máy chủ</translation>
+        <translation>Mời người dùng ra khỏi máy chủ</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="251"/>
@@ -9490,7 +9495,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountsmodel.cpp" line="255"/>
         <source>Make other users channel operator</source>
-        <translation>Đặt người dùng khác làm quản lý kênh</translation>
+        <translation>Cấp quyền quản trị viên kênh cho người dùng khác</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="257"/>
@@ -9510,17 +9515,17 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountsmodel.cpp" line="263"/>
         <source>Transmit voice data (microphone)</source>
-        <translation>Truyền giọng nói (microphone)</translation>
+        <translation>Truyền giọng nói (micro)</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="265"/>
         <source>Transmit video data (webcam)</source>
-        <translation>Truyền video (webcam)</translation>
+        <translation>Truyền video (camera)</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="267"/>
         <source>Transmit desktop sessions (shared desktop)</source>
-        <translation>Truyền chia sẻ màn hình (shared desktop)</translation>
+        <translation>Chia sẻ màn hình</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="269"/>
@@ -9530,7 +9535,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountsmodel.cpp" line="271"/>
         <source>Stream audio files (wav, mp3 files)</source>
-        <translation>Phát audio (wav, mp3)</translation>
+        <translation>Phát tệp âm thanh (wav, mp3)</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="273"/>
@@ -9555,7 +9560,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../useraccountsmodel.cpp" line="285"/>
         <source>Change nickname</source>
-        <translation>Đổi tên hiện thị</translation>
+        <translation>Thay đổi biệt danh</translation>
     </message>
     <message>
         <location filename="../useraccountsmodel.cpp" line="287"/>
@@ -9649,7 +9654,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../uservolume.ui" line="147"/>
         <source>&amp;Default</source>
-        <translation>Mặc định</translation>
+        <translation>Mặc định (&amp;D)</translation>
     </message>
     <message>
         <location filename="../uservolumedlg.cpp" line="55"/>
@@ -9707,12 +9712,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../settings.h" line="455"/>
         <source>{user} is typing...</source>
-        <translation>{user} đang nhập...</translation>
+        <translation>{user} đang nhập tin nhắn…</translation>
     </message>
     <message>
         <location filename="../settings.h" line="457"/>
         <source>{user} set question mode</source>
-        <translation>{user} đặt chế độ câu hỏi</translation>
+        <translation>{user} đã bật chế độ đặt câu hỏi</translation>
     </message>
     <message>
         <location filename="../settings.h" line="459"/>
@@ -9737,27 +9742,27 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../settings.h" line="467"/>
         <source>Subscription &quot;{type}&quot; {state} for {user}</source>
-        <translation>Đăng ký &quot;{type}&quot; {state} for {user}</translation>
+        <translation>Đăng ký “{type}” cho {user}: {state}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="469"/>
         <source>Transmission &quot;{type}&quot; {state} for {user}</source>
-        <translation>Truyền &quot;{type}&quot; {state} cho {user}</translation>
+        <translation>Quyền truyền “{type}” của {user}: {state}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="471"/>
         <source>File {filename} added by {user}</source>
-        <translation>Tệp {filename} added by {user}</translation>
+        <translation>{user} đã thêm tệp {filename}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="473"/>
         <source>File {file} removed by {user}</source>
-        <translation>Tệp {file} removed by {user}</translation>
+        <translation>{user} đã xóa tệp {file}</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="54"/>
         <source>User&apos;s nickname who logged in</source>
-        <translation>Tên hiện thị của người dùng đã đăng nhập</translation>
+        <translation>Biệt danh của người dùng đã đăng nhập</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="54"/>
@@ -9777,7 +9782,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../utiltts.cpp" line="55"/>
         <source>User&apos;s nickname who logged out</source>
-        <translation>Tên hiện thị của người dùng đã đăng xuất</translation>
+        <translation>Biệt danh của người dùng đã đăng xuất</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="55"/>
@@ -9788,7 +9793,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utiltts.cpp" line="56"/>
         <location filename="../utiltts.cpp" line="58"/>
         <source>User&apos;s nickname who joined channel</source>
-        <translation>tên hiện thị của người dùng đã tham gia kênh</translation>
+        <translation>Biệt danh của người dùng đã tham gia kênh</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="56"/>
@@ -9805,7 +9810,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utiltts.cpp" line="57"/>
         <location filename="../utiltts.cpp" line="59"/>
         <source>User&apos;s nickname who left channel</source>
-        <translation>Tên hiện thị của người dùng đã rời kênh</translation>
+        <translation>Biệt danh của người dùng đã rời kênh</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="57"/>
@@ -9823,7 +9828,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utiltts.cpp" line="65"/>
         <location filename="../utiltts.cpp" line="67"/>
         <source>User&apos;s nickname who sent message</source>
-        <translation>Tên hiện thị của người dùng đã gửi tin nhắn</translation>
+        <translation>Biệt danh của người dùng đã gửi tin nhắn</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="60"/>
@@ -9846,13 +9851,13 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utiltts.cpp" line="62"/>
         <location filename="../utiltts.cpp" line="63"/>
         <source>User&apos;s nickname who is typing</source>
-        <translation>Tên hiện thị của người dùng đang nhập</translation>
+        <translation>Biệt danh của người dùng đang nhập</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="62"/>
         <location filename="../utiltts.cpp" line="63"/>
         <source>User typing</source>
-        <translation>Người dùng đang nhập</translation>
+        <translation>Người dùng đang nhập tin nhắn</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="62"/>
@@ -9863,7 +9868,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../utiltts.cpp" line="64"/>
         <source>User&apos;s nickname who set question mode</source>
-        <translation>Tên hiện thị của người dùng đã đặt chế độ câu hỏi</translation>
+        <translation>Biệt danh của người dùng đã đặt chế độ câu hỏi</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="64"/>
@@ -9891,7 +9896,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
         <source>User concerns by change</source>
-        <translation>User concerns by change</translation>
+        <translation>Người dùng chịu ảnh hưởng của thay đổi</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="69"/>
@@ -9990,18 +9995,18 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
         <source>Classroom transmission authorization change</source>
-        <translation>Thay đổi ủy quyền truyền tải lớp học</translation>
+        <translation>Thay đổi quyền truyền trong lớp học</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="88"/>
         <location filename="../utiltts.cpp" line="89"/>
         <source>File name</source>
-        <translation>Tên hiện thị</translation>
+        <translation>Tên tệp</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="88"/>
         <source>User&apos;s nickname who added the file</source>
-        <translation>Tên hiện thị của người dùng đã thêm tệp</translation>
+        <translation>Biệt danh của người dùng đã thêm tệp</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="88"/>
@@ -10016,7 +10021,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../utiltts.cpp" line="89"/>
         <source>User&apos;s nickname who removed the file</source>
-        <translation>Tên hiện thị của người dùng đã xóa tệp</translation>
+        <translation>Biệt danh của người dùng đã xóa tệp</translation>
     </message>
     <message>
         <location filename="../utiltts.cpp" line="89"/>
@@ -10059,22 +10064,22 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../settings.h" line="488"/>
         <source>Subscription &quot;{type}&quot; {state} for {user}</source>
-        <translation>Đăng ký &quot;{type}&quot; {state} for {user}</translation>
+        <translation>Đăng ký “{type}” cho {user}: {state}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="490"/>
         <source>Transmission &quot;{type}&quot; {state} for {user}</source>
-        <translation>Truyền &quot;{type}&quot; {state} cho {user}</translation>
+        <translation>Quyền truyền “{type}” của {user}: {state}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="492"/>
         <source>File {filename} added by {user}</source>
-        <translation>Tệp {filename} added by {user}</translation>
+        <translation>{user} đã thêm tệp {filename}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="494"/>
         <source>File {file} removed by {user}</source>
-        <translation>Tệp {file} removed by {user}</translation>
+        <translation>{user} đã xóa tệp {file}</translation>
     </message>
     <message>
         <location filename="../settings.h" line="497"/>
@@ -10124,7 +10129,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../utilui.cpp" line="201"/>
         <source>User&apos;s nickname who logged in</source>
-        <translation>Tên hiện thị của người dùng đã đăng nhập</translation>
+        <translation>Biệt danh của người dùng đã đăng nhập</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="201"/>
@@ -10142,7 +10147,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../utilui.cpp" line="202"/>
         <source>User&apos;s nickname who logged out</source>
-        <translation>Tên hiện thị của người dùng đã đăng xuất</translation>
+        <translation>Biệt danh của người dùng đã đăng xuất</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="202"/>
@@ -10153,7 +10158,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utilui.cpp" line="203"/>
         <location filename="../utilui.cpp" line="205"/>
         <source>User&apos;s nickname who joined channel</source>
-        <translation>Tên hiện thị của người dùng đã tham gia kênh</translation>
+        <translation>Biệt danh của người dùng đã tham gia kênh</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="203"/>
@@ -10170,7 +10175,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utilui.cpp" line="204"/>
         <location filename="../utilui.cpp" line="206"/>
         <source>User&apos;s nickname who left channel</source>
-        <translation>Tên hiện thị của người dùng đã rời kênh</translation>
+        <translation>Biệt danh của người dùng đã rời kênh</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="204"/>
@@ -10204,7 +10209,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utilui.cpp" line="224"/>
         <location filename="../utilui.cpp" line="225"/>
         <source>User concerns by change</source>
-        <translation>User concerns by change</translation>
+        <translation>Người dùng chịu ảnh hưởng của thay đổi</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="207"/>
@@ -10314,7 +10319,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../utilui.cpp" line="226"/>
         <source>User&apos;s nickname who added the file</source>
-        <translation>Tên hiện thị của người dùng đã thêm tệp</translation>
+        <translation>Biệt danh của người dùng đã thêm tệp</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="226"/>
@@ -10329,7 +10334,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../utilui.cpp" line="227"/>
         <source>User&apos;s nickname who removed the file</source>
-        <translation>Tên hiện thị của người dùng đã xóa tệp</translation>
+        <translation>Biệt danh của người dùng đã xóa tệp</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="227"/>
@@ -10349,7 +10354,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utilui.cpp" line="237"/>
         <location filename="../utilui.cpp" line="238"/>
         <source>Sender&apos;s nickname</source>
-        <translation>Tên hiển thị của người gửi</translation>
+        <translation>Biệt danh của người gửi</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="236"/>
@@ -10376,7 +10381,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../utilui.cpp" line="241"/>
         <source>Server&apos;s Message of the Day</source>
-        <translation>Tin nhắn cập nhật trong ngày của máy chủ</translation>
+        <translation>Tin nhắn trong ngày của máy chủ</translation>
     </message>
     <message>
         <location filename="../utilui.cpp" line="242"/>
@@ -10430,7 +10435,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../videotext.ui" line="30"/>
         <source>Show nickname</source>
-        <translation>Hiển thị tên hiển thị</translation>
+        <translation>Hiển thị biệt danh</translation>
     </message>
     <message>
         <location filename="../videotext.ui" line="40"/>
@@ -10503,12 +10508,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../videotextdlg.cpp" line="35"/>
         <source>&amp;OK</source>
-        <translation>OK</translation>
+        <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
         <location filename="../videotextdlg.cpp" line="36"/>
         <source>&amp;Cancel</source>
-        <translation>Hủy</translation>
+        <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
         <location filename="../videotextdlg.cpp" line="37"/>
@@ -10518,7 +10523,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../videotextdlg.cpp" line="183"/>
         <source>Nickname</source>
-        <translation>Tên hiển thị</translation>
+        <translation>Biệt danh</translation>
     </message>
     <message>
         <location filename="../videotextdlg.cpp" line="186"/>
@@ -10528,7 +10533,7 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
     <message>
         <location filename="../videotextdlg.cpp" line="189"/>
         <source>Status message</source>
-        <translation>Tin nhắn trạng thái</translation>
+        <translation>Thông điệp trạng thái</translation>
     </message>
 </context>
 </TS>

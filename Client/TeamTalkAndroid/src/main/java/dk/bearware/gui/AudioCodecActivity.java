@@ -285,7 +285,7 @@ public class AudioCodecActivity extends AppCompatActivity implements
             fsMap = new MapAdapter(activity, R.layout.item_spinner, R.id.spinTextView);
 
             appMap.addPair("VoIP", OpusConstants.OPUS_APPLICATION_VOIP);
-            appMap.addPair("Music", OpusConstants.OPUS_APPLICATION_AUDIO);
+            appMap.addPair(activity.getString(R.string.opus_music), OpusConstants.OPUS_APPLICATION_AUDIO);
 
             srMap.addPair("8 KHz", 8000);
             srMap.addPair("12 KHz", 12000);
@@ -293,10 +293,10 @@ public class AudioCodecActivity extends AppCompatActivity implements
             srMap.addPair("24 KHz", 24000);
             srMap.addPair("48 KHz", 48000);
 
-            audMap.addPair("Mono", 1);
-            audMap.addPair("Stereo", 2);
+            audMap.addPair(activity.getString(R.string.audio_mono), 1);
+            audMap.addPair(activity.getString(R.string.audio_stereo), 2);
 
-            fsMap.addPair("Default", TeamTalkConstants.OPUS_DEFAULT_FRAMESIZEMSEC);
+            fsMap.addPair(activity.getString(R.string.default_), TeamTalkConstants.OPUS_DEFAULT_FRAMESIZEMSEC);
             fsMap.addPair("2.5 msec", OpusConstants.OPUS_MIN_FRAMESIZE);
             fsMap.addPair("5 msec", 5);
             fsMap.addPair("10 msec", 10);

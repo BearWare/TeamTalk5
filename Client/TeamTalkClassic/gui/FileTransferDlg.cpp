@@ -196,7 +196,7 @@ void CFileTransferDlg::Completed()
     CString szText;
     GetWindowText(szText);
     szText += LoadText(IDS_FILETRANSFERPROGRESSCOMPLETED, _T(" - Completed"));
-    m_wndCancel.SetWindowText(_T("OK"));
+    TRANSLATE(m_wndCancel, IDOK, _T("OK"));
     m_bCompleted = TRUE;
     m_nLastTransferred = m_nTotalSize;
 

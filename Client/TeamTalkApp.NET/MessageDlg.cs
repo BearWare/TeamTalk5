@@ -42,6 +42,7 @@ namespace TeamTalkApp.NET
             this.userid = userid;
 
             InitializeComponent();
+            Localization.Apply(this);
             this.CenterToScreen();
         }
 
@@ -50,7 +51,7 @@ namespace TeamTalkApp.NET
             User user = new User();
             if (!ttclient.GetUser(msg.nFromUserID, ref user))
                 return;
-            this.Text = "Message - " + user.szNickname;
+            this.Text = Localization.Get("Message - ") + user.szNickname;
             historyTextBox.AppendText("<" + user.szNickname + "> " + msg.szMessage + Environment.NewLine);
         }
 

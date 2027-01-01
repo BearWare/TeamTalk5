@@ -43,6 +43,7 @@ namespace TeamTalkApp.NET
             ttclient = tt;
             this.settings = settings;
             InitializeComponent();
+            Localization.Apply(this);
 
             nickTextBox.Text = settings.nickname;
             usernameTextBox.Text = settings.server.username;

@@ -46,13 +46,14 @@ namespace TeamTalkApp.NET
             ttclient = tt;
             this.userid = userid;
             InitializeComponent();
+            Localization.Apply(this);
             this.CenterToScreen();
 
             User user = new User();
             if (userid > 0 && ttclient.GetUser(userid, ref user))
                 this.Text = "Video - " + user.szNickname;
             else
-                this.Text = "Local Video";
+                this.Text = Localization.Get("Local Video");
 
             ttclient.OnUserVideoCapture += new TeamTalkBase.UserVideoFrame(ttclient_OnUserVideoFrame);
         }
@@ -61,7 +62,7 @@ namespace TeamTalkApp.NET
         {
             if (this.userid > 0 && unsubscribe_cmdid == 0)
             {
-                if (MessageBox.Show("Do you wish to stop receiving video from this user?", "Close Video",
+                if (MessageBox.Show(Localization.Get("Do you wish to stop receiving video from this user?"), Localization.Get("Close Video"),
                     MessageBoxButtons.YesNo) == DialogResult.Yes)
                 {
                     //we wait for the server to repond to us that we'll no 
