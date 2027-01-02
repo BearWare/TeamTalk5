@@ -23,9 +23,9 @@ This document is the procedure for producing them.
   source env.sh
   ```
 
-- Disk space and time for the first build: it clones WebRTC into
-  `$HOME/webrtc/iOS` (and `$HOME/webrtc/Darwin` for macOS), which is a large
-  checkout.
+- A WebRTC checkout with `target_os = ["ios"]` in its `.gclient`, see
+  "Check Out WebRTC" in `Library/TeamTalkLib/README.md`. The same checkout
+  also builds macOS. The commands below assume it is in `$HOME/webrtc`.
 
 ## 1. Build the static archives
 
@@ -34,7 +34,7 @@ All commands are run from `TEAMTALK_ROOT` (the repository root).
 ### iOS (arm64 device + x64 simulator)
 
 ```sh
-make -C Build lipo
+make CMAKE_EXTRA="-DWEBRTC_PATH=$HOME/webrtc" -C Build lipo
 ```
 
 `lipo` runs two sub-builds and writes the results to
@@ -52,7 +52,7 @@ additionally exposes the server API in `TeamTalkSrv.h`).
 ### iOS (arm64 simulator and x64 simulator)
 
 ```sh
-make -C Build lipo-simulator
+make CMAKE_EXTRA="-DWEBRTC_PATH=$HOME/webrtc" -C Build lipo-simulator
 ```
 
 `lipo-simulator` runs two sub-builds and writes the results to
@@ -70,7 +70,7 @@ additionally exposes the server API in `TeamTalkSrv.h`).
 ### macOS
 
 ```sh
-make -C Build mac
+make CMAKE_EXTRA="-DWEBRTC_PATH=$HOME/webrtc" -C Build mac
 ```
 
 This builds a universal (`arm64;x86_64`) archive into

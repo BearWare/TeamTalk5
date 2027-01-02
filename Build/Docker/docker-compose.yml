@@ -5,6 +5,7 @@ services:
       dockerfile: Dockerfile_ubuntu24
     volumes:
       - ../..:/TeamTalk5:rw,z
+      - webrtc:/webrtc
     user: root
     working_dir: /TeamTalk5
 
@@ -14,6 +15,7 @@ services:
       dockerfile: Dockerfile_ubuntu26
     volumes:
       - ../..:/TeamTalk5:rw,z
+      - webrtc:/webrtc
     user: root
     working_dir: /TeamTalk5
 
@@ -23,5 +25,9 @@ services:
       dockerfile: Dockerfile_android
     volumes:
       - ../..:/TeamTalk5:rw,z
+      - webrtc:/webrtc
     user: root
     working_dir: /TeamTalk5
+
+volumes:
+  webrtc:
