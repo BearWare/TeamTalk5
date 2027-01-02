@@ -370,6 +370,7 @@
     <string name="pref_title_channel">Kênh</string>
     <string name="pref_title_channel_password">Mật khẩu kênh</string>
     <string name="pref_title_last_channel">Kênh đã tham gia gần nhất</string>
+    <string name="default_port" translatable="false">10333</string>
 
     <string name="channel_password_prompt">Nhập mật khẩu kênh</string>
     <string name="download_succeeded">Tệp %1$s đã được tải xuống và lưu thành công vào %2$s</string>
