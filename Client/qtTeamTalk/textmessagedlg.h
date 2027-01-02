@@ -50,6 +50,7 @@ protected:
 
 private:
     void init(const User& user);
+    void loadPersistentHistory(const User& user);
 
     Ui::TextMessageDlg ui;
     ChatTextHistory* m_history;

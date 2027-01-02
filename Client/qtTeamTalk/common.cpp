@@ -22,6 +22,7 @@
 #include <QDebug>
 #include <QDialog>
 #include <QDir>
+#include <QFileInfo>
 #include <QStack>
 #include <QTemporaryFile>
 
@@ -540,18 +541,21 @@ QString getDateTimeStamp()
     return QDateTime::currentDateTime().toString("yyyyMMdd-hhmmss");
 }
 
+QString sanitizeFileName(const QString& name)
+{
+    static const QString invalidPath("?:*\"|<>/\\");
+    QString sanitized = name;
+    for (int i = 0; i < sanitized.size(); i++)
+    {
+        if (invalidPath.contains(sanitized[i]))
+            sanitized[i] = '_';
+    }
+    return sanitized;
+}
+
 QString generateLogFileName(const QString& name)
 {
-    static QString invalidPath("?:*\"|<>/\\");
-
-    QString filename = getDateTimeStamp();
-    filename += " - " + name;
-    for(int i=0;i<filename.size();i++)
-    {
-        if(invalidPath.contains(filename[i]))
-            filename[i] = '_';
-    }
-    return filename;
+    return sanitizeFileName(getDateTimeStamp() + " - " + name);
 }
 
 bool openLogFile(QFile& file, const QString& folder, const QString& name)
@@ -571,4 +575,58 @@ bool writeLogEntry(QFile& file, const QString& line)
     bool ret =  file.write(QString(line + "\r\n").toUtf8()) > 0;
     file.flush();
     return ret;
+}
+
+bool isPersistentUserLogEnabled(const User& user)
+{
+    return ttSettings->value(SETTINGS_MEDIASTORAGE_USERLOG_WEBLOGIN_PERSIST,
+                             SETTINGS_MEDIASTORAGE_USERLOG_WEBLOGIN_PERSIST_DEFAULT).toBool() &&
+           !ttSettings->value(SETTINGS_MEDIASTORAGE_USERLOGFOLDER).toString().trimmed().isEmpty() &&
+           isWebLogin(_Q(user.szUsername), false);
+}
+
+QString getPersistentUserLogPath(const QString& folder, const User& user)
+{
+    if (folder.trimmed().isEmpty() || !isWebLogin(_Q(user.szUsername), false))
+        return QString();
+
+    return QDir(folder).filePath(sanitizeFileName(_Q(user.szUsername).toLower()) + ".ulog");
+}
+
+bool openPersistentLogFile(QFile& file, const QString& filepath)
+{
+    if (file.isOpen())
+        file.close();
+
+    if (filepath.isEmpty())
+        return false;
+
+    QFileInfo(filepath).dir().mkpath(".");
+    file.setFileName(filepath);
+    return file.open(QFile::WriteOnly | QFile::Append);
+}
+
+QStringList readRecentLogLines(const QString& filepath, qint64 maxBytes)
+{
+    QFile f(filepath);
+    if (!f.open(QFile::ReadOnly) || f.size() == 0)
+        return QStringList();
+
+    if (maxBytes > 0 && f.size() > maxBytes)
+    {
+        f.seek(f.size() - maxBytes);
+        // Discard partial leading line so UTF-8 sequences and lines are never split.
+        f.readLine();
+    }
+
+    QString text = QString::fromUtf8(f.readAll());
+    text.replace("\r\n", "\n");
+    text.replace('\r', '\n');
+    if (text.endsWith('\n'))
+        text.chop(1);
+
+    if (text.isEmpty())
+        return QStringList();
+
+    return text.split('\n');
 }

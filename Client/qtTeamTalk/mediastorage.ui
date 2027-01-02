@@ -165,6 +165,13 @@
         </property>
        </widget>
       </item>
+      <item row="2" column="0" colspan="3">
+       <widget class="QCheckBox" name="webloginHistoryCheckBox">
+        <property name="text">
+         <string>Keep persistent IM history for BearWare.dk Web Login users</string>
+        </property>
+       </widget>
+      </item>
      </layout>
     </widget>
    </item>

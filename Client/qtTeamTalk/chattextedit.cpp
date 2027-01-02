@@ -327,6 +327,15 @@ void ChatTextEdit::addLogMessage(const QString& msg)
     limitText();
 }
 
+void ChatTextEdit::addHistoryLines(const QStringList& lines)
+{
+    if (lines.isEmpty())
+        return;
+
+    appendPlainText(lines.join("\n"));
+    limitText();
+}
+
 void ChatTextEdit::updateTranslation()
 {
     setAccessibleName(tr("History"));

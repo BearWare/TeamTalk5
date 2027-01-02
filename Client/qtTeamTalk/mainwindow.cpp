@@ -3159,11 +3159,18 @@ TextMessageDlg* MainWindow::getTextMessageDlg(int userid)
             return nullptr;
 
         TextMessageDlg* dlg;
-        auto messages = m_textmessages.getUserTextMessages(userid);
-        if (messages)
-            dlg = new TextMessageDlg(user, *messages, nullptr);
-        else
+        if (isPersistentUserLogEnabled(user))
+        {
             dlg = new TextMessageDlg(user, nullptr);
+        }
+        else
+        {
+            auto messages = m_textmessages.getUserTextMessages(userid);
+            if (messages)
+                dlg = new TextMessageDlg(user, *messages, nullptr);
+            else
+                dlg = new TextMessageDlg(user, nullptr);
+        }
 
         dlg->setAttribute(Qt::WA_DeleteOnClose);
         m_usermsg.insert(userid, dlg);
@@ -3236,9 +3243,22 @@ void MainWindow::processTextMessage(const MyTextMessage& textmsg)
     case MSGTYPE_USER :
     {
         ui.channelsWidget->setUserMessaged(textmsg.nFromUserID, true);
-        emit newTextMessage(textmsg);
         User user;
-        if (ui.channelsWidget->getUser(textmsg.nFromUserID, user))
+        bool hasUser = ui.channelsWidget->getUser(textmsg.nFromUserID, user);
+        if (hasUser && !m_usermsg.contains(textmsg.nFromUserID) && isPersistentUserLogEnabled(user))
+        {
+            QString folder = ttSettings->value(SETTINGS_MEDIASTORAGE_USERLOGFOLDER).toString();
+            QFile logFile;
+            if (openPersistentLogFile(logFile, getPersistentUserLogPath(folder, user)))
+            {
+                QString dt = getFormattedDateTime(textmsg.receiveTime.toString("yyyy-MM-dd HH:mm:ss"), "yyyy-MM-dd HH:mm:ss");
+                QString line = UtilUI::getChatTemplate(SETTINGS_CHATTEMPLATES_PRIVMSG,
+                                                       {{"{date}", dt}, {"{user}", getDisplayName(user)}, {"{content}", textmsg.moreMessage}});
+                writeLogEntry(logFile, line);
+            }
+        }
+        emit newTextMessage(textmsg);
+        if (hasUser)
             addTextToSpeechMessage(TTS_USER_TEXTMSG_PRIVATE, UtilTTS::getTTSMessage(SETTINGS_TTSMSG_PRIVATEMSG, {{"{user}", getDisplayName(user)}, {"{username}", _Q(user.szUsername)}, {"{message}", textmsg.moreMessage}, {"{server}", limitText(_Q(m_srvprop.szServerName))}}));
 
         if(ttSettings->value(SETTINGS_DISPLAY_MESSAGEPOPUP, SETTINGS_DISPLAY_MESSAGEPOPUP_DEFAULT).toBool())

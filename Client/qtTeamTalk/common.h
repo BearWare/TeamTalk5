@@ -207,8 +207,13 @@ QString getVersion(const User& user);
 QString generateAudioStorageFilename(AudioFileFormat aff);
 
 QString getDateTimeStamp();
+QString sanitizeFileName(const QString& name);
 QString generateLogFileName(const QString& name);
 bool openLogFile(QFile& file, const QString& folder, const QString& name);
 bool writeLogEntry(QFile& file, const QString& line);
+bool isPersistentUserLogEnabled(const User& user);
+QString getPersistentUserLogPath(const QString& folder, const User& user);
+bool openPersistentLogFile(QFile& file, const QString& filepath);
+QStringList readRecentLogLines(const QString& filepath, qint64 maxBytes = 0x10000);
 
 #endif

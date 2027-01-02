@@ -241,6 +241,18 @@ void ChatTextList::addLogMessage(const QString& msg)
     limitText();
 }
 
+void ChatTextList::addHistoryLines(const QStringList& lines)
+{
+    for (const QString& line : lines)
+    {
+        QListWidgetItem* item = new QListWidgetItem(line);
+        item->setData(CHATTEXTITEM_CONTENT_ROLE, line);
+        addItem(item);
+    }
+    limitText();
+    scrollToBottom();
+}
+
 void ChatTextList::updateTranslation()
 {
     setAccessibleName(tr("History"));
