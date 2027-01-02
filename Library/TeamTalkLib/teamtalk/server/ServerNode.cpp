@@ -3324,11 +3324,6 @@ ErrorMsg ServerNode::UserBan(int userid, BannedUser ban)
         ban.chanpath = banchan->GetChannelPath();
     }
 
-    if (ban.banduration < 0)
-        ban.banduration = 0;
-    if (ban.banduration > 0)
-        ban.banexpire = ban.bantime + std::chrono::seconds(ban.banduration);
-
     ban.owner = banner->GetUsername();
     if ((banner->GetUserRights() & USERRIGHT_BAN_USERS) == USERRIGHT_NONE)
     {
@@ -3372,7 +3367,7 @@ ErrorMsg ServerNode::UserBan(int userid, int ban_userid, BannedUser ban)
     serverchannel_t banchan;
     ErrorMsg err(TT_CMDERR_SUCCESS);
 
-    int32_t const duration = std::max<int32_t>(0, ban.banduration);
+    uint32_t const durationMSec = ban.GetDurationMSec();
     serveruser_t const ban_user = GetUser(ban_userid, banner.get());
     if (!ban_user)
         return ErrorMsg(TT_CMDERR_USER_NOT_FOUND);
@@ -3402,15 +3397,16 @@ ErrorMsg ServerNode::UserBan(int userid, int ban_userid, BannedUser ban)
     }
 
     BannedUser generated = ban_user->GenerateBan(ban.bantype, ban.chanpath);
-    generated.banduration = duration;
     generated.owner = banner->GetUsername();
-    if (duration > 0)
-        generated.banexpire = generated.bantime + std::chrono::seconds(duration);
-
-    if (duration > 0)
+    if (durationMSec > 0)
+    {
+        generated.banexpire = generated.bantime + std::chrono::milliseconds(durationMSec);
         err = m_srvguard->AddUserBan(*banner, generated);
+    }
     else
+    {
         err = m_srvguard->AddUserBan(*banner, *ban_user, generated.bantype);
+    }
 
     if (banchan && err.Success())
         AddBannedUserToChannel(generated);

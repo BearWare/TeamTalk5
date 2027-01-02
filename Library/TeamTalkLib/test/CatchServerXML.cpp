@@ -26,8 +26,10 @@
 #include "bin/ttsrv/ServerXML.h"
 #include "codec/OpusEncoder.h" // NOLINT(misc-include-cleaner) OPUS_APPLICATION_AUDIO/OPUS_APPLICATION_VOIP
 
+#include <chrono>
 #include <cstdio>
 #include <string>
+#include <thread>
 #include <vector>
 
 #if defined(WIN32)
@@ -415,23 +417,28 @@ TEST_CASE("ServerXML Timed Ban Duration and Expiration")
         BannedUser permBan;
         permBan.bantype = BANTYPE_USERNAME;
         permBan.username = TTEXT("perm_user");
-        permBan.banduration = 0;
+        REQUIRE_FALSE(permBan.HasExpiration());
         xml.AddUserBan(permBan);
 
         BannedUser activeBan;
         activeBan.bantype = BANTYPE_USERNAME;
         activeBan.username = TTEXT("active_temp");
         activeBan.bantime = now;
-        activeBan.banduration = 3600;
-        activeBan.banexpire = now + std::chrono::seconds(3600);
+        activeBan.banexpire = now + std::chrono::milliseconds(5000);
         xml.AddUserBan(activeBan);
+
+        BannedUser shortBan;
+        shortBan.bantype = BANTYPE_USERNAME;
+        shortBan.username = TTEXT("short_temp");
+        shortBan.bantime = now;
+        shortBan.banexpire = now + std::chrono::milliseconds(800);
+        xml.AddUserBan(shortBan);
 
         BannedUser expiredBan;
         expiredBan.bantype = BANTYPE_USERNAME;
         expiredBan.username = TTEXT("expired_temp");
-        expiredBan.bantime = now - std::chrono::seconds(120);
-        expiredBan.banduration = 60;
-        expiredBan.banexpire = now - std::chrono::seconds(60);
+        expiredBan.bantime = now - std::chrono::milliseconds(1000);
+        expiredBan.banexpire = now - std::chrono::milliseconds(500);
         xml.AddUserBan(expiredBan);
 
         REQUIRE(xml.SaveFile());
@@ -451,19 +458,33 @@ TEST_CASE("ServerXML Timed Ban Duration and Expiration")
         checkActive.username = TTEXT("active_temp");
         REQUIRE(xml.IsUserBanned(checkActive));
 
+        BannedUser checkShort;
+        checkShort.bantype = BANTYPE_USERNAME;
+        checkShort.username = TTEXT("short_temp");
+        REQUIRE(xml.IsUserBanned(checkShort));
+
         BannedUser checkExpired;
         checkExpired.bantype = BANTYPE_USERNAME;
         checkExpired.username = TTEXT("expired_temp");
         REQUIRE_FALSE(xml.IsUserBanned(checkExpired));
 
         auto bans = xml.GetUserBans();
-        REQUIRE(bans.size() == 2);
+        REQUIRE(bans.size() == 3);
         REQUIRE(bans[0].username == TTEXT("perm_user"));
-        REQUIRE(bans[0].banduration == 0);
+        REQUIRE_FALSE(bans[0].HasExpiration());
+        REQUIRE(bans[0].GetDurationMSec() == 0);
+        REQUIRE(bans[0].GetRemainingMSec() == 0);
         REQUIRE_FALSE(bans[0].IsExpired());
         REQUIRE(bans[1].username == TTEXT("active_temp"));
-        REQUIRE(bans[1].banduration == 3600);
+        REQUIRE(bans[1].HasExpiration());
+        REQUIRE(bans[1].GetRemainingMSec() > 0);
         REQUIRE_FALSE(bans[1].IsExpired());
+        REQUIRE(bans[2].username == TTEXT("short_temp"));
+        REQUIRE(bans[2].HasExpiration());
+
+        std::this_thread::sleep_for(std::chrono::milliseconds(850));
+        REQUIRE_FALSE(xml.IsUserBanned(checkShort));
+        REQUIRE(xml.GetUserBans().size() == 2);
     }
 
     RemoveFile(xmlFile);

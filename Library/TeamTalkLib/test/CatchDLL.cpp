@@ -35,6 +35,7 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <filesystem>
 #include <iostream>
@@ -2502,6 +2503,80 @@ TEST_CASE( "Ban local time check" )
             break;
         }
     }
+}
+
+TEST_CASE( "Timed ban duration and automatic expiration" )
+{
+    auto admin = InitTeamTalk();
+    REQUIRE(Connect(admin));
+    REQUIRE(Login(admin, TTEXT("Admin"), USER_ADMIN_USERNAME, USER_ADMIN_PASSWORD));
+
+    const tstring testUser = TTEXT("timedban_user");
+    const tstring testPass = TTEXT("timedban_pass");
+
+    // Clean up any leftover account from an interrupted run (ignore result).
+    (void)WaitForCmdComplete(admin, TT_DoDeleteUserAccount(admin, testUser.c_str()));
+
+    UserAccount account = {};
+    tstrsncpy(account.szUsername, testUser.c_str(), TT_STRLEN);
+    tstrsncpy(account.szPassword, testPass.c_str(), TT_STRLEN);
+    account.uUserType = USERTYPE_DEFAULT;
+    REQUIRE(WaitForCmdSuccess(admin, TT_DoNewUserAccount(admin, &account)));
+
+    BannedUser ban = {};
+    ban.uBanTypes = BANTYPE_USERNAME;
+    tstrsncpy(ban.szUsername, testUser.c_str(), TT_STRLEN);
+    ban.uBanDurationMSec = 2500;
+    REQUIRE(WaitForCmdSuccess(admin, TT_DoBan(admin, &ban)));
+
+    // Verify ban appears in list with remaining duration in milliseconds.
+    auto findBan = [&](UINT32& outDurationMSec) -> bool {
+        int const cmdid = TT_DoListBans(admin, 0, 0, 100);
+        REQUIRE(cmdid > 0);
+        bool found = false;
+        int waitms = DEFWAIT;
+        TTMessage msg;
+        while (TT_GetMessage(admin, &msg, &waitms) != 0) {
+            REQUIRE(msg.nClientEvent != CLIENTEVENT_INTERNAL_ERROR);
+            if (msg.nClientEvent == CLIENTEVENT_CMD_BANNEDUSER &&
+                tstring(msg.banneduser.szUsername) == testUser) {
+                found = true;
+                outDurationMSec = msg.banneduser.uBanDurationMSec;
+            }
+            if (msg.nClientEvent == CLIENTEVENT_CMD_PROCESSING &&
+                msg.nSource == cmdid && !msg.bActive) {
+                break;
+            }
+        }
+        return found;
+    };
+
+    UINT32 remainingMSec = 0;
+    REQUIRE(findBan(remainingMSec));
+    REQUIRE(remainingMSec > 0);
+    REQUIRE(remainingMSec <= 2500);
+
+    // Login while banned must fail with CMDERR_SERVER_BANNED.
+    auto tempClient = InitTeamTalk();
+    REQUIRE(Connect(tempClient));
+    int const loginCmd = TT_DoLogin(tempClient, TTEXT("Temp"), testUser.c_str(), testPass.c_str());
+    REQUIRE(loginCmd > 0);
+    TTMessage errMsg;
+    REQUIRE(WaitForEvent(tempClient, CLIENTEVENT_CMD_ERROR, errMsg));
+    REQUIRE(errMsg.clienterrormsg.nErrorNo == CMDERR_SERVER_BANNED);
+
+    // Wait for the millisecond ban to expire.
+    std::this_thread::sleep_for(std::chrono::milliseconds(3000));
+
+    // Ban must be automatically removed from the list and login must succeed.
+    REQUIRE_FALSE(findBan(remainingMSec));
+    auto tempClient2 = InitTeamTalk();
+    REQUIRE(Connect(tempClient2));
+    REQUIRE(Login(tempClient2, TTEXT("Temp"), testUser.c_str(), testPass.c_str()));
+    REQUIRE(WaitForCmdSuccess(tempClient2, TT_DoLogout(tempClient2)));
+
+    // Clean up test account.
+    REQUIRE(WaitForCmdSuccess(admin, TT_DoDeleteUserAccount(admin, testUser.c_str())));
 }
 
 #if defined(ENABLE_OPUSTOOLS) && defined(ENABLE_OPUS)

@@ -1075,7 +1075,7 @@ namespace teamtalk{
                         nextban=nextban->NextSiblingElement("channelban"))
                     {
                         BannedUser ban;
-                        if(GetUserBan(nextban, ban))
+                        if(GetUserBan(nextban, ban) && !ban.IsExpired())
                             newchan.bans.push_back(ban);
                     }
                 }
@@ -1190,26 +1190,17 @@ namespace teamtalk{
         GetString(banElement, "owner", tmp);
         ban.owner = Utf8ToUnicode(tmp.c_str());
         tmp.clear();
-        ban.banduration = 0;
-        GetInteger(banElement, "ban-duration", ban.banduration);
-        if (ban.banduration < 0)
-            ban.banduration = 0;
-        ban.banexpire = std::chrono::system_clock::time_point{};
-        if (GetString(banElement, "ban-expire", tmp) && !tmp.empty())
+        ban.banexpire = (std::chrono::system_clock::time_point::max)();
+        try
         {
-            try
-            {
-                int64_t const epochSec = std::stoll(tmp);
-                if (epochSec > 0)
-                    ban.banexpire = std::chrono::system_clock::time_point{std::chrono::seconds(epochSec)};
-            }
-            catch (const std::exception&)
-            {
-                ban.banexpire = std::chrono::system_clock::time_point{};
-            }
+            int64_t expireMSec = 0;
+            if (GetInteger(banElement, "ban-expire", expireMSec) && expireMSec > 0)
+                ban.banexpire = std::chrono::system_clock::time_point{std::chrono::milliseconds(expireMSec)};
         }
-        if (ban.banduration > 0 && ban.banexpire == std::chrono::system_clock::time_point{})
-            ban.banexpire = ban.bantime + std::chrono::seconds(ban.banduration);
+        catch (const std::exception&)
+        {
+            ban.banexpire = (std::chrono::system_clock::time_point::max)();
+        }
         return true;
     }
 
@@ -1223,15 +1214,11 @@ namespace teamtalk{
         PutString(banElement, "username", UnicodeToUtf8(ban.username));
         PutString(banElement, "channel-path", UnicodeToUtf8(ban.chanpath));
         PutString(banElement, "owner", UnicodeToUtf8(ban.owner));
-        if (ban.banduration > 0)
+        if (ban.HasExpiration())
         {
-            std::chrono::system_clock::time_point const expire =
-                (ban.banexpire != std::chrono::system_clock::time_point{})
-                    ? ban.banexpire
-                    : (ban.bantime + std::chrono::seconds(ban.banduration));
-            PutInteger(banElement, "ban-duration", ban.banduration);
-            PutString(banElement, "ban-expire",
-                      std::to_string(std::chrono::duration_cast<std::chrono::seconds>(expire.time_since_epoch()).count()));
+            int64_t const expireMSec = std::chrono::duration_cast<std::chrono::milliseconds>(
+                ban.banexpire.time_since_epoch()).count();
+            PutInteger(banElement, "ban-expire", expireMSec);
         }
     }
 

@@ -29,6 +29,7 @@
 #include "mystd/MyStd.h"
 
 #include <ctime>
+#include <limits>
 #include <regex>
 #include <string>
 
@@ -73,12 +74,33 @@ namespace teamtalk
 
     bool BannedUser::IsExpired(std::chrono::system_clock::time_point now) const
     {
-        std::chrono::system_clock::time_point const epoch{};
-        if (banduration <= 0 && banexpire == epoch)
+        if (!HasExpiration())
             return false;
-        std::chrono::system_clock::time_point const expire =
-            (banexpire != epoch) ? banexpire : (bantime + std::chrono::seconds(banduration));
-        return now >= expire;
+        return now >= banexpire;
+    }
+
+    uint32_t BannedUser::GetDurationMSec() const
+    {
+        if (!HasExpiration() || banexpire <= bantime)
+            return 0;
+        auto const ms = std::chrono::duration_cast<std::chrono::milliseconds>(banexpire - bantime).count();
+        if (ms <= 0)
+            return 0;
+        if (ms > static_cast<int64_t>((std::numeric_limits<uint32_t>::max)()))
+            return (std::numeric_limits<uint32_t>::max)();
+        return static_cast<uint32_t>(ms);
+    }
+
+    uint32_t BannedUser::GetRemainingMSec(std::chrono::system_clock::time_point now) const
+    {
+        if (!HasExpiration() || now >= banexpire)
+            return 0;
+        auto const ms = std::chrono::duration_cast<std::chrono::milliseconds>(banexpire - now).count();
+        if (ms <= 0)
+            return 1;
+        if (ms > static_cast<int64_t>((std::numeric_limits<uint32_t>::max)()))
+            return (std::numeric_limits<uint32_t>::max)();
+        return static_cast<uint32_t>(ms);
     }
 
     bool BannedUser::Match(const BannedUser& user) const

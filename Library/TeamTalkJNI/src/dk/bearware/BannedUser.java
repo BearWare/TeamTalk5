@@ -31,5 +31,5 @@ public class BannedUser {
     public String szUsername;
     public int uBanTypes = 0;
     public String szOwner;
-    public int nBanDuration = 0;
+    public int uBanDurationMSec = 0;
 }

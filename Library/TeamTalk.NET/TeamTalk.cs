@@ -2043,8 +2043,8 @@ namespace BearWare
         /** @brief The username of the user who made the ban */
         [MarshalAs(UnmanagedType.ByValTStr, SizeConst = TeamTalkBase.TT_STRLEN)]
         public string szOwner;
-        /** @brief Duration of ban in seconds. 0 means permanent ban. */
-        public int nBanDuration;
+        /** @brief Duration of ban in milliseconds. 0 means permanent ban. */
+        public uint uBanDurationMSec;
     }
 
     /** @ingroup users

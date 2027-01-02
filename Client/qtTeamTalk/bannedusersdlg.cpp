@@ -41,14 +41,15 @@ enum
     COLUMN_COUNT_BANNEDUSERS
 };
 
-static QString formatBanDuration(int seconds)
+static QString formatBanDuration(UINT32 msec)
 {
-    if (seconds <= 0)
+    if (msec == 0)
         return BannedUsersModel::tr("Permanent");
-    int days = seconds / 86400;
-    int hours = (seconds % 86400) / 3600;
-    int mins = (seconds % 3600) / 60;
-    int secs = seconds % 60;
+    UINT32 seconds = (msec / 1000U) + ((msec % 1000U) != 0 ? 1U : 0U);
+    UINT32 days = seconds / 86400U;
+    UINT32 hours = (seconds % 86400U) / 3600U;
+    UINT32 mins = (seconds % 3600U) / 60U;
+    UINT32 secs = seconds % 60U;
     QStringList parts;
     if (days > 0) parts << BannedUsersModel::tr("%1d").arg(days);
     if (hours > 0) parts << BannedUsersModel::tr("%1h").arg(hours);
@@ -117,7 +118,7 @@ QVariant BannedUsersModel::data ( const QModelIndex & index, int role /*= Qt::Di
         case COLUMN_INDEX_BANTIME :
             return getFormattedDateTime(_Q(m_users[index.row()].szBanTime), "yyyy/MM/dd hh:mm");
         case COLUMN_INDEX_DURATION :
-            return formatBanDuration(m_users[index.row()].nBanDuration);
+            return formatBanDuration(m_users[index.row()].uBanDurationMSec);
         case COLUMN_INDEX_OWNER :
             return _Q(m_users[index.row()].szOwner);
         case COLUMN_INDEX_CHANPATH :
@@ -133,7 +134,7 @@ QVariant BannedUsersModel::data ( const QModelIndex & index, int role /*= Qt::Di
             return _Q(m_users[index.row()].szBanTime);
             break;
         case COLUMN_INDEX_DURATION :
-            return m_users[index.row()].nBanDuration;
+            return m_users[index.row()].uBanDurationMSec;
             break;
         default :
             return data(index, Qt::DisplayRole);
@@ -294,14 +295,14 @@ BannedUsersDlg::BannedUsersDlg(const bannedusers_t& bannedusers, const QString& 
     ui.bantypeBox->addItem(tr("Ban IP-address"), BanTypes(BANTYPE_IPADDR));
     ui.bantypeBox->addItem(tr("Ban Username"), BanTypes(BANTYPE_USERNAME));
 
-    ui.bandurationBox->addItem(tr("Permanent"), 0);
-    ui.bandurationBox->addItem(tr("10 minutes"), 600);
-    ui.bandurationBox->addItem(tr("30 minutes"), 1800);
-    ui.bandurationBox->addItem(tr("1 hour"), 3600);
-    ui.bandurationBox->addItem(tr("6 hours"), 21600);
-    ui.bandurationBox->addItem(tr("1 day"), 86400);
-    ui.bandurationBox->addItem(tr("7 days"), 604800);
-    ui.bandurationBox->addItem(tr("30 days"), 2592000);
+    ui.bandurationBox->addItem(tr("Permanent"), QVariant::fromValue<quint32>(0U));
+    ui.bandurationBox->addItem(tr("10 minutes"), QVariant::fromValue<quint32>(600U * 1000U));
+    ui.bandurationBox->addItem(tr("30 minutes"), QVariant::fromValue<quint32>(1800U * 1000U));
+    ui.bandurationBox->addItem(tr("1 hour"), QVariant::fromValue<quint32>(3600U * 1000U));
+    ui.bandurationBox->addItem(tr("6 hours"), QVariant::fromValue<quint32>(21600U * 1000U));
+    ui.bandurationBox->addItem(tr("1 day"), QVariant::fromValue<quint32>(86400U * 1000U));
+    ui.bandurationBox->addItem(tr("7 days"), QVariant::fromValue<quint32>(604800U * 1000U));
+    ui.bandurationBox->addItem(tr("30 days"), QVariant::fromValue<quint32>(2592000U * 1000U));
 
     ui.bannedTableView->horizontalHeader()->restoreState(ttSettings->value(SETTINGS_DISPLAY_BANNEDUSERS_HEADERSIZES).toByteArray());
     connect(ui.filterButton, &QPushButton::clicked, this, &BannedUsersDlg::filterBanList);
@@ -493,7 +494,7 @@ void BannedUsersDlg::slotNewBan()
         COPY_TTSTR(ban.szIPAddress, ui.banEdit->text());
     if (ui.bantypeBox->currentData().toInt() & BANTYPE_USERNAME)
         COPY_TTSTR(ban.szUsername, ui.banEdit->text());
-    ban.nBanDuration = ui.bandurationBox->currentData().toInt();
+    ban.uBanDurationMSec = ui.bandurationBox->currentData().toUInt();
     ui.banEdit->setText("");
 
     m_cmdid_active = TT_DoBan(ttInst, &ban);
