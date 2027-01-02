@@ -2097,12 +2097,12 @@ p, li { white-space: pre-wrap; }
         <translation>Phải kết hợp các phím bổ trợ (Option, Control, Command và Shift) với phím khác.</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="314"/>
+        <location filename="../keycompdlg.cpp" line="321"/>
         <source>Invalid key combination</source>
         <translation>Tổ hợp phím không hợp lệ</translation>
     </message>
     <message>
-        <location filename="../keycompdlg.cpp" line="315"/>
+        <location filename="../keycompdlg.cpp" line="322"/>
         <source>macOS does not support only modifier keys, i.e. Cmd, Option and Shift must be used in combination with other non-modifier keys.</source>
         <translation>macOS không hỗ trợ dùng riêng các phím bổ trợ. Hãy kết hợp Cmd, Option hoặc Shift với một phím thông thường.</translation>
     </message>
@@ -2160,7 +2160,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.ui" line="224"/>
         <location filename="../mainwindow.ui" line="249"/>
         <location filename="../mainwindow.ui" line="252"/>
-        <location filename="../mainwindow.cpp" line="3561"/>
+        <location filename="../mainwindow.cpp" line="3589"/>
         <source>Microphone gain</source>
         <translation>Độ khuếch đại micro</translation>
     </message>
@@ -2193,7 +2193,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../mainwindow.ui" line="760"/>
         <location filename="../mainwindow.ui" line="1962"/>
-        <location filename="../mainwindow.cpp" line="7675"/>
+        <location filename="../mainwindow.cpp" line="7705"/>
         <source>&amp;Video</source>
         <translation>&amp;Video</translation>
     </message>
@@ -2251,13 +2251,13 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1032"/>
-        <location filename="../mainwindow.cpp" line="7683"/>
+        <location filename="../mainwindow.cpp" line="7713"/>
         <source>&amp;Desktops</source>
         <translation>Màn hình được chia sẻ (&amp;D)</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="399"/>
-        <location filename="../mainwindow.cpp" line="3428"/>
+        <location filename="../mainwindow.cpp" line="3456"/>
         <source>&amp;Files</source>
         <translation>Các tệp (&amp;F)</translation>
     </message>
@@ -2366,7 +2366,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../mainwindow.ui" line="1647"/>
-        <location filename="../mainwindow.cpp" line="2811"/>
+        <location filename="../mainwindow.cpp" line="2839"/>
         <source>&amp;Exit</source>
         <translation>Thoát (&amp;E)</translation>
     </message>
@@ -3292,7 +3292,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="1104"/>
-        <location filename="../mainwindow.cpp" line="2923"/>
+        <location filename="../mainwindow.cpp" line="2951"/>
         <source>Firewall exception</source>
         <translation>Ngoại lệ tường lửa</translation>
     </message>
@@ -3337,10 +3337,10 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="1376"/>
         <location filename="../mainwindow.cpp" line="1414"/>
         <location filename="../mainwindow.cpp" line="1415"/>
-        <location filename="../mainwindow.cpp" line="3300"/>
-        <location filename="../mainwindow.cpp" line="3354"/>
-        <location filename="../mainwindow.cpp" line="5235"/>
-        <location filename="../mainwindow.cpp" line="6243"/>
+        <location filename="../mainwindow.cpp" line="3328"/>
+        <location filename="../mainwindow.cpp" line="3382"/>
+        <location filename="../mainwindow.cpp" line="5263"/>
+        <location filename="../mainwindow.cpp" line="6273"/>
         <source>root</source>
         <translation>gốc</translation>
     </message>
@@ -3377,334 +3377,334 @@ p, li { white-space: pre-wrap; }
         <translation>Một người dùng không xác định đã mời bạn ra khỏi kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1507"/>
-        <location filename="../mainwindow.cpp" line="5814"/>
+        <location filename="../mainwindow.cpp" line="1521"/>
+        <location filename="../mainwindow.cpp" line="5842"/>
         <source>Failed to download file %1</source>
         <translation>Không thể tải xuống tệp %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1511"/>
-        <location filename="../mainwindow.cpp" line="6781"/>
+        <location filename="../mainwindow.cpp" line="1525"/>
+        <location filename="../mainwindow.cpp" line="6811"/>
         <source>Failed to upload file %1</source>
         <translation>Không thể tải lên tệp %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1524"/>
+        <location filename="../mainwindow.cpp" line="1538"/>
         <source>Failed to initialize sound input device</source>
         <translation>Không thể khởi động thiết bị âm thanh đầu vào</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1526"/>
+        <location filename="../mainwindow.cpp" line="1540"/>
         <source>Failed to initialize sound output device</source>
         <translation>Không thể khởi tạo thiết bị âm thanh đầu ra</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1528"/>
+        <location filename="../mainwindow.cpp" line="1542"/>
         <source>Failed to initialize audio codec</source>
         <translation>Không thể khởi tạo bộ mã hóa âm thanh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1535"/>
+        <location filename="../mainwindow.cpp" line="1549"/>
         <source>Internal message queue overloaded</source>
         <translation>Hàng đợi tin nhắn nội bộ bị quá tải</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1541"/>
+        <location filename="../mainwindow.cpp" line="1555"/>
         <source>Internal Error</source>
         <translation>Lỗi nội bộ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1567"/>
+        <location filename="../mainwindow.cpp" line="1581"/>
         <source>Streaming from %1 started</source>
         <translation>%1 đã bắt đầu phát</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1591"/>
+        <location filename="../mainwindow.cpp" line="1605"/>
         <source>Error streaming media file to channel</source>
         <translation>Lỗi khi phát tệp phương tiện tới kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1595"/>
+        <location filename="../mainwindow.cpp" line="1609"/>
         <source>Started streaming media file to channel</source>
         <translation>Đã bắt đầu phát tệp phương tiện tới kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1598"/>
+        <location filename="../mainwindow.cpp" line="1612"/>
         <source>Finished streaming media file to channel</source>
         <translation>Đã hoàn thành phát tệp phương tiện tới kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1605"/>
+        <location filename="../mainwindow.cpp" line="1619"/>
         <source>Aborted streaming media file to channel</source>
         <translation>Đã hủy phát tệp phương tiện tới kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1656"/>
-        <location filename="../mainwindow.cpp" line="1684"/>
+        <location filename="../mainwindow.cpp" line="1670"/>
+        <location filename="../mainwindow.cpp" line="1698"/>
         <source>New video session from %1</source>
         <translation>Phiên video mới từ %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1709"/>
+        <location filename="../mainwindow.cpp" line="1723"/>
         <source>New desktop session from %1</source>
         <translation>Phiên chia sẻ màn hình mới từ %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1736"/>
+        <location filename="../mainwindow.cpp" line="1750"/>
         <source>Your desktop session was cancelled</source>
         <translation>Phiên chia sẻ màn hình của bạn đã bị hủy</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1747"/>
+        <location filename="../mainwindow.cpp" line="1761"/>
         <source>Writing audio file %1 for %2</source>
         <translation>Ghi tệp âm thanh %1 cho %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1752"/>
+        <location filename="../mainwindow.cpp" line="1766"/>
         <source>Failed to write audio file %1 for %2</source>
         <translation>Không thể ghi tệp âm thanh %1 cho %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1757"/>
+        <location filename="../mainwindow.cpp" line="1771"/>
         <source>Finished writing to audio file %1</source>
         <translation>Đã ghi xong vào tệp âm thanh %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1761"/>
+        <location filename="../mainwindow.cpp" line="1775"/>
         <source>Aborted audio file %1</source>
         <translation>Tệp %1 đã bị hủy bỏ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2153"/>
+        <location filename="../mainwindow.cpp" line="2181"/>
         <source>Banned Users in Channel %1</source>
         <translation>Người dùng bị chặn trong kênh %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2129"/>
+        <location filename="../mainwindow.cpp" line="2157"/>
         <source>Cannot join channel %1</source>
         <translation>Không thể tham gia kênh %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2214"/>
+        <location filename="../mainwindow.cpp" line="2242"/>
         <source>Using sound input: %1</source>
         <translation>Sử dụng âm thanh đầu vào: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2214"/>
+        <location filename="../mainwindow.cpp" line="2242"/>
         <source>Using sound output: %2</source>
         <translation>Sử dụng âm thanh đầu ra: %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2231"/>
+        <location filename="../mainwindow.cpp" line="2259"/>
         <source>Connecting to %1 TCP port %2 UDP port %3</source>
         <translation>Đang kết nối đến  %1 Cổng TCP %2 Cổng UDP %3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2039"/>
-        <location filename="../mainwindow.cpp" line="2040"/>
+        <location filename="../mainwindow.cpp" line="2067"/>
+        <location filename="../mainwindow.cpp" line="2068"/>
         <source>Connected to %1</source>
         <translation>Đã kết nối đến %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2352"/>
-        <location filename="../mainwindow.cpp" line="3484"/>
+        <location filename="../mainwindow.cpp" line="2380"/>
+        <location filename="../mainwindow.cpp" line="3512"/>
         <source>Error</source>
         <translation>Lỗi</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2358"/>
+        <location filename="../mainwindow.cpp" line="2386"/>
         <source>Syntax error</source>
         <translation>Lỗi cú pháp</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2360"/>
+        <location filename="../mainwindow.cpp" line="2388"/>
         <source>Unknown command</source>
         <translation>Lệnh không xác định</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2362"/>
+        <location filename="../mainwindow.cpp" line="2390"/>
         <source>The server uses a protocol which is incompatible with the client instance</source>
         <translation>Máy chủ sử dụng giao thức không tương thích với phiên bản máy khách</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2364"/>
+        <location filename="../mainwindow.cpp" line="2392"/>
         <source>Unknown audio codec</source>
         <translation>Bộ mã hóa âm thanh không xác định</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2366"/>
+        <location filename="../mainwindow.cpp" line="2394"/>
         <source>This client is not compatible with the server, so the action cannot be performed.</source>
         <translation>Máy khách này không tương thích với máy chủ nên không thể thực hiện hành động.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2369"/>
+        <location filename="../mainwindow.cpp" line="2397"/>
         <source>The username is invalid</source>
         <translation>Tên người dùng không hợp lệ</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="816"/>
-        <location filename="../mainwindow.cpp" line="4613"/>
-        <location filename="../mainwindow.cpp" line="6052"/>
-        <location filename="../mainwindow.cpp" line="6366"/>
+        <location filename="../mainwindow.cpp" line="4641"/>
+        <location filename="../mainwindow.cpp" line="6082"/>
+        <location filename="../mainwindow.cpp" line="6396"/>
         <source>&amp;OK</source>
         <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1467"/>
-        <location filename="../mainwindow.cpp" line="1486"/>
-        <location filename="../mainwindow.cpp" line="7004"/>
+        <location filename="../mainwindow.cpp" line="1471"/>
+        <location filename="../mainwindow.cpp" line="1497"/>
+        <location filename="../mainwindow.cpp" line="7034"/>
         <source>You</source>
         <translation>Bạn</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2375"/>
-        <location filename="../mainwindow.cpp" line="2408"/>
-        <location filename="../mainwindow.cpp" line="2415"/>
+        <location filename="../mainwindow.cpp" line="2403"/>
+        <location filename="../mainwindow.cpp" line="2436"/>
+        <location filename="../mainwindow.cpp" line="2443"/>
         <source>Login error</source>
         <translation>Lỗi đăng nhập</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2395"/>
+        <location filename="../mainwindow.cpp" line="2423"/>
         <source>Join channel error</source>
         <translation>Lỗi khi tham gia kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2409"/>
+        <location filename="../mainwindow.cpp" line="2437"/>
         <source>Banned from server</source>
         <translation>Đã bị chặn khỏi máy chủ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2413"/>
+        <location filename="../mainwindow.cpp" line="2441"/>
         <source>Command not authorized</source>
         <translation>Lệnh không được ủy quyền</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2416"/>
+        <location filename="../mainwindow.cpp" line="2444"/>
         <source>Maximum number of users on server exceeded</source>
         <translation>Đã vượt quá số lượng người dùng tối đa trên máy chủ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2418"/>
+        <location filename="../mainwindow.cpp" line="2446"/>
         <source>Maximum disk usage exceeded</source>
         <translation>Đã vượt quá mức sử dụng đĩa tối đa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2420"/>
+        <location filename="../mainwindow.cpp" line="2448"/>
         <source>Maximum number of users in channel exceeded</source>
         <translation>Đã vượt quá số lượng người dùng tối đa trong kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2422"/>
+        <location filename="../mainwindow.cpp" line="2450"/>
         <source>Incorrect channel operator password</source>
         <translation>Mật khẩu quản trị viên kênh không đúng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2428"/>
+        <location filename="../mainwindow.cpp" line="2456"/>
         <source>The maximum number of channels has been exceeded</source>
         <translation>Đã vượt quá số lượng kênh tối đa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2430"/>
+        <location filename="../mainwindow.cpp" line="2458"/>
         <source>Command flooding prevented by server</source>
         <translation>Máy chủ đã chặn việc gửi lệnh dồn dập</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2436"/>
+        <location filename="../mainwindow.cpp" line="2464"/>
         <source>Already logged in</source>
         <translation>Đã đăng nhập</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2438"/>
+        <location filename="../mainwindow.cpp" line="2466"/>
         <source>Cannot perform action because client is currently not logged in</source>
         <translation>Không thể thực hiện hành động vì máy khách hiện chưa đăng nhập</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2441"/>
+        <location filename="../mainwindow.cpp" line="2469"/>
         <source>Cannot join the same channel twice</source>
         <translation>Không thể tham gia cùng một kênh hai lần</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2443"/>
+        <location filename="../mainwindow.cpp" line="2471"/>
         <source>Channel already exists</source>
         <translation>Kênh đã tồn tại</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2449"/>
+        <location filename="../mainwindow.cpp" line="2477"/>
         <source>User not found</source>
         <translation>Không thể tìm thấy người dùng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2452"/>
+        <location filename="../mainwindow.cpp" line="2480"/>
         <source>Server failed to open file</source>
         <translation>Máy chủ không mở được tệp</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2454"/>
+        <location filename="../mainwindow.cpp" line="2482"/>
         <source>The login service is currently unavailable</source>
         <translation>Đăng nhập hiện không khả dụng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2456"/>
+        <location filename="../mainwindow.cpp" line="2484"/>
         <source>This channel cannot be hidden</source>
         <translation>Không thể ẩn kênh này</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2458"/>
+        <location filename="../mainwindow.cpp" line="2486"/>
         <source>Channel not found</source>
         <translation>Không tìm thấy kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2460"/>
+        <location filename="../mainwindow.cpp" line="2488"/>
         <source>Cannot leave channel because not in channel.</source>
         <translation>Không thể rời khỏi kênh vì không ở trong kênh.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2462"/>
+        <location filename="../mainwindow.cpp" line="2490"/>
         <source>Banned user not found</source>
         <translation>Không tìm thấy người dùng đã bị chặn</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2464"/>
+        <location filename="../mainwindow.cpp" line="2492"/>
         <source>File transfer not found</source>
         <translation>Không tìm thấy tệp đã gửi</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2466"/>
+        <location filename="../mainwindow.cpp" line="2494"/>
         <source>User account not found</source>
         <translation>Không tìm thấy tài khoản người dùng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2468"/>
+        <location filename="../mainwindow.cpp" line="2496"/>
         <source>File not found</source>
         <translation>Không tìm thấy tệp</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2470"/>
+        <location filename="../mainwindow.cpp" line="2498"/>
         <source>File already exists</source>
         <translation>Tệp đã tồn tại</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2472"/>
+        <location filename="../mainwindow.cpp" line="2500"/>
         <source>File sharing is disabled</source>
         <translation>Đã tắt tính năng gửi tệp</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2474"/>
+        <location filename="../mainwindow.cpp" line="2502"/>
         <source>Channel has active users</source>
         <translation>Kênh có người dùng đang hoạt động</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2479"/>
+        <location filename="../mainwindow.cpp" line="2507"/>
         <source>Unknown error occured</source>
         <translation>Đã xảy ra lỗi không xác định</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2486"/>
+        <location filename="../mainwindow.cpp" line="2514"/>
         <source>The server reported an error:</source>
         <translation>Thông báo lỗi từ máy chủ:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4489"/>
+        <location filename="../mainwindow.cpp" line="4517"/>
         <source>No Sound Device</source>
         <translation>Không có thiết bị âm thanh</translation>
     </message>
@@ -3717,17 +3717,17 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="794"/>
         <location filename="../mainwindow.cpp" line="969"/>
         <location filename="../mainwindow.cpp" line="1000"/>
-        <location filename="../mainwindow.cpp" line="2912"/>
-        <location filename="../mainwindow.cpp" line="4577"/>
-        <location filename="../mainwindow.cpp" line="5391"/>
-        <location filename="../mainwindow.cpp" line="5828"/>
-        <location filename="../mainwindow.cpp" line="6103"/>
-        <location filename="../mainwindow.cpp" line="6332"/>
-        <location filename="../mainwindow.cpp" line="6352"/>
-        <location filename="../mainwindow.cpp" line="6748"/>
-        <location filename="../mainwindow.cpp" line="7790"/>
-        <location filename="../mainwindow.cpp" line="7876"/>
-        <location filename="../mainwindow.cpp" line="7900"/>
+        <location filename="../mainwindow.cpp" line="2940"/>
+        <location filename="../mainwindow.cpp" line="4605"/>
+        <location filename="../mainwindow.cpp" line="5419"/>
+        <location filename="../mainwindow.cpp" line="5856"/>
+        <location filename="../mainwindow.cpp" line="6133"/>
+        <location filename="../mainwindow.cpp" line="6362"/>
+        <location filename="../mainwindow.cpp" line="6382"/>
+        <location filename="../mainwindow.cpp" line="6778"/>
+        <location filename="../mainwindow.cpp" line="7820"/>
+        <location filename="../mainwindow.cpp" line="7906"/>
+        <location filename="../mainwindow.cpp" line="7930"/>
         <source>&amp;Yes</source>
         <translation>Có (&amp;Y)</translation>
     </message>
@@ -3735,300 +3735,300 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="795"/>
         <location filename="../mainwindow.cpp" line="970"/>
         <location filename="../mainwindow.cpp" line="1001"/>
-        <location filename="../mainwindow.cpp" line="2913"/>
-        <location filename="../mainwindow.cpp" line="4578"/>
-        <location filename="../mainwindow.cpp" line="5392"/>
-        <location filename="../mainwindow.cpp" line="5829"/>
-        <location filename="../mainwindow.cpp" line="6104"/>
-        <location filename="../mainwindow.cpp" line="6333"/>
-        <location filename="../mainwindow.cpp" line="6353"/>
-        <location filename="../mainwindow.cpp" line="6749"/>
-        <location filename="../mainwindow.cpp" line="7791"/>
-        <location filename="../mainwindow.cpp" line="7877"/>
-        <location filename="../mainwindow.cpp" line="7901"/>
+        <location filename="../mainwindow.cpp" line="2941"/>
+        <location filename="../mainwindow.cpp" line="4606"/>
+        <location filename="../mainwindow.cpp" line="5420"/>
+        <location filename="../mainwindow.cpp" line="5857"/>
+        <location filename="../mainwindow.cpp" line="6134"/>
+        <location filename="../mainwindow.cpp" line="6363"/>
+        <location filename="../mainwindow.cpp" line="6383"/>
+        <location filename="../mainwindow.cpp" line="6779"/>
+        <location filename="../mainwindow.cpp" line="7821"/>
+        <location filename="../mainwindow.cpp" line="7907"/>
+        <location filename="../mainwindow.cpp" line="7931"/>
         <source>&amp;No</source>
         <translation>Khô&amp;ng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3291"/>
-        <location filename="../mainwindow.cpp" line="3303"/>
+        <location filename="../mainwindow.cpp" line="3319"/>
+        <location filename="../mainwindow.cpp" line="3331"/>
         <source>Joined classroom channel %1</source>
         <translation>Đã tham gia kênh lớp học %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3345"/>
-        <location filename="../mainwindow.cpp" line="3357"/>
+        <location filename="../mainwindow.cpp" line="3373"/>
+        <location filename="../mainwindow.cpp" line="3385"/>
         <source>Left classroom channel %1</source>
         <translation>Rời khỏi kênh lớp học %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3349"/>
-        <location filename="../mainwindow.cpp" line="3361"/>
+        <location filename="../mainwindow.cpp" line="3377"/>
+        <location filename="../mainwindow.cpp" line="3389"/>
         <source>Left channel %1</source>
         <translation>Rời khỏi kênh %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4972"/>
+        <location filename="../mainwindow.cpp" line="5000"/>
         <source>Voice for %1 disabled</source>
         <translation>Giọng nói của %1 đã bị vô hiệu hóa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4974"/>
+        <location filename="../mainwindow.cpp" line="5002"/>
         <source>Voice for %1 enabled</source>
         <translation>Giọng nói của %1 đã được kích hoạt</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4991"/>
+        <location filename="../mainwindow.cpp" line="5019"/>
         <source>Media files for %1 disabled</source>
         <translation>Tệp phương tiện của %1 đã bị vô hiệu hóa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4993"/>
+        <location filename="../mainwindow.cpp" line="5021"/>
         <source>Media files for %1 enabled</source>
         <translation>Tệp phương tiện của %1 đã được kích hoạt</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5009"/>
+        <location filename="../mainwindow.cpp" line="5037"/>
         <source>Master volume disabled</source>
         <translation>Đã tắt âm lượng chính</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5014"/>
+        <location filename="../mainwindow.cpp" line="5042"/>
         <source>Master volume enabled</source>
         <translation>Đã bật âm lượng chính</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5146"/>
+        <location filename="../mainwindow.cpp" line="5174"/>
         <source>Voice volume for %1 increased to %2%</source>
         <translation>Âm lượng giọng nói của %1 đã tăng lên %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5159"/>
+        <location filename="../mainwindow.cpp" line="5187"/>
         <source>Voice volume for %1 decreased to %2%</source>
         <translation>Âm lượng giọng nói của %1 giảm xuống %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5172"/>
+        <location filename="../mainwindow.cpp" line="5200"/>
         <source>Media files volume for %1 increased to %2%</source>
         <translation>Âm lượng tệp phương tiện của %1 đã tăng lên %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5185"/>
+        <location filename="../mainwindow.cpp" line="5213"/>
         <source>Media files volume for %1 decreased to %2%</source>
         <translation>Âm lượng tệp phương tiện của %1 giảm xuống %2%</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5204"/>
+        <location filename="../mainwindow.cpp" line="5232"/>
         <source>%1 selected for move</source>
         <translation>%1 đã được chọn để di chuyển</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5236"/>
-        <location filename="../mainwindow.cpp" line="5240"/>
+        <location filename="../mainwindow.cpp" line="5264"/>
+        <location filename="../mainwindow.cpp" line="5268"/>
         <source>Selected users has been moved to channel %1</source>
         <translation>Người dùng đã chọn đã được chuyển đến kênh %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5832"/>
+        <location filename="../mainwindow.cpp" line="5860"/>
         <source>Delete %1 files</source>
         <translation>Xóa tệp %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2345"/>
-        <location filename="../mainwindow.cpp" line="2346"/>
+        <location filename="../mainwindow.cpp" line="2373"/>
+        <location filename="../mainwindow.cpp" line="2374"/>
         <source>Server configuration saved</source>
         <translation>Đã lưu cấu hình máy chủ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5870"/>
+        <location filename="../mainwindow.cpp" line="5898"/>
         <source>Specify User Account</source>
         <translation>Chỉ định tài khoản người dùng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5917"/>
+        <location filename="../mainwindow.cpp" line="5945"/>
         <source>Ascending</source>
         <translation>Tăng dần</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5917"/>
+        <location filename="../mainwindow.cpp" line="5945"/>
         <source>Descending</source>
         <translation>Giảm dần</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5919"/>
+        <location filename="../mainwindow.cpp" line="5947"/>
         <source>&amp;Name (%1)</source>
         <translation>Tê&amp;n (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5925"/>
+        <location filename="../mainwindow.cpp" line="5953"/>
         <source>&amp;Size (%1)</source>
         <translation>Dung lượng (%1) (&amp;S)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5931"/>
+        <location filename="../mainwindow.cpp" line="5959"/>
         <source>&amp;Owner (%1)</source>
         <translation>Người sở hữu (%1) (&amp;O)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5937"/>
+        <location filename="../mainwindow.cpp" line="5965"/>
         <source>&amp;Upload Date (%1)</source>
         <translation>Ngày tải lên (%1) (&amp;U)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6190"/>
+        <location filename="../mainwindow.cpp" line="6220"/>
         <source>Administrator</source>
         <comment>For female</comment>
         <translation>Quản trị viên</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6190"/>
+        <location filename="../mainwindow.cpp" line="6220"/>
         <source>Administrator</source>
         <comment>For male and neutral</comment>
         <translation>Quản trị viên</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6194"/>
+        <location filename="../mainwindow.cpp" line="6224"/>
         <source>User</source>
         <comment>For female</comment>
         <translation>Người dùng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6194"/>
+        <location filename="../mainwindow.cpp" line="6224"/>
         <source>User</source>
         <comment>For male and neutral</comment>
         <translation>Người dùng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6201"/>
+        <location filename="../mainwindow.cpp" line="6231"/>
         <source>Selected for move</source>
         <comment>For female</comment>
         <translation>Đã chọn để di chuyển</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6201"/>
+        <location filename="../mainwindow.cpp" line="6231"/>
         <source>Selected for move</source>
         <comment>For male and neutral</comment>
         <translation>Đã chọn để di chuyển</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6204"/>
+        <location filename="../mainwindow.cpp" line="6234"/>
         <source>Channel operator</source>
         <comment>For female</comment>
         <translation>Quản trị viên kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6204"/>
+        <location filename="../mainwindow.cpp" line="6234"/>
         <source>Channel operator</source>
         <comment>For male and neutral</comment>
         <translation>Quản trị viên kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6212"/>
+        <location filename="../mainwindow.cpp" line="6242"/>
         <source>Available</source>
         <comment>For female</comment>
         <translation>Sẵn sàng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6212"/>
+        <location filename="../mainwindow.cpp" line="6242"/>
         <source>Available</source>
         <comment>For male and neutral</comment>
         <translation>Sẵn sàng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6215"/>
+        <location filename="../mainwindow.cpp" line="6245"/>
         <source>Away</source>
         <comment>For female</comment>
         <translation>Vắng mặt</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6215"/>
+        <location filename="../mainwindow.cpp" line="6245"/>
         <source>Away</source>
         <comment>For male and neutral</comment>
         <translation>Vắng mặt</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6583"/>
+        <location filename="../mainwindow.cpp" line="6613"/>
         <source>Resume Stream</source>
         <translation>Tiếp tục phát</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6640"/>
-        <location filename="../mainwindow.cpp" line="6658"/>
+        <location filename="../mainwindow.cpp" line="6670"/>
+        <location filename="../mainwindow.cpp" line="6688"/>
         <source>&amp;Play</source>
         <translation>&amp;Phát</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6645"/>
+        <location filename="../mainwindow.cpp" line="6675"/>
         <source>&amp;Pause</source>
         <translation>&amp;Tạm dừng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5769"/>
-        <location filename="../mainwindow.cpp" line="6660"/>
+        <location filename="../mainwindow.cpp" line="5797"/>
+        <location filename="../mainwindow.cpp" line="6690"/>
         <source>Duration: %1</source>
         <translation>Thời lượng: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6650"/>
-        <location filename="../mainwindow.cpp" line="6663"/>
+        <location filename="../mainwindow.cpp" line="6680"/>
+        <location filename="../mainwindow.cpp" line="6693"/>
         <source>Audio format: %1</source>
         <translation>Định dạng âm thanh: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6651"/>
-        <location filename="../mainwindow.cpp" line="6664"/>
+        <location filename="../mainwindow.cpp" line="6681"/>
+        <location filename="../mainwindow.cpp" line="6694"/>
         <source>Video format: %1</source>
         <translation>Định dạng video: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6668"/>
+        <location filename="../mainwindow.cpp" line="6698"/>
         <source>File name: %1</source>
         <translation>Tên tệp: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6677"/>
-        <location filename="../mainwindow.cpp" line="6683"/>
-        <location filename="../mainwindow.cpp" line="6690"/>
+        <location filename="../mainwindow.cpp" line="6707"/>
+        <location filename="../mainwindow.cpp" line="6713"/>
+        <location filename="../mainwindow.cpp" line="6720"/>
         <source>%1 %</source>
         <translation>%1 %</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7677"/>
+        <location filename="../mainwindow.cpp" line="7707"/>
         <source>&amp;Video (%1)</source>
         <translation>&amp;Video (%1)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7685"/>
+        <location filename="../mainwindow.cpp" line="7715"/>
         <source>&amp;Desktops (%1)</source>
         <translation>Chia sẻ màn hình (%1) (&amp;D)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7875"/>
+        <location filename="../mainwindow.cpp" line="7905"/>
         <source>A new version of %1 is available: %2. Do you wish to open the download page now?</source>
         <translation>Đã có phiên bản mới của %1: %2. Bạn có muốn mở trang tải xuống ngay bây giờ không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7880"/>
+        <location filename="../mainwindow.cpp" line="7910"/>
         <source>New version available</source>
         <translation>Phiên bản mới có sẵn</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7899"/>
+        <location filename="../mainwindow.cpp" line="7929"/>
         <source>A new beta version of %1 is available: %2. Do you wish to open the download page now?</source>
         <translation>Đã có phiên bản beta mới của %1: %2. Bạn có muốn mở trang tải xuống ngay bây giờ không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7904"/>
+        <location filename="../mainwindow.cpp" line="7934"/>
         <source>New beta version available</source>
         <translation>Phiên bản beta mới có sẵn</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8013"/>
+        <location filename="../mainwindow.cpp" line="8043"/>
         <source>No available voices found for Text-To-Speech</source>
         <translation>Không tìm thấy giọng nói khả dụng nào cho Chuyển văn bản thành giọng nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2809"/>
+        <location filename="../mainwindow.cpp" line="2837"/>
         <source>&amp;Restore</source>
         <translation>Khôi phục (&amp;R)</translation>
     </message>
@@ -4054,9 +4054,9 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="817"/>
-        <location filename="../mainwindow.cpp" line="4614"/>
-        <location filename="../mainwindow.cpp" line="6053"/>
-        <location filename="../mainwindow.cpp" line="6367"/>
+        <location filename="../mainwindow.cpp" line="4642"/>
+        <location filename="../mainwindow.cpp" line="6083"/>
+        <location filename="../mainwindow.cpp" line="6397"/>
         <source>&amp;Cancel</source>
         <translation>Hủy (&amp;C)</translation>
     </message>
@@ -4104,12 +4104,12 @@ Message of the day: %2</source>
 Tin nhắn trong ngày: %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1530"/>
+        <location filename="../mainwindow.cpp" line="1544"/>
         <source>Audio preprocessor failed to initialize</source>
         <translation>Không thể khởi tạo bộ xử lý âm thanh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="1532"/>
+        <location filename="../mainwindow.cpp" line="1546"/>
         <source>An audio effect could not be applied on the sound device</source>
         <translation>Không thể áp dụng hiệu ứng âm thanh trên thiết bị âm thanh</translation>
     </message>
@@ -4129,451 +4129,451 @@ Tin nhắn trong ngày: %2</translation>
         <translation>Đã gỡ thiết bị âm thanh: %1.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2224"/>
+        <location filename="../mainwindow.cpp" line="2252"/>
         <source>Failed to setup encryption settings</source>
         <translation>Không thể thiết lập cài đặt mã hóa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2253"/>
-        <location filename="../mainwindow.cpp" line="2254"/>
+        <location filename="../mainwindow.cpp" line="2281"/>
+        <location filename="../mainwindow.cpp" line="2282"/>
         <source>Disconnected from %1</source>
         <translation>Đã ngắt kết nối khỏi %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2253"/>
-        <location filename="../mainwindow.cpp" line="2254"/>
+        <location filename="../mainwindow.cpp" line="2281"/>
+        <location filename="../mainwindow.cpp" line="2282"/>
         <source>Disconnected from server</source>
         <translation>Đã ngắt kết nối khỏi máy chủ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2299"/>
-        <location filename="../mainwindow.cpp" line="2300"/>
+        <location filename="../mainwindow.cpp" line="2327"/>
+        <location filename="../mainwindow.cpp" line="2328"/>
         <source>Files in channel</source>
         <translation>Tệp trong kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2375"/>
+        <location filename="../mainwindow.cpp" line="2403"/>
         <source>Incorrect username or password. Try again.</source>
         <translation>Sai tên người dùng hoặc mật khẩu. Thử lại.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2395"/>
+        <location filename="../mainwindow.cpp" line="2423"/>
         <source>Incorrect channel password. Try again.</source>
         <translation>Sai mật khẩu kênh. Thử lại.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2411"/>
+        <location filename="../mainwindow.cpp" line="2439"/>
         <source>Banned from channel</source>
         <translation>Bị chặn khỏi kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2424"/>
+        <location filename="../mainwindow.cpp" line="2452"/>
         <source>Maximum number of logins per IP-address exceeded</source>
         <translation>Đã vượt quá số lần đăng nhập tối đa trên mỗi địa chỉ IP</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2426"/>
+        <location filename="../mainwindow.cpp" line="2454"/>
         <source>Maximum bitrate for audio codec exceeded</source>
         <translation>Đã vượt quá tốc độ bit tối đa của bộ mã hóa âm thanh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2432"/>
+        <location filename="../mainwindow.cpp" line="2460"/>
         <source>Maximum number of file transfers exceeded</source>
         <translation>Đã vượt quá số lần chuyển tệp tối đa</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2602"/>
+        <location filename="../mainwindow.cpp" line="2630"/>
         <source>Voice transmission failed</source>
         <translation>Truyền giọng nói không thành công</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2706"/>
+        <location filename="../mainwindow.cpp" line="2734"/>
         <source>Trying to reconnect to %1 port %2</source>
         <translation>Đang thử kết nối lại với %1 cổng %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2911"/>
+        <location filename="../mainwindow.cpp" line="2939"/>
         <source>Do you wish to add %1 to the Windows Firewall exception list?</source>
         <translation>Bạn có muốn thêm %1 vào danh sách ngoại lệ Tường lửa của Windows không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="2924"/>
+        <location filename="../mainwindow.cpp" line="2952"/>
         <source>Failed to add %1 to Windows Firewall exceptions.</source>
         <translation>Không thể thêm %1 vào ngoại lệ Tường lửa của Windows.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3015"/>
+        <location filename="../mainwindow.cpp" line="3043"/>
         <source>Private messages</source>
         <translation>Tin nhắn riêng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3020"/>
-        <location filename="../mainwindow.cpp" line="7014"/>
+        <location filename="../mainwindow.cpp" line="3048"/>
+        <location filename="../mainwindow.cpp" line="7044"/>
         <source>Channel messages</source>
         <translation>Tin nhắn kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3025"/>
+        <location filename="../mainwindow.cpp" line="3053"/>
         <source>Broadcast messages</source>
         <translation>Tin nhắn thông báo</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3030"/>
-        <location filename="../mainwindow.cpp" line="7027"/>
+        <location filename="../mainwindow.cpp" line="3058"/>
+        <location filename="../mainwindow.cpp" line="7057"/>
         <source>Voice</source>
         <translation>Giọng nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3035"/>
-        <location filename="../mainwindow.cpp" line="7040"/>
+        <location filename="../mainwindow.cpp" line="3063"/>
+        <location filename="../mainwindow.cpp" line="7070"/>
         <source>Video</source>
         <translation>Video</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3045"/>
+        <location filename="../mainwindow.cpp" line="3073"/>
         <source>Desktop input</source>
         <translation>Điều khiển màn hình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3050"/>
-        <location filename="../mainwindow.cpp" line="7066"/>
+        <location filename="../mainwindow.cpp" line="3078"/>
+        <location filename="../mainwindow.cpp" line="7096"/>
         <source>Media files</source>
         <translation>Tệp phương tiện</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3055"/>
+        <location filename="../mainwindow.cpp" line="3083"/>
         <source>Intercept private messages</source>
         <translation>Theo dõi tin nhắn riêng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3060"/>
+        <location filename="../mainwindow.cpp" line="3088"/>
         <source>Intercept channel messages</source>
         <translation>Theo dõi tin nhắn kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3065"/>
+        <location filename="../mainwindow.cpp" line="3093"/>
         <source>Intercept voice</source>
         <translation>Theo dõi luồng giọng nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3070"/>
+        <location filename="../mainwindow.cpp" line="3098"/>
         <source>Intercept video capture</source>
         <translation>Theo dõi luồng video</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3075"/>
+        <location filename="../mainwindow.cpp" line="3103"/>
         <source>Intercept desktop</source>
         <translation>Theo dõi chia sẻ màn hình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3080"/>
+        <location filename="../mainwindow.cpp" line="3108"/>
         <source>Intercept media files</source>
         <translation>Theo dõi tệp phương tiện</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3245"/>
+        <location filename="../mainwindow.cpp" line="3273"/>
         <source>%1 is requesting desktop access</source>
         <translation>%1 đang yêu cầu quyền điều khiển màn hình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3251"/>
-        <location filename="../mainwindow.cpp" line="5092"/>
+        <location filename="../mainwindow.cpp" line="3279"/>
+        <location filename="../mainwindow.cpp" line="5120"/>
         <source>%1 granted desktop access</source>
         <translation>%1 đã được cấp quyền điều khiển màn hình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3257"/>
+        <location filename="../mainwindow.cpp" line="3285"/>
         <source>%1 retracted desktop access</source>
         <translation>%1 đã thu hồi quyền điều khiển màn hình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3295"/>
-        <location filename="../mainwindow.cpp" line="3307"/>
+        <location filename="../mainwindow.cpp" line="3323"/>
+        <location filename="../mainwindow.cpp" line="3335"/>
         <source>Joined channel %1</source>
         <translation>Đã tham gia kênh %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3423"/>
-        <location filename="../mainwindow.cpp" line="3424"/>
+        <location filename="../mainwindow.cpp" line="3451"/>
+        <location filename="../mainwindow.cpp" line="3452"/>
         <source>Files in channel: %1</source>
         <translation>Tệp trong kênh: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3484"/>
+        <location filename="../mainwindow.cpp" line="3512"/>
         <source>Failed to start recording</source>
         <translation>Không thể bắt đầu ghi âm</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3488"/>
+        <location filename="../mainwindow.cpp" line="3516"/>
         <source>Recording to file: %1</source>
         <translation>Đang ghi vào tệp: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3542"/>
+        <location filename="../mainwindow.cpp" line="3570"/>
         <source>Microphone gain is controlled by channel</source>
         <translation>Kênh kiểm soát độ khuếch đại micro</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5611"/>
+        <location filename="../mainwindow.cpp" line="5639"/>
         <source>Failed to stream media file %1</source>
         <translation>Không thể phát tệp phương tiện %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4576"/>
+        <location filename="../mainwindow.cpp" line="4604"/>
         <source>Are you sure you want to quit %1</source>
         <translation>Bạn có chắc chắn muốn thoát %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4581"/>
+        <location filename="../mainwindow.cpp" line="4609"/>
         <source>Exit %1</source>
         <translation>Thoát %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3993"/>
+        <location filename="../mainwindow.cpp" line="4021"/>
         <source>Enable HotKey</source>
         <translation>Bật phím nóng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3994"/>
+        <location filename="../mainwindow.cpp" line="4022"/>
         <source>Failed to register hotkey. Please try another key combination.</source>
         <translation>Không thể đăng ký phím nóng. Vui lòng thử tổ hợp phím khác.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3999"/>
+        <location filename="../mainwindow.cpp" line="4027"/>
         <source>Push To Talk: </source>
         <translation>Giữ để nói: </translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4174"/>
+        <location filename="../mainwindow.cpp" line="4202"/>
         <source>Text messages blocked by channel operator</source>
         <translation>Quản trị viên kênh đã chặn tin nhắn văn bản</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4178"/>
+        <location filename="../mainwindow.cpp" line="4206"/>
         <source>Voice transmission blocked by channel operator</source>
         <translation>Quản trị viên kênh đã chặn truyền giọng nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4182"/>
+        <location filename="../mainwindow.cpp" line="4210"/>
         <source>Media file transmission blocked by channel operator</source>
         <translation>Quản trị viên kênh đã chặn phát tệp phương tiện</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4186"/>
+        <location filename="../mainwindow.cpp" line="4214"/>
         <source>Video transmission blocked by channel operator</source>
         <translation>Quản trị viên kênh đã chặn truyền video</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4190"/>
+        <location filename="../mainwindow.cpp" line="4218"/>
         <source>Desktop transmission blocked by channel operator</source>
         <translation>Quản trị viên kênh đã chặn chia sẻ màn hình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4620"/>
+        <location filename="../mainwindow.cpp" line="4648"/>
         <source>Specify new nickname for current server</source>
         <translation>Nhập biệt danh mới cho máy chủ hiện tại</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4622"/>
+        <location filename="../mainwindow.cpp" line="4650"/>
         <source>Specify new nickname</source>
         <translation>Nhập biệt danh mới</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4729"/>
+        <location filename="../mainwindow.cpp" line="4757"/>
         <source>Push-To-Talk enabled</source>
         <translation>Đã bật chế độ giữ để nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4735"/>
+        <location filename="../mainwindow.cpp" line="4763"/>
         <source>Push-To-Talk disabled</source>
         <translation>Đã tắt chế độ giữ để nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4753"/>
+        <location filename="../mainwindow.cpp" line="4781"/>
         <source>Voice activation enabled</source>
         <translation>Đã bật kích hoạt bằng giọng nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4753"/>
+        <location filename="../mainwindow.cpp" line="4781"/>
         <source>Voice activation disabled</source>
         <translation>Đã tắt kích hoạt bằng giọng nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4760"/>
+        <location filename="../mainwindow.cpp" line="4788"/>
         <source>Failed to enable voice activation</source>
         <translation>Lỗi khi bật kích hoạt bằng giọng nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4786"/>
-        <location filename="../mainwindow.cpp" line="7089"/>
+        <location filename="../mainwindow.cpp" line="4814"/>
+        <location filename="../mainwindow.cpp" line="7119"/>
         <source>Video device hasn&apos;t been configured properly. Check settings in &apos;Preferences&apos;</source>
         <translation>Thiết bị video chưa được định cấu hình đúng cách. Hãy kiểm tra lại thiết lập trong &apos;Tùy chọn&apos;</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4811"/>
+        <location filename="../mainwindow.cpp" line="4839"/>
         <source>Video transmission enabled</source>
         <translation>Đã bật video</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4832"/>
+        <location filename="../mainwindow.cpp" line="4860"/>
         <source>Video transmission disabled</source>
         <translation>Đã tắt video</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4882"/>
+        <location filename="../mainwindow.cpp" line="4910"/>
         <source>Desktop sharing enabled</source>
         <translation>Đã bật chia sẻ màn hình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4905"/>
+        <location filename="../mainwindow.cpp" line="4933"/>
         <source>Desktop sharing disabled</source>
         <translation>Đã tắt chia sẻ màn hình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4929"/>
+        <location filename="../mainwindow.cpp" line="4957"/>
         <source>Sound events enabled</source>
         <translation>Đã bật thông báo sự kiện bằng âm thanh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4934"/>
+        <location filename="../mainwindow.cpp" line="4962"/>
         <source>Sound events disabled</source>
         <translation>Đã tắt thông báo sự kiện bằng âm thanh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5297"/>
+        <location filename="../mainwindow.cpp" line="5325"/>
         <source>To relay voice stream from other channel you must enable subscription &quot;Intercept Voice&quot;.
 Do you wish to do this now?</source>
         <translation>Để chuyển tiếp giọng nói từ kênh khác, bạn cần bật “Theo dõi luồng giọng nói”.
 Bạn có muốn bật ngay không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5317"/>
+        <location filename="../mainwindow.cpp" line="5345"/>
         <source>To relay media file stream from other channel you must enable subscription &quot;Intercept Media File&quot;.
 Do you wish to do this now?</source>
         <translation>Để chuyển tiếp tệp phương tiện từ kênh khác, bạn cần bật “Theo dõi luồng tệp phương tiện”.
 Bạn có muốn bật ngay không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5746"/>
+        <location filename="../mainwindow.cpp" line="5774"/>
         <source>Failed to change volume of the stream</source>
         <translation>Không thể thay đổi âm lượng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5762"/>
+        <location filename="../mainwindow.cpp" line="5790"/>
         <source>Failed to change playback position</source>
         <translation>Không thể thay đổi vị trí phát</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6583"/>
+        <location filename="../mainwindow.cpp" line="6613"/>
         <source>&amp;Pause Stream</source>
         <translation>Tạm dừng &amp;phát</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5677"/>
+        <location filename="../mainwindow.cpp" line="5705"/>
         <source>Failed to resume the stream</source>
         <translation>Không thể tiếp tục phát</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5691"/>
+        <location filename="../mainwindow.cpp" line="5719"/>
         <source>Failed to pause the stream</source>
         <translation>Không thể tạm dừng luồng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5870"/>
-        <location filename="../mainwindow.cpp" line="5893"/>
+        <location filename="../mainwindow.cpp" line="5898"/>
+        <location filename="../mainwindow.cpp" line="5921"/>
         <source>Share channel</source>
         <translation>Chia sẻ kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5893"/>
+        <location filename="../mainwindow.cpp" line="5921"/>
         <source>Type password of channel:</source>
         <translation>Nhập mật khẩu của kênh:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5908"/>
-        <location filename="../mainwindow.cpp" line="5909"/>
+        <location filename="../mainwindow.cpp" line="5936"/>
+        <location filename="../mainwindow.cpp" line="5937"/>
         <source>Link copied to clipboard</source>
         <translation>Liên kết đã được sao chép vào bộ nhớ tạm</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5916"/>
+        <location filename="../mainwindow.cpp" line="5944"/>
         <source>Sort By...</source>
         <translation>Sắp xếp theo...</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6266"/>
+        <location filename="../mainwindow.cpp" line="6296"/>
         <source>%1 users</source>
         <translation>%1 người dùng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6331"/>
+        <location filename="../mainwindow.cpp" line="6361"/>
         <source>Are you sure you want to kick yourself?</source>
         <translation>Bạn có chắc muốn tự mời mình ra không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6351"/>
+        <location filename="../mainwindow.cpp" line="6381"/>
         <source>Are you sure you want to kick and ban yourself?</source>
         <translation>Bạn có chắc muốn tự mời mình ra và chặn chính mình không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6370"/>
+        <location filename="../mainwindow.cpp" line="6400"/>
         <source>Ban user #%1</source>
         <translation>Chặn người dùng #%1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6374"/>
+        <location filename="../mainwindow.cpp" line="6404"/>
         <source>Ban User From Server</source>
         <translation>Chặn người dùng khỏi máy chủ</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6400"/>
+        <location filename="../mainwindow.cpp" line="6430"/>
         <source>Ban IP-address</source>
         <translation>Chặn địa chỉ IP</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6400"/>
+        <location filename="../mainwindow.cpp" line="6430"/>
         <source>IP-address (&apos;/&apos; for subnet, e.g. 192.168.0.0/16)</source>
         <translation>Địa chỉ IP (&apos;/&apos; cho mạng con, ví dụ: 192.168.0.0/16)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6747"/>
+        <location filename="../mainwindow.cpp" line="6777"/>
         <source>File %1 already exists on the server. Do you want to replace it?</source>
         <translation>Tệp %1 đã tồn tại trên máy chủ. Bạn có muốn thay thế nó không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6752"/>
+        <location filename="../mainwindow.cpp" line="6782"/>
         <source>File exists</source>
         <translation>Tệp đã tồn tại</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6759"/>
+        <location filename="../mainwindow.cpp" line="6789"/>
         <source>Failed to delete existing file %1</source>
         <translation>Không thể xóa tệp hiện có %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6771"/>
+        <location filename="../mainwindow.cpp" line="6801"/>
         <source>You do not have permission to replace the file %1</source>
         <translation>Bạn không có quyền thay thế tệp %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7002"/>
+        <location filename="../mainwindow.cpp" line="7032"/>
         <source>Everyone</source>
         <translation>Mọi người</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7053"/>
+        <location filename="../mainwindow.cpp" line="7083"/>
         <source>Desktop windows</source>
         <translation>Cửa sổ màn hình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7789"/>
+        <location filename="../mainwindow.cpp" line="7819"/>
         <source>The file %1 contains %2 setup information.<byte value="xd"/>
 Should these settings be applied?</source>
         <translation>Tệp %1 chứa thông tin thiết lập %2.
 Bạn có muốn áp dụng những cài đặt này không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7887"/>
+        <location filename="../mainwindow.cpp" line="7917"/>
         <source>New version available: %1<byte value="xd"/>
 You can download it on the page below:<byte value="xd"/>
 %2</source>
@@ -4582,7 +4582,7 @@ Bạn có thể tải xuống từ trang bên dưới:
 %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7911"/>
+        <location filename="../mainwindow.cpp" line="7941"/>
         <source>New beta version available: %1<byte value="xd"/>
 You can download it on the page below:<byte value="xd"/>
 %2</source>
@@ -4591,235 +4591,235 @@ Bạn có thể tải xuống từ trang bên dưới:
 %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7920"/>
+        <location filename="../mainwindow.cpp" line="7950"/>
         <source>Check for Update</source>
         <translation>Kiểm tra cập nhật</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7920"/>
+        <location filename="../mainwindow.cpp" line="7950"/>
         <source>%1 is up to date.</source>
         <translation>%1 đã được cập nhật.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7995"/>
+        <location filename="../mainwindow.cpp" line="8025"/>
         <source>Language %1 not found for Text-To-Speech</source>
         <translation>Không tìm thấy ngôn ngữ %1 cho Chuyển văn bản thành giọng nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="8008"/>
+        <location filename="../mainwindow.cpp" line="8038"/>
         <source>Voice %1 not found for Text-To-Speech. Switching to %2</source>
         <translation>Không tìm thấy giọng nói %1 cho Chuyển văn bản thành giọng nói. Đang chuyển sang %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4797"/>
+        <location filename="../mainwindow.cpp" line="4825"/>
         <source>Failed to configure video codec. Check settings in &apos;Preferences&apos;</source>
         <translation>Không thể định cấu hình mã hóa video. Hãy kiểm tra lại thiết lập trong &apos;Tùy chọn&apos;</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3105"/>
-        <location filename="../mainwindow.cpp" line="7016"/>
-        <location filename="../mainwindow.cpp" line="7029"/>
-        <location filename="../mainwindow.cpp" line="7042"/>
-        <location filename="../mainwindow.cpp" line="7055"/>
-        <location filename="../mainwindow.cpp" line="7068"/>
+        <location filename="../mainwindow.cpp" line="3133"/>
+        <location filename="../mainwindow.cpp" line="7046"/>
+        <location filename="../mainwindow.cpp" line="7059"/>
+        <location filename="../mainwindow.cpp" line="7072"/>
+        <location filename="../mainwindow.cpp" line="7085"/>
+        <location filename="../mainwindow.cpp" line="7098"/>
         <source>Enabled</source>
         <translation>Đã bật</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3114"/>
-        <location filename="../mainwindow.cpp" line="7018"/>
-        <location filename="../mainwindow.cpp" line="7031"/>
-        <location filename="../mainwindow.cpp" line="7044"/>
-        <location filename="../mainwindow.cpp" line="7057"/>
-        <location filename="../mainwindow.cpp" line="7070"/>
+        <location filename="../mainwindow.cpp" line="3142"/>
+        <location filename="../mainwindow.cpp" line="7048"/>
+        <location filename="../mainwindow.cpp" line="7061"/>
+        <location filename="../mainwindow.cpp" line="7074"/>
+        <location filename="../mainwindow.cpp" line="7087"/>
+        <location filename="../mainwindow.cpp" line="7100"/>
         <source>Disabled</source>
         <translation>Đã tắt</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4849"/>
+        <location filename="../mainwindow.cpp" line="4877"/>
         <source>Failed to open X11 display.</source>
         <translation>Không thể mở màn hình X11.</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4868"/>
+        <location filename="../mainwindow.cpp" line="4896"/>
         <source>Failed to start desktop sharing</source>
         <translation>Không thể bắt đầu chia sẻ màn hình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4914"/>
+        <location filename="../mainwindow.cpp" line="4942"/>
         <source>Text-To-Speech enabled</source>
         <translation>Đã bật tính năng Chuyển văn bản thành giọng nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="4919"/>
+        <location filename="../mainwindow.cpp" line="4947"/>
         <source>Text-To-Speech disabled</source>
         <translation>Đã tắt tính năng chuyển văn bản thành giọng nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5350"/>
-        <location filename="../mainwindow.cpp" line="5363"/>
+        <location filename="../mainwindow.cpp" line="5378"/>
+        <location filename="../mainwindow.cpp" line="5391"/>
         <source>Failed to issue command to create channel</source>
         <translation>Không thể thực hiện lệnh tạo kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5377"/>
+        <location filename="../mainwindow.cpp" line="5405"/>
         <source>Failed to issue command to update channel</source>
         <translation>Không thể thực hiện lệnh cập nhật kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5390"/>
+        <location filename="../mainwindow.cpp" line="5418"/>
         <source>Are you sure you want to delete channel &quot;%1&quot;?</source>
         <translation>Bạn có chắc chắn muốn xóa kênh &quot;%1&quot; không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5402"/>
+        <location filename="../mainwindow.cpp" line="5430"/>
         <source>Failed to issue command to delete channel</source>
         <translation>Không thể thực hiện lệnh xóa kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5424"/>
-        <location filename="../mainwindow.cpp" line="6316"/>
+        <location filename="../mainwindow.cpp" line="5452"/>
+        <location filename="../mainwindow.cpp" line="6346"/>
         <source>Specify password</source>
         <translation>Chỉ định mật khẩu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5439"/>
+        <location filename="../mainwindow.cpp" line="5467"/>
         <source>Failed to issue command to join channel</source>
         <translation>Không thể thực hiện lệnh tham gia kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5540"/>
+        <location filename="../mainwindow.cpp" line="5568"/>
         <source>Nobody is active in this channel</source>
         <translation>Không có ai đang hoạt động trong kênh này</translation>
     </message>
     <message>
         <location filename="../mainwindow.ui" line="569"/>
-        <location filename="../mainwindow.cpp" line="5784"/>
+        <location filename="../mainwindow.cpp" line="5812"/>
         <source>Open File</source>
         <translation>Mở tệp</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5805"/>
+        <location filename="../mainwindow.cpp" line="5833"/>
         <source>Save File</source>
         <translation>Lưu tệp</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5835"/>
+        <location filename="../mainwindow.cpp" line="5863"/>
         <source>Are you sure you want to delete &quot;%1&quot;?</source>
         <translation>Bạn có chắc chắn muốn xóa &quot;%1&quot; không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5844"/>
+        <location filename="../mainwindow.cpp" line="5872"/>
         <source>Are you sure you want to delete %1 file(s)?</source>
         <translation>Bạn có chắc chắn muốn xóa tệp %1 không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6056"/>
+        <location filename="../mainwindow.cpp" line="6086"/>
         <source>Message to broadcast:</source>
         <translation>Nội dung tin nhắn thông báo:</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6102"/>
+        <location filename="../mainwindow.cpp" line="6132"/>
         <source>Are you sure you want to delete your existing settings?</source>
         <translation>Bạn có chắc chắn muốn xóa những thiết lập hiện tại của mình không?</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6117"/>
+        <location filename="../mainwindow.cpp" line="6147"/>
         <source>Cannot find %1</source>
         <translation>Không thể tìm thấy %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6124"/>
+        <location filename="../mainwindow.cpp" line="6154"/>
         <source>Cannot remove %1</source>
         <translation>Không thể xóa %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6131"/>
+        <location filename="../mainwindow.cpp" line="6161"/>
         <source>Failed to copy %1 to %2</source>
         <translation>Không thể sao chép %1 sang %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5497"/>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="5525"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Talking</source>
         <translation>Đang nói</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Mute</source>
         <translation>Tắt tiếng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5508"/>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="5536"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Streaming</source>
         <translation>Đang phát trực tiếp</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Mute media file</source>
         <translation>Tắt tiếng tệp phương tiện</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="5519"/>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="5547"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Webcam</source>
         <translation>Camera</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3040"/>
-        <location filename="../mainwindow.cpp" line="5530"/>
-        <location filename="../mainwindow.cpp" line="6186"/>
+        <location filename="../mainwindow.cpp" line="3068"/>
+        <location filename="../mainwindow.cpp" line="5558"/>
+        <location filename="../mainwindow.cpp" line="6216"/>
         <source>Desktop</source>
         <translation>Chia sẻ màn hình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6218"/>
+        <location filename="../mainwindow.cpp" line="6248"/>
         <source>Question</source>
         <translation>Có câu hỏi</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6243"/>
+        <location filename="../mainwindow.cpp" line="6273"/>
         <source>Channel</source>
         <translation>Kênh</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6243"/>
+        <location filename="../mainwindow.cpp" line="6273"/>
         <source>Password protected</source>
         <translation>Được bảo vệ bằng mật khẩu</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6243"/>
+        <location filename="../mainwindow.cpp" line="6273"/>
         <source>Classroom</source>
         <translation>Lớp học</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6243"/>
+        <location filename="../mainwindow.cpp" line="6273"/>
         <source>Hidden</source>
         <translation>Ẩn</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6262"/>
+        <location filename="../mainwindow.cpp" line="6292"/>
         <source>Topic: %1</source>
         <translation>Chủ đề: %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6269"/>
+        <location filename="../mainwindow.cpp" line="6299"/>
         <source>%1 files</source>
         <translation>Các tệp %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6363"/>
+        <location filename="../mainwindow.cpp" line="6393"/>
         <source>IP-address</source>
         <translation>Địa chỉ IP</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6363"/>
+        <location filename="../mainwindow.cpp" line="6393"/>
         <source>Username</source>
         <translation>Tên người dùng</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6372"/>
+        <location filename="../mainwindow.cpp" line="6402"/>
         <source>Ban User From Channel</source>
         <translation>Chặn người dùng khỏi kênh</translation>
     </message>
@@ -4829,45 +4829,39 @@ Bạn có thể tải xuống từ trang bên dưới:
         <translation>Rời kênh (&amp;L)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="6950"/>
+        <location filename="../mainwindow.cpp" line="6980"/>
         <source>The maximum number of users who can transmit is %1</source>
         <translation>Số lượng người dùng tối đa có thể truyền là %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7088"/>
+        <location filename="../mainwindow.cpp" line="7118"/>
         <source>Start Webcam</source>
         <translation>Bật camera</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7110"/>
-        <location filename="../mainwindow.cpp" line="7162"/>
+        <location filename="../mainwindow.cpp" line="7140"/>
+        <location filename="../mainwindow.cpp" line="7192"/>
         <source>Myself</source>
         <translation>Chính mình</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="3434"/>
+        <location filename="../mainwindow.cpp" line="3462"/>
         <source>&amp;Files (%1)</source>
         <translation>Các tệp (%1) (&amp;F)</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7508"/>
-        <location filename="../mainwindow.cpp" line="7513"/>
-        <location filename="../mainwindow.cpp" line="7519"/>
-        <location filename="../mainwindow.cpp" line="7524"/>
-        <location filename="../mainwindow.cpp" line="7530"/>
-        <location filename="../mainwindow.cpp" line="7535"/>
-        <location filename="../mainwindow.cpp" line="7541"/>
-        <location filename="../mainwindow.cpp" line="7546"/>
-        <location filename="../mainwindow.cpp" line="7552"/>
-        <location filename="../mainwindow.cpp" line="7557"/>
-        <location filename="../mainwindow.cpp" line="7563"/>
-        <location filename="../mainwindow.cpp" line="7568"/>
+        <location filename="../mainwindow.cpp" line="7538"/>
+        <location filename="../mainwindow.cpp" line="7543"/>
+        <location filename="../mainwindow.cpp" line="7549"/>
+        <location filename="../mainwindow.cpp" line="7554"/>
+        <location filename="../mainwindow.cpp" line="7560"/>
+        <location filename="../mainwindow.cpp" line="7565"/>
+        <location filename="../mainwindow.cpp" line="7571"/>
         <location filename="../mainwindow.cpp" line="7576"/>
-        <location filename="../mainwindow.cpp" line="7581"/>
-        <location filename="../mainwindow.cpp" line="7586"/>
-        <location filename="../mainwindow.cpp" line="7591"/>
-        <location filename="../mainwindow.cpp" line="7596"/>
-        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7582"/>
+        <location filename="../mainwindow.cpp" line="7587"/>
+        <location filename="../mainwindow.cpp" line="7593"/>
+        <location filename="../mainwindow.cpp" line="7598"/>
         <location filename="../mainwindow.cpp" line="7606"/>
         <location filename="../mainwindow.cpp" line="7611"/>
         <location filename="../mainwindow.cpp" line="7616"/>
@@ -4878,28 +4872,28 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../mainwindow.cpp" line="7641"/>
         <location filename="../mainwindow.cpp" line="7646"/>
         <location filename="../mainwindow.cpp" line="7651"/>
+        <location filename="../mainwindow.cpp" line="7656"/>
+        <location filename="../mainwindow.cpp" line="7661"/>
+        <location filename="../mainwindow.cpp" line="7666"/>
+        <location filename="../mainwindow.cpp" line="7671"/>
+        <location filename="../mainwindow.cpp" line="7676"/>
+        <location filename="../mainwindow.cpp" line="7681"/>
         <source>%1 changed subscription &quot;%2&quot; to: %3</source>
         <translation>%1 đã thay đổi đăng ký &quot;%2&quot; thành: %3</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7512"/>
-        <location filename="../mainwindow.cpp" line="7513"/>
-        <location filename="../mainwindow.cpp" line="7523"/>
-        <location filename="../mainwindow.cpp" line="7524"/>
-        <location filename="../mainwindow.cpp" line="7534"/>
-        <location filename="../mainwindow.cpp" line="7535"/>
-        <location filename="../mainwindow.cpp" line="7545"/>
-        <location filename="../mainwindow.cpp" line="7546"/>
-        <location filename="../mainwindow.cpp" line="7556"/>
-        <location filename="../mainwindow.cpp" line="7557"/>
-        <location filename="../mainwindow.cpp" line="7567"/>
-        <location filename="../mainwindow.cpp" line="7568"/>
-        <location filename="../mainwindow.cpp" line="7580"/>
-        <location filename="../mainwindow.cpp" line="7581"/>
-        <location filename="../mainwindow.cpp" line="7590"/>
-        <location filename="../mainwindow.cpp" line="7591"/>
-        <location filename="../mainwindow.cpp" line="7600"/>
-        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7542"/>
+        <location filename="../mainwindow.cpp" line="7543"/>
+        <location filename="../mainwindow.cpp" line="7553"/>
+        <location filename="../mainwindow.cpp" line="7554"/>
+        <location filename="../mainwindow.cpp" line="7564"/>
+        <location filename="../mainwindow.cpp" line="7565"/>
+        <location filename="../mainwindow.cpp" line="7575"/>
+        <location filename="../mainwindow.cpp" line="7576"/>
+        <location filename="../mainwindow.cpp" line="7586"/>
+        <location filename="../mainwindow.cpp" line="7587"/>
+        <location filename="../mainwindow.cpp" line="7597"/>
+        <location filename="../mainwindow.cpp" line="7598"/>
         <location filename="../mainwindow.cpp" line="7610"/>
         <location filename="../mainwindow.cpp" line="7611"/>
         <location filename="../mainwindow.cpp" line="7620"/>
@@ -4910,28 +4904,28 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../mainwindow.cpp" line="7641"/>
         <location filename="../mainwindow.cpp" line="7650"/>
         <location filename="../mainwindow.cpp" line="7651"/>
+        <location filename="../mainwindow.cpp" line="7660"/>
+        <location filename="../mainwindow.cpp" line="7661"/>
+        <location filename="../mainwindow.cpp" line="7670"/>
+        <location filename="../mainwindow.cpp" line="7671"/>
+        <location filename="../mainwindow.cpp" line="7680"/>
+        <location filename="../mainwindow.cpp" line="7681"/>
         <source>On</source>
         <translation>Bật</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7512"/>
-        <location filename="../mainwindow.cpp" line="7513"/>
-        <location filename="../mainwindow.cpp" line="7523"/>
-        <location filename="../mainwindow.cpp" line="7524"/>
-        <location filename="../mainwindow.cpp" line="7534"/>
-        <location filename="../mainwindow.cpp" line="7535"/>
-        <location filename="../mainwindow.cpp" line="7545"/>
-        <location filename="../mainwindow.cpp" line="7546"/>
-        <location filename="../mainwindow.cpp" line="7556"/>
-        <location filename="../mainwindow.cpp" line="7557"/>
-        <location filename="../mainwindow.cpp" line="7567"/>
-        <location filename="../mainwindow.cpp" line="7568"/>
-        <location filename="../mainwindow.cpp" line="7580"/>
-        <location filename="../mainwindow.cpp" line="7581"/>
-        <location filename="../mainwindow.cpp" line="7590"/>
-        <location filename="../mainwindow.cpp" line="7591"/>
-        <location filename="../mainwindow.cpp" line="7600"/>
-        <location filename="../mainwindow.cpp" line="7601"/>
+        <location filename="../mainwindow.cpp" line="7542"/>
+        <location filename="../mainwindow.cpp" line="7543"/>
+        <location filename="../mainwindow.cpp" line="7553"/>
+        <location filename="../mainwindow.cpp" line="7554"/>
+        <location filename="../mainwindow.cpp" line="7564"/>
+        <location filename="../mainwindow.cpp" line="7565"/>
+        <location filename="../mainwindow.cpp" line="7575"/>
+        <location filename="../mainwindow.cpp" line="7576"/>
+        <location filename="../mainwindow.cpp" line="7586"/>
+        <location filename="../mainwindow.cpp" line="7587"/>
+        <location filename="../mainwindow.cpp" line="7597"/>
+        <location filename="../mainwindow.cpp" line="7598"/>
         <location filename="../mainwindow.cpp" line="7610"/>
         <location filename="../mainwindow.cpp" line="7611"/>
         <location filename="../mainwindow.cpp" line="7620"/>
@@ -4942,35 +4936,41 @@ Bạn có thể tải xuống từ trang bên dưới:
         <location filename="../mainwindow.cpp" line="7641"/>
         <location filename="../mainwindow.cpp" line="7650"/>
         <location filename="../mainwindow.cpp" line="7651"/>
+        <location filename="../mainwindow.cpp" line="7660"/>
+        <location filename="../mainwindow.cpp" line="7661"/>
+        <location filename="../mainwindow.cpp" line="7670"/>
+        <location filename="../mainwindow.cpp" line="7671"/>
+        <location filename="../mainwindow.cpp" line="7680"/>
+        <location filename="../mainwindow.cpp" line="7681"/>
         <source>Off</source>
         <translation>Tắt</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7749"/>
-        <location filename="../mainwindow.cpp" line="7758"/>
-        <location filename="../mainwindow.cpp" line="7768"/>
         <location filename="../mainwindow.cpp" line="7779"/>
+        <location filename="../mainwindow.cpp" line="7788"/>
+        <location filename="../mainwindow.cpp" line="7798"/>
+        <location filename="../mainwindow.cpp" line="7809"/>
         <source>Load File</source>
         <translation>Tải tệp</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7750"/>
-        <location filename="../mainwindow.cpp" line="7759"/>
+        <location filename="../mainwindow.cpp" line="7780"/>
+        <location filename="../mainwindow.cpp" line="7789"/>
         <source>Failed to load file %1</source>
         <translation>Không tải được tệp %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7769"/>
+        <location filename="../mainwindow.cpp" line="7799"/>
         <source>The file &quot;%1&quot; is incompatible with %2</source>
         <translation>Tệp &quot;%1&quot; không tương thích với %2</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7780"/>
+        <location filename="../mainwindow.cpp" line="7810"/>
         <source>Failed to extract host-information from %1</source>
         <translation>Không thể trích xuất thông tin máy chủ từ %1</translation>
     </message>
     <message>
-        <location filename="../mainwindow.cpp" line="7794"/>
+        <location filename="../mainwindow.cpp" line="7824"/>
         <source>Load %1 File</source>
         <translation>Tải tệp %1</translation>
     </message>
@@ -5409,12 +5409,12 @@ Bạn có thể tải xuống từ trang bên dưới:
         <translation>Giới tính</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="431"/>
+        <location filename="../preferencesdlg.cpp" line="432"/>
         <source>Male</source>
         <translation>Nam</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="432"/>
+        <location filename="../preferencesdlg.cpp" line="433"/>
         <source>Female</source>
         <translation>Nữ</translation>
     </message>
@@ -5434,7 +5434,7 @@ Bạn có thể tải xuống từ trang bên dưới:
         <translation>Đặt trạng thái vắng mặt sau</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="433"/>
+        <location filename="../preferencesdlg.cpp" line="434"/>
         <source>Neutral</source>
         <translation>Trung tính</translation>
     </message>
@@ -5751,7 +5751,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     <message>
         <location filename="../preferences.ui" line="1143"/>
         <location filename="../preferences.ui" line="1170"/>
-        <location filename="../preferencesdlg.cpp" line="973"/>
+        <location filename="../preferencesdlg.cpp" line="974"/>
         <source>Sound System</source>
         <translation>Hệ thống âm thanh</translation>
     </message>
@@ -5771,12 +5771,12 @@ Bạn có thể tải xuống từ trang bên dưới:
         <translation> kbps</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="580"/>
+        <location filename="../preferencesdlg.cpp" line="581"/>
         <source>DirectSound</source>
         <translation>DirectSound</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="583"/>
+        <location filename="../preferencesdlg.cpp" line="584"/>
         <source>CoreAudio</source>
         <translation>CoreAudio</translation>
     </message>
@@ -5900,7 +5900,7 @@ Bạn có thể tải xuống từ trang bên dưới:
         <translation>Định cấu hình thông báo sự kiện</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="590"/>
+        <location filename="../preferencesdlg.cpp" line="591"/>
         <source>PulseAudio</source>
         <translation>PulseAudio</translation>
     </message>
@@ -6033,23 +6033,23 @@ Bạn có thể tải xuống từ trang bên dưới:
         <translation>Định dạng hình ảnh</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="687"/>
+        <location filename="../preferencesdlg.cpp" line="688"/>
         <source>RGB32</source>
         <translation>RGB32</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="688"/>
+        <location filename="../preferencesdlg.cpp" line="689"/>
         <source>I420</source>
         <translation>I420</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="689"/>
+        <location filename="../preferencesdlg.cpp" line="690"/>
         <source>YUY2</source>
         <translation>YUY2</translation>
     </message>
     <message>
         <location filename="../preferences.ui" line="2092"/>
-        <location filename="../preferencesdlg.cpp" line="1319"/>
+        <location filename="../preferencesdlg.cpp" line="1320"/>
         <source>Test Selected</source>
         <translation>Thử thiết bị đã chọn</translation>
     </message>
@@ -6070,388 +6070,388 @@ Bạn có thể tải xuống từ trang bên dưới:
         <translation>Tốc độ bit</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="331"/>
+        <location filename="../preferencesdlg.cpp" line="328"/>
         <source>Default Input Device</source>
         <translation>Thiết bị đầu vào mặc định</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="364"/>
+        <location filename="../preferencesdlg.cpp" line="363"/>
         <source>Default Output Device</source>
         <translation>Thiết bị đầu ra mặc định</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="348"/>
-        <location filename="../preferencesdlg.cpp" line="377"/>
+        <location filename="../preferencesdlg.cpp" line="345"/>
+        <location filename="../preferencesdlg.cpp" line="376"/>
         <source>No Sound Device</source>
         <translation>Không có thiết bị âm thanh</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="418"/>
+        <location filename="../preferencesdlg.cpp" line="419"/>
         <source>Open Wave File</source>
         <translation>Mở tệp Wave</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="419"/>
+        <location filename="../preferencesdlg.cpp" line="420"/>
         <source>Wave files (*.wav)</source>
         <translation>Tệp Wave (*.wav)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="846"/>
-        <location filename="../preferencesdlg.cpp" line="853"/>
+        <location filename="../preferencesdlg.cpp" line="847"/>
+        <location filename="../preferencesdlg.cpp" line="854"/>
         <source>Windows Firewall</source>
         <translation>Tường lửa của Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="847"/>
+        <location filename="../preferencesdlg.cpp" line="848"/>
         <source>Failed to add %1 to Windows Firewall exception list</source>
         <translation>Không thể thêm %1 vào danh sách ngoại lệ của Tường lửa Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="854"/>
+        <location filename="../preferencesdlg.cpp" line="855"/>
         <source>Failed to remove %1 from Windows Firewall exception list</source>
         <translation>Không thể xóa %1 khỏi danh sách ngoại lệ của Tường lửa Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1337"/>
+        <location filename="../preferencesdlg.cpp" line="1338"/>
         <source>Sound Initialization</source>
         <translation>Khởi tạo âm thanh</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1071"/>
-        <location filename="../preferencesdlg.cpp" line="1112"/>
+        <location filename="../preferencesdlg.cpp" line="1072"/>
+        <location filename="../preferencesdlg.cpp" line="1113"/>
         <source>Video Device</source>
         <translation>Thiết bị video</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="80"/>
+        <location filename="../preferencesdlg.cpp" line="77"/>
         <source>&amp;OK</source>
         <translation>Đồng ý (&amp;O)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="81"/>
+        <location filename="../preferencesdlg.cpp" line="78"/>
         <source>&amp;Cancel</source>
         <translation>Hủy (&amp;C)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="440"/>
+        <location filename="../preferencesdlg.cpp" line="441"/>
         <source>&amp;Reset</source>
         <translation>Đặt lại (&amp;R)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="504"/>
-        <location filename="../preferencesdlg.cpp" line="632"/>
+        <location filename="../preferencesdlg.cpp" line="505"/>
+        <location filename="../preferencesdlg.cpp" line="633"/>
         <source>None</source>
         <translation>Không</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="605"/>
-        <location filename="../preferencesdlg.cpp" line="619"/>
-        <location filename="../preferencesdlg.cpp" line="634"/>
+        <location filename="../preferencesdlg.cpp" line="606"/>
+        <location filename="../preferencesdlg.cpp" line="620"/>
+        <location filename="../preferencesdlg.cpp" line="635"/>
         <source>Default</source>
         <translation>Mặc định</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="82"/>
+        <location filename="../preferencesdlg.cpp" line="79"/>
         <source>Client settings</source>
         <translation>Cài đặt máy khách</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="114"/>
+        <location filename="../preferencesdlg.cpp" line="111"/>
         <source>The day as a number without a leading zero (1 to 31)</source>
         <translation>Ngày dưới dạng số không có số 0 đứng đầu (1 đến 31)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="115"/>
+        <location filename="../preferencesdlg.cpp" line="112"/>
         <source>The day as a number with a leading zero (01 to 31)</source>
         <translation>Ngày dưới dạng số có số 0 đứng đầu (01 đến 31)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="116"/>
+        <location filename="../preferencesdlg.cpp" line="113"/>
         <source>The abbreviated day name (&apos;Mon&apos; to &apos;Sun&apos;).</source>
         <translation>Tên ngày viết tắt (&apos;Mon&apos; đến &apos;Sun&apos;).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="117"/>
+        <location filename="../preferencesdlg.cpp" line="114"/>
         <source>The long day name (&apos;Monday&apos; to &apos;Sunday&apos;).</source>
         <translation>Tên ngày đầy đủ (&apos;Thứ Hai&apos; đến &apos;Chủ Nhật&apos;).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="118"/>
+        <location filename="../preferencesdlg.cpp" line="115"/>
         <source>The month as a number without a leading zero (1 to 12)</source>
         <translation>Tháng dưới dạng số không có số 0 đứng đầu (1 đến 12)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="119"/>
+        <location filename="../preferencesdlg.cpp" line="116"/>
         <source>The month as a number with a leading zero (01 to 12)</source>
         <translation>Tháng dưới dạng số có số 0 đứng đầu (01 đến 12)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="120"/>
+        <location filename="../preferencesdlg.cpp" line="117"/>
         <source>The abbreviated month name (&apos;Jan&apos; to &apos;Dec&apos;).</source>
         <translation>Tên tháng viết tắt (&apos;Tháng 1&apos; đến &apos;Tháng 12&apos;).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="121"/>
+        <location filename="../preferencesdlg.cpp" line="118"/>
         <source>The long month name (&apos;January&apos; to &apos;December&apos;).</source>
         <translation>Tên tháng đầy đủ (&apos;Tháng Một&apos; đến &apos;Tháng Mười Hai&apos;).</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="122"/>
+        <location filename="../preferencesdlg.cpp" line="119"/>
         <source>The year as a two digit number (00 to 99)</source>
         <translation>Năm dưới dạng số có hai chữ số (00 đến 99)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="123"/>
+        <location filename="../preferencesdlg.cpp" line="120"/>
         <source>The year as a four digit number.</source>
         <translation>Năm dưới dạng số có bốn chữ số.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="124"/>
+        <location filename="../preferencesdlg.cpp" line="121"/>
         <source>The hour without a leading zero (0 to 23)</source>
         <translation>Giờ không có số 0 đứng đầu (0 đến 23)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="125"/>
+        <location filename="../preferencesdlg.cpp" line="122"/>
         <source>The hour with a leading zero (00 to 23)</source>
         <translation>Giờ có số 0 đứng đầu (00 đến 23)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="126"/>
+        <location filename="../preferencesdlg.cpp" line="123"/>
         <source>The minute without a leading zero (0 to 59)</source>
         <translation>Phút không có số 0 đứng đầu (0 đến 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="127"/>
+        <location filename="../preferencesdlg.cpp" line="124"/>
         <source>The minute with a leading zero (00 to 59)</source>
         <translation>Phút có số 0 đứng đầu (00 đến 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="128"/>
+        <location filename="../preferencesdlg.cpp" line="125"/>
         <source>The whole second, without any leading zero (0 to 59)</source>
         <translation>Giây, không có số 0 đứng đầu (0 đến 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="129"/>
+        <location filename="../preferencesdlg.cpp" line="126"/>
         <source>The whole second, with a leading zero where applicable (00 to 59)</source>
         <translation>Giây, có số 0 đứng đầu (00 đến 59)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="579"/>
+        <location filename="../preferencesdlg.cpp" line="580"/>
         <source>Windows Audio Session API (WASAPI)</source>
         <translation>API phiên âm thanh Windows (WASAPI)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="581"/>
+        <location filename="../preferencesdlg.cpp" line="582"/>
         <source>Windows legacy audio system</source>
         <translation>Hệ thống âm thanh cũ của Windows</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="585"/>
+        <location filename="../preferencesdlg.cpp" line="586"/>
         <source>Advanced Linux Sound Architecture (ALSA)</source>
         <translation>Kiến trúc âm thanh Linux nâng cao (ALSA)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="530"/>
+        <location filename="../preferencesdlg.cpp" line="531"/>
         <source>Do nothing</source>
         <translation>Không làm gì cả</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="505"/>
+        <location filename="../preferencesdlg.cpp" line="506"/>
         <source>Emojis</source>
         <translation>Biểu tượng cảm xúc</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="506"/>
+        <location filename="../preferencesdlg.cpp" line="507"/>
         <source>Text</source>
         <translation>Văn bản</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="531"/>
+        <location filename="../preferencesdlg.cpp" line="532"/>
         <source>Join only</source>
         <translation>Chỉ tham gia</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="532"/>
+        <location filename="../preferencesdlg.cpp" line="533"/>
         <source>Leave only</source>
         <translation>Chỉ rời khỏi</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="533"/>
+        <location filename="../preferencesdlg.cpp" line="534"/>
         <source>Join or leave</source>
         <translation>Tham gia hoặc rời khỏi</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="537"/>
+        <location filename="../preferencesdlg.cpp" line="538"/>
         <source>Ascending</source>
         <translation>Tăng dần</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="538"/>
+        <location filename="../preferencesdlg.cpp" line="539"/>
         <source>Popularity</source>
         <translation>Mức độ phổ biến</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="620"/>
+        <location filename="../preferencesdlg.cpp" line="621"/>
         <source>One by One</source>
         <translation>Từng cái một</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="621"/>
+        <location filename="../preferencesdlg.cpp" line="622"/>
         <source>Overlapping</source>
         <translation>Chồng chéo</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="640"/>
+        <location filename="../preferencesdlg.cpp" line="641"/>
         <source>VoiceOver (via Apple Script)</source>
         <translation>VoiceOver (qua Apple Script)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="643"/>
+        <location filename="../preferencesdlg.cpp" line="644"/>
         <source>Qt Accessibility Announcement</source>
         <translation>Thông báo Trợ năng Qt</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="821"/>
+        <location filename="../preferencesdlg.cpp" line="822"/>
         <source>Chat History</source>
         <translation>Lịch sử trò chuyện</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="822"/>
+        <location filename="../preferencesdlg.cpp" line="823"/>
         <source>Please restart application to change to chat history control</source>
         <translation>Vui lòng khởi động lại ứng dụng để thay đổi chế độ kiểm soát lịch sử trò chuyện</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1072"/>
-        <location filename="../preferencesdlg.cpp" line="1113"/>
-        <location filename="../preferencesdlg.cpp" line="1739"/>
+        <location filename="../preferencesdlg.cpp" line="1073"/>
+        <location filename="../preferencesdlg.cpp" line="1114"/>
+        <location filename="../preferencesdlg.cpp" line="1740"/>
         <source>Failed to initialize video device</source>
         <translation>Không thể khởi chạy thiết bị video</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1168"/>
+        <location filename="../preferencesdlg.cpp" line="1169"/>
         <source>Key Combination: %1</source>
         <translation>Tổ hợp phím: %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1223"/>
+        <location filename="../preferencesdlg.cpp" line="1224"/>
         <source>Max Input Channels %1</source>
         <translation>Kênh đầu vào tối đa %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1225"/>
-        <location filename="../preferencesdlg.cpp" line="1249"/>
+        <location filename="../preferencesdlg.cpp" line="1226"/>
+        <location filename="../preferencesdlg.cpp" line="1250"/>
         <source>Sample Rates:</source>
         <translation>Tần số lấy mẫu:</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1247"/>
+        <location filename="../preferencesdlg.cpp" line="1248"/>
         <source>Max Output Channels %1</source>
         <translation>Kênh đầu ra tối đa %1</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1278"/>
+        <location filename="../preferencesdlg.cpp" line="1279"/>
         <source>Refresh Sound Devices</source>
         <translation>Làm mới lại thiết bị âm thanh</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1279"/>
+        <location filename="../preferencesdlg.cpp" line="1280"/>
         <source>Failed to restart sound systems. Please restart application.</source>
         <translation>Không thể khởi động lại hệ thống âm thanh. Vui lòng khởi động lại ứng dụng.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1320"/>
+        <location filename="../preferencesdlg.cpp" line="1321"/>
         <source>This sound device configuration gives suboptimal echo cancellation. Check manual for details.</source>
         <translation>Cấu hình thiết bị âm thanh này mang lại khả năng khử tiếng vang dưới mức tối ưu. Kiểm tra hướng dẫn để biết chi tiết.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1338"/>
+        <location filename="../preferencesdlg.cpp" line="1339"/>
         <source>Failed to initialize new sound devices</source>
         <translation>Không thể khởi tạo thiết bị âm thanh mới</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1545"/>
+        <location filename="../preferencesdlg.cpp" line="1546"/>
         <source>Speech and Braille</source>
         <translation>Giọng nói và chữ nổi</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1547"/>
+        <location filename="../preferencesdlg.cpp" line="1548"/>
         <source>Braille only</source>
         <translation>Chỉ chữ nổi</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1546"/>
+        <location filename="../preferencesdlg.cpp" line="1547"/>
         <source>Speech only</source>
         <translation>Chỉ giọng nói</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="590"/>
+        <location filename="../preferencesdlg.cpp" line="591"/>
         <source>PulseAudio / PipeWire</source>
         <translation>PulseAudio / PipeWire</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="637"/>
+        <location filename="../preferencesdlg.cpp" line="638"/>
         <source>Prism</source>
         <translation>Prism</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1510"/>
+        <location filename="../preferencesdlg.cpp" line="1511"/>
         <source>Backend</source>
         <translation>Công cụ đọc</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1517"/>
+        <location filename="../preferencesdlg.cpp" line="1518"/>
         <source>Auto</source>
         <translation>Tự động</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1698"/>
+        <location filename="../preferencesdlg.cpp" line="1699"/>
         <source>Custom video format</source>
         <translation>Định dạng video tùy chỉnh</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1786"/>
+        <location filename="../preferencesdlg.cpp" line="1787"/>
         <source>Default Video Capture</source>
         <translation>Thiết bị quay video mặc định</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1787"/>
+        <location filename="../preferencesdlg.cpp" line="1788"/>
         <source>Unable to find preferred video capture settings</source>
         <translation>Không tìm thấy cài đặt quay video ưu tiên</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1850"/>
+        <location filename="../preferencesdlg.cpp" line="1851"/>
         <source>Message for Event &quot;%1&quot;</source>
         <translation>Thông báo cho Sự kiện &quot;%1&quot;</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1920"/>
+        <location filename="../preferencesdlg.cpp" line="1921"/>
         <source>Are you sure you want to restore all TTS messages to default values?</source>
         <translation>Bạn có chắc chắn muốn khôi phục tất cả tin nhắn TTS về giá trị mặc định?</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1921"/>
-        <location filename="../preferencesdlg.cpp" line="2035"/>
+        <location filename="../preferencesdlg.cpp" line="1922"/>
+        <location filename="../preferencesdlg.cpp" line="2036"/>
         <source>&amp;Yes</source>
         <translation>Có (&amp;Y)</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1922"/>
-        <location filename="../preferencesdlg.cpp" line="2036"/>
+        <location filename="../preferencesdlg.cpp" line="1923"/>
+        <location filename="../preferencesdlg.cpp" line="2037"/>
         <source>&amp;No</source>
         <translation>Khô&amp;ng</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="1925"/>
+        <location filename="../preferencesdlg.cpp" line="1926"/>
         <source>Restore default values</source>
         <translation>Khôi phục giá trị mặc định</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="2034"/>
+        <location filename="../preferencesdlg.cpp" line="2035"/>
         <source>%1 language has been changed. Should the default values of Text-to-Speech events and Status Messages, Chat Templates and Date Time format be restored? This ensures all messages are retranslated, but your custom messages will be lost.</source>
         <translation>Ngôn ngữ %1 đã được thay đổi. Bạn có muốn khôi phục các giá trị mặc định của sự kiện Chuyển văn bản thành giọng nói và Tin nhắn trạng thái, Mẫu trò chuyện và định dạng Ngày giờ không? Điều này đảm bảo tất cả các tin nhắn đều được dịch lại nhưng các tin nhắn tùy chỉnh của bạn sẽ bị mất.</translation>
     </message>
     <message>
-        <location filename="../preferencesdlg.cpp" line="2039"/>
+        <location filename="../preferencesdlg.cpp" line="2040"/>
         <source>Language configuration changed</source>
         <translation>Cấu hình ngôn ngữ đã thay đổi</translation>
     </message>
@@ -6512,7 +6512,7 @@ Bạn có thể tải xuống từ trang bên dưới:
     </message>
     <message>
         <location filename="../preferences.ui" line="1689"/>
-        <location filename="../preferencesdlg.cpp" line="1850"/>
+        <location filename="../preferencesdlg.cpp" line="1851"/>
         <source>Message</source>
         <translation>Tin nhắn</translation>
     </message>
@@ -6633,27 +6633,27 @@ Bạn có thể tải xuống từ trang bên dưới:
 <context>
     <name>QObject</name>
     <message>
-        <location filename="../utilsound.cpp" line="337"/>
+        <location filename="../utilsound.cpp" line="335"/>
         <source>Failed to initialize sound duplex mode: %1 - %2</source>
         <translation>Không thể khởi tạo chế độ song công âm thanh: %1 - %2</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="345"/>
+        <location filename="../utilsound.cpp" line="343"/>
         <source>Failed to initialize sound input device: %1</source>
         <translation>Không thể khởi tạo thiết bị đầu vào âm thanh: %1</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="349"/>
+        <location filename="../utilsound.cpp" line="347"/>
         <source>Failed to initialize sound output device: %1</source>
         <translation>Không thể khởi tạo thiết bị đầu ra âm thanh: %1</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="375"/>
+        <location filename="../utilsound.cpp" line="373"/>
         <source>Switching to default sound devices</source>
         <translation>Chuyển sang thiết bị âm thanh mặc định</translation>
     </message>
     <message>
-        <location filename="../utilsound.cpp" line="383"/>
+        <location filename="../utilsound.cpp" line="381"/>
         <source>Unable to get default sound devices</source>
         <translation>Không thể nhận thiết bị âm thanh mặc định</translation>
     </message>
@@ -9760,124 +9760,122 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <translation>{user} đã xóa tệp {file}</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="54"/>
+        <location filename="../utiltts.cpp" line="56"/>
         <source>User&apos;s nickname who logged in</source>
         <translation>Biệt danh của người dùng đã đăng nhập</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="54"/>
-        <location filename="../utiltts.cpp" line="55"/>
-        <location filename="../utiltts.cpp" line="60"/>
-        <location filename="../utiltts.cpp" line="64"/>
-        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="56"/>
+        <location filename="../utiltts.cpp" line="57"/>
+        <location filename="../utiltts.cpp" line="62"/>
+        <location filename="../utiltts.cpp" line="66"/>
         <location filename="../utiltts.cpp" line="67"/>
+        <location filename="../utiltts.cpp" line="69"/>
         <source>Server&apos;s name from which event was emited</source>
         <translation>Tên máy chủ nơi sự kiện được phát ra</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="54"/>
+        <location filename="../utiltts.cpp" line="56"/>
         <source>User&apos;s username who logged in</source>
         <translation>Tên người dùng đã đăng nhập</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="55"/>
+        <location filename="../utiltts.cpp" line="57"/>
         <source>User&apos;s nickname who logged out</source>
         <translation>Biệt danh của người dùng đã đăng xuất</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="55"/>
+        <location filename="../utiltts.cpp" line="57"/>
         <source>User&apos;s username who logged out</source>
         <translation>Tên người dùng đã đăng xuất</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"/>
         <location filename="../utiltts.cpp" line="58"/>
+        <location filename="../utiltts.cpp" line="60"/>
         <source>User&apos;s nickname who joined channel</source>
         <translation>Biệt danh của người dùng đã tham gia kênh</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"/>
+        <location filename="../utiltts.cpp" line="58"/>
         <source>Channel&apos;s name joined by user</source>
         <translation>Tên kênh người dùng đã tham gia</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="56"/>
         <location filename="../utiltts.cpp" line="58"/>
+        <location filename="../utiltts.cpp" line="60"/>
         <source>User&apos;s username who joined channel</source>
         <translation>Tên người dùng đã tham gia kênh</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="57"/>
         <location filename="../utiltts.cpp" line="59"/>
+        <location filename="../utiltts.cpp" line="61"/>
         <source>User&apos;s nickname who left channel</source>
         <translation>Biệt danh của người dùng đã rời kênh</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="57"/>
+        <location filename="../utiltts.cpp" line="59"/>
         <source>Channel&apos;s name left by user</source>
         <translation>Tên kênh người dùng đã rời</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="57"/>
         <location filename="../utiltts.cpp" line="59"/>
+        <location filename="../utiltts.cpp" line="61"/>
         <source>User&apos;s username who left channel</source>
         <translation>Tên người dùng đã rời kênh</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="60"/>
-        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="62"/>
         <location filename="../utiltts.cpp" line="67"/>
+        <location filename="../utiltts.cpp" line="69"/>
         <source>User&apos;s nickname who sent message</source>
         <translation>Biệt danh của người dùng đã gửi tin nhắn</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="60"/>
-        <location filename="../utiltts.cpp" line="61"/>
-        <location filename="../utiltts.cpp" line="65"/>
-        <location filename="../utiltts.cpp" line="66"/>
+        <location filename="../utiltts.cpp" line="62"/>
+        <location filename="../utiltts.cpp" line="63"/>
         <location filename="../utiltts.cpp" line="67"/>
         <location filename="../utiltts.cpp" line="68"/>
+        <location filename="../utiltts.cpp" line="69"/>
+        <location filename="../utiltts.cpp" line="70"/>
         <source>Message content</source>
         <translation>Nội dung tin nhắn</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="60"/>
-        <location filename="../utiltts.cpp" line="65"/>
+        <location filename="../utiltts.cpp" line="62"/>
         <location filename="../utiltts.cpp" line="67"/>
+        <location filename="../utiltts.cpp" line="69"/>
         <source>User&apos;s username who sent message</source>
         <translation>Tên người dùng đã gửi tin nhắn</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="62"/>
-        <location filename="../utiltts.cpp" line="63"/>
+        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="65"/>
         <source>User&apos;s nickname who is typing</source>
         <translation>Biệt danh của người dùng đang nhập</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="62"/>
-        <location filename="../utiltts.cpp" line="63"/>
+        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="65"/>
         <source>User typing</source>
         <translation>Người dùng đang nhập tin nhắn</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="62"/>
-        <location filename="../utiltts.cpp" line="63"/>
+        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="65"/>
         <source>User&apos;s username who is typing</source>
         <translation>Tên người dùng đang nhập</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="66"/>
         <source>User&apos;s nickname who set question mode</source>
         <translation>Biệt danh của người dùng đã đặt chế độ câu hỏi</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="64"/>
+        <location filename="../utiltts.cpp" line="66"/>
         <source>User&apos;s username who set question mode</source>
         <translation>Tên người dùng đã đặt chế độ câu hỏi</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="69"/>
-        <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
         <location filename="../utiltts.cpp" line="72"/>
         <location filename="../utiltts.cpp" line="73"/>
@@ -9895,12 +9893,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utiltts.cpp" line="85"/>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
+        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>User concerns by change</source>
         <translation>Người dùng chịu ảnh hưởng của thay đổi</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="69"/>
-        <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
         <location filename="../utiltts.cpp" line="72"/>
         <location filename="../utiltts.cpp" line="73"/>
@@ -9913,12 +9911,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utiltts.cpp" line="80"/>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
         <source>Subscription type</source>
         <translation>Loại đăng ký</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="69"/>
-        <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
         <location filename="../utiltts.cpp" line="72"/>
         <location filename="../utiltts.cpp" line="73"/>
@@ -9931,12 +9929,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utiltts.cpp" line="80"/>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
         <source>Subscription state</source>
         <translation>Trạng thái đăng ký</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="69"/>
-        <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
         <location filename="../utiltts.cpp" line="72"/>
         <location filename="../utiltts.cpp" line="73"/>
@@ -9949,12 +9947,12 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utiltts.cpp" line="80"/>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
         <source>Subscription change</source>
         <translation>Thay đổi đăng ký</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="69"/>
-        <location filename="../utiltts.cpp" line="70"/>
         <location filename="../utiltts.cpp" line="71"/>
         <location filename="../utiltts.cpp" line="72"/>
         <location filename="../utiltts.cpp" line="73"/>
@@ -9967,64 +9965,66 @@ Xóa tài khoản người dùng đã xuất bản để hủy đăng ký máy c
         <location filename="../utiltts.cpp" line="80"/>
         <location filename="../utiltts.cpp" line="81"/>
         <location filename="../utiltts.cpp" line="82"/>
+        <location filename="../utiltts.cpp" line="83"/>
+        <location filename="../utiltts.cpp" line="84"/>
         <source>User&apos;s username concerns by change</source>
         <translation>Tên người dùng liên quan đến thay đổi</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="83"/>
-        <location filename="../utiltts.cpp" line="84"/>
         <location filename="../utiltts.cpp" line="85"/>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
+        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>Transmission type</source>
         <translation>Loại truyền</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="83"/>
-        <location filename="../utiltts.cpp" line="84"/>
         <location filename="../utiltts.cpp" line="85"/>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
+        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>Transmission state</source>
         <translation>Trạng thái truyền</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="83"/>
-        <location filename="../utiltts.cpp" line="84"/>
         <location filename="../utiltts.cpp" line="85"/>
         <location filename="../utiltts.cpp" line="86"/>
         <location filename="../utiltts.cpp" line="87"/>
+        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="89"/>
         <source>Classroom transmission authorization change</source>
         <translation>Thay đổi quyền truyền trong lớp học</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="88"/>
-        <location filename="../utiltts.cpp" line="89"/>
+        <location filename="../utiltts.cpp" line="90"/>
+        <location filename="../utiltts.cpp" line="91"/>
         <source>File name</source>
         <translation>Tên tệp</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="90"/>
         <source>User&apos;s nickname who added the file</source>
         <translation>Biệt danh của người dùng đã thêm tệp</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="90"/>
         <source>File size</source>
         <translation>Dung lượng tệp</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="88"/>
+        <location filename="../utiltts.cpp" line="90"/>
         <source>User&apos;s username who added the file</source>
         <translation>Tên người dùng đã thêm tệp</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="89"/>
+        <location filename="../utiltts.cpp" line="91"/>
         <source>User&apos;s nickname who removed the file</source>
         <translation>Biệt danh của người dùng đã xóa tệp</translation>
     </message>
     <message>
-        <location filename="../utiltts.cpp" line="89"/>
+        <location filename="../utiltts.cpp" line="91"/>
         <source>User&apos;s username who removed the file</source>
         <translation>Tên người dùng đã xóa tệp</translation>
     </message>
