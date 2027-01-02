@@ -23,7 +23,7 @@
 "%d %% - Default" = "%d %% - Mặc định";
 
 /* codec detail */
-"(Active)" = "(Kích hoạt)";
+"(Active)" = "(Đang dùng)";
 
 /* codec detail */
 "12 KHz" = "12 KHz";
@@ -47,21 +47,21 @@
 "8 KHz" = "8 KHz";
 
 /* serverlist */
-"Access preferences" = "Tùy chọn truy cập";
+"Access preferences" = "Mở tùy chọn";
 
 /* server entry
    user detail */
-"Actions" = "Hành động";
+"Actions" = "Thao tác";
 
 /* channel list
    Sound Devices */
-"Active" = "Kích hoạt";
+"Active" = "Đang hoạt động";
 
 /* serverlist */
 "Add new server entry" = "Thêm máy chủ";
 
 /* preferences */
-"Announce content of text message" = "Thông báo nội dung tin nhắn";
+"Announce content of text message" = "Đọc nội dung tin nhắn";
 
 /* preferences */
 "Announce lost server connection" = "Thông báo mất kết nối máy chủ";
@@ -79,13 +79,13 @@
 "Announce user logged out of server" = "Thông báo người dùng đăng xuất khỏi máy chủ";
 
 /* text to speech */
-"Announcements" = "thông báo";
+"Announcements" = "Thông báo";
 
 /* preferences */
 "App Version" = "Phiên bản ứng dụng";
 
 /* codec detail */
-"Application" = "Application";
+"Application" = "Ứng dụng";
 
 /* preferences */
 "Ascending" = "Tăng dần";
@@ -94,7 +94,7 @@
 "Audio Channels" = "Kênh âm thanh";
 
 /* create channel */
-"Audio Codec" = "Audio Codec";
+"Audio Codec" = "Bộ mã hóa âm thanh";
 
 /* Web Login Controller */
 "Authenticate" = "Xác thực";
@@ -110,19 +110,19 @@
 "BearWare.dk Web Login" = "Đăng nhập web BearWare.dk";
 
 /* weblogin event */
-"BearWare.dk Web Login failed to authenticate. Check BearWare.dk Web Login in Preferences" = "Đăng nhập web BearWare.dk không thành công. Hãy kiểm tra lại Đăng nhập web BearWare.dk trong Tùy chọn";
+"BearWare.dk Web Login failed to authenticate. Check BearWare.dk Web Login in Preferences" = "Không thể xác thực đăng nhập web BearWare.dk. Hãy kiểm tra thông tin đăng nhập trong phần Tùy chọn.";
 
 /* codec detail */
-"Bitrate" = "Bitrate";
+"Bitrate" = "Tốc độ bit";
 
 /* preferences */
 "Bjoern D. Rasmussen, contact@bearware.dk" = "Bjoern D. Rasmussen, contact@bearware.dk";
 
 /* Sound Devices */
-"Bluetooth A2DP Playback" = "Bluetooth A2DP Playback";
+"Bluetooth A2DP Playback" = "Phát âm thanh qua Bluetooth A2DP";
 
 /* Sound Devices */
-"Bluetooth playback should use Advanced Audio Distribution Profile" = "Chế độ Bluetooth nên sử dụng Cấu hình Phân phối Âm thanh Nâng cao";
+"Bluetooth playback should use Advanced Audio Distribution Profile" = "Dùng cấu hình A2DP để phát âm thanh qua Bluetooth";
 
 /* text message type */
 "Broadcast message" = "Tin nhắn thông báo";
@@ -161,10 +161,10 @@
 "Channel. %d users" = "Kênh. %d người dùng";
 
 /* server entry */
-"Check only if this server has enabled BearWare.dk Web Login" = "Chỉ kiểm tra nếu máy chủ này đã bật Đăng nhập web BearWare.dk";
+"Check only if this server has enabled BearWare.dk Web Login" = "Chỉ chọn nếu máy chủ này đã bật đăng nhập web BearWare.dk";
 
 /* log entry */
-"Command failed: %@" = "Lệnh không hợp lệ: %@";
+"Command failed: %@" = "Không thể thực hiện lệnh: %@";
 
 /* create channel */
 "Commands" = "Lệnh";
@@ -184,7 +184,7 @@
 "Connection lost" = "Mất kết nối";
 
 /* server entry */
-"Copy" = "Copy";
+"Copy" = "Sao chép";
 
 /* server entry */
 "Country" = "Quốc gia";
@@ -206,16 +206,16 @@
 
 /* preferences
    user detail */
-"Desktop" = "Màn hình";
+"Desktop" = "Chia sẻ màn hình";
 
 /* preferences */
 "Display" = "Hiển thị";
 
 /* channel list */
-"Double tap and hold to transmit. Triple tap fast to lock transmission." = "Nhấn đúp và giữ để truyền. Nhấn nhanh ba lần để khóa truyền.";
+"Double tap and hold to transmit. Triple tap fast to lock transmission." = "Chạm hai lần và giữ để nói. Chạm nhanh ba lần để khóa chế độ nói.";
 
 /* preferences */
-"Double tap to lock TX button" = "Nhấn đúp để khóa nút TX";
+"Double tap to lock TX button" = "Chạm hai lần để khóa nút giữ để nói";
 
 /* codec detail */
 "DTX" = "DTX";
@@ -224,10 +224,10 @@
 "Edit properties" = "Chỉnh sửa thông tin";
 
 /* server entry */
-"Encrypted" = "Mã hóa";
+"Encrypted" = "Được mã hóa";
 
 /* serverlist */
-"Enter Join Code" = "Enter Join Code";
+"Enter Join Code" = "Nhập mã tham gia";
 
 /* Dialog message */
 "Enter Password" = "Nhập mật khẩu";
@@ -239,7 +239,7 @@
 "Error" = "Lỗi";
 
 /* preferences */
-"Exclusive Mode Toggled" = "Chế độ độc quyền được chuyển đổi";
+"Exclusive Mode Toggled" = "Thay đổi lượt nói";
 
 /* connect to a server */
 "Failed to setup encryption" = "Không thể thiết lập mã hóa";
@@ -248,7 +248,7 @@
 "Female" = "Nữ";
 
 /* codec detail */
-"Frame Size" = "Kích thước khung hình";
+"Frame Size" = "Kích thước khung âm thanh";
 
 /* preferences */
 "Gender" = "Giới tính";
@@ -259,7 +259,7 @@
 "General" = "Chung";
 
 /* preferences */
-"Headset TX Toggle" = "Chuyển đổi TX bằng tai nghe";
+"Headset TX Toggle" = "Bật/tắt truyền giọng nói bằng tai nghe";
 
 /* hidden channel */
 "Hidden Channel" = "Kênh ẩn";
@@ -280,7 +280,7 @@
 "Join Channel" = "Tham gia kênh";
 
 /* server entry */
-"Join Code: %@" = "Join Code: %@";
+"Join Code: %@" = "Mã tham gia: %@";
 
 /* preferences */
 "Join Root Channel" = "Tham gia kênh gốc";
@@ -292,16 +292,16 @@
 "Joined %@" = "Đã tham gia %@";
 
 /* channel list */
-"Kick user" = "Kick người dùng";
+"Kick user" = "Mời người dùng ra";
 
 /* preferences */
-"Limit length of names in channel list to %d characters" = "Giới hạn độ dài tên trong danh sách kênh ở mức %d ký tự";
+"Limit length of names in channel list to %d characters" = "Giới hạn tên trong danh sách kênh ở %d ký tự";
 
 /* serverlist */
-"Local server" = "Máy chủ cục bộ";
+"Local server" = "Máy chủ nội bộ";
 
 /* text message type */
-"Log message" = "Log message";
+"Log message" = "Mục nhật ký";
 
 /* log entry */
 "Logged on to server" = "Đã đăng nhập vào máy chủ";
@@ -324,20 +324,20 @@
 "Media File Volume" = "Âm lượng tệp phương tiện";
 
 /* preferences */
-"Media file vs. voice volume" = "Âm lượng tệp phương tiện vs âm lượng giọng nói";
+"Media file vs. voice volume" = "Âm lượng tệp phương tiện so với âm lượng giọng nói";
 
 /* accessibility label */
-"Message" = "Message";
+"Message" = "Tin nhắn";
 
 /* server entry */
 "Message of the Day" = "Tin nhắn trong ngày";
 
 /* preferences */
-"Microphone Gain" = "Âm lượng Microphone";
+"Microphone Gain" = "Độ khuếch đại micro";
 
 /* codec detail
    create channel */
-"Mono" = "Mono";
+"Mono" = "Đơn âm";
 
 /* channel list */
 "Move user" = "Di chuyển người dùng";
@@ -346,7 +346,7 @@
 "Move users here" = "Di chuyển người dùng đến đây";
 
 /* codec detail */
-"Music" = "Music";
+"Music" = "Âm nhạc";
 
 /* channel list */
 "Mute" = "Tắt tiếng";
@@ -368,35 +368,35 @@
 "New Server" = "Máy chủ mới";
 
 /* preferences */
-"Nickname" = "Tên hiển thị";
+"Nickname" = "Biệt danh";
 
 /* server entry */
-"Nickname (optional)" = "Tên hiển thị (tùy chọn)";
+"Nickname (optional)" = "Biệt danh (tùy chọn)";
 
 /* Dialog message */
 "No" = "Không";
 
 /* codec detail
    create channel */
-"No Audio" = "Không âm thanh";
+"No Audio" = "Không có âm thanh";
 
 /* create channel */
-"No Audio Recording" = "Không ghi âm";
+"No Audio Recording" = "Không cho phép ghi âm";
 
 /* create channel */
-"No Interruptions" = "không bị gián đoạn";
+"No Interruptions" = "Không ngắt lời";
 
 /* channel list */
-"No password" = "Không mật khẩu";
+"No password" = "Không có mật khẩu";
 
 /* serverlist */
-"No server found" = "No server found";
+"No server found" = "Không tìm thấy máy chủ";
 
 /* create channel */
 "No Voice Activation" = "Không kích hoạt bằng giọng nói";
 
 /* default nickname */
-"Noname" = "Không tên";
+"Noname" = "Vô danh";
 
 /* serverlist */
 "Official server" = "Máy chủ chính thức";
@@ -406,16 +406,16 @@
    message dialog
    user detail
    Web Login Controller */
-"OK" = "OK";
+"OK" = "Đồng ý";
 
 /* codec detail */
-"OPUS Codec" = "OPUS Codec";
+"OPUS Codec" = "Bộ mã hóa Opus";
 
 /* preferences */
-"Order of channels in Channel List" = "Thứ tự các kênh trong Danh sách kênh";
+"Order of channels in Channel List" = "Thứ tự kênh trong danh sách";
 
 /* channel list */
-"Parent channel" = "Kênh gốc";
+"Parent channel" = "Kênh cha";
 
 /* create channel
    Dialog message
@@ -448,7 +448,7 @@
 "Play sound when private text message is received" = "Phát âm thanh khi nhận được tin nhắn riêng";
 
 /* preferences */
-"Play sound when transmit ready in \"No Interruptions\" channel" = "Phát âm thanh khi sẵn sàng truyền trong kênh \"không bị gián đoạn\"";
+"Play sound when transmit ready in \"No Interruptions\" channel" = "Phát âm thanh khi đến lượt bạn nói trong kênh “Không ngắt lời”";
 
 /* preferences */
 "Play sound when user logs off to the server" = "Phát âm thanh khi người dùng đăng xuất khỏi máy chủ";
@@ -457,25 +457,25 @@
 "Play sound when user logs on to the server" = "Phát âm thanh khi người dùng đăng nhập vào máy chủ";
 
 /* preferences */
-"Play sound when voice activation is triggered" = "Phát âm thanh khi kích hoạt bằng giọng nói được kích hoạt";
+"Play sound when voice activation is triggered" = "Phát âm thanh khi phát hiện giọng nói";
 
 /* preferences */
-"Play sound when voice transmission is toggled" = "Phát âm thanh khi bật chức năng truyền giọng nói";
+"Play sound when voice transmission is toggled" = "Phát âm thanh khi bật hoặc tắt truyền giọng nói";
 
 /* preferences */
-"Pop up text message when new messages are received" = "Thông báo bật lên khi nhận được tin nhắn mới";
+"Pop up text message when new messages are received" = "Hiện cửa sổ tin nhắn khi có tin nhắn mới";
 
 /* preferences */
-"Popularity" = "Popularity";
+"Popularity" = "Mức độ phổ biến";
 
 /* serverlist */
 "Preferences" = "Tùy chọn";
 
 /* Sound Devices */
-"Preferred" = "Preferred";
+"Preferred" = "Ưu tiên";
 
 /* preferences */
-"Pressing Return-key sends text message" = "Nhấn phím xuống dòng sẽ gửi tin nhắn";
+"Pressing Return-key sends text message" = "Nhấn phím Return để gửi tin nhắn";
 
 /* text message type */
 "Private message" = "Tin nhắn riêng";
@@ -490,13 +490,13 @@
 "Proximity Sensor" = "Cảm biến tiệm cận";
 
 /* serverlist */
-"Public server" = "Máy chủ công cộng";
+"Public server" = "Máy chủ công khai";
 
 /* accessibility label */
-"Push to Talk" = "Push to Talk";
+"Push to Talk" = "Giữ để nói";
 
 /* preferences */
-"Push To Talk Lock" = "Khóa Nhấn Để Nói";
+"Push To Talk Lock" = "Khóa nút giữ để nói";
 
 /* codec detail */
 "Quality" = "Chất lượng";
@@ -523,7 +523,7 @@
 "Receive webcam streams by default" = "Nhận luồng webcam theo mặc định";
 
 /* preferences */
-"Return Sends Message" = "Xuống dòng Gửi tin nhắn";
+"Return Sends Message" = "Gửi tin nhắn bằng phím Return";
 
 /* channel list */
 "Return to previous channel" = "Quay lại kênh trước đó";
@@ -532,13 +532,13 @@
 "root channel" = "kênh gốc";
 
 /* codec detail */
-"Sample Rate" = "Sample Rate";
+"Sample Rate" = "Tần số lấy mẫu";
 
 /* Dialog message */
 "Save Server" = "Lưu máy chủ";
 
 /* Dialog message */
-"Save server to server list?" = "Lưu máy chủ vào danh sách máy chủ?";
+"Save server to server list?" = "Bạn có muốn lưu máy chủ này vào danh sách máy chủ không?";
 
 /* text message */
 "Send empty message to close keyboard" = "Gửi tin nhắn trống để đóng bàn phím";
@@ -550,13 +550,13 @@
 "Server Connection Lost" = "Mất kết nối với máy chủ";
 
 /* server entry */
-"Server List Entry" = "Danh sách máy chủ";
+"Server List Entry" = "Thông tin máy chủ";
 
 /* server entry */
 "Server Status" = "Trạng thái máy chủ";
 
 /* preferences */
-"Show in Server List" = "Hiển thị trong Danh sách máy chủ";
+"Show in Server List" = "Hiển thị trong danh sách máy chủ";
 
 /* preferences */
 "Show male or female icon" = "Hiển thị biểu tượng nam hoặc nữ";
@@ -568,7 +568,7 @@
 "Show Usernames" = "Hiển thị tên người dùng";
 
 /* preferences */
-"Show usernames instead of nicknames" = "Hiển thị tên người dùng thay vì tên hiển thị";
+"Show usernames instead of nicknames" = "Hiển thị tên người dùng thay vì biệt danh";
 
 /* channel list */
 "Silent" = "Im lặng";
@@ -578,7 +578,7 @@
 
 /* preferences
    text to speech */
-"Sound Events" = "Sự kiện thông báo bằng âm thanh";
+"Sound Events" = "Thông báo âm thanh";
 
 /* preferences */
 "Sound System" = "Hệ thống âm thanh";
@@ -587,27 +587,27 @@
 "Speaker Output" = "Đầu ra loa";
 
 /* preferences */
-"Speech Rate" = "Tốc độ nói";
+"Speech Rate" = "Tốc độ đọc";
 
 /* preferences */
-"Speech Volume" = "Âm lượng giọng nói";
+"Speech Volume" = "Âm lượng giọng đọc";
 
 /* codec detail */
-"Speex Codec" = "Speex Codec";
+"Speex Codec" = "Bộ mã hóa Speex";
 
 /* codec detail */
-"Speex Variable Bitrate Codec" = "Speex Variable Bitrate Codec";
+"Speex Variable Bitrate Codec" = "Bộ mã hóa Speex với tốc độ bit biến đổi";
 
 /* Text message view */
-"Status Event" = "Trạng thái Sự kiện";
+"Status Event" = "Thông báo trạng thái";
 
 /* codec detail
    create channel
    Sound Devices */
-"Stereo" = "Stereo";
+"Stereo" = "Âm thanh nổi";
 
 /* user detail */
-"Subscriptions" = "đăng ký";
+"Subscriptions" = "Đăng ký";
 
 /* channel list */
 "Talking" = "Đang nói";
@@ -616,22 +616,22 @@
 "TCP Port" = "Cổng TCP";
 
 /* accessibility label */
-"Text Messaging" = "Nhắn Tin";
+"Text Messaging" = "Nhắn tin";
 
 /* preferences */
-"Text To Speech Events" = "Sự kiện thông báo bằng giọng nói";
+"Text To Speech Events" = "Thông báo bằng giọng nói";
 
 /* preferences */
-"The rate of the speaking voice is %.1f" = "Tốc độ của giọng nói là %.1f";
+"The rate of the speaking voice is %.1f" = "Tốc độ đọc là %.1f";
 
 /* preferences */
-"The volume of the speaking voice is %.1f" = "Âm lượng của giọng nói là %.1f";
+"The volume of the speaking voice is %.1f" = "Âm lượng giọng đọc là %.1f";
 
 /* channel list */
-"Toggle to enable/disable transmission" = "Chuyển đổi bật/tắt truyền";
+"Toggle to enable/disable transmission" = "Chạm để bật hoặc tắt truyền giọng nói";
 
 /* preferences */
-"Toggle voice transmission using headset" = "Chuyển đổi truyền giọng nói bằng nút tai nghe";
+"Toggle voice transmission using headset" = "Dùng nút trên tai nghe để bật hoặc tắt truyền giọng nói";
 
 /* create channel */
 "Topic" = "Chủ đề";
@@ -640,19 +640,19 @@
 "Translator" = "Người dịch";
 
 /* channel list */
-"Transmit inactive" = "Truyền không hoạt động";
+"Transmit inactive" = "Giữ để nói";
 
 /* codec detail */
 "Transmit Interval" = "Khoảng thời gian truyền";
 
 /* channel list */
-"Transmitting" = "truyền";
+"Transmitting" = "Đang nói";
 
 /* preferences */
 "Turn off screen when holding phone near ear" = "Tắt màn hình khi để điện thoại gần tai";
 
 /* serverlist */
-"Type Join Code" = "Type Join Code";
+"Type Join Code" = "Nhập mã tham gia";
 
 /* text field hint
    text message */
@@ -662,22 +662,22 @@
 "UDP Port" = "Cổng UDP";
 
 /* serverlist */
-"Unofficial server" = "máy chủ không chính thức";
+"Unofficial server" = "Máy chủ không chính thức";
 
 /* Sound Devices */
-"Use echo cancellation and automatic gain control" = "Sử dụng loại bỏ tiếng vang và điều khiển khuếch đại tự động";
+"Use echo cancellation and automatic gain control" = "Khử tiếng vọng và tự động điều chỉnh độ khuếch đại";
 
 /* preferences */
-"Use iPhone's speaker instead of earpiece" = "Sử dụng loa của iPhone thay vì tai nghe";
+"Use iPhone's speaker instead of earpiece" = "Dùng loa ngoài của iPhone thay cho loa trong";
 
 /* channel list */
 "User" = "Người dùng";
 
 /* channel list */
-"User female" = "người dùng nữ";
+"User female" = "Người dùng nữ";
 
 /* accessibility label */
-"User ID" = "User ID";
+"User ID" = "ID người dùng";
 
 /* preferences */
 "User Joins Channel" = "Người dùng tham gia kênh";
@@ -722,7 +722,7 @@
 "Users: %d, Country: %@" = "Người dùng: %d, Quốc gia: %@";
 
 /* codec detail */
-"Variable Bitrate" = "Variable Bitrate";
+"Variable Bitrate" = "Tốc độ bit biến đổi";
 
 /* preferences */
 "Version Information" = "Thông tin phiên bản";
@@ -731,29 +731,29 @@
 "View" = "Xem";
 
 /* channel list */
-"View properties" = "Xem các thuộc tính";
+"View properties" = "Xem thông tin";
 
 /* preferences
    user detail */
 "Voice" = "Giọng nói";
 
 /* preferences */
-"Voice Activation Level" = "Mức kích hoạt bằng giọng nói";
+"Voice Activation Level" = "Ngưỡng kích hoạt bằng giọng nói";
 
 /* preferences */
-"Voice Activation Level: %d. Recommended: %d" = "Mức kích hoạt bằng giọng nói: %d. Khuyến khích: %d";
+"Voice Activation Level: %d. Recommended: %d" = "Ngưỡng kích hoạt bằng giọng nói: %d. Đề xuất: %d";
 
 /* preferences */
-"Voice Activation Level: Disabled" = "Mức kích hoạt bằng giọng nói: Đã tắt";
+"Voice Activation Level: Disabled" = "Kích hoạt bằng giọng nói: Đã tắt";
 
 /* preferences */
-"Voice Activation Triggered" = "Kích hoạt bằng giọng nói được kích hoạt";
+"Voice Activation Triggered" = "Đã phát hiện giọng nói";
 
 /* preferences */
 "Voice Preprocessing" = "Xử lý giọng nói";
 
 /* preferences */
-"Voice Transmission Toggled" = "Chuyển đổi truyền giọng nói";
+"Voice Transmission Toggled" = "Bật/tắt truyền giọng nói";
 
 /* user detail */
 "Voice Volume" = "Âm lượng giọng nói";
@@ -769,22 +769,84 @@
 
 /* preferences
    user detail */
-"WebCam" = "WebCam";
+"WebCam" = "Camera";
 
 /* Dialog message */
 "Yes" = "Có";
 
 /* Dialog */
-"You have been kicked from channel" = "Bạn đã bị kick khỏi kênh";
+"You have been kicked from channel" = "Bạn đã bị mời ra khỏi kênh";
 
 /* Dialog */
-"You have been kicked from channel by %@" = "Bạn đã bị kick khỏi kênh bởi %@";
+"You have been kicked from channel by %@" = "%@ đã mời bạn ra khỏi kênh";
 
 /* Dialog */
-"You have been kicked from server" = "Bạn đã bị kick khỏi máy chủ";
+"You have been kicked from server" = "Bạn đã bị mời ra khỏi máy chủ";
 
 /* Dialog */
-"You have been kicked from server by %@" = "Bạn đã bị kick khỏi máy chủ bởi %@";
+"You have been kicked from server by %@" = "%@ đã mời bạn ra khỏi máy chủ";
 
 /* speech */
 "You have selected %@" = "Bạn đã chọn %@";
+
+/* SwiftUI */
+"%@ deselected" = "Đã bỏ chọn %@";
+"%@ selected" = "Đã chọn %@";
+"%d users selected to move here" = "Đã chọn %d người dùng để di chuyển đến đây";
+"1 user selected to move here" = "Đã chọn 1 người dùng để di chuyển đến đây";
+"Channel Detail" = "Chi tiết kênh";
+"Channel name" = "Tên kênh";
+"Channel password" = "Mật khẩu kênh";
+"Channels" = "Kênh";
+"Choose events to playback" = "Chọn sự kiện cần thông báo";
+"Choose input and output devices" = "Chọn thiết bị đầu vào và đầu ra";
+"Choose sounds events to play" = "Chọn sự kiện cần phát âm thanh";
+"Connect" = "Kết nối";
+"Copy Join Code" = "Sao chép mã tham gia";
+"Create Web Login" = "Tạo tài khoản đăng nhập web";
+"Delete" = "Xóa";
+"Delete \"%@\" from the server list?" = "Bạn có muốn xóa “%@” khỏi danh sách máy chủ không?";
+"Delete Channel" = "Xóa kênh";
+"Delete Server" = "Xóa máy chủ";
+"Deselect user" = "Bỏ chọn người dùng";
+"Disabled" = "Đã tắt";
+"Disconnect" = "Ngắt kết nối";
+"Edit" = "Chỉnh sửa";
+"Filter Server List" = "Lọc danh sách máy chủ";
+"Join Code" = "Mã tham gia";
+"Join this channel" = "Tham gia kênh này";
+"Kick and Ban User" = "Mời ra và chặn người dùng";
+"Kick User" = "Mời người dùng ra";
+"Limit types of servers to show" = "Chọn loại máy chủ cần hiển thị";
+"Login ID from BearWare.dk" = "ID đăng nhập BearWare.dk";
+"Message this user" = "Nhắn tin cho người dùng này";
+"Messages" = "Tin nhắn";
+"Neutral" = "Trung tính";
+"No users selected to move" = "Chưa chọn người dùng để di chuyển";
+"Not selected for moving" = "Chưa chọn để di chuyển";
+"Official Servers" = "Máy chủ chính thức";
+"Reset Web Login" = "Đặt lại thông tin đăng nhập web";
+"Save" = "Lưu";
+"Save server" = "Lưu máy chủ";
+"Select the text-to-speech voice to use" = "Chọn giọng đọc văn bản";
+"Selected" = "Đã chọn";
+"Selected for moving" = "Đã chọn để di chuyển";
+"Send" = "Gửi";
+"Server Entry" = "Thông tin máy chủ";
+"Set by the channel's volume leveling" = "Do tính năng cân bằng âm lượng của kênh thiết lập";
+"Setup Announcements" = "Thiết lập thông báo";
+"Setup Sound Devices" = "Thiết lập thiết bị âm thanh";
+"Setup Sound Events" = "Thiết lập thông báo âm thanh";
+"Show male, female or neutral icon" = "Hiển thị biểu tượng nam, nữ hoặc trung tính";
+"Show password" = "Hiện mật khẩu";
+"Show server details" = "Xem thông tin máy chủ";
+"Show user details" = "Xem thông tin người dùng";
+"Speech" = "Giọng nói";
+"Talk" = "Nói";
+"TeamTalk Servers" = "Máy chủ TeamTalk";
+"Text-to-Speech Voice" = "Giọng đọc";
+"Unofficial Servers" = "Máy chủ không chính thức";
+"Use No Audio" = "Không dùng âm thanh";
+"Use OPUS Codec" = "Dùng bộ mã hóa Opus";
+"Use Speex Codec" = "Dùng bộ mã hóa Speex";
+"Use Speex VBR Codec" = "Dùng bộ mã hóa Speex VBR";
