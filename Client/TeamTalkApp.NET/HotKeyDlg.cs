@@ -47,7 +47,6 @@ namespace TeamTalkApp.NET
         {
             ttclient = tt;
             InitializeComponent();
-            Localization.Apply(this);
 
             ttclient.OnHotKeyTest += new TeamTalkBase.HotKeyTest(ttclient_OnHotKeyTest);
         }

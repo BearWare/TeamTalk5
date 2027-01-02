@@ -56,13 +56,12 @@ namespace TeamTalkApp.NET
             this.settings = settings;
 
             InitializeComponent();
-            Localization.Apply(this);
             this.CenterToScreen();
 
-            fileformatComboBox.Items.Add(new AudioFormat(AudioFileFormat.AFF_WAVE_FORMAT, Localization.Get("Wave format")));
-            fileformatComboBox.Items.Add(new AudioFormat(AudioFileFormat.AFF_MP3_64KBIT_FORMAT, Localization.Get("MP3 format (64kbit)")));
-            fileformatComboBox.Items.Add(new AudioFormat(AudioFileFormat.AFF_MP3_128KBIT_FORMAT, Localization.Get("MP3 format (128kbit)")));
-            fileformatComboBox.Items.Add(new AudioFormat(AudioFileFormat.AFF_MP3_256KBIT_FORMAT, Localization.Get("MP3 format (256kbit)")));
+            fileformatComboBox.Items.Add(new AudioFormat(AudioFileFormat.AFF_WAVE_FORMAT, "Wave format"));
+            fileformatComboBox.Items.Add(new AudioFormat(AudioFileFormat.AFF_MP3_64KBIT_FORMAT, "MP3 format (64kbit)"));
+            fileformatComboBox.Items.Add(new AudioFormat(AudioFileFormat.AFF_MP3_128KBIT_FORMAT, "MP3 format (128kbit)"));
+            fileformatComboBox.Items.Add(new AudioFormat(AudioFileFormat.AFF_MP3_256KBIT_FORMAT, "MP3 format (256kbit)"));
             fileformatComboBox.SelectedIndex = 0;
         }
 
@@ -76,7 +75,7 @@ namespace TeamTalkApp.NET
         {
             if (!Directory.Exists(folderpathTextBox.Text))
             {
-                MessageBox.Show(Localization.Get("Folder for audio storage doesn't exist"), Localization.Get("Folder for audio files"));
+                MessageBox.Show("Folder for audio storage doesn't exist", "Folder for audio files");
                 return;
             }
             AudioFileFormat aff = ((AudioFormat)fileformatComboBox.SelectedItem).aff;
@@ -95,7 +94,7 @@ namespace TeamTalkApp.NET
                     case AudioFileFormat.AFF_MP3_64KBIT_FORMAT:
                     case AudioFileFormat.AFF_MP3_128KBIT_FORMAT:
                     case AudioFileFormat.AFF_MP3_256KBIT_FORMAT:
-                        MessageBox.Show(Localization.Get("DLL file lame_enc.dll is required for MP3 encoding"));
+                        MessageBox.Show("DLL file lame_enc.dll is required for MP3 encoding");
                         fileformatComboBox.SelectedIndex = 0;
                         break;
                 }

@@ -222,9 +222,6 @@
     <string name="title_section_speexvbr">Speex VBR</string>
     <string name="title_section_noaudio">Không có âm thanh</string>
     <string name="opus_application">Ứng dụng</string>
-    <string name="opus_music">Âm nhạc</string>
-    <string name="audio_mono">Đơn âm</string>
-    <string name="audio_stereo">Âm thanh nổi</string>
     <string name="button_tx">Giữ để nói</string>
     <string name="button_remove">Xóa</string>
     <string name="action_cancel">Hủy tải xuống</string>
@@ -354,8 +351,6 @@
     <string name="title_save_server">Lưu máy chủ</string>
     <string name="text_save_server">Bạn có muốn lưu máy chủ này vào danh sách máy chủ không?</string>
     <string name="err_enter_joincode">Mã tham gia máy chủ không đúng</string>
-    <string name="err_port_range">Số cổng phải nằm trong khoảng từ %1$d đến %2$d</string>
-    <string name="err_invalid_port">Số cổng không hợp lệ</string>
     <string name="pref_title_joincode">Mã tham gia để đăng nhập nhanh</string>
     <string name="text_joincode">Mã tham gia</string>
     <string name="serverlist_export_confirmation">Danh sách máy chủ đã được xuất sang %1$s</string>
@@ -506,7 +501,6 @@
     <string name="bwidlab">Tên người dùng:</string>
     <string name="bwpswlab">Mật khẩu:</string>
     <string name="ttversion">TeamTalk v</string>
-    <string name="app_version_build">%1$s%2$s%3$s, bản dựng %4$d</string>
     <string name="ttdllversion">TeamTalk DLL v</string>
     <string name="pref_cat_about">Giới thiệu</string>
     <string name="pref_title_contrib">Nhà phát triển</string>

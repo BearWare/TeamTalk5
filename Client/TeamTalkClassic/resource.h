@@ -1004,8 +1004,6 @@
 #define IDS_ENABLEMUTEALL               1608
 #define IDS_DISABLEMUTEALL              1609
 #define IDC_CHECK_MEDIAFILERECORD       1610
-#define IDC_STATIC_STREAMTYPES          1611
-#define IDS_MEDIASTORAGESTART           1612
 #define ID_HELP_WHATISMYIP              32791
 #define ID_USERS_OP                     32798
 #define ID_CHANNELS_VIEWCHANNELMESSAGES 32801
@@ -1124,7 +1122,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        584
 #define _APS_NEXT_COMMAND_VALUE         32959
-#define _APS_NEXT_CONTROL_VALUE         1613
+#define _APS_NEXT_CONTROL_VALUE         1611
 #define _APS_NEXT_SYMED_VALUE           413
 #endif
 #endif

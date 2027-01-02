@@ -41,13 +41,13 @@ namespace TeamTalkApp.NET
             ttclient = tt;
             listview = list;
             listview.Columns.Add("ID");
-            listview.Columns.Add(Localization.Get("Nickname"));
-            listview.Columns.Add(Localization.Get("Username"));
-            listview.Columns.Add(Localization.Get("Channel"));
-            listview.Columns.Add(Localization.Get("IP-Address"));
-            listview.Columns.Add(Localization.Get("StatusMsg"));
-            listview.Columns.Add(Localization.Get("User Type"));
-            listview.Columns.Add(Localization.Get("UserData"));
+            listview.Columns.Add("Nickname");
+            listview.Columns.Add("Username");
+            listview.Columns.Add("Channel");
+            listview.Columns.Add("IP-Address");
+            listview.Columns.Add("StatusMsg");
+            listview.Columns.Add("User Type");
+            listview.Columns.Add("UserData");
 
             ttclient.OnCmdUserLoggedIn += new TeamTalkBase.UserUpdate(ttclient_OnCmdUserLoggedIn);
             ttclient.OnCmdUserLoggedOut += new TeamTalkBase.UserUpdate(ttclient_OnCmdUserLoggedOut);
@@ -89,7 +89,7 @@ namespace TeamTalkApp.NET
             item.SubItems.Add(chanpath);
             item.SubItems.Add(user.szIPAddress);
             item.SubItems.Add(user.szStatusMsg);
-            item.SubItems.Add((user.uUserType & UserType.USERTYPE_ADMIN) == UserType.USERTYPE_ADMIN ? Localization.Get("Admin") : Localization.Get("Default"));
+            item.SubItems.Add((user.uUserType & UserType.USERTYPE_ADMIN) == UserType.USERTYPE_ADMIN ? "Admin" : "Default");
             item.SubItems.Add(user.nUserData.ToString());
             item.Tag = user.nUserID;
             listview.Items.Add(item);

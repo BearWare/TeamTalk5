@@ -222,9 +222,6 @@
     <string name="title_section_speexvbr">Speex VBR</string>
     <string name="title_section_noaudio">No Audio</string>
     <string name="opus_application">Application</string>
-    <string name="opus_music">Music</string>
-    <string name="audio_mono">Mono</string>
-    <string name="audio_stereo">Stereo</string>
     <string name="button_tx">TX</string>
     <string name="button_remove">Remove</string>
     <string name="action_cancel">Cancel download</string>
@@ -354,8 +351,6 @@
     <string name="title_save_server">Save Server</string>
     <string name="text_save_server">Save this server to the server list?</string>
     <string name="err_enter_joincode">Incorrect Join Code for server</string>
-    <string name="err_port_range">Port must be between %1$d and %2$d</string>
-    <string name="err_invalid_port">Invalid port number</string>
     <string name="pref_title_joincode">Join Code for Easy Login</string>
     <string name="text_joincode">Join Code</string>
     <string name="serverlist_export_confirmation">Server list has been exported to %1$s</string>
@@ -507,7 +502,6 @@
     <string name="bwidlab">Username:</string>
     <string name="bwpswlab">Password:</string>
     <string name="ttversion">TeamTalk v</string>
-    <string name="app_version_build">%1$s%2$s%3$s Build %4$d</string>
     <string name="ttdllversion">TeamTalk DLL v</string>
     <string name="pref_cat_about">About</string>
     <string name="pref_title_contrib">Developers</string>

@@ -3902,13 +3902,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../mainwindow.cpp" line="6201"/>
         <source>Selected for move</source>
         <comment>For female</comment>
-        <translation>Đã được chọn để di chuyển</translation>
+        <translation>Đã chọn để di chuyển</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6201"/>
         <source>Selected for move</source>
         <comment>For male and neutral</comment>
-        <translation>Đã được chọn để di chuyển</translation>
+        <translation>Đã chọn để di chuyển</translation>
     </message>
     <message>
         <location filename="../mainwindow.cpp" line="6204"/>

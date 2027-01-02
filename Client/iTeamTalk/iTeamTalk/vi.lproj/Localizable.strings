@@ -790,10 +790,8 @@
 "You have selected %@" = "Bạn đã chọn %@";
 
 /* SwiftUI */
-"%@ Build %@" = "%@, bản dựng %@";
 "%@ deselected" = "Đã bỏ chọn %@";
 "%@ selected" = "Đã chọn %@";
-"%@ v%@, Library v%@" = "%@ v%@, thư viện v%@";
 "%d users selected to move here" = "Đã chọn %d người dùng để di chuyển đến đây";
 "1 user selected to move here" = "Đã chọn 1 người dùng để di chuyển đến đây";
 "Channel Detail" = "Chi tiết kênh";

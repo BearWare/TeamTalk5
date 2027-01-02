@@ -76,7 +76,7 @@ class AppInfo {
         return getBundleInfo(.version_NO)
     }
     static func getAppVersionLong() -> String {
-        return String(format: String(localized: "%@ Build %@"), getAppVersion(), getBundleInfo(.build_NO))
+        return getAppVersion() + " Build " + getBundleInfo(.build_NO)
     }
 
     static func getDefaultUrlArgs() -> String {

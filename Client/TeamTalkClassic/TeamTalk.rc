@@ -735,7 +735,7 @@ BEGIN
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,130,23,142,10
     CONTROL         "Separate audio file for each user",IDC_CHECK_SEPARATEFILES,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,130,37,142,10
-    LTEXT           "Stream types",IDC_STATIC_STREAMTYPES,12,52,113,8
+    LTEXT           "Stream types",IDC_STATIC,12,52,113,8
     CONTROL         "&Voice",IDC_CHECK_VOICERECORD,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,130,51,142,10
     CONTROL         "&Media files",IDC_CHECK_MEDIAFILERECORD,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,130,65,142,10
     LTEXT           "Audio file format",IDC_STATIC_AFF,12,80,117,8
@@ -942,9 +942,9 @@ BEGIN
     LTEXT           "A BearWare.dk Web Login is used to identify a TeamTalk user. A login ID can be created on the BearWare.dk web site.",IDC_STATIC_BEARWARECREATE,12,16,169,34
     PUSHBUTTON      "&Create",IDC_BUTTON_BEARWARECREATE,71,51,50,14
     GROUPBOX        "Authentication",IDC_STATIC_BEARWAREAUTH,7,73,179,49
-    LTEXT           "Username",IDC_STATIC_USERNAME,12,86,80,8
+    LTEXT           "Username",IDC_STATIC,12,86,80,8
     EDITTEXT        IDC_EDIT_BEARWAREID,100,83,81,14,ES_AUTOHSCROLL
-    LTEXT           "Password",IDC_STATIC_PASSWORD,12,105,80,8
+    LTEXT           "Password",IDC_STATIC,12,105,80,8
     EDITTEXT        IDC_EDIT_PASSWORD,100,102,81,14,ES_PASSWORD | ES_AUTOHSCROLL
     DEFPUSHBUTTON   "OK",IDOK,12,129,50,14
     PUSHBUTTON      "Cancel",IDCANCEL,131,129,50,14

@@ -36,7 +36,6 @@ namespace TeamTalkApp.NET
         private InputBox()
         {
             InitializeComponent();
-            Localization.Apply(this);
         }
 
         private void InputBox_Load(object sender, EventArgs e)

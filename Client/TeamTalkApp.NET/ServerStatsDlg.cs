@@ -40,7 +40,6 @@ namespace TeamTalkApp.NET
         public ServerStatsDlg(TeamTalkBase tt)
         {
             InitializeComponent();
-            Localization.Apply(this);
             ttclient = tt;
 
             ttclient.OnCmdServerStatistics += new TeamTalkBase.ServerStats(ttclient_OnCmdServerStatistics);
@@ -51,10 +50,10 @@ namespace TeamTalkApp.NET
 
         void ttclient_OnCmdServerStatistics(ServerStatistics serverstatistics)
         {
-            totalTextBox.Text = String.Format(Localization.Get("{0}/{1} KBytes"), serverstatistics.nTotalBytesRX / 1024, serverstatistics.nTotalBytesTX / 1024);
-            voiceTextBox.Text = String.Format(Localization.Get("{0}/{1} KBytes"), serverstatistics.nVoiceBytesRX / 1024, serverstatistics.nVoiceBytesTX / 1024);
-            videoTextBox.Text = String.Format(Localization.Get("{0}/{1} KBytes"), serverstatistics.nVideoCaptureBytesRX / 1024, serverstatistics.nVideoCaptureBytesTX / 1024);
-            mediafileTextBox.Text = String.Format(Localization.Get("{0}/{1} KBytes"), serverstatistics.nMediaFileBytesRX / 1024, serverstatistics.nMediaFileBytesTX / 1024);
+            totalTextBox.Text = String.Format("{0}/{1} KBytes", serverstatistics.nTotalBytesRX / 1024, serverstatistics.nTotalBytesTX / 1024);
+            voiceTextBox.Text = String.Format("{0}/{1} KBytes", serverstatistics.nVoiceBytesRX / 1024, serverstatistics.nVoiceBytesTX / 1024);
+            videoTextBox.Text = String.Format("{0}/{1} KBytes", serverstatistics.nVideoCaptureBytesRX / 1024, serverstatistics.nVideoCaptureBytesTX / 1024);
+            mediafileTextBox.Text = String.Format("{0}/{1} KBytes", serverstatistics.nMediaFileBytesRX / 1024, serverstatistics.nMediaFileBytesTX / 1024);
         }
 
         private void updButton_Click(object sender, EventArgs e)

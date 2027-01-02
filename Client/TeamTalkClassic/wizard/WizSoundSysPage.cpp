@@ -209,12 +209,12 @@ void CWizSoundSysPage::OnBnClickedButtonTest()
 {
     if(m_nInputDevice == UNDEFINED)
     {
-        AfxMessageBox(LoadText(IDS_SOUNDSYSTEMNOINPUTDEVICESEL, _T("No input device selected")));
+        AfxMessageBox(_T("No input device selected"));
         return;
     }
     if(m_nOutputDevice == UNDEFINED)
     {
-        AfxMessageBox(LoadText(IDS_SOUNDSYSTEMNOOUTPUTDEVICESEL, _T("No output device selected")));
+        AfxMessageBox(_T("No output device selected"));
         return;
     }
 
@@ -258,7 +258,7 @@ BOOL CWizSoundSysPage::StartTest()
             16000, 1, FALSE, NULL);
         if(!m_SndLoopBack)
         {
-            AfxMessageBox(LoadText(IDS_SOUNDSYSTEMFAILEDTOINITIALIZE, _T("Failed to initialize sound devices. Check your selected input and output devices.")));
+            AfxMessageBox(_T("Failed to initialize sound devices. Check your selected input and output devices."));
             bRet = FALSE;
         }
         else

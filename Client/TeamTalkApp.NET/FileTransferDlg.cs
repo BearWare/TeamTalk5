@@ -41,7 +41,6 @@ namespace TeamTalkApp.NET
             this.ttclient = tt;
             this.transferid = transferid;
             InitializeComponent();
-            Localization.Apply(this);
 
             ttclient.OnFileTransfer += new TeamTalkBase.FileTransferUpdate(ttclient_OnFileTransfer);
             UpdateFileTransfer();

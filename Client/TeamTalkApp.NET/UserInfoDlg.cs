@@ -40,7 +40,6 @@ namespace TeamTalkApp.NET
         {
             ttclient = tt;
             InitializeComponent();
-            Localization.Apply(this);
             this.userid = userid;
             UpdateUser();
         }
@@ -55,7 +54,7 @@ namespace TeamTalkApp.NET
                 usernameTextBox.Text = user.szUsername;
                 statusmodeTextBox.Text = user.nStatusMode.ToString();
                 statusmsgTextBox.Text = user.szStatusMsg;
-                usertypeTextBox.Text = (user.uUserType & UserType.USERTYPE_ADMIN) == UserType.USERTYPE_ADMIN ? Localization.Get("Admin") : Localization.Get("Default");
+                usertypeTextBox.Text = (user.uUserType & UserType.USERTYPE_ADMIN) == UserType.USERTYPE_ADMIN ? "Admin" : "Default";
                 versionTextBox.Text = user.uVersion.ToString();
                 clientnameTextBox.Text = user.szClientName;
             }

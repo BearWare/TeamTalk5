@@ -375,7 +375,7 @@
     <item id="502">Camera</item>
     <item id="503">Quản trị viên</item>
     <item id="504">%s bỏ chọn để di chuyển</item>
-    <item id="505">Chọn để di chuyển</item>
+    <item id="505">Đã chọn để di chuyển</item>
     <item id="506">Đã tắt âm lượng chính</item>
     <item id="507">Đã bật âm lượng chính</item>
     <item id="508">Giọng nói của %s đã bị tắt</item>
@@ -806,8 +806,6 @@
     <item id="1608">Tắt âm lượng chính</item>
     <item id="1609">Bật âm lượng chính</item>
     <item id="1610">Các tệp phương tiện (&amp;M)</item>
-    <item id="1611">Loại luồng</item>
-    <item id="1612">Bắt đầu (&amp;S)</item>
     <item id="32791">Địa chỉ &amp;IP của tôi là gì?</item>
     <item id="32798">Quyền quản trị viên kênh (&amp;O)\tCtrl+O</item>
     <item id="32801">Hiện tin nhắn từ kênh (&amp;W)\tF10</item>

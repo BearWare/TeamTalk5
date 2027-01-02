@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		93ACE2810DB34D3F9057FBD1 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 93ACE2810DB34D3F9057FBD2 /* InfoPlist.strings */; };
 		2506243A263E6A9700F3DA3A /* logged_on.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 25062438263E6A9700F3DA3A /* logged_on.mp3 */; };
 		2506243B263E6A9700F3DA3A /* logged_off.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 25062439263E6A9700F3DA3A /* logged_off.mp3 */; };
 		2516CB6C1BA8818B00EF9A17 /* UtilUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2516CB6B1BA8818B00EF9A17 /* UtilUI.swift */; };
@@ -81,7 +80,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		93ACE2810DB34D3F9057FBD3 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		2501A9BA1C52A35A00C729B3 /* fr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };
 		2501A9BD1C52A36800C729B3 /* pl */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = pl; path = pl.lproj/Localizable.strings; sourceTree = "<group>"; };
 		25062438263E6A9700F3DA3A /* logged_on.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = logged_on.mp3; sourceTree = "<group>"; };
@@ -250,7 +248,6 @@
 			isa = PBXGroup;
 			children = (
 				254B7A4B1B98BAA300BE0DEF /* Info.plist */,
-				93ACE2810DB34D3F9057FBD2 /* InfoPlist.strings */,
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
@@ -456,7 +453,6 @@
 			files = (
 				25E4DC321BF7360D00EC5A8C /* channel_message.mp3 in Resources */,
 				259B12F91C4182E7008A355E /* Localizable.strings in Resources */,
-				93ACE2810DB34D3F9057FBD1 /* InfoPlist.strings in Resources */,
 				2537133A1BC97D1200A7ADB3 /* Settings.bundle in Resources */,
 				25AA206E1BEBCA0A0089AD54 /* off.mp3 in Resources */,
 				25E4DC341BF7360D00EC5A8C /* user_message.mp3 in Resources */,
@@ -547,14 +543,6 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
-		93ACE2810DB34D3F9057FBD2 /* InfoPlist.strings */ = {
-			isa = PBXVariantGroup;
-			children = (
-				93ACE2810DB34D3F9057FBD3 /* vi */,
-			);
-			name = InfoPlist.strings;
-			sourceTree = "<group>";
-		};
 		254B7A551B98BAA300BE0DEF /* LaunchScreen.xib */ = {
 			isa = PBXVariantGroup;
 			children = (

@@ -41,7 +41,6 @@ namespace TeamTalkApp.NET
         {
             ttclient = tt;
             InitializeComponent();
-            Localization.Apply(this);
 
             ttclient.GetServerProperties(ref prop);
             srvnameTextBox.Text = prop.szServerName;
