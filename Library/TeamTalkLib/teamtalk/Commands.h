@@ -143,6 +143,7 @@ constexpr auto TT_TOTMEDIAFILE = TTEXT("mediafiletot"); // v5.12
 constexpr auto TT_TRANSFERKEY = TTEXT("filetxkey"); // v5.13
 constexpr auto TT_BANOWNER = TTEXT("owner"); // v5.13
 constexpr auto TT_LASTLOGINTIME = TTEXT("lastlogin"); // v5.14
+constexpr auto TT_BANDURATION = TTEXT("banduration"); // v5.24
 
 //    Client ---> Server
 //    -------------------------

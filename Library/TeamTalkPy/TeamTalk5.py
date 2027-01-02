@@ -611,7 +611,8 @@ class BannedUser(Structure):
     ("szNickname", TTCHAR*TT_STRLEN),
     ("szUsername", TTCHAR*TT_STRLEN),
     ("uBanTypes", UINT32),
-    ("szOwner", TTCHAR*TT_STRLEN)
+    ("szOwner", TTCHAR*TT_STRLEN),
+    ("uBanDurationMSec", UINT32)
     ]
     def __init__(self):
         assert(DBG_SIZEOF(TTType.BANNEDUSER) == ctypes.sizeof(BannedUser))

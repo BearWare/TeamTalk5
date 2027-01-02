@@ -3367,6 +3367,7 @@ ErrorMsg ServerNode::UserBan(int userid, int ban_userid, BannedUser ban)
     serverchannel_t banchan;
     ErrorMsg err(TT_CMDERR_SUCCESS);
 
+    uint32_t const durationMSec = ban.GetDurationMSec();
     serveruser_t const ban_user = GetUser(ban_userid, banner.get());
     if (!ban_user)
         return ErrorMsg(TT_CMDERR_USER_NOT_FOUND);
@@ -3395,10 +3396,20 @@ ErrorMsg ServerNode::UserBan(int userid, int ban_userid, BannedUser ban)
             return ErrorMsg(TT_CMDERR_NOT_AUTHORIZED);
     }
 
-    ban.owner = banner->GetUsername();
-    err = m_srvguard->AddUserBan(*banner, *ban_user, ban.bantype);
+    BannedUser generated = ban_user->GenerateBan(ban.bantype, ban.chanpath);
+    generated.owner = banner->GetUsername();
+    if (durationMSec > 0)
+    {
+        generated.banexpire = generated.bantime + std::chrono::milliseconds(durationMSec);
+        err = m_srvguard->AddUserBan(*banner, generated);
+    }
+    else
+    {
+        err = m_srvguard->AddUserBan(*banner, *ban_user, generated.bantype);
+    }
+
     if (banchan && err.Success())
-        AddBannedUserToChannel(ban);
+        AddBannedUserToChannel(generated);
 
     if (err.Success() && ((m_properties.logevents & SERVERLOGEVENT_USER_BANNED) != SERVERLOGEVENT_NONE))
     {
@@ -3488,6 +3499,8 @@ ErrorMsg ServerNode::UserListServerBans(int userid, int chanid, int index, int c
     std::vector<BannedUser> bans;
     if (banchan)
     {
+        if (banchan->RemoveExpiredBans() && IsAutoSaving())
+            m_srvguard->SaveConfiguration(*user, *this);
         bans = banchan->GetBans();
     }
     else

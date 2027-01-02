@@ -236,3 +236,13 @@ void ServerChannel::RemoveUserBan(const BannedUser& ban)
     if(i != GetBans().end())
         GetBans().erase(i);
 }
+
+bool ServerChannel::RemoveExpiredBans()
+{
+    auto& bans = GetBans();
+    auto const oldSize = bans.size();
+    std::erase_if(bans, [](const BannedUser& ban) {
+        return ban.IsExpired();
+    });
+    return bans.size() != oldSize;
+}

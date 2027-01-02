@@ -108,6 +108,13 @@
            </widget>
           </item>
           <item>
+           <widget class="QComboBox" name="bandurationBox">
+            <property name="accessibleName">
+             <string>Ban duration</string>
+            </property>
+           </widget>
+          </item>
+          <item>
            <widget class="QToolButton" name="newbanBtn">
             <property name="toolTip">
              <string>Add to list of banned users</string>

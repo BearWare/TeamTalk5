@@ -34,11 +34,29 @@ enum
     COLUMN_INDEX_USERNAME,
     COLUMN_INDEX_BANTYPE,
     COLUMN_INDEX_BANTIME,
+    COLUMN_INDEX_DURATION,
     COLUMN_INDEX_OWNER,
     COLUMN_INDEX_CHANPATH,
     COLUMN_INDEX_IPADDRESS,
     COLUMN_COUNT_BANNEDUSERS
 };
+
+static QString formatBanDuration(UINT32 msec)
+{
+    if (msec == 0)
+        return BannedUsersModel::tr("Permanent");
+    UINT32 seconds = (msec / 1000U) + ((msec % 1000U) != 0 ? 1U : 0U);
+    UINT32 days = seconds / 86400U;
+    UINT32 hours = (seconds % 86400U) / 3600U;
+    UINT32 mins = (seconds % 3600U) / 60U;
+    UINT32 secs = seconds % 60U;
+    QStringList parts;
+    if (days > 0) parts << BannedUsersModel::tr("%1d").arg(days);
+    if (hours > 0) parts << BannedUsersModel::tr("%1h").arg(hours);
+    if (mins > 0) parts << BannedUsersModel::tr("%1m").arg(mins);
+    if (secs > 0 && parts.isEmpty()) parts << BannedUsersModel::tr("%1s").arg(secs);
+    return parts.join(' ');
+}
 
 extern TTInstance* ttInst;
 
@@ -59,6 +77,7 @@ QVariant BannedUsersModel::headerData ( int section, Qt::Orientation orientation
             case COLUMN_INDEX_USERNAME: return tr("Username");
             case COLUMN_INDEX_BANTYPE: return tr("Ban type");
             case COLUMN_INDEX_BANTIME: return tr("Ban Time");
+            case COLUMN_INDEX_DURATION: return tr("Duration");
             case COLUMN_INDEX_OWNER: return tr("Creator");
             case COLUMN_INDEX_CHANPATH: return tr("Channel");
             case COLUMN_INDEX_IPADDRESS: return tr("IP-address");
@@ -98,6 +117,8 @@ QVariant BannedUsersModel::data ( const QModelIndex & index, int role /*= Qt::Di
         }
         case COLUMN_INDEX_BANTIME :
             return getFormattedDateTime(_Q(m_users[index.row()].szBanTime), "yyyy/MM/dd hh:mm");
+        case COLUMN_INDEX_DURATION :
+            return formatBanDuration(m_users[index.row()].uBanDurationMSec);
         case COLUMN_INDEX_OWNER :
             return _Q(m_users[index.row()].szOwner);
         case COLUMN_INDEX_CHANPATH :
@@ -112,6 +133,9 @@ QVariant BannedUsersModel::data ( const QModelIndex & index, int role /*= Qt::Di
         case COLUMN_INDEX_BANTIME :
             return _Q(m_users[index.row()].szBanTime);
             break;
+        case COLUMN_INDEX_DURATION :
+            return m_users[index.row()].uBanDurationMSec;
+            break;
         default :
             return data(index, Qt::DisplayRole);
             break;
@@ -121,7 +145,7 @@ QVariant BannedUsersModel::data ( const QModelIndex & index, int role /*= Qt::Di
         {
             if (index.column() == COLUMN_INDEX_NICKNAME)
             {
-                return QString("%1: %2, %3: %4, %5: %6, %7: %8, %9: %10, %11: %12, %13: %14")
+                return QString("%1: %2, %3: %4, %5: %6, %7: %8, %9: %10, %11: %12, %13: %14, %15: %16")
                 .arg(headerData(COLUMN_INDEX_NICKNAME, Qt::Horizontal, Qt::DisplayRole).toString())
                 .arg(data(createIndex(index.row(), COLUMN_INDEX_NICKNAME, index.internalId()), Qt::DisplayRole).toString())
                 .arg(headerData(COLUMN_INDEX_USERNAME, Qt::Horizontal, Qt::DisplayRole).toString())
@@ -130,6 +154,8 @@ QVariant BannedUsersModel::data ( const QModelIndex & index, int role /*= Qt::Di
                 .arg(data(createIndex(index.row(), COLUMN_INDEX_BANTYPE, index.internalId()), Qt::DisplayRole).toString())
                 .arg(headerData(COLUMN_INDEX_BANTIME, Qt::Horizontal, Qt::DisplayRole).toString())
                 .arg(data(createIndex(index.row(), COLUMN_INDEX_BANTIME, index.internalId()), Qt::DisplayRole).toString())
+                .arg(headerData(COLUMN_INDEX_DURATION, Qt::Horizontal, Qt::DisplayRole).toString())
+                .arg(data(createIndex(index.row(), COLUMN_INDEX_DURATION, index.internalId()), Qt::DisplayRole).toString())
                 .arg(headerData(COLUMN_INDEX_OWNER, Qt::Horizontal, Qt::DisplayRole).toString())
                 .arg(data(createIndex(index.row(), COLUMN_INDEX_OWNER, index.internalId()), Qt::DisplayRole).toString())
                 .arg(headerData(COLUMN_INDEX_CHANPATH, Qt::Horizontal, Qt::DisplayRole).toString())
@@ -268,6 +294,15 @@ BannedUsersDlg::BannedUsersDlg(const bannedusers_t& bannedusers, const QString& 
 
     ui.bantypeBox->addItem(tr("Ban IP-address"), BanTypes(BANTYPE_IPADDR));
     ui.bantypeBox->addItem(tr("Ban Username"), BanTypes(BANTYPE_USERNAME));
+
+    ui.bandurationBox->addItem(tr("Permanent"), QVariant::fromValue<quint32>(0U));
+    ui.bandurationBox->addItem(tr("10 minutes"), QVariant::fromValue<quint32>(600U * 1000U));
+    ui.bandurationBox->addItem(tr("30 minutes"), QVariant::fromValue<quint32>(1800U * 1000U));
+    ui.bandurationBox->addItem(tr("1 hour"), QVariant::fromValue<quint32>(3600U * 1000U));
+    ui.bandurationBox->addItem(tr("6 hours"), QVariant::fromValue<quint32>(21600U * 1000U));
+    ui.bandurationBox->addItem(tr("1 day"), QVariant::fromValue<quint32>(86400U * 1000U));
+    ui.bandurationBox->addItem(tr("7 days"), QVariant::fromValue<quint32>(604800U * 1000U));
+    ui.bandurationBox->addItem(tr("30 days"), QVariant::fromValue<quint32>(2592000U * 1000U));
 
     ui.bannedTableView->horizontalHeader()->restoreState(ttSettings->value(SETTINGS_DISPLAY_BANNEDUSERS_HEADERSIZES).toByteArray());
     connect(ui.filterButton, &QPushButton::clicked, this, &BannedUsersDlg::filterBanList);
@@ -459,6 +494,7 @@ void BannedUsersDlg::slotNewBan()
         COPY_TTSTR(ban.szIPAddress, ui.banEdit->text());
     if (ui.bantypeBox->currentData().toInt() & BANTYPE_USERNAME)
         COPY_TTSTR(ban.szUsername, ui.banEdit->text());
+    ban.uBanDurationMSec = ui.bandurationBox->currentData().toUInt();
     ui.banEdit->setText("");
 
     m_cmdid_active = TT_DoBan(ttInst, &ban);

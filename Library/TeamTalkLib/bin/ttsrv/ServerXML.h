@@ -178,6 +178,7 @@ namespace teamtalk {
         int GetUserBanCount();
         bool IsUserBanned(const BannedUser& ban);
         void ClearUserBans();
+        bool RemoveExpiredBans();
         std::vector<BannedUser> GetUserBans();
         /********** </serverbans> ************/
 

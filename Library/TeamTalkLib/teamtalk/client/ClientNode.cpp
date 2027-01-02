@@ -4704,6 +4704,9 @@ int ClientNode::DoBanUser(int userid, const BannedUser& ban)
         AppendProperty(TT_CHANNEL, ban.chanpath, command);
     if (!ban.nickname.empty())
         AppendProperty(TT_NICKNAME, ban.nickname, command);
+    uint32_t const durationMSec = ban.GetDurationMSec();
+    if (durationMSec > 0)
+        AppendProperty(TT_BANDURATION, static_cast<int64_t>(durationMSec), command);
 
     AppendProperty(TT_CMDID, GEN_NEXT_ID(m_cmdid_counter), command);
     command += EOL;
@@ -5766,6 +5769,12 @@ void ClientNode::HandleBannedUser(const mstrings_t& properties)
     GetProperty(properties, TT_USERNAME, ban.username);
     GetProperty(properties, TT_BANTIME, ban.bantime);
     GetProperty(properties, TT_BANOWNER, ban.owner);
+    uint32_t durationMSec = 0;
+    GetProperty(properties, TT_BANDURATION, durationMSec);
+    if (durationMSec > 0)
+        ban.banexpire = std::chrono::system_clock::now() + std::chrono::milliseconds(durationMSec);
+    else
+        ban.banexpire = (std::chrono::system_clock::time_point::max)();
 
     m_listener->OnBannedUser(ban);
 }
